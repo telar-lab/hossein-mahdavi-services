@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.6.0  
-**Status:** Stage 10.4 merged; Stage 10.5 specification in PR #9  
+**Version:** 1.7.0  
+**Status:** Stages 10.4 and 10.5 merged; Stage 10.6 specification in PR #11  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -33,7 +33,8 @@ The repository is the canonical, version-controlled source for requirements, dec
 | 10.2 | Service Request Form | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
 | 10.3 | Services Listing and Service Detail | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
 | 10.4 | Portfolio Listing and Portfolio Detail | WIREFRAME-10-4-PORTFOLIO.md v2.0.0 | Implementation-ready UX specification merged in PR #8 |
-| 10.5 | Blog Listing and Article Detail | WIREFRAME-10-5-BLOG.md v2.0.0 | Implementation-ready UX specification prepared in PR #9; merge pending |
+| 10.5 | Blog Listing and Article Detail | WIREFRAME-10-5-BLOG.md v2.0.0 | Implementation-ready UX specification merged in PR #9 |
+| 10.6 | About | WIREFRAME-10-6-ABOUT.md v1.0.0 | Implementation-ready UX specification prepared in PR #11; merge pending |
 
 Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
