@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.0.0  
-**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard merged; Requests specification in PR #19  
+**Version:** 2.1.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests merged; Services specification in PR #21  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -84,8 +84,8 @@ Textual specifications are not Figma source files, deployed UI, or proof of appl
 ## 9. Admin UX design progress
 
 - Admin Login, shared Admin Shell, and Dashboard: specifications merged in PR #17.
-- Requests list/detail/status workflow: specification prepared in PR #19; repository integration pending.
-- Services management: next admin design stage.
+- Requests list/detail/status workflow: specification merged in PR #19.
+- Services list/create/edit: specification prepared in PR #21; repository integration pending.
 - Portfolio, Blog, and General Settings management: subsequent admin design stages.
 
 Phase 1 has one administrator account. No public registration, customer accounts, multi-user role matrix, technician accounts, or full CRM are included.
@@ -112,9 +112,9 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 12. Immediate next actions
 
-1. Review and merge the Requests list/detail/status specification in PR #19.
-2. Design Services management.
-3. Design Portfolio, Blog, and General Settings management.
+1. Review and merge Services management specification in PR #21.
+2. Design Portfolio and Blog management workflows.
+3. Design General Settings.
 4. Verify hosting and lock the implementation architecture before creating application code.
 5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
 6. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
