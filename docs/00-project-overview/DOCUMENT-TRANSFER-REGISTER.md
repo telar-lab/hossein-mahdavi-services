@@ -1,30 +1,43 @@
 # Document Transfer Register
 
-**Version:** 1.0.0  
-**Status:** Active  
+**Project:** HM-SERVICE-001  
+**Version:** 1.1.0  
+**Status:** Active — original texts received; repository reconciliation underway  
 **Last reviewed:** 2026-12-07
 
-This register distinguishes documents recreated from retained project records from original full-text artifacts. It prevents reconstructed summaries from being mistaken for verbatim archival copies.
+## 1. Purpose
 
-| Prior artifact | Repository record | Transfer status | Notes |
-|---|---|---|---|
-| Project Charter | `PROJECT-STATUS.md` and `PROJECT_RULES.md` | Reconstructed | Commercial and scope baseline retained; original full wording not available here |
-| PRD | `01-product/PRD-BASELINE.md` | Reconstructed | Functional scope and non-functional requirements summarized |
-| Sitemap & User Flow | `01-product/SITEMAP-AND-USER-FLOWS.md` | Reconstructed | Route inventory and primary journeys retained |
-| Technical Architecture & Stack | Pending under `04-architecture/` | Needs Verification | Must verify Otragh repository and hosting capabilities before finalizing |
-| Database Design | Pending under `05-database/` | Needs Verification | Earlier conceptual model exists in project notes; reconcile with confirmed backend |
-| API Contract | Pending under `06-api/` | Needs Verification | Earlier REST/API outline depends on backend and auth decisions |
-| Authentication & Security | Pending under `07-security/` | Reconstructed / Needs Verification | Security requirements summarized; implementation-specific controls remain open |
-| UI/UX Specification | Pending under `02-ux/` | Reconstructed | High-level approved direction; recover detailed original text if available |
-| Design System | `03-design-system/DESIGN-SYSTEM-BASELINE.md` | Reconstructed | Exact tokens and measurements need recovery or re-approval |
-| Wireframe 10.1 Home | `02-ux/WIREFRAME-SPECIFICATIONS-10-1-TO-10-3.md` | Reconstructed | Textual layout/behavior specification, not a Figma artifact |
-| Wireframe 10.2 Request Form | Same file | Reconstructed | Field and validation behavior retained |
-| Wireframe 10.3 Services | Same file | Reconstructed | Listing/detail structure and content model retained |
-| Wireframe 10.4 Portfolio | Not yet created | Planned | Next design step |
+This register distinguishes original source texts supplied in the project conversation from repository documents that were previously reconstructed from summaries. It prevents reconstructed documents from being mistaken for verbatim source artifacts.
 
-## Transfer rules
+## 2. Transfer status
+
+| # | Source document | Original source text received | Repository state before reconciliation | Current canonical/reconciliation record |
+|---|---|---|---|---|
+| 1 | Project Charter v1.0 | Yes | Reconstructed across PROJECT-STATUS and PROJECT_RULES | BASELINE-RECONCILIATION-REPORT; full source-specific file still to be transcribed/reconciled |
+| 2 | PRD v1.0 | Yes | PRD-BASELINE v0.1.0 reconstructed | PRD-BASELINE plus reconciliation report; source-specific v1.0 still to be reconciled |
+| 3 | Sitemap & User Flow v1.0 | Yes | Reconstructed | SITEMAP-AND-USER-FLOWS plus reconciliation report |
+| 4 | Technical Architecture & Technology Stack v1.0 | Yes | Not fully transferred | OTRAGH-STACK-VERIFICATION records repository evidence; target architecture decision remains open |
+| 5 | Database Design v1.0 | Yes | Not fully transferred | Reconciliation report records required corrections; source-specific schema doc remains to be finalized |
+| 6 | API Contract & Communication Standards v1.0 | Yes | Not fully transferred | Reconciliation report records contract conflicts; source-specific API doc remains to be finalized |
+| 7 | Authentication & Security Specification v1.0 | Yes | Summary only | Reconciliation report and security baseline notes; full source-specific reconciliation remains |
+| 8 | UI/UX Design Specification v1.0 | Yes | Reconstructed summary | Existing wireframe specs and Design System; source-specific UX spec remains to be reconciled |
+| 9 | Design System Specification v1.0 | Yes | Reconstructed baseline | DESIGN-SYSTEM-SPECIFICATION.md is a reconciled implementation baseline, not a verbatim transcript |
+
+## 3. Wireframe transfer
+
+| Stage | Artifact | Status |
+|---|---|---|
+| 10.1 | Home page | Prepared and accepted for continuation in project conversation; repository file is a reconstructed textual specification |
+| 10.2 | Service Request Form | Prepared and accepted for continuation; repository file is a reconstructed textual specification |
+| 10.3 | Services Listing and Service Detail | Prepared and accepted for continuation; repository file is a reconstructed textual specification |
+| 10.4 | Portfolio Listing and Portfolio Detail | Next design stage |
+
+These textual specifications are not Figma files or exported visual mockups.
+
+## 4. Rules
+
 - Never label a reconstructed file as an original or verbatim copy.
-- Recover original full text from the source conversation/artifact when available and compare before replacing a reconstructed document.
-- Record approval status and unresolved decisions in each document.
-- Keep technical architecture, database, API, and security choices marked Needs Verification until evidence is collected.
-- Update this register whenever a document is recovered, created, approved, superseded, or split.
+- The user-supplied source text is the source of truth for requirements, subject to recorded conflict resolution.
+- When a source-specific document is rewritten, retain source version, provenance, reconciliation status, and unresolved decisions.
+- Technical architecture, database, API, authentication, and security choices remain provisional where they depend on hosting or implementation evidence.
+- Update this register when a document is recovered, reconciled, approved, superseded, or split.
