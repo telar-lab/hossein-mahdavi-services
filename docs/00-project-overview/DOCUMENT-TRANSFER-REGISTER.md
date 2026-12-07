@@ -1,15 +1,15 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.0.0  
-**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard specifications in PR #17  
+**Version:** 2.1.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard merged; Requests specification in PR #19  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
 
 The original source texts for documents 1–9 were supplied by the user in the project conversation. Repository files are reconciled project baselines prepared from those source texts and subsequent evidence checks. They are not represented as byte-for-byte or verbatim archival transcripts unless explicitly stated.
 
-The repository is the canonical, version-controlled source for requirements, decisions, design specifications, code, tests, and release records.
+The repository is the canonical source for approved requirements, decisions, design specifications, code, tests, and release records.
 
 ## 2. Source document register
 
@@ -42,11 +42,11 @@ The repository is the canonical, version-controlled source for requirements, dec
 
 | Area | Artifact | Repository evidence | Actual status |
 |---|---|---|---|
-| Admin UX roadmap | ADMIN-UX-ROADMAP.md v1.0.0 | PR #17 | Prepared; merge pending |
-| Admin Login | WIREFRAME-ADMIN-LOGIN.md v1.0.0 | PR #17 | Prepared; merge pending |
-| Admin Shared Shell | WIREFRAME-ADMIN-SHELL.md v1.0.0 | PR #17 | Prepared; merge pending |
-| Admin Dashboard | WIREFRAME-ADMIN-DASHBOARD.md v1.0.0 | PR #17 | Prepared; merge pending |
-| Requests list/detail | Pending | Future issue | Not started |
+| Admin UX roadmap | ADMIN-UX-ROADMAP.md v1.0.0 | PR #17 | Merged |
+| Admin Login | WIREFRAME-ADMIN-LOGIN.md v1.0.0 | PR #17 | Merged |
+| Admin Shared Shell | WIREFRAME-ADMIN-SHELL.md v1.0.0 | PR #17 | Merged |
+| Admin Dashboard | WIREFRAME-ADMIN-DASHBOARD.md v1.0.0 | PR #17 | Merged |
+| Requests list/detail/status workflow | WIREFRAME-ADMIN-REQUESTS.md v1.0.0 | PR #19 | Prepared; merge pending |
 | Services management | Pending | Future issue | Not started |
 | Portfolio management | Pending | Future issue | Not started |
 | Blog management | Pending | Future issue | Not started |
