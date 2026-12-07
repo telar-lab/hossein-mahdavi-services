@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.1.0  
-**Status:** Active baseline — document reconciliation and design preparation  
+**Version:** 1.2.0  
+**Status:** Active baseline — document reconciliation complete; design continuation in progress  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -25,95 +25,62 @@ Target audiences: household and commercial customers.
 - Domain, hosting/server, and third-party service charges are separate.
 - Estimated Phase 1 duration: 18–28 working days, dependent on timely client inputs and approvals.
 - Technical warranty: 60 days after handover, limited to defects in agreed and delivered functionality.
-- Optional monthly support was discussed at 1,200,000 toman with limited scope; treat it as binding only if present in the final agreement.
+- Optional monthly support was discussed at 1,200,000 toman with limited scope; binding only if present in the final agreement.
 - Production setup/deployment work is part of Phase 1; domain and hosting purchases are separate.
-- Future phases are optional and require separate discovery, scope, and pricing.
+- Future phases require separate discovery, scope, and pricing.
 - Do not record payment collection arrangements in client-facing documents.
 - The signed/final agreement takes precedence over this project summary.
 
 ## 4. Phase 1 scope
 
-### Included
-- Public pages: Home, About, Services, Service Detail, Portfolio, Portfolio Detail, Blog, Article Detail, Contact, Service Request.
-- Admin: Login, Dashboard, Requests, Request Detail, Services, Portfolio, Blog, General Settings.
-- Request form: full name, phone, service type, city and area required; exact address, description, image, and preferred contact time optional.
-- Initial statuses: New, Reviewing, Contact Needed, In Progress, Completed, Cancelled.
-- Content management for services, portfolio entries, and articles.
-- Basic technical SEO, responsive implementation, and Production deployment.
+Included: public Home, About, Services, Service Detail, Portfolio, Portfolio Detail, Blog, Article Detail, Contact, Service Request; admin Login, Dashboard, Requests/Details, Services, Portfolio, Blog, General Settings; server-validated request intake; content management; basic technical SEO; responsive implementation; Production deployment.
 
-Calls and WhatsApp conversations are not automatically captured in Phase 1. Website form submissions are stored; other interactions may be manually recorded outside the automated workflow.
+Request fields: full name, phone, service, city, and area required; exact address, description, image, and preferred contact time optional.
 
-### Excluded
-Full CRM, customer accounts, technician dispatch/work orders, scheduling, accounting, inventory, ecommerce, payment gateway, automated SMS, automatic WhatsApp/call capture, mobile app, AI/advanced automation, ongoing SEO services, monthly content production, and advertising.
+Initial statuses: New, Reviewing, Contact Needed, In Progress, Completed, Cancelled.
 
-## 5. Original documents and repository reconciliation
+Excluded: full CRM, customer accounts, technician dispatch/work orders, scheduling, accounting, inventory, ecommerce, payments, automated SMS, automatic WhatsApp/call capture, mobile app, AI/advanced automation, ongoing SEO services, monthly content production, and advertising.
 
-The original source texts for documents 1–9 have now been supplied in the project conversation. Several repository files were previously reconstructed from retained summaries and must not be mistaken for verbatim copies.
+Calls and WhatsApp conversations are not automatically captured. Only website-submitted requests are stored.
 
-See:
-- DOCUMENT-TRANSFER-REGISTER.md
-- BASELINE-RECONCILIATION-REPORT.md
-- DESIGN-SYSTEM-SPECIFICATION.md
-- ../04-architecture/OTRAGH-STACK-VERIFICATION.md
+## 5. Document baseline
 
-## 6. Verified technical evidence
+Original source texts 1–9 were supplied in the project conversation. Reconciled repository baselines are now present. See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not misrepresented as verbatim transcripts.
 
-The Otragh repository was inspected on 2026-12-07:
-- Backend: Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1.
-- Otragh environment template selects MySQL; config also supports SQLite and other DB drivers. The template does not prove the live Production DB.
-- Frontend: React 19, TypeScript, Vite 6, Tailwind CSS 4.
-- Otragh frontend is a React/Vite SPA with a documented static cPanel deployment workflow.
+## 6. Verified Otragh technical evidence
 
-Implication: Laravel + Sanctum + MySQL is the preferred backend direction for HM-SERVICE-001, subject to target-host verification. Otragh's SPA frontend must not be copied blindly because this project requires crawlable SEO pages. Next.js SSR/SSG/ISR is a candidate only if the target hosting plan supports it.
+Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
+
+Preferred backend direction for HM-SERVICE-001 is Laravel + Sanctum + MySQL, subject to target-host verification. Otragh's SPA rendering is not copied blindly because this project requires crawlable SEO pages. Next.js SSR/SSG/ISR is a candidate only if the target host supports it.
 
 ## 7. Technical decisions still open
 
-- Verify the actual target hosting plan: PHP/MySQL versions, Node runtime and persistence, SSH/Composer, cron, storage, rewrite rules, and resource limits.
-- Select an SEO-capable frontend rendering/deployment architecture based on verified host capabilities.
+- Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, and resource limits.
+- Select SEO-capable frontend rendering/deployment based on host evidence.
 - Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior.
-- Finalize private file serving, session policy, and request retention/deletion.
-- Define preferred-contact-time representation.
-- Do not infer the live Otragh Production database driver/version from environment templates alone.
+- Finalize private file serving, session policy, request retention/deletion, and preferred-contact-time representation.
 
-These decisions do not block continued wireframe design.
+These do not block continued wireframe design.
 
 ## 8. Client information pending
 
-- Approved business/display name and logo
-- Real introduction and history
-- Final service catalogue and descriptions
-- Equipment, brands, specialties, and substantiated credentials
-- Confirmed service areas
-- Phone, WhatsApp, working hours, address if any
-- Real work photographs/captions and permission to publish
-- Prices, only if the client wants them public
-- Domain and hosting account details
-- Final copy and image approval before Production
+Approved business/display name and logo; real introduction/history; final services and descriptions; brands/equipment/credentials; confirmed service areas; phone/WhatsApp/hours/address; real portfolio photographs and publication permissions; prices only if desired; domain/hosting details; final copy and image approval.
 
 No unconfirmed content may reach Production.
 
-## 9. Design progress and next step
+## 9. Design progress
 
-Prepared for continuation:
-- 10.1 Home
-- 10.2 Service Request Form
-- 10.3 Services Listing and Service Detail
+- 10.1 Home — prepared.
+- 10.2 Service Request Form — prepared and aligned with PRD.
+- 10.3 Services Listing and Detail — prepared.
+- 10.4 Portfolio Listing and Detail — specification prepared; ready for review/visual design.
 
-Next: 10.4 Portfolio Listing and Portfolio Detail.
-
-Subsequent proposed stages: Blog/Article, About, Contact, shared navigation/footer and global responsive states, then Admin Login/Dashboard and admin modules.
+Next design stage: 10.5 Blog Listing and Article Detail.
 
 ## 10. Engineering and release rules
 
-- Every change needs an Issue, explicit testable acceptance criteria, and appropriate tests.
-- Never delete, skip, weaken, or bypass tests to make CI green.
-- Failed tests/CI block completion until investigated, fixed, and rerun.
-- Report only tests actually executed and inspected.
-- Use branches and PRs; do not develop directly on main.
-- Staging precedes Production.
-- Production requires explicit authorization from the project owner.
-- Keep requirements, design, code, tests, and release records synchronized.
+Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Use branches and PRs. Staging precedes Production. Production requires explicit project-owner authorization.
 
 ## 11. Current implementation state
 
-This repository is currently used for project documentation and preparation. No application feature implementation is confirmed here. The current branch contains documentation updates only; no application build, test, staging deployment, or Production deployment is claimed.
+This repository is currently used for project documentation and preparation. No application feature implementation is confirmed here. The current PR changes documentation only; no application build, test, Staging deployment, or Production deployment is claimed.
