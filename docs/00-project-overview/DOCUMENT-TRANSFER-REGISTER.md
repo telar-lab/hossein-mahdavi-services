@@ -1,15 +1,15 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.0  
-**Status:** Reconciled baseline documents created; wireframe 10.4 prepared  
+**Version:** 1.4.0  
+**Status:** Reconciled baseline; Stage 10.4 draft specification exists but the stage is incomplete  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
 
 The original source texts for documents 1–9 were supplied by the user in the project conversation. Repository files are reconciled project baselines prepared from those source texts and subsequent evidence checks. They are not represented as byte-for-byte or verbatim archival transcripts unless explicitly stated.
 
-The repository is the canonical source for approved requirements, decisions, design specifications, code, tests, and release records.
+The repository is the canonical, version-controlled source for requirements, decisions, design specifications, code, tests, and release records.
 
 ## 2. Source document register
 
@@ -27,21 +27,26 @@ The repository is the canonical source for approved requirements, decisions, des
 
 ## 3. Wireframe register
 
-| Stage | Artifact | Status |
-|---|---|---|
-| 10.1 | Home page | Prepared and accepted for continuation; textual specification |
-| 10.2 | Service Request Form | Prepared and accepted for continuation; requirements aligned to PRD |
-| 10.3 | Services Listing and Service Detail | Prepared and accepted for continuation |
-| 10.4 | Portfolio Listing and Portfolio Detail | Prepared; ready for review and visual design |
-| 10.5 | Blog Listing and Article Detail | Next design stage |
+| Stage | Artifact | Repository evidence | Actual status |
+|---|---|---|---|
+| 10.1 | Home page | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.2 | Service Request Form | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.3 | Services Listing and Service Detail | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.4 | Portfolio Listing and Portfolio Detail | WIREFRAME-10-4-PORTFOLIO.md | Draft text specification only; stage incomplete, review/design completion pending |
+| 10.5 | Blog Listing and Article Detail | PR #4 draft branch | Started out of sequence; not accepted/complete; blocked until 10.4 |
 
-Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups.
+Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
-## 4. Rules
+## 4. Repository implementation evidence
+
+At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+
+## 5. Rules
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
 - Record provenance, version, status, and unresolved decisions.
 - Do not turn logical database design into migrations until architecture, retention, and API decisions are sufficiently settled.
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
+- Keep the stage sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8 -> Admin.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.

@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.2.0  
-**Status:** Active baseline — document reconciliation complete; design continuation in progress  
+**Version:** 1.3.0  
+**Status:** Active — requirements baseline reconciled; Stage 10.4 is the next incomplete design gate  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -45,42 +45,71 @@ Calls and WhatsApp conversations are not automatically captured. Only website-su
 
 ## 5. Document baseline
 
-Original source texts 1–9 were supplied in the project conversation. Reconciled repository baselines are now present. See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not misrepresented as verbatim transcripts.
+Original source texts 1–9 were supplied in the project conversation. Reconciled repository baselines are present. See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not represented as verbatim transcripts.
 
-## 6. Verified Otragh technical evidence
+## 6. Verified technical evidence and unresolved decisions
 
 Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
 
-Preferred backend direction for HM-SERVICE-001 is Laravel + Sanctum + MySQL, subject to target-host verification. Otragh's SPA rendering is not copied blindly because this project requires crawlable SEO pages. Next.js SSR/SSG/ISR is a candidate only if the target host supports it.
+Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
 
-## 7. Technical decisions still open
-
-- Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, and resource limits.
+Open gates:
+- Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
 - Select SEO-capable frontend rendering/deployment based on host evidence.
 - Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior.
 - Finalize private file serving, session policy, request retention/deletion, and preferred-contact-time representation.
+- Define production monitoring, log retention, backup/restore ownership, and incident/rollback procedure.
 
-These do not block continued wireframe design.
-
-## 8. Client information pending
+## 7. Client information pending
 
 Approved business/display name and logo; real introduction/history; final services and descriptions; brands/equipment/credentials; confirmed service areas; phone/WhatsApp/hours/address; real portfolio photographs and publication permissions; prices only if desired; domain/hosting details; final copy and image approval.
 
 No unconfirmed content may reach Production.
 
-## 9. Design progress
+## 8. Design progress — corrected sequence
 
-- 10.1 Home — prepared.
-- 10.2 Service Request Form — prepared and aligned with PRD.
-- 10.3 Services Listing and Detail — prepared.
-- 10.4 Portfolio Listing and Detail — specification prepared; ready for review/visual design.
+| Stage | Area | Actual status |
+|---|---|---|
+| 10.1 | Home | Existing structural/textual specification; prior acceptance is recorded in project history |
+| 10.2 | Service Request Form | Existing structural/textual specification aligned with PRD |
+| 10.3 | Services Listing and Detail | Existing structural/textual specification |
+| 10.4 | Portfolio Listing and Detail | **Not complete.** A draft textual specification file exists, but the stage has not passed owner review/design completion. This is the current active stage. |
+| 10.5 | Blog Listing and Article Detail | Work was started prematurely. PR #4 is Draft and blocked until 10.4 is completed and sequence is reconciled. |
+| 10.6 | About | Not started |
+| 10.7 | Contact | Not started |
+| 10.8 | Shared public shell and global states | Not started |
 
-Next design stage: 10.5 Blog Listing and Article Detail.
+Existing textual files are not proof of completed visual design, Figma artifacts, implementation, or owner acceptance.
 
-## 10. Engineering and release rules
+## 9. Engineering delivery model
 
-Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Use branches and PRs. Staging precedes Production. Production requires explicit project-owner authorization.
+The project will be led through explicit product, architecture, implementation, QA, CI, and DevOps gates. The detailed operating baseline is in `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
 
-## 11. Current implementation state
+Required controls:
+- Issue-first scope and acceptance criteria.
+- Separate feature/fix branches and pull requests; no direct development on `main`.
+- Peer/reviewer-style diff review and security review for sensitive changes.
+- Automated CI on the exact PR head commit; failed required checks block merge.
+- Unit, integration, end-to-end, accessibility, SEO/rendering, security, and manual QA as applicable.
+- Staging before Production; explicit owner authorization for Production.
+- Backups, tested restore procedure, monitoring, logs, rollback, and release records.
+- Documentation, implementation, tests, and project status updated together.
 
-This repository is currently used for project documentation and preparation. No application feature implementation is confirmed here. The current PR changes documentation only; no application build, test, Staging deployment, or Production deployment is claimed.
+## 10. Current implementation and CI state
+
+The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+
+No repository CI workflow, application build, application test run, Staging deployment, or Production deployment is evidenced at this baseline. These are not being reported as passed or completed. CI and application scaffolding are future engineering work after hosting and architecture gates are resolved.
+
+## 11. Immediate next actions
+
+1. Complete and review Stage 10.4 Portfolio Listing and Detail.
+2. Reconcile and complete Stage 10.5 Blog Listing and Article Detail only after 10.4.
+3. Continue 10.6, 10.7, 10.8, then admin design.
+4. Verify hosting and lock the implementation architecture before creating application code.
+5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
+6. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+
+## 12. Release and truthfulness rules
+
+Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
