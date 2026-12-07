@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.3.0  
-**Status:** Active — requirements baseline reconciled; Stage 10.4 is the next incomplete design gate  
+**Version:** 1.4.0  
+**Status:** Active — requirements baseline reconciled; Stage 10.4 design specification completed in PR #8  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -66,29 +66,29 @@ Approved business/display name and logo; real introduction/history; final servic
 
 No unconfirmed content may reach Production.
 
-## 8. Design progress — corrected sequence
+## 8. Design progress
 
 | Stage | Area | Actual status |
 |---|---|---|
 | 10.1 | Home | Existing structural/textual specification; prior acceptance is recorded in project history |
 | 10.2 | Service Request Form | Existing structural/textual specification aligned with PRD |
 | 10.3 | Services Listing and Detail | Existing structural/textual specification |
-| 10.4 | Portfolio Listing and Detail | **Not complete.** A draft textual specification file exists, but the stage has not passed owner review/design completion. This is the current active stage. |
-| 10.5 | Blog Listing and Article Detail | Work was started prematurely. PR #4 is Draft and blocked until 10.4 is completed and sequence is reconciled. |
+| 10.4 | Portfolio Listing and Detail | Implementation-ready UX specification completed in PR #8; repository integration pending PR merge |
+| 10.5 | Blog Listing and Article Detail | Draft work exists in PR #4; remains Draft and blocked until PR #8 is merged and stage sequence is reconciled |
 | 10.6 | About | Not started |
 | 10.7 | Contact | Not started |
 | 10.8 | Shared public shell and global states | Not started |
 
-Existing textual files are not proof of completed visual design, Figma artifacts, implementation, or owner acceptance.
+Textual specifications are not Figma source files, deployed UI, or proof of application implementation.
 
 ## 9. Engineering delivery model
 
-The project will be led through explicit product, architecture, implementation, QA, CI, and DevOps gates. The detailed operating baseline is in `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
+The project is led through explicit product, architecture, implementation, QA, CI, and DevOps gates. See `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
 
 Required controls:
 - Issue-first scope and acceptance criteria.
 - Separate feature/fix branches and pull requests; no direct development on `main`.
-- Peer/reviewer-style diff review and security review for sensitive changes.
+- Diff review and security review for sensitive changes.
 - Automated CI on the exact PR head commit; failed required checks block merge.
 - Unit, integration, end-to-end, accessibility, SEO/rendering, security, and manual QA as applicable.
 - Staging before Production; explicit owner authorization for Production.
@@ -103,8 +103,8 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 11. Immediate next actions
 
-1. Complete and review Stage 10.4 Portfolio Listing and Detail.
-2. Reconcile and complete Stage 10.5 Blog Listing and Article Detail only after 10.4.
+1. Merge the reviewed Stage 10.4 specification in PR #8.
+2. Reconcile and complete Stage 10.5 Blog Listing and Article Detail from the Draft PR #4 only after 10.4 is integrated.
 3. Continue 10.6, 10.7, 10.8, then admin design.
 4. Verify hosting and lock the implementation architecture before creating application code.
 5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.

@@ -1,7 +1,7 @@
 # Wireframe Roadmap — Public Website
 
 **Project:** HM-SERVICE-001  
-**Status:** Active design sequence — Stage 10.4 is current  
+**Status:** Stage 10.4 specification completed; Stage 10.5 next after repository integration  
 **Last reviewed:** 2026-12-07
 
 ## Stage status
@@ -9,45 +9,35 @@
 - 10.1 Home — existing structural/textual specification; implementation readiness must still be checked against the current Design System.
 - 10.2 Service Request Form — existing structural/textual specification; implementation readiness must still be checked against PRD/API/security decisions.
 - 10.3 Services Listing and Detail — existing structural/textual specification; implementation readiness must still be checked against content/data decisions.
-- 10.4 Portfolio Listing and Portfolio Detail — **current active stage; incomplete**. A draft text specification exists at `WIREFRAME-10-4-PORTFOLIO.md`, but it has not completed the required design review/acceptance gate.
-- 10.5 Blog Listing and Article Detail — work started prematurely on PR #4. Keep that PR Draft and do not merge until 10.4 is complete; reconcile its status/documentation before resuming.
+- 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification completed in PR #8. Merge is the remaining repository integration gate.
+- 10.5 Blog Listing and Article Detail — work started prematurely on PR #4. Keep that PR Draft until 10.4 is merged and its changed status/register claims are reconciled.
 - 10.6 About — not started.
 - 10.7 Contact — not started.
 - 10.8 Shared page shell and global states — not started.
 
-Text specifications are not Figma source files, final visual designs, implemented UI, or proof of owner acceptance.
+Text specifications are not Figma source files, final visual designs, implemented UI, or proof of application implementation.
 
-## 10.4 — Portfolio Listing and Portfolio Detail (current)
+## 10.4 — Portfolio Listing and Portfolio Detail
 
-Complete both public routes:
-- `/portfolio`
-- `/portfolio/[slug]`
+Specification: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0.
 
-Required design and handoff:
-- Desktop, tablet, and mobile responsive behavior.
-- Listing information hierarchy, card anatomy, optional filters only if supported by real content, and pagination only if justified.
-- Detail-page project introduction, approved media/gallery behavior, related service, and request CTA.
-- Loading, empty, error, and not-found states.
-- Published/active visibility rules; draft, inactive, deleted, or unapproved items remain private.
-- SEO metadata, canonical, sitemap inclusion, redirects, image optimization, and accessible alt text.
-- RTL, mixed-script text, keyboard, focus, contrast, screen-reader semantics, reduced motion, and zoom/reflow.
-- Data/API/admin dependencies and client content/permission requirements.
-- Testable acceptance criteria and QA checklist.
+The specification defines:
+- `/portfolio` and `/portfolio/[slug]`.
+- Desktop, tablet, mobile, and wide responsive behavior.
+- Image-led card grid, conditional filters, pagination, detail hierarchy, gallery, related service, and CTAs.
+- Loading, empty, error, not-found, and optional-content states.
+- Publication rules, content integrity, media permissions, admin dependencies, SEO, API/security, accessibility, performance, and testable acceptance criteria.
 
-Do not fabricate projects, client names, photographs, dates, locations, brands, certifications, outcomes, or testimonials. Use clearly marked placeholders in design artifacts only.
+No project facts, client names, dates, locations, brands, credentials, outcomes, or photographs are fabricated. Real client content and usage permissions remain prerequisites for publication.
 
-**Exit gate:** specification reviewed against PRD, Sitemap, UI/UX and Design System; all key states and responsive behavior defined; content/data/security dependencies listed; project status/register updated; review findings resolved. Visual preview in chat is not mandatory; the design can be documented directly as implementation-ready specifications and, when implementation begins, as real UI components.
+## 10.5 — Blog Listing and Article Detail (next; integration blocked)
 
-## 10.5 — Blog Listing and Article Detail (blocked)
-
-Resume only after 10.4 exit gate:
-- Desktop/tablet/mobile layouts.
-- Article listing, category and pagination behavior based on actual content model.
-- Readable long-form article typography and content layout.
-- Related articles/services only when useful and supported by real data.
-- Draft/published visibility, metadata, canonical, sitemap, and slug redirects.
-- Empty/loading/error/not-found states, accessibility, security, and acceptance criteria.
-- Reconcile PR #4 and its status claims before marking the work ready.
+Resume PR #4 only after PR #8 is merged:
+- Reconcile PR #4's project status, document register, and roadmap changes against the corrected Stage 10.4 state.
+- Confirm the stage order and review its existing blog specification.
+- Complete responsive page design, article reading layout, content/publishing rules, SEO, accessibility, and states.
+- Update project status and document register in the same PR.
+- Do not mark Stage 10.5 complete until review and repository integration are complete.
 
 ## 10.6 — About
 
