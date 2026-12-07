@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.9.0  
-**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard specifications in PR #17  
+**Version:** 2.0.0  
+**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard merged; Requests specification in PR #19  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -83,11 +83,10 @@ Textual specifications are not Figma source files, deployed UI, or proof of appl
 
 ## 9. Admin UX design progress
 
-- Admin Login: specification prepared in PR #17.
-- Shared Admin Shell: specification prepared in PR #17.
-- Admin Dashboard: specification prepared in PR #17.
-- Requests list/detail: next admin design stage.
-- Services, Portfolio, Blog, and General Settings management: subsequent admin design stages.
+- Admin Login, shared Admin Shell, and Dashboard: specifications merged in PR #17.
+- Requests list/detail/status workflow: specification prepared in PR #19; repository integration pending.
+- Services management: next admin design stage.
+- Portfolio, Blog, and General Settings management: subsequent admin design stages.
 
 Phase 1 has one administrator account. No public registration, customer accounts, multi-user role matrix, technician accounts, or full CRM are included.
 
@@ -113,9 +112,9 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 12. Immediate next actions
 
-1. Review and merge the Admin Login/Shell/Dashboard UX specifications in PR #17.
-2. Design Requests list/detail and status-history workflows.
-3. Complete Services, Portfolio, Blog, and General Settings admin UX.
+1. Review and merge the Requests list/detail/status specification in PR #19.
+2. Design Services management.
+3. Design Portfolio, Blog, and General Settings management.
 4. Verify hosting and lock the implementation architecture before creating application code.
 5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
 6. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.

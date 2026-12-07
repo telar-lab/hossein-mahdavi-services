@@ -1,7 +1,7 @@
 # Project UX Roadmap — HM-SERVICE-001
 
 **Project:** HM-SERVICE-001  
-**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard specification in PR #17  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard merged; Requests specification in PR #19  
 **Last reviewed:** 2026-12-07
 
 ## 1. Public website design
@@ -17,31 +17,24 @@
 | 10.7 | Contact | Implementation-ready specification merged in PR #13 |
 | 10.8 | Shared public shell and global states | Implementation-ready specification merged in PR #15 |
 
-Public page documents:
-- WIREFRAME-10-4-PORTFOLIO.md
-- WIREFRAME-10-5-BLOG.md
-- WIREFRAME-10-6-ABOUT.md
-- WIREFRAME-10-7-CONTACT.md
-- WIREFRAME-10-8-SHARED-SHELL.md
-
-The owner does not require separate visual previews in chat or Figma artifacts. Implementation-ready design decisions are recorded in the repository. This does not mean the UI is already implemented.
-
 ## 2. Admin UX design
 
-Current package — PR #17:
+### Completed — PR #17
 - ADMIN-UX-ROADMAP.md
 - WIREFRAME-ADMIN-LOGIN.md
 - WIREFRAME-ADMIN-SHELL.md
 - WIREFRAME-ADMIN-DASHBOARD.md
 
-Subsequent sequence:
-1. Requests list, filters, sorting, details, attachments, status updates, and history.
-2. Services management.
-3. Portfolio management.
-4. Blog management.
-5. General Settings.
+### Current — PR #19
+- WIREFRAME-ADMIN-REQUESTS.md: request list, search/filter/sort/pagination, detail fields, private attachments, internal notes, status updates, and immutable history.
 
-Phase 1 includes one administrator account only. No public registration, customer accounts, technician accounts, multi-user role matrix, or full CRM.
+### Subsequent sequence
+1. Services management.
+2. Portfolio management.
+3. Blog management.
+4. General Settings.
+
+Phase 1 has one administrator account only. No public registration, customer accounts, technician accounts, multi-user role matrix, or full CRM.
 
 ## 3. Engineering readiness gates
 
