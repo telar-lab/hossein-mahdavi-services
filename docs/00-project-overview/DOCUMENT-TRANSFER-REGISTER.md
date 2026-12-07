@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.9.0  
-**Status:** Stages 10.4–10.7 merged; Stage 10.8 specification in PR #15  
+**Version:** 2.0.0  
+**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard specifications in PR #17  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -25,31 +25,45 @@ The repository is the canonical, version-controlled source for requirements, dec
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
 
-## 3. Wireframe register
+## 3. Public wireframe register
 
 | Stage | Artifact | Repository evidence | Actual status |
 |---|---|---|---|
 | 10.1 | Home page | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
 | 10.2 | Service Request Form | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
 | 10.3 | Services Listing and Service Detail | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
-| 10.4 | Portfolio Listing and Portfolio Detail | WIREFRAME-10-4-PORTFOLIO.md v2.0.0 | Implementation-ready UX specification merged in PR #8 |
-| 10.5 | Blog Listing and Article Detail | WIREFRAME-10-5-BLOG.md v2.0.0 | Implementation-ready UX specification merged in PR #9 |
-| 10.6 | About | WIREFRAME-10-6-ABOUT.md v1.0.0 | Implementation-ready UX specification merged in PR #11 |
-| 10.7 | Contact | WIREFRAME-10-7-CONTACT.md v1.0.0 | Implementation-ready UX specification merged in PR #13 |
-| 10.8 | Shared public shell and global states | WIREFRAME-10-8-SHARED-SHELL.md v1.0.0 | Implementation-ready UX specification prepared in PR #15; merge pending |
+| 10.4 | Portfolio Listing and Portfolio Detail | WIREFRAME-10-4-PORTFOLIO.md v2.0.0 | Merged in PR #8 |
+| 10.5 | Blog Listing and Article Detail | WIREFRAME-10-5-BLOG.md v2.0.0 | Merged in PR #9 |
+| 10.6 | About | WIREFRAME-10-6-ABOUT.md v1.0.0 | Merged in PR #11 |
+| 10.7 | Contact | WIREFRAME-10-7-CONTACT.md v1.0.0 | Merged in PR #13 |
+| 10.8 | Shared public shell and global states | WIREFRAME-10-8-SHARED-SHELL.md v1.0.0 | Merged in PR #15 |
+
+## 4. Admin UX register
+
+| Area | Artifact | Repository evidence | Actual status |
+|---|---|---|---|
+| Admin UX roadmap | ADMIN-UX-ROADMAP.md v1.0.0 | PR #17 | Prepared; merge pending |
+| Admin Login | WIREFRAME-ADMIN-LOGIN.md v1.0.0 | PR #17 | Prepared; merge pending |
+| Admin Shared Shell | WIREFRAME-ADMIN-SHELL.md v1.0.0 | PR #17 | Prepared; merge pending |
+| Admin Dashboard | WIREFRAME-ADMIN-DASHBOARD.md v1.0.0 | PR #17 | Prepared; merge pending |
+| Requests list/detail | Pending | Future issue | Not started |
+| Services management | Pending | Future issue | Not started |
+| Portfolio management | Pending | Future issue | Not started |
+| Blog management | Pending | Future issue | Not started |
+| General Settings | Pending | Future issue | Not started |
 
 Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
-## 4. Repository implementation evidence
+## 5. Repository implementation evidence
 
 At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
 
-## 5. Rules
+## 6. Rules
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
 - Record provenance, version, status, and unresolved decisions.
 - Do not turn logical database design into migrations until architecture, retention, and API decisions are sufficiently settled.
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
-- Keep the stage sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8 -> Admin.
+- Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.

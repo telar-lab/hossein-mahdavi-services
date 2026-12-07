@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.8.0  
-**Status:** Active — Stages 10.4–10.7 merged; Stage 10.8 shared shell specification in PR #15  
+**Version:** 1.9.0  
+**Status:** Public UX stages 10.4–10.8 merged; Admin Login/Shell/Dashboard specifications in PR #17  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -66,7 +66,7 @@ Approved business/display name and logo; real introduction/history; final servic
 
 No unconfirmed content may reach Production.
 
-## 8. Design progress
+## 8. Public UX design progress
 
 | Stage | Area | Actual status |
 |---|---|---|
@@ -77,11 +77,21 @@ No unconfirmed content may reach Production.
 | 10.5 | Blog Listing and Article Detail | Implementation-ready UX specification merged in PR #9 |
 | 10.6 | About | Implementation-ready UX specification merged in PR #11 |
 | 10.7 | Contact | Implementation-ready UX specification merged in PR #13 |
-| 10.8 | Shared public shell and global states | Implementation-ready UX specification prepared in PR #15; repository integration pending |
+| 10.8 | Shared public shell and global states | Implementation-ready UX specification merged in PR #15 |
 
 Textual specifications are not Figma source files, deployed UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are recorded in the specifications.
 
-## 9. Engineering delivery model
+## 9. Admin UX design progress
+
+- Admin Login: specification prepared in PR #17.
+- Shared Admin Shell: specification prepared in PR #17.
+- Admin Dashboard: specification prepared in PR #17.
+- Requests list/detail: next admin design stage.
+- Services, Portfolio, Blog, and General Settings management: subsequent admin design stages.
+
+Phase 1 has one administrator account. No public registration, customer accounts, multi-user role matrix, technician accounts, or full CRM are included.
+
+## 10. Engineering delivery model
 
 The project is led through explicit product, architecture, implementation, QA, CI, and DevOps gates. See `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
 
@@ -95,20 +105,21 @@ Required controls:
 - Backups, tested restore procedure, monitoring, logs, rollback, and release records.
 - Documentation, implementation, tests, and project status updated together.
 
-## 10. Current implementation and CI state
+## 11. Current implementation and CI state
 
 The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
 
 No repository CI workflow, application build, application test run, Staging deployment, or Production deployment is evidenced at this baseline. These are not being reported as passed or completed. CI and application scaffolding are future engineering work after hosting and architecture gates are resolved.
 
-## 11. Immediate next actions
+## 12. Immediate next actions
 
-1. Review and merge the Stage 10.8 shared public shell specification in PR #15.
-2. Begin admin UX design: Login, Dashboard, Requests, Services, Portfolio, Blog, and Settings.
-3. Verify hosting and lock the implementation architecture before creating application code.
-4. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-5. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+1. Review and merge the Admin Login/Shell/Dashboard UX specifications in PR #17.
+2. Design Requests list/detail and status-history workflows.
+3. Complete Services, Portfolio, Blog, and General Settings admin UX.
+4. Verify hosting and lock the implementation architecture before creating application code.
+5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
+6. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
 
-## 12. Release and truthfulness rules
+## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
