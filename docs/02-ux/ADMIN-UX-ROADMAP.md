@@ -19,8 +19,8 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 | /admin | Dashboard | Merged in PR #17 |
 | /admin/requests | Request list, search, filters, sorting, pagination | Merged in PR #19 |
 | /admin/requests/[id] | Request details, attachments, status, history | Merged in PR #19 |
-| /admin/services | Service list and management | Specified in PR #21 |
-| /admin/services/new | Create service | Specified in PR #21 |
+| /admin/services | Service list and management | Merged in PR #21 |
+| /admin/services/new | Create service | Merged in PR #21 |
 | /admin/services/[id]/edit | Edit service | Merged in PR #21 |
 | /admin/portfolio | Portfolio management | Specified in PR #23 |
 | /admin/portfolio/new | Create portfolio project | Specified in PR #23 |
