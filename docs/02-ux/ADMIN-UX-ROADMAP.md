@@ -25,8 +25,8 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 | /admin/portfolio | Portfolio management | Merged in PR #23 |
 | /admin/portfolio/new | Create portfolio project | Merged in PR #23 |
 | /admin/portfolio/[id]/edit | Edit portfolio project | Merged in PR #23 |
-| /admin/blog | Article management | Specified in PR #25 |
-| /admin/blog/new | Create article | Specified in PR #25 |
+| /admin/blog | Article management | Merged in PR #25 |
+| /admin/blog/new | Create article | Merged in PR #25 |
 | /admin/blog/[id]/edit | Edit article | Merged in PR #25 |
 | /admin/settings | General business settings | Specified in PR #27 |
 
