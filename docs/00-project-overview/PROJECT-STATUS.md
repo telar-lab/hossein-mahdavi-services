@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.4.0  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, and Blog merged; General Settings specification in PR #27  
+**Version:** 2.5.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, Blog, and General Settings merged; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -88,7 +88,7 @@ Textual specifications are not Figma source files, deployed UI, or proof of appl
 - Services list/create/edit: specification merged in PR #21.
 - Portfolio list/create/edit: specification merged in PR #23.
 - Blog list/create/edit: specification merged in PR #25.
-- General Settings: specification prepared in PR #27; repository integration pending.
+- General Settings: specification merged in PR #27.
 
 Phase 1 has one administrator account. No public registration, customer accounts, multi-user role matrix, technician accounts, or full CRM are included.
 
@@ -114,7 +114,7 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 12. Immediate next actions
 
-1. Review and merge General Settings specification in PR #27.
+1. Complete hosting verification and approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
 2. Verify hosting and lock the implementation architecture before creating application code.
 3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
 4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
