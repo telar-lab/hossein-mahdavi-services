@@ -1,43 +1,46 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.1.0  
-**Status:** Active — original texts received; repository reconciliation underway  
+**Version:** 1.2.0  
+**Status:** Reconciled baseline documents created; visual/client-dependent decisions remain open  
 **Last reviewed:** 2026-12-07
 
-## 1. Purpose
+## 1. Purpose and provenance
 
-This register distinguishes original source texts supplied in the project conversation from repository documents that were previously reconstructed from summaries. It prevents reconstructed documents from being mistaken for verbatim source artifacts.
+The original source texts for documents 1–9 were supplied by the user in the project conversation. The repository files below are reconciled project baselines prepared from those source texts and subsequent evidence checks. They are not represented as byte-for-byte or verbatim archival transcripts unless explicitly stated.
 
-## 2. Transfer status
+The repository remains the canonical source for approved requirements, decisions, design specifications, code, tests, and release records. When later source wording is needed, consult the original conversation artifacts.
 
-| # | Source document | Original source text received | Repository state before reconciliation | Current canonical/reconciliation record |
+## 2. Source document register
+
+| # | Source document | Original source text received | Current repository baseline | Reconciliation status |
 |---|---|---|---|---|
-| 1 | Project Charter v1.0 | Yes | Reconstructed across PROJECT-STATUS and PROJECT_RULES | BASELINE-RECONCILIATION-REPORT; full source-specific file still to be transcribed/reconciled |
-| 2 | PRD v1.0 | Yes | PRD-BASELINE v0.1.0 reconstructed | PRD-BASELINE plus reconciliation report; source-specific v1.0 still to be reconciled |
-| 3 | Sitemap & User Flow v1.0 | Yes | Reconstructed | SITEMAP-AND-USER-FLOWS plus reconciliation report |
-| 4 | Technical Architecture & Technology Stack v1.0 | Yes | Not fully transferred | OTRAGH-STACK-VERIFICATION records repository evidence; target architecture decision remains open |
-| 5 | Database Design v1.0 | Yes | Not fully transferred | Reconciliation report records required corrections; source-specific schema doc remains to be finalized |
-| 6 | API Contract & Communication Standards v1.0 | Yes | Not fully transferred | Reconciliation report records contract conflicts; source-specific API doc remains to be finalized |
-| 7 | Authentication & Security Specification v1.0 | Yes | Summary only | Reconciliation report and security baseline notes; full source-specific reconciliation remains |
-| 8 | UI/UX Design Specification v1.0 | Yes | Reconstructed summary | Existing wireframe specs and Design System; source-specific UX spec remains to be reconciled |
-| 9 | Design System Specification v1.0 | Yes | Reconstructed baseline | DESIGN-SYSTEM-SPECIFICATION.md is a reconciled implementation baseline, not a verbatim transcript |
+| 1 | Project Charter v1.0 | Yes | 01-product/PROJECT-CHARTER.md | Reconciled baseline |
+| 2 | PRD v1.0 | Yes | 01-product/PRD-BASELINE.md | Reconciled baseline; required/optional form fields corrected |
+| 3 | Sitemap & User Flow v1.0 | Yes | 01-product/SITEMAP-AND-USER-FLOWS.md | Reconstructed route/flow baseline; original source received |
+| 4 | Technical Architecture v1.0 | Yes | 04-architecture/TECHNICAL-ARCHITECTURE.md and OTRAGH-STACK-VERIFICATION.md | Reconciled; host-dependent frontend/deployment decisions remain open |
+| 5 | Database Design v1.0 | Yes | 05-database/DATABASE-DESIGN.md | Reconciled logical model; migrations not approved |
+| 6 | API Contract v1.0 | Yes | 06-api/API-CONTRACT.md | Reconciled baseline; OpenAPI and implementation schemas remain to be completed |
+| 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled baseline; host/origin-specific controls remain open |
+| 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled baseline |
+| 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled baseline; final visual values depend on brand review |
 
-## 3. Wireframe transfer
+## 3. Wireframe register
 
 | Stage | Artifact | Status |
 |---|---|---|
-| 10.1 | Home page | Prepared and accepted for continuation in project conversation; repository file is a reconstructed textual specification |
-| 10.2 | Service Request Form | Prepared and accepted for continuation; repository file is a reconstructed textual specification |
-| 10.3 | Services Listing and Service Detail | Prepared and accepted for continuation; repository file is a reconstructed textual specification |
+| 10.1 | Home page | Prepared and accepted for continuation; textual specification retained |
+| 10.2 | Service Request Form | Prepared and accepted for continuation; requirements aligned to PRD |
+| 10.3 | Services Listing and Service Detail | Prepared and accepted for continuation |
 | 10.4 | Portfolio Listing and Portfolio Detail | Next design stage |
 
-These textual specifications are not Figma files or exported visual mockups.
+Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups.
 
 ## 4. Rules
 
-- Never label a reconstructed file as an original or verbatim copy.
-- The user-supplied source text is the source of truth for requirements, subject to recorded conflict resolution.
-- When a source-specific document is rewritten, retain source version, provenance, reconciliation status, and unresolved decisions.
-- Technical architecture, database, API, authentication, and security choices remain provisional where they depend on hosting or implementation evidence.
+- Never label a reconstructed/reconciled file as a verbatim original.
+- User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
+- Record provenance, version, status, and unresolved decisions in each material document.
+- Do not turn logical database design into migrations until the architecture, data retention, and API decisions are sufficiently settled.
+- Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
