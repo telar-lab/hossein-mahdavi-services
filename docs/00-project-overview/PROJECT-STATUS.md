@@ -115,9 +115,9 @@ No repository CI workflow, application build, application test run, Staging depl
 ## 12. Immediate next actions
 
 1. Review and merge General Settings specification in PR #27.
-3. Verify hosting and lock the implementation architecture before creating application code.
-4. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-5. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+2. Verify hosting and lock the implementation architecture before creating application code.
+3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
+4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
 
 ## 13. Release and truthfulness rules
 
