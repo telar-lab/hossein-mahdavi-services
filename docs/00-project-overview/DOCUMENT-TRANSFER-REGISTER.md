@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.2.0  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests merged; Services specification in PR #21  
+**Version:** 2.3.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services merged; Portfolio specification in PR #23  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -47,8 +47,8 @@ The repository is the canonical source for approved requirements, decisions, des
 | Admin Shared Shell | WIREFRAME-ADMIN-SHELL.md v1.0.0 | PR #17 | Merged |
 | Admin Dashboard | WIREFRAME-ADMIN-DASHBOARD.md v1.0.0 | PR #17 | Merged |
 | Requests list/detail/status workflow | WIREFRAME-ADMIN-REQUESTS.md v1.0.0 | PR #19 | Merged |
-| Services management | WIREFRAME-ADMIN-SERVICES.md v1.0.0 | PR #21 | Prepared; merge pending |
-| Portfolio management | Pending | Future issue | Not started |
+| Services management | WIREFRAME-ADMIN-SERVICES.md v1.0.0 | PR #21 | Merged |
+| Portfolio management | WIREFRAME-ADMIN-PORTFOLIO.md v1.0.0 | PR #23 | Prepared; merge pending |
 | Blog management | Pending | Future issue | Not started |
 | General Settings | Pending | Future issue | Not started |
 
