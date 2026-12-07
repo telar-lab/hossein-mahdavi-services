@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.6.0  
-**Status:** Active — Stages 10.4 and 10.5 merged; Stage 10.6 specification in PR #11  
+**Version:** 1.7.0  
+**Status:** Active — Stages 10.4–10.6 merged; Stage 10.7 specification in PR #13  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -75,9 +75,9 @@ No unconfirmed content may reach Production.
 | 10.3 | Services Listing and Detail | Existing structural/textual specification |
 | 10.4 | Portfolio Listing and Detail | Implementation-ready UX specification merged in PR #8 |
 | 10.5 | Blog Listing and Article Detail | Implementation-ready UX specification merged in PR #9 |
-| 10.6 | About | Implementation-ready UX specification prepared in PR #11; repository integration pending |
-| 10.7 | Contact | Next public-page design stage after 10.6 |
-| 10.8 | Shared public shell and global states | Not started |
+| 10.6 | About | Implementation-ready UX specification merged in PR #11 |
+| 10.7 | Contact | Implementation-ready UX specification prepared in PR #13; repository integration pending |
+| 10.8 | Shared public shell and global states | Next public-page design stage after 10.7 |
 
 Textual specifications are not Figma source files, deployed UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are recorded in the specifications.
 
@@ -103,11 +103,12 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 11. Immediate next actions
 
-1. Review and merge the Stage 10.6 About specification in PR #11.
-2. Continue Stage 10.7 Contact, then 10.8 shared shell, followed by admin design.
-3. Verify hosting and lock the implementation architecture before creating application code.
-4. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-5. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+1. Review and merge the Stage 10.7 Contact specification in PR #13.
+2. Complete Stage 10.8 shared public shell and global states.
+3. Complete admin UX design in the approved Phase 1 sequence.
+4. Verify hosting and lock the implementation architecture before creating application code.
+5. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
+6. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
 
 ## 12. Release and truthfulness rules
 
