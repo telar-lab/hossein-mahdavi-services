@@ -1,7 +1,7 @@
 # Wireframe Roadmap — Public Website
 
 **Project:** HM-SERVICE-001  
-**Status:** Stages 10.4–10.6 merged; Stage 10.7 Contact specification ready for review in PR #13  
+**Status:** Stages 10.4–10.7 merged; Stage 10.8 shared shell specification ready for review in PR #15  
 **Last reviewed:** 2026-12-07
 
 ## Stage status
@@ -12,50 +12,37 @@
 - 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification merged in PR #8.
 - 10.5 Blog Listing and Article Detail — implementation-ready specification merged in PR #9.
 - 10.6 About — implementation-ready specification merged in PR #11.
-- 10.7 Contact — implementation-ready specification prepared in PR #13; review/merge pending.
-- 10.8 Shared page shell and global states — next public-page design stage after 10.7.
+- 10.7 Contact — implementation-ready specification merged in PR #13.
+- 10.8 Shared public shell and global states — implementation-ready specification prepared in PR #15; review/merge pending.
 
 Text specifications are not Figma source files, final visual designs, implemented UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are documented for direct implementation.
 
-## 10.4 — Portfolio Listing and Portfolio Detail
+## 10.4–10.7 — Public page specifications
 
-Specification: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0, merged in PR #8.
+- 10.4 Portfolio: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0, merged in PR #8.
+- 10.5 Blog: `WIREFRAME-10-5-BLOG.md` v2.0.0, merged in PR #9.
+- 10.6 About: `WIREFRAME-10-6-ABOUT.md` v1.0.0, merged in PR #11.
+- 10.7 Contact: `WIREFRAME-10-7-CONTACT.md` v1.0.0, merged in PR #13.
 
-Defines routes, responsive listing/detail layouts, image grid/gallery, conditional filters, pagination, service relations, CTAs, page states, publication rules, content integrity, admin dependencies, SEO, API/security, accessibility, performance, and acceptance criteria.
-
-## 10.5 — Blog Listing and Article Detail
-
-Specification: `WIREFRAME-10-5-BLOG.md` v2.0.0, merged in PR #9.
-
-Defines public archive/article routes, admin dependencies, responsive cards and reading layout, categories, pagination, optional table of contents, related content, media, publication lifecycle, SEO, safe rich text, states, RTL/accessibility, security, API/data dependencies, and QA.
-
-## 10.6 — About
-
-Specification: `WIREFRAME-10-6-ABOUT.md` v1.0.0, merged in PR #11.
-
-Defines the About route, hero, factual business story, optional work approach, services/portfolio previews, verified credentials/team/service area, CTAs, responsive behavior, content readiness, page states, SEO, accessibility, RTL, admin/content dependencies, and QA.
-
-## 10.7 — Contact
-
-Specification: `WIREFRAME-10-7-CONTACT.md` v1.0.0, prepared in PR #13.
-
-Defines verified phone/WhatsApp/address/hours/service-area behavior, map privacy rules, formal service-request CTA, responsive layouts, states, SEO/local structured-data constraints, accessibility, RTL, privacy, settings/API dependencies, acceptance criteria, and QA.
-
-No contact details, address, opening hours, service areas, map pin, social profile, emergency availability, or response-time promise is fabricated.
+Each specification defines responsive layouts, page-specific content and interactions, conditional content rules, states, accessibility, SEO, data/API/security dependencies, acceptance criteria, and QA.
 
 ## 10.8 — Shared public shell and global states
 
-- Public header and navigation.
-- Accessible mobile menu.
-- Footer and breadcrumbs.
-- Global CTA patterns.
-- 404/not-found and general error behavior.
-- Global responsive spacing, typography, and accessibility.
-- Shared loading/error feedback patterns.
+Specification: `WIREFRAME-10-8-SHARED-SHELL.md` v1.0.0, prepared in PR #15.
+
+Defines:
+- Shared public header, desktop navigation, accessible mobile drawer, and approved logo/wordmark behavior.
+- Footer, breadcrumbs, page containers, spacing, CTA patterns, and component ownership.
+- Skip link, landmarks, RTL, keyboard/focus behavior, and reduced motion.
+- Global 404/not-found and safe 500/server-error pages.
+- Loading/error/empty-state ownership, privacy, SEO, and performance.
+- Cross-page integration matrix and QA.
+
+The admin panel shell is deliberately separate and belongs to the admin UX design sequence.
 
 ## Admin design sequence
 
-After public pages:
+After the public shell is integrated:
 1. Admin Login
 2. Admin Dashboard
 3. Request list, filters, details, status history
