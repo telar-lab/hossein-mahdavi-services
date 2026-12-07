@@ -1,7 +1,7 @@
 # Wireframe Roadmap — Public Website
 
 **Project:** HM-SERVICE-001  
-**Status:** Stage 10.4 specification completed; Stage 10.5 next after repository integration  
+**Status:** Stage 10.4 merged; Stage 10.5 specification ready for review in PR #9  
 **Last reviewed:** 2026-12-07
 
 ## Stage status
@@ -9,17 +9,17 @@
 - 10.1 Home — existing structural/textual specification; implementation readiness must still be checked against the current Design System.
 - 10.2 Service Request Form — existing structural/textual specification; implementation readiness must still be checked against PRD/API/security decisions.
 - 10.3 Services Listing and Detail — existing structural/textual specification; implementation readiness must still be checked against content/data decisions.
-- 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification completed in PR #8. Merge is the remaining repository integration gate.
-- 10.5 Blog Listing and Article Detail — work started prematurely on PR #4. Keep that PR Draft until 10.4 is merged and its changed status/register claims are reconciled.
-- 10.6 About — not started.
+- 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification merged in PR #8.
+- 10.5 Blog Listing and Article Detail — implementation-ready specification prepared in PR #9; review/merge pending. The old PR #4 is superseded and will be closed after PR #9 is verified.
+- 10.6 About — next public-page design stage after 10.5.
 - 10.7 Contact — not started.
 - 10.8 Shared page shell and global states — not started.
 
-Text specifications are not Figma source files, final visual designs, implemented UI, or proof of application implementation.
+Text specifications are not Figma source files, final visual designs, implemented UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are documented for direct implementation.
 
 ## 10.4 — Portfolio Listing and Portfolio Detail
 
-Specification: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0.
+Specification: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0, merged in PR #8.
 
 The specification defines:
 - `/portfolio` and `/portfolio/[slug]`.
@@ -28,16 +28,19 @@ The specification defines:
 - Loading, empty, error, not-found, and optional-content states.
 - Publication rules, content integrity, media permissions, admin dependencies, SEO, API/security, accessibility, performance, and testable acceptance criteria.
 
-No project facts, client names, dates, locations, brands, credentials, outcomes, or photographs are fabricated. Real client content and usage permissions remain prerequisites for publication.
+## 10.5 — Blog Listing and Article Detail
 
-## 10.5 — Blog Listing and Article Detail (next; integration blocked)
+Specification: `WIREFRAME-10-5-BLOG.md` v2.0.0, prepared in PR #9.
 
-Resume PR #4 only after PR #8 is merged:
-- Reconcile PR #4's project status, document register, and roadmap changes against the corrected Stage 10.4 state.
-- Confirm the stage order and review its existing blog specification.
-- Complete responsive page design, article reading layout, content/publishing rules, SEO, accessibility, and states.
-- Update project status and document register in the same PR.
-- Do not mark Stage 10.5 complete until review and repository integration are complete.
+The specification defines:
+- `/blog` and `/blog/[slug]`, plus admin route dependencies.
+- Responsive article archive, cards, categories, pagination, and long-form reading layout.
+- Optional table of contents, related content, service CTAs, and media behavior.
+- Draft/published visibility, content integrity, SEO, metadata, canonical, sitemap, slug redirects, and safe rich-text handling.
+- Loading, empty, category-empty, error, invalid-pagination, and not-found states.
+- RTL, accessibility, security, API/data dependencies, admin publishing behavior, acceptance criteria, and QA.
+
+No articles, authors, credentials, dates, images, ratings, or claims are fabricated.
 
 ## 10.6 — About
 
