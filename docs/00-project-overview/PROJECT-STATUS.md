@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 1.2.0  
-**Status:** Active baseline — document reconciliation complete; design continuation in progress  
+**Version:** 1.3.0  
+**Status:** Active baseline — document reconciliation complete; textual wireframe stages 10.1–10.5 prepared  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -70,12 +70,16 @@ No unconfirmed content may reach Production.
 
 ## 9. Design progress
 
+The following stages have textual structural wireframe specifications prepared for review and visual-design progression:
 - 10.1 Home — prepared.
 - 10.2 Service Request Form — prepared and aligned with PRD.
 - 10.3 Services Listing and Detail — prepared.
-- 10.4 Portfolio Listing and Detail — specification prepared; ready for review/visual design.
+- 10.4 Portfolio Listing and Detail — textual structural specification completed; visual design/Figma remains a separate deliverable.
+- 10.5 Blog Listing and Article Detail — specification prepared in `docs/02-ux/WIREFRAME-10-5-BLOG.md`; visual design/Figma remains a separate deliverable.
 
-Next design stage: 10.5 Blog Listing and Article Detail.
+These textual wireframes are not Figma files or approved high-fidelity visual mockups. Do not treat visual design as completed until its actual deliverable is created and reviewed.
+
+Next design stage: 10.6 About page.
 
 ## 10. Engineering and release rules
 
