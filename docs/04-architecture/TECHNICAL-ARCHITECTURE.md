@@ -1,0 +1,85 @@
+# Technical Architecture — HM-SERVICE-001
+
+**Version:** 1.0.0 — reconciled baseline  
+**Status:** Preferred backend direction; frontend/deployment decision pending host verification.
+
+## 1. Architecture goals
+
+- Crawlable public HTML and reliable technical SEO.
+- Secure service-request intake and protected admin operations.
+- Maintainable modular structure without premature microservices.
+- Low operational complexity and compatibility with the actual hosting plan.
+- Reuse proven backend patterns from Otragh where appropriate, without blindly copying its SPA or business schema.
+
+## 2. Architectural shape
+
+Preferred direction: a modular monolith backend exposing versioned REST APIs, with a public frontend and admin UI separated by clear route/layout boundaries. Public content and private admin/request data must have different caching and authorization rules.
+
+Do not introduce microservices in Phase 1.
+
+## 3. Backend direction
+
+Preferred backend: Laravel 13, PHP 8.3+ (target PHP 8.4 where host supports it), Eloquent, MySQL 8-compatible database, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication.
+
+This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
+
+Suggested modules:
+- Auth and Admin Users
+- Services and Service Categories
+- Service Requests, Attachments, and Status History
+- Portfolio and Portfolio Images
+- Articles and Article Categories
+- Media
+- Business Settings
+- Redirects and SEO metadata
+- Shared validation, API response, logging, and audit support
+
+## 4. Frontend and rendering
+
+The public site must expose meaningful crawlable HTML. Client-only SPA rendering is not an acceptable default.
+
+Next.js with App Router and TypeScript is a candidate:
+- Public pages: static generation/revalidation or server rendering according to content freshness.
+- Request form: server-rendered page with interactive client behavior as needed.
+- Admin: dynamic, authenticated, uncached private routes.
+
+However, Next.js runtime support on the target cPanel plan is unverified. If unsupported, evaluate a Laravel-rendered public frontend or another SEO-capable architecture. A static SPA fallback is acceptable only if it demonstrably meets the agreed SEO requirements; do not assume it does.
+
+## 5. API and authentication integration
+
+Use REST JSON and a versioned API. If frontend and API are on separate subdomains, explicitly design:
+- Sanctum stateful domains
+- Session cookie domain, Secure, HttpOnly, SameSite
+- CORS allowlist with credentials
+- CSRF cookie and mutation flow
+- Local development origins vs staging/production origins
+
+Never put privileged bearer/session tokens in localStorage. Backend authorization is mandatory even when frontend routes are protected.
+
+## 6. Data and storage
+
+Preferred relational database direction: MySQL 8-compatible, subject to host version verification. Use migrations, foreign keys, explicit indexes, and transaction boundaries.
+
+Store media files outside database blobs. Public content media may be served publicly after approval; customer request attachments remain private and authorization-checked.
+
+## 7. Environments and delivery
+
+Environments: Local, Staging, Production. Use environment-specific configuration and secrets. Never commit credentials or real customer data.
+
+Workflow: Issue → branch → documentation/implementation → tests → PR → CI → Staging → acceptance → explicit Production approval → deployment → smoke checks and monitoring.
+
+## 8. Hosting verification gates
+
+Before finalizing deployment architecture, verify:
+- PHP and Composer versions
+- MySQL/MariaDB version and availability
+- Node.js version and persistent process support, if Next.js is considered
+- SSH and Git support
+- Cron and queue support
+- Storage permissions and capacity
+- Rewrite rules, SSL, headers, and subdomain configuration
+- CPU/RAM/process limits and backup/restore facilities
+
+## 9. Decision status
+
+Laravel + Sanctum + MySQL is the preferred backend direction based on actual Otragh repository files. Frontend rendering and target deployment remain open until host verification. See OTRAGH-STACK-VERIFICATION.md.
