@@ -114,8 +114,8 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 12. Immediate next actions
 
-1. Complete hosting verification and approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
-2. Verify hosting and lock the implementation architecture before creating application code.
+1. Obtain the exact hosting provider/plan details and complete the hosting verification checklist.
+2. Approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
 3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
 4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
 
