@@ -9,7 +9,7 @@
 - 10.1 Home — existing structural/textual specification; implementation readiness must still be checked against the current Design System.
 - 10.2 Service Request Form — existing structural/textual specification; implementation readiness must still be checked against PRD/API/security decisions.
 - 10.3 Services Listing and Detail — existing structural/textual specification; implementation readiness must still be checked against content/data decisions.
-- 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification completed in PR #7. Merge is the remaining repository integration gate.
+- 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification completed in PR #8. Merge is the remaining repository integration gate.
 - 10.5 Blog Listing and Article Detail — work started prematurely on PR #4. Keep that PR Draft until 10.4 is merged and its changed status/register claims are reconciled.
 - 10.6 About — not started.
 - 10.7 Contact — not started.
@@ -32,7 +32,7 @@ No project facts, client names, dates, locations, brands, credentials, outcomes,
 
 ## 10.5 — Blog Listing and Article Detail (next; integration blocked)
 
-Resume PR #4 only after PR #7 is merged:
+Resume PR #4 only after PR #8 is merged:
 - Reconcile PR #4's project status, document register, and roadmap changes against the corrected Stage 10.4 state.
 - Confirm the stage order and review its existing blog specification.
 - Complete responsive page design, article reading layout, content/publishing rules, SEO, accessibility, and states.
