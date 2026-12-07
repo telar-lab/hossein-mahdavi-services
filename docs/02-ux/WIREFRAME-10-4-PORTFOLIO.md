@@ -3,10 +3,10 @@
 **Project:** HM-SERVICE-001  
 **Stage:** 10.4  
 **Version:** 1.0.0  
-**Status:** Design specification for review and visual design  
+**Status:** Textual structural wireframe specification completed; visual design/Figma is a separate, pending deliverable  
 **Dependencies:** Project Charter, PRD, Sitemap, UI/UX Specification, Design System, Wireframes 10.1–10.3.
 
-> This is a structural wireframe specification, not a Figma file or final visual mockup. All portfolio content and images must be real and approved by the client.
+> This stage's textual structural wireframe specification is complete. It is not a Figma file or final visual mockup; visual design remains a separate deliverable. All portfolio content and images must be real and approved by the client.
 
 ## 1. Page goals
 
