@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.0  
-**Status:** Reconciled baseline documents created; wireframe 10.4 prepared  
+**Version:** 1.4.0  
+**Status:** Reconciled baseline documents created; textual wireframe specifications 10.1–10.5 prepared  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -32,10 +32,11 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10.1 | Home page | Prepared and accepted for continuation; textual specification |
 | 10.2 | Service Request Form | Prepared and accepted for continuation; requirements aligned to PRD |
 | 10.3 | Services Listing and Service Detail | Prepared and accepted for continuation |
-| 10.4 | Portfolio Listing and Portfolio Detail | Prepared; ready for review and visual design |
-| 10.5 | Blog Listing and Article Detail | Next design stage |
+| 10.4 | Portfolio Listing and Portfolio Detail | Textual structural wireframe specification completed; visual design/Figma is a separate pending deliverable |
+| 10.5 | Blog Listing and Article Detail | Textual wireframe specification prepared in WIREFRAME-10-5-BLOG.md; visual design/Figma is a separate pending deliverable |
+| 10.6 | About page | Next design stage |
 
-Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups.
+Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. A stage may be marked complete at the textual specification level while its separate visual-design/Figma deliverable remains pending.
 
 ## 4. Rules
 
