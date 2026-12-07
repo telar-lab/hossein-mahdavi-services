@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.4.0  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services and Portfolio merged; Blog specification in PR #25  
+**Version:** 2.5.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, and Blog merged; General Settings specification in PR #27  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -49,8 +49,8 @@ The repository is the canonical source for approved requirements, decisions, des
 | Requests list/detail/status workflow | WIREFRAME-ADMIN-REQUESTS.md v1.0.0 | PR #19 | Merged |
 | Services management | WIREFRAME-ADMIN-SERVICES.md v1.0.0 | PR #21 | Merged |
 | Portfolio management | WIREFRAME-ADMIN-PORTFOLIO.md v1.0.0 | PR #23 | Merged |
-| Blog management | WIREFRAME-ADMIN-BLOG.md v1.0.0 | PR #25 | Prepared; merge pending |
-| General Settings | Pending | Future issue | Not started |
+| Blog management | WIREFRAME-ADMIN-BLOG.md v1.0.0 | PR #25 | Merged |
+| General Settings | WIREFRAME-ADMIN-SETTINGS.md v1.0.0 | PR #27 | Prepared; merge pending |
 
 Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
