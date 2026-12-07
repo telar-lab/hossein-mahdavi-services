@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 1.4.0  
-**Status:** Active — requirements baseline reconciled; Stage 10.4 design specification completed in PR #7  
+**Status:** Active — requirements baseline reconciled; Stage 10.4 design specification completed in PR #8  
 **Last reviewed:** 2026-12-07  
 **Project:** Hussein Mahdavi Services Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,8 +73,8 @@ No unconfirmed content may reach Production.
 | 10.1 | Home | Existing structural/textual specification; prior acceptance is recorded in project history |
 | 10.2 | Service Request Form | Existing structural/textual specification aligned with PRD |
 | 10.3 | Services Listing and Detail | Existing structural/textual specification |
-| 10.4 | Portfolio Listing and Detail | Implementation-ready UX specification completed in PR #7; repository integration pending PR merge |
-| 10.5 | Blog Listing and Article Detail | Draft work exists in PR #4; remains Draft and blocked until PR #7 is merged and stage sequence is reconciled |
+| 10.4 | Portfolio Listing and Detail | Implementation-ready UX specification completed in PR #8; repository integration pending PR merge |
+| 10.5 | Blog Listing and Article Detail | Draft work exists in PR #4; remains Draft and blocked until PR #8 is merged and stage sequence is reconciled |
 | 10.6 | About | Not started |
 | 10.7 | Contact | Not started |
 | 10.8 | Shared public shell and global states | Not started |
@@ -103,7 +103,7 @@ No repository CI workflow, application build, application test run, Staging depl
 
 ## 11. Immediate next actions
 
-1. Merge the reviewed Stage 10.4 specification in PR #7.
+1. Merge the reviewed Stage 10.4 specification in PR #8.
 2. Reconcile and complete Stage 10.5 Blog Listing and Article Detail from the Draft PR #4 only after 10.4 is integrated.
 3. Continue 10.6, 10.7, 10.8, then admin design.
 4. Verify hosting and lock the implementation architecture before creating application code.
