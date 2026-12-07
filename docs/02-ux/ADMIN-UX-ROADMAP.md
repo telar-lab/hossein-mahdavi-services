@@ -1,8 +1,8 @@
 # Admin UX Roadmap — HM-SERVICE-001
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.1.0  
-**Status:** Login/Shell/Dashboard merged; Requests workflow specified in PR #19  
+**Version:** 1.2.0  
+**Status:** Login/Shell/Dashboard/Requests merged; Services management specified in PR #21  
 **Phase:** Phase 1
 
 ## 1. Purpose and scope
@@ -17,12 +17,12 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 |---|---|---|
 | /admin/login | Secure administrator sign-in | Merged in PR #17 |
 | /admin | Dashboard | Merged in PR #17 |
-| /admin/requests | Request list, search, filters, sorting, pagination | Specified in PR #19 |
-| /admin/requests/[id] | Request details, attachments, status, history | Specified in PR #19 |
-| /admin/services | Service list and management | Next admin design stage |
-| /admin/services/new | Create service | Planned |
-| /admin/services/[id]/edit | Edit service | Planned |
-| /admin/portfolio | Portfolio management | Planned |
+| /admin/requests | Request list, search, filters, sorting, pagination | Merged in PR #19 |
+| /admin/requests/[id] | Request details, attachments, status, history | Merged in PR #19 |
+| /admin/services | Service list and management | Specified in PR #21 |
+| /admin/services/new | Create service | Specified in PR #21 |
+| /admin/services/[id]/edit | Edit service | Specified in PR #21 |
+| /admin/portfolio | Portfolio management | Next admin design stage |
 | /admin/portfolio/new | Create portfolio project | Planned |
 | /admin/portfolio/[id]/edit | Edit portfolio project | Planned |
 | /admin/blog | Article management | Planned |
@@ -45,8 +45,8 @@ Specification: WIREFRAME-ADMIN-SHELL.md, merged in PR #17.
 ## 4. Admin design sequence
 
 1. Admin Login + shared Admin Shell + Dashboard — merged in PR #17.
-2. Requests list, filters, sorting, details, attachment access, status updates, and status history — specified in PR #19; merge pending.
-3. Services management (list, create/edit, draft/publish, active/inactive).
+2. Requests list, filters, sorting, details, attachment access, status updates, and status history — merged in PR #19.
+3. Services management (list, create/edit, draft/publish, active/inactive) — specified in PR #21; merge pending.
 4. Portfolio management (list, create/edit, images/gallery, service relation, publication lifecycle).
 5. Blog management (list, create/edit, category/media, draft/publish).
 6. General Settings (business identity/contact, service areas, hours, logo/media, social links).
