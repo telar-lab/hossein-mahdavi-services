@@ -1,8 +1,8 @@
 # Admin UX Roadmap — HM-SERVICE-001
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
-**Status:** Admin UX active — Login, shared shell, and Dashboard specification  
+**Version:** 1.1.0  
+**Status:** Login/Shell/Dashboard merged; Requests workflow specified in PR #19  
 **Phase:** Phase 1
 
 ## 1. Purpose and scope
@@ -15,11 +15,11 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 
 | Route | Purpose | Status |
 |---|---|---|
-| /admin/login | Secure administrator sign-in | Specified in WIREFRAME-ADMIN-LOGIN.md |
-| /admin | Dashboard | Specified in WIREFRAME-ADMIN-DASHBOARD.md |
-| /admin/requests | Request list, search, filters, sorting, pagination | Next admin design stage |
-| /admin/requests/[id] | Request details, attachments, status, history | Next admin design stage |
-| /admin/services | Service list and management | Planned |
+| /admin/login | Secure administrator sign-in | Merged in PR #17 |
+| /admin | Dashboard | Merged in PR #17 |
+| /admin/requests | Request list, search, filters, sorting, pagination | Specified in PR #19 |
+| /admin/requests/[id] | Request details, attachments, status, history | Specified in PR #19 |
+| /admin/services | Service list and management | Next admin design stage |
 | /admin/services/new | Create service | Planned |
 | /admin/services/[id]/edit | Edit service | Planned |
 | /admin/portfolio | Portfolio management | Planned |
@@ -32,7 +32,7 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 
 ## 3. Shared admin shell
 
-Specification: WIREFRAME-ADMIN-SHELL.md.
+Specification: WIREFRAME-ADMIN-SHELL.md, merged in PR #17.
 
 - Desktop RTL sidebar on the right.
 - Topbar with page context, administrator account menu, and logout.
@@ -44,8 +44,8 @@ Specification: WIREFRAME-ADMIN-SHELL.md.
 
 ## 4. Admin design sequence
 
-1. Admin Login + shared Admin Shell + Dashboard — current package.
-2. Requests list, filters, sorting, details, attachment access, status updates, and status history.
+1. Admin Login + shared Admin Shell + Dashboard — merged in PR #17.
+2. Requests list, filters, sorting, details, attachment access, status updates, and status history — specified in PR #19; merge pending.
 3. Services management (list, create/edit, draft/publish, active/inactive).
 4. Portfolio management (list, create/edit, images/gallery, service relation, publication lifecycle).
 5. Blog management (list, create/edit, category/media, draft/publish).
