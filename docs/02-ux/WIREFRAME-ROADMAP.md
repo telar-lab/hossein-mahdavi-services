@@ -1,7 +1,7 @@
 # Project UX Roadmap — HM-SERVICE-001
 
 **Project:** HM-SERVICE-001  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests merged; Services specification in PR #21  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services merged; Portfolio specification in PR #23  
 **Last reviewed:** 2026-12-07
 
 ## 1. Public website design
@@ -23,13 +23,15 @@
 - Login, shared Admin Shell, and Dashboard — PR #17.
 - Requests list/detail/status workflow — PR #19.
 
-### Current — PR #21
+### Completed — PR #21
 - WIREFRAME-ADMIN-SERVICES.md: services list/create/edit, publication and activation lifecycle, categories, slugs, media, SEO, and historical relations.
 
+### Current — PR #23
+- WIREFRAME-ADMIN-PORTFOLIO.md: project list/create/edit, publication, service relations, featured image, gallery, SEO, and retention.
+
 ### Subsequent sequence
-1. Portfolio management.
-2. Blog management.
-3. General Settings.
+1. Blog management.
+2. General Settings.
 
 Phase 1 has one administrator account only. No public registration, customer accounts, technician accounts, multi-user role matrix, or full CRM.
 
