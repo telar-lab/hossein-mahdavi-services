@@ -1,7 +1,7 @@
 # Wireframe Roadmap — Public Website
 
 **Project:** HM-SERVICE-001  
-**Status:** Stage 10.4 merged; Stage 10.5 specification ready for review in PR #9  
+**Status:** Stages 10.4 and 10.5 merged; Stage 10.6 About specification ready for review in PR #11  
 **Last reviewed:** 2026-12-07
 
 ## Stage status
@@ -10,9 +10,9 @@
 - 10.2 Service Request Form — existing structural/textual specification; implementation readiness must still be checked against PRD/API/security decisions.
 - 10.3 Services Listing and Detail — existing structural/textual specification; implementation readiness must still be checked against content/data decisions.
 - 10.4 Portfolio Listing and Portfolio Detail — implementation-ready specification merged in PR #8.
-- 10.5 Blog Listing and Article Detail — implementation-ready specification prepared in PR #9; review/merge pending. The old PR #4 is superseded and will be closed after PR #9 is verified.
-- 10.6 About — next public-page design stage after 10.5.
-- 10.7 Contact — not started.
+- 10.5 Blog Listing and Article Detail — implementation-ready specification merged in PR #9.
+- 10.6 About — implementation-ready specification prepared in PR #11; review/merge pending.
+- 10.7 Contact — next public-page design stage after 10.6.
 - 10.8 Shared page shell and global states — not started.
 
 Text specifications are not Figma source files, final visual designs, implemented UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are documented for direct implementation.
@@ -21,34 +21,21 @@ Text specifications are not Figma source files, final visual designs, implemente
 
 Specification: `WIREFRAME-10-4-PORTFOLIO.md` v2.0.0, merged in PR #8.
 
-The specification defines:
-- `/portfolio` and `/portfolio/[slug]`.
-- Desktop, tablet, mobile, and wide responsive behavior.
-- Image-led card grid, conditional filters, pagination, detail hierarchy, gallery, related service, and CTAs.
-- Loading, empty, error, not-found, and optional-content states.
-- Publication rules, content integrity, media permissions, admin dependencies, SEO, API/security, accessibility, performance, and testable acceptance criteria.
+Defines routes, responsive listing/detail layouts, image grid/gallery, conditional filters, pagination, service relations, CTAs, page states, publication rules, content integrity, admin dependencies, SEO, API/security, accessibility, performance, and acceptance criteria.
 
 ## 10.5 — Blog Listing and Article Detail
 
-Specification: `WIREFRAME-10-5-BLOG.md` v2.0.0, prepared in PR #9.
+Specification: `WIREFRAME-10-5-BLOG.md` v2.0.0, merged in PR #9.
 
-The specification defines:
-- `/blog` and `/blog/[slug]`, plus admin route dependencies.
-- Responsive article archive, cards, categories, pagination, and long-form reading layout.
-- Optional table of contents, related content, service CTAs, and media behavior.
-- Draft/published visibility, content integrity, SEO, metadata, canonical, sitemap, slug redirects, and safe rich-text handling.
-- Loading, empty, category-empty, error, invalid-pagination, and not-found states.
-- RTL, accessibility, security, API/data dependencies, admin publishing behavior, acceptance criteria, and QA.
-
-No articles, authors, credentials, dates, images, ratings, or claims are fabricated.
+Defines public archive/article routes, admin dependencies, responsive cards and reading layout, categories, pagination, optional table of contents, related content, media, publication lifecycle, SEO, safe rich text, states, RTL/accessibility, security, API/data dependencies, and QA.
 
 ## 10.6 — About
 
-- Business introduction and history.
-- Skills/credentials only when client-verified.
-- Real team/work imagery only with permission.
-- CTA and contact behavior.
-- Omit optional sections when information is unavailable.
+Specification: `WIREFRAME-10-6-ABOUT.md` v1.0.0, prepared in PR #11.
+
+Defines the About route, hero, factual business story, optional work approach, services/portfolio previews, verified credentials/team/service area, CTAs, responsive behavior, content readiness, page states, SEO, accessibility, RTL, admin/content dependencies, and QA.
+
+No company history, years of experience, credentials, team members, brands, customer logos, metrics, service coverage, or imagery are fabricated.
 
 ## 10.7 — Contact
 
