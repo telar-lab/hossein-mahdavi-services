@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.5.0  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, and Blog merged; General Settings specification in PR #27  
+**Version:** 2.6.0  
+**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, Blog, and General Settings merged; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-07
 
 ## 1. Purpose and provenance
@@ -50,15 +50,22 @@ The repository is the canonical source for approved requirements, decisions, des
 | Services management | WIREFRAME-ADMIN-SERVICES.md v1.0.0 | PR #21 | Merged |
 | Portfolio management | WIREFRAME-ADMIN-PORTFOLIO.md v1.0.0 | PR #23 | Merged |
 | Blog management | WIREFRAME-ADMIN-BLOG.md v1.0.0 | PR #25 | Merged |
-| General Settings | WIREFRAME-ADMIN-SETTINGS.md v1.0.0 | PR #27 | Prepared; merge pending |
+| General Settings | WIREFRAME-ADMIN-SETTINGS.md v1.0.0 | PR #27 | Merged |
 
 Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
-## 5. Repository implementation evidence
+## 5. Architecture and implementation readiness
+
+| Artifact | Repository evidence | Status |
+|---|---|---|
+| Engineering Delivery Baseline | docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md | Merged baseline |
+| Implementation Readiness and Hosting Gates | docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md | Prepared in PR #29; merge pending |
+
+## 6. Repository implementation evidence
 
 At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
 
-## 6. Rules
+## 7. Rules
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
