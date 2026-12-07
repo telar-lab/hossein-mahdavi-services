@@ -1,8 +1,8 @@
 # Admin UX Roadmap — HM-SERVICE-001
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.0  
-**Status:** Login/Shell/Dashboard/Requests/Services merged; Portfolio management specified in PR #23  
+**Version:** 1.4.0  
+**Status:** Login/Shell/Dashboard/Requests/Services/Portfolio merged; Blog management specified in PR #25  
 **Phase:** Phase 1
 
 ## 1. Purpose and scope
@@ -24,10 +24,10 @@ Admin UX prioritizes safe access to service requests and simple content manageme
 | /admin/services/[id]/edit | Edit service | Merged in PR #21 |
 | /admin/portfolio | Portfolio management | Specified in PR #23 |
 | /admin/portfolio/new | Create portfolio project | Specified in PR #23 |
-| /admin/portfolio/[id]/edit | Edit portfolio project | Specified in PR #23 |
-| /admin/blog | Article management | Planned |
-| /admin/blog/new | Create article | Planned |
-| /admin/blog/[id]/edit | Edit article | Planned |
+| /admin/portfolio/[id]/edit | Edit portfolio project | Merged in PR #23 |
+| /admin/blog | Article management | Specified in PR #25 |
+| /admin/blog/new | Create article | Specified in PR #25 |
+| /admin/blog/[id]/edit | Edit article | Specified in PR #25 |
 | /admin/settings | General business settings | Planned |
 
 ## 3. Shared admin shell
@@ -47,8 +47,8 @@ Specification: WIREFRAME-ADMIN-SHELL.md, merged in PR #17.
 1. Admin Login + shared Admin Shell + Dashboard — merged in PR #17.
 2. Requests list, filters, sorting, details, attachment access, status updates, and status history — merged in PR #19.
 3. Services management (list, create/edit, draft/publish, active/inactive) — merged in PR #21.
-4. Portfolio management (list, create/edit, images/gallery, service relation, publication lifecycle) — specified in PR #23; merge pending.
-5. Blog management (list, create/edit, category/media, draft/publish).
+4. Portfolio management (list, create/edit, images/gallery, service relation, publication lifecycle) — merged in PR #23.
+5. Blog management (list, create/edit, category/media, draft/publish) — specified in PR #25; merge pending.
 6. General Settings (business identity/contact, service areas, hours, logo/media, social links).
 
 ## 5. Core interaction and security rules
