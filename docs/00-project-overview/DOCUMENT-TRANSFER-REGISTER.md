@@ -23,7 +23,8 @@ The repository is the canonical source for approved requirements, decisions, des
 | 6 | API Contract v1.0 | Yes | 06-api/API-CONTRACT.md | Reconciled; OpenAPI and implementation schemas pending |
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
-| 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |\n| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
+| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
 
 ## 3. Public wireframe register
 
@@ -65,7 +66,9 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
 
-## 7. Rules\n\n- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
+## 7. Rules
+
+- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
