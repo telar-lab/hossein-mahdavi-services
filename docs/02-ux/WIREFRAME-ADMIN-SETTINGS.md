@@ -324,3 +324,25 @@ Privacy:
 | Default SEO description | Pending client | Approve factual copy |
 | Default OG image | Optional | Use only approved brand asset |
 | Settings audit history | Open | Define whether public visibility changes require immutable audit |
+
+
+## 20. Initial Dama Gostar settings values — received, approval pending
+
+Source: `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
+
+| Setting | Received value | Publication state |
+|---|---|---|
+| Public business/display name | دما گستر | Pending exact spelling confirmation |
+| Tagline | مهندسی دمای مطلوب، آسایش پایدار | Pending approval |
+| About description | Edited draft in DAMA-GOSTAR-CONTENT-BASELINE.md | Pending owner approval |
+| Service areas | ساری، قائم‌شهر، نکا، بهشهر، بابل، جویبار، مناطق نزدیک به ساری | Pending confirmation of exact coverage |
+| Opening hours | Raw: ۸ تا ۸; provisional ۰۸:۰۰–۲۰:۰۰ | Do not publish until hours and days confirmed |
+| Logo | Reported as supplied by client | Asset file not yet available in repository; inspect before use |
+| Work/banner image | Reported as supplied by client | Asset file not yet available in repository; inspect before use |
+
+Do not treat the brand as a registered legal entity without evidence. The internal project ID/repository name remains unchanged.
+
+### Do not populate from assumptions
+Phone, WhatsApp, email, public address, operating days, social profiles, exact nearby-area boundaries, public map location, logo colors, or asset metadata are still missing. Leave these fields empty/disabled until verified. The exact public address remains private by default.
+
+The General Settings UI may show received values in an internal draft/preview state, but must not publish them until the relevant approval is recorded. Do not render placeholder logo/banner art as a real brand asset.
