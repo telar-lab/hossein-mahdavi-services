@@ -147,3 +147,14 @@ Full CRM, customer account, technician dispatch, work orders, appointment schedu
 ## 14. Open decisions
 
 Final brand/logo/palette; verified service catalogue and content; phone/WhatsApp/areas/hours/address; images and permissions; domain and target host; exact PHP/DB/Node support; frontend rendering architecture; Sanctum cookie/CSRF/CORS configuration; preferred-contact-time representation; request retention/deletion; and final file upload limits.
+
+
+## 15. Initial client brand/content update — 2026-12-08
+
+The initial client-supplied brand/content details are recorded in `DAMA-GOSTAR-CONTENT-BASELINE.md`. The current provisional display name is «دما گستر» with the tagline «مهندسی دمای مطلوب، آسایش پایدار». The supplied About copy covers building mechanical installations, HVAC, cooling/heating equipment, installation/commissioning, servicing, troubleshooting, and repairs.
+
+Client-supplied service coverage: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. The raw working-hours statement is «۸ تا ۸»; 08:00–20:00 is only a provisional interpretation pending confirmation of time range and operating days.
+
+A logo image and a work/banner image are reported to exist, but their actual files are not yet available in the repository/project attachments. Phone, WhatsApp, email, exact public address, social links, and operating days remain unknown.
+
+All supplied information remains pending final client approval. Do not publish unverified data or infer credentials, years of experience, legal registration, warranties, or guaranteed results.

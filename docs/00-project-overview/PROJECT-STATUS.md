@@ -1,21 +1,25 @@
 # Project Status and Baseline
 
-**Version:** 2.5.0  
-**Status:** Public UX stages 10.4–10.8 and Admin Login/Shell/Dashboard/Requests and Services, Portfolio, Blog, and General Settings merged; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-07  
-**Project:** Hussein Mahdavi Services Platform  
+**Version:** 2.6.0  
+**Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
+**Last reviewed:** 2026-12-08  
+**Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
 
 ## 1. Purpose
 
-Build a Persian, RTL, responsive website for Hossein Mahdavi's technical-services business, with a basic admin panel for service-request intake and public content management.
+Build a Persian, RTL, responsive website for the Dama Gostar service brand, with a basic admin panel for service-request intake and public content management.
 
 ## 2. Client and business context
 
-Client: Hossein Mahdavi, Sari, Iran.
+Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Initial reported services include installation, servicing, and repair of heating packages/boilers, air conditioners, heating systems, plumbing, and building installations. The final public service list, equipment/brands, geographic coverage, hours, address, contact details, and portfolio must be confirmed by the client.
+Provisional public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged. Brand spelling and public copy are pending approval.
+
+Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
+
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Raw working-hours statement: «۸ تا ۸» (provisionally interpreted as 08:00–20:00 only; days and meaning require confirmation). Logo and work/banner images are reported to exist but are not yet available as repository assets. Phone, WhatsApp, email, public address, operating days, social links, asset rights, and final copy approval remain pending.
 
 Target audiences: household and commercial customers.
 
@@ -62,7 +66,7 @@ Open gates:
 
 ## 7. Client information pending
 
-Approved business/display name and logo; real introduction/history; final services and descriptions; brands/equipment/credentials; confirmed service areas; phone/WhatsApp/hours/address; real portfolio photographs and publication permissions; prices only if desired; domain/hosting details; final copy and image approval.
+Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and working days/hours; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 

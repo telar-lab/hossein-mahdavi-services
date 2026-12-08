@@ -352,3 +352,36 @@ Use shared tokens and components; no page-specific palette or one-off interactio
 | Contact settings source | General Settings candidate | Reconcile with Database Design/API Contract |
 
 **Next stage:** 10.8 — Shared public shell and global states.
+
+
+## 18. Initial Dama Gostar contact and coverage information — approval pending
+
+The client has supplied the following information, recorded with provenance in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
+
+### Service coverage received
+- ساری
+- قائم‌شهر
+- نکا
+- بهشهر
+- بابل
+- جویبار
+- مناطق نزدیک به ساری
+
+These are pending confirmation for public display. Do not infer a radius, every neighborhood, travel time, or map boundary. A text list is sufficient; do not create a map pin from city names.
+
+### Working hours received
+Raw wording: «از ۸ تا ۸».
+
+Provisional interpretation: ۰۸:۰۰ تا ۲۰:۰۰ in Asia/Tehran. This is not approved for public display until the owner confirms:
+- That ۸ تا ۸ means 08:00–20:00.
+- Which days of the week are covered.
+- Whether hours are continuous or split.
+- Whether these are office hours, phone-response hours, or field-service availability.
+- Holiday or seasonal exceptions.
+
+Do not display «اکنون باز است»، شبانه‌روزی، خدمات اضطراری, or guaranteed response times.
+
+### Still missing
+No phone, WhatsApp number, email, exact public address, or official social profile has been supplied in this content update. Omit those fields until verified. Keep the public-address privacy control disabled by default.
+
+The supplied brand name is «دما گستر» and the tagline is «مهندسی دمای مطلوب، آسایش پایدار»; both remain pending final spelling/content approval. The logo and banner images are reported by the client but have not yet been attached to this repository and must not be treated as available assets.

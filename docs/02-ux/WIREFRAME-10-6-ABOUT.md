@@ -350,3 +350,33 @@ Use shared semantic tokens and existing components. Do not create a separate Abo
 | Hero/supporting photography | Pending client | Obtain real approved images and rights |
 
 **Next stage:** 10.7 — Contact page.
+
+
+## 18. Initial Dama Gostar client content — received, approval pending
+
+The client supplied the trading/display name «دما گستر», an About text, and the tagline «مهندسی دمای مطلوب، آسایش پایدار». The source and approval state are recorded in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
+
+### Proposed About page copy
+
+**درباره دما گستر**
+
+دما گستر با تکیه بر دانش فنی، تجربه عملی و رویکردی تخصصی در حوزه تأسیسات ساختمانی و سیستم‌های تهویه مطبوع فعالیت می‌کند. هدف این مجموعه، ارائه خدمات مهندسی، اجرایی و تخصصی در زمینه سیستم‌های سرمایشی و گرمایشی است.
+
+حوزه فعالیت دما گستر شامل اجرای سیستم‌های تأسیسات مکانیکی، نصب و راه‌اندازی تجهیزات سرمایشی و گرمایشی، سرویس و نگهداری، عیب‌یابی و تعمیرات تخصصی انواع سیستم‌های تهویه مطبوع، کولرهای گازی، پکیج‌های گرمایشی و تجهیزات مرتبط است.
+
+در دما گستر، کیفیت اجرا، دقت فنی، انتخاب راهکار مناسب و جلب رضایت مشتری از اصول اصلی فعالیت به شمار می‌روند.
+
+نگاه دما گستر فراتر از ارائه خدمات فنی است؛ این مجموعه در پی ایجاد آسایش، افزایش بهره‌وری انرژی و ارائه راهکارهای اصولی و ماندگار در صنعت تأسیسات است.
+
+**مهندسی دمای مطلوب، آسایش پایدار.**
+
+Editorial changes are limited to Persian orthography, spacing, punctuation, and readability. No new factual claim is added. The wording is received but not yet approved for Production.
+
+### Brand image usage
+The client reports that a logo image and a work/banner image exist. Their image files are not yet present in the repository or current project attachment set, so neither is approved or available for implementation. Once received, inspect dimensions, clarity, rights, crop, and mobile/desktop suitability. Do not substitute stock imagery or fabricated project photography.
+
+### Content display rules
+- Use «دما گستر» as the provisional display name in design/content drafts only.
+- Keep optional history, team, credentials, certifications, authorized brands, testimonials, project counts, and experience years hidden unless separately verified.
+- Show the client-supplied service coverage only after approval and only as text; do not infer a map or coverage radius.
+- Confirm the final spelling and copy before Production.
