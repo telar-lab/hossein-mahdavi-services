@@ -58,7 +58,7 @@ No stage may be silently skipped. A work item is not Done because code was writt
 - Keep PRs small enough to review; split unrelated concerns.
 - Review changed files, dependency changes, migrations, permissions, error handling, accessibility, and documentation.
 - Never merge with unexplained failing or missing required checks.
-- Enable branch protection and required status checks once repository settings and team access are verified.
+- Enable branch protection and required status checks once repository settings and team access are verified. Until then, `main` must not be described as protected or CI as merge-blocking.
 
 ## 5. Architecture decision gates
 
