@@ -15,6 +15,7 @@ REQUIRED_FILES = (
     "docs/02-ux/WIREFRAME-10-5-BLOG.md",
     "docs/03-design-system/DESIGN-SYSTEM-SPECIFICATION.md",
     "docs/04-architecture/TECHNICAL-ARCHITECTURE.md",
+    "docs/04-architecture/ADR-0001-approved-phase-1-architecture.md",
     "docs/05-database/DATABASE-DESIGN.md",
     "docs/06-api/API-CONTRACT.md",
     "docs/07-security/AUTHENTICATION-AND-SECURITY.md",
