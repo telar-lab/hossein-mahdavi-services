@@ -2,7 +2,7 @@
 
 **Version:** 2.7.0  
 **Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-08  
+**Last reviewed:** 2026-12-10  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -15,7 +15,7 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Provisional public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged. Brand spelling and public copy are pending approval.
+Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Use the supplied logo/banner artwork unchanged; wording embedded in the images is not to be edited in this phase. The internal project ID HM-SERVICE-001 and repository name remain unchanged.
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
@@ -114,14 +114,14 @@ Required controls:
 
 The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
 
-No repository CI workflow, application build, application test run, Staging deployment, or Production deployment is evidenced at this baseline. These are not being reported as passed or completed. CI and application scaffolding are future engineering work after hosting and architecture gates are resolved.
+PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. Workflow run `48559065074` passed on exact PR head SHA `18eb6f49c29e0de66f1313dfc89c6c704e563aab`; this proves only the validator unit tests and documentation checks passed, not application build/test coverage. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
 
 ## 12. Immediate next actions
 
-1. Obtain the exact hosting provider/plan details and complete the hosting verification checklist.
-2. Approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
-3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+1. Complete PR #37 review and verify CI on its final exact head SHA.
+2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
+3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
+4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
 
 ## 13. Release and truthfulness rules
 
