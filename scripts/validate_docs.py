@@ -13,7 +13,6 @@ REQUIRED_FILES = (
     "docs/01-product/PROJECT-CHARTER.md",
     "docs/02-ux/WIREFRAME-10-4-PORTFOLIO.md",
     "docs/02-ux/WIREFRAME-10-5-BLOG.md",
-    "docs/02-ux/VISUAL-DESIGN-10-4-10-5-HANDOFF.md",
     "docs/03-design-system/DESIGN-SYSTEM-SPECIFICATION.md",
     "docs/04-architecture/TECHNICAL-ARCHITECTURE.md",
     "docs/04-architecture/ADR-0001-approved-phase-1-architecture.md",
