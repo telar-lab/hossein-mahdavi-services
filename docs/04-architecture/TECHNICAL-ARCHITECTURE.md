@@ -19,7 +19,7 @@ Do not introduce microservices in Phase 1.
 
 ## 3. Backend direction
 
-Preferred backend: Laravel 13, PHP 8.3+ (target PHP 8.4 where host supports it), Eloquent, MySQL 8-compatible database, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication.
+**Approved backend:** Laravel 13 on PHP 8.4, Eloquent, MySQL 8, REST API under `/api/v1`, and Laravel Sanctum for authentication/session handling. Runtime compatibility checks are deployment-readiness checks; they do not reopen the selected stack.
 
 This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
 
