@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-08  
 **Project:** Dama Gostar Service Platform  
