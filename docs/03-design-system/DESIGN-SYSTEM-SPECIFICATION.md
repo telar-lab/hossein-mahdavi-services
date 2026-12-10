@@ -43,7 +43,7 @@ Required semantic groups:
 - color-error
 - color-info
 
-Final brand palette is pending review of the client's logo and brand assets. Do not invent final brand colors before that review.
+Use the supplied Dama Gostar logo/banner artwork as-is; do not redraw, retouch, or correct wording embedded in the images. The artwork is currently present in PR #32 (`assets/dama-gostar-brand`); do not claim it is merged into `main` until that PR is merged. Derive and document semantic palette values from the actual artwork during visual design; do not invent brand colors.
 
 Admin request status colors must be semantic and must never rely on color alone:
 - New
