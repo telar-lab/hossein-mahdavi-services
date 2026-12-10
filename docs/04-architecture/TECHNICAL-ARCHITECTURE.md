@@ -43,7 +43,7 @@ The public site must expose meaningful crawlable HTML. Client-only SPA rendering
 - Request form: server-rendered page with interactive client behavior as needed.
 - Admin: dynamic, authenticated, uncached private routes.
 
-However, Next.js runtime support on the target cPanel plan is unverified. If unsupported, evaluate a Laravel-rendered public frontend or another SEO-capable architecture. A static SPA fallback is acceptable only if it demonstrably meets the agreed SEO requirements; do not assume it does.
+The target hosting direction is AzarOnline cPanel. The selected Next.js architecture remains in force. Before deployment, verify the purchased plan's supported Node.js version, persistent process/application manager, resource limits, build/runtime behavior, and routing configuration. If an operational constraint is found, document a deployment adaptation that preserves the approved Next.js architecture and SEO requirements; do not silently replace the frontend stack.
 
 ## 5. API and authentication integration
 
