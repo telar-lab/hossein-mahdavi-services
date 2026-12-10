@@ -82,4 +82,4 @@ Before finalizing deployment architecture, verify:
 
 ## 9. Decision status
 
-Laravel + Sanctum + MySQL is the preferred backend direction based on actual Otragh repository files. Frontend rendering and target deployment remain open until host verification. See OTRAGH-STACK-VERIFICATION.md.
+The approved Phase 1 architecture is **Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST API `/api/v1`; Laravel Sanctum**. Target hosting direction is **AzarOnline cPanel**. Architecture selection is closed. Remaining tasks are operational verification of the purchased plan, deployment topology/configuration, secrets, storage, backups, and release runbooks. See `ADR-0001-approved-phase-1-architecture.md`.
