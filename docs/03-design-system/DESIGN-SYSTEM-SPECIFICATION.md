@@ -239,4 +239,4 @@ Changes to shared tokens/components must identify affected pages, update documen
 
 The Design System is ready for implementation when brand/semantic colors are approved; typography tokens and font weights are specified; spacing, radius, shadows, breakpoints, container/grid behavior are recorded; core components and variants are documented; interaction states are specified; RTL/mixed-direction text is tested; accessibility checks are testable; public/admin distinctions are clear; and component usage/change process is understood.
 
-**Current readiness:** structural rules are established. Final brand colors, exact type scale, final container widths, and component measurements remain pending visual design and client brand inputs.
+**Current readiness:** structural rules are established. Existing logo/banner artwork is the approved visual source and must remain unchanged. Exact extracted color values, type scale, container widths, and component measurements are to be finalized in the visual design handoff and verified in browser.
