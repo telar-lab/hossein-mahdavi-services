@@ -71,7 +71,7 @@ Before application scaffolding:
 - Reconcile Database Design, API Contract, Authentication & Security, and frontend route behavior.
 - Record consequential choices as Architecture Decision Records (ADRs), including alternatives and trade-offs.
 
-Laravel + Sanctum + MySQL and Next.js are candidates, not locked decisions until the hosting evidence is recorded.
+The approved architecture is Next.js App Router + TypeScript (SSR/SSG/ISR), Laravel 13 + PHP 8.4, MySQL 8, REST `/api/v1`, Sanctum, and Modular Monolith. AzarOnline cPanel is the target hosting direction. Verify exact plan/runtime constraints for deployment configuration; do not reopen stack selection without an approved ADR.
 
 ## 6. CI baseline
 
