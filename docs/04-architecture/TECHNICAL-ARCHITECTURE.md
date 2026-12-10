@@ -1,7 +1,7 @@
 # Technical Architecture — HM-SERVICE-001
 
-**Version:** 1.0.0 — reconciled baseline  
-**Status:** Preferred backend direction; frontend/deployment decision pending host verification.
+**Version:** 1.1.0  
+**Status:** Approved architecture baseline; deployment configuration remains subject to environment verification.
 
 ## 1. Architecture goals
 
