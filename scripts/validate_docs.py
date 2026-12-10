@@ -19,7 +19,7 @@ REQUIRED_FILES = (
     "docs/06-api/API-CONTRACT.md",
     "docs/07-security/AUTHENTICATION-AND-SECURITY.md",
 )
-LINK_RE = re.compile(r"!？\[[^\]]*\]\(([^)]+)\)")
+LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
 REFERENCE_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
 
 def _local_target(raw_target: str) -> str | None:
