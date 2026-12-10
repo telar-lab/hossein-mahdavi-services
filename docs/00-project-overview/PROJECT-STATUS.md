@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08  
+**Last reviewed:** 2026-12-10  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -19,7 +19,7 @@ Provisional public brand/display name: «دما گستر»; tagline: «مهند�
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Raw working-hours statement: «۸ تا ۸» (provisionally interpreted as 08:00–20:00 only; days and meaning require confirmation). Logo and work/banner images are reported to exist but are not yet available as repository assets. Phone, WhatsApp, email, public address, operating days, social links, asset rights, and final copy approval remain pending.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working-hours interval confirmed by the project owner: 08:00–20:00 (Asia/Tehran); operating days, holiday exceptions, and whether this means office, phone-response, or field-service hours remain unconfirmed. Logo and work/banner images are reported to exist but are not yet available as repository assets. Phone, WhatsApp, email, public address, operating days, social links, asset rights, and final copy approval remain pending.
 
 Target audiences: household and commercial customers.
 
@@ -66,7 +66,7 @@ Open gates:
 
 ## 7. Client information pending
 
-Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and working days/hours; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas, operating days and the meaning/exceptions of the confirmed 08:00–20:00 interval; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 
