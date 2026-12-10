@@ -114,7 +114,7 @@ Required controls:
 
 The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. Workflow run `48559065074` passed on exact PR head SHA `18eb6f49c29e0de66f1313dfc89c6c704e563aab`; this proves only the validator unit tests and documentation checks passed, not application build/test coverage. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. Latest verified workflow run `48560948081` passed on exact PR head SHA `836a5f5284a4df05e23972d15bcf24275347241b`; this proves only the validator unit tests and documentation checks passed, not application build/test coverage. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
 
 ## 12. Immediate next actions
 
