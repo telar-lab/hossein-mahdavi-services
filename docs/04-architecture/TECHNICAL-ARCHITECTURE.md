@@ -73,7 +73,7 @@ Workflow: Issue → branch → documentation/implementation → tests → PR →
 Before finalizing deployment architecture, verify:
 - PHP and Composer versions
 - MySQL/MariaDB version and availability
-- Node.js version and persistent process support, if Next.js is considered
+- Node.js version and persistent process/application-manager support required by the approved Next.js deployment
 - SSH and Git support
 - Cron and queue support
 - Storage permissions and capacity
