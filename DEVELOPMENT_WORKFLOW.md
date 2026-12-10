@@ -8,7 +8,7 @@
 - Use short-lived branches such as `feature/<issue-number>-<short-name>`, `fix/<issue-number>-<short-name>`, and `docs/<short-name>`.
 - Do not develop directly on `main`.
 - Use Pull Requests for all changes. Prefer squash merge unless the team adopts a documented alternative.
-- Enable branch protection after repository settings and team permissions are reviewed.
+- Enable branch protection, require the applicable CI checks, disallow force pushes/deletion, and verify enforcement after repository settings and team permissions are reviewed. Until verified, record the protection gap as an active governance risk.
 
 ## 2. Issue-first work
 Each Issue must include:
