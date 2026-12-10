@@ -23,7 +23,7 @@ Do not introduce microservices in Phase 1.
 
 This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
 
-Suggested modules:
+Approved implementation baseline: Laravel 13 + PHP 8.4; MySQL 8; Sanctum; REST `/api/v1`. These are fixed Phase 1 architecture decisions, not candidates. Runtime compatibility is checked during deployment readiness only.\n\nSuggested modules:
 - Auth and Admin Users
 - Services and Service Categories
 - Service Requests, Attachments, and Status History
