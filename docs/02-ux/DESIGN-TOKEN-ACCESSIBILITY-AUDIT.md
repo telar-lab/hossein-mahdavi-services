@@ -51,7 +51,7 @@ Contrast ratios below use the WCAG relative-luminance formula for opaque sRGB co
 | orange-400 | navy-950 | 8.04:1 | Pass | Pass |
 | neutral-950 | white | 15.43:1 | Pass | Pass |
 | neutral-600 | white | 4.83:1 | Pass | Pass |
-| neutral-600 | surface-50 | 4.50:1 | Borderline; verify unrounded ratio in implementation | Pass |
+| neutral-600 | surface-50 | 4.4963:1 | Fail | Pass |
 | neutral-200 | white | 1.26:1 | Not text-safe; do not use as sole essential boundary | Fail |
 
 ## 5. Usage decisions
@@ -59,7 +59,7 @@ Contrast ratios below use the WCAG relative-luminance formula for opaque sRGB co
 1. Use `brand-blue-700` for primary links and buttons with white text, subject to focus/hover-state checks.
 2. Do not use `brand-blue-500` or `brand-orange-600` for normal-size text on white. Restrict them to large text, decorative marks, or non-text accents that independently meet non-text contrast requirements.
 3. `brand-orange-400` may be used as a foreground accent on `brand-navy-950` at the evaluated ratio, but re-check any opacity or overlay.
-4. Use `neutral-950` or `neutral-600` for body and secondary text on white. Treat neutral-600 on surface-50 as borderline until the exact unrounded calculation and rendered UI are tested.
+4. Use `neutral-950` or `neutral-600` for body and secondary text on white. Do not use the current neutral-600 value (#69737D) for normal-size text on surface-50: its unrounded ratio is 4.4963:1 and fails the 4.5:1 threshold. A candidate adjustment (#666F79) calculates to 4.7523:1 on surface-50, but remains provisional and requires design-owner approval and rendered-state verification.
 5. `neutral-200` is suitable only for subtle decorative separators where contrast is not essential. Do not rely on it alone to communicate input boundaries, selected states, or focus.
 6. Never communicate status, selection, or category using color alone. Pair color with text, shape, icon, or another visible cue.
 7. Focus indicators must be visible against both the component and surrounding surface; verify each actual state rather than assuming the base palette is sufficient.
