@@ -4,7 +4,7 @@
 **Status:** Approved baseline
 
 ## 1. Branching
-- `main` is the protected production-ready branch.
+- `main` is the integration/release branch. GitHub branch protection must be enabled and verified before it is described as protected or merge-blocking; current enforcement status is tracked in the engineering quality-gates Issue.
 - Use short-lived branches such as `feature/<issue-number>-<short-name>`, `fix/<issue-number>-<short-name>`, and `docs/<short-name>`.
 - Do not develop directly on `main`.
 - Use Pull Requests for all changes. Prefer squash merge unless the team adopts a documented alternative.
