@@ -1,9 +1,9 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Source:** Initial business information supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08  
-**Status:** Received; pending client/owner verification and publication approval  
+**Status:** Initial content received; operating-hours interval confirmed by project owner on 2026-12-10; remaining content and publication approval pending  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
 
 ## 1. Brand identity
@@ -59,16 +59,17 @@ Rules:
 
 ## 4. Working hours supplied
 
-Raw value: «ساعت کاری از ۸ تا ۸»
+Source statement: «ساعت کاری از ۸ تا ۸».
 
-Provisional interpretation: 08:00–20:00 (Asia/Tehran).
+**Confirmed interval:** 08:00–20:00 (Asia/Tehran), confirmed by the project owner on 2026-12-10.
 
-Not yet approved for public display because the source does not specify:
-- Whether 8 means 08:00 to 20:00.
+Still unresolved:
 - Which days of the week apply.
 - Whether hours are continuous or split.
 - Holiday/seasonal exceptions.
 - Whether these are office hours, phone-response hours, or field-service availability.
+
+Do not infer 7-day availability or publish an «اکنون باز است» indicator until the operating days and service meaning are confirmed.
 
 Do not display «اکنون باز است», 24-hour availability, emergency support, or guaranteed response time.
 
@@ -79,7 +80,7 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
-- Confirmed operating days and final hours.
+- Confirmed operating days and any holiday/seasonal exceptions (the 08:00–20:00 interval is confirmed; days and service meaning remain open).
 - Exact list/limits of nearby service areas.
 - Actual service catalogue and exact names/descriptions.
 - Equipment/brand names, licenses, certifications, warranties, and authorized-dealer status.
@@ -106,7 +107,7 @@ Until the files are actually present, the website design must use neutral layout
 - [ ] Tagline and final punctuation approved.
 - [ ] Edited About copy approved.
 - [ ] All service areas confirmed for actual coverage and public display.
-- [ ] Opening time 08:00–20:00 confirmed or corrected.
+- [x] Time interval 08:00–20:00 confirmed by project owner on 2026-12-10.
 - [ ] Days of operation and exceptions confirmed.
 - [ ] Clarify whether hours represent phone response, office, or field service.
 - [ ] Phone number verified.
