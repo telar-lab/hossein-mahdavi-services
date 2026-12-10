@@ -35,11 +35,10 @@ Any change to this scope requires an explicit change record with impact on cost,
 
 ## 4. Architecture constraints
 - Frontend must produce crawlable server-rendered or statically generated HTML for public SEO pages; a client-only SPA is not an acceptable default.
-- Next.js is a candidate, subject to verifying the actual hosting plan's deployment support.
-- Backend and database choices are not final until the Otragh repository's actual configuration and the target cPanel/hosting capabilities are inspected.
-- Do not assume Express/PostgreSQL or assume the Otragh stack without repository evidence.
-- The proposed Laravel/PHP/MySQL alignment remains **Needs Verification** until checked against source files and hosting constraints.
-- API contracts, database design, and authentication specifications must be reconciled with the selected implementation before coding.
+- Approved architecture: Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST API under `/api/v1`; Laravel Sanctum.
+- Target hosting direction: AzarOnline cPanel. Verify the exact purchased plan's runtime and operational limits before deployment; this is a deployment-readiness gate, not a reason to reopen the approved stack.
+- Do not silently substitute another frontend/backend/database/authentication architecture. Any proposed deviation requires a documented ADR and explicit project-owner approval.
+- API contracts, database design, authentication, cookies, CORS, and CSRF behavior must implement and remain consistent with the approved architecture.
 
 ## 5. Quality gates
 - Every change needs acceptance criteria and appropriate tests.
