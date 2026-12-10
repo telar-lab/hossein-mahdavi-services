@@ -38,7 +38,7 @@ Suggested modules:
 
 The public site must expose meaningful crawlable HTML. Client-only SPA rendering is not an acceptable default.
 
-Next.js with App Router and TypeScript is a candidate:
+**Approved frontend:** Next.js App Router with TypeScript. Rendering policy:
 - Public pages: static generation/revalidation or server rendering according to content freshness.
 - Request form: server-rendered page with interactive client behavior as needed.
 - Admin: dynamic, authenticated, uncached private routes.
