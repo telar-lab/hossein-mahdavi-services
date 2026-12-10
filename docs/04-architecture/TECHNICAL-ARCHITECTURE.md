@@ -58,7 +58,7 @@ Never put privileged bearer/session tokens in localStorage. Backend authorizatio
 
 ## 6. Data and storage
 
-Preferred relational database direction: MySQL 8-compatible, subject to host version verification. Use migrations, foreign keys, explicit indexes, and transaction boundaries.
+Approved database: MySQL 8. Verify the exact version offered by the purchased hosting plan before deployment; any incompatibility is a deployment blocker to resolve without silently changing the approved data platform. Use migrations, foreign keys, explicit indexes, and transaction boundaries.
 
 Store media files outside database blobs. Public content media may be served publicly after approval; customer request attachments remain private and authorization-checked.
 
