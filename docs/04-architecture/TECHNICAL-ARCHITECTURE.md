@@ -13,7 +13,7 @@
 
 ## 2. Architectural shape
 
-Preferred direction: a modular monolith backend exposing versioned REST APIs, with a public frontend and admin UI separated by clear route/layout boundaries. Public content and private admin/request data must have different caching and authorization rules.
+**Approved:** Modular Monolith. The backend exposes a versioned REST API; the Next.js frontend owns public and admin route/layout boundaries. Public content and private admin/request data must have different caching and authorization rules. Microservices are explicitly out of scope for Phase 1.
 
 Do not introduce microservices in Phase 1.
 
