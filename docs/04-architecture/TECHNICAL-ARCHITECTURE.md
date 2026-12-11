@@ -23,7 +23,9 @@ Do not introduce microservices in Phase 1.
 
 This direction aligns with inspected Otragh repository evidence. Target-host PHP, database, and Node.js compatibility checks are deployment-readiness gates; they do not reopen the approved architecture. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented and approved ADR establishes a better reason.
 
-Approved implementation baseline: Laravel 13 + PHP 8.4; MySQL 8; Sanctum; REST `/api/v1`. These are fixed Phase 1 architecture decisions, not candidates. Runtime compatibility is checked during deployment readiness only.\n\nSuggested modules:
+Approved implementation baseline: Laravel 13 + PHP 8.4; MySQL 8; Sanctum; REST `/api/v1`. These are fixed Phase 1 architecture decisions, not candidates. Runtime compatibility is checked during deployment readiness only.
+
+Suggested modules:
 - Auth and Admin Users
 - Services and Service Categories
 - Service Requests, Attachments, and Status History
