@@ -99,7 +99,7 @@ When the logo and banner images are supplied to the project workspace:
 6. Record meaningful Persian alt text based only on visible content; do not infer unseen details.
 7. Keep the source files and approval record in the project asset register.
 
-Until the files are actually present, the website design must use neutral layout placeholders in development only. Do not publish placeholder art or pretend a file is already stored.
+The two approved source files are present in PR #32. Do not use placeholders in place of these approved files when the PR is merged; do not modify the source artwork.
 
 ## 7. Publication approval checklist
 
