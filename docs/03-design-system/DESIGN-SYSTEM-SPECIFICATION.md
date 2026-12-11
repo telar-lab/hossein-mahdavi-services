@@ -4,7 +4,7 @@
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab  
 **Version:** 1.0.0  
-**Status:** Reconciled baseline — visual values pending brand approval  
+**Status:** Structural design baseline; brand images approved for public use/adaptation; final digital tokens pending source sampling, contrast verification, and owner approval  
 **Source:** User-supplied Design System Specification v1.0, with implementation clarifications.
 
 ## 1. Purpose
@@ -43,7 +43,7 @@ Required semantic groups:
 - color-error
 - color-info
 
-Final brand palette is pending review of the client's logo and brand assets. Do not invent final brand colors before that review.
+Both supplied brand images are approved for public use and adaptation. Retain canonical originals and store derivatives separately. Derive proposed palette values from the supplied source artwork, record sampling method/values, and verify rendered component contrast before final owner approval. Image-use approval does not automatically approve final digital token values.
 
 Admin request status colors must be semantic and must never rely on color alone:
 - New
@@ -239,4 +239,4 @@ Changes to shared tokens/components must identify affected pages, update documen
 
 The Design System is ready for implementation when brand/semantic colors are approved; typography tokens and font weights are specified; spacing, radius, shadows, breakpoints, container/grid behavior are recorded; core components and variants are documented; interaction states are specified; RTL/mixed-direction text is tested; accessibility checks are testable; public/admin distinctions are clear; and component usage/change process is understood.
 
-**Current readiness:** structural rules are established. Final brand colors, exact type scale, final container widths, and component measurements remain pending visual design and client brand inputs.
+**Current readiness:** structural rules are established. Final digital color token values, exact type scale, final container widths, and component measurements remain pending source sampling, rendered contrast verification, and owner approval.
