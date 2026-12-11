@@ -1,12 +1,14 @@
-# Dama Gostar — Approved Source Brand Assets
+# Dama Gostar — Approved Brand Assets
 
-The original brand image files in this directory are approved by the project owner for public website use as of 2026-12-11.
+The project owner approved unrestricted use of both supplied brand images for the Dama Gostar website and related public brand materials on 2026-12-11. This approval includes cropping, resizing, retouching, recoloring, recomposition, and creating optimized or adapted derivatives as needed for appropriate web and design contexts.
 
-## Preservation requirements
+## Source asset management
 
-- Keep both source image files byte-for-byte unchanged.
-- Do not crop, retouch, recolor, recompress, redraw, edit embedded text, or generate modified derivatives.
-- Use the supplied artwork as-is. If the business name is needed as live text, render «دما گستر» separately in HTML.
-- Do not imply that the promotional banner depicts a completed client project unless that context is independently verified.
+- Keep the two supplied files in this directory as canonical originals; do not overwrite or discard them.
+- Create any required variants or optimized derivatives as separate files in a clearly named derived-assets directory.
+- Record the source filename and transformation purpose for each derivative.
+- Preserve the original meaning and brand identity when adapting the artwork.
+- Text or logo adaptations must remain faithful to the supplied brand; do not introduce unsupported claims or represent the promotional banner as a completed client project unless independently verified.
+- The live business name «دما گستر» may also be rendered as HTML text where useful for accessibility, responsive layouts, or SEO.
 
-These files are source assets and must remain the canonical originals.
+The original files remain the authoritative source assets; the owner has approved flexible use and adaptation of the images.
