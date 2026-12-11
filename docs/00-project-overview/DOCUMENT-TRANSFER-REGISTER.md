@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.8.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; 08:00–20:00 interval confirmed on 2026-12-10; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-10
+**Version:** 2.9.0  
+**Status:** Public/Admin UX design baseline merged; Dama Gostar hours and public use of supplied brand images confirmed on 2026-12-11; implementation readiness gates in PR #29  
+**Last reviewed:** 2026-12-11
 
 ## 1. Purpose and provenance
 
@@ -24,7 +24,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08; hours interval confirmed 2026-12-10 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.1.0 | Recorded; remaining client approval and asset intake pending |
+| 10 | Dama Gostar initial client content | Received 2026-12-08; hours and working-day rule confirmed 2026-12-11; public brand-image use approved 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.1.0 | Recorded; remaining client content and publication approvals pending; two brand images approved for public use |
 
 ## 3. Public wireframe register
 
@@ -68,7 +68,7 @@ At this review, the default branch contains project documentation. No applicatio
 
 ## 7. Rules
 
-- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; the 08:00–20:00 interval was confirmed by the project owner on 2026-12-10, but this does not confirm operating days or approve publication of all content.
+- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; the project owner confirmed 08:00–20:00 on all working days except holidays and approved public use of the two supplied brand images on 2026-12-11; this does not approve unrelated content or invent a holiday calendar.
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
