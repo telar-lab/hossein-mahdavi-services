@@ -1,13 +1,12 @@
-# Dama Gostar — Source Brand Assets
+# Dama Gostar — Approved Source Brand Assets
 
-Upload original brand files into this directory.
+The original brand image files in this directory are approved by the project owner for public website use as of 2026-12-11.
 
-Expected files:
-- `logo-original` — original logo file (prefer SVG, PNG, or PDF; keep the original format and filename where practical).
-- `work-banner-original` — original work/service banner image (JPG, PNG, or WebP).
+## Preservation requirements
 
-Guidelines:
-- Upload the original, highest-quality files; do not compress or recolor them.
-- If multiple variants exist, include them all and briefly identify light/dark or horizontal/vertical variants in the filename.
-- Do not upload passwords, API keys, private documents, or personal data.
-- These files are source assets for review. They are not approved for public website use until reviewed and explicitly approved.
+- Keep both source image files byte-for-byte unchanged.
+- Do not crop, retouch, recolor, recompress, redraw, edit embedded text, or generate modified derivatives.
+- Use the supplied artwork as-is. If the business name is needed as live text, render «دما گستر» separately in HTML.
+- Do not imply that the promotional banner depicts a completed client project unless that context is independently verified.
+
+These files are source assets and must remain the canonical originals.
