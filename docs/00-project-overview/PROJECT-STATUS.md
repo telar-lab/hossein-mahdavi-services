@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08  
+**Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -112,16 +112,26 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+As of 2026-12-12, PR #45 (branch `feat/44-phase1-application-foundation`) introduces the first Next.js App Router + TypeScript frontend source:
+- shared Persian RTL layout, header, footer, and responsive stylesheet;
+- initial Home, About, Services, Portfolio, Blog, Contact, Service Request, and not-found routes;
+- owner-confirmed phone, business hours, service areas, service scope, name, and tagline;
+- explicit empty states for unpublished portfolio/blog content;
+- request submission intentionally disabled pending secure API, persistence, privacy, and validation contracts.
 
-No repository CI workflow, application build, application test run, Staging deployment, or Production deployment is evidenced at this baseline. These are not being reported as passed or completed. CI and application scaffolding are future engineering work after hosting and architecture gates are resolved.
+This is an initial frontend foundation, not a complete or production-ready product. No Laravel API, migrations, admin authentication, content persistence, request submission, automated application tests, staging deployment, or production deployment is evidenced. PR #45 is draft and unmerged. Its exact-head lint/typecheck/build have not yet run; no lockfile is present. Remote font loading has been removed; licensed local font integration and brand token approval remain open.
+
+The architecture baseline and implementation contracts remain tracked by PR #37, PR #43, and Issue #42. Do not treat unresolved host, privacy, retention, or API decisions as approved defaults.
 
 ## 12. Immediate next actions
 
-1. Obtain the exact hosting provider/plan details and complete the hosting verification checklist.
-2. Approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
-3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+1. Complete dependency lockfile and exact-head lint/typecheck/build CI for PR #45.
+2. Reconcile visual tokens and brand source assets under PR #38 / Issue #35.
+3. Finalize database/API/privacy/security contracts in Issue #42 and PR #43.
+4. Implement Laravel API, migrations, contract tests, and admin authentication only after those contracts are merged/approved.
+5. Implement the service request workflow end-to-end, then admin management screens.
+6. Verify hosting plan capabilities before staging topology; use Preview only for isolated development/demo.
+7. Release to Staging before any Production deployment; Production requires explicit owner authorization.
 
 ## 13. Release and truthfulness rules
 
