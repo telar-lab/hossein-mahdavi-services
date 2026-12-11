@@ -13,8 +13,8 @@
 | Persian brand/display name | دما گستر | Received; exact spacing/spelling confirmation pending |
 | English/transliterated name | Not supplied | Do not invent |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
-| Logo | Client says an image was provided | Image bytes not attached to this project conversation/repository; visual inspection and rights confirmation pending |
-| Work/banner image | Client says a work/banner-style image was provided | Image bytes not attached to this project conversation/repository; visual inspection, context, crop, and rights confirmation pending |
+| Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source must remain unchanged |
+| Work/banner image | Supplied promotional/banner image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source must remain unchanged |
 | Brand colors | Not supplied separately | Derive only after inspecting approved logo; do not infer final palette yet |
 
 The public-facing brand name is changing from the provisional project naming to «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
@@ -91,14 +91,13 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 ## 6. Asset intake requirements
 
 When the logo and banner images are supplied to the project workspace:
-1. Inspect both images before use.
-2. Identify file format, dimensions, aspect ratio, transparency, resolution, and legibility at mobile/desktop sizes.
-3. Confirm that the client has rights to use them on the website.
-4. Logo: create suitable variants only from the actual source (full logo, symbol-only, light/dark if needed); do not redraw or alter brand identity without approval.
-5. Banner: identify whether it is a real project/work photograph or a designed promotional banner. Do not describe it as a completed client project unless verified.
-6. Generate optimized web derivatives while preserving the original source.
-7. Record meaningful Persian alt text based on what is visibly present; do not infer unseen details.
-8. Keep asset source and approval record in the project asset register.
+1. The two supplied image files are stored in PR #32 and have been visually inspected.
+2. The project owner approved their public website use on 2026-12-11.
+3. Preserve each source file exactly as supplied: no crop, retouch, recolor, recompression, redraw, embedded-text edit, or generated derivative.
+4. Display the images without modifying the source artwork; use separate HTML text for the business name when needed.
+5. Do not describe the banner as a completed client project unless that context is verified.
+6. Record meaningful Persian alt text based only on visible content; do not infer unseen details.
+7. Keep the source files and approval record in the project asset register.
 
 Until the files are actually present, the website design must use neutral layout placeholders in development only. Do not publish placeholder art or pretend a file is already stored.
 
