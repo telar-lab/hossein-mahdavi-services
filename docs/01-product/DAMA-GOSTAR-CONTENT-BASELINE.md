@@ -1,9 +1,9 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.2.0  
+**Version:** 1.3.1  
 **Source:** Initial business information supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08  
-**Status:** Operating interval, working-day rule, and public use of supplied brand images confirmed by project owner on 2026-12-11; other content approvals remain pending  
+**Status:** Operating interval, working-day rule, public use/adaptation of supplied brand images, and business phone number supplied by project owner by 2026-12-11; remaining publication claims stay subject to their own verification  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
 
 ## 1. Brand identity
@@ -15,6 +15,7 @@
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
 | Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
 | Work/banner image | Supplied promotional/banner image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
+| Public business phone | 09054945338 | Supplied directly by project owner on 2026-12-11; use as the primary contact number in Contact/General Settings; do not assume WhatsApp is enabled without confirmation |
 | Brand colors | Not supplied separately | Derive only after inspecting approved logo; do not infer final palette yet |
 
 The public-facing brand name is changing from the provisional project naming to «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
@@ -73,12 +74,10 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 
 ## 5. Missing information — do not invent
 
-- Verified public phone number.
-- Separate WhatsApp number or confirmation that WhatsApp is enabled on the phone number.
+- Separate WhatsApp number or confirmation that WhatsApp is enabled on the supplied phone number.
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
-- 
 - Exact list/limits of nearby service areas.
 - Actual service catalogue and exact names/descriptions.
 - Equipment/brand names, licenses, certifications, warranties, and authorized-dealer status.
@@ -107,7 +106,7 @@ The two approved source files are present in PR #32. Use them or documented deri
 - [x] Time interval 08:00–20:00 confirmed by project owner on 2026-12-10.
 - [x] Working-day rule confirmed: all working days of the week except holidays (2026-12-11).
 - [x] Working-day rule: all working days except holidays; holiday exclusions follow the applicable official/announced holiday calendar.
-- [ ] Phone number verified.
+- [x] Primary business phone number supplied by project owner: 09054945338 (2026-12-11).
 - [ ] WhatsApp number and enablement verified.
 - [ ] Public address visibility explicitly approved or left hidden.
 - [ ] Email/social profiles verified or omitted.
@@ -122,3 +121,7 @@ The two approved source files are present in PR #32. Use them or documented deri
 - Contact page reads approved public settings only.
 - Public pages must omit missing/unverified values.
 - Client approval must be recorded before Production publication.
+
+## 9. Contact value supplied on 2026-12-11
+
+Primary business contact phone supplied by the project owner: **09054945338**. Use this number as the primary phone value in the Contact page and General Settings. Do not automatically create a WhatsApp deep link or claim WhatsApp availability until that channel is independently confirmed. Do not invent email, address, social links, or additional contact channels.
