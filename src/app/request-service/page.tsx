@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/page-intro";
+
+export const metadata: Metadata = { title: "ثبت درخواست خدمات" };
+
+export default function RequestServicePage() {
+  return <div className="container page-wrap">
+    <PageIntro eyebrow="درخواست خدمات" title="ثبت درخواست خدمات" description="فرم نهایی پس از تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری اطلاعات و مسیر امن ارسال فعال خواهد شد." />
+    <section className="notice-panel" role="status">
+      <h2>فرم در مرحله آماده‌سازی است</h2>
+      <p>برای جلوگیری از ثبت ناقص یا ارسال اطلاعات بدون مسیر امن و قابل پیگیری، ارسال درخواست هنوز فعال نشده است.</p>
+      <p>در حال حاضر می‌توانید از طریق تماس تلفنی با دما گستر ارتباط بگیرید:</p>
+      <a className="button button-primary" href="tel:09054945338" dir="ltr">09054945338</a>
+    </section>
+  </div>;
+}
