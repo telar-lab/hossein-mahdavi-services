@@ -1,7 +1,7 @@
 # Technical Architecture — HM-SERVICE-001
 
 **Version:** 1.0.0 — reconciled baseline  
-**Status:** Preferred backend direction; frontend/deployment decision pending host verification.
+**Status:** Architecture accepted in ADR-0001 (PR #37); hosting verification is an operational deployment gate.
 
 ## 1. Architecture goals
 
@@ -13,13 +13,13 @@
 
 ## 2. Architectural shape
 
-Preferred direction: a modular monolith backend exposing versioned REST APIs, with a public frontend and admin UI separated by clear route/layout boundaries. Public content and private admin/request data must have different caching and authorization rules.
+Approved direction: Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST JSON under /api/v1; Laravel Sanctum; target hosting direction AzarOnline cPanel. Public content and private admin/request data must have different caching and authorization rules.
 
 Do not introduce microservices in Phase 1.
 
 ## 3. Backend direction
 
-Preferred backend: Laravel 13, PHP 8.3+ (target PHP 8.4 where host supports it), Eloquent, MySQL 8-compatible database, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication.
+Approved backend: Laravel 13, PHP 8.4, Eloquent, MySQL 8, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication.
 
 This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
 
@@ -38,12 +38,12 @@ Suggested modules:
 
 The public site must expose meaningful crawlable HTML. Client-only SPA rendering is not an acceptable default.
 
-Next.js with App Router and TypeScript is a candidate:
+Next.js App Router and TypeScript are approved:
 - Public pages: static generation/revalidation or server rendering according to content freshness.
 - Request form: server-rendered page with interactive client behavior as needed.
 - Admin: dynamic, authenticated, uncached private routes.
 
-However, Next.js runtime support on the target cPanel plan is unverified. If unsupported, evaluate a Laravel-rendered public frontend or another SEO-capable architecture. A static SPA fallback is acceptable only if it demonstrably meets the agreed SEO requirements; do not assume it does.
+Next.js runtime support on the exact purchased AzarOnline cPanel plan remains unverified. This is a deployment blocker, not permission to substitute a Laravel-rendered frontend or another stack. If the plan cannot operate the approved architecture, document the incompatibility and obtain an explicit owner-approved ADR before any change.
 
 ## 5. API and authentication integration
 
@@ -58,7 +58,7 @@ Never put privileged bearer/session tokens in localStorage. Backend authorizatio
 
 ## 6. Data and storage
 
-Preferred relational database direction: MySQL 8-compatible, subject to host version verification. Use migrations, foreign keys, explicit indexes, and transaction boundaries.
+Approved relational database: MySQL 8. Verify the actual server version and limits on the purchased host before deployment. Use migrations, foreign keys, explicit indexes, and transaction boundaries.
 
 Store media files outside database blobs. Public content media may be served publicly after approval; customer request attachments remain private and authorization-checked.
 
@@ -70,7 +70,7 @@ Workflow: Issue → branch → documentation/implementation → tests → PR →
 
 ## 8. Hosting verification gates
 
-Before finalizing deployment architecture, verify:
+Before configuring deployment on the approved stack, verify:
 - PHP and Composer versions
 - MySQL/MariaDB version and availability
 - Node.js version and persistent process support, if Next.js is considered
@@ -82,4 +82,4 @@ Before finalizing deployment architecture, verify:
 
 ## 9. Decision status
 
-Laravel + Sanctum + MySQL is the preferred backend direction based on actual Otragh repository files. Frontend rendering and target deployment remain open until host verification. See OTRAGH-STACK-VERIFICATION.md.
+ADR-0001 accepts the complete Phase 1 stack and Modular Monolith. Hosting-plan capabilities, origin topology, session/cookie configuration, and deployment mechanics remain operational gates. See ADR-0001 in PR #37, IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md, and PHASE-1-IMPLEMENTATION-BACKLOG.md.
