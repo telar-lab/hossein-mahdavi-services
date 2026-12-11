@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.9.0  
-**Status:** Public/Admin textual UX baseline established; owner approvals recorded in PRs #32/#34; architecture and documentation CI baseline in PR #37; visual handoff in PR #38; implementation backlog in PR #39  
+**Status:** Public/Admin textual UX baseline established; owner approvals recorded in PRs #32/#34; architecture and documentation CI baseline in PR #37; visual handoff in PR #38; implementation backlog in PR #40  
 **Last reviewed:** 2026-12-11  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
