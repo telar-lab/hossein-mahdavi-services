@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 3.0.0  
+**Status:** Public/Admin textual UX baseline; owner-approved hours/assets in PRs #32/#34; accepted architecture and docs CI in PR #37; visual handoff in PR #38; implementation backlog in PR #39  
+**Last reviewed:** 2026-12-11
 
 ## 1. Purpose and provenance
 
@@ -24,7 +24,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 10 | Dama Gostar initial client content | Received 2026-12-08; owner decisions 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; brand name/tagline, 08:00–20:00 working-day hours except holidays, and public use/adaptation of both supplied images confirmed; remaining contact/service copy pending |
 
 ## 3. Public wireframe register
 
@@ -60,15 +60,15 @@ Wireframe documents are textual design specifications, not Figma source files or
 | Artifact | Repository evidence | Status |
 |---|---|---|
 | Engineering Delivery Baseline | docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md | Merged baseline |
-| Implementation Readiness and Hosting Gates | docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md | Merged in PR #29 |
+| Implementation Readiness and Hosting Gates | docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md | Merged in PR #29; reconciled in PR #39 |
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+At this review, the default branch contains project documentation. PR #37 introduces a documentation-integrity workflow and validator tests; exact-head run #29 passed on SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`, and validates documentation only. No application source tree/package manifests, application tests/build, staging, or deployment evidence have been confirmed. ADR-0001 is accepted in PR #37. Visual handoff/component specs are in PR #38 and are not Figma or browser QA. The dependency-ordered implementation backlog is in `04-architecture/PHASE-1-IMPLEMENTATION-BACKLOG.md` (PR #39).
 
 ## 7. Rules
 
-- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
+- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md. Owner-approved brand name/tagline, operating hours, holiday rule, and public image use/adaptation are recorded in PRs #32/#34; remaining public facts still require verification before Production.
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
