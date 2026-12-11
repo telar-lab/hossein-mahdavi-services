@@ -24,7 +24,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08; hours and working-day rule confirmed 2026-12-11; public brand-image use approved 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.1.0 | Recorded; remaining client content and publication approvals pending; two brand images approved for public use |
+| 10 | Dama Gostar initial client content | Received 2026-12-08; hours and working-day rule confirmed 2026-12-11; public brand-image use approved 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.2.0 | Recorded; remaining client content and publication approvals pending; two brand images approved for public use |
 
 ## 3. Public wireframe register
 
