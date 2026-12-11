@@ -23,9 +23,11 @@ This document does not replace the source specifications, approve unconfirmed cu
 - Public phone: `09054945338`.
 - Business hours: 08:00–20:00 Asia/Tehran, working days excluding holidays.
 - The repository default branch is documentation-first. At review time, no application source tree, package manifests, migrations, runnable application, application test suite, or Staging environment was present on `main`.
-- PR #37 provides documentation integrity checks, not application build/test coverage.
+- PR #37 is still open and contains the proposed documentation integrity workflow and ADR-0001; its workflow is not yet available on `main`. Its successful run on the PR head is documentation validation only, not application build/test coverage.
+- PR #40 is also still open; its implementation backlog/readiness reconciliation is not yet part of `main`. The current `main` Project Status (v2.6.0) is stale relative to later owner approvals and still lists architecture and client inputs as pending. Do not treat that file as current truth until PR #40 and the related content changes are reconciled.
 - The GitHub integration cannot read branch-protection settings because the connected integration lacks repository-administration permission. Do not treat protection as enabled until the owner verifies it.
 - Vercel account context is available, but the inspected account currently reports a Hobby personal team with no linked Git projects. Account setup alone does not establish a GitHub-linked project or a successful Preview deployment.
+- The Design System files are present on `main` under `docs/03-design-system/`; the specification is structurally established, while final brand palette, exact responsive type scale, container widths, and component measurements remain pending visual approval/verification.
 
 ## 3. Current contract gaps
 
