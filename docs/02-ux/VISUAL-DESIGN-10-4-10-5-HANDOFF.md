@@ -37,8 +37,8 @@ The following are provisional values inferred visually from the supplied artwork
 
 - RTL document flow, max content width 1200–1240px, centered.
 - Desktop gutters 32px; tablet 24px; mobile 16–20px.
-- Header is white/neutral, with the supplied emblem asset at natural proportions and no image editing.
-- Use the symbol-only source for compact brand placement. Do not crop, retouch, recolor, or alter the embedded Persian wording in the full artwork.
+- Header is white/neutral, with the supplied emblem asset; use the approved image adaptation workflow when responsive or compositional variants are needed.
+- Use the symbol-only source for compact brand placement. Cropping, retouching, recoloring, resizing, recomposition, and optimized derivatives are approved; retain canonical originals separately.
 - Breadcrumbs are quiet and secondary.
 - Main H1: 36px desktop / 28px mobile, weight 700, line-height 1.45.
 - Section headings: 24–28px desktop / 20–22px mobile.
@@ -107,7 +107,7 @@ Grid:
 
 ## 7. Brand asset handling
 
-The symbol-only asset may be used in the shared header/footer at natural aspect ratio. The full supplied promotional artwork may be used only as a complete image in an appropriate brand/content context. Do not recreate embedded text in HTML, remove text, recolor, crop, retouch, or replace «گرما گستر» within the source image. Where the website needs a live text label, use the business display name «دما گستر» as separate HTML text. The user explicitly requested that existing image files remain unchanged.
+The project owner approved unrestricted public use and adaptation of both supplied brand images on 2026-12-11. Cropping, retouching, recoloring, resizing, recomposition, and optimized derivatives are permitted where they serve the design. Keep the two supplied files as canonical originals and store derivatives separately. Preserve the intended brand identity and do not imply that the promotional banner depicts a completed client project unless independently verified. The live business name «دما گستر» may also be rendered as HTML text where useful.
 
 ## 8. Required states
 
