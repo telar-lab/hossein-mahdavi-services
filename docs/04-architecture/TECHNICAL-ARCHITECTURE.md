@@ -21,7 +21,7 @@ Do not introduce microservices in Phase 1.
 
 **Approved backend:** Laravel 13 on PHP 8.4, Eloquent, MySQL 8, REST API under `/api/v1`, and Laravel Sanctum for authentication/session handling. Runtime compatibility checks are deployment-readiness checks; they do not reopen the selected stack.
 
-This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
+This direction aligns with inspected Otragh repository evidence. Target-host PHP, database, and Node.js compatibility checks are deployment-readiness gates; they do not reopen the approved architecture. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented and approved ADR establishes a better reason.
 
 Approved implementation baseline: Laravel 13 + PHP 8.4; MySQL 8; Sanctum; REST `/api/v1`. These are fixed Phase 1 architecture decisions, not candidates. Runtime compatibility is checked during deployment readiness only.\n\nSuggested modules:
 - Auth and Admin Users
