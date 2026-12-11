@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
 
@@ -64,7 +64,18 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+PR #45 (draft, unmerged; branch `feat/44-phase1-application-foundation`) adds the initial Next.js App Router + TypeScript frontend:
+- `package.json`, TypeScript/Next/ESLint configuration, environment example, and root README setup instructions;
+- shared RTL layout, public header/footer, page-intro component, and responsive global stylesheet;
+- routes: Home, About, Services, Portfolio, Blog, Contact, Service Request, and not-found;
+- confirmed business content only, with explicit empty states for unpublished content and disabled request submission.
+
+Evidence boundaries:
+- PR #45 has not been merged and exact-head lint/typecheck/build are not yet executed.
+- No lockfile, Laravel application, database migrations, API integration, admin authentication, automated application tests, staging, or production deployment is confirmed.
+- Brand palette/mark remain provisional; local licensed font asset integration remains pending.
+- PR #37 (architecture/CI baseline), PR #38 (visual handoff), PR #43 (contract decisions), and Issue #42 remain dependencies for subsequent implementation work.
+
 
 ## 7. Rules
 
