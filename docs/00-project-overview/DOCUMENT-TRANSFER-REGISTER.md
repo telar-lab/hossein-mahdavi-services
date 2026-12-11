@@ -2,7 +2,7 @@
 
 **Project:** HM-SERVICE-001  
 **Version:** 3.0.0  
-**Status:** Public/Admin textual UX baseline; owner-approved hours/assets in PRs #32/#34; accepted architecture and docs CI in PR #37; visual handoff in PR #38; implementation backlog in PR #39  
+**Status:** Public/Admin textual UX baseline; owner-approved hours/assets in PRs #32/#34; accepted architecture and docs CI in PR #37; visual handoff in PR #38; implementation backlog in PR #40  
 **Last reviewed:** 2026-12-11
 
 ## 1. Purpose and provenance
@@ -64,7 +64,7 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. PR #37 introduces a documentation-integrity workflow and validator tests; exact-head run #29 passed on SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`, and validates documentation only. No application source tree/package manifests, application tests/build, staging, or deployment evidence have been confirmed. ADR-0001 is accepted in PR #37. Visual handoff/component specs are in PR #38 and are not Figma or browser QA. The dependency-ordered implementation backlog is in `04-architecture/PHASE-1-IMPLEMENTATION-BACKLOG.md` (PR #39).
+At this review, the default branch contains project documentation. PR #37 introduces a documentation-integrity workflow and validator tests; exact-head run #29 passed on SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`, and validates documentation only. No application source tree/package manifests, application tests/build, staging, or deployment evidence have been confirmed. ADR-0001 is accepted in PR #37. Visual handoff/component specs are in PR #38 and are not Figma or browser QA. The dependency-ordered implementation backlog is in `04-architecture/PHASE-1-IMPLEMENTATION-BACKLOG.md` (PR #40).
 
 ## 7. Rules
 
