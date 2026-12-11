@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.6.0  
-**Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08  
+**Version:** 3.0.0  
+**Status:** Public/Admin textual UX baseline established; owner approvals recorded in PRs #32/#34; architecture and documentation CI baseline in PR #37; visual handoff in PR #38; implementation backlog in PR #40  
+**Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -15,11 +15,11 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Provisional public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged. Brand spelling and public copy are pending approval.
+Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged. Use and public adaptation of both supplied brand images were approved by the owner on 2026-12-11; retain canonical originals and store derivatives separately.
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Raw working-hours statement: «۸ تا ۸» (provisionally interpreted as 08:00–20:00 only; days and meaning require confirmation). Logo and work/banner images are reported to exist but are not yet available as repository assets. Phone, WhatsApp, email, public address, operating days, social links, asset rights, and final copy approval remain pending.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Confirmed public hours: 08:00–20:00 Asia/Tehran on working days except holidays; holiday exclusions follow the applicable official/announced holiday calendar. Two supplied brand images are present in PR #32 and approved for public use and adaptation. The corrected public phone number `09054945338` is owner-confirmed in PR #41. WhatsApp, email, public address, social links, detailed service catalogue, and remaining final copy approvals must be verified before publication.
 
 Target audiences: household and commercial customers.
 
@@ -55,7 +55,7 @@ Original source texts 1–9 were supplied in the project conversation. Reconcile
 
 Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+ADR-0001 in PR #37 records the accepted Phase 1 architecture: Modular Monolith; Next.js App Router + TypeScript (SSR/SSG/ISR); Laravel 13 + PHP 8.4; MySQL 8; REST `/api/v1`; Laravel Sanctum; target hosting direction AzarOnline cPanel. Hosting-plan checks are operational deployment gates, not architecture-selection gates. Do not silently substitute the approved stack.
 
 Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
@@ -66,7 +66,7 @@ Open gates:
 
 ## 7. Client information pending
 
-Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and working days/hours; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+Confirm remaining publishable About copy, WhatsApp/email/public address/social links, detailed service catalogue and any claims about brands/equipment/credentials, portfolio permissions, and exact hosting/domain details. Brand name/tagline, public phone `09054945338`, working hours, holiday rule, and public use/adaptation of supplied images have been confirmed in owner-approved PR branches; these branches remain unmerged. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 
@@ -114,14 +114,16 @@ Required controls:
 
 The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
 
-No repository CI workflow, application build, application test run, Staging deployment, or Production deployment is evidenced at this baseline. These are not being reported as passed or completed. CI and application scaffolding are future engineering work after hosting and architecture gates are resolved.
+PR #37 head `801d4fe87345cf8c6966e64db3c01c8072e3dd01` has a successful exact-head `Documentation quality` run. This is documentation validation only. The default branch currently has no verified application source/manifests, application tests, application build, Staging environment, or deployment evidence. PR #37 records ADR-0001; PR #38 contains textual visual handoff/component specifications, not Figma or browser QA. PR #40 adds a dependency-ordered implementation backlog. PR #32/#34/#41 record owner approvals for brand assets, hours, and corrected phone, but remain open/unmerged. No workflow run was found for exact fetched heads of #32, #34, #38, #40, or #41 at the 2026-12-12 review. Branch protection and required checks remain pending owner/admin action and API verification.
 
 ## 12. Immediate next actions
 
-1. Obtain the exact hosting provider/plan details and complete the hosting verification checklist.
-2. Approve the architecture decision in IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md.
-3. Establish application repository structure, CI, automated tests, security controls, and deployment environments.
-4. Implement in small, reviewable, tested increments; release to Staging before any Production deployment.
+1. Reconcile and obtain owner review/merge authorization for the open architecture, content, design, and backlog PRs; no merge is implied by this status update.
+2. Complete Issue #42's database/API/privacy/security contracts and OpenAPI/contract-test gates.
+3. Verify branch protection/required checks with repository-owner access and record the result.
+4. Verify the exact AzarOnline cPanel plan and domain capabilities without changing ADR-0001.
+5. Establish the approved monorepo, executable CI, automated tests, and local development environment; then implement the first end-to-end service-request slice.
+6. Release to isolated Staging only after evidence-based gates; Production remains separately owner-authorized.
 
 ## 13. Release and truthfulness rules
 

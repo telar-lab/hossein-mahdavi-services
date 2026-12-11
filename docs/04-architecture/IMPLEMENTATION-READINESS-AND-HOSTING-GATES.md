@@ -1,9 +1,9 @@
 # Implementation Readiness and Hosting Verification Gates
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
-**Status:** UX design baseline complete; application implementation is gated on hosting and architecture verification  
-**Last reviewed:** 2026-12-07
+**Version:** 1.1.0  
+**Status:** UX textual baseline established; architecture accepted in ADR-0001 (PR #37); implementation follows the dependency-ordered backlog in PHASE-1-IMPLEMENTATION-BACKLOG.md  
+**Last reviewed:** 2026-12-11
 
 ## 1. Current verified state
 
@@ -15,9 +15,13 @@
 
 The next phase is application architecture and environment readiness, followed by code scaffolding and vertical-slice implementation.
 
-## 2. Architecture candidates
+## 2. Approved architecture (ADR-0001)
 
-### 2.1 Preferred direction when the host supports Node and PHP
+The project owner accepted the Phase 1 architecture in ADR-0001 (PR #37): Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST JSON `/api/v1`; Laravel Sanctum; target hosting direction AzarOnline cPanel.
+
+This decision is fixed for this implementation stream. Hosting checks below verify whether and how the purchased plan can operate the approved stack. They do not reopen architecture selection. A hosting incompatibility blocks deployment until a compatible operational configuration is approved; it does not authorize a silent stack substitution. Any architecture deviation requires a new ADR and explicit project-owner approval.
+
+### 2.1 Deployment configuration for the approved stack
 
 - Frontend: Next.js App Router with TypeScript and server rendering for crawlable public pages.
 - Backend: Laravel 13.x API with Sanctum session authentication.
@@ -29,17 +33,14 @@ The next phase is application architecture and environment readiness, followed b
 
 Evidence: Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, and MySQL configuration were verified in the Otragh project. This is a useful team baseline, not proof that the target host supports the same stack.
 
-### 2.2 Hosting-dependent alternatives
+### 2.2 Supported operational deployment patterns
 
-| Hosting capability | Recommended architecture direction | Risks/conditions |
-|---|---|---|
-| VPS with Node + PHP-FPM + MySQL | Next.js Node service + Laravel API + MySQL behind Nginx/Caddy | Requires server operations, patching, monitoring, backups, TLS, firewall, process supervision |
-| Managed host with supported persistent Node app + PHP | Next.js + Laravel if provider documents SSR/process support | Verify port/reverse-proxy behavior, deploy hooks, runtime versions, process persistence, and limits |
-| cPanel/shared hosting with Node app manager | Possible Next.js SSR + Laravel only if provider explicitly supports persistent Node processes and routing | Do not assume Node support from a Node version selector alone |
-| PHP-only shared hosting | Laravel server-rendered frontend (Blade, optionally progressive React enhancement) + Laravel backend | Next.js SSR cannot be deployed on a PHP-only host; separate managed Node hosting is another option |
-| Static-only hosting | Static frontend plus remote API only if dynamic content/SEO revalidation and admin flows are designed for it | Pure static export is not the default recommendation for database-driven content and authenticated admin |
+The deployment topology may vary while preserving the approved technologies:
+- Run Next.js as a persistent Node application and Laravel as a PHP application on the same provider when the plan supports both.
+- Run the Next.js application on a compatible managed Node service and Laravel/MySQL on the approved AzarOnline environment, if a same-provider plan cannot operate both runtimes and the owner approves the resulting service costs and data-flow boundaries.
+- Use separate subdomains or same-origin reverse-proxy routing only where supported and verified.
 
-Do not choose a deployment architecture from a hosting brand name alone. Confirm the exact purchased plan and provider documentation.
+A PHP-only plan, static-only export, or Node command execution without persistent process support does not satisfy the approved architecture by itself. Do not substitute Blade-only rendering, a client-only SPA, a different backend, or another database as an implementation shortcut. Record the incompatibility and obtain a new owner-approved ADR before any architecture change.
 
 ## 3. Hosting verification checklist
 
@@ -124,6 +125,8 @@ If hosting/deployment ownership or release cadence requires separate repositorie
 
 ## 6. Implementation order
 
+The detailed dependency graph, workstream acceptance criteria, test expectations, vertical-slice order, and release gates are maintained in `PHASE-1-IMPLEMENTATION-BACKLOG.md` (PR #39). The following gates are the controlling high-level sequence.
+
 ### Gate 0 — Environment and architecture
 - Verify hosting plan and domain.
 - Select deployment topology.
@@ -179,7 +182,7 @@ Each slice includes UI, API, database, validation, authorization, tests, accessi
 
 ## 7. CI baseline
 
-No CI workflow is currently confirmed. The first application PR must introduce workflows appropriate to the final stack.
+PR #37 introduces a documentation-integrity workflow and validator tests; exact-head run #29 passed on SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`. This is documentation CI only. The first application scaffold PR must introduce frontend, backend, database, API, security, and E2E workflows appropriate to the accepted stack.
 
 Minimum PR checks:
 - Formatting/lint.
@@ -248,9 +251,9 @@ Do not claim backups are working until a restore test has been completed.
 | PHP/Composer/MySQL versions | Unknown | Verify with provider |
 | SSH/deploy access | Unknown | Verify plan and safe access method |
 | Staging environment | Not provisioned/verified | Decide after hosting gate |
-| Frontend rendering architecture | Candidate only | ADR after host verification |
+| Frontend rendering architecture | Accepted: Next.js App Router + TypeScript, SSR/SSG/ISR | Configure deployment after host verification; no stack substitution without new ADR |
 | API origin/cookie topology | Open | ADR after domain/host verification |
-| CI workflow | Not present/verified | Add with app scaffold |
+| Documentation CI | Introduced in PR #37; exact-head run #29 passed | Keep docs validation; expand app CI with source scaffold |
 | Application code/tests | Not present/verified | Start after Gate 0 |
 | Production monitoring/backups | Not configured/verified | Select after host decision |
 
@@ -260,4 +263,4 @@ Production deployment, DNS cutover, data migration, destructive operations, or p
 
 ## 12. Immediate next action
 
-Obtain the exact hosting provider and plan (or confirm that hosting has not yet been purchased). With that evidence, choose the final frontend/backend deployment architecture and create the first application scaffold.
+Verify the exact purchased AzarOnline plan and domain/DNS evidence against the accepted ADR-0001. Then complete unresolved origin, retention, API, and media decisions and create the approved monorepo scaffold. Follow PHASE-1-IMPLEMENTATION-BACKLOG.md.
