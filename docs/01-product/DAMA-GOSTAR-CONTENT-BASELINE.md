@@ -1,9 +1,9 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Source:** Initial business information supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08  
-**Status:** Initial content received; operating-hours interval confirmed by project owner on 2026-12-10; remaining content and publication approval pending  
+**Status:** Operating interval, working-day rule, and public use of supplied brand images confirmed by project owner on 2026-12-11; other content approvals remain pending  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
 
 ## 1. Brand identity
@@ -63,13 +63,14 @@ Source statement: «ساعت کاری از ۸ تا ۸».
 
 **Confirmed interval:** 08:00–20:00 (Asia/Tehran), confirmed by the project owner on 2026-12-10.
 
-Still unresolved:
-- Which days of the week apply.
-- Whether hours are continuous or split.
-- Holiday/seasonal exceptions.
-- Whether these are office hours, phone-response hours, or field-service availability.
+**Confirmed operating-day rule:** All working days of the week, excluding holidays, as confirmed by the project owner on 2026-12-11.
 
-Do not infer 7-day availability or publish an «اکنون باز است» indicator until the operating days and service meaning are confirmed.
+Still unresolved:
+- Whether the 08:00–20:00 interval is continuous or split.
+- Whether these are office hours, phone-response hours, or field-service availability.
+- The exact holiday calendar and any exceptional closures.
+
+Do not infer 7-day availability or publish an «اکنون باز است» indicator unless the applicable holiday calendar and service meaning are implemented and verified.
 
 Do not display «اکنون باز است», 24-hour availability, emergency support, or guaranteed response time.
 
@@ -80,11 +81,11 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
-- Confirmed operating days and any holiday/seasonal exceptions (the 08:00–20:00 interval is confirmed; days and service meaning remain open).
+- Exact holiday calendar and exceptional closures; working-day rule is confirmed as all working days of the week except holidays.
 - Exact list/limits of nearby service areas.
 - Actual service catalogue and exact names/descriptions.
 - Equipment/brand names, licenses, certifications, warranties, and authorized-dealer status.
-- Logo and banner source files, file formats, resolution, crop preferences, usage rights, and alt-text context.
+- Logo and banner source files, file formats, resolution, crop preferences, and alt-text context; public-use permission for the two repository images was confirmed by the project owner on 2026-12-11.
 - Domain and hosting details.
 
 ## 6. Asset intake requirements
@@ -108,13 +109,14 @@ Until the files are actually present, the website design must use neutral layout
 - [ ] Edited About copy approved.
 - [ ] All service areas confirmed for actual coverage and public display.
 - [x] Time interval 08:00–20:00 confirmed by project owner on 2026-12-10.
-- [ ] Days of operation and exceptions confirmed.
+- [x] Working-day rule confirmed: all working days of the week except holidays (2026-12-11).
+- [ ] Exact holiday calendar and exceptional closures documented.
 - [ ] Clarify whether hours represent phone response, office, or field service.
 - [ ] Phone number verified.
 - [ ] WhatsApp number and enablement verified.
 - [ ] Public address visibility explicitly approved or left hidden.
 - [ ] Email/social profiles verified or omitted.
-- [ ] Logo/banner files attached, inspected, and usage rights confirmed.
+- [x] Two supplied logo/banner images inspected; public-use permission confirmed by the project owner on 2026-12-11. Preserve both files unchanged.
 - [ ] Final public services and equipment/brand claims approved.
 
 ## 8. Source-of-truth rules
