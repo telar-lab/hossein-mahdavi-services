@@ -21,7 +21,7 @@ Do not introduce microservices in Phase 1.
 
 Approved backend: Laravel 13, PHP 8.4, Eloquent, MySQL 8, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication.
 
-This direction aligns with inspected Otragh repository evidence. It remains subject to confirming target-host PHP and DB support. Do not use Express/PostgreSQL/Prisma as the default after the Otragh verification unless a documented decision establishes a better reason.
+This direction aligns with inspected Otragh repository evidence and is fixed by ADR-0001. Verify actual PHP, Composer, and MySQL capabilities on the purchased host before deployment. Do not substitute Express/PostgreSQL/Prisma or another stack without a new owner-approved ADR.
 
 Suggested modules:
 - Auth and Admin Users
