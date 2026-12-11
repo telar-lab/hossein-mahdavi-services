@@ -75,7 +75,6 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 ## 5. Missing information — do not invent
 
 - Separate WhatsApp number or confirmation that WhatsApp is enabled on the supplied phone number.
-- Separate WhatsApp number or confirmation that WhatsApp is enabled on the supplied phone number.
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
