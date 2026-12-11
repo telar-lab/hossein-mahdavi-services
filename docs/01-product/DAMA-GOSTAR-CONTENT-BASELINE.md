@@ -13,8 +13,8 @@
 | Persian brand/display name | دما گستر | Received; exact spacing/spelling confirmation pending |
 | English/transliterated name | Not supplied | Do not invent |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
-| Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source must remain unchanged |
-| Work/banner image | Supplied promotional/banner image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source must remain unchanged |
+| Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
+| Work/banner image | Supplied promotional/banner image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
 | Brand colors | Not supplied separately | Derive only after inspecting approved logo; do not infer final palette yet |
 
 The public-facing brand name is changing from the provisional project naming to «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
@@ -65,12 +65,9 @@ Source statement: «ساعت کاری از ۸ تا ۸».
 
 **Confirmed operating-day rule:** All working days of the week, excluding holidays, as confirmed by the project owner on 2026-12-11.
 
-Still unresolved:
-- Whether the 08:00–20:00 interval is continuous or split.
-- Whether these are office hours, phone-response hours, or field-service availability.
-- The exact holiday calendar and any exceptional closures.
+The working-day rule is complete: normal working days apply, with official holidays and announced closures excluded. No separate holiday calendar needs to be collected for this content baseline.
 
-Do not infer 7-day availability or publish an «اکنون باز است» indicator unless the applicable holiday calendar and service meaning are implemented and verified.
+The 08:00–20:00 interval is the published business-hours window. Do not infer emergency support or guaranteed response times.
 
 Do not display «اکنون باز است», 24-hour availability, emergency support, or guaranteed response time.
 
@@ -81,11 +78,11 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
-- Exact holiday calendar and exceptional closures; working-day rule is confirmed as all working days of the week except holidays.
+- 
 - Exact list/limits of nearby service areas.
 - Actual service catalogue and exact names/descriptions.
 - Equipment/brand names, licenses, certifications, warranties, and authorized-dealer status.
-- Logo and banner source files, file formats, resolution, crop preferences, and alt-text context; public-use permission for the two repository images was confirmed by the project owner on 2026-12-11.
+- Logo/banner source files are present and approved for unrestricted public use and adaptation; retain canonical originals and create derivatives separately as needed.
 - Domain and hosting details.
 
 ## 6. Asset intake requirements
@@ -93,13 +90,13 @@ Do not display «اکنون باز است», 24-hour availability, emergency sup
 When the logo and banner images are supplied to the project workspace:
 1. The two supplied image files are stored in PR #32 and have been visually inspected.
 2. The project owner approved their public website use on 2026-12-11.
-3. Preserve each source file exactly as supplied: no crop, retouch, recolor, recompression, redraw, embedded-text edit, or generated derivative.
-4. Display the images without modifying the source artwork; use separate HTML text for the business name when needed.
-5. Do not describe the banner as a completed client project unless that context is verified.
+3. Keep the original source files as canonical originals; never overwrite or discard them.
+4. Cropping, retouching, recoloring, resizing, recomposition, and optimized/adapted derivatives are approved; store derivatives separately and record their source and purpose.
+5. Preserve brand meaning and do not describe the banner as a completed client project unless that context is verified.
 6. Record meaningful Persian alt text based only on visible content; do not infer unseen details.
-7. Keep the source files and approval record in the project asset register.
+7. Keep the source files, derivatives, and approval record in the project asset register.
 
-The two approved source files are present in PR #32. Do not use placeholders in place of these approved files when the PR is merged; do not modify the source artwork.
+The two approved source files are present in PR #32. Use them or documented derivatives where appropriate; retain the originals.
 
 ## 7. Publication approval checklist
 
@@ -109,13 +106,12 @@ The two approved source files are present in PR #32. Do not use placeholders in 
 - [ ] All service areas confirmed for actual coverage and public display.
 - [x] Time interval 08:00–20:00 confirmed by project owner on 2026-12-10.
 - [x] Working-day rule confirmed: all working days of the week except holidays (2026-12-11).
-- [ ] Exact holiday calendar and exceptional closures documented.
-- [ ] Clarify whether hours represent phone response, office, or field service.
+- [x] Working-day rule: all working days except holidays; holiday exclusions follow the applicable official/announced holiday calendar.
 - [ ] Phone number verified.
 - [ ] WhatsApp number and enablement verified.
 - [ ] Public address visibility explicitly approved or left hidden.
 - [ ] Email/social profiles verified or omitted.
-- [x] Two supplied logo/banner images inspected; public-use permission confirmed by the project owner on 2026-12-11. Preserve both files unchanged.
+- [x] Two supplied logo/banner images inspected; public-use permission confirmed by the project owner on 2026-12-11. Preserve canonical originals; adaptation and derivatives are approved.
 - [ ] Final public services and equipment/brand claims approved.
 
 ## 8. Source-of-truth rules
