@@ -7,9 +7,9 @@
 
 ## 1. Purpose and scope
 
-This note evaluates the contrast behavior of the provisional hexadecimal palette in the visual handoff. It does not claim that the values are exact pixel samples from the source artwork. It does not alter, crop, recolor, compress, or generate derivatives of either client-supplied image.
+This note evaluates the contrast behavior of the provisional hexadecimal palette in the visual handoff. It does not claim that the values are exact pixel samples from the source artwork. The project owner has approved public use and adaptation of both supplied images, including cropping, recoloring, retouching, recomposition, and derivatives. Canonical originals remain preserved separately.
 
-The two original assets remain authoritative visual references and must remain byte-for-byte unchanged. Exact color sampling from the original source files and final owner approval are still required before tokens are declared final.
+The two original assets remain authoritative visual references and must be retained as canonical originals. Image adaptation is approved; exact color sampling from source files and final owner approval of digital token values are still required before tokens are declared final.
 
 ## 2. Contrast method and acceptance criteria
 
@@ -67,7 +67,7 @@ Contrast ratios below use the WCAG relative-luminance formula for opaque sRGB co
 ## 6. Required verification before token lock
 
 - [ ] Sample exact colors from the original source assets using a reproducible color-sampling method; record sample locations and values.
-- [ ] Obtain owner approval for the selected digital palette.
+- [ ] Obtain owner approval for the selected digital palette (image-use approval does not automatically lock color tokens).
 - [ ] Recalculate contrast with full precision for every actual foreground/background pair, including hover, active, disabled, focus, error, success, and warning states.
 - [ ] Verify keyboard focus and essential component boundaries against adjacent surfaces.
 - [ ] Test at 200% zoom and narrow viewport widths; confirm no color-only communication.
