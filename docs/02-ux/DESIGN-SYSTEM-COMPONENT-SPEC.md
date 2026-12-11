@@ -27,7 +27,7 @@ This document does not override product behavior, data contracts, permissions, o
 - Every interactive component has keyboard behavior, visible focus, and defined states.
 - Do not use color as the only carrier of meaning.
 - Never fabricate company facts, contacts, credentials, testimonials, project results, service coverage, or operational availability.
-- Preserve client-supplied artwork byte-for-byte; no crop, retouch, recolor, recompression, redraw, or embedded-text replacement.
+- Retain client-supplied original artwork as canonical source files. The owner has approved public use and adaptation, including crop, retouch, recolor, recomposition, and optimized derivatives; store derivatives separately and preserve brand meaning.
 
 ## 3. Token model
 
@@ -207,7 +207,7 @@ Shared card anatomy may include media, eyebrow/category, heading, summary, metad
 - Use the approved shared public shell specification as the source of truth.
 - Header must work with keyboard, screen readers, touch, and narrow viewports.
 - Mobile navigation must expose open/closed state and manage focus correctly.
-- Use the supplied symbol artwork at its natural proportions; do not edit the asset.
+- Use the supplied symbol artwork; adaptations and responsive derivatives are permitted under the approved asset workflow.
 - Live text brand name is «دما گستر» as separate HTML text where needed.
 
 ### 6.2 Hero and CTA bands
@@ -291,7 +291,7 @@ Shared card anatomy may include media, eyebrow/category, heading, summary, metad
 - Keep identifiers, URLs, and code snippets directionally isolated where needed.
 - Avoid hard-coded left/right icons when direction changes their meaning; directional icons should mirror appropriately.
 - All user-facing strings should be centralized for consistent terminology and review.
-- Preserve exact approved Persian brand spelling and content. Do not alter source artwork text.
+- Preserve approved Persian brand spelling and brand meaning when adapting artwork.
 
 ## 9. Accessibility and quality acceptance
 
@@ -315,7 +315,7 @@ Responsive verification widths from the visual handoff: 360, 390, 768, 1024, 128
 
 ## 10. Performance and implementation constraints
 
-- Reserve image/media dimensions and use appropriate responsive image delivery without modifying the original source assets in the repository.
+- Reserve image/media dimensions and use appropriate responsive image delivery while retaining canonical original source assets in the repository.
 - Avoid unnecessary client-side rendering for content that can be rendered by the approved Next.js rendering strategy.
 - Prevent layout shifts and avoid loading large media before needed.
 - Keep component APIs small and typed; document non-obvious variants.
@@ -354,5 +354,5 @@ The following remain open and must not be silently treated as approved:
 - Version this document when shared component contracts or token semantics change.
 - Record rationale, affected components/pages, migration needs, accessibility impact, and test evidence for each material change.
 - Keep page-level UX specifications and implementation synchronized.
-- Do not change brand assets or publish unapproved content through a design-system change.
+- Use the approved asset-adaptation workflow; do not publish unapproved business claims or content through a design-system change.
 - Any exception must identify its scope, owner approval, expiry/review condition, and compensating accessibility or security measure.
