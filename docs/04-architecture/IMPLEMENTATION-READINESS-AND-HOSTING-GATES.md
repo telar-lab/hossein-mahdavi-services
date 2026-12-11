@@ -33,17 +33,14 @@ This decision is fixed for this implementation stream. Hosting checks below veri
 
 Evidence: Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, and MySQL configuration were verified in the Otragh project. This is a useful team baseline, not proof that the target host supports the same stack.
 
-### 2.2 Hosting capability assessment (not stack alternatives)
+### 2.2 Supported operational deployment patterns
 
-| Hosting capability | Recommended architecture direction | Risks/conditions |
-|---|---|---|
-| VPS with Node + PHP-FPM + MySQL | Next.js Node service + Laravel API + MySQL behind Nginx/Caddy | Requires server operations, patching, monitoring, backups, TLS, firewall, process supervision |
-| Managed host with supported persistent Node app + PHP | Next.js + Laravel if provider documents SSR/process support | Verify port/reverse-proxy behavior, deploy hooks, runtime versions, process persistence, and limits |
-| cPanel/shared hosting with Node app manager | Possible Next.js SSR + Laravel only if provider explicitly supports persistent Node processes and routing | Do not assume Node support from a Node version selector alone |
-| PHP-only shared hosting | Laravel server-rendered frontend (Blade, optionally progressive React enhancement) + Laravel backend | Next.js SSR cannot be deployed on a PHP-only host; separate managed Node hosting is another option |
-| Static-only hosting | Static frontend plus remote API only if dynamic content/SEO revalidation and admin flows are designed for it | Pure static export is not the default recommendation for database-driven content and authenticated admin |
+The deployment topology may vary while preserving the approved technologies:
+- Run Next.js as a persistent Node application and Laravel as a PHP application on the same provider when the plan supports both.
+- Run the Next.js application on a compatible managed Node service and Laravel/MySQL on the approved AzarOnline environment, if a same-provider plan cannot operate both runtimes and the owner approves the resulting service costs and data-flow boundaries.
+- Use separate subdomains or same-origin reverse-proxy routing only where supported and verified.
 
-Do not infer capabilities from the AzarOnline brand name or a Node version selector alone. Confirm the exact purchased plan and provider documentation. Preserve the approved stack unless a formally approved ADR changes it.
+A PHP-only plan, static-only export, or Node command execution without persistent process support does not satisfy the approved architecture by itself. Do not substitute Blade-only rendering, a client-only SPA, a different backend, or another database as an implementation shortcut. Record the incompatibility and obtain a new owner-approved ADR before any architecture change.
 
 ## 3. Hosting verification checklist
 
