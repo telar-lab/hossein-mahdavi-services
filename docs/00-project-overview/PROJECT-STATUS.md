@@ -19,7 +19,7 @@ Provisional public brand/display name: «دما گستر»; tagline: «مهند�
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours confirmed by the project owner: 08:00–20:00 (Asia/Tehran) on all working days of the week, excluding holidays. Exact holiday calendar and whether the interval means office, phone-response, or field-service hours remain to be clarified. Two supplied brand images are present in PR #32; the project owner approved their public use on 2026-12-11. The source images must remain unchanged. Phone, WhatsApp, email, public address, exact holiday calendar, social links, and final copy approval remain pending. Public-use permission for the two supplied brand images is approved; the source files must remain unchanged.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours confirmed by the project owner: 08:00–20:00 (Asia/Tehran) on all working days of the week, excluding holidays. Holiday exclusions follow the applicable official/announced holiday calendar. The confirmed public hours are 08:00–20:00 on working days. Two supplied brand images are present in PR #32; the project owner approved their public use on 2026-12-11. The canonical source images must be retained; adaptation and derivatives are approved. Phone, WhatsApp, email, public address, social links, and final copy approval remain pending. Public-use permission for the two supplied brand images is approved; the source files must remain unchanged.
 
 Target audiences: household and commercial customers.
 
@@ -66,7 +66,7 @@ Open gates:
 
 ## 7. Client information pending
 
-Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas, exact holiday calendar and the meaning of the confirmed 08:00–20:00 interval; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and remaining contact/publication details; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 
