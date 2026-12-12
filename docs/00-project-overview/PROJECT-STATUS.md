@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.19.0  
-**Status:** Frontend foundation on Draft PR #45; last validated code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows; subsequent docs-only branch snapshot has Actions attempts failing before steps/logs; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6 passed all three workflows; UI-only cleanup SHA 04dc passed Web/Docs but Browser was cancelled; current docs-only head 4e0f has Actions failures before executable steps/logs; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,7 +73,7 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last validated code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits extend the current branch through c4746d92a7829f150599ee5e7db0aed2fc15d648; base/main SHA: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b; current docs-only PR head: 4e0f5a7d8878cbc603a37b8d16dcf42b0807427a. Current main HEAD is 2ef150310348c7b585989d79f9edb0cfd68868ef; PR branch is 0 commits behind current main.
 
 All three workflows passed on that exact head:
 - Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
@@ -88,7 +88,7 @@ Content-integrity correction: About copy and detailed service catalogue remain u
 
 The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
 
-A Vercel bot comment on PR #45 references a Ready deployment from project hossein-mahdavi-services-tests. The connected Vercel context, however, lists no project linked to this repository/commit and exact-SHA deployment lookup returned no linked project/deployment. Treat Preview identity as unverified until team/project/Git source and exact deployment SHA are confirmed.
+A Vercel bot comment reports a Ready deployment for hossein-mahdavi-services-tests with rootDirectory=tests. This is not the Next.js app at repository root. The connected Vercel context cannot resolve the project/deployment (404); no valid app Preview is verified. Confirm the owning team, rootDirectory=., repository, branch and exact SHA before using a Preview for acceptance.
 
 Latest docs-only branch head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a: Web Quality #138, Browser Quality #52 and Documentation Quality #162 completed with failure before runner allocation. GitHub job metadata reports runner_id=0, empty runner_name and steps=[] for all three; no test step ran and no logs exist. The cause is unknown. The last validated application-code SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Do not call current-branch CI green until Actions can allocate runners and all required workflows pass on the current head.
 
@@ -107,7 +107,7 @@ No Laravel application, migrations, API integration, admin authentication, reque
 
 ESLint 9.39.5 remains an explicitly tracked EOL compatibility exception because the currently resolved lint-plugin peer ranges stop at ESLint 9. Do not force ESLint 10 with legacy peer dependency bypasses; plan a deliberate compatible lint-stack migration.
 
-No backend implementation, migrations, API integration, admin authentication, request persistence, Vercel Preview deployment, production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
+No backend implementation, migrations, API integration, admin authentication, request persistence, valid app Preview deployment, production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
 
 ## 13. Next actions
 

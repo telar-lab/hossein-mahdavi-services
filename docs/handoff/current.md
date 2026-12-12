@@ -3,7 +3,7 @@
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at current PR base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
+Current main HEAD: 2ef150310348c7b585989d79f9edb0cfd68868ef (PR #45 metadata retains 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe as original base; compare shows PR branch 0 commits behind current main)
 Current working branch: feat/44-phase1-application-foundation
 Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
 Current PR head: see PR #45; last observed runner-failure snapshot: 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch updates are documentation-only
@@ -23,7 +23,7 @@ Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45
 |---|---|---|
 | PR #37 / ADR-0001 | Merged | Approved architecture and documentation CI baseline available on main |
 | Issue #36 | Open | Assess remaining enforcement/app-layer criteria; branch-protection gap remains in #33 |
-| Issue #33 | Open | Last observed main.protected=false; manual gate only; verify settings again before relying on enforcement |
+| Issue #33 | Open | Previously observed main.protected=false; current protection API read returned 403, so enforcement is unverified; manual gate only until Admin confirmation |
 | PR #32 | Open | Brand asset originals and approved usage recorded; review exact head before merge |
 | PR #34 | Open | Confirmed business hours and asset-use approval; review before merge |
 | PR #41 | Open, stacked on #34 | Primary phone approval; merge only after #34 |
@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows, documentation-only record commits were added through c4746d92a7829f150599ee5e7db0aed2fc15d648. New workflow attempts on docs-only head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a reported failure before runner allocation and returned no steps/logs (Web Quality #138, Browser Quality #52, Documentation Quality #162). GitHub job metadata shows runner_id=0 and empty runner_name for all three jobs. Cause is unknown; do not interpret these as product-test failures, but do not claim current-branch CI is green. Application source has not changed since the last green code-bearing SHA. Verify GitHub Actions availability/policy, then rerun the exact current branch head.
+After the last fully green code-bearing SHA 165ab6, the only later application-code change was UI cleanup SHA 04dc (removal of a decorative empty-state glyph); Web Quality #49006581765 and Documentation Quality #49006581693 passed, while Browser Quality #49006581708 was cancelled by subsequent docs commits. Current docs-only head 4e0f5a7d8878cbc603a37b8d16dcf42b0807427a has all three Actions workflows marked failure before executable steps; logs are unavailable. Earlier metadata shows runner_id=0 and empty runner_name. Treat this as runner-allocation failure of unknown cause, not as application-test failure or PASS. Current exact-head CI is not green. Verify Actions availability/policy, then rerun all required workflows on the current exact branch head.
 
 ## Current implementation truth
 
@@ -63,9 +63,12 @@ After the code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all t
 
 ## Vercel Preview — unresolved identity
 
-A Vercel bot comment on PR #45 references a Ready deployment from a project named hossein-mahdavi-services-tests. However, the connected Vercel context lists no project linked to telar-lab/hossein-mahdavi-services; project listing is empty and exact-SHA deployment lookup returned no linked project/deployment. The public URL could not be resolved through the connected account. Treat the bot comment as unverified, not as evidence that the current PR head is deployed. Verify the owning team, project, repository, branch and deployment SHA before using any Preview for acceptance.
+A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-services-tests with rootDirectory=tests and alias hossein-mahdavi-services-tests.vercel.app. This is a test-root project, not the Next.js app at repository root. The connected Vercel context cannot resolve the project or deployment (project/deployment lookup 404; no linked project listed). No valid app Preview is verified. Verify owning team, project, rootDirectory=., repository, branch and exact deployment SHA before using any Preview for acceptance.
 
 ## Risks, blockers and decisions
+
+Branch synchronization check against current main 2ef150310348c7b585989d79f9edb0cfd68868ef: PRs #32/#34/#38/#40/#41 are 2 commits behind; #34 and #40 are currently non-mergeable; #41 is stacked on #34. Update/rebase and rerun exact-head checks before any merge.
+
 
 See docs/engineering/dependencies.md and docs/engineering/control-register.md. Key blockers: client approval authority, unresolved DB/API/privacy/security decisions, UX audit, unpinned browser-test tools, Vercel project identity, hosting plan, domain/DNS, branch protection, backups/restore, monitoring and support ownership.
 

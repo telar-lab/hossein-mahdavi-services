@@ -7,7 +7,7 @@ Audit outcome: PARTIAL — initial adoption baseline; project execution evidence
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
 Main SHA at initial assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
-Current main SHA verified as PR #45 base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
+Current main HEAD observed 2026-12-12: 2ef150310348c7b585989d79f9edb0cfd68868ef. PR #45 metadata retains 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe as its original base; compare confirms the PR branch is 0 commits behind current main.
 Central standard: Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged.
 Immutable central baseline: 66d6cc02784a8145c165dcae26908dd74da2dedc
 Central main observed: 0fa89419c6a5965b3920a72350006d34ce23c131 (current main at assessment; not a substitute for the immutable baseline).
@@ -80,8 +80,8 @@ Repository implementation state — latest verified PR head (2026-12-12):
 - Browser evidence artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 screenshots across six public routes and three viewport classes; expires 2026-12-26 17:52 UTC. A sample of the latest desktop/mobile screenshots was manually inspected; full UX sign-off is not complete.
 - The Browser Quality workflow installs @playwright/test and @axe-core/playwright temporarily without pinned versions or a lockfile entry. Track as a reproducibility follow-up; do not describe the browser-test toolchain as fully locked.
 - No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
-- Docs-only follow-up commit c4746d92a7829f150599ee5e7db0aed2fc15d648 triggered new workflow attempts (#136/#50/#160), which reported failure before any job steps and exposed no logs; cause is unknown. Do not treat these as application-test failures, but do not claim current-head documentation CI is green until a real job executes.
-- A Vercel bot comment on PR #45 references a Ready deployment from a project named hossein-mahdavi-services-tests, but the connected Vercel account currently lists no project linked to this repository/commit and cannot resolve that deployment. Treat the Preview association as unverified until team/project/Git source and exact SHA are confirmed.
+- Current docs-only head 4e0f5a7d8878cbc603a37b8d16dcf42b0807427a has Web Quality #? / Documentation Quality #? / Browser Quality #? marked failure before any job steps; job details expose steps=null and logs are unavailable. Earlier docs-only snapshots show runner_id=0 and empty runner_name. Treat this as an Actions runner-allocation failure of unknown cause, not an application test result. Current exact-head CI is NOT GREEN.
+- A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-services-tests with rootDirectory=tests and alias hossein-mahdavi-services-tests.vercel.app. This is a test-root project, not the Next.js app at repository root. The connected Vercel context cannot resolve the project or deployment (project/deployment lookup 404; no linked project listed). No valid app Preview is verified.
 
 ## 5. Data, security and privacy
 
@@ -100,9 +100,9 @@ No production personal data or secrets were inspected during this baseline audit
 |---|---|
 | Local frontend source | Exists on PR #45 only; not merged to main |
 | Documentation CI | Active on main after PR #37; exact-head run #48833900582 passed; post-merge run #48964568665 passed |
-| Frontend CI | Web Quality #129, Documentation Quality #153, and Browser Quality #43 passed on exact PR head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; not yet on main |
+| Frontend CI | Last fully green code-bearing head 165ab6 (Web #129, Docs #153, Browser #43). UI-only cleanup head 04dc: Web/Docs passed, Browser cancelled. Current docs-only head 4e0f: all three workflows failed before executable steps/logs; not green on current head or main |
 | Backend / database CI | Not present / not assessed because application source is not on main |
-| GitHub main protection | protected=false; manual branch/PR/review/CI procedure only, not platform enforcement |
+| GitHub main protection | Previously observed protected=false; current protection API read returned 403. Enforcement is unverified; retain manual PR/review/exact-SHA gate until Admin confirmation |
 | Staging | Not evidenced |
 | Production | Not evidenced; no Production authorization granted |
 | Hosting plan / runtime | AzarOnline cPanel target direction; purchased plan and capabilities unverified |
