@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.9.0  
+**Version:** 2.9.1  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
 **Last reviewed:** 2026-12-12
 
@@ -27,7 +27,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Owner-confirmed subset recorded; PR #32 remains open/unmerged; remaining copy/content approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
-| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; deterministic lockfile committed; npm ci validation pending; prior Web Quality #48970326828 and Documentation quality #48970326830 passed on pre-lockfile head 3216db5; UX QA remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; deterministic lockfile committed; Web Quality #48970963277 and Documentation quality #48970963265 passed on exact code head 19f54e1 with npm ci; UX QA remains open |
 
 ## 3. Public wireframe register
 
