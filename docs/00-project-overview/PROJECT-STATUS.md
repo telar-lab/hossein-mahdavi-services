@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Version:** 2.20.0  
+**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Vercel Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -13,13 +13,13 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 ## 2. Client and business context
 
-Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
+Content source: Amirhossein Mahdavi. The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Use the supplied logo/banner artwork unchanged; wording embedded in the images is not to be edited in this phase. The internal project ID HM-SERVICE-001 and repository name remain unchanged.
+Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Owner approval for public use and adaptation of both supplied brand images is recorded in PR #32. Preserve canonical originals unchanged; create and document derivatives separately. The approved emblem is used in the frontend.
 
-Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
+Client-supplied service domains include building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and provenance are recorded in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours and the all-working-days-except-holidays rule are confirmed in open PR #34; public use/adaptation permission for the two supplied brand images is also recorded in #34, with source assets in PR #32. Primary business phone is recorded in open PR #41, stacked on #34. These client-content changes are not yet merged to main. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
+Received service-area list: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours: 08:00–20:00 Asia/Tehran on working days excluding holidays. Primary phone: 09054945338. These owner-confirmed details are recorded in open content PRs and are not yet merged to main. Public service coverage, final service catalogue and About copy remain unapproved. WhatsApp enablement, email, public address, social links, credentials, and project publication permissions remain pending.
 
 Target audiences: household and commercial customers.
 
@@ -30,14 +30,11 @@ Target audiences: household and commercial customers.
 - Estimated Phase 1 duration: 18–28 working days, dependent on timely client inputs and approvals.
 - Technical warranty: 60 days after handover, limited to defects in agreed and delivered functionality.
 - Optional monthly support was discussed at 1,200,000 toman with limited scope; binding only if present in the final agreement.
-- Production setup/deployment work is part of Phase 1; domain and hosting purchases are separate.
-- Future phases require separate discovery, scope, and pricing.
-- Do not record payment collection arrangements in client-facing documents.
 - The signed/final agreement takes precedence over this project summary.
 
 ## 4. Phase 1 scope
 
-Included: public Home, About, Services, Service Detail, Portfolio, Portfolio Detail, Blog, Article Detail, Contact, Service Request; admin Login, Dashboard, Requests/Details, Services, Portfolio, Blog, General Settings; server-validated request intake; content management; basic technical SEO; responsive implementation; Production deployment.
+Included scope: public Home, About, Services, Service Detail, Portfolio, Portfolio Detail, Blog, Article Detail, Contact, Service Request; admin Login, Dashboard, Requests/Details, Services, Portfolio, Blog, General Settings; server-validated request intake; content management; basic technical SEO; responsive implementation; Production deployment.
 
 Request fields: full name, phone, service, city, and area required; exact address, description, image, and preferred contact time optional.
 
@@ -49,80 +46,81 @@ Calls and WhatsApp conversations are not automatically captured. Only website-su
 
 ## 5. Document baseline
 
-Original source texts 1–9 were supplied in the project conversation. Reconciled repository baselines are present. See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not represented as verbatim transcripts.
+See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not represented as verbatim transcripts.
 
-## 6. Verified technical evidence and unresolved decisions
+## 6. Approved architecture and open contracts
 
-Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
+ADR-0001 is approved and merged through PR #37. Approved Phase 1 architecture: Modular Monolith; Next.js App Router + TypeScript for public pages; Laravel 13 + PHP 8.4 target; MySQL 8; REST API under /api/v1; Laravel Sanctum for SPA/session authentication. Exact hosting plan/domain topology remain unverified and are deployment gates.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+Issue #42 / PR #43 cover database, API, privacy, and security contracts. They must be resolved before backend implementation and migrations. Host-dependent cookie domain, CORS, CSRF, Sanctum stateful domains, storage, and runtime decisions require verified host/domain evidence.
 
-Open gates:
-- Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
-- Select SEO-capable frontend rendering/deployment based on host evidence.
-- Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior.
-- Finalize private file serving, session policy, request retention/deletion, and preferred-contact-time representation.
-- Define production monitoring, log retention, backup/restore ownership, and incident/rollback procedure.
+## 7. Client inputs still pending
 
-## 7. Client information pending
+Final approval of edited About copy, exact service catalogue, public coverage of the proposed cities, verified contact channels/address/social links, brands/equipment/credentials, real portfolio evidence and publication permissions, domain and hosting details. No unconfirmed claims may reach Production.
 
-Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and working days/hours; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+## 8. UX and design progress
 
-No unconfirmed content may reach Production.
+Public and Admin textual UX specifications are recorded in the repository (public sequence 10.1–10.8; Admin Login, shell, dashboard, requests, services, portfolio, blog, settings). Textual specifications are not Figma source files or high-fidelity visual artifacts. See `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`.
 
-## 8. Public UX design progress
+## 9. Engineering delivery controls
 
-| Stage | Area | Actual status |
-|---|---|---|
-| 10.1 | Home | Existing structural/textual specification; prior acceptance is recorded in project history |
-| 10.2 | Service Request Form | Existing structural/textual specification aligned with PRD |
-| 10.3 | Services Listing and Detail | Existing structural/textual specification |
-| 10.4 | Portfolio Listing and Detail | Implementation-ready UX specification merged in PR #8 |
-| 10.5 | Blog Listing and Article Detail | Implementation-ready UX specification merged in PR #9 |
-| 10.6 | About | Implementation-ready UX specification merged in PR #11 |
-| 10.7 | Contact | Implementation-ready UX specification merged in PR #13 |
-| 10.8 | Shared public shell and global states | Implementation-ready UX specification merged in PR #15 |
-
-Textual specifications are not Figma source files, deployed UI, or proof of application implementation. The owner does not require separate visual previews in chat; implementation-ready design decisions are recorded in the specifications.
-
-## 9. Admin UX design progress
-
-- Admin Login, shared Admin Shell, and Dashboard: specifications merged in PR #17.
-- Requests list/detail/status workflow: specification merged in PR #19.
-- Services list/create/edit: specification merged in PR #21.
-- Portfolio list/create/edit: specification merged in PR #23.
-- Blog list/create/edit: specification merged in PR #25.
-- General Settings: specification merged in PR #27.
-
-Phase 1 has one administrator account. No public registration, customer accounts, multi-user role matrix, technician accounts, or full CRM are included.
-
-## 10. Engineering delivery model
-
-The project is led through explicit product, architecture, implementation, QA, CI, and DevOps gates. See `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
-
-Required controls:
-- Issue-first scope and acceptance criteria.
-- Separate feature/fix branches and pull requests; no direct development on `main`.
-- Diff review and security review for sensitive changes.
-- Automated CI on the exact PR head commit; failed required checks block merge.
-- Unit, integration, end-to-end, accessibility, SEO/rendering, security, and manual QA as applicable.
+- Issue-first scope, acceptance criteria, feature branches, pull requests, and diff review.
+- Automated CI on the exact PR head; failed required checks block merge.
+- Appropriate source/unit, integration, end-to-end, accessibility, SEO/rendering, security, and manual QA.
 - Staging before Production; explicit owner authorization for Production.
-- Backups, tested restore procedure, monitoring, logs, rollback, and release records.
-- Documentation, implementation, tests, and project status updated together.
+- Backups, tested restore, monitoring, privacy-aware logs, rollback, and release records.
+- Documentation, implementation, tests, and status updated together.
 
-## 11. Current implementation and CI state
+## 10. Current implementation and exact-head evidence
 
-The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b (Web #131 and Docs #155 passed; Browser #45 cancelled); current PR head a1ae275cff00d03ac770e14c8961424514e715f0 (docs-only commits continue after the latest code-bearing SHA). Current main HEAD is 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); PR #45 base matches current main and is 0 commits behind.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+All three workflows passed on that exact head:
+- Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
+- Documentation Quality run #49006119984 (run 153): repository documentation integrity passed.
+- Browser Quality run #49006119999 (run 43): 20 passed / 4 intentional skips. Chromium, Firefox and WebKit cover public-route rendering, responsive overflow at 360/390/768/1024/1280/1440px, keyboard mobile navigation and baseline HTTP security headers. Chromium additionally runs axe against WCAG 2.2 A/AA tags (all tagged violations fail the test) and captures screenshots; Firefox/WebKit skip only these Chromium-only tasks.
+- Browser evidence artifact #16630760872 contains 18 screenshots across six public routes and mobile/tablet/desktop viewport classes; it expires 2026-12-26 17:52 UTC.
+- Latest screenshots were manually sampled for layout and content integrity. This does not constitute final design sign-off, full visual regression testing, manual contrast verification or screen-reader testing.
 
-## 12. Immediate next actions
+The frontend includes the RTL public shell, responsive navigation, shared contact configuration, direct-contact CTAs, self-hosted Vazirmatn variable font with SIL OFL attribution, canonical-origin validation, production/indexing gates, approval-aware robots/sitemap, baseline response security headers and regression tests.
 
-1. Complete PR #37 review and verify CI on its final exact head SHA.
-2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
-3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
-4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
+Content-integrity correction: About copy and detailed service catalogue remain unapproved and are withheld. The homepage uses only the approved broad activity description and direct-contact path; the Services page explains that the catalogue is pending approval; service-detail slugs return 404. Portfolio/Blog remain empty; request submission is inactive. No unapproved service-area claims or fabricated case studies/articles are published.
 
-## 13. Release and truthfulness rules
+The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow now pins @playwright/test@1.66.0 and @axe-core/playwright@4.14.1 in its install command; exact-head CI verification remains pending due runner allocation (DEP-013).
 
-Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+A valid Vercel app Preview is now verified: project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, Next.js, root directory ".". READY deployment dpl_3rSje2uPuerUSnr5teVVCWyLHh4u is built from code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9; build logs show TypeScript success, 11 generated routes and deployment completion. SSO protection is enabled for deployments except custom domains; reviewers need authorized team access. This is a Preview only (project live=false; target=null), not Production.
+
+At code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9: Web #167, Browser #81 and Documentation #191 failed before executable steps. Browser rerun again failed with steps=null/no logs; Web/Docs reruns were queued at last check. This is runner-allocation failure, not application-test evidence. No tests ran on the current head; the last fully green code-bearing SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Treat this as a reproduced GitHub Actions runner-allocation failure of unknown cause, not as application test failure or PASS.
+
+No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
+
+## 11. Remaining release gates
+
+- Manual screen-reader testing (including VoiceOver/NVDA), rendered contrast sampling, final brand palette sampling/approval, and full interaction-state visual review.
+- Final About copy and service catalogue approval; unapproved routes remain noindex/out of sitemap.
+- CSP nonce strategy; dependency/security review; full security verification.
+- Resolve Issue #42 / PR #43 API, database, privacy, retention, upload, and security contracts before backend implementation.
+- Verify actual hosting/domain capabilities, then staging and production security/release checks.
+- Real service imagery and approved portfolio evidence; do not substitute stock imagery as company work.
+
+## 12. Known technical exception and truthful status
+
+ESLint 9.39.5 remains an explicitly tracked EOL compatibility exception because the currently resolved lint-plugin peer ranges stop at ESLint 9. Do not force ESLint 10 with legacy peer dependency bypasses; plan a deliberate compatible lint-stack migration.
+
+No backend implementation, migrations, API integration, admin authentication, request persistence, valid app Preview deployment for exact PR head (SSO-protected), production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
+
+## 13. Next actions
+
+1. Keep exact latest PR-head CI evidence synchronized in PR and transfer register.
+2. Continue visual/accessibility manual review and design token approval.
+3. Complete Issue #42 / PR #43 contracts and verify hosting before backend.
+4. Implement backend vertical slices only after contracts; then staging and explicit Production approval.
+
+## 14. Release and truthfulness rules
+
+Never delete, skip, weaken, or bypass tests to make CI green. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+## Production deployment governance finding — BLOCKED (R3)
+
+An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `target=production`, source branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and aliases including `hossein-mahdavi-services.vercel.app`. GitHub repository default branch is `main`; the Vercel domain record reports the default domain verified. The exact owner approval and configured Vercel Production Branch are not established by available reads. No pause, rollback, domain/alias reassignment or production setting change was performed. Treat Production release status as BLOCKED pending exact owner confirmation.
+

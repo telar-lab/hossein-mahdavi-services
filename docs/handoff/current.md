@@ -3,61 +3,87 @@
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at handoff update: 2ef150310348c7b585989d79f9edb0cfd68868ef
-Current working branch: docs/engineering-system-adoption-hm-service-001
+Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
+Current working branch: feat/44-phase1-application-foundation
+Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
+Last assessed PR branch head: 79c8f8cda229eca856bfccad4db2ba7933eccb07 (docs-only after the code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9); latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 (pins Playwright/axe); prior UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged. Resolve live branch tip from PR #45 metadata.
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Handoff date: 2026-12-12
+Handoff date: 2026-12-12 (refreshed against PR branch head 79c8f8cda229eca856bfccad4db2ba7933eccb07)
 Prepared by: Engineering reviewer
 
 ## Current approved scope and lifecycle gate
 
 Phase 1 is the Dama Gostar public service website, single-admin panel, service-request intake and content management. Explicit exclusions are in PROJECT_RULES.md and docs/project-profile.md.
 
-Lifecycle: G4 Build has started only for the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records were merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff.
+Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records are merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff. An existing Production-target deployment was discovered and is recorded as a BLOCKED R3 governance finding; do not pause, rollback or change settings without exact owner approval.
 
 ## Current Issues / PRs / ADRs and dependency order
 
 | Item | State | Next condition |
 |---|---|---|
-| PR #37 / ADR-0001 | Merged | Architecture and documentation CI baseline available on main |
-| Issue #36 | Open | Documentation CI is now active; assess remaining enforcement/app-layer criteria and keep branch-protection gap in #33 |
-| Issue #33 | Open | Main branch protection remains disabled; manual gate only |
+| PR #37 / ADR-0001 | Merged | Approved architecture and documentation CI baseline available on main |
+| Issue #36 | Open | Assess remaining enforcement/app-layer criteria; branch-protection gap remains in #33 |
+| Issue #33 | Open | Previously observed main.protected=false; current protection API read returned 403, so enforcement is unverified; manual gate only until Admin confirmation |
 | PR #32 | Open | Brand asset originals and approved usage recorded; review exact head before merge |
 | PR #34 | Open | Confirmed business hours and asset-use approval; review before merge |
 | PR #41 | Open, stacked on #34 | Primary phone approval; merge only after #34 |
-| Issue #35 / PR #38 | Open | Complete UX/design audit; palette/font/contrast remain provisional |
+| Issue #35 / PR #38 | Open | Complete UX/design audit; exact palette sampling, typography, contrast and visual handoff remain provisional |
 | Issue #42 / PR #43 | Open / Draft | Resolve database/API/privacy/security contract decisions; no backend build before completion |
 | Issue #39 / PR #40 | Open | Reconcile implementation backlog and status after dependencies |
-| Issue #44 / PR #45 | Open / Draft | Frontend foundation; exact-head Web Quality run #48950483920 passed; lockfile and browser QA remain outstanding |
+| Issue #44 / PR #45 | Open / Draft | Assessed head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; last fully green code-bearing SHA 165ab; Web #164, Docs #188, Browser #78 and reruns fail before executable steps; Vercel Preview READY for assessed SHA but SSO-protected; manual UX and independent review remain |
 
-## Checks actually run
+## Exact-head quality evidence — PR #45
 
-| Check | Exact SHA | Environment | Result | Evidence |
-|---|---|---|---|---|
-| Documentation quality | 801d4fe87345cf8c6966e64db3c01c8072e3dd01 | GitHub Actions | PASS | Run #48833900582 |
-| Post-merge documentation quality | 1220bf834439c275330ee4f72526fd88bbd9048a | GitHub Actions | PASS | Run #48964568665 |
-| Web Quality | 4676b33f0aabbeacb82118ca68beee6a45ae6b87 | GitHub Actions / PR #45 | PASS | Run #48950483920 |
-| Browser / responsive / keyboard / screen-reader QA | N/A | Not run | NOT RUN | No evidence supplied |
+Last validated code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
+
+| Check | Exact SHA | Result | Evidence |
+|---|---|---|---|
+| Web Quality #129 | 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e | PASS | npm ci; 25 source tests; ESLint; TypeScript; Production Build; npm audit --audit-level=high found 0 vulnerabilities |
+| Documentation Quality #153 | 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e | PASS | Repository documentation integrity workflow |
+| Browser Quality #43 | 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e | PASS | 20 passed / 4 intentional skips across Chromium, Firefox and WebKit |
+
+Browser coverage: all public routes render without runtime errors; responsive overflow checked at 360/390/768/1024/1280/1440px; mobile navigation keyboard-operable; baseline HTTP security headers checked; canonical, robots, sitemap and unapproved service-detail 404 behavior checked. Chromium runs axe against WCAG 2.2 A/AA tags and fails on any tagged violation; zero violations were reported. Axe and screenshot capture run only once in Chromium, hence the four intentional skips under Firefox/WebKit.
+
+Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 images across six routes and mobile/tablet/desktop classes. Artifact expires 2026-12-26 17:52 UTC. Latest desktop/mobile screenshots were sampled manually; this is not final design sign-off or screen-reader QA.
+
+## Current PR branch validation boundary
+
+After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. At code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9, Web #167, Docs #191 and Browser #81 failed before executable steps; reruns also failed before steps. The subsequent docs-only branch snapshot 6cc853bf6e913f532661520446eb88796dfca1ec produced Web #171, Docs #195 and Browser #85, all failing with steps=null/no logs; reruns again failed before steps. This is persistent GitHub Actions runner-allocation failure, not application-test evidence or PASS. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
+
+## Current implementation truth
+
+- Frontend exists on PR #45 only; it is not merged to main.
+- Public About copy and detailed service catalogue remain withheld pending client approval. Service-detail slugs are not publicly routable (404). Portfolio and Blog remain empty; no fabricated content is shown.
+- Request form is intentionally inactive; primary CTAs use confirmed direct contact.
+- package-lock.json is committed and application dependencies install with npm ci.
+- Browser workflow pins @playwright/test@1.66.0 and @axe-core/playwright@4.14.1 in its install command; exact-head CI verification remains pending due runner allocation (DEP-013).
+- No backend source, migrations, live API, admin authentication, request persistence, Staging, Production deployment or merge is evidenced.
+- Independent human review is absent; the GitHub PR has no review submissions.
+- GitHub branch protection was last observed disabled; no protection-setting change was made in this work.
+
+## Production target — blocked pending owner verification
+
+An existing Vercel deployment was found with `target=production`: `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ`, READY, branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`. Aliases include `hossein-mahdavi-services.vercel.app` and `hossein-mahdavi-services-mohammad-goli-talari.vercel.app`; the first domain is verified. GitHub repository default branch is `main`. Vercel's project read reports `live=false`, but this does not negate the explicit production target/alias. The exact approval record and Vercel Git > Production Branch setting remain unverified. No Production setting, domain, alias, pause, rollback or deployment action was changed. Treat this as an R3 gate and do not proceed with Production operations until exact owner approval is confirmed.
+
+## Vercel Preview — verified, access-gated
+
+Vercel project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, uses Next.js, and builds from root ".". READY deployment dpl_3rSje2uPuerUSnr5teVVCWyLHh4u corresponds exactly to code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 on feat/44-phase1-application-foundation. Preview alias: https://hossein-mahdavi-services-git-feat-4-c878c9-mohammad-goli-talari.vercel.app. Build logs confirm TypeScript, 11 generated routes, and successful deployment. SSO protection is enabled for deployments except custom domains; reviewer access must be verified. Project live=false and deployment target=null: this is Preview, not Production.
 
 ## Risks, blockers and decisions
 
-See docs/engineering/dependencies.md and docs/engineering/control-register.md. Key blockers: client approval authority, unresolved DB/API/privacy/security decisions, UX audit, missing deterministic lockfile, hosting plan, branch protection, operations readiness.
+Branch synchronization check against current main 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe: PRs #32/#34/#38/#40/#41 are 3 commits behind; #34 and #40 are non-mergeable; #41 is stacked on #34. Update/rebase and rerun exact-head checks before any merge.
 
-## Known limitations
 
-- Project-local adoption documents are merged through PR #46; conformance remains PARTIAL and controls are not all verified.
-- GitHub main.protected=false; manual PR/review/CI process is not platform enforcement.
-- Documentation CI does not validate application behavior.
-- Web Quality is currently on unmerged PR #45 only; no frontend CI workflow is on main yet.
-- No backend source, migrations, Staging or Production environment is evidenced.
-- No Production release, data migration, DNS change, purchase, access change or external customer communication is authorized.
+See docs/engineering/dependencies.md and docs/engineering/control-register.md. Key blockers: client approval authority, unresolved DB/API/privacy/security decisions, UX audit, unpinned browser-test tools, Vercel project identity, hosting plan, domain/DNS, branch protection, backups/restore, monitoring and support ownership.
 
-## Next safe action
+## Next safe actions
 
-1. Complete the independent baseline audit follow-up and keep the control register current.
-2. PR #45 has an updated CI status; add package-lock.json, switch to npm ci, and rerun exact-head Web Quality before accepting the frontend foundation.
-3. Continue the design audit and contract decisions in #35/#42, with client-dependent choices explicitly pending until authorized.
-4. Reconcile client content PRs #32/#34/#41 in dependency order after exact-head validation.
-5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
+1. Obtain independent human review for PR #45 and keep it Draft until review and manual UX gates are complete.
+2. Complete Issue #35 / PR #38: final brand palette sampling/approval, typography, rendered contrast, keyboard/200% zoom and screen-reader testing.
+3. Browser tool versions are now pinned in the workflow; verify successful exact-head Browser Quality execution (DEP-013).
+4. Confirm authorized reviewers can access the exact-SHA Vercel Preview through team SSO; perform manual route/visual review without changing deployment protection (DEP-014).
+5. Complete Issue #42 / PR #43 contracts and verify hosting/domain before backend implementation.
+6. Reconcile client content PRs #32/#34/#41 in dependency order after exact-head validation.
+7. Refresh Project Status, Document Transfer Register, Notion project profile and central portfolio record after this evidence update.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.

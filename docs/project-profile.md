@@ -1,15 +1,16 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
 Project ID: HM-SERVICE-001
-Profile version: 1.0.0
+Profile version: 1.3.0
 Prepared: 2026-12-12
 Audit outcome: PARTIAL — initial adoption baseline; project execution evidence remains incomplete.
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
+Main SHA at initial assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
+Current main HEAD verified via GitHub branch API 2026-12-12: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (protected=false). This is also PR #45 base; PR #45 is 0 commits behind current main. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head/merge parent, not the current main HEAD.
 Central standard: Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged.
 Immutable central baseline: 66d6cc02784a8145c165dcae26908dd74da2dedc
-Central main observed: 0fa89419c6a5965b3920a72350006d34ce23c131 (current main at assessment; not a substitute for the immutable baseline).
+Central main observed 2026-12-12: df110635a40baf91b601a75497623dbf42658a27 (navigation only; not a substitute for immutable baseline).
 
 ## 1. Identity and authority
 
@@ -69,12 +70,18 @@ Approved architecture recorded in ADR-0001, merged through PR #37:
 
 Architecture approval does not prove that the purchased hosting plan supports the required Node/PHP runtime, extensions, process model, workers, storage, database version or deployment topology. Exact hosting plan evidence is not yet available; this is a deployment gate, not permission to silently replace the approved stack.
 
-Repository implementation state at assessment:
-- main contains project documentation and the approved ADR/documentation-quality workflow; it does not yet contain the frontend application.
-- PR #45 (feat/44-phase1-application-foundation) contains the initial Next.js frontend foundation, is Draft/open/unmerged, and has exact-head Web Quality run #48950483920 successful on 4676b33f0aabbeacb82118ca68beee6a45ae6b87.
-- PR #45 has no package-lock.json at that exact head. Its workflow currently uses npm install; deterministic dependency installation remains a corrective action.
+Repository implementation state — latest verified PR head (2026-12-12):
+- main remains documentation-first and contains the approved ADR/documentation-quality workflow; the frontend application is still unmerged.
+- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Latest assessed PR head: a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe; PR is mergeable and 0 commits behind base. Resolve live branch tip from PR #45 metadata. Last fully green code-bearing head remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e (Web #129, Docs #153, Browser #43 PASS). Latest code-bearing UI cleanup 04dc6adb352c888dbca0a1328014d40c1d67351b has Web #131 and Docs #155 PASS; Browser #45 was cancelled. At code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9, Web #167, Docs #191 and Browser #81 failed before executable steps; Browser rerun again failed with steps=null/no logs while Web/Docs reruns were queued at last check. This is not a test result; current exact-head CI remains unverified. Current exact-head CI is NOT VERIFIED; do not infer application test failure or PASS.
+- The frontend foundation includes Next.js App Router + TypeScript, Persian RTL public shell, responsive navigation, shared content/contact config, contact-first CTAs, licensed self-hosted Vazirmatn, HTTPS canonical-origin validation, approval-aware robots/sitemap gates, and baseline security headers.
+- Detailed About copy and service catalogue are intentionally withheld pending client approval. Service-detail slugs are not publicly routable (404); no invented portfolio/blog items are shown; request submission remains inactive.
+- package-lock.json is committed and Web Quality uses npm ci. On the last validated code-bearing PR head: Web Quality run #129 passed (25 source tests, ESLint, TypeScript, Production Build, npm audit --audit-level=high; zero vulnerabilities); Documentation Quality run #153 passed; Browser Quality run #43 passed (20 passed, 4 intentional skips). The skipped cases are Chromium-only axe/screenshots under Firefox and WebKit projects.
+- Chromium axe checks now fail on any WCAG-tagged violation and passed on all public routes. Browser tests also cover route rendering, responsive overflow, mobile keyboard navigation, actual HTTP security headers, canonical/robots/sitemap behavior, and the 404 behavior of unapproved service slugs.
+- Browser evidence artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 screenshots across six public routes and three viewport classes; expires 2026-12-26 17:52 UTC. A sample of the latest desktop/mobile screenshots was manually inspected; full UX sign-off is not complete.
+- The Browser Quality workflow now pins @playwright/test@1.66.0 and @axe-core/playwright@4.14.1 in its install command; exact-head verification is pending because the current Browser workflow could not allocate a runner. Application dependencies remain locked through package-lock and npm ci.
 - No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
-- Browser/responsive/keyboard/screen-reader/visual QA has not been evidenced.
+- Latest docs-only snapshots (including b70c2d4548a4eb61d02080a5dfc6380043aa54c8) show all three Actions workflows failing before executable steps; job details expose steps=null and logs are unavailable. Earlier attempts showed runner_id=0 and empty runner_name. Treat as Actions runner-allocation failure of unknown cause, not a code-test result. Current exact-head CI is NOT GREEN.
+- A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-services-tests with rootDirectory=tests and alias hossein-mahdavi-services-tests.vercel.app. This is a test-root project, not the Next.js app at repository root. The connected Vercel context cannot resolve the project or deployment (project/deployment lookup 404; no linked project listed). No valid app Preview is verified.
 
 ## 5. Data, security and privacy
 
@@ -93,10 +100,10 @@ No production personal data or secrets were inspected during this baseline audit
 |---|---|
 | Local frontend source | Exists on PR #45 only; not merged to main |
 | Documentation CI | Active on main after PR #37; exact-head run #48833900582 passed; post-merge run #48964568665 passed |
-| Frontend CI | Web Quality workflow and source-level tests exist on PR #45; exact-head run #48950483920 passed |
+| Frontend CI | Last fully green code-bearing head 165ab6 (Web #129, Docs #153, Browser #43). UI-only cleanup head 04dc: Web/Docs passed, Browser cancelled. Later docs-only snapshots show Actions failure before executable steps/logs; current PR head is authoritative in PR #45 metadata. Not green on current head or main |
 | Backend / database CI | Not present / not assessed because application source is not on main |
-| GitHub main protection | protected=false; manual branch/PR/review/CI procedure only, not platform enforcement |
-| Staging | Not evidenced |
+| GitHub main protection | Previously observed protected=false; current protection API read returned 403. Enforcement is unverified; retain manual PR/review/exact-SHA gate until Admin confirmation |
+| Staging | Not evidenced; Vercel branch Preview exists for exact PR head, but it is not a dedicated Staging environment and is SSO-protected |
 | Production | Not evidenced; no Production authorization granted |
 | Hosting plan / runtime | AzarOnline cPanel target direction; purchased plan and capabilities unverified |
 | Domain / DNS / SSL | Ownership and operational configuration unverified |
@@ -115,6 +122,11 @@ Adoption outcome: PARTIAL. The profile, control register, dependency register, e
 ## 8. Review
 
 Adoption owner: Company Engineering System Owner, with project-specific authority to be verified.
-Last assessed: 2026-12-12.
-Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
+Last assessed: 2026-12-12; PR #45 and Vercel evidence refreshed against exact head a1ae275cff00d03ac770e14c8961424514e715f0.
+Next review: after PR #45 independent review and manual UX sign-off, PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 design audit, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
+
+## Production deployment governance finding (2026-12-12)
+
+An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `target=production`, source branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and aliases including `hossein-mahdavi-services.vercel.app`. GitHub repository default branch is `main`. The first domain is verified in Vercel. Exact owner approval and the configured Vercel Production Branch are not established by available reads. This is a BLOCKED R3 governance finding, not evidence of an approved release. No Production change, pause, rollback, alias or domain operation was performed.
+

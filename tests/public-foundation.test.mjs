@@ -1,0 +1,219 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("all agreed initial public route entrypoints exist", async () => {
+  const routes = [
+    "../src/app/page.tsx",
+    "../src/app/about/page.tsx",
+    "../src/app/services/page.tsx",
+    "../src/app/portfolio/page.tsx",
+    "../src/app/blog/page.tsx",
+    "../src/app/contact/page.tsx",
+    "../src/app/request-service/page.tsx",
+    "../src/app/not-found.tsx",
+  ];
+  for (const route of routes) await access(new URL(route, import.meta.url));
+});
+
+test("root document declares Persian language and RTL direction", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(layout, /<html lang="fa" dir="rtl">/);
+  assert.match(layout, /id="main-content"/);
+});
+
+test("confirmed primary contact number is consistent", async () => {
+  const site = await read("../src/lib/site.ts");
+  const contact = await read("../src/app/contact/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(site, /09054945338/);
+  assert.match(contact, /site\.phone/);
+  assert.doesNotMatch(contact, /serviceAreas|محدوده خدمات|شهرهای تحت پوشش/);
+  const about = await read("../src/app/about/page.tsx");
+  const footer = await read("../src/components/site-footer.tsx");
+  for (const page of [about, footer]) assert.doesNotMatch(page, /serviceAreas|محدوده خدمات|محدوده ارائه خدمات/);
+  assert.match(request, /site\.phone/);
+  assert.doesNotMatch(site, /0905\s+494\s+5338/);
+});
+
+test("unapproved portfolio and blog content are not fabricated", async () => {
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  assert.match(portfolio, /پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده/);
+  assert.match(blog, /مقاله‌ای منتشر نشده است/);
+  for (const page of [portfolio, blog]) {
+    assert.ok(page.includes('href="/services"'));
+    assert.ok(page.includes('href="/contact"'));
+    assert.match(page, /<Breadcrumbs/);
+  }
+});
+
+test("service request does not claim successful submission before API exists", async () => {
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(request, /ارسال درخواست هنوز فعال نشده است/);
+  assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
+});
+test("approved Dama Gostar emblem is present and used by the shared header", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
+  assert.ok(header.includes('src="/brand/dama-gostar-emblem.jpeg"'));
+  assert.match(header, /alt=""/);
+});
+test("all inner public pages use the shared accessible breadcrumb component", async () => {
+  const pages = await Promise.all([
+    read("../src/app/about/page.tsx"),
+    read("../src/app/blog/page.tsx"),
+    read("../src/app/contact/page.tsx"),
+    read("../src/app/portfolio/page.tsx"),
+    read("../src/app/request-service/page.tsx"),
+    read("../src/app/services/page.tsx"),
+  ]);
+  const breadcrumbs = await read("../src/components/breadcrumbs.tsx");
+  for (const page of pages) assert.match(page, /<Breadcrumbs/);
+  assert.match(breadcrumbs, /<nav className="breadcrumbs" aria-label="مسیر صفحه">/);
+  assert.match(breadcrumbs, /<ol>/);
+  assert.match(breadcrumbs, /aria-current={index === items.length - 1 \? "page" : undefined}/);
+  assert.match(breadcrumbs, /<Link href={item.href}>/);
+});
+
+test("homepage uses the approved emblem watermark and a real contact-first conversion path", async () => {
+  const home = await read("../src/app/page.tsx");
+  await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
+  assert.match(home, /dama-gostar-emblem\.jpeg/);
+  assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
+  assert.match(home, /href={site\.phoneHref}/);
+  assert.doesNotMatch(home, /services\.map/);
+  assert.match(home, /فهرست تفصیلی خدمات پس از تأیید نهایی منتشر خواهد شد/);
+});
+
+test("mobile navigation is native, keyboard-operable disclosure and phone CTA is direct", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  assert.match(header, /<details className="mobile-menu">/);
+  assert.match(header, /<summary aria-label=/);
+  assert.match(header, /aria-label="ناوبری موبایل"/);
+  assert.match(header, /href={site\.phoneHref}/);
+});
+
+test("public indexing is gated and empty or inactive routes are not indexable", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  const origin = await read("../src/lib/site-origin.ts");
+  const robots = await read("../src/app/robots.ts");
+  const sitemap = await read("../src/app/sitemap.ts");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(layout, /isPublicIndexingEnabled\(\)/);
+  assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
+  assert.match(robots, /disallow: "\/"/);
+  assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
+  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
+  for (const page of [portfolio, blog, request]) assert.match(page, /index: false/);
+});
+
+test("production browser security headers are configured", async () => {
+  const config = await read("../next.config.ts");
+  for (const header of [
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "Cross-Origin-Opener-Policy",
+    "Strict-Transport-Security",
+  ]) assert.ok(config.includes(header), `Missing security header: ${header}`);
+});
+
+test("public pages declare canonical metadata and the empty request route is noindex", async () => {
+  const about = await read("../src/app/about/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  for (const page of [about, services, contact]) assert.match(page, /canonical/);
+  const detail = await read("../src/app/services/[slug]/page.tsx");
+  assert.match(detail, /dynamicParams = false/);
+  assert.match(detail, /index: false/);
+  assert.match(request, /index: false/);
+});
+
+test("inactive request form is not used as a primary conversion action", async () => {
+  const home = await read("../src/app/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
+  assert.match(services, /href={site\.phoneHref}/);
+});
+
+test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
+  const helper = await read("../src/lib/site-origin.ts");
+  assert.match(helper, /origin\.protocol !== "https:"/);
+  assert.match(helper, /origin\.username/);
+  assert.match(helper, /origin\.password/);
+  const layout = await read("../src/app/layout.tsx");
+  const robots = await read("../src/app/robots.ts");
+  const sitemap = await read("../src/app/sitemap.ts");
+  for (const file of [layout, robots, sitemap]) assert.match(file, /getPublicSiteOrigin/);
+});
+
+test("licensed Persian variable font is self-hosted and loaded with Next font optimization", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  const css = await read("../src/app/globals.css");
+  await access(new URL("../public/fonts/Vazirmatn-Variable.woff2", import.meta.url));
+  await access(new URL("../public/fonts/OFL.txt", import.meta.url));
+  assert.match(layout, /next\/font\/local/);
+  assert.match(layout, /preload: true/);
+  assert.match(css, /var\(--font-vazirmatn\)/);
+});
+
+test("confirmed contact facts are rendered from the single site configuration", async () => {
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  const footer = await read("../src/components/site-footer.tsx");
+  for (const page of [home, contact, request, footer]) {
+    assert.match(page, /site\.phone|site\.phoneHref/);
+  }
+  for (const page of [home, contact, footer]) assert.match(page, /site\.hours/);
+});
+
+test("unapproved About and service catalog content is excluded from indexing and sitemap", async () => {
+  const about = await read("../src/app/about/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const detail = await read("../src/app/services/[slug]/page.tsx");
+  const sitemap = await read("../src/app/sitemap.ts");
+  for (const page of [about, services]) assert.match(page, /index: false/);
+  assert.match(detail, /dynamicParams = false/);
+  assert.match(about, /متن نهایی معرفی دما گستر هنوز برای انتشار عمومی تأیید نشده است/);
+  assert.match(services, /فهرست نهایی خدمات و توضیحات آن‌ها هنوز برای انتشار عمومی تأیید نشده است/);
+  assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
+  assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
+});
+
+test("mobile header has compact 360px-safe layout rules", async () => {
+  const css = await read("../src/app/globals.css");
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /\.brand-copy small\{display:none\}/);
+  assert.match(css, /\.header-cta\{min-width:78px/);
+});
+
+test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  const origin = await read("../src/lib/site-origin.ts");
+  assert.ok(layout.includes("isPublicIndexingEnabled()"));
+  assert.ok(origin.includes("PUBLIC_INDEXING_ENABLED"));
+  assert.ok(origin.includes("getPublicSiteOrigin() !== null"));
+  assert.ok(layout.includes('alternates: metadataBase ? { canonical: "/" } : undefined'));
+});
+
+test("page canonical URLs are absolute and omitted when no valid public origin exists", async () => {
+  const helper = await read("../src/lib/site-origin.ts");
+  assert.ok(helper.includes("export function getCanonicalUrl(path: string): string | undefined"));
+  assert.ok(helper.includes("new URL(path, origin).toString()"));
+  assert.ok(helper.includes('path.startsWith("//")'));
+  for (const path of ["../src/app/about/page.tsx", "../src/app/services/page.tsx", "../src/app/contact/page.tsx"]) {
+    const page = await read(path);
+    assert.ok(page.includes("getCanonicalUrl"));
+  }
+});

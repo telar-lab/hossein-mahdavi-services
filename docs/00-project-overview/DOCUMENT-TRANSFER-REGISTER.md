@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 2.20.0  
+**Status:** Public/Admin UX baseline established; frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; Phase 1 contract register on Draft PR #43; manual UX, client-content, contract and independent-review gates remain open  
+**Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
 
@@ -24,7 +24,10 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
+| 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
+| 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; last audited PR branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07; resolve live tip from PR #45 metadata; last fully green code-bearing head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest Web #180, Docs #204 and Browser #94 failed before executable steps with steps=null/no logs. Latest code-bearing workflow change f44 pins Playwright 1.66.0 and axe Playwright 4.14.1; CI verification pending due runner allocation. About/service catalogue remain withheld pending client approval; service-detail slugs return 404; manual screen-reader/contrast/design review remains open. Vercel Preview dpl_HCHD5D2DiZLprGZh6rwi9rr5FATn READY for exact branch head, root ".", SSO-protected. Existing Production-target deployment dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ from feature branch is a BLOCKED R3 governance finding pending exact owner approval and Production Branch inspection. |
 
 ## 3. Public wireframe register
 
@@ -64,16 +67,34 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+- PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
+- PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Historical exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`; these do not validate later commits.
+- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, approved emblem and banner assets, self-hosted licensed Vazirmatn variable font, mobile disclosure navigation, contact-first conversion paths, and Playwright/axe browser quality with screenshot artifacts. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Application-code commit `612f167a4306351b0527598135c9d9c9b1e2a1f2` passed Web Quality #48980490828, Documentation Quality #48980490810, and Browser Quality #48980490817. The latest PR head including documentation, `983e0f6f5d2ac2d6d11eac3903f4a1fc5b94641d`, independently passed Web Quality #48981671451, Documentation Quality #48981671535, and Browser Quality #48981671456. Browser Quality route rendering, responsive overflow, and keyboard navigation passed in Chromium, Firefox, and WebKit; axe and screenshot capture ran in Chromium. Latest exact-head browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48981671456.
+- The connected Vercel context on 2026-12-12 lists no accessible project linked to this repository. A historical Vercel bot comment reports a Ready project named hossein-mahdavi-services-tests with rootDirectory=tests; that is not the Next.js app at repository root and cannot be used for app visual acceptance. Project/deployment API lookups return 404. A valid app Preview remains unverified; import must use rootDirectory=. and the intended feature branch, without promoting it to Production. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
+- Breadcrumbs use semantic ordered-list navigation, the current page is marked with `aria-current="page"`, and keyboard focus is visible. The benchmark includes qualitative reference research plus Chromium screenshots and automated responsive/keyboard/axe checks. Manual screen-reader testing, rendered contrast sampling, final brand palette approval, and full design sign-off remain open. Automated Firefox/WebKit coverage passed on the latest exact head; manual browser and assistive-technology review remains necessary.
+- Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
+
+This register distinguishes branch implementation from merged main content and must be refreshed when PRs merge or new evidence is produced.
 
 ## 7. Rules
 
-- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
+- Owner-confirmed brand-image usage/adaptation, phone, service areas, and business hours are recorded in the open content PRs; do not treat unmerged PR content as canonical main content or publish unapproved copy.
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
 - Record provenance, version, status, and unresolved decisions.
-- Do not turn logical database design into migrations until architecture, retention, and API decisions are sufficiently settled.
-- Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
+- Do not turn logical database design into migrations until the API, privacy, retention, security, and host-dependent decisions are sufficiently settled.
+- The approved frontend architecture is Next.js App Router + TypeScript; verify target-host capabilities before finalizing runtime/deployment topology.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+
+## Current branch validation note — 2026-12-12
+
+The last fully green code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web #129, Docs #153 and Browser #43. UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. Code-bearing head f44fdccf113e3d1061e6bb15b695727b46afadf9 failed Web #167, Docs #191 and Browser #81 before executable steps. Reruns were attempted and again failed with steps=null/no logs. No current-head tests executed; classify as Actions runner-allocation failure of unknown cause, not code-test failure or PASS.
+
+## Production deployment governance — R3 blocker
+
+Existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with target=production, branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and production-domain aliases. GitHub default branch is `main`; exact owner approval and Vercel Production Branch configuration are not verified. No production controls or aliases were changed. Do not treat this deployment as an approved release; owner confirmation and exact approval evidence are required before any R3 follow-up.
+
