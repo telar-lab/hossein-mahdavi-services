@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "درباره ما", alternates: { canonical: "/about" } };
+export const metadata: Metadata = { title: "درباره ما", alternates: { canonical: "/about" }, robots: { index: false, follow: true } };
 
 export default function AboutPage() {
   return (
