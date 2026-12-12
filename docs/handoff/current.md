@@ -61,6 +61,10 @@ After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed W
 - Independent human review is absent; the GitHub PR has no review submissions.
 - GitHub branch protection was last observed disabled; no protection-setting change was made in this work.
 
+## Production target — blocked pending owner verification
+
+An existing Vercel deployment was found with `target=production`: `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ`, READY, branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`. Aliases include `hossein-mahdavi-services.vercel.app` and `hossein-mahdavi-services-mohammad-goli-talari.vercel.app`; the first domain is verified. GitHub repository default branch is `main`. Vercel's project read reports `live=false`, but this does not negate the explicit production target/alias. The exact approval record and Vercel Git > Production Branch setting remain unverified. No Production setting, domain, alias, pause, rollback or deployment action was changed. Treat this as an R3 gate and do not proceed with Production operations until exact owner approval is confirmed.
+
 ## Vercel Preview — verified, access-gated
 
 Vercel project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, uses Next.js, and builds from root ".". READY deployment dpl_3rSje2uPuerUSnr5teVVCWyLHh4u corresponds exactly to code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 on feat/44-phase1-application-foundation. Preview alias: https://hossein-mahdavi-services-git-feat-4-c878c9-mohammad-goli-talari.vercel.app. Build logs confirm TypeScript, 11 generated routes, and successful deployment. SSO protection is enabled for deployments except custom domains; reviewer access must be verified. Project live=false and deployment target=null: this is Preview, not Production.
