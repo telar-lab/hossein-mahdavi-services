@@ -15,10 +15,6 @@ export function SiteFooter() {
           <a href={site.phoneHref} dir="ltr">{site.phone}</a>
           <p>{site.hours}</p>
         </div>
-        <div>
-          <h2>محدوده خدمات</h2>
-          <p>{site.serviceAreas.join("، ")}</p>
-        </div>
       </div>
       <div className="container footer-bottom">© {new Date().getFullYear()} {site.name}</div>
     </footer>
