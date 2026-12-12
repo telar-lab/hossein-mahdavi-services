@@ -13,16 +13,20 @@ type BreadcrumbsProps = {
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav className="breadcrumbs" aria-label="مسیر صفحه">
-      {items.map((item, index) => (
-        <Fragment key={item.label}>
-          {index > 0 ? <span aria-hidden="true">/</span> : null}
-          {item.href && index < items.length - 1 ? (
-            <Link href={item.href}>{item.label}</Link>
-          ) : (
-            <span aria-current="page">{item.label}</span>
-          )}
-        </Fragment>
-      ))}
+      <ol>
+        {items.map((item, index) => (
+          <Fragment key={item.label}>
+            {index > 0 ? <li className="breadcrumb-separator" aria-hidden="true">/</li> : null}
+            <li aria-current={index === items.length - 1 ? "page" : undefined}>
+              {item.href && index < items.length - 1 ? (
+                <Link href={item.href}>{item.label}</Link>
+              ) : (
+                <span>{item.label}</span>
+              )}
+            </li>
+          </Fragment>
+        ))}
+      </ol>
     </nav>
   );
 }
