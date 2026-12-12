@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.2  
+**Version:** 2.9.3  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -111,19 +111,17 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `8197681c5307653961cf05f8af05b77f68249e08`.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `510e6d76e1d9c3524606915f3bc355202fa787c5`.
 
-Exact-head evidence on that SHA:
-- Web Quality run #48970035813: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
-- Documentation quality run #48970035797: SUCCESS.
+The previous exact-head checks remain historical evidence only. The current head `510e6d76e1d9c3524606915f3bc355202fa787c5` contains a semantic ordered-list breadcrumb update and regression assertions; its Web Quality run is pending after an initial test-syntax failure was diagnosed and corrected in the following commit. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`. Do not treat earlier green runs as validation of this latest code head.
 
-These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` (lockfileVersion 3) is now committed on PR #45. The Web Quality workflow now installs with `npm ci --no-audit --no-fund`. The deterministic-install configuration passed on exact code head `19f54e11abc9bde33c81a26aa7e4ad78e76bc919`: Web Quality run #48970963277 succeeded with npm ci, source tests, ESLint, TypeScript typecheck, and production build. Documentation quality run #48970963265 also succeeded. This does not replace browser, accessibility, or manual UX QA.
+These automated checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA.
 
 Dependency maintenance exception: the lockfile currently pins ESLint 9.39.5, which is EOL. The current eslint-config-next dependency tree includes eslint-plugin-import 2.32.0, eslint-plugin-jsx-a11y 6.10.2, and eslint-plugin-react 7.37.5, whose published peer ranges stop at ESLint 9. Do not force ESLint 10 with --legacy-peer-deps. Track a deliberate lint-stack migration when compatible plugin releases are available. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
 ## 12. Immediate next actions
 
-1. Generate and commit a deterministic `package-lock.json`, switch the Web Quality workflow to `npm ci`, and rerun checks on the exact PR #45 head.
+1. Verify Web Quality and Documentation Quality on the current exact PR #45 head after the semantic breadcrumb and regression-test changes.
 2. Complete Issue #35 / PR #38 visual design reconciliation, final token approval, and browser/accessibility QA for the public foundation.
 3. Complete Issue #42 / PR #43 database, API, privacy, and security contracts, including OpenAPI and contract tests, before backend implementation.
 4. Verify the actual AzarOnline plan/domain capabilities before locking runtime deployment details.
