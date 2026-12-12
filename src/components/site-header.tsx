@@ -3,13 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { navigation, site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -48,7 +47,7 @@ export function SiteHeader() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 8.2 4l2 4.5-2.1 1.7a15 15 0 0 0 5.7 5.7l1.7-2.1 4.5 2-.5 3.2a2 2 0 0 1-2.2 1.7A16.5 16.5 0 0 1 3.3 6.7 2 2 0 0 1 5 4.5Z" /></svg>
             <span>تماس</span>
           </a>
-          <div className="mobile-menu-wrap" ref={menuRef}>
+          <div className="mobile-menu-wrap">
             <button
               className="mobile-menu-toggle"
               type="button"
@@ -61,8 +60,7 @@ export function SiteHeader() {
               <span />
               <span />
             </button>
-            {menuOpen && (
-              <div className="mobile-menu-panel" id="mobile-primary-navigation">
+            <div className="mobile-menu-panel" id="mobile-primary-navigation" hidden={!menuOpen}>
                 <div className="mobile-menu-heading">
                   <span>دسترسی به صفحات</span>
                   <button type="button" className="mobile-menu-close" onClick={() => setMenuOpen(false)} aria-label="بستن منو">×</button>
@@ -85,7 +83,6 @@ export function SiteHeader() {
                   <a href={site.phoneHref} dir="ltr">{site.phone}</a>
                 </div>
               </div>
-            )}
           </div>
         </div>
       </div>
