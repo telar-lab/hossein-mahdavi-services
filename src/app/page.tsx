@@ -27,7 +27,7 @@ export default function HomePage() {
         <div className="card-grid">
           {services.slice(0, 3).map((service, index) => (
             <article className="service-card" key={service.title}>
-              <span className="card-index">۰{index + ۱}</span>
+              <span className="card-index">۰{index + 1}</span>
               <h3>{service.title}</h3>
               <p>{service.summary}</p>
               <Link href={`/services/${service.slug}`}>جزئیات خدمات <span aria-hidden="true">←</span></Link>
