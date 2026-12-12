@@ -35,7 +35,7 @@ test("confirmed primary contact number is consistent", async () => {
   const about = await read("../src/app/about/page.tsx");
   const footer = await read("../src/components/site-footer.tsx");
   for (const page of [about, footer]) assert.doesNotMatch(page, /serviceAreas|محدوده خدمات|محدوده ارائه خدمات/);
-  assert.match(request, /09054945338/);
+  assert.match(request, /site\.phone/);
   assert.doesNotMatch(site, /0905\s+494\s+5338/);
 });
 
