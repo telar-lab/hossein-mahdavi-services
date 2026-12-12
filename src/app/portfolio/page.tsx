@@ -29,7 +29,7 @@ export default function PortfolioPage() {
         <div className="container cta-inner">
           <div>
             <p className="eyebrow">شروع همکاری</p>
-            <h2>برای بررسی نیاز خود و دریافت راهنمایی، درخواست خدمات ثبت کنید.</h2>
+            <h2>برای بررسی نیاز خود و دریافت راهنمایی، با ما تماس بگیرید.</h2>
           </div>
           <Link className="button button-light" href="/contact">تماس با ما</Link>
         </div>
