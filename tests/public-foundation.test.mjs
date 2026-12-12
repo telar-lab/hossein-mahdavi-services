@@ -165,3 +165,14 @@ test("licensed Persian variable font is self-hosted and loaded with Next font op
   assert.match(layout, /preload: true/);
   assert.match(css, /var\(--font-vazirmatn\)/);
 });
+
+test("confirmed contact facts are rendered from the single site configuration", async () => {
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  const footer = await read("../src/components/site-footer.tsx");
+  for (const page of [home, contact, request, footer]) {
+    assert.match(page, /site\.phone|site\.phoneHref/);
+  }
+  for (const page of [home, contact, footer]) assert.match(page, /site\.hours/);
+});
