@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.15.0  
+**Version:** 2.16.0  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; exact-head Web, Documentation, and three-engine Browser Quality checks pass; manual UX, security, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -73,7 +73,7 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Latest verified head: `612f167a4306351b0527598135c9d9c9b1e2a1f2`.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Latest application-code commit: `612f167a4306351b0527598135c9d9c9b1e2a1f2`. Latest PR head including documentation: `25ee966d9246a0c139c46fd7714109bb31881e45`.
 
 All three workflows passed on that exact head:
 - Web Quality run #48980490828 (run 100): npm ci, source tests, ESLint, TypeScript typecheck, production build.
@@ -82,7 +82,7 @@ All three workflows passed on that exact head:
 
 Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48980490817
 
-The connected Vercel account currently has no projects. The app is a Next.js project at repository root and can be deployed as a Preview once the repository is imported/authorized and the feature branch selected. Do not treat this as an existing deployment: no Vercel project or Preview URL exists yet. The repository main branch is still documentation-only; avoid triggering a main-branch Production deployment before the frontend branch is integrated.
+The connected Vercel account currently has no projects. The app is a Next.js project at repository root and can be deployed as a Preview once the repository is imported/authorized and the feature branch selected. Exact latest PR-head checks on `25ee966d9246a0c139c46fd7714109bb31881e45` also passed: Web Quality #48981142642, Documentation Quality #48981142652, and Browser Quality #48981142629. Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48981142629. Do not treat this as an existing deployment: no Vercel project or Preview URL exists yet. The repository main branch is still documentation-only; avoid triggering a main-branch Production deployment before the frontend branch is integrated.
 
 The frontend includes the RTL public shell and initial routes, shared service catalogue, semantic breadcrumbs, native mobile disclosure navigation, skip link/focus/reduced-motion support, contact-first actions while the request form is inactive, approved emblem treatment, self-hosted Vazirmatn variable font with SIL OFL attribution, canonical-origin validation, approval-aware robots/sitemap gates, baseline response security headers, and regression tests. Screenshot review previously led to removal of the text-heavy hero banner and correction of a misleading CTA.
 
@@ -105,7 +105,7 @@ No backend implementation, migrations, API integration, admin authentication, re
 
 ## 13. Next actions
 
-1. Close latest exact-head CI evidence in PR and transfer register.
+1. Keep exact latest PR-head CI evidence synchronized in PR and transfer register.
 2. Continue visual/accessibility manual review and design token approval.
 3. Complete Issue #42 / PR #43 contracts and verify hosting before backend.
 4. Implement backend vertical slices only after contracts; then staging and explicit Production approval.
