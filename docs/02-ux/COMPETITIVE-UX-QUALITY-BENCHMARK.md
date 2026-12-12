@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -36,7 +36,7 @@ This is a qualitative public-site content/structure review. It is not a screensh
 - The hero's primary action is now the confirmed phone contact. The website request route is not presented as a working form while submission is disabled.
 - The home service overview now displays the complete current finite service catalogue rather than truncating it.
 - The Vazirmatn variable WOFF2 font is self-hosted with the upstream SIL OFL and author attribution; Next.js local-font optimization preloads it without a third-party font request.
-- Browser Quality workflow now captures 18 Chromium screenshots across six routes and mobile/tablet/desktop sizes, tests keyboard mobile navigation and layout overflow at six viewport widths, and runs axe checks tagged for WCAG 2.2 A/AA. The first artifact was reviewed and the hero overlap was corrected.
+- Browser Quality workflow captures 18 Chromium screenshots across six routes and mobile/tablet/desktop sizes, tests keyboard mobile navigation and layout overflow at six viewport widths, and runs axe checks tagged for WCAG 2.2 A/AA. On current PR head `5099e869d8cd7bc21c4fe0de5ef30b8014aa1527`, route rendering, responsive overflow, and keyboard navigation also passed in Firefox and WebKit. Exact-head run #48979029926 completed with 11 passed and 4 intentional skips; axe and screenshot evidence are intentionally Chromium-only.
 - A compact fact strip exposes only confirmed phone, business hours, and broad activity categories.
 - Mobile navigation uses a native details/summary disclosure rather than a horizontally scrolling six-link menu.
 - The footer now includes a dedicated quick-navigation group and direct phone contact.
@@ -121,7 +121,7 @@ Manual/browser evidence is separately required for:
 - image crop, focus, and content hierarchy;
 - production-like performance and browser console/network errors.
 
-No automated test or green CI run alone can close the visual, accessibility, security, or production-readiness gates. The current Browser Quality workflow uses Chromium only; Firefox/WebKit and real screen-reader testing are still required before full cross-browser/accessibility sign-off.
+No automated test or green CI run alone can close the visual, accessibility, security, or production-readiness gates. The current Browser Quality workflow exercises Chromium, Firefox, and WebKit for route rendering, responsive overflow, and keyboard navigation. Automated axe and screenshot evidence is Chromium-only. Real screen-reader testing, rendered contrast sampling, final brand palette approval, and full design sign-off remain required.
 
 ## 8. Current limits and next dependencies
 
@@ -129,7 +129,7 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 - The final palette is still provisional; exact sampling and approval remain open.
 - The local Vazirmatn font is integrated; rendered Persian shaping, numeral metrics, Latin fallback, and final typography approval still require browser verification.
 - The exact canonical domain is not yet verified.
-- Chromium screenshot capture and visual review have been performed. Cross-browser Firefox/WebKit, real assistive-technology testing, manual contrast sampling, and complete interaction-state design review remain outstanding.
+- Chromium screenshot capture and visual review have been performed. Automated Firefox/WebKit smoke, responsive, and keyboard checks passed on PR head `5099e869d8cd7bc21c4fe0de5ef30b8014aa1527`. Real assistive-technology testing, manual contrast sampling, and complete interaction-state design review remain outstanding.
 - Backend, request persistence, admin authentication, private media, and API security remain blocked by Issue #42 contracts.
 - Do not merge or deploy until the applicable design, browser QA, contract, hosting, security, and owner-approval gates are closed.
 
