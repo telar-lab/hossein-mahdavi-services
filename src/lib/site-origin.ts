@@ -25,3 +25,11 @@ export function getCanonicalUrl(path: string): string | undefined {
   if (!origin || !path.startsWith("/") || path.startsWith("//")) return undefined;
   return new URL(path, origin).toString();
 }
+
+export function isPublicIndexingEnabled(): boolean {
+  return (
+    process.env.NODE_ENV === "production" &&
+    process.env.PUBLIC_INDEXING_ENABLED === "true" &&
+    getPublicSiteOrigin() !== null
+  );
+}
