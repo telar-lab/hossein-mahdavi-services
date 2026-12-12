@@ -125,3 +125,8 @@ Adoption owner: Company Engineering System Owner, with project-specific authorit
 Last assessed: 2026-12-12; PR #45 and Vercel evidence refreshed against exact head a1ae275cff00d03ac770e14c8961424514e715f0.
 Next review: after PR #45 independent review and manual UX sign-off, PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 design audit, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
+
+## Production deployment governance finding (2026-12-12)
+
+An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `target=production`, source branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and aliases including `hossein-mahdavi-services.vercel.app`. GitHub repository default branch is `main`. The first domain is verified in Vercel. Exact owner approval and the configured Vercel Production Branch are not established by available reads. This is a BLOCKED R3 governance finding, not evidence of an approved release. No Production change, pause, rollback, alias or domain operation was performed.
+
