@@ -15,15 +15,16 @@ const vazirmatn = localFont({
   fallback: ["Tahoma", "sans-serif"],
 });
 
-const metadataBase = getPublicSiteOrigin() ?? undefined;
-const indexingEnabled = process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true";
+const publicSiteOrigin = getPublicSiteOrigin();
+const metadataBase = publicSiteOrigin ?? undefined;
+const indexingEnabled = process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true" && publicSiteOrigin !== null;
 
 export const metadata: Metadata = {
   metadataBase,
   title: { default: site.name + " | خدمات تأسیسات ساختمان", template: "%s | " + site.name },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
+  alternates: metadataBase ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
     locale: "fa_IR",
