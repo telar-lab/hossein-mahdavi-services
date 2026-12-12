@@ -10,7 +10,6 @@ export function SiteHeader() {
           <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={52} height={52} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>
-            <small>{site.tagline}</small>
           </span>
         </Link>
         <nav className="main-nav" aria-label="ناوبری اصلی">
