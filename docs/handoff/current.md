@@ -3,7 +3,7 @@
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at handoff preparation: 1220bf834439c275330ee4f72526fd88bbd9048a
+Main SHA at handoff update: 2ef150310348c7b585989d79f9edb0cfd68868ef
 Current working branch: docs/engineering-system-adoption-hm-service-001
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
@@ -13,14 +13,14 @@ Prepared by: Engineering reviewer
 
 Phase 1 is the Dama Gostar public service website, single-admin panel, service-request intake and content management. Explicit exclusions are in PROJECT_RULES.md and docs/project-profile.md.
 
-Lifecycle: G4 Build has started only for the public frontend foundation on Draft PR #45. Project adoption is PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff.
+Lifecycle: G4 Build has started only for the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records were merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff.
 
 ## Current Issues / PRs / ADRs and dependency order
 
 | Item | State | Next condition |
 |---|---|---|
 | PR #37 / ADR-0001 | Merged | Architecture and documentation CI baseline available on main |
-| Issue #36 | Open | Confirm CI/quality-gate closure after adoption of docs CI; app checks expand with source |
+| Issue #36 | Open | Documentation CI is now active; assess remaining enforcement/app-layer criteria and keep branch-protection gap in #33 |
 | Issue #33 | Open | Main branch protection remains disabled; manual gate only |
 | PR #32 | Open | Brand asset originals and approved usage recorded; review exact head before merge |
 | PR #34 | Open | Confirmed business hours and asset-use approval; review before merge |
@@ -45,7 +45,7 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 
 ## Known limitations
 
-- The adoption documents are in the candidate PR branch until merged.
+- Project-local adoption documents are merged through PR #46; conformance remains PARTIAL and controls are not all verified.
 - GitHub main.protected=false; manual PR/review/CI process is not platform enforcement.
 - Documentation CI does not validate application behavior.
 - Web Quality is currently on unmerged PR #45 only; no frontend CI workflow is on main yet.
@@ -54,10 +54,10 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 
 ## Next safe action
 
-1. Complete review and merge of this project-local adoption PR after exact-head Documentation Quality passes.
-2. Correct PR #45's stale CI status text; add package-lock.json, switch to npm ci, and rerun exact-head Web Quality.
+1. Complete the independent baseline audit follow-up and keep the control register current.
+2. PR #45 has an updated CI status; add package-lock.json, switch to npm ci, and rerun exact-head Web Quality before accepting the frontend foundation.
 3. Continue the design audit and contract decisions in #35/#42, with client-dependent choices explicitly pending until authorized.
 4. Reconcile client content PRs #32/#34/#41 in dependency order after exact-head validation.
-5. Refresh the Project Status, Document Transfer Register and handoff after those PRs merge.
+5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
