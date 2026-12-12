@@ -68,7 +68,7 @@ Wireframe documents are textual design specifications, not Figma source files or
 ## 6. Repository implementation evidence
 
 - PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
-- PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Exact-head Web Quality #48969692169 and Documentation quality #48969692133 passed on `6cfa402860c834713e59663a5939745a8552d406`.
+- PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`.
 - The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, and the approved emblem asset in the header.
 - A deterministic package-lock.json is not yet committed; the workflow still uses npm install rather than npm ci.
 - Browser, responsive, keyboard, screen-reader, rendered contrast, and manual UX QA remain unverified.
