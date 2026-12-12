@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. At code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9, Web #167, Docs #191 and Browser #81 failed before executable steps. Browser rerun failed again with steps=null/no logs; Web and Docs reruns were queued at last check. This is not application-test evidence or PASS. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
+After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. At code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9, Web #167, Docs #191 and Browser #81 failed before executable steps; reruns also failed before steps. The subsequent docs-only branch snapshot 6cc853bf6e913f532661520446eb88796dfca1ec produced Web #171, Docs #195 and Browser #85, all failing with steps=null/no logs; reruns again failed before steps. This is persistent GitHub Actions runner-allocation failure, not application-test evidence or PASS. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
 
 ## Current implementation truth
 
