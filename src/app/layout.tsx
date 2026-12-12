@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
-import { getPublicSiteOrigin } from "@/lib/site-origin";
+import { getPublicSiteOrigin, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 const vazirmatn = localFont({
   src: "../../public/fonts/Vazirmatn-Variable.woff2",
@@ -17,7 +17,7 @@ const vazirmatn = localFont({
 
 const publicSiteOrigin = getPublicSiteOrigin();
 const metadataBase = publicSiteOrigin ?? undefined;
-const indexingEnabled = process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true" && publicSiteOrigin !== null;
+const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
   metadataBase,
