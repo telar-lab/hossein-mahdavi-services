@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.3  
+**Version:** 2.9.4  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -111,9 +111,9 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `510e6d76e1d9c3524606915f3bc355202fa787c5`.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The latest verified application source snapshot is `5ec239577204f1134312d5094fa266e890b25e8d` on PR #45.
 
-The previous exact-head checks remain historical evidence only. The current head `510e6d76e1d9c3524606915f3bc355202fa787c5` contains a semantic ordered-list breadcrumb update and regression assertions; its Web Quality run is pending after an initial test-syntax failure was diagnosed and corrected in the following commit. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`. Do not treat earlier green runs as validation of this latest code head.
+The verified application source snapshot `5ec239577204f1134312d5094fa266e890b25e8d` passed Web Quality run #48972857791 (source tests, ESLint, TypeScript typecheck, and production build) and Documentation Quality run #48972857810. This snapshot includes semantic ordered-list breadcrumbs, the removal of unverified service-area claims from Contact/About/footer, and regression tests for those safeguards. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`.
 
 These automated checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA.
 
@@ -121,7 +121,7 @@ Dependency maintenance exception: the lockfile currently pins ESLint 9.39.5, whi
 
 ## 12. Immediate next actions
 
-1. Verify Web Quality and Documentation Quality on the current exact PR #45 head after the semantic breadcrumb and regression-test changes.
+1. Keep Web Quality and Documentation Quality green on each subsequent PR #45 head; the verified source snapshot and its run evidence are recorded above.
 2. Complete Issue #35 / PR #38 visual design reconciliation, final token approval, and browser/accessibility QA for the public foundation.
 3. Complete Issue #42 / PR #43 database, API, privacy, and security contracts, including OpenAPI and contract tests, before backend implementation.
 4. Verify the actual AzarOnline plan/domain capabilities before locking runtime deployment details.
