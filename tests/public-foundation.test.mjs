@@ -152,3 +152,13 @@ test("canonical public origin fails closed unless configured as a clean HTTPS or
   const sitemap = await read("../src/app/sitemap.ts");
   for (const file of [layout, robots, sitemap]) assert.match(file, /getPublicSiteOrigin/);
 });
+
+test("licensed Persian variable font is self-hosted and loaded with Next font optimization", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  const css = await read("../src/app/globals.css");
+  await access(new URL("../public/fonts/Vazirmatn-Variable.woff2", import.meta.url));
+  await access(new URL("../public/fonts/OFL.txt", import.meta.url));
+  assert.match(layout, /next\/font\/local/);
+  assert.match(layout, /preload: true/);
+  assert.match(css, /var\(--font-vazirmatn\)/);
+});
