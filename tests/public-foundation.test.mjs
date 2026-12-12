@@ -104,6 +104,9 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
+  const about = await read("../src/app/about/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const serviceDetail = await read("../src/app/services/[slug]/page.tsx");
   assert.match(layout, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /PUBLIC_INDEXING_ENABLED/);
