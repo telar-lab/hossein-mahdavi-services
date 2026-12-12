@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.20.0  
-**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only snapshot 1555d4baaf8156335ec7921e36656fc9afba9804 has a READY SSO-protected Vercel Preview; current exact-head Actions failures occur before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Vercel Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
