@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { navigation, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -12,9 +12,17 @@ export function SiteFooter() {
         </div>
         <div>
           <h2>راه‌های ارتباطی</h2>
-          <a href={site.phoneHref} dir="ltr">{site.phone}</a>
+          <a className="footer-phone" href={site.phoneHref} dir="ltr">{site.phone}</a>
           <p>{site.hours}</p>
         </div>
+        <nav aria-label="پیوندهای سریع">
+          <h2>دسترسی سریع</h2>
+          <ul className="footer-links">
+            {navigation.map((item) => (
+              <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div className="container footer-bottom">© {new Date().getFullYear()} {site.name}</div>
     </footer>
