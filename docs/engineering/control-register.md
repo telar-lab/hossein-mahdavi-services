@@ -118,3 +118,14 @@ No pause, rollback, domain/alias reassignment, project setting change, or Produc
 ## Premium UI/UX control verification — 2026-12-12
 
 The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/PHASE1-PREMIUM-QUALITY-ACCEPTANCE.md` and tracked by Issue #35 / Draft PR #48. Current code-bearing preview SHA: `0a8a3728c4e3cda309691624754732886158942f`; Vercel deployment `dpl_BgJd317uHdC2xfttCp8pMcu7jVcC` is READY with target=preview. Build/TypeScript/static-route generation succeeded. Exact-head GitHub Actions remain NOT VERIFIED because Web/Documentation/Browser jobs failed before executable steps (`steps=null`, no logs); reruns did not yield executable steps. Visual, keyboard, screen-reader, zoom/reflow, contrast, cross-browser and owner-acceptance gates remain open. No Production or DNS operation is authorized by this record.
+
+
+## Follow-up implementation checkpoint — 2026-12-12 20:24 UTC
+
+- Additional navigation UX/accessibility refinement committed on this branch: current route is exposed through `aria-current="page"` in desktop and mobile navigation; mobile navigation disclosure closes after selecting a route and when the pathname changes; current-page mobile item has a distinct selected state.
+- Regression coverage added to `tests/public-foundation.test.mjs` for current-route semantics, mobile disclosure dismissal, and selected-state styling.
+- Current branch head: `fdbc8855e2a0bb692d537195d1192b07edef51a0`.
+- Exact-head Vercel Preview: deployment `dpl_GLLkhNsW2bPess7yRDzn2KMZCNPg`, READY, target=null (Preview), Next.js, repository root. Preview URL: https://hossein-mahdavi-services-git-feat-3-960560-mohammad-goli-talari.vercel.app. Build logs confirm successful Next.js compilation, TypeScript completion, 11/11 static page generation, and deployment completion. This does not constitute visual or accessibility acceptance.
+- Exact-head GitHub Actions: Web Quality run `49021878488` (#201), Documentation Quality run `49021878576` (#225), Browser Quality run `49021878532` (#115). All failed before executable steps; jobs report `steps=null`, `logs_url=null`. Failed-job reruns were accepted and again failed without steps/logs. No test PASS is claimed. Runner allocation remains a blocker; the exact underlying account/runner cause is not exposed by available job evidence.
+- PR #48 remains Draft/open/unmerged and stacked on PR #45. No Production, DNS, domain, Vercel configuration, backend or persistence change was made.
+- Remaining acceptance gates: manual screenshot review at all specified widths, keyboard and screen-reader testing, 200% zoom/reflow, rendered contrast, Chromium/Firefox/WebKit verification, exact source-brand color sampling and owner sign-off. Admin experience and backend/API remain future implementation work.
