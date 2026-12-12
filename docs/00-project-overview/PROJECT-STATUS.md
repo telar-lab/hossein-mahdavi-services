@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.10.0  
+**Version:** 2.11.0  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -111,17 +111,17 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The latest application source snapshot is tracked by the current PR #45 head; exact-head CI evidence is being refreshed after the UX, SEO, security-header, and approved-brand-asset improvements.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The latest verified application source snapshot is `29b90d9d0d417c5c94fd300f50d6b2f71b64e9a0` on PR #45.
 
-Previous source snapshot `5ec239577204f1134312d5094fa266e890b25e8d` passed Web Quality #48972857791 and Documentation Quality #48972857810. Subsequent PR #45 work includes an exact copy of the approved brand banner, an image-led homepage, mobile disclosure navigation, contact-first CTAs while the request form is inactive, expanded footer navigation, canonical metadata, sitemap/indexing gates, security response headers, and regression tests for these controls. Exact-head CI for the latest set is pending; do not cite earlier runs as validation of later commits. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`.
+PR #45 source snapshot `29b90d9d0d417c5c94fd300f50d6b2f71b64e9a0` passed exact-head Web Quality run #48974367113: npm ci, source tests, ESLint, TypeScript typecheck, and production build. Exact-head Documentation Quality run #48974367121 is still pending. The source increment includes the approved banner copied byte-for-byte, an image-led homepage, self-hosted Vazirmatn variable font with license/attribution, native mobile disclosure navigation, contact-first CTAs while the request form is inactive, expanded footer navigation, validated HTTPS canonical-origin handling, approval-aware canonical/robots/sitemap rules, baseline security response headers, and regression tests. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`.
 
-The competitive UX benchmark is recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. It reviews Daikin, Carrier, Mitsubishi Electric HVAC, and KONE at the content/structure level and translates observed patterns into project-specific design gates. This is not a screenshot-based visual audit. Browser, responsive, keyboard, screen-reader, rendered contrast, and manual UX QA remain unverified.
+The competitive UX benchmark is recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. It reviews Daikin, Carrier, Mitsubishi Electric HVAC, and KONE at the content/structure level and translates observed patterns into project-specific design gates. This is not a screenshot-based visual audit. Browser screenshots, responsive rendering, keyboard, screen-reader, rendered contrast, and hero image crop QA remain unverified. Final brand palette sampling/approval is still open.
 
 Dependency maintenance exception: the lockfile currently pins ESLint 9.39.5, which is EOL. The current eslint-config-next dependency tree includes eslint-plugin-import 2.32.0, eslint-plugin-jsx-a11y 6.10.2, and eslint-plugin-react 7.37.5, whose published peer ranges stop at ESLint 9. Do not force ESLint 10 with --legacy-peer-deps. Track a deliberate lint-stack migration when compatible plugin releases are available. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
 ## 12. Immediate next actions
 
-1. Keep Web Quality and Documentation Quality green on each subsequent PR #45 head; the verified source snapshot and its run evidence are recorded above.
+1. Complete exact-head Documentation Quality on the current PR #45 snapshot and keep both workflows green on each subsequent head.
 2. Complete Issue #35 / PR #38 visual design reconciliation, final token approval, and browser/accessibility QA for the public foundation.
 3. Complete Issue #42 / PR #43 database, API, privacy, and security contracts, including OpenAPI and contract tests, before backend implementation.
 4. Verify the actual AzarOnline plan/domain capabilities before locking runtime deployment details.
