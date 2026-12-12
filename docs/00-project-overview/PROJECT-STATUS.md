@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.20.0  
-**Status:** Frontend foundation on Draft PR #45 at exact head a1ae275cff00d03ac770e14c8961424514e715f0; last fully green code-bearing SHA 165ab6; current exact-head CI reruns fail before executable steps due to runner allocation; valid Vercel Preview is READY for the exact current SHA but protected by team SSO; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Status:** Frontend foundation on Draft PR #45 at assessed head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; last fully green code-bearing SHA 165ab6; current exact-head CI reruns fail before executable steps due to runner allocation; valid Vercel Preview is READY for the exact current SHA but protected by team SSO; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -88,9 +88,9 @@ Content-integrity correction: About copy and detailed service catalogue remain u
 
 The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
 
-A valid Vercel app Preview is now verified: project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, Next.js, root directory ".". READY deployment dpl_Fa3EMpXnvKDBVPAjvH4yeDpx96BB is built from exact PR head a1ae275cff00d03ac770e14c8961424514e715f0; build logs show TypeScript success, 11 generated routes and deployment completion. SSO protection is enabled for deployments except custom domains; reviewers need authorized team access. This is a Preview only (project live=false; target=null), not Production.
+A valid Vercel app Preview is now verified: project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, Next.js, root directory ".". READY deployment dpl_F37WyZuVtMAjBoFtajiMsteinNLT is built from assessed PR head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; build logs show TypeScript success, 11 generated routes and deployment completion. SSO protection is enabled for deployments except custom domains; reviewers need authorized team access. This is a Preview only (project live=false; target=null), not Production.
 
-Current exact PR head a1ae275cff00d03ac770e14c8961424514e715f0: Web #158, Browser #72 and Documentation #182 failed before executable steps. Reruns were attempted and again failed with steps=null and no logs. No tests ran on the current head; the last fully green code-bearing SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Treat this as a reproduced GitHub Actions runner-allocation failure of unknown cause, not as application test failure or PASS.
+At assessed PR head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16: Web #164, Browser #78 and Documentation #188 failed before executable steps. Reruns were attempted and again failed with steps=null and no logs. No tests ran on the current head; the last fully green code-bearing SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Treat this as a reproduced GitHub Actions runner-allocation failure of unknown cause, not as application test failure or PASS.
 
 No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
 
