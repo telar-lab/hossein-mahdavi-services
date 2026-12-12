@@ -3,8 +3,8 @@
 Repository: telar-lab/hossein-mahdavi-services
 Profile: docs/project-profile.md
 Central baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Register version: 1.0.0
-Assessment date: 2026-12-12
+Register version: 1.0.1
+Assessment date: 2026-12-12 (execution evidence refresh)
 Overall result: PARTIAL — initial baseline; project execution evidence remains incomplete.
 
 Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implemented is not Verified. A document is not a technical enforcement control.
@@ -12,7 +12,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
 |---|---|---|---|---|---|
 | GOV-01 | Project identity, scope, owners and source of truth | Applicable | Implemented | Manual | Project Profile and repo identity; client approver / technical owner still UNKNOWN |
-| GOV-02 | Risk classification per change | Applicable | Planned | Manual | Baseline R2 recorded; current Issues/PRs need per-change risk labels |
+| GOV-02 | Risk classification per change | Applicable | Implemented | Manual | Project baseline R2; PR #45 frontend/content/test changes classified R1; backend/auth/privacy/upload remain R2 and Production remains R3 |
 | GOV-03 | Exact approval for R3 actions | Applicable | Implemented | Manual | AGENTS and project rules require explicit Production authorization; no R3 operation performed |
 | GOV-04 | Time-bounded risk exceptions | Applicable | Not Assessed | Manual | No approved exception register/evidence yet |
 | GOV-05 | Immutable central standard reference | Applicable | Implemented | Manual | Profile pins v1.0.0 SHA 66d6cc...; adoption PR evidence pending merge |
@@ -24,12 +24,12 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | ARC-02 | R2/R3 design and failure review | Applicable | Planned | Manual | Contract register PR #43 open; threat, failure, recovery and privacy decisions incomplete |
 | DEV-01 | Issue → branch → PR for material changes | Applicable | Implemented | Manual | Current material changes use PRs; branch protection remains disabled |
 | DEV-02 | Independent review proportionate to risk | Applicable | Planned | Manual | No independent human reviewer requirement enforced; review evidence to be recorded per PR |
-| DEV-03 | Exact-SHA CI | Applicable | Verified (limited scope) | CI | Docs run #48833900582 on PR #37 exact head; post-merge #48964568665. Web Quality run #48950483920 on PR #45 exact head. No backend CI yet |
+| DEV-03 | Exact-SHA CI | Applicable | Verified (limited scope) | CI | PR #45 exact head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e: Web Quality #129 PASS; Documentation Quality #153 PASS; Browser Quality #43 PASS. App workflows are still on PR branch, not main; no backend CI yet |
 | DEV-04 | Secret and restricted-data handling | Applicable | Implemented | Manual | AGENTS / security docs prohibit committing secrets and private customer data; automated secret scan not evidenced |
-| DEV-05 | Dependency audit and patching | Applicable | Not Assessed | CI / Unknown | No dependency audit evidence; PR #45 has no lockfile |
+| DEV-05 | Dependency audit and patching | Applicable | Verified (limited scope) | CI | PR #45 exact head uses committed package-lock + npm ci; npm audit --audit-level=high found 0 vulnerabilities. Temporary Playwright/axe tooling remains unpinned (DEP-013) |
 | QA-01 | Acceptance criteria and test plan | Applicable | Implemented | Manual | Issue #44 and PR #45 contain scope and acceptance; coverage remains limited |
-| QA-02 | Critical regression coverage | Applicable | Implemented (limited) | CI | PR #45 has six source-level Node tests; not merged and not a substitute for browser/E2E/security tests |
-| QA-03 | PASS / FAIL / BLOCKED / NOT RUN reported distinctly | Applicable | Implemented | Manual / CI | PR #45 body records failed, cancelled and successful runs; stale pending wording requires correction |
+| QA-02 | Critical regression coverage | Applicable | Verified (limited scope) | CI | PR #45 exact head: 25 source-level tests pass; Browser Quality #43: 20 passed / 4 intentional skips across Chromium/Firefox/WebKit. Coverage remains limited to public foundation; no backend/API tests |
+| QA-03 | PASS / FAIL / BLOCKED / NOT RUN reported distinctly | Applicable | Implemented | Manual / CI | PR #45 body and handoff distinguish successful exact-head checks, cancelled superseded runs, remaining NOT RUN manual QA and blocked backend work |
 | QA-04 | Measurable NFRs and acceptance evidence | Applicable | Planned | Manual | UX/performance/accessibility criteria exist; rendered evidence not yet captured |
 | SEC-01 | Data classification and access owner | Applicable | Planned | Manual | Personal request data and admin data identified; named owner and lifecycle policy pending |
 | SEC-02 | Least privilege, MFA and access review | Applicable | Planned | Manual | Admin auth not implemented; no access review evidence |
@@ -40,16 +40,16 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | OPS-03 | Health, logs, alerts and runbook | Applicable | Planned | Absent | No Staging/Production operations evidence |
 | OPS-04 | Incident timeline and postmortem process | Applicable | Planned | Manual | Incident owner, escalation path and postmortem process not yet established |
 | OPS-05 | Operational readiness before release | Applicable | Planned | Manual | Hosting, backup, monitoring and support ownership unresolved |
-| DOC-01 | Current context and handoff | Applicable | Implemented | Manual | Project handoff introduced in this adoption PR; update after merge |
+| DOC-01 | Current context and handoff | Applicable | Implemented | Manual | Current Handoff refreshed with exact PR #45 head, checks, artifact, open blockers and Vercel verification boundary |
 | DOC-02 | Runbook owner and review date | Applicable | Planned | Manual | Operations runbook and named system owner pending |
 | UX-01 | User roles, jobs and critical journeys | Applicable | Implemented | Manual | PRD / user-flow and UX documents exist; independent audit pending |
 | UX-02 | IA, navigation and terminology | Applicable | Implemented | Manual | Sitemap and UX specifications exist; audit tracked by #35 |
 | UX-03 | Form and record semantics | Applicable | Implemented | Manual | Form fields documented; DB/API status and preferred-contact semantics unresolved |
 | UX-04 | Design tokens and reusable components | Applicable | Implemented (provisional) | Manual | Design System exists; PR #38 open; palette/font approval and contrast validation pending |
-| UX-05 | Responsive behavior verified | Applicable | Planned | Manual | Responsive implementation in PR #45; browser/device QA not evidenced |
-| UX-06 | Accessibility baseline verified | Applicable | Planned | Manual | Semantic/focus/reduced-motion foundation in PR #45; keyboard/screen-reader/contrast QA pending |
+| UX-05 | Responsive behavior verified | Applicable | Implemented (automated baseline) | CI / Manual | Browser Quality #43 checks overflow at 360/390/768/1024/1280/1440px and captures 18 screenshots across six routes at mobile/tablet/desktop; sample images reviewed, full visual QA remains open |
+| UX-06 | Accessibility baseline verified | Applicable | Implemented (automated baseline) | CI / Manual | Browser Quality #43 passes axe WCAG 2.2 A/AA tags on all public routes with zero violations and keyboard mobile navigation; manual screen-reader, 200% zoom, and rendered contrast checks remain NOT RUN |
 | UX-07 | Empty/loading/error/success/permission states | Applicable | Implemented (limited) | App / Tests | PR #45 has explicit empty states and disabled request submission; comprehensive state matrix pending |
-| UX-08 | Design-to-code and visual regression review | Applicable | Not Assessed | Manual / CI | No visual QA or screenshot regression evidence |
+| UX-08 | Design-to-code and visual regression review | Applicable | Implemented (partial) | Manual / CI | 18 browser screenshots captured; sample desktop/mobile pages reviewed. No approved high-fidelity visual source or automated visual-diff baseline; final design review remains open |
 | UX-09 | Critical UX defects resolved or approved exception | Applicable | Not Assessed | Manual | Issue #35 audit not complete |
 | UX-10 | Design source/version/handoff owner | Applicable | Planned | Manual | No Figma handoff/source ownership evidence confirmed |
 | DEL-01 | Scope and acceptance/change control | Applicable | Implemented | Manual | Project rules, charter, Issue #44 and backlog Issue #39; signed agreement still governs |
@@ -74,3 +74,10 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web Quality exists and passed only on the unmerged PR #45 head.
 3. Branch protection is disabled (main.protected=false). Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
+
+
+## Execution evidence refresh — 2026-12-12
+
+The control baseline remains PARTIAL. The exact PR #45 head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153, and Browser Quality #43. This does not make the project Production-ready or move PR-only CI onto main. Independent human review is absent; Issue #35 design approval, manual screen-reader/contrast review, Issue #42 contracts, hosting/domain verification, operations readiness, and branch-protection enforcement remain open.
+
+Browser Quality reported 20 passed and 4 intentional skips: axe and screenshot capture run once in Chromium; Firefox and WebKit still run route, responsive, keyboard and security/SEO behavior checks. Do not count those intentional skips as completed manual accessibility checks.
