@@ -10,6 +10,7 @@ export function SiteHeader() {
           <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={52} height={52} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>
+            <small>تأسیسات مکانیکی ساختمان</small>
           </span>
         </Link>
         <nav className="main-nav" aria-label="ناوبری اصلی">
@@ -23,10 +24,10 @@ export function SiteHeader() {
             {navigation.map((item) => (
               <Link href={item.href} key={item.href}>{item.label}</Link>
             ))}
-            <Link href="/request-service">اطلاعات ثبت درخواست</Link>
+            <Link href="/request-service">درخواست خدمات</Link>
           </nav>
         </details>
-        <a className="button button-primary header-cta" href={site.phoneHref}>تماس تلفنی</a>
+        <a className="button button-primary header-cta" href={site.phoneHref}>تماس مستقیم</a>
       </div>
     </header>
   );
