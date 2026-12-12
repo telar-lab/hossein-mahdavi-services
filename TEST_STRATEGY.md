@@ -38,5 +38,33 @@ Verify agreed user behavior, prevent regressions, protect request and admin data
 - Record exact commands, environment, and results.
 - Re-run after the final code change.
 
-## 6. Stack-specific commands
-Commands and tool versions are intentionally pending verification of the selected frontend/backend stack. Do not copy commands from another project without confirming the actual package manifests and runtime.
+## 6. Executable frontend commands and toolchain
+
+Verified on the PR #45 code-bearing snapshot:
+- Runtime: Node.js 22.
+- Reproducible application dependency install: `npm ci --no-audit --no-fund`.
+- Source regression suite: `npm test` (package script: `node --experimental-strip-types --test`).
+- Dependency audit: `npm audit --audit-level=high`.
+- Lint: `npm run lint`.
+- Type check: `npm run typecheck`.
+- Production build: `npm run build`.
+- Browser suite: `npx playwright test`; browser installation: `npx playwright install --with-deps chromium firefox webkit`.
+- Documentation checks: `python -m unittest discover -s tests -v` and `python scripts/validate_docs.py` (Python 3.12).
+
+Browser workflow currently installs `@playwright/test` and `@axe-core/playwright` temporarily with `npm install --no-save --no-package-lock`; these versions are not pinned in package.json/package-lock. Track as DEP-013 and do not claim the browser-test toolchain is fully reproducible until exact versions are locked.
+
+No backend/API/database/authentication/upload test commands exist yet because those application layers are not implemented. Add their unit/integration/E2E suites only after Issue #42 contracts are approved.
+
+
+
+## 7. Current executable evidence boundary — 2026-12-12
+
+Last validated application-code SHA: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
+- Web Quality #129 passed: 25 source tests, npm ci, npm audit (0 vulnerabilities at high threshold), ESLint, TypeScript, Production Build.
+- Documentation Quality #153 passed on that code-bearing snapshot.
+- Browser Quality #43 passed: 20 passed / 4 intentional skips; Chromium axe WCAG 2.2 A/AA scan reported zero violations; responsive, keyboard, security-header and SEO checks passed.
+- Browser artifact #16630760872 contains 18 screenshots across six public routes and three viewport classes.
+
+The current PR branch has documentation-only changes after that code-bearing SHA. The latest observed docs-only head 4e0f5a7d8878cbc603a37b8d16dcf42b0807427a had Web #143, Docs #167 and Browser #57 jobs fail before runner allocation (runner_id=0, empty runner_name, zero steps, no logs). The application source has not changed since the last green code-bearing SHA, but current exact-head CI is NOT VERIFIED. Rerun all applicable checks on the current exact PR head once GitHub Actions can allocate runners.
+
+These checks do not complete manual screen-reader, 200% zoom, rendered contrast, final visual sign-off, Staging, Production, backend, or client acceptance requirements.
