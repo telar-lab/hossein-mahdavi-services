@@ -18,7 +18,7 @@ export default function HomePage() {
         </div>
         <div className="container hero-content">
           <p className="eyebrow">حوزه تأسیسات مکانیکی ساختمان</p>
-          <h1>آسایش پایدار، با رسیدگی اصولی به سیستم‌های سرمایش و گرمایش</h1>
+          <h1>تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی</h1>
           <p className="hero-description">{site.description}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
