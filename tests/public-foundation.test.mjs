@@ -43,7 +43,7 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
   for (const page of [portfolio, blog]) {
     assert.match(page, /href="\/services"/);
     assert.match(page, /href="\/request-service"/);
-    assert.match(page, /aria-label="مسیر صفحه"/);
+    assert.match(page, /<Breadcrumbs/);
   }
 });
 
@@ -57,4 +57,19 @@ test("approved Dama Gostar emblem is present and used by the shared header", asy
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
   assert.match(header, /src="\/brand\/dama-gostar-emblem\.jpeg"/);
   assert.match(header, /alt=""/);
+});
+test("all inner public pages use the shared accessible breadcrumb component", async () => {
+  const pages = await Promise.all([
+    read("../src/app/about/page.tsx"),
+    read("../src/app/blog/page.tsx"),
+    read("../src/app/contact/page.tsx"),
+    read("../src/app/portfolio/page.tsx"),
+    read("../src/app/request-service/page.tsx"),
+    read("../src/app/services/page.tsx"),
+    read("../src/app/services/[slug]/page.tsx"),
+  ]);
+  const breadcrumbs = await read("../src/components/breadcrumbs.tsx");
+  for (const page of pages) assert.match(page, /<Breadcrumbs/);
+  assert.match(breadcrumbs, /aria-label="مسیر صفحه"/);
+  assert.match(breadcrumbs, /aria-current="page"/);
 });
