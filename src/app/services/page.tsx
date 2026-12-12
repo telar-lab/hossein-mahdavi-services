@@ -35,9 +35,9 @@ export default function ServicesPage() {
           </article>
         ))}
       </div>
-      <section className="notice-panel" style={{ marginTop: 28 }}>
+      <section className="notice-panel services-notice" aria-labelledby="services-pending-title">
         <span className="notice-label">اطلاعات در حال تکمیل</span>
-        <h2>فهرست تفصیلی خدمات هنوز منتشر نشده است</h2>
+        <h2 id="services-pending-title">فهرست تفصیلی خدمات هنوز منتشر نشده است</h2>
         <p>برای جلوگیری از نمایش اطلاعات تأییدنشده، شرح خدمات و صفحات جزئی تا نهایی‌شدن فهرست و تأیید مالک کسب‌وکار منتشر نمی‌شوند.</p>
         <a className="button button-primary" href={site.phoneHref}>تماس برای بررسی نیاز</a>
       </section>
