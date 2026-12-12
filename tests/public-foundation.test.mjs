@@ -227,3 +227,14 @@ test("premium public art direction avoids publishing the unapproved tagline and 
   assert.match(css, /--color-blue:#1768a8/);
   assert.match(css, /--color-navy:#101923/);
 });
+
+
+test("static pending states use labelled sections instead of live status announcements", async () => {
+  const services = await read("../src/app/services/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(services, /aria-labelledby="services-pending-title"/);
+  assert.match(services, /id="services-pending-title"/);
+  assert.match(request, /aria-labelledby="request-status-title"/);
+  assert.match(request, /id="request-status-title"/);
+  assert.doesNotMatch(request, /role="status"/);
+});
