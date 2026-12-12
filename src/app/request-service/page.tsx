@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "ثبت درخواست خدمات", robots: { index: false, follow: true }, alternates: { canonical: "/request-service" } };
 
@@ -12,7 +13,7 @@ export default function RequestServicePage() {
       <h2>فرم در مرحله آماده‌سازی است</h2>
       <p>برای جلوگیری از ثبت ناقص یا ارسال اطلاعات بدون مسیر امن و قابل پیگیری، ارسال درخواست هنوز فعال نشده است.</p>
       <p>در حال حاضر می‌توانید از طریق تماس تلفنی با دما گستر ارتباط بگیرید:</p>
-      <a className="button button-primary" href="tel:09054945338" dir="ltr">09054945338</a>
+      <a className="button button-primary" href={site.phoneHref} dir="ltr">{site.phone}</a>
     </section>
   </div>;
 }
