@@ -113,3 +113,8 @@ No pause, rollback, domain/alias reassignment, project setting change, or Produc
 - Exact-head GitHub Actions: Web Quality run `49020667933`, Documentation Quality run `49020667941`, and Browser Quality run `49020667969` initially failed before executable steps; each job reports `steps=null` and no logs. Failed-job reruns were accepted and are currently queued; no PASS is claimed until their actual results are observed.
 - Visual acceptance remains open: full screenshot review, manual responsive review, screen-reader, 200% zoom/reflow, rendered contrast, cross-browser QA, final source-color sampling and owner visual sign-off have not been completed for this new implementation.
 - Production remains untouched. The separate R3 deployment from SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` remains blocked pending owner approval and Production Branch verification. No merge, promotion, domain, DNS, access or production-setting change was performed.
+
+
+## Premium UI/UX control verification — 2026-12-12
+
+The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/PHASE1-PREMIUM-QUALITY-ACCEPTANCE.md` and tracked by Issue #35 / Draft PR #48. Current code-bearing preview SHA: `0a8a3728c4e3cda309691624754732886158942f`; Vercel deployment `dpl_BgJd317uHdC2xfttCp8pMcu7jVcC` is READY with target=preview. Build/TypeScript/static-route generation succeeded. Exact-head GitHub Actions remain NOT VERIFIED because Web/Documentation/Browser jobs failed before executable steps (`steps=null`, no logs); reruns did not yield executable steps. Visual, keyboard, screen-reader, zoom/reflow, contrast, cross-browser and owner-acceptance gates remain open. No Production or DNS operation is authorized by this record.
