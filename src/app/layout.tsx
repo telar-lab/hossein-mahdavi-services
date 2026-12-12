@@ -3,9 +3,9 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
+import { getPublicSiteOrigin } from "@/lib/site-origin";
 
-const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
-const metadataBase = configuredOrigin ? new URL(configuredOrigin) : undefined;
+const metadataBase = getPublicSiteOrigin() ?? undefined;
 const indexingEnabled = process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true";
 
 export const metadata: Metadata = {
