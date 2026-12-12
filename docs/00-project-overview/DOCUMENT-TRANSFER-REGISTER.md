@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.8.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
+**Version:** 2.9.0  
+**Status:** Initial public frontend foundation in draft PR #45; backend/API and design approval gates remain open  
 **Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
@@ -24,7 +24,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 10 | Dama Gostar initial client content | Received 2026-12-08; owner confirmations 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Core brand, phone, hours, service area and image adaptation permissions confirmed; ancillary contact details remain unconfirmed |
 
 ## 3. Public wireframe register
 
