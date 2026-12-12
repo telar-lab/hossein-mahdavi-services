@@ -38,6 +38,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | OPS-01 | Release tied to exact SHA/artifact | Applicable | Planned | Manual | No release/deployment evidence |
 | OPS-02 | Backup and restore tested | Applicable | Planned | Absent | No live database or restore evidence |
 | OPS-03 | Health, logs, alerts and runbook | Applicable | Planned | Absent | No Staging/Production operations evidence |
+| OPS-04 | Incident timeline and postmortem process | Applicable | Planned | Manual | Incident owner, escalation path and postmortem process not yet established |
 | OPS-05 | Operational readiness before release | Applicable | Planned | Manual | Hosting, backup, monitoring and support ownership unresolved |
 | DOC-01 | Current context and handoff | Applicable | Implemented | Manual | Project handoff introduced in this adoption PR; update after merge |
 | DOC-02 | Runbook owner and review date | Applicable | Planned | Manual | Operations runbook and named system owner pending |
@@ -53,10 +54,13 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | UX-10 | Design source/version/handoff owner | Applicable | Planned | Manual | No Figma handoff/source ownership evidence confirmed |
 | DEL-01 | Scope and acceptance/change control | Applicable | Implemented | Manual | Project rules, charter, Issue #44 and backlog Issue #39; signed agreement still governs |
 | DEL-02 | Customer handover and exit | Applicable | Planned | Manual | Handover/acceptance artifacts not yet evidenced |
+| AI-01 | Agent scope, tool permissions and approval boundaries | Not Applicable to Phase 1 | Not Assessed | N/A | AI/agent capabilities are explicitly excluded from Phase 1; reassess only after approved scope change |
+| AI-02 | AI evaluation, cost and latency controls | Not Applicable to Phase 1 | Not Assessed | N/A | No AI provider or AI feature is in the approved Phase 1 scope |
+| AI-03 | Agent autonomy and human approval verification | Not Applicable to Phase 1 | Not Assessed | N/A | No autonomous agent or agent tool use is in the approved Phase 1 scope |
 
 ## Summary
 
-- Applicable controls assessed: 37
+- Controls recorded: 46 (43 Applicable; 3 Not Applicable to Phase 1)
 - Verified: 2 (ARC-01 and DEV-03 within explicitly limited scope)
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
