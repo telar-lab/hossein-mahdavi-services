@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { services } from "@/lib/services";
 
 export default function HomePage() {
   return (
@@ -18,16 +17,15 @@ export default function HomePage() {
           />
         </div>
         <div className="container hero-content">
-          <p className="eyebrow">خدمات تخصصی تأسیسات ساختمان</p>
+          <p className="eyebrow">حوزه تأسیسات مکانیکی ساختمان</p>
           <h1>آسایش پایدار، با رسیدگی اصولی به سیستم‌های سرمایش و گرمایش</h1>
           <p className="hero-description">{site.description}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
-            <Link className="button button-secondary" href="/services">مشاهده خدمات</Link>
+            <Link className="button button-secondary" href="/services">اطلاعات خدمات</Link>
           </div>
           <p className="hero-note">پاسخ‌گویی: {site.hours}</p>
         </div>
-        
       </section>
 
       <section className="quick-facts" aria-label="اطلاعات تماس و فعالیت">
@@ -42,30 +40,22 @@ export default function HomePage() {
           </div>
           <div className="quick-fact">
             <span className="quick-fact-label">حوزه فعالیت</span>
-            <strong>سرمایش، گرمایش و تأسیسات</strong>
-            <span>بررسی نوع خدمت بر اساس درخواست</span>
+            <strong>تأسیسات مکانیکی ساختمان</strong>
+            <span>سیستم‌های سرمایشی و گرمایشی</span>
           </div>
         </div>
       </section>
 
       <section className="section container">
-        <div className="section-heading section-heading-row">
-          <div>
-            <p className="eyebrow">حوزه‌های خدمات</p>
-            <h2>خدمات دما گستر</h2>
-            <p>حوزه‌های اصلی فعالیت را مرور کنید و برای بررسی نیاز خود تماس بگیرید.</p>
-          </div>
-          <Link className="text-link" href="/services">مشاهده همه خدمات <span aria-hidden="true">←</span></Link>
+        <div className="section-heading">
+          <p className="eyebrow">حوزه فعالیت</p>
+          <h2>تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی</h2>
+          <p>برای بررسی نیاز خود و امکان ارائه خدمت با دما گستر تماس بگیرید. فهرست تفصیلی خدمات پس از تأیید نهایی منتشر خواهد شد.</p>
         </div>
-        <div className="card-grid">
-          {services.map((service, index) => (
-            <article className="service-card" key={service.slug}>
-              <span className="card-index">۰{index + 1}</span>
-              <h3>{service.title}</h3>
-              <p>{service.summary}</p>
-              <Link href={`/services/${service.slug}`}>جزئیات خدمات <span aria-hidden="true">←</span></Link>
-            </article>
-          ))}
+        <div className="content-panel">
+          <h2>بررسی و هماهنگی خدمت</h2>
+          <p>نوع خدمت و امکان ارائه آن پس از بررسی نیاز و هماهنگی مشخص می‌شود.</p>
+          <a className="button button-primary" href={site.phoneHref}>تماس مستقیم با دما گستر</a>
         </div>
       </section>
 
