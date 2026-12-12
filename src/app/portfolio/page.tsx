@@ -31,7 +31,7 @@ export default function PortfolioPage() {
             <p className="eyebrow">شروع همکاری</p>
             <h2>برای بررسی نیاز خود و دریافت راهنمایی، درخواست خدمات ثبت کنید.</h2>
           </div>
-          <Link className="button button-light" href="/request-service">ثبت درخواست خدمات</Link>
+          <Link className="button button-light" href="/contact">تماس با ما</Link>
         </div>
       </section>
     </>
