@@ -184,3 +184,11 @@ The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/
 - Current code/test head `456960eb0826a48ac30e44171d28c041d92f3b4f`.
 - Exact-head Web #215 / Docs #239 / Browser #129 all failed before any executable step; no test/build result can be claimed.
 - Visual responsive review, screen-reader/keyboard testing, 200% zoom/reflow, contrast and owner acceptance remain open. Keep PR #48 Draft.
+
+## CI coverage statement correction — 2026-12-13
+
+- Inspected all three workflow definitions and found the Documentation Quality workflow still echoed an obsolete statement that the repository had no application source and that frontend/browser checks were not yet present.
+- Corrected `.github/workflows/docs-quality.yml` to accurately assign frontend checks/builds to Web Quality, browser/responsive/accessibility checks to Browser Quality, and reserve backend/database/API checks for when those layers are implemented.
+- Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
+- Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
+- No conclusion about root cause of GitHub runner failures.

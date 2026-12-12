@@ -124,3 +124,11 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - Added focus restoration for Escape/close on the mobile navigation and regression assertions.
 - GitHub Actions runner/startup failure persists on current head `456960e`; job records contain no steps or downloadable logs. Root cause remains unproven.
 - Existing READY Preview predates the focus-restoration code. New Preview remains subject to Vercel daily deployment quota; no settings/billing changes.
+
+## CI coverage statement correction — 2026-12-13
+
+- Inspected all three workflow definitions and found the Documentation Quality workflow still echoed an obsolete statement that the repository had no application source and that frontend/browser checks were not yet present.
+- Corrected `.github/workflows/docs-quality.yml` to accurately assign frontend checks/builds to Web Quality, browser/responsive/accessibility checks to Browser Quality, and reserve backend/database/API checks for when those layers are implemented.
+- Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
+- Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
+- No conclusion about root cause of GitHub runner failures.

@@ -194,3 +194,11 @@ Synced latest mobile-navigation keyboard-accessibility refinement and CI evidenc
 - Escape and explicit close now restore focus to the menu toggle; regression assertions added.
 - Exact-head Web #215 / Docs #239 / Browser #129 failed before steps/logs. No test result claimed.
 - Existing READY Preview is older than this change; current-head Preview and owner visual sign-off remain outstanding.
+
+## CI coverage statement correction — 2026-12-13
+
+- Inspected all three workflow definitions and found the Documentation Quality workflow still echoed an obsolete statement that the repository had no application source and that frontend/browser checks were not yet present.
+- Corrected `.github/workflows/docs-quality.yml` to accurately assign frontend checks/builds to Web Quality, browser/responsive/accessibility checks to Browser Quality, and reserve backend/database/API checks for when those layers are implemented.
+- Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
+- Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
+- No conclusion about root cause of GitHub runner failures.
