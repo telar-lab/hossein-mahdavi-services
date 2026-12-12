@@ -93,3 +93,8 @@ This register distinguishes branch implementation from merged main content and m
 ## Current branch validation note — 2026-12-12
 
 The last fully green code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web #129, Docs #153 and Browser #43. UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. Code-bearing head f44fdccf113e3d1061e6bb15b695727b46afadf9 failed Web #167, Docs #191 and Browser #81 before executable steps. Reruns were attempted and again failed with steps=null/no logs. No current-head tests executed; classify as Actions runner-allocation failure of unknown cause, not code-test failure or PASS.
+
+## Production deployment governance — R3 blocker
+
+Existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with target=production, branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and production-domain aliases. GitHub default branch is `main`; exact owner approval and Vercel Production Branch configuration are not verified. No production controls or aliases were changed. Do not treat this deployment as an approved release; owner confirmation and exact approval evidence are required before any R3 follow-up.
+
