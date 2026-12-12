@@ -13,7 +13,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 |---|---|---|---|---|---|
 | GOV-01 | Project identity, scope, owners and source of truth | Applicable | Implemented | Manual | Project Profile and repo identity; client approver / technical owner still UNKNOWN |
 | GOV-02 | Risk classification per change | Applicable | Implemented | Manual | Project baseline R2; PR #45 frontend/content/test changes classified R1; backend/auth/privacy/upload remain R2 and Production remains R3 |
-| GOV-03 | Exact approval for R3 actions | Applicable | Implemented | Manual | AGENTS and project rules require explicit Production authorization; no R3 operation performed |
+| GOV-03 | Exact approval for R3 actions | Applicable | Not Assessed / Blocked | Manual | Existing Vercel deployment dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ has target=production from feature branch SHA 69a95392e4fd07682d9f1ea4fb06a7ff6999724a with production domain aliases; exact owner approval and production-branch configuration have not been verified. No changes were made to Production.
 | GOV-04 | Time-bounded risk exceptions | Applicable | Not Assessed | Manual | No approved exception register/evidence yet |
 | GOV-05 | Immutable central standard reference | Applicable | Verified (documented) | Manual | Profile pins v1.0.0 SHA 66d6cc...; project adoption PRs #46/#47 merged to main (current main SHA 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe); conformance remains PARTIAL |
 | GOV-06 | Capability profile and exclusions | Applicable | Implemented | Manual | Profile records corporate website, request intake, admin; ecommerce/AI/SaaS excluded |
@@ -35,7 +35,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | SEC-02 | Least privilege, MFA and access review | Applicable | Planned | Manual | Admin auth not implemented; no access review evidence |
 | SEC-03 | Threat review for R2/R3 | Applicable | Planned | Manual | Security contract and threat review remain open under #42/#43 |
 | SEC-04 | Vulnerability ownership and severity evidence | Applicable | Implemented (limited) | CI / Manual | npm audit --audit-level=high found 0 vulnerabilities on PR #45 exact head; named vulnerability owner, triage SLA and ongoing incident workflow remain unverified |
-| OPS-01 | Release tied to exact SHA/artifact | Applicable | Planned | Manual | No release/deployment evidence |
+| OPS-01 | Release tied to exact SHA/artifact | Applicable | Exception / Needs Owner Verification | Vercel | Existing Vercel production-target deployment dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ maps to SHA 69a95392e4fd07682d9f1ea4fb06a7ff6999724a on feat/44-phase1-application-foundation; this is not a controlled project release candidate and its approval/rollback evidence is unknown. Do not treat as an approved release.
 | OPS-02 | Backup and restore tested | Applicable | Planned | Absent | No live database or restore evidence |
 | OPS-03 | Health, logs, alerts and runbook | Applicable | Planned | Absent | No Staging/Production operations evidence |
 | OPS-04 | Incident timeline and postmortem process | Applicable | Planned | Manual | Incident owner, escalation path and postmortem process not yet established |
@@ -97,3 +97,9 @@ Latest assessment snapshot: PR head `a9c3c608272ad473cd2f0dfc4d74ef5f78091e16`; 
 The Browser Quality workflow now pins `@playwright/test@1.66.0` and `@axe-core/playwright@4.14.1` rather than resolving unpinned latest versions. This implementation is in code-bearing SHA `f44fdccf113e3d1061e6bb15b695727b46afadf9`. Application dependencies remain installed through `npm ci`. The current Browser Quality run #49017061357 failed before executable steps; its rerun also failed before steps. Therefore the pinning change is implemented but not yet CI-verified. Keep DEP-013 open until a successful exact-head Browser Quality run confirms installation and execution.
 
 Vercel Preview deployment `dpl_3rSje2uPuerUSnr5teVVCWyLHh4u` is READY for exact code SHA `f44fdccf113e3d1061e6bb15b695727b46afadf9`, linked to the correct repository and root directory. SSO protection remains enabled; reviewer access and manual browser QA are not yet evidenced.
+
+## R3 production-target observation — 2026-12-12
+
+An existing Vercel deployment was found with `target=production`: `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ`, READY, source branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`. Its aliases include `hossein-mahdavi-services.vercel.app` and `hossein-mahdavi-services-mohammad-goli-talari.vercel.app`; the project-domain record reports the first domain as verified. GitHub confirms the repository default branch is `main`. The available Vercel project read does not expose the configured Production Branch, and the approval record for this exact R3 deployment has not been verified. The Vercel project response also reports `live=false`, which is not sufficient to negate the deployment's explicit `target=production` and alias evidence.
+
+No pause, rollback, domain/alias reassignment, project setting change, or Production operation was performed. Treat Production state as BLOCKED pending exact owner confirmation and Vercel Git > Production Branch inspection.
