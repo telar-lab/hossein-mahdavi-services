@@ -89,16 +89,40 @@ test("homepage uses the approved emblem watermark and a real contact-first conve
   assert.match(home, /فهرست خدمات جزئی پس از تأیید نهایی منتشر خواهد شد/);
 });
 
-test("navigation exposes the current route and closes the mobile disclosure after navigation", async () => {
+test("navigation exposes the current route and uses an accessible controlled mobile menu", async () => {
   const header = await read("../src/components/site-header.tsx");
   const css = await read("../src/app/globals.css");
   assert.match(header, /usePathname\(\)/);
-  assert.match(header, /aria-current={pathname === item\.href \? "page" : undefined}/);
-  assert.match(header, /mobileMenuRef\.current\?\.removeAttribute\("open"\)/);
-  assert.match(header, /onClick={closeMobileMenu}/);
-  assert.match(header, /aria-current={pathname === "\/request-service" \? "page" : undefined}/);
-  assert.match(css, /\.mobile-menu-panel a\[aria-current=page\]/);
-  assert.match(header, /href={site\.phoneHref}/);
+  assert.match(header, /aria-current=\{pathname === item\.href \? "page" : undefined\}/);
+  assert.match(header, /aria-expanded=\{menuOpen\}/);
+  assert.match(header, /aria-controls="mobile-primary-navigation"/);
+  assert.match(header, /setMenuOpen\(false\)/);
+  assert.match(header, /event\.key === "Escape"/);
+  assert.match(header, /href=\{site\.phoneHref\}/);
+  assert.match(css, /\.mobile-menu-panel nav a\[aria-current=page\]/);
+});
+
+test("mobile navigation uses icon controls and a compact responsive disclosure", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(header, /className="mobile-menu-toggle"/);
+  assert.match(header, /aria-label=\{menuOpen \? "بستن منوی صفحات" : "باز کردن منوی صفحات"\}/);
+  assert.match(css, /\.mobile-menu-toggle/);
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.doesNotMatch(header, /<summary/);
+});
+
+test("footer provides a responsive brand, navigation and verified contact hierarchy", async () => {
+  const footer = await read("../src/components/site-footer.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(footer, /footer-brand-lockup/);
+  assert.match(footer, /footer-primary-contact/);
+  assert.match(footer, /footer-navigation/);
+  assert.match(footer, /footer-contact/);
+  assert.match(footer, /site\.phone/);
+  assert.match(footer, /site\.hours/);
+  assert.match(css, /\.footer-main/);
+  assert.match(css, /@media\(max-width:640px\)/);
 });
 
 test("public indexing is gated and empty or inactive routes are not indexable", async () => {

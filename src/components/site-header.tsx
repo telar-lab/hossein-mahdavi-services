@@ -3,65 +3,91 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation, site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    mobileMenuRef.current?.removeAttribute("open");
+    setMenuOpen(false);
   }, [pathname]);
 
-  function closeMobileMenu() {
-    mobileMenuRef.current?.removeAttribute("open");
-  }
+  useEffect(() => {
+    if (!menuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label={site.name + "، صفحه اصلی"}>
-          <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={52} height={52} priority />
+          <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={48} height={48} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>
             <small>تأسیسات مکانیکی ساختمان</small>
           </span>
         </Link>
+
         <nav className="main-nav" aria-label="ناوبری اصلی">
           {navigation.map((item) => (
-            <Link
-              href={item.href}
-              key={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-            >
+            <Link href={item.href} key={item.href} aria-current={pathname === item.href ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
         </nav>
-        <details className="mobile-menu" ref={mobileMenuRef}>
-          <summary aria-label="باز کردن فهرست صفحات">فهرست</summary>
-          <nav className="mobile-menu-panel" aria-label="ناوبری موبایل">
-            {navigation.map((item) => (
-              <Link
-                href={item.href}
-                key={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                onClick={closeMobileMenu}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/request-service"
-              aria-current={pathname === "/request-service" ? "page" : undefined}
-              onClick={closeMobileMenu}
+
+        <div className="header-actions">
+          <a className="header-call" href={site.phoneHref} aria-label={"تماس مستقیم با " + site.name}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 8.2 4l2 4.5-2.1 1.7a15 15 0 0 0 5.7 5.7l1.7-2.1 4.5 2-.5 3.2a2 2 0 0 1-2.2 1.7A16.5 16.5 0 0 1 3.3 6.7 2 2 0 0 1 5 4.5Z" /></svg>
+            <span>تماس</span>
+          </a>
+          <div className="mobile-menu-wrap" ref={menuRef}>
+            <button
+              className="mobile-menu-toggle"
+              type="button"
+              aria-label={menuOpen ? "بستن منوی صفحات" : "باز کردن منوی صفحات"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-primary-navigation"
+              onClick={() => setMenuOpen((open) => !open)}
             >
-              درخواست خدمات
-            </Link>
-          </nav>
-        </details>
-        <a className="button button-primary header-cta" href={site.phoneHref}>تماس مستقیم</a>
+              <span />
+              <span />
+              <span />
+            </button>
+            {menuOpen && (
+              <div className="mobile-menu-panel" id="mobile-primary-navigation">
+                <div className="mobile-menu-heading">
+                  <span>دسترسی به صفحات</span>
+                  <button type="button" className="mobile-menu-close" onClick={() => setMenuOpen(false)} aria-label="بستن منو">×</button>
+                </div>
+                <nav aria-label="ناوبری موبایل">
+                  {navigation.map((item) => (
+                    <Link
+                      href={item.href}
+                      key={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{item.label}</span>
+                      <span className="mobile-menu-arrow" aria-hidden="true">←</span>
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mobile-menu-contact">
+                  <span>برای ارتباط مستقیم</span>
+                  <a href={site.phoneHref} dir="ltr">{site.phone}</a>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );
