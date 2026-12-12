@@ -2,4 +2,4 @@
 // exact public service names and descriptions. Do not invent catalogue entries.
 export const services = [] as const;
 
-export type ServiceSlug = (typeof services)[number]["slug"];
+export type ServiceSlug = never;
