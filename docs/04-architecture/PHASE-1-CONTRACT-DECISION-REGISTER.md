@@ -1,9 +1,9 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
-**Reviewed against:** `main` and open PR heads fetched on 2026-12-12
+**Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
 
 ## 1. Purpose and scope
 
@@ -22,15 +22,15 @@ This document does not replace the source specifications, approve unconfirmed cu
 - Target Production host direction: AzarOnline cPanel, exact plan not yet verified.
 - Public phone: `09054945338`.
 - Business hours: 08:00–20:00 Asia/Tehran, working days excluding holidays.
-- The repository default branch is documentation-first. At review time, no application source tree, package manifests, migrations, runnable application, application test suite, or Staging environment was present on `main`.
-- PR #37 (head `801d4fe87345cf8c6966e64db3c01c8072e3dd01`) is open and contains ADR-0001 plus the documentation-integrity workflow. Its exact-head GitHub Actions run "Documentation quality" completed successfully. This validates documentation only; it is not application build/test coverage.
-- PR #40 (head `b841ef260d6ef5de9a8ff26de5957072a55f5462`) is open and contains the implementation backlog/readiness reconciliation; it is not yet part of `main`.
-- PR #32 (head `302ef30585ab89873741e665dfd66120b04788f2`), PR #34 (head `feea6d917749db613f6d3ca4fa95c595389604b4`), PR #38 (head `7c1501f0cf4e6f3549df4f1c261676aa4f1b450e`), PR #40, PR #41 (head `b6cccaae45484b460870714677f0131b37235f17`), and PR #43 (head before this update `dca8e474e3f72d323e4d737c3aa5bb1058523df5`) had no pull-request workflow run associated with their fetched exact head SHAs at this review. Do not interpret absence of a run as a pass.
+- Main remains documentation-first and does not yet contain the frontend application source. PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; its current exact head is `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. Do not describe the application as merged or deployed. Backend source, migrations, application API integration, and Staging remain absent.
+- PR #37 (head `801d4fe87345cf8c6966e64db3c01c8072e3dd01`) is merged. ADR-0001 and the documentation-integrity workflow are now part of main; the exact-head documentation-quality run succeeded. This validates documentation only; it is not application build/test coverage.
+- PR #40 (current head `766e18dc8a8eb8cef75a03b5780c5631f678a50b`) remains open and contains implementation backlog/readiness reconciliation; it is not yet part of main.
+- PR #32 (`302ef305...`), PR #34 (`feea6d9...`), PR #38 (`7c1501f...`), PR #40 (`766e18d...`), PR #41 (`b6cccaa...`), and PR #43 (before this reconciliation, `f3d93e1...`) remain open and unmerged. PR #43 is a documentation-only contract register; its current branch must be synchronized with main and validated before it can be considered review-ready. Absence of a workflow run is not a pass.
 - PR #41 is stacked on PR #34 (base `docs/confirm-dama-gostar-hours`); both remain open. The content/approval changes in those branches are not yet merged into `main`.
-- The current `main` Project Status (v2.6.0) and Document Transfer Register (v2.7.0) are stale: they predate owner-confirmed business hours, approved brand-asset adaptations, the corrected public phone number, and the architecture decision recorded in PR #37. Their statements that architecture and client inputs remain pending must not override later owner approvals. A coordinated status/register update is required before treating `main` as the current project record.
+- The current main Project Status (v2.7.0, last reviewed 2026-12-11) and Document Transfer Register (v2.7.0, last reviewed 2026-12-08) are stale relative to later application and content decisions. They still describe the frontend implementation as not started and retain outdated statements about client approvals. PR #45 now contains the frontend foundation on its feature branch, while PRs #32/#34/#41 remain open and unmerged. These distinctions must remain explicit until the relevant PRs merge.
 - The GitHub integration cannot read branch-protection settings because the connected integration lacks repository-administration permission. Do not treat protection as enabled until the owner verifies it.
 - Vercel account context is available, but the inspected account currently reports a Hobby personal team with no linked Git projects. Account setup alone does not establish a GitHub-linked project or a successful Preview deployment.
-- Public UX specifications for stages 10.1–10.8 and the Admin UX screens are present on `main`, including About, Contact, Shared Shell, and the admin Login/Dashboard/Requests/Services/Portfolio/Blog/Settings specifications. PR #38 adds a more detailed visual handoff for Portfolio and Blog; it is not a replacement for the existing page specifications.
+- Public UX specifications for stages 10.1–10.8 and the Admin UX screens are present on main, including About, Contact, Shared Shell, and the admin Login/Dashboard/Requests/Services/Portfolio/Blog/Settings specifications. PR #38 remains open and adds a more detailed visual handoff for Portfolio and Blog; it is not a replacement for the existing page specifications.
 - The Design System files are present on `main` under `docs/03-design-system/`. The final brand palette remains provisional pending exact sampling from canonical source assets and rendered contrast verification. PR #38's visual handoff also remains unmerged; its reported contrast findings must be preserved, including the 4.4963:1 neutral text/surface pair as a failure rather than rounded to a pass.
 - The approved brand asset originals are recorded in PR #32. Owner approval permits public use and adaptation; originals must remain unchanged and derivatives must be stored separately with provenance. The promotional banner must not be represented as a completed client project without separate evidence.
 - Owner-confirmed business hours are 08:00–20:00 Asia/Tehran on working days excluding holidays. The corrected public phone number is `09054945338`. These approvals are recorded in the open content PRs and must be reconciled into the canonical main-branch status and content baseline.
@@ -152,11 +152,12 @@ This register does not authorize CRM, customer accounts, scheduling, dispatch, w
 
 ## 10. Review evidence and immediate reconciliation
 
-At the 2026-12-12 review, all PRs #32, #34, #37, #38, #40, #41, and #43 remained open and unmerged; all reported mergeable as true at fetch time. No merge was performed. Exact-head workflow evidence was available only for PR #37, where Documentation quality succeeded. The other six PR heads had no associated pull-request workflow run at fetch time.
+At the 2026-12-12 reconciliation, PR #37 is merged; PRs #32, #34, #38, #40, #41, #43, and #45 remain open and unmerged. PR #45 is a Draft frontend foundation with exact-head Web Quality success on `4676b33f0aabbeacb82118ca68beee6a45ae6b87` (run #48950483920). This run covers source tests, lint, typecheck, and production build for that PR head only; it does not establish browser, accessibility, Staging, or Production readiness.
 
 The next repository work must:
-1. Reconcile `PROJECT-STATUS.md` and `DOCUMENT-TRANSFER-REGISTER.md` with owner-approved content, the ADR in PR #37, backlog in PR #40, and design/content branches without claiming those branches are merged.
-2. Keep the approved architecture fixed; hosting verification for the eventual AzarOnline cPanel plan is an operational gate, not permission to change the stack.
-3. Complete the DB/API/security decision matrix and corresponding OpenAPI/contract tests before migrations or application implementation.
-4. Keep Issue #42 open until the acceptance criteria are supported by repository artifacts and exact-head CI evidence.
-5. Do not mark the product implementation-ready: the repository still has no application source tree, executable application, application test suite, or Staging evidence on `main`.
+1. Keep this contract register synchronized with the current main baseline and all relevant open PR heads; do not copy stale main-branch status into a newer branch.
+2. Keep Issue #42 open until the DB/API/privacy/security decisions, OpenAPI schemas, contract tests, and exact-head CI evidence satisfy its acceptance criteria.
+3. Preserve the approved ADR-0001 architecture. The hosting plan/domain remains an operational evidence gate, not permission to change the stack.
+4. Keep PR #45 separate from main until its lockfile, reproducible dependency installation, exact-head CI, design integration, and applicable UX QA are complete.
+5. Do not start migrations, backend request persistence, admin authentication, or private upload implementation until the corresponding contract and host/security gates are closed.
+6. Do not claim Staging or Production readiness without actual environment and acceptance evidence.
