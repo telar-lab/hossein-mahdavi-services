@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.19.0  
-**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6 passed all three workflows; UI-only cleanup SHA 04dc passed Web/Docs but Browser was cancelled; current docs-only head 300eee has Actions failures before executable steps/logs; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Version:** 2.20.0  
+**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6 passed all three workflows; UI-only cleanup SHA 04dc passed Web/Docs but Browser was cancelled; latest docs-only snapshots have Actions failures before executable steps/logs; current PR head is in PR #45 metadata; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,7 +73,7 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b; current docs-only PR head: 300eee184b968a62fc9c8d7961e857998532ca2e. Current main HEAD is 2ef150310348c7b585989d79f9edb0cfd68868ef; PR branch is 0 commits behind current main.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b; current PR head: resolve from PR #45 metadata; latest documented runner-failure snapshot b70c2d4548a4eb61d02080a5dfc6380043aa54c8. Current main HEAD is 2ef150310348c7b585989d79f9edb0cfd68868ef; PR branch is 0 commits behind current main.
 
 All three workflows passed on that exact head:
 - Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
