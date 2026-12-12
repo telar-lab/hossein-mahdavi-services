@@ -6,7 +6,7 @@ Default branch: main
 Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
 Current working branch: feat/44-phase1-application-foundation
 Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current exact PR head: a1ae275cff00d03ac770e14c8961424514e715f0; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged.
+Last assessed PR head: a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged. Resolve live branch tip from PR #45 metadata.
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12 (refreshed against PR head a1ae275cff00d03ac770e14c8961424514e715f0)
 Prepared by: Engineering reviewer
@@ -30,7 +30,7 @@ Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45
 | Issue #35 / PR #38 | Open | Complete UX/design audit; exact palette sampling, typography, contrast and visual handoff remain provisional |
 | Issue #42 / PR #43 | Open / Draft | Resolve database/API/privacy/security contract decisions; no backend build before completion |
 | Issue #39 / PR #40 | Open | Reconcile implementation backlog and status after dependencies |
-| Issue #44 / PR #45 | Open / Draft | Current head a1ae275cff00d03ac770e14c8961424514e715f0; last fully green code-bearing SHA 165ab6; current Web #158, Docs #182, Browser #72 and reruns fail before executable steps; valid Vercel Preview exists for exact SHA but is SSO-protected; manual UX and independent review remain |
+| Issue #44 / PR #45 | Open / Draft | Assessed head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; last fully green code-bearing SHA 165ab; Web #164, Docs #188, Browser #78 and reruns fail before executable steps; Vercel Preview READY for assessed SHA but SSO-protected; manual UX and independent review remain |
 
 ## Exact-head quality evidence — PR #45
 
@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. Current exact PR head is a1ae275cff00d03ac770e14c8961424514e715f0. Web #158, Docs #182 and Browser #72 failed before executable steps; rerun requests were submitted, but subsequent attempts again completed failure with steps=null and no logs. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
+After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. At the latest assessment head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16, Web #164, Docs #188 and Browser #78 failed before executable steps; rerun requests were submitted, but subsequent attempts again completed failure with steps=null and no logs. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
 
 ## Current implementation truth
 
@@ -63,7 +63,7 @@ After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed W
 
 ## Vercel Preview — verified, access-gated
 
-Vercel project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, uses Next.js, and builds from root ".". READY deployment dpl_Fa3EMpXnvKDBVPAjvH4yeDpx96BB corresponds exactly to PR head a1ae275cff00d03ac770e14c8961424514e715f0 on feat/44-phase1-application-foundation. Preview alias: https://hossein-mahdavi-services-git-feat-4-c878c9-mohammad-goli-talari.vercel.app. Build logs confirm TypeScript, 11 generated routes, and successful deployment. SSO protection is enabled for deployments except custom domains; reviewer access must be verified. Project live=false and deployment target=null: this is Preview, not Production.
+Vercel project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, uses Next.js, and builds from root ".". READY deployment dpl_F37WyZuVtMAjBoFtajiMsteinNLT corresponds exactly to assessed PR head a9c3c608272ad473cd2f0dfc4d74ef5f78091e16 on feat/44-phase1-application-foundation. Preview alias: https://hossein-mahdavi-services-git-feat-4-c878c9-mohammad-goli-talari.vercel.app. Build logs confirm TypeScript, 11 generated routes, and successful deployment. SSO protection is enabled for deployments except custom domains; reviewer access must be verified. Project live=false and deployment target=null: this is Preview, not Production.
 
 ## Risks, blockers and decisions
 
