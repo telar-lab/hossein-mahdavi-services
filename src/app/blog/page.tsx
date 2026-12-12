@@ -21,7 +21,7 @@ export default function BlogPage() {
           <p>مطالب پس از آماده‌سازی و بررسی محتوایی در این بخش قرار می‌گیرند.</p>
           <div className="empty-state-actions">
             <Link className="button button-primary" href="/services">مشاهده خدمات</Link>
-            <Link className="button button-secondary" href="/request-service">ثبت درخواست</Link>
+            <Link className="button button-secondary" href="/contact">تماس با ما</Link>
           </div>
         </div>
       </div>
