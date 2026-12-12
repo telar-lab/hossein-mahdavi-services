@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.17.0  
-**Status:** Frontend foundation on Draft PR #45; all three exact-head workflows pass on 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Version:** 2.18.0  
+**Status:** Frontend foundation on Draft PR #45; last validated code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows; subsequent docs-only branch snapshot has Actions attempts failing before steps/logs; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,7 +73,7 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Current exact PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; base/main SHA: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last validated code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits extend the current branch through c4746d92a7829f150599ee5e7db0aed2fc15d648; base/main SHA: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
 
 All three workflows passed on that exact head:
 - Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
@@ -89,6 +89,8 @@ Content-integrity correction: About copy and detailed service catalogue remain u
 The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
 
 A Vercel bot comment on PR #45 references a Ready deployment from project hossein-mahdavi-services-tests. The connected Vercel context, however, lists no project linked to this repository/commit and exact-SHA deployment lookup returned no linked project/deployment. Treat Preview identity as unverified until team/project/Git source and exact deployment SHA are confirmed.
+
+Docs-only branch snapshot c4746d92a7829f150599ee5e7db0aed2fc15d648: subsequent Web Quality #136, Browser Quality #50 and Documentation Quality #160 attempts reported failure before any job steps and exposed no logs. The cause is unknown; the last validated application-code SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Do not call current-branch CI green until these workflows execute successfully on the current head.
 
 No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
 
