@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.12.0  
+**Version:** 2.13.0  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
 **Last reviewed:** 2026-12-12
 
@@ -70,7 +70,7 @@ Wireframe documents are textual design specifications, not Figma source files or
 - PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
 - PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Historical exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`; these do not validate later commits.
 - The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, approved emblem and banner assets, self-hosted licensed Vazirmatn variable font, mobile disclosure navigation, contact-first conversion paths, and Playwright/axe browser quality with screenshot artifacts. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
-- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Current source snapshot `1d14db5f9fce61fbbbe98cfaff139c8c49d35e56` passed Web Quality #48975308222, Documentation Quality #48975308252, and Browser Quality #48975308215. The browser workflow captured 18 screenshots across six routes and three viewport classes; the artifact was reviewed and the hero composition was corrected. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Current PR #45 head `ecc870abfed09f1b8356bf14b11a3e84753e86b7` passed Web Quality #48975529546, Documentation Quality #48975529550, and Browser Quality #48975529543. The browser workflow captured 18 screenshots across six routes and three viewport classes; the artifact was reviewed and the hero composition was corrected. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
 - Breadcrumbs use semantic ordered-list navigation, the current page is marked with `aria-current="page"`, and keyboard focus is visible. The benchmark includes qualitative reference research plus Chromium screenshots and automated responsive/keyboard/axe checks. Manual screen-reader testing, Firefox/WebKit, rendered contrast sampling, final brand palette approval, and full design sign-off remain open.
 - Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
 
