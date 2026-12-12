@@ -32,7 +32,7 @@ test("confirmed primary contact number is consistent", async () => {
   assert.match(site, /09054945338/);
   assert.match(contact, /site\.phone/);
   assert.match(request, /09054945338/);
-  assert.doesNotMatch(site, /0905\\s+494\\s+5338/);
+  assert.doesNotMatch(site, /0905\s+494\s+5338/);
 });
 
 test("unapproved portfolio and blog content are not fabricated", async () => {
