@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "تماس با ما" };
+export const metadata: Metadata = { title: "تماس با ما", alternates: { canonical: "/contact" } };
 
 export default function ContactPage() {
   return <div className="container page-wrap">
