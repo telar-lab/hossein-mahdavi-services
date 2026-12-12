@@ -24,7 +24,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
-| 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Owner-confirmed subset recorded; PR #32 remains open/unmerged; remaining copy/content approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
 | 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, tests/ in PR #45 | Draft/open; Web Quality #48969692169 and Documentation quality #48969692133 passed on exact head 6cfa402; lockfile and UX QA remain open |
