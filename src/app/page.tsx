@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-
-const serviceGroups = [
-  { title: "سیستم‌های سرمایشی", description: "نصب، راه‌اندازی، سرویس و عیب‌یابی تجهیزات سرمایشی." },
-  { title: "سیستم‌های گرمایشی", description: "خدمات تخصصی تجهیزات گرمایشی و پکیج." },
-  { title: "تأسیسات مکانیکی", description: "خدمات مرتبط با تأسیسات مکانیکی ساختمان." },
-];
+import { services } from "@/lib/services";
 
 export default function HomePage() {
   return (
@@ -30,12 +25,12 @@ export default function HomePage() {
           <p>برای آشنایی با خدمات و ثبت درخواست، مسیر مناسب را انتخاب کنید.</p>
         </div>
         <div className="card-grid">
-          {serviceGroups.map((service, index) => (
+          {services.slice(0, 3).map((service, index) => (
             <article className="service-card" key={service.title}>
               <span className="card-index">۰{index + ۱}</span>
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <Link href="/services">جزئیات خدمات <span aria-hidden="true">←</span></Link>
+              <p>{service.summary}</p>
+              <Link href={`/services/${service.slug}`}>جزئیات خدمات <span aria-hidden="true">←</span></Link>
             </article>
           ))}
         </div>
