@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { navigation, site } from "@/lib/site";
 
@@ -6,7 +7,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label={site.name + "، صفحه اصلی"}>
-          <span className="brand-mark" aria-hidden="true">د</span>
+          <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={52} height={52} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>
             <small>{site.tagline}</small>
