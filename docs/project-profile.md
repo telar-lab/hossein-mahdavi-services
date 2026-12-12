@@ -1,7 +1,7 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
 Project ID: HM-SERVICE-001
-Profile version: 1.2.0
+Profile version: 1.3.0
 Prepared: 2026-12-12
 Audit outcome: PARTIAL — initial adoption baseline; project execution evidence remains incomplete.
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
@@ -72,7 +72,7 @@ Architecture approval does not prove that the purchased hosting plan supports th
 
 Repository implementation state — latest verified PR head (2026-12-12):
 - main remains documentation-first and contains the approved ADR/documentation-quality workflow; the frontend application is still unmerged.
-- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Last fully green code-bearing head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI cleanup: 04dc6adb352c888dbca0a1328014d40c1d67351b (Web #131 and Docs #155 PASS; Browser #45 CANCELLED); current PR head: 5d57582c8ee764681e9d75ff33331708b8a04cbc (docs-only). docs-only record commits now extend the PR branch after the validated code-bearing SHA; last observed runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch commits are documentation-only and the current PR head is authoritative on PR #45; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Current exact PR head: a1ae275cff00d03ac770e14c8961424514e715f0; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe; PR is mergeable and 0 commits behind base. Last fully green code-bearing head remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e (Web #129, Docs #153, Browser #43 PASS). Latest code-bearing UI cleanup 04dc6adb352c888dbca0a1328014d40c1d67351b has Web #131 and Docs #155 PASS; Browser #45 was cancelled. Current exact-head Web #158, Docs #182 and Browser #72 failed before executable steps; reruns were attempted and again produced failed jobs with no steps/logs. Current exact-head CI is NOT VERIFIED; do not infer application test failure or PASS.
 - The frontend foundation includes Next.js App Router + TypeScript, Persian RTL public shell, responsive navigation, shared content/contact config, contact-first CTAs, licensed self-hosted Vazirmatn, HTTPS canonical-origin validation, approval-aware robots/sitemap gates, and baseline security headers.
 - Detailed About copy and service catalogue are intentionally withheld pending client approval. Service-detail slugs are not publicly routable (404); no invented portfolio/blog items are shown; request submission remains inactive.
 - package-lock.json is committed and Web Quality uses npm ci. On the last validated code-bearing PR head: Web Quality run #129 passed (25 source tests, ESLint, TypeScript, Production Build, npm audit --audit-level=high; zero vulnerabilities); Documentation Quality run #153 passed; Browser Quality run #43 passed (20 passed, 4 intentional skips). The skipped cases are Chromium-only axe/screenshots under Firefox and WebKit projects.
@@ -103,7 +103,7 @@ No production personal data or secrets were inspected during this baseline audit
 | Frontend CI | Last fully green code-bearing head 165ab6 (Web #129, Docs #153, Browser #43). UI-only cleanup head 04dc: Web/Docs passed, Browser cancelled. Later docs-only snapshots show Actions failure before executable steps/logs; current PR head is authoritative in PR #45 metadata. Not green on current head or main |
 | Backend / database CI | Not present / not assessed because application source is not on main |
 | GitHub main protection | Previously observed protected=false; current protection API read returned 403. Enforcement is unverified; retain manual PR/review/exact-SHA gate until Admin confirmation |
-| Staging | Not evidenced |
+| Staging | Not evidenced; Vercel branch Preview exists for exact PR head, but it is not a dedicated Staging environment and is SSO-protected |
 | Production | Not evidenced; no Production authorization granted |
 | Hosting plan / runtime | AzarOnline cPanel target direction; purchased plan and capabilities unverified |
 | Domain / DNS / SSL | Ownership and operational configuration unverified |
@@ -122,6 +122,6 @@ Adoption outcome: PARTIAL. The profile, control register, dependency register, e
 ## 8. Review
 
 Adoption owner: Company Engineering System Owner, with project-specific authority to be verified.
-Last assessed: 2026-12-12.
+Last assessed: 2026-12-12; PR #45 and Vercel evidence refreshed against exact head a1ae275cff00d03ac770e14c8961424514e715f0.
 Next review: after PR #45 independent review and manual UX sign-off, PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 design audit, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
