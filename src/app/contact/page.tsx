@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
+import { getCanonicalUrl } from "@/lib/site-origin";
 
-export const metadata: Metadata = { title: "تماس با ما", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "تماس با ما", alternates: getCanonicalUrl("/contact") ? { canonical: getCanonicalUrl("/contact") } : undefined };
 
 export default function ContactPage() {
   return <div className="container page-wrap">
