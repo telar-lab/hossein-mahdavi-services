@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
-import Link from "next/link";
 
 export const metadata: Metadata = { title: "تماس با ما" };
 
@@ -14,6 +13,6 @@ export default function ContactPage() {
       <section className="content-panel"><p className="eyebrow">تماس تلفنی</p><h2 dir="ltr">{site.phone}</h2><a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a></section>
       <section className="content-panel"><p className="eyebrow">ساعات کاری</p><h2>۰۸:۰۰ تا ۲۰:۰۰</h2><p>روزهای کاری به‌جز تعطیلات</p></section>
     </div>
-    <div className="inline-cta"><p>برای ثبت و پیگیری درخواست خدمات از مسیر وب‌سایت استفاده کنید.</p><Link className="button button-primary" href="/request-service">ثبت درخواست خدمات</Link></div>
+    <div className="inline-cta"><div><p className="eyebrow">ارتباط مستقیم</p><p>برای مطرح‌کردن نیاز خود و بررسی امکان ارائه خدمت، تماس بگیرید.</p></div><a className="button button-primary" href={site.phoneHref}>تماس تلفنی</a></div>
   </div>;
 }
