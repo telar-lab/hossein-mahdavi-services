@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("all agreed initial public route entrypoints exist", async () => {
+  const routes = [
+    "../src/app/page.tsx",
+    "../src/app/about/page.tsx",
+    "../src/app/services/page.tsx",
+    "../src/app/portfolio/page.tsx",
+    "../src/app/blog/page.tsx",
+    "../src/app/contact/page.tsx",
+    "../src/app/request-service/page.tsx",
+    "../src/app/not-found.tsx",
+  ];
+  for (const route of routes) await access(new URL(route, import.meta.url));
+});
+
+test("root document declares Persian language and RTL direction", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(layout, /<html lang="fa" dir="rtl">/);
+  assert.match(layout, /id="main-content"/);
+});
+
+test("confirmed primary contact number is consistent", async () => {
+  const site = await read("../src/lib/site.ts");
+  const contact = await read("../src/app/contact/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(site, /09054945338/);
+  assert.match(contact, /site\.phone/);
+  assert.match(request, /09054945338/);
+  assert.doesNotMatch(site, /0905\s+494\s+5338/);
+});
+
+test("unapproved portfolio and blog content are not fabricated", async () => {
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  assert.match(portfolio, /پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده/);
+  assert.match(blog, /مقاله‌ای منتشر نشده است/);
+});
+
+test("service request does not claim successful submission before API exists", async () => {
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(request, /ارسال درخواست هنوز فعال نشده است/);
+  assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
+});
