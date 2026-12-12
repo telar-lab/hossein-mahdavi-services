@@ -80,10 +80,11 @@ test("all inner public pages use the shared accessible breadcrumb component", as
   assert.match(breadcrumbs, /<Link href={item.href}>/);
 });
 
-test("homepage uses the approved banner and a real contact-first conversion path", async () => {
+test("homepage uses the approved emblem watermark and a real contact-first conversion path", async () => {
   const home = await read("../src/app/page.tsx");
-  await access(new URL("../public/brand/dama-gostar-banner.jpeg", import.meta.url));
-  assert.match(home, /dama-gostar-banner\.jpeg/);
+  await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
+  assert.match(home, /dama-gostar-emblem\.jpeg/);
+  assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
   assert.match(home, /href={site\.phoneHref}/);
   assert.match(home, /services\.map/);
   assert.doesNotMatch(home, /services\.slice/);
