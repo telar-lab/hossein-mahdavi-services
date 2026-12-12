@@ -111,11 +111,11 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `6cfa402860c834713e59663a5939745a8552d406`.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `8197681c5307653961cf05f8af05b77f68249e08`.
 
 Exact-head evidence on that SHA:
-- Web Quality run #48969692169: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
-- Documentation quality run #48969692133: SUCCESS.
+- Web Quality run #48970035813: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
+- Documentation quality run #48970035797: SUCCESS.
 
 These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` is still missing; CI currently uses `npm install`, not `npm ci`. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
