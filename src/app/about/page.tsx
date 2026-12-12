@@ -16,7 +16,6 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "درباره ما" }]} />
       <PageIntro eyebrow={site.name} title="درباره ما" description="اطلاعات معرفی مجموعه پس از تأیید نهایی منتشر خواهد شد." />
       <section className="empty-state" aria-labelledby="about-pending-title">
-        <span aria-hidden="true">⌁</span>
         <h2 id="about-pending-title">متن معرفی در حال تکمیل است</h2>
         <p>متن نهایی معرفی دما گستر هنوز برای انتشار عمومی تأیید نشده است.</p>
         <div className="empty-state-actions">
