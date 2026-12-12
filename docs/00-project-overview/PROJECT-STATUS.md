@@ -19,7 +19,7 @@ Public brand/display name: «دما گستر»; tagline: «مهندسی دمای
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours are 08:00–20:00 Asia/Tehran on working days excluding holidays. Primary business phone is 09054945338. These owner-confirmed content details and brand-use permission are recorded in open PRs #32, #34, and #41 and are not yet merged to main. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours are 08:00–20:00 Asia/Tehran on working days excluding holidays. Primary business phone is 09054945338. The owner-confirmed phone, operating hours/day rule, and brand-image usage permission are recorded in open PRs #32, #34, and #41 and are not yet merged to main. Service areas were received as a proposed list; final coverage and permission for public display remain unconfirmed. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
 
 Target audiences: household and commercial customers.
 
@@ -65,7 +65,7 @@ Open gates:
 
 ## 7. Client information pending
 
-Still pending: final approval of edited About copy and exact service catalogue; verified WhatsApp/email/public address/social links if they should be public; brands/equipment/credentials and any portfolio/project publication permissions; domain and hosting details. Brand-image use/adaptation permission, primary phone, service areas, and working hours are recorded as owner-confirmed in the open content PRs. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+Still pending: final approval of edited About copy, exact service catalogue, and actual service coverage/publication of the supplied city list; verified WhatsApp/email/public address/social links if they should be public; brands/equipment/credentials and any portfolio/project publication permissions; domain and hosting details. Brand-image use/adaptation permission, primary phone, service areas, and working hours are recorded as owner-confirmed in the open content PRs. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 
