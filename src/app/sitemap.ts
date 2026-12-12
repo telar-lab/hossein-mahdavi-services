@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getPublicSiteOrigin } from "@/lib/site-origin";
+import { getPublicSiteOrigin, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getPublicSiteOrigin();
-  if (process.env.NODE_ENV !== "production" || process.env.PUBLIC_INDEXING_ENABLED !== "true" || !origin) {
+  if (!isPublicIndexingEnabled() || !origin) {
     return [];
   }
   const routes = ["/", "/contact"];
