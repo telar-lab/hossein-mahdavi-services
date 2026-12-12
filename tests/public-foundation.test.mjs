@@ -197,18 +197,18 @@ test("mobile header has compact 360px-safe layout rules", async () => {
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
   const layout = await read("../src/app/layout.tsx");
-  assert.match(layout, /PUBLIC_INDEXING_ENABLED/);
-  assert.match(layout, /publicSiteOrigin !== null/);
-  assert.match(layout, /alternates: metadataBase \\? \\{ canonical: "\\/" \\} : undefined/);
+  assert.ok(layout.includes("PUBLIC_INDEXING_ENABLED"));
+  assert.ok(layout.includes("publicSiteOrigin !== null"));
+  assert.ok(layout.includes('alternates: metadataBase ? { canonical: "/" } : undefined'));
 });
 
 test("page canonical URLs are absolute and omitted when no valid public origin exists", async () => {
   const helper = await read("../src/lib/site-origin.ts");
-  assert.match(helper, /export function getCanonicalUrl\\(path: string\\): string \\| undefined/);
-  assert.match(helper, /new URL\\(path, origin\\)\\.toString\\(\\)/);
-  assert.match(helper, /path\\.startsWith\\("\\/\/"\\)/);
+  assert.ok(helper.includes("export function getCanonicalUrl(path: string): string | undefined"));
+  assert.ok(helper.includes("new URL(path, origin).toString()"));
+  assert.ok(helper.includes('path.startsWith("//")'));
   for (const path of ["../src/app/about/page.tsx", "../src/app/services/page.tsx", "../src/app/contact/page.tsx", "../src/app/services/[slug]/page.tsx"]) {
     const page = await read(path);
-    assert.match(page, /getCanonicalUrl/);
+    assert.ok(page.includes("getCanonicalUrl"));
   }
 });
