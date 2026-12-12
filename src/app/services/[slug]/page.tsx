@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
@@ -30,7 +31,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <h2>دامنه خدمات</h2>
         <ul>{service.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
         <p>نوع خدمت و امکان ارائه آن پس از بررسی مشخصات درخواست و محدوده جغرافیایی تأیید می‌شود.</p>
-        <Link className="button button-primary" href="/request-service">ثبت درخواست خدمات</Link>
+        <a className="button button-primary" href={site.phoneHref}>تماس برای بررسی خدمت</a>
       </section>
     </div>
   );
