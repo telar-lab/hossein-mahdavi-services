@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: [{ url: "/brand/dama-gostar-banner.jpeg", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/brand/dama-gostar-banner.jpeg", alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
