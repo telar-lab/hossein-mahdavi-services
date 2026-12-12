@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -35,11 +35,12 @@ This is a qualitative public-site content/structure review. It is not a screensh
 - The home hero now uses the owner-approved Dama Gostar promotional banner asset, while live HTML text remains the primary headline and CTA.
 - The hero's primary action is now the confirmed phone contact. The website request route is not presented as a working form while submission is disabled.
 - The home service overview now displays the complete current finite service catalogue rather than truncating it.
+- The Vazirmatn variable WOFF2 font is self-hosted with the upstream SIL OFL and author attribution; Next.js local-font optimization preloads it without a third-party font request.
 - A compact fact strip exposes only confirmed phone, business hours, and broad activity categories.
 - Mobile navigation uses a native details/summary disclosure rather than a horizontally scrolling six-link menu.
 - The footer now includes a dedicated quick-navigation group and direct phone contact.
 - Unverified service-area claims remain withheld from all public surfaces.
-- Empty Portfolio and Blog routes are excluded from indexing and the XML sitemap until substantive approved content exists.
+- Empty Portfolio/Blog, inactive request, and unapproved About/service-catalogue routes are excluded from indexing. The XML sitemap currently exposes only Home and Contact, pending final approval of the remaining public copy.
 - Sitemap output remains disabled unless Production, an explicit indexing flag, and a canonical site origin are all configured.
 
 ## 4. Visual quality requirements
@@ -125,8 +126,17 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 
 - The banner asset is an exact copy of the approved original; the canonical original remains preserved in PR #32. Its use as a decorative hero background must be visually checked for crop, legibility, and any embedded text.
 - The final palette is still provisional; exact sampling and approval remain open.
-- Local licensed font files are not yet integrated.
+- The local Vazirmatn font is integrated; rendered Persian shaping, numeral metrics, Latin fallback, and final typography approval still require browser verification.
 - The exact canonical domain is not yet verified.
 - Browser screenshot capture and rendered QA have not been performed in this execution environment.
 - Backend, request persistence, admin authentication, private media, and API security remain blocked by Issue #42 contracts.
 - Do not merge or deploy until the applicable design, browser QA, contract, hosting, security, and owner-approval gates are closed.
+
+## 9. Authoritative implementation references
+
+- [Next.js Production Checklist](https://nextjs.org/docs/app/guides/production-checklist): local font and image optimization, security headers/CSP, metadata, robots/sitemap, Lighthouse, Core Web Vitals, and bundle analysis.
+- [Next.js Metadata and OG Images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images): canonical metadata, metadataBase, Open Graph, and social preview handling.
+- [Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide): useful, discoverable content and Search Essentials; no guaranteed ranking.
+- [Google Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals): LCP, INP, and CLS field thresholds and measurement guidance.
+- [OWASP Application Security Verification Standard](https://asvs.owasp.org/): stable ASVS 5.0.0 verification baseline.
+- [Vazirmatn upstream repository](https://github.com/rastikerdar/vazirmatn) and its [SIL Open Font License](https://github.com/rastikerdar/vazirmatn/blob/master/OFL.txt): source of the self-hosted variable font and bundled license/author files.
