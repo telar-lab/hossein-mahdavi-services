@@ -29,3 +29,14 @@ Each substantial document should include version, status, last-reviewed date, so
 
 ## Current transfer note
 The project was designed in conversation before this repository was created. Some original documents were represented in the available project record only by summaries and approval status. Any rebuilt document must be labelled **Reconstructed** until compared with the original full text. No Figma file, source code, test execution, or deployment is implied by a textual specification.
+
+
+## Engineering System adoption records
+
+- [Project Engineering Profile](project-profile.md) — identity, scope, authority, architecture, data, risk and central baseline.
+- [Project Control Register](engineering/control-register.md) — tailored controls and exact evidence.
+- [Dependency and Blocker Register](engineering/dependencies.md) — client, design, contract, hosting, CI and operational blockers.
+- [Engineering Event Log](engineering/event-log.md) — append-only project events and merge/check evidence.
+- [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
+
+Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). This project-local adoption is PARTIAL until the records are merged, independently audited and controls verified.
