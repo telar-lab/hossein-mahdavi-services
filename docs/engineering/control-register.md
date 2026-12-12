@@ -65,19 +65,19 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
 - Approved exceptions: none recorded
-- Critical / High findings: no critical/high technical finding asserted by this documentation-only baseline; unresolved R2 data/security/hosting dependencies remain material blockers
+- Critical / High findings: npm audit --audit-level=high returned zero vulnerabilities on the locked app dependency graph at the last fully green code-bearing SHA; this is not a full application security audit. Unresolved R2 data/security/hosting dependencies remain material blockers
 - Overall audit outcome: PARTIAL
 
 ## Important limitations
 
 1. This is a limited source, CI and browser-evidence review of the public frontend foundation, not a penetration, runtime, hosting or Production audit.
-2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web Quality exists and passed only on the unmerged PR #45 head.
+2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web/Browser quality workflows are PR-only and backend/API CI does not exist.
 3. Branch protection was previously observed as main.protected=false; the latest protection API read returned 403, so current enforcement is unverified. Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
 
 
 ## Execution evidence refresh — 2026-12-12
 
-The control baseline remains PARTIAL. The last validated code-bearing PR #45 SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153, and Browser Quality #43. Current docs-only head 300eee184b968a62fc9c8d7961e857998532ca2e could not be validated: Web #49008616616, Browser #49008616493 and Docs #49008616466 failed before executable steps; no logs are available. Earlier snapshot metadata showed runner_id=0. This does not make the project Production-ready or move PR-only CI onto main. Independent human review is absent; Issue #35 design approval, manual screen-reader/contrast review, Issue #42 contracts, hosting/domain verification, operations readiness, and branch-protection enforcement remain open.
+The control baseline remains PARTIAL. The last validated code-bearing PR #45 SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153, and Browser Quality #43. Latest docs-only snapshots could not be validated: Web/Browser/Docs failed before executable steps; no logs are available. Earlier snapshot metadata showed runner_id=0. This does not make the project Production-ready or move PR-only CI onto main. Independent human review is absent; Issue #35 design approval, manual screen-reader/contrast review, Issue #42 contracts, hosting/domain verification, operations readiness, and branch-protection enforcement remain open.
 
 Browser Quality reported 20 passed and 4 intentional skips: axe and screenshot capture run once in Chromium; Firefox and WebKit still run route, responsive, keyboard and security/SEO behavior checks. Do not count those intentional skips as completed manual accessibility checks.
