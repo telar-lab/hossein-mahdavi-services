@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Status:** Initial public frontend foundation in draft PR #45; backend/API and design approval gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
