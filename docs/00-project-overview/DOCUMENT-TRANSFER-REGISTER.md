@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.19.0  
+**Version:** 2.20.0  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45 with last code-bearing SHA green; docs-only current branch CI attempts have no executable steps/logs; Phase 1 contract register on Draft PR #43; Vercel Preview identity remains unverified  
 **Last reviewed:** 2026-12-12
 
@@ -27,7 +27,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
-| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; last validated code-bearing head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits after the validated code SHA; latest observed PR head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities) passed in Web Quality #129; Documentation Quality #153 passed; Browser Quality #43 passed (20 passed, 4 intentional skips), including all-WCAG-tag axe checks with zero violations and 18 screenshots (artifact #16630760872). About/service catalogue content is withheld pending client approval; service detail slugs return 404; manual screen-reader/contrast/design review remains open. Browser test tools remain unpinned (DEP-013). Vercel Preview identity is unresolved (DEP-014). |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; last validated code-bearing head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits after the validated code SHA; last observed runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent documentation-only updates remain on PR #45; npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities) passed in Web Quality #129; Documentation Quality #153 passed; Browser Quality #43 passed (20 passed, 4 intentional skips), including all-WCAG-tag axe checks with zero violations and 18 screenshots (artifact #16630760872). About/service catalogue content is withheld pending client approval; service detail slugs return 404; manual screen-reader/contrast/design review remains open. Browser test tools remain unpinned (DEP-013). Vercel Preview identity is unresolved (DEP-014). |
 
 ## 3. Public wireframe register
 

@@ -1,7 +1,7 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
 Project ID: HM-SERVICE-001
-Profile version: 1.1.0
+Profile version: 1.2.0
 Prepared: 2026-12-12
 Audit outcome: PARTIAL — initial adoption baseline; project execution evidence remains incomplete.
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
@@ -72,7 +72,7 @@ Architecture approval does not prove that the purchased hosting plan supports th
 
 Repository implementation state — latest verified PR head (2026-12-12):
 - main remains documentation-first and contains the approved ADR/documentation-quality workflow; the frontend application is still unmerged.
-- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Latest code-bearing head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits now extend the PR branch after the validated code-bearing SHA; latest observed PR head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Latest code-bearing head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits now extend the PR branch after the validated code-bearing SHA; last observed runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch commits are documentation-only and the current PR head is authoritative on PR #45; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
 - The frontend foundation includes Next.js App Router + TypeScript, Persian RTL public shell, responsive navigation, shared content/contact config, contact-first CTAs, licensed self-hosted Vazirmatn, HTTPS canonical-origin validation, approval-aware robots/sitemap gates, and baseline security headers.
 - Detailed About copy and service catalogue are intentionally withheld pending client approval. Service-detail slugs are not publicly routable (404); no invented portfolio/blog items are shown; request submission remains inactive.
 - package-lock.json is committed and Web Quality uses npm ci. On the last validated code-bearing PR head: Web Quality run #129 passed (25 source tests, ESLint, TypeScript, Production Build, npm audit --audit-level=high; zero vulnerabilities); Documentation Quality run #153 passed; Browser Quality run #43 passed (20 passed, 4 intentional skips). The skipped cases are Chromium-only axe/screenshots under Firefox and WebKit projects.

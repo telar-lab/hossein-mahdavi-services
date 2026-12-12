@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.18.0  
+**Version:** 2.19.0  
 **Status:** Frontend foundation on Draft PR #45; last validated code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows; subsequent docs-only branch snapshot has Actions attempts failing before steps/logs; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  

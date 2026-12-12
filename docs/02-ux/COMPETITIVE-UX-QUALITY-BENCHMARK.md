@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.6.0  
+**Version:** 1.7.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -149,7 +149,7 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 
 ## Latest exact-head visual and quality evidence — 2026-12-12
 
-Current PR #45 head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Web Quality #129, Documentation Quality #153 and Browser Quality #43 all passed on this exact SHA. Web Quality includes npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities). Browser Quality reports 20 passed and 4 intentional skips. The current screenshot artifact is #16630760872 (18 screenshots, six routes, three viewport classes; expires 2026-12-26 17:52 UTC). Sample desktop/mobile screenshots were inspected; this is not a full visual sign-off.
+Last validated code-bearing PR #45 SHA: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Subsequent branch updates are documentation-only; last observed Actions runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a had runner_id=0 and no executed steps. Web Quality #129, Documentation Quality #153 and Browser Quality #43 all passed on this exact SHA. Web Quality includes npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities). Browser Quality reports 20 passed and 4 intentional skips. The current screenshot artifact is #16630760872 (18 screenshots, six routes, three viewport classes; expires 2026-12-26 17:52 UTC). Sample desktop/mobile screenshots were inspected; this is not a full visual sign-off.
 
 Content-integrity gate: detailed service entries and About copy remain withheld until client approval; service detail slugs return 404. Do not reintroduce sample catalogue entries or promotional claims merely to fill the layout.
 

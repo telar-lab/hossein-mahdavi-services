@@ -6,7 +6,7 @@ Default branch: main
 Main SHA at current PR base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
 Current working branch: feat/44-phase1-application-foundation
 Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current observed PR head: 69a95392e4fd07682d9f1ea4fb06a7ff6999724a (docs-only record commits after the last validated code-bearing SHA)
+Current PR head: see PR #45; last observed runner-failure snapshot: 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch updates are documentation-only
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
 Prepared by: Engineering reviewer

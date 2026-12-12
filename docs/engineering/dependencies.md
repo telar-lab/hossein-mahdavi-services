@@ -2,7 +2,7 @@
 
 Repository: telar-lab/hossein-mahdavi-services
 Owner: Project Lead / Technical Lead to be confirmed
-Last reviewed: 2026-12-12 (exact-head evidence refresh)
+Last reviewed: 2026-12-12 (Actions runner issue recorded)
 Overall: Material blockers remain; no Production readiness claim. Latest Actions runner-allocation failure is tracked as DEP-015.
 
 | ID | Dependency / blocker | Category | Affected scope | Owner | Status | Impact / risk | Unblock condition | Evidence |
@@ -29,4 +29,4 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - A dependency may be resolved only when its stated condition is evidenced.
 - Reassess affected risk classes when any blocker changes.
 
-| DEP-015 | GitHub Actions jobs on the current docs-only branch snapshot fail before runner allocation | CI / Platform | Exact-head verification for PR #45 | Repository Admin / GitHub Account Owner | Open / Needs Investigation | High for evidence integrity; jobs show runner_id=0, empty runner_name, and zero steps, so no tests ran on the latest snapshot | Verify GitHub Actions availability, billing/usage, repository/org Actions policy and hosted-runner access; then rerun all required workflows on the current exact PR head and retain logs | PR #45; Web #138; Docs #162; Browser #52; GitHub job API shows runner_id=0 and steps=[] |
+| DEP-015 | GitHub Actions jobs on the docs-only branch snapshots fail before runner allocation | CI / Platform | Exact-head verification for PR #45 | Repository Admin / GitHub Account Owner | Open / Needs Investigation | High for evidence integrity; jobs show runner_id=0, empty runner_name, and zero steps, so no tests ran on the latest snapshot | Verify GitHub Actions availability, billing/usage, repository/org Actions policy and hosted-runner access; then rerun all required workflows on the current exact PR head and retain logs | PR #45; Web #138; Docs #162; Browser #52; GitHub job API shows runner_id=0 and steps=[] |

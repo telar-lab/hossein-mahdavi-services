@@ -3,7 +3,7 @@
 Repository: telar-lab/hossein-mahdavi-services
 Profile: docs/project-profile.md
 Central baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Register version: 1.0.1
+Register version: 1.0.2
 Assessment date: 2026-12-12 (execution evidence refresh)
 Overall result: PARTIAL — initial baseline; project execution evidence remains incomplete.
 
