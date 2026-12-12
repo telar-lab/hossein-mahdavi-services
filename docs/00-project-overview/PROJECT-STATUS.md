@@ -119,13 +119,13 @@ As of 2026-12-12, PR #45 (branch `feat/44-phase1-application-foundation`) introd
 - explicit empty states for unpublished portfolio/blog content;
 - request submission intentionally disabled pending secure API, persistence, privacy, and validation contracts.
 
-This is an initial frontend foundation, not a complete or production-ready product. No Laravel API, migrations, admin authentication, content persistence, request submission, automated application tests, staging deployment, or production deployment is evidenced. PR #45 is draft and unmerged. Its exact-head lint/typecheck/build have not yet run; no lockfile is present. Remote font loading has been removed; licensed local font integration and brand token approval remain open.
+This is an initial frontend foundation, not a complete or production-ready product. No Laravel API, migrations, admin authentication, content persistence, request submission, automated application tests, staging deployment, or production deployment is evidenced. PR #45 is draft and unmerged. Exact-head workflow run #12 (commit `37786da0990dcb120847a4dd0baf3d9b5e1d7818`) failed during the `Setup Node.js` step before dependency installation; source tests, lint, typecheck, and build were skipped. The workflow's npm cache setup was configured before a lockfile existed. A follow-up change removes that cache dependency to unblock validation; a deterministic lockfile remains required and must be generated and committed after dependency resolution. Remote font loading has been removed; licensed local font integration and brand token approval remain open.
 
 The architecture baseline and implementation contracts remain tracked by PR #37, PR #43, and Issue #42. Do not treat unresolved host, privacy, retention, or API decisions as approved defaults.
 
 ## 12. Immediate next actions
 
-1. Complete dependency lockfile and exact-head lint/typecheck/build CI for PR #45.
+1. Verify the CI cache-setup correction; generate and commit a deterministic npm lockfile, then switch CI to `npm ci`; obtain passing exact-head source tests, lint, typecheck, and production build.
 2. Reconcile visual tokens and brand source assets under PR #38 / Issue #35.
 3. Finalize database/API/privacy/security contracts in Issue #42 and PR #43.
 4. Implement Laravel API, migrations, contract tests, and admin authentication only after those contracts are merged/approved.
