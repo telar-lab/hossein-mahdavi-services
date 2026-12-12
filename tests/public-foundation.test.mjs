@@ -47,3 +47,9 @@ test("service request does not claim successful submission before API exists", a
   assert.match(request, /ارسال درخواست هنوز فعال نشده است/);
   assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
 });
+test("approved Dama Gostar emblem is present and used by the shared header", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
+  assert.match(header, /src="\/brand\/dama-gostar-emblem\.jpeg"/);
+  assert.match(header, /alt=""/);
+});
