@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
+import { services } from "@/lib/services";
 
 export const metadata: Metadata = { title: "خدمات" };
 
-const services = [
-  ["نصب و راه‌اندازی", "نصب و راه‌اندازی سیستم‌های سرمایشی و گرمایشی و تجهیزات مرتبط."],
-  ["سرویس و نگهداری", "رسیدگی دوره‌ای و سرویس تجهیزات برای حفظ عملکرد مناسب."],
-  ["عیب‌یابی و تعمیر", "بررسی ایرادها و تعمیر تخصصی کولر گازی، پکیج و تجهیزات مرتبط."],
-  ["تأسیسات مکانیکی ساختمان", "خدمات مرتبط با سیستم‌ها و تجهیزات مکانیکی ساختمان."],
-];
-
 export default function ServicesPage() {
-  return <div className="container page-wrap">
-    <PageIntro eyebrow="خدمات دما گستر" title="خدمات تخصصی سرمایش و گرمایش" description="حوزه‌های اصلی فعالیت دما گستر را در این صفحه مرور کنید. جزئیات هر خدمت در ادامه تکمیل می‌شود." />
-    <div className="card-grid">
-      {services.map(([title, description], i) => <article className="service-card" key={title}>
-        <span className="card-index">۰{i + ۱}</span><h2>{title}</h2><p>{description}</p>
-        <Link href="/request-service">ثبت درخواست مرتبط <span aria-hidden="true">←</span></Link>
-      </article>)}
+  return (
+    <div className="container page-wrap">
+      <PageIntro eyebrow="خدمات دما گستر" title="خدمات تخصصی سرمایش و گرمایش" description="حوزه‌های اصلی فعالیت دما گستر را مرور کنید. دامنه نهایی خدمت پس از بررسی مشخصات درخواست تأیید می‌شود." />
+      <div className="card-grid">
+        {services.map((service, index) => (
+          <article className="service-card" key={service.slug}>
+            <span className="card-index">۰{index + 1}</span>
+            <h2>{service.title}</h2>
+            <p>{service.summary}</p>
+            <Link href={`/services/${service.slug}`}>مشاهده جزئیات <span aria-hidden="true">←</span></Link>
+          </article>
+        ))}
+      </div>
     </div>
-  </div>;
+  );
 }
