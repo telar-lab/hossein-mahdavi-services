@@ -73,14 +73,16 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Latest verified head: `2646b448e9559e5fd09cd0409eace5cb3aec4367`.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Latest verified head: `612f167a4306351b0527598135c9d9c9b1e2a1f2`.
 
 All three workflows passed on that exact head:
-- Web Quality run #48979463281 (run 98): npm ci, source tests, ESLint, TypeScript typecheck, production build.
-- Documentation Quality run #48979463302 (run 122).
-- Browser Quality run #48979463274 (run 12): Chromium, Firefox, and WebKit route smoke, responsive overflow at 360/390/768/1024/1280/1440px, keyboard mobile navigation; Chromium additionally runs axe accessibility checks and captures 18 screenshots across six routes and three viewport classes. Axe/screenshots are intentionally Chromium-only.
+- Web Quality run #48980490828 (run 100): npm ci, source tests, ESLint, TypeScript typecheck, production build.
+- Documentation Quality run #48980490810 (run 124).
+- Browser Quality run #48980490817 (run 14): Chromium, Firefox, and WebKit route smoke, responsive overflow at 360/390/768/1024/1280/1440px, keyboard mobile navigation; Chromium additionally runs axe accessibility checks and captures 18 screenshots across six routes and three viewport classes. Axe/screenshots are intentionally Chromium-only.
 
-Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48979463274
+Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48980490817
+
+The connected Vercel account currently has no projects. The app is a Next.js project at repository root and can be deployed as a Preview once the repository is imported/authorized and the feature branch selected. Do not treat this as an existing deployment: no Vercel project or Preview URL exists yet. The repository main branch is still documentation-only; avoid triggering a main-branch Production deployment before the frontend branch is integrated.
 
 The frontend includes the RTL public shell and initial routes, shared service catalogue, semantic breadcrumbs, native mobile disclosure navigation, skip link/focus/reduced-motion support, contact-first actions while the request form is inactive, approved emblem treatment, self-hosted Vazirmatn variable font with SIL OFL attribution, canonical-origin validation, approval-aware robots/sitemap gates, baseline response security headers, and regression tests. Screenshot review previously led to removal of the text-heavy hero banner and correction of a misleading CTA.
 
@@ -99,7 +101,7 @@ The competitive UX benchmark reviews Daikin, Carrier, Mitsubishi Electric HVAC, 
 
 ESLint 9.39.5 remains an explicitly tracked EOL compatibility exception because the currently resolved lint-plugin peer ranges stop at ESLint 9. Do not force ESLint 10 with legacy peer dependency bypasses; plan a deliberate compatible lint-stack migration.
 
-No backend implementation, migrations, API integration, admin authentication, request persistence, staging deployment, production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
+No backend implementation, migrations, API integration, admin authentication, request persistence, Vercel Preview deployment, production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
 
 ## 13. Next actions
 
