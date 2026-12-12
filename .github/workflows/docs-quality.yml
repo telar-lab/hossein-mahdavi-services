@@ -31,6 +31,7 @@ jobs:
         run: python scripts/validate_docs.py
       - name: State current coverage boundary
         run: |
-          echo "This repository currently has no application manifests or application source."
           echo "This workflow validates documentation only; it is not an application test or build."
-          echo "Frontend, backend, database, API, and browser checks must be added with their source code."
+          echo "Frontend source checks and production builds are owned by the Web Quality workflow."
+          echo "Browser, responsive, and accessibility checks are owned by the Browser Quality workflow."
+          echo "Backend, database, and API checks must be added when those application layers are implemented."
