@@ -119,3 +119,8 @@ No backend implementation, migrations, API integration, admin authentication, re
 ## 14. Release and truthfulness rules
 
 Never delete, skip, weaken, or bypass tests to make CI green. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+## Production deployment governance finding — BLOCKED (R3)
+
+An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `target=production`, source branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and aliases including `hossein-mahdavi-services.vercel.app`. GitHub repository default branch is `main`; the Vercel domain record reports the default domain verified. The exact owner approval and configured Vercel Production Branch are not established by available reads. No pause, rollback, domain/alias reassignment or production setting change was performed. Treat Production release status as BLOCKED pending exact owner confirmation.
+
