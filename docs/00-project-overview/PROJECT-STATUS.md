@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.7.0  
-**Status:** Public UX and Admin UX design baseline merged; initial Dama Gostar brand/content received and awaiting approval; implementation readiness gates in PR #29  
+**Status:** Initial public frontend foundation in draft PR #45; backend/API and design approval gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -15,11 +15,11 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Provisional public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged. Brand spelling and public copy are pending approval.
+Owner-confirmed public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». The internal project ID HM-SERVICE-001 and repository name remain unchanged.
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Raw working-hours statement: «۸ تا ۸» (provisionally interpreted as 08:00–20:00 only; days and meaning require confirmation). Logo and work/banner images are reported to exist but are not yet available as repository assets. Phone, WhatsApp, email, public address, operating days, social links, asset rights, and final copy approval remain pending.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Owner-confirmed working hours: 08:00–20:00 on working days except holidays. Owner-confirmed primary phone: 09054945338. Owner approved public use and adaptation of both supplied brand images; originals must remain unchanged and derivative provenance must be recorded. WhatsApp, email, public address, and social links remain unconfirmed and must not be invented.
 
 Target audiences: household and commercial customers.
 
@@ -55,7 +55,7 @@ Original source texts 1–9 were supplied in the project conversation. Reconcile
 
 Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+Approved target architecture is recorded in ADR-0001 on PR #37: Next.js App Router + TypeScript frontend, Laravel 13 + PHP 8.4 backend, MySQL 8, REST /api/v1, and Sanctum, using a modular monolith. PR #37 remains unmerged; the target hosting plan must still be verified as an operational deployment gate, not a reason to silently change the approved stack.
 
 Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
