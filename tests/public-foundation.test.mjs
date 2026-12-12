@@ -85,8 +85,8 @@ test("homepage uses the approved emblem watermark and a real contact-first conve
   assert.match(home, /dama-gostar-emblem\.jpeg/);
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
   assert.match(home, /href={site\.phoneHref}/);
-  assert.match(home, /services\.map/);
-  assert.doesNotMatch(home, /services\.slice/);
+  assert.doesNotMatch(home, /services\.map/);
+  assert.match(home, /فهرست تفصیلی خدمات پس از تأیید نهایی منتشر خواهد شد/);
 });
 
 test("mobile navigation is native, keyboard-operable disclosure and phone CTA is direct", async () => {
