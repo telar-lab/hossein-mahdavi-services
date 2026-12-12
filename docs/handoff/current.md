@@ -6,7 +6,7 @@ Default branch: main
 Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
 Current working branch: feat/44-phase1-application-foundation
 Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current PR head: resolve from PR #45 metadata; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; current docs-only PR head 5d57582c8ee764681e9d75ff33331708b8a04cbc
+Current PR head: resolve from PR #45 metadata; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; current PR head resolved from PR #45 metadata (docs-only commits continue after the latest code-bearing SHA)
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
 Prepared by: Engineering reviewer
