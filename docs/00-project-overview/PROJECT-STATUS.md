@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.1  
+**Version:** 2.9.2  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -117,7 +117,9 @@ Exact-head evidence on that SHA:
 - Web Quality run #48970035813: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
 - Documentation quality run #48970035797: SUCCESS.
 
-These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` (lockfileVersion 3) is now committed on PR #45. The Web Quality workflow now installs with `npm ci --no-audit --no-fund`. The deterministic-install configuration passed on exact code head `19f54e11abc9bde33c81a26aa7e4ad78e76bc919`: Web Quality run #48970963277 succeeded with npm ci, source tests, ESLint, TypeScript typecheck, and production build. Documentation quality run #48970963265 also succeeded. This does not replace browser, accessibility, or manual UX QA. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
+These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` (lockfileVersion 3) is now committed on PR #45. The Web Quality workflow now installs with `npm ci --no-audit --no-fund`. The deterministic-install configuration passed on exact code head `19f54e11abc9bde33c81a26aa7e4ad78e76bc919`: Web Quality run #48970963277 succeeded with npm ci, source tests, ESLint, TypeScript typecheck, and production build. Documentation quality run #48970963265 also succeeded. This does not replace browser, accessibility, or manual UX QA.
+
+Dependency maintenance exception: the lockfile currently pins ESLint 9.39.5, which is EOL. The current eslint-config-next dependency tree includes eslint-plugin-import 2.32.0, eslint-plugin-jsx-a11y 6.10.2, and eslint-plugin-react 7.37.5, whose published peer ranges stop at ESLint 9. Do not force ESLint 10 with --legacy-peer-deps. Track a deliberate lint-stack migration when compatible plugin releases are available. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
 ## 12. Immediate next actions
 
