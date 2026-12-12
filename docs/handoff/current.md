@@ -6,7 +6,7 @@ Default branch: main
 Main SHA at current PR base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
 Current working branch: feat/44-phase1-application-foundation
 Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current PR branch includes docs-only record commits through: c4746d92a7829f150599ee5e7db0aed2fc15d648
+Current observed PR head: 69a95392e4fd07682d9f1ea4fb06a7ff6999724a (docs-only record commits after the last validated code-bearing SHA)
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
 Prepared by: Engineering reviewer
@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows, documentation-only record commits were added through c4746d92a7829f150599ee5e7db0aed2fc15d648. New workflow attempts on c474 reported failure before job steps and returned no logs/steps from GitHub Actions (Web Quality #136, Browser Quality #50, Documentation Quality #160). Cause is unknown; do not interpret these as product-test failures, but also do not claim current-branch CI is green. The application source has not changed since the last green code-bearing SHA. Retry the exact current branch head when GitHub Actions can execute jobs and retain the new results.
+After the code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows, documentation-only record commits were added through c4746d92a7829f150599ee5e7db0aed2fc15d648. New workflow attempts on docs-only head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a reported failure before runner allocation and returned no steps/logs (Web Quality #138, Browser Quality #52, Documentation Quality #162). GitHub job metadata shows runner_id=0 and empty runner_name for all three jobs. Cause is unknown; do not interpret these as product-test failures, but do not claim current-branch CI is green. Application source has not changed since the last green code-bearing SHA. Verify GitHub Actions availability/policy, then rerun the exact current branch head.
 
 ## Current implementation truth
 
