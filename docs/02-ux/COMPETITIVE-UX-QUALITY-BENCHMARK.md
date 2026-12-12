@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -32,10 +32,11 @@ This is a qualitative public-site content/structure review. It is not a screensh
 
 ## 3. Decisions applied to the current frontend
 
-- The home hero now uses the owner-approved Dama Gostar promotional banner asset, while live HTML text remains the primary headline and CTA.
+- The first screenshot review showed the supplied banner's embedded text competing with the live hero headline. The hero was corrected to use the approved emblem as a subtle watermark on the opposite side of the headline; the promotional banner remains available for Open Graph/social previews rather than as a text-heavy background.
 - The hero's primary action is now the confirmed phone contact. The website request route is not presented as a working form while submission is disabled.
 - The home service overview now displays the complete current finite service catalogue rather than truncating it.
 - The Vazirmatn variable WOFF2 font is self-hosted with the upstream SIL OFL and author attribution; Next.js local-font optimization preloads it without a third-party font request.
+- Browser Quality workflow now captures 18 Chromium screenshots across six routes and mobile/tablet/desktop sizes, tests keyboard mobile navigation and layout overflow at six viewport widths, and runs axe checks tagged for WCAG 2.2 A/AA. The first artifact was reviewed and the hero overlap was corrected.
 - A compact fact strip exposes only confirmed phone, business hours, and broad activity categories.
 - Mobile navigation uses a native details/summary disclosure rather than a horizontally scrolling six-link menu.
 - The footer now includes a dedicated quick-navigation group and direct phone contact.
@@ -120,7 +121,7 @@ Manual/browser evidence is separately required for:
 - image crop, focus, and content hierarchy;
 - production-like performance and browser console/network errors.
 
-No automated test or green CI run alone can close the visual, accessibility, security, or production-readiness gates.
+No automated test or green CI run alone can close the visual, accessibility, security, or production-readiness gates. The current Browser Quality workflow uses Chromium only; Firefox/WebKit and real screen-reader testing are still required before full cross-browser/accessibility sign-off.
 
 ## 8. Current limits and next dependencies
 
@@ -128,7 +129,7 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 - The final palette is still provisional; exact sampling and approval remain open.
 - The local Vazirmatn font is integrated; rendered Persian shaping, numeral metrics, Latin fallback, and final typography approval still require browser verification.
 - The exact canonical domain is not yet verified.
-- Browser screenshot capture and rendered QA have not been performed in this execution environment.
+- Chromium screenshot capture and visual review have been performed. Cross-browser Firefox/WebKit, real assistive-technology testing, manual contrast sampling, and complete interaction-state design review remain outstanding.
 - Backend, request persistence, admin authentication, private media, and API security remain blocked by Issue #42 contracts.
 - Do not merge or deploy until the applicable design, browser QA, contract, hosting, security, and owner-approval gates are closed.
 
@@ -140,3 +141,7 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 - [Google Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals): LCP, INP, and CLS field thresholds and measurement guidance.
 - [OWASP Application Security Verification Standard](https://asvs.owasp.org/): stable ASVS 5.0.0 verification baseline.
 - [Vazirmatn upstream repository](https://github.com/rastikerdar/vazirmatn) and its [SIL Open Font License](https://github.com/rastikerdar/vazirmatn/blob/master/OFL.txt): source of the self-hosted variable font and bundled license/author files.
+
+- [W3C Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/): normative accessibility requirements and success criteria.
+- [Playwright Test documentation](https://playwright.dev/docs/test-intro): browser automation, viewport emulation, and screenshot evidence.
+- [axe-core](https://github.com/dequelabs/axe-core): automated accessibility rules engine used through the Playwright integration.
