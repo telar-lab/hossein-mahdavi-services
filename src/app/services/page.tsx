@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/lib/services";
 
-export const metadata: Metadata = { title: "خدمات", alternates: { canonical: "/services" } };
+export const metadata: Metadata = { title: "خدمات", alternates: { canonical: "/services" }, robots: { index: false, follow: true } };
 
 export default function ServicesPage() {
   return (
