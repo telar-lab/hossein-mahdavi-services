@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 2.20.0  
-**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6 passed all three workflows; UI-only cleanup SHA 04dc passed Web/Docs but Browser was cancelled; latest docs-only snapshots have Actions failures before executable steps/logs; current PR head is in PR #45 metadata; client-content, manual UX, contract, hosting and independent-review gates remain open  
+**Status:** Frontend foundation on Draft PR #45 at exact head a1ae275cff00d03ac770e14c8961424514e715f0; last fully green code-bearing SHA 165ab6; current exact-head CI reruns fail before executable steps due to runner allocation; valid Vercel Preview is READY for the exact current SHA but protected by team SSO; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,7 +73,7 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b (Web #131 and Docs #155 passed; Browser #45 cancelled); current PR head resolved from PR #45 metadata (docs-only commits continue after the latest code-bearing SHA). Current main HEAD is 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); PR #45 base matches current main and is 0 commits behind.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI-cleanup SHA: 04dc6adb352c888dbca0a1328014d40c1d67351b (Web #131 and Docs #155 passed; Browser #45 cancelled); current PR head a1ae275cff00d03ac770e14c8961424514e715f0 (docs-only commits continue after the latest code-bearing SHA). Current main HEAD is 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); PR #45 base matches current main and is 0 commits behind.
 
 All three workflows passed on that exact head:
 - Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
@@ -88,9 +88,9 @@ Content-integrity correction: About copy and detailed service catalogue remain u
 
 The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
 
-A Vercel bot comment reports a Ready deployment for hossein-mahdavi-services-tests with rootDirectory=tests. This is not the Next.js app at repository root. The connected Vercel context cannot resolve the project/deployment (404); no valid app Preview is verified. Confirm the owning team, rootDirectory=., repository, branch and exact SHA before using a Preview for acceptance.
+A valid Vercel app Preview is now verified: project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, Next.js, root directory ".". READY deployment dpl_Fa3EMpXnvKDBVPAjvH4yeDpx96BB is built from exact PR head a1ae275cff00d03ac770e14c8961424514e715f0; build logs show TypeScript success, 11 generated routes and deployment completion. SSO protection is enabled for deployments except custom domains; reviewers need authorized team access. This is a Preview only (project live=false; target=null), not Production.
 
-Latest docs-only PR head 5d57582c8ee764681e9d75ff33331708b8a04cbc: Web Quality #155, Browser Quality #69 and Documentation Quality #179 completed with failure before runner allocation. GitHub job metadata reports runner_id=0, empty runner_name and steps=null for all three; no test step ran and no logs exist. The cause is unknown. The last validated application-code SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Do not call current-branch CI green until Actions can allocate runners and all required workflows pass on the current head.
+Current exact PR head a1ae275cff00d03ac770e14c8961424514e715f0: Web #158, Browser #72 and Documentation #182 failed before executable steps. Reruns were attempted and again failed with steps=null and no logs. No tests ran on the current head; the last fully green code-bearing SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Treat this as a reproduced GitHub Actions runner-allocation failure of unknown cause, not as application test failure or PASS.
 
 No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
 
@@ -107,7 +107,7 @@ No Laravel application, migrations, API integration, admin authentication, reque
 
 ESLint 9.39.5 remains an explicitly tracked EOL compatibility exception because the currently resolved lint-plugin peer ranges stop at ESLint 9. Do not force ESLint 10 with legacy peer dependency bypasses; plan a deliberate compatible lint-stack migration.
 
-No backend implementation, migrations, API integration, admin authentication, request persistence, valid app Preview deployment, production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
+No backend implementation, migrations, API integration, admin authentication, request persistence, valid app Preview deployment for exact PR head (SSO-protected), production deployment, or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, full accessibility conformance, security audit, or production readiness.
 
 ## 13. Next actions
 
