@@ -25,7 +25,7 @@ export default function HomePage() {
             <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
             <Link className="button button-secondary" href="/services">مشاهده خدمات</Link>
           </div>
-          <p className="hero-note">پاسخ‌گویی در روزهای کاری، از ساعت ۰۸:۰۰ تا ۲۰:۰۰</p>
+          <p className="hero-note">پاسخ‌گویی: {site.hours}</p>
         </div>
         <span className="hero-scroll-cue" aria-hidden="true">دما گستر</span>
       </section>
@@ -38,8 +38,7 @@ export default function HomePage() {
           </div>
           <div className="quick-fact">
             <span className="quick-fact-label">ساعات پاسخ‌گویی</span>
-            <strong>۰۸:۰۰ تا ۲۰:۰۰</strong>
-            <span>روزهای کاری به‌جز تعطیلات</span>
+            <strong>{site.hours}</strong>
           </div>
           <div className="quick-fact">
             <span className="quick-fact-label">حوزه فعالیت</span>
