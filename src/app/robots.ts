@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getPublicSiteOrigin } from "@/lib/site-origin";
+import { getPublicSiteOrigin, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export default function robots(): MetadataRoute.Robots {
   const origin = getPublicSiteOrigin();
-  const canIndex = process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true" && origin !== null;
+  const canIndex = isPublicIndexingEnabled();
   if (!canIndex || !origin) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
