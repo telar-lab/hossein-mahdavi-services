@@ -13,7 +13,7 @@ test("unapproved service catalogue remains empty and public detail slugs are dis
   assert.match(route, /export const dynamicParams = false/);
   assert.match(route, /return \[\]/);
   assert.match(route, /notFound\(\)/);
-  assert.match(listing, /فهرست نهایی خدمات و توضیحات آن‌ها هنوز برای انتشار عمومی تأیید نشده است/);
+  assert.match(listing, /فهرست تفصیلی خدمات هنوز منتشر نشده است/);
   assert.doesNotMatch(home, /services\.map/);
   assert.doesNotMatch(home, /جزئیات خدمات/);
 });
