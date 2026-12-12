@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.9.3  
+**Version:** 2.9.4  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
 **Last reviewed:** 2026-12-12
 
@@ -27,7 +27,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
-| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; deterministic lockfile committed; semantic ordered-list breadcrumbs added; latest code-head CI verification pending; UX QA remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; deterministic lockfile committed; semantic ordered-list breadcrumbs added; service-area claims withheld pending confirmation; Web Quality #48972857791 and Documentation Quality #48972857810 passed on source snapshot 5ec2395; UX QA remains open |
 
 ## 3. Public wireframe register
 
@@ -69,8 +69,8 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 - PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
 - PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Historical exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`; these do not validate later commits.
-- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, and the approved emblem asset in the header.
-- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. The latest semantic breadcrumb update is on the feature branch; exact-head Web Quality verification is pending after an initial test-syntax error was corrected. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
+- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, and the approved emblem asset in the header. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. The latest verified application source snapshot `5ec239577204f1134312d5094fa266e890b25e8d` passed Web Quality #48972857791 and Documentation Quality #48972857810. Source tests, ESLint, TypeScript typecheck, and production build passed. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
 - Breadcrumbs now use a semantic ordered list, navigation landmark, and `aria-current="page"`; browser, responsive, keyboard, screen-reader, rendered contrast, and manual UX QA remain unverified.
 - Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
 
