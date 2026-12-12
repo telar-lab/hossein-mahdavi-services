@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/lib/services";
+import { getCanonicalUrl } from "@/lib/site-origin";
 
-export const metadata: Metadata = { title: "خدمات", alternates: { canonical: "/services" }, robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "خدمات", alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined, robots: { index: false, follow: true } };
 
 export default function ServicesPage() {
   return (
