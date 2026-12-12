@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the last fully green code-bearing SHA 165ab6, the only later application-code change was UI cleanup SHA 04dc (removal of a decorative empty-state glyph); Web Quality #49006581765 and Documentation Quality #49006581693 passed, while Browser Quality #49006581708 was cancelled by subsequent docs commits. Current docs-only head 300eee184b968a62fc9c8d7961e857998532ca2e has Web 49008616616, Browser 49008616493 and Docs 49008616466 marked failure before executable steps; logs are unavailable. Earlier metadata shows runner_id=0 and empty runner_name. Treat this as runner-allocation failure of unknown cause, not as application-test failure or PASS. Current exact-head CI is not green. Verify Actions availability/policy, then rerun all required workflows on the current exact branch head.
+After the last fully green code-bearing SHA 165ab6, the only later application-code change was UI cleanup SHA 04dc (removal of a decorative empty-state glyph); Web Quality #49006581765 and Documentation Quality #49006581693 passed, while Browser Quality #49006581708 was cancelled by subsequent docs commits. Latest docs-only snapshots have Web/Browser/Docs marked failure before executable steps; logs are unavailable. Earlier metadata for the same failure pattern shows runner_id=0. Earlier metadata shows runner_id=0 and empty runner_name. Treat this as runner-allocation failure of unknown cause, not as application-test failure or PASS. Current exact-head CI is not green. Verify Actions availability/policy, then rerun all required workflows on the current exact branch head.
 
 ## Current implementation truth
 
