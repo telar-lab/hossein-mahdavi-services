@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
+import { getCanonicalUrl } from "@/lib/site-origin";
 
-export const metadata: Metadata = { title: "درباره ما", alternates: { canonical: "/about" }, robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "درباره ما", alternates: getCanonicalUrl("/about") ? { canonical: getCanonicalUrl("/about") } : undefined, robots: { index: false, follow: true } };
 
 export default function AboutPage() {
   return (
