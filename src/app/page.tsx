@@ -37,7 +37,7 @@ export default function HomePage() {
             <div className="hero-emblem">
               <Image className="hero-emblem-image" src="/brand/dama-gostar-emblem.jpeg" alt="" fill priority sizes="(max-width: 640px) 138px, 250px" />
             </div>
-            <span className="hero-visual-caption">مهندسی دمای مطلوب، آسایش پایدار</span>
+            <span className="hero-visual-caption">تأسیسات مکانیکی ساختمان</span>
           </div>
         </div>
         <div className="hero-bottom-line" />
