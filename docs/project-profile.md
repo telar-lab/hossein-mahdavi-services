@@ -7,10 +7,10 @@ Audit outcome: PARTIAL — initial adoption baseline; project execution evidence
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
 Main SHA at initial assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
-Current main HEAD observed 2026-12-12: 2ef150310348c7b585989d79f9edb0cfd68868ef. PR #45 metadata retains 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe as its original base; compare confirms the PR branch is 0 commits behind current main.
+Current main HEAD verified via GitHub branch API 2026-12-12: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (protected=false). This is also PR #45 base; PR #45 is 0 commits behind current main. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head/merge parent, not the current main HEAD.
 Central standard: Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged.
 Immutable central baseline: 66d6cc02784a8145c165dcae26908dd74da2dedc
-Central main observed: 0fa89419c6a5965b3920a72350006d34ce23c131 (current main at assessment; not a substitute for the immutable baseline).
+Central main observed 2026-12-12: df110635a40baf91b601a75497623dbf42658a27 (navigation only; not a substitute for immutable baseline).
 
 ## 1. Identity and authority
 
@@ -72,7 +72,7 @@ Architecture approval does not prove that the purchased hosting plan supports th
 
 Repository implementation state — latest verified PR head (2026-12-12):
 - main remains documentation-first and contains the approved ADR/documentation-quality workflow; the frontend application is still unmerged.
-- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Latest code-bearing head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits now extend the PR branch after the validated code-bearing SHA; last observed runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch commits are documentation-only and the current PR head is authoritative on PR #45; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Last fully green code-bearing head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest code-bearing UI cleanup: 04dc6adb352c888dbca0a1328014d40c1d67351b (Web #131 and Docs #155 PASS; Browser #45 CANCELLED); current PR head: 5d57582c8ee764681e9d75ff33331708b8a04cbc (docs-only). docs-only record commits now extend the PR branch after the validated code-bearing SHA; last observed runner-failure snapshot 69a95392e4fd07682d9f1ea4fb06a7ff6999724a; subsequent branch commits are documentation-only and the current PR head is authoritative on PR #45; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
 - The frontend foundation includes Next.js App Router + TypeScript, Persian RTL public shell, responsive navigation, shared content/contact config, contact-first CTAs, licensed self-hosted Vazirmatn, HTTPS canonical-origin validation, approval-aware robots/sitemap gates, and baseline security headers.
 - Detailed About copy and service catalogue are intentionally withheld pending client approval. Service-detail slugs are not publicly routable (404); no invented portfolio/blog items are shown; request submission remains inactive.
 - package-lock.json is committed and Web Quality uses npm ci. On the last validated code-bearing PR head: Web Quality run #129 passed (25 source tests, ESLint, TypeScript, Production Build, npm audit --audit-level=high; zero vulnerabilities); Documentation Quality run #153 passed; Browser Quality run #43 passed (20 passed, 4 intentional skips). The skipped cases are Chromium-only axe/screenshots under Firefox and WebKit projects.

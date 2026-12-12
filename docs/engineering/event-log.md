@@ -23,3 +23,7 @@ Append material events. Do not silently rewrite history; corrections must identi
 ## Data handling
 
 Do not record secret values, access tokens, private keys, payment credentials, session cookies or unnecessary personal/customer data. Record secure reference locations and owners only.
+
+| 2026-12-12 | Engineering reviewer | Main branch and stacked PR synchronization audit | PRs #32/#34/#38/#40/#41; PR #47 | main SHA 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe; main.protected=false | GitHub branches/main API; compare_commits for PR heads | Corrected stale main reference: 2ef150310348c7b585989d79f9edb0cfd68868ef is PR #46 adoption head, not current main. PR #47 merge SHA is current main. Open PRs #32/#34/#38/#40/#41 are 3 commits behind main; #34/#40 non-mergeable; #41 stacked on #34. |
+| 2026-12-12 | Engineering reviewer | UI-only cleanup validation | PR #45 | Code-bearing SHA 04dc6adb352c888dbca0a1328014d40c1d67351b | Web Quality #131 PASS; Documentation Quality #155 PASS; Browser Quality #45 CANCELLED | Decorative pending-state glyph removed; Web/Docs checks passed; Browser must be rerun before claiming latest code fully green. |
+| 2026-12-12 | Engineering reviewer | Current PR-head runner investigation | PR #45 / DEP-015 | Current docs-only head 5d57582c8ee764681e9d75ff33331708b8a04cbc | Web #155, Docs #179, Browser #69; runner_id=0, empty runner_name, steps=null, no logs | No workflow step ran. Current PR head is NOT VERIFIED. Last full green remains 165ab; last code-bearing cleanup 04dc has Web/Docs PASS and Browser CANCELLED. |

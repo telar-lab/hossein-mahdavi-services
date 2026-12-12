@@ -3,10 +3,10 @@
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Current main HEAD: 2ef150310348c7b585989d79f9edb0cfd68868ef (PR #45 metadata retains 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe as original base; compare shows PR branch 0 commits behind current main)
+Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
 Current working branch: feat/44-phase1-application-foundation
 Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current PR head: resolve from PR #45 metadata; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; subsequent branch updates are documentation-only
+Current PR head: resolve from PR #45 metadata; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; current docs-only PR head 5d57582c8ee764681e9d75ff33331708b8a04cbc
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
 Prepared by: Engineering reviewer
@@ -67,7 +67,7 @@ A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-serv
 
 ## Risks, blockers and decisions
 
-Branch synchronization check against current main 2ef150310348c7b585989d79f9edb0cfd68868ef: PRs #32/#34/#38/#40/#41 are 2 commits behind; #34 and #40 are currently non-mergeable; #41 is stacked on #34. Update/rebase and rerun exact-head checks before any merge.
+Branch synchronization check against current main 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe: PRs #32/#34/#38/#40/#41 are 3 commits behind; #34 and #40 are non-mergeable; #41 is stacked on #34. Update/rebase and rerun exact-head checks before any merge.
 
 
 See docs/engineering/dependencies.md and docs/engineering/control-register.md. Key blockers: client approval authority, unresolved DB/API/privacy/security decisions, UX audit, unpinned browser-test tools, Vercel project identity, hosting plan, domain/DNS, branch protection, backups/restore, monitoring and support ownership.
