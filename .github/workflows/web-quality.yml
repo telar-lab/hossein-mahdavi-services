@@ -24,7 +24,7 @@ on:
       - ".github/workflows/web-quality.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: web-quality-${{ github.workflow }}-${{ github.ref }}
@@ -42,30 +42,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Export generated lockfile for deterministic bootstrap
-        if: hashFiles('package-lock.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 1
-      - name: Bootstrap deterministic lockfile on the authorized feature branch
-        if: github.event_name == 'pull_request' && github.actor == 'telar-lab' && github.head_ref == 'feat/44-phase1-application-foundation'
-        run: |
-          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
-            echo 'package-lock.json is already tracked; no bootstrap commit needed.'
-            exit 0
-          fi
-          git fetch origin "$GITHUB_HEAD_REF"
-          git checkout -B "$GITHUB_HEAD_REF" "origin/$GITHUB_HEAD_REF"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package-lock.json
-          git diff --cached --quiet && exit 0
-          git commit -m 'build: add deterministic npm lockfile'
-          git push origin "HEAD:${GITHUB_HEAD_REF}"
+        run: npm ci --no-audit --no-fund
       - name: Run source-level tests
         run: npm test
       - name: Lint
