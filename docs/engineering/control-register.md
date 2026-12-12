@@ -30,11 +30,11 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | QA-01 | Acceptance criteria and test plan | Applicable | Implemented | Manual | Issue #44 and PR #45 contain scope and acceptance; coverage remains limited |
 | QA-02 | Critical regression coverage | Applicable | Verified (limited scope) | CI | PR #45 exact head: 25 source-level tests pass; Browser Quality #43: 20 passed / 4 intentional skips across Chromium/Firefox/WebKit. Coverage remains limited to public foundation; no backend/API tests |
 | QA-03 | PASS / FAIL / BLOCKED / NOT RUN reported distinctly | Applicable | Implemented | Manual / CI | PR #45 body and handoff distinguish successful exact-head checks, cancelled superseded runs, remaining NOT RUN manual QA and blocked backend work |
-| QA-04 | Measurable NFRs and acceptance evidence | Applicable | Planned | Manual | UX/performance/accessibility criteria exist; rendered evidence not yet captured |
+| QA-04 | Measurable NFRs and acceptance evidence | Applicable | Implemented (partial) | CI / Manual | Responsive and screenshot evidence captured; performance budgets/measurements, manual contrast and screen-reader acceptance, and backend/API NFR evidence remain open |
 | SEC-01 | Data classification and access owner | Applicable | Planned | Manual | Personal request data and admin data identified; named owner and lifecycle policy pending |
 | SEC-02 | Least privilege, MFA and access review | Applicable | Planned | Manual | Admin auth not implemented; no access review evidence |
 | SEC-03 | Threat review for R2/R3 | Applicable | Planned | Manual | Security contract and threat review remain open under #42/#43 |
-| SEC-04 | Vulnerability ownership and severity evidence | Applicable | Not Assessed | Manual | No security issue/triage evidence sampled |
+| SEC-04 | Vulnerability ownership and severity evidence | Applicable | Implemented (limited) | CI / Manual | npm audit --audit-level=high found 0 vulnerabilities on PR #45 exact head; named vulnerability owner, triage SLA and ongoing incident workflow remain unverified |
 | OPS-01 | Release tied to exact SHA/artifact | Applicable | Planned | Manual | No release/deployment evidence |
 | OPS-02 | Backup and restore tested | Applicable | Planned | Absent | No live database or restore evidence |
 | OPS-03 | Health, logs, alerts and runbook | Applicable | Planned | Absent | No Staging/Production operations evidence |
@@ -61,7 +61,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 ## Summary
 
 - Controls recorded: 46 (43 Applicable; 3 Not Applicable to Phase 1)
-- Verified: 2 (ARC-01 and DEV-03 within explicitly limited scope)
+- Verified: 4 (ARC-01, DEV-03, DEV-05 and QA-02 within explicitly limited scope)
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
 - Approved exceptions: none recorded
