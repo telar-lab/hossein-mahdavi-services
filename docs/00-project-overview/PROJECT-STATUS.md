@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.16.0  
-**Status:** Phase 1 frontend foundation implemented on Draft PR #45; exact-head Web, Documentation, and three-engine Browser Quality checks pass; manual UX, security, contract, and hosting gates remain open  
+**Version:** 2.17.0  
+**Status:** Frontend foundation on Draft PR #45; all three exact-head workflows pass on 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; client-content, manual UX, contract, hosting and independent-review gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -73,20 +73,24 @@ Public and Admin textual UX specifications are recorded in the repository (publi
 
 ## 10. Current implementation and exact-head evidence
 
-PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Latest application-code commit: `612f167a4306351b0527598135c9d9c9b1e2a1f2`. Latest PR head including documentation: `983e0f6f5d2ac2d6d11eac3903f4a1fc5b94641d`.
+PR #45 is the first executable Next.js/TypeScript frontend foundation. It remains Draft/open and unmerged. Current exact PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; base/main SHA: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
 
 All three workflows passed on that exact head:
-- Web Quality run #48980490828 (run 100): npm ci, source tests, ESLint, TypeScript typecheck, production build.
-- Documentation Quality run #48980490810 (run 124).
-- Browser Quality run #48980490817 (run 14): Chromium, Firefox, and WebKit route smoke, responsive overflow at 360/390/768/1024/1280/1440px, keyboard mobile navigation; Chromium additionally runs axe accessibility checks and captures 18 screenshots across six routes and three viewport classes. Axe/screenshots are intentionally Chromium-only.
+- Web Quality run #49006120076 (run 129): npm ci; 25 source-level tests; npm audit --audit-level=high found 0 vulnerabilities; ESLint; TypeScript; Production Build.
+- Documentation Quality run #49006119984 (run 153): repository documentation integrity passed.
+- Browser Quality run #49006119999 (run 43): 20 passed / 4 intentional skips. Chromium, Firefox and WebKit cover public-route rendering, responsive overflow at 360/390/768/1024/1280/1440px, keyboard mobile navigation and baseline HTTP security headers. Chromium additionally runs axe against WCAG 2.2 A/AA tags (all tagged violations fail the test) and captures screenshots; Firefox/WebKit skip only these Chromium-only tasks.
+- Browser evidence artifact #16630760872 contains 18 screenshots across six public routes and mobile/tablet/desktop viewport classes; it expires 2026-12-26 17:52 UTC.
+- Latest screenshots were manually sampled for layout and content integrity. This does not constitute final design sign-off, full visual regression testing, manual contrast verification or screen-reader testing.
 
-Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48980490817
+The frontend includes the RTL public shell, responsive navigation, shared contact configuration, direct-contact CTAs, self-hosted Vazirmatn variable font with SIL OFL attribution, canonical-origin validation, production/indexing gates, approval-aware robots/sitemap, baseline response security headers and regression tests.
 
-The connected Vercel account currently has no projects. The app is a Next.js project at repository root and can be deployed as a Preview once the repository is imported/authorized and the feature branch selected. Exact latest PR-head checks on `983e0f6f5d2ac2d6d11eac3903f4a1fc5b94641d` also passed: Web Quality #48981671451, Documentation Quality #48981671535, and Browser Quality #48981671456. Browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48981671456. Do not treat this as an existing deployment: no Vercel project or Preview URL exists yet. The repository main branch is still documentation-only; avoid triggering a main-branch Production deployment before the frontend branch is integrated.
+Content-integrity correction: About copy and detailed service catalogue remain unapproved and are withheld. The homepage uses only the approved broad activity description and direct-contact path; the Services page explains that the catalogue is pending approval; service-detail slugs return 404. Portfolio/Blog remain empty; request submission is inactive. No unapproved service-area claims or fabricated case studies/articles are published.
 
-The frontend includes the RTL public shell and initial routes, shared service catalogue, semantic breadcrumbs, native mobile disclosure navigation, skip link/focus/reduced-motion support, contact-first actions while the request form is inactive, approved emblem treatment, self-hosted Vazirmatn variable font with SIL OFL attribution, canonical-origin validation, approval-aware robots/sitemap gates, baseline response security headers, and regression tests. Screenshot review previously led to removal of the text-heavy hero banner and correction of a misleading CTA.
+The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
 
-The competitive UX benchmark reviews Daikin, Carrier, Mitsubishi Electric HVAC, and KONE at content/structure level. It is not a full usability study or final visual sign-off.
+A Vercel bot comment on PR #45 references a Ready deployment from project hossein-mahdavi-services-tests. The connected Vercel context, however, lists no project linked to this repository/commit and exact-SHA deployment lookup returned no linked project/deployment. Treat Preview identity as unverified until team/project/Git source and exact deployment SHA are confirmed.
+
+No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
 
 ## 11. Remaining release gates
 
