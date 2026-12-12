@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.9.0  
+**Version:** 3.0.0  
 **Status:** Initial public frontend foundation in draft PR #45; backend/API and design approval gates remain open  
 **Last reviewed:** 2026-12-12
 
@@ -67,7 +67,9 @@ Wireframe documents are textual design specifications, not Figma source files or
 PR #45 (draft, unmerged; branch `feat/44-phase1-application-foundation`) adds the initial Next.js App Router + TypeScript frontend:
 - `package.json`, TypeScript/Next/ESLint configuration, environment example, and root README setup instructions;
 - shared RTL layout, public header/footer, page-intro component, and responsive global stylesheet;
-- routes: Home, About, Services, Portfolio, Blog, Contact, Service Request, and not-found;
+- routes: Home, About, Services listing and generated service details, Portfolio, Blog, Contact, Service Request, and not-found;
+- shared finite service catalog consumed by both Home and Services pages;
+- source-level Node tests, Web Quality workflow, and production-indexing-gated robots/sitemap handlers;
 - confirmed business content only, with explicit empty states for unpublished content and disabled request submission.
 
 Evidence boundaries:
