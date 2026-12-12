@@ -53,13 +53,13 @@ jobs:
           retention-days: 1
       - name: Bootstrap deterministic lockfile on the authorized feature branch
         if: github.event_name == 'pull_request' && github.actor == 'telar-lab' && github.head_ref == 'feat/44-phase1-application-foundation'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
             echo 'package-lock.json is already tracked; no bootstrap commit needed.'
             exit 0
           fi
+          git fetch origin "$GITHUB_HEAD_REF"
+          git checkout -B "$GITHUB_HEAD_REF" "origin/$GITHUB_HEAD_REF"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add package-lock.json
