@@ -21,7 +21,7 @@ export default function PortfolioPage() {
           <p>در حال حاضر پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده است.</p>
           <div className="empty-state-actions">
             <Link className="button button-primary" href="/services">مشاهده خدمات</Link>
-            <Link className="button button-secondary" href="/request-service">ثبت درخواست</Link>
+            <Link className="button button-secondary" href="/contact">تماس با ما</Link>
           </div>
         </div>
       </div>
