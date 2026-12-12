@@ -98,6 +98,9 @@ test("navigation exposes the current route and uses an accessible controlled mob
   assert.match(header, /aria-controls="mobile-primary-navigation"/);
   assert.match(header, /setMenuOpen\(false\)/);
   assert.match(header, /event\.key === "Escape"/);
+  assert.match(header, /useRef<HTMLButtonElement>\(null\)/);
+  assert.match(header, /ref=\{menuToggleRef\}/);
+  assert.match(header, /menuToggleRef\.current\?\.focus\(\)/);
   assert.match(header, /href=\{site\.phoneHref\}/);
   assert.match(css, /\.mobile-menu-panel nav a\[aria-current=page\]/);
 });
