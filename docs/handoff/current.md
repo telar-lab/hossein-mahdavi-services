@@ -6,16 +6,16 @@ Default branch: main
 Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
 Current working branch: feat/44-phase1-application-foundation
 Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Last assessed PR head: a9c3c608272ad473cd2f0dfc4d74ef5f78091e16; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 (pins Playwright/axe); prior UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged. Resolve live branch tip from PR #45 metadata.
+Last assessed PR branch head: 1555d4baaf8156335ec7921e36656fc9afba9804 (docs-only after the code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9); latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 (pins Playwright/axe); prior UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged. Resolve live branch tip from PR #45 metadata.
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Handoff date: 2026-12-12 (refreshed against PR head a1ae275cff00d03ac770e14c8961424514e715f0)
+Handoff date: 2026-12-12 (refreshed against PR branch head 1555d4baaf8156335ec7921e36656fc9afba9804)
 Prepared by: Engineering reviewer
 
 ## Current approved scope and lifecycle gate
 
 Phase 1 is the Dama Gostar public service website, single-admin panel, service-request intake and content management. Explicit exclusions are in PROJECT_RULES.md and docs/project-profile.md.
 
-Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records are merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff.
+Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records are merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff. An existing Production-target deployment was discovered and is recorded as a BLOCKED R3 governance finding; do not pause, rollback or change settings without exact owner approval.
 
 ## Current Issues / PRs / ADRs and dependency order
 
@@ -56,7 +56,7 @@ After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed W
 - Public About copy and detailed service catalogue remain withheld pending client approval. Service-detail slugs are not publicly routable (404). Portfolio and Blog remain empty; no fabricated content is shown.
 - Request form is intentionally inactive; primary CTAs use confirmed direct contact.
 - package-lock.json is committed and application dependencies install with npm ci.
-- Browser workflow still installs @playwright/test and @axe-core/playwright with unpinned versions and without package-lock entries. Track as DEP-013; do not describe the browser-test toolchain as fully reproducible.
+- Browser workflow pins @playwright/test@1.66.0 and @axe-core/playwright@4.14.1 in its install command; exact-head CI verification remains pending due runner allocation (DEP-013).
 - No backend source, migrations, live API, admin authentication, request persistence, Staging, Production deployment or merge is evidenced.
 - Independent human review is absent; the GitHub PR has no review submissions.
 - GitHub branch protection was last observed disabled; no protection-setting change was made in this work.
