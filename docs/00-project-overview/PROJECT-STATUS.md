@@ -90,7 +90,7 @@ The application package-lock is committed and application dependencies install w
 
 A Vercel bot comment on PR #45 references a Ready deployment from project hossein-mahdavi-services-tests. The connected Vercel context, however, lists no project linked to this repository/commit and exact-SHA deployment lookup returned no linked project/deployment. Treat Preview identity as unverified until team/project/Git source and exact deployment SHA are confirmed.
 
-Docs-only branch snapshot c4746d92a7829f150599ee5e7db0aed2fc15d648: subsequent Web Quality #136, Browser Quality #50 and Documentation Quality #160 attempts reported failure before any job steps and exposed no logs. The cause is unknown; the last validated application-code SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Do not call current-branch CI green until these workflows execute successfully on the current head.
+Latest docs-only branch head 69a95392e4fd07682d9f1ea4fb06a7ff6999724a: Web Quality #138, Browser Quality #52 and Documentation Quality #162 completed with failure before runner allocation. GitHub job metadata reports runner_id=0, empty runner_name and steps=[] for all three; no test step ran and no logs exist. The cause is unknown. The last validated application-code SHA remains 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Do not call current-branch CI green until Actions can allocate runners and all required workflows pass on the current head.
 
 No Laravel application, migrations, API integration, admin authentication, request persistence, Staging, Production deployment or merge has been completed. PR #45 remains Draft/open. Green CI does not equal manual design sign-off, complete accessibility conformance, full security audit or Production readiness.
 
