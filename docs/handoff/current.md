@@ -5,10 +5,10 @@ Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
 Current main HEAD verified by GitHub branch API: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe (main.protected=false); this is also PR #45 base. Commit 2ef150310348c7b585989d79f9edb0cfd68868ef is the PR #46 adoption head, not current main.
 Current working branch: feat/44-phase1-application-foundation
-Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
-Current PR head: resolve from PR #45 metadata; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; current PR head resolved from PR #45 metadata (docs-only commits continue after the latest code-bearing SHA)
+Last fully green code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
+Current exact PR head: a1ae275cff00d03ac770e14c8961424514e715f0; latest code-bearing UI-cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b; PR #45 remains Draft/open/unmerged.
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Handoff date: 2026-12-12
+Handoff date: 2026-12-12 (refreshed against PR head a1ae275cff00d03ac770e14c8961424514e715f0)
 Prepared by: Engineering reviewer
 
 ## Current approved scope and lifecycle gate
@@ -30,7 +30,7 @@ Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45
 | Issue #35 / PR #38 | Open | Complete UX/design audit; exact palette sampling, typography, contrast and visual handoff remain provisional |
 | Issue #42 / PR #43 | Open / Draft | Resolve database/API/privacy/security contract decisions; no backend build before completion |
 | Issue #39 / PR #40 | Open | Reconcile implementation backlog and status after dependencies |
-| Issue #44 / PR #45 | Open / Draft | Frontend foundation; exact-head Web #129, Docs #153 and Browser #43 pass; independent human review and manual UX gates remain |
+| Issue #44 / PR #45 | Open / Draft | Current head a1ae275cff00d03ac770e14c8961424514e715f0; last fully green code-bearing SHA 165ab6; current Web #158, Docs #182, Browser #72 and reruns fail before executable steps; valid Vercel Preview exists for exact SHA but is SSO-protected; manual UX and independent review remain |
 
 ## Exact-head quality evidence — PR #45
 
@@ -48,7 +48,7 @@ Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 i
 
 ## Current PR branch validation boundary
 
-After the last fully green code-bearing SHA 165ab6, the only later application-code change was UI cleanup SHA 04dc (removal of a decorative empty-state glyph); Web Quality #49006581765 and Documentation Quality #49006581693 passed, while Browser Quality #49006581708 was cancelled by subsequent docs commits. Latest docs-only snapshots have Web/Browser/Docs marked failure before executable steps; logs are unavailable. Earlier metadata for the same failure pattern shows runner_id=0. Earlier metadata shows runner_id=0 and empty runner_name. Treat this as runner-allocation failure of unknown cause, not as application-test failure or PASS. Current exact-head CI is not green. Verify Actions availability/policy, then rerun all required workflows on the current exact branch head.
+After the last fully green code-bearing SHA 165ab6, UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. Current exact PR head is a1ae275cff00d03ac770e14c8961424514e715f0. Web #158, Docs #182 and Browser #72 failed before executable steps; rerun requests were submitted, but subsequent attempts again completed failure with steps=null and no logs. This is a reproduced Actions runner-allocation failure of unknown cause, not evidence that application tests failed and not a PASS. Current exact-head CI is NOT VERIFIED.
 
 ## Current implementation truth
 
@@ -61,9 +61,9 @@ After the last fully green code-bearing SHA 165ab6, the only later application-c
 - Independent human review is absent; the GitHub PR has no review submissions.
 - GitHub branch protection was last observed disabled; no protection-setting change was made in this work.
 
-## Vercel Preview — unresolved identity
+## Vercel Preview — verified, access-gated
 
-A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-services-tests with rootDirectory=tests and alias hossein-mahdavi-services-tests.vercel.app. This is a test-root project, not the Next.js app at repository root. The connected Vercel context cannot resolve the project or deployment (project/deployment lookup 404; no linked project listed). No valid app Preview is verified. Verify owning team, project, rootDirectory=., repository, branch and exact deployment SHA before using any Preview for acceptance.
+Vercel project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, uses Next.js, and builds from root ".". READY deployment dpl_Fa3EMpXnvKDBVPAjvH4yeDpx96BB corresponds exactly to PR head a1ae275cff00d03ac770e14c8961424514e715f0 on feat/44-phase1-application-foundation. Preview alias: https://hossein-mahdavi-services-git-feat-4-c878c9-mohammad-goli-talari.vercel.app. Build logs confirm TypeScript, 11 generated routes, and successful deployment. SSO protection is enabled for deployments except custom domains; reviewer access must be verified. Project live=false and deployment target=null: this is Preview, not Production.
 
 ## Risks, blockers and decisions
 
@@ -77,7 +77,7 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 1. Obtain independent human review for PR #45 and keep it Draft until review and manual UX gates are complete.
 2. Complete Issue #35 / PR #38: final brand palette sampling/approval, typography, rendered contrast, keyboard/200% zoom and screen-reader testing.
 3. Pin Playwright and axe versions in devDependencies/package-lock or exact workflow versions (DEP-013).
-4. Reconcile Vercel team/project/Git source and exact Preview SHA (DEP-014); do not create or promote deployments as a workaround.
+4. Confirm authorized reviewers can access the exact-SHA Vercel Preview through team SSO; perform manual route/visual review without changing deployment protection (DEP-014).
 5. Complete Issue #42 / PR #43 contracts and verify hosting/domain before backend implementation.
 6. Reconcile client content PRs #32/#34/#41 in dependency order after exact-head validation.
 7. Refresh Project Status, Document Transfer Register, Notion project profile and central portfolio record after this evidence update.
