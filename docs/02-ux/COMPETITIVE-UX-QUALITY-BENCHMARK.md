@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -34,9 +34,9 @@ This is a qualitative public-site content/structure review. It is not a screensh
 
 - The first screenshot review showed the supplied banner's embedded text competing with the live hero headline. The hero was corrected to use the approved emblem as a subtle watermark on the opposite side of the headline; the promotional banner remains available for Open Graph/social previews rather than as a text-heavy background.
 - The hero's primary action is now the confirmed phone contact. The website request route is not presented as a working form while submission is disabled.
-- The home service overview now displays the complete current finite service catalogue rather than truncating it.
+- The detailed service catalogue is withheld until client approval. The homepage uses only the confirmed broad activity description and a contact-first path; the Services page displays a pending-approval state and service-detail slugs return 404.
 - The Vazirmatn variable WOFF2 font is self-hosted with the upstream SIL OFL and author attribution; Next.js local-font optimization preloads it without a third-party font request.
-- Browser Quality workflow captures 18 Chromium screenshots across six routes and mobile/tablet/desktop sizes, tests keyboard mobile navigation and layout overflow at six viewport widths, and runs axe checks tagged for WCAG 2.2 A/AA. On current PR head `5099e869d8cd7bc21c4fe0de5ef30b8014aa1527`, route rendering, responsive overflow, and keyboard navigation also passed in Firefox and WebKit. Exact-head run #48979029926 completed with 11 passed and 4 intentional skips; axe and screenshot evidence are intentionally Chromium-only.
+- Browser Quality workflow captures 18 Chromium screenshots across six routes and mobile/tablet/desktop sizes, tests keyboard mobile navigation and layout overflow at six viewport widths, and runs axe checks tagged for WCAG 2.2 A/AA. On current PR head `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e`, route rendering, responsive overflow, keyboard navigation, security headers and SEO behavior passed in Chromium, Firefox and WebKit. Exact-head Browser Quality run #49006119999 (run 43) completed with 20 passed and 4 intentional skips; axe and screenshot evidence are intentionally Chromium-only. The axe assertion fails on every WCAG-tagged violation, and no violations were reported.
 - A compact fact strip exposes only confirmed phone, business hours, and broad activity categories.
 - Mobile navigation uses a native details/summary disclosure rather than a horizontally scrolling six-link menu.
 - The footer now includes a dedicated quick-navigation group and direct phone contact.
@@ -145,3 +145,12 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 - [W3C Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/): normative accessibility requirements and success criteria.
 - [Playwright Test documentation](https://playwright.dev/docs/test-intro): browser automation, viewport emulation, and screenshot evidence.
 - [axe-core](https://github.com/dequelabs/axe-core): automated accessibility rules engine used through the Playwright integration.
+
+
+## Latest exact-head visual and quality evidence — 2026-12-12
+
+Current PR #45 head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e. Web Quality #129, Documentation Quality #153 and Browser Quality #43 all passed on this exact SHA. Web Quality includes npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities). Browser Quality reports 20 passed and 4 intentional skips. The current screenshot artifact is #16630760872 (18 screenshots, six routes, three viewport classes; expires 2026-12-26 17:52 UTC). Sample desktop/mobile screenshots were inspected; this is not a full visual sign-off.
+
+Content-integrity gate: detailed service entries and About copy remain withheld until client approval; service detail slugs return 404. Do not reintroduce sample catalogue entries or promotional claims merely to fill the layout.
+
+Open design gates remain: exact source-artwork color sampling and owner approval, typography approval, full rendered-state contrast checks, 200% zoom, manual screen-reader testing, and independent visual review against an approved high-fidelity design source. The browser test tooling itself is still installed with unpinned versions (DEP-013).
