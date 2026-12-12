@@ -80,7 +80,7 @@ Repository implementation state — latest verified PR head (2026-12-12):
 - Browser evidence artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 screenshots across six public routes and three viewport classes; expires 2026-12-26 17:52 UTC. A sample of the latest desktop/mobile screenshots was manually inspected; full UX sign-off is not complete.
 - The Browser Quality workflow installs @playwright/test and @axe-core/playwright temporarily without pinned versions or a lockfile entry. Track as a reproducibility follow-up; do not describe the browser-test toolchain as fully locked.
 - No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
-- Current docs-only head 300eee184b968a62fc9c8d7961e857998532ca2e: Web Quality run 49008616616, Browser Quality run 49008616493 and Documentation Quality run 49008616466 all completed with failure before executable steps; GitHub job details expose steps=null and logs are unavailable. Earlier attempts on the same branch showed runner_id=0 and empty runner_name. Treat as Actions runner-allocation failure of unknown cause, not a code-test result. Current exact-head CI is NOT GREEN.
+- Latest docs-only snapshots (including b70c2d4548a4eb61d02080a5dfc6380043aa54c8) show all three Actions workflows failing before executable steps; job details expose steps=null and logs are unavailable. Earlier attempts showed runner_id=0 and empty runner_name. Treat as Actions runner-allocation failure of unknown cause, not a code-test result. Current exact-head CI is NOT GREEN.
 - A Vercel bot comment reports a Ready deployment for project hossein-mahdavi-services-tests with rootDirectory=tests and alias hossein-mahdavi-services-tests.vercel.app. This is a test-root project, not the Next.js app at repository root. The connected Vercel context cannot resolve the project or deployment (project/deployment lookup 404; no linked project listed). No valid app Preview is verified.
 
 ## 5. Data, security and privacy
@@ -100,7 +100,7 @@ No production personal data or secrets were inspected during this baseline audit
 |---|---|
 | Local frontend source | Exists on PR #45 only; not merged to main |
 | Documentation CI | Active on main after PR #37; exact-head run #48833900582 passed; post-merge run #48964568665 passed |
-| Frontend CI | Last fully green code-bearing head 165ab6 (Web #129, Docs #153, Browser #43). UI-only cleanup head 04dc: Web/Docs passed, Browser cancelled. Current docs-only head 4e0f: all three workflows failed before executable steps/logs; not green on current head or main |
+| Frontend CI | Last fully green code-bearing head 165ab6 (Web #129, Docs #153, Browser #43). UI-only cleanup head 04dc: Web/Docs passed, Browser cancelled. Later docs-only snapshots show Actions failure before executable steps/logs; current PR head is authoritative in PR #45 metadata. Not green on current head or main |
 | Backend / database CI | Not present / not assessed because application source is not on main |
 | GitHub main protection | Previously observed protected=false; current protection API read returned 403. Enforcement is unverified; retain manual PR/review/exact-SHA gate until Admin confirmation |
 | Staging | Not evidenced |
