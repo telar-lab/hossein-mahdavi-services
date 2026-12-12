@@ -3,9 +3,9 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const activityAreas = [
-  { number: "01", title: "تأسیسات مکانیکی ساختمان", description: "حوزه‌ای که فعالیت دما گستر در آن تعریف شده است؛ جزئیات هر درخواست متناسب با نیاز بررسی می‌شود." },
-  { number: "02", title: "سیستم‌های سرمایشی", description: "برای بررسی نیازهای مرتبط با سرمایش ساختمان و امکان ارائه خدمت، با مجموعه در ارتباط باشید." },
-  { number: "03", title: "سیستم‌های گرمایشی", description: "موضوعات مرتبط با گرمایش نیز در چارچوب حوزه فعالیت مجموعه بررسی و هماهنگ می‌شوند." },
+  { number: "01", title: "تأسیسات مکانیکی ساختمان", description: "چارچوب اصلی فعالیت مجموعه؛ موضوع درخواست پس از گفت‌وگو و بررسی نیاز مشخص می‌شود." },
+  { number: "02", title: "سیستم‌های سرمایشی", description: "نیازهای مرتبط با سرمایش ساختمان در این حوزه بررسی و درباره امکان ارائه خدمت هماهنگی می‌شود." },
+  { number: "03", title: "سیستم‌های گرمایشی", description: "موضوعات مرتبط با گرمایش ساختمان نیز در چارچوب فعالیت مجموعه قرار می‌گیرد." },
 ];
 
 export default function HomePage() {
@@ -19,7 +19,7 @@ export default function HomePage() {
             <p className="hero-description">{site.description}</p>
             <div className="hero-actions">
               <a className="button button-primary" href={site.phoneHref}>گفت‌وگو با دما گستر</a>
-              <Link className="button button-secondary" href="/services">آشنایی با حوزه فعالیت</Link>
+              <Link className="button button-secondary" href="/services">حوزه‌های فعالیت</Link>
             </div>
             <div className="hero-meta" aria-label="اطلاعات تماس">
               <div className="hero-meta-item">
@@ -43,19 +43,22 @@ export default function HomePage() {
         <div className="hero-bottom-line" />
       </section>
 
-      <section className="section container" aria-labelledby="activity-heading">
-        <div className="section-heading">
+      <section className="section container home-activity" aria-labelledby="activity-heading">
+        <div className="home-activity-intro">
           <p className="eyebrow">حوزه‌های فعالیت</p>
-          <h2 id="activity-heading">تمرکز بر نیازهای سرمایش، گرمایش و تأسیسات ساختمان</h2>
-          <p>برای حفظ دقت اطلاعات، در این مرحله فقط حوزه‌های کلی فعالیت معرفی می‌شوند. فهرست خدمات جزئی پس از تأیید نهایی منتشر خواهد شد.</p>
+          <h2 id="activity-heading">از شناخت نیاز ساختمان تا انتخاب مسیر درست</h2>
+          <p>فعالیت دما گستر در سه محور کلی معرفی می‌شود. شرح خدمات جزئی پس از نهایی‌شدن اطلاعات و تأیید مجموعه منتشر خواهد شد.</p>
+          <Link className="text-link" href="/services">مرور حوزه‌های فعالیت</Link>
         </div>
-        <div className="activity-grid">
+        <div className="activity-editorial-list">
           {activityAreas.map((area) => (
-            <article className="activity-card" key={area.number}>
-              <span className="activity-number">{area.number}</span>
-              <span className="activity-mark" aria-hidden="true" />
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
+            <article className="activity-editorial-row" key={area.number}>
+              <span className="activity-editorial-number">{area.number}</span>
+              <div className="activity-editorial-copy">
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+              </div>
+              <span className="activity-editorial-mark" aria-hidden="true">↙</span>
             </article>
           ))}
         </div>
