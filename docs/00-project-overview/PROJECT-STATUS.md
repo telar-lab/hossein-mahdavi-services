@@ -86,7 +86,7 @@ The frontend includes the RTL public shell, responsive navigation, shared contac
 
 Content-integrity correction: About copy and detailed service catalogue remain unapproved and are withheld. The homepage uses only the approved broad activity description and direct-contact path; the Services page explains that the catalogue is pending approval; service-detail slugs return 404. Portfolio/Blog remain empty; request submission is inactive. No unapproved service-area claims or fabricated case studies/articles are published.
 
-The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow currently installs @playwright/test and @axe-core/playwright using unpinned temporary versions without lockfile entries; this is a reproducibility follow-up (DEP-013).
+The application package-lock is committed and application dependencies install with npm ci. The Browser Quality workflow now pins @playwright/test@1.66.0 and @axe-core/playwright@4.14.1 in its install command; exact-head CI verification remains pending due runner allocation (DEP-013).
 
 A valid Vercel app Preview is now verified: project hossein-mahdavi-services is linked to telar-lab/hossein-mahdavi-services, Next.js, root directory ".". READY deployment dpl_3rSje2uPuerUSnr5teVVCWyLHh4u is built from code-bearing SHA f44fdccf113e3d1061e6bb15b695727b46afadf9; build logs show TypeScript success, 11 generated routes and deployment completion. SSO protection is enabled for deployments except custom domains; reviewers need authorized team access. This is a Preview only (project live=false; target=null), not Production.
 
