@@ -2,7 +2,7 @@
 
 **Project:** HM-SERVICE-001  
 **Version:** 2.20.0  
-**Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45 with last fully green code-bearing SHA 165ab6; UI-only cleanup SHA 04dc has Web/Docs pass and Browser cancelled; current docs-only head 300eee has Actions failures before executable steps/logs; Phase 1 contract register on Draft PR #43; Vercel Preview identity remains unverified  
+**Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45 with last fully green code-bearing SHA 165ab6; UI-only cleanup SHA 04dc has Web/Docs pass and Browser cancelled; latest docs-only snapshots have Actions failures before executable steps/logs; current PR head is resolved from PR #45 metadata; Phase 1 contract register on Draft PR #43; Vercel Preview identity remains unverified  
 **Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
@@ -92,4 +92,4 @@ This register distinguishes branch implementation from merged main content and m
 
 ## Current branch validation note — 2026-12-12
 
-The last fully green code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153 and Browser Quality #43. UI-only cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b passed Web Quality #49006581765 and Documentation Quality #49006581693; Browser Quality #49006581708 was cancelled by subsequent docs commits. Current docs-only head 300eee184b968a62fc9c8d7961e857998532ca2e has Web 49008616616, Browser 49008616493 and Docs 49008616466 fail before executable steps; logs are unavailable. Earlier metadata for this failure pattern shows runner_id=0, empty runner_name and zero steps. Root cause remains unknown. Do not classify the current branch snapshot as green or attribute failures to application code. Re-run all applicable workflows on the current exact PR head before merge.
+The last fully green code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153 and Browser Quality #43. UI-only cleanup SHA 04dc6adb352c888dbca0a1328014d40c1d67351b passed Web Quality #49006581765 and Documentation Quality #49006581693; Browser Quality #49006581708 was cancelled by subsequent docs commits. Latest docs-only snapshots have Web/Browser/Docs failures before executable steps; logs are unavailable. Earlier metadata for this failure pattern shows runner_id=0. Earlier metadata for this failure pattern shows runner_id=0, empty runner_name and zero steps. Root cause remains unknown. Do not classify the current branch snapshot as green or attribute failures to application code. Re-run all applicable workflows on the current exact PR head before merge.
