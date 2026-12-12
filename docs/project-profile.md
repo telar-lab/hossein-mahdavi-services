@@ -215,3 +215,11 @@ An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `
 - Vercel Preview is READY for prior docs head `2156930757c576cda5eafae026c405b466120e05`, deployment `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7`. The current head differs only by test assertions; the deployment is not a build of `8d2aadb`.
 - Fresh Preview for `8d2aadb` was rejected by HTTP 402 daily deployment quota (>100/day; retry after 24 hours). SSO remains enabled. READY means build/deployment completion, not visual acceptance.
 - Responsive visual, keyboard/screen-reader, 200% zoom/reflow, contrast, cross-browser and owner sign-off remain open. No merge, Production, DNS, domain, backend/API/database/admin-auth change was performed.
+
+## Mobile navigation accessibility follow-up — 2026-12-13
+
+- Re-inspection found Escape and the explicit close control hid the mobile navigation without restoring keyboard focus to the menu toggle. This could leave focus in hidden content or return it to the document body.
+- Added a stable React ref to the menu toggle and restore focus after Escape/close. Added source-level assertions covering the ref and focus restoration.
+- Code commit: `7c011ec54f9d2adfa3932114583cf2310775053f`; test commit: `456960eb0826a48ac30e44171d28c041d92f3b4f`.
+- Exact-head Web #215, Docs #239 and Browser #129 still fail before executable steps; jobs show `steps=null`, no logs. No tests ran; no PASS.
+- Preview deployment and manual visual QA remain outstanding; existing READY preview is older than this keyboard-accessibility change. PR #48 remains Draft.

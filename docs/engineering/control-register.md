@@ -177,3 +177,10 @@ The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/
 - Preview deployment `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is READY for SHA `2156930757c576cda5eafae026c405b466120e05`; build readiness does not satisfy visual, functional or accessibility acceptance.
 - PR #48 remains Draft. Do not merge until exact-head CI executes successfully and all manual QA/owner acceptance gates are evidenced.
 - Fresh deployment of test-only head `8d2aadb34588f3adf789b6953241700791cda3f0` is blocked by Vercel HTTP 402 daily quota. No project/billing settings changed.
+
+## Acceptance gate addendum — 2026-12-13
+
+- Mobile menu close behavior now restores focus to its toggle for Escape and explicit close; source-level regression assertions added.
+- Current code/test head `456960eb0826a48ac30e44171d28c041d92f3b4f`.
+- Exact-head Web #215 / Docs #239 / Browser #129 all failed before any executable step; no test/build result can be claimed.
+- Visual responsive review, screen-reader/keyboard testing, 200% zoom/reflow, contrast and owner acceptance remain open. Keep PR #48 Draft.

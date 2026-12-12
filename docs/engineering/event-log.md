@@ -128,3 +128,12 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 - Exact-head Web #212 (`49028745196`), Docs #236 (`49028745232`), Browser #126 (`49028745258`) all failed before executable steps; no tests ran.
 - Preview `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is READY on prior head `2156930`; it includes the same application runtime code but not the test-only commit.
 - Fresh Preview for `8d2aadb` blocked by HTTP 402 daily quota. No visual acceptance or merge.
+
+## Event — 2026-12-13: mobile navigation focus restoration
+
+- Identified keyboard-focus loss when Escape or the close button hid the mobile menu.
+- Added `useRef<HTMLButtonElement>` for the toggle and focus restoration in both close paths.
+- Added regression assertions in `tests/public-foundation.test.mjs`.
+- Commits: `7c011ec` (component), `456960e` (test).
+- Exact-head Web #215, Docs #239, Browser #129 failed before steps/logs; no tests executed.
+- Preview and human visual/accessibility acceptance remain pending.

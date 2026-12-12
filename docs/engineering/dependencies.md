@@ -118,3 +118,9 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - GitHub Actions runner allocation remains blocked on exact-head Web #212, Docs #236 and Browser #126. All three jobs failed before steps/logs were created. Root cause is unknown; do not classify this as an application test failure.
 - Vercel free daily deployment API quota (>100/day) rejected a fresh Preview for test-only commit `8d2aadb34588f3adf789b6953241700791cda3f0` with HTTP 402 and 86400-second retry guidance. Existing READY Preview for `2156930` remains available; this commit changes tests only.
 - Manual rendered visual/accessibility QA and owner approval remain outstanding.
+
+## Dependency and verification addendum — 2026-12-13
+
+- Added focus restoration for Escape/close on the mobile navigation and regression assertions.
+- GitHub Actions runner/startup failure persists on current head `456960e`; job records contain no steps or downloadable logs. Root cause remains unproven.
+- Existing READY Preview predates the focus-restoration code. New Preview remains subject to Vercel daily deployment quota; no settings/billing changes.

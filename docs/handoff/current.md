@@ -172,3 +172,12 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 4. Exact-head Web #212 / Docs #236 / Browser #126 did not execute any steps. Runner allocation remains unresolved; no CI PASS.
 5. Vercel fresh deployment of `8d2aadb` is blocked by HTTP 402 daily quota; wait at least the stated 24-hour cooldown before retry.
 6. Keep PR Draft. No merge, Production, DNS, domain, backend/API/database/admin-auth changes.
+
+## Handoff update — 2026-12-13
+
+- Current PR #48 head: `456960eb0826a48ac30e44171d28c041d92f3b4f`; Draft/open/unmerged.
+- Mobile navigation now returns keyboard focus to its toggle when closed with Escape or the explicit close button.
+- A source-level regression assertion covers this behavior.
+- Exact-head CI: Web #215, Docs #239 and Browser #129 failed before any steps; no logs and no test results.
+- Existing Preview is older than this code change. Do not treat it as proof of the current head.
+- Next: wait for Vercel quota reset, deploy exact head, complete browser-based responsive/keyboard/screen-reader/zoom/contrast checks and obtain owner visual acceptance.

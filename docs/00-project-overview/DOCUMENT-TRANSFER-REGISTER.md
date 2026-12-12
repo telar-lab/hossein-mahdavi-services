@@ -185,3 +185,12 @@ Synced current execution evidence to PR #48 and the two Dama Gostar Notion gover
 - READY Preview `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is on prior head `2156930`, which has identical app runtime but predates the test-only change.
 - New Preview attempt for `8d2aadb` blocked by Vercel daily quota.
 - Human visual/accessibility review and owner sign-off remain open.
+
+## Document transfer addendum — 2026-12-13
+
+Synced latest mobile-navigation keyboard-accessibility refinement and CI evidence to project governance records.
+
+- Component commit `7c011ec`; test commit/current PR head `456960e`.
+- Escape and explicit close now restore focus to the menu toggle; regression assertions added.
+- Exact-head Web #215 / Docs #239 / Browser #129 failed before steps/logs. No test result claimed.
+- Existing READY Preview is older than this change; current-head Preview and owner visual sign-off remain outstanding.

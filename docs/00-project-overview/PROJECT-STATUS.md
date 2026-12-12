@@ -209,3 +209,11 @@ An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `
 - Visual/accessibility QA: NOT COMPLETE; owner visual approval outstanding.
 - PR #48: Draft/open/unmerged.
 - Release boundary: no Production, DNS, domain, backend, API, database or admin-auth changes.
+
+## Project status — 2026-12-13 addendum
+
+- Latest code refinement: mobile navigation focus restoration on Escape/close, with source-level regression coverage.
+- Current PR #48 head `456960e`; still Draft.
+- CI remains NOT VERIFIED; exact-head runs failed before executable steps and exposed no logs.
+- Current code has no new Preview yet; prior Preview does not include this change.
+- Manual rendered visual/accessibility review and owner sign-off are incomplete.
