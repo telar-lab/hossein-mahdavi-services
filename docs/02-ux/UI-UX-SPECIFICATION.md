@@ -102,3 +102,29 @@ For each page and component record:
 ## 12. Approval and QA
 
 Design proceeds from low-fidelity structure to detailed visual design and prototype. Review against wireframes and Design System, then run responsive, RTL, interaction, accessibility, and content-integrity QA. Existing 10.1–10.3 specifications should be reconciled, not recreated.
+
+
+## 13. Dedicated visual system — 2026-12-13
+
+The initial Dama Gostar visual direction is now authored in Figma rather than being left as prose-only guidance.
+
+- Figma source: https://www.figma.com/design/zc1TzjZKnBzGMrOrW23paZ
+- Design-system specification: `docs/02-ux/DAMA-GOSTAR-DESIGN-SYSTEM-V1.md`
+- Visual language: Persian-first editorial HVAC/building-services identity; forest/teal/ivory palette with restrained copper accent; Vazirmatn type ramp; deliberate whitespace and image-led composition.
+- Reusable components created in Figma: Primary, Secondary and Accent buttons; Service Card; Text Field.
+- Editable artboards: desktop Home, mobile Home, Services Index, Service Request.
+- Contact hierarchy changed: the primary CTA is service request; no phone number in the mobile header; avoid repeated phone-number placements across hero, content and footer. Phone remains in the dedicated contact context where appropriate.
+- The hero photograph is AI-generated concept art for layout exploration only. It must not be presented as a real technician, employee, completed project or customer evidence; replace with approved client-owned/licensed photography before production.
+- The form is a visual prototype only; submission remains inactive until the approved request API/persistence contract is implemented.
+- Current Figma page limit: Starter plan supports three pages. The existing empty page was repurposed as the component library page; no plan upgrade was performed.
+
+### Design-to-code sequence
+
+1. Confirm visual direction and client brand asset compatibility.
+2. Complete remaining public page artboards and tablet states.
+3. Map Figma tokens and components to CSS variables and React components.
+4. Implement one representative route and compare rendered output with Figma.
+5. Extend the validated component system to all public routes.
+6. Run exact-head build, automated tests, responsive/RTL/accessibility QA and protected Preview visual review.
+
+This visual direction is an initial design proposal, not final client brand approval or production acceptance. The prior UI implementation remains unapproved for visual acceptance until reconciled with the Figma source.
