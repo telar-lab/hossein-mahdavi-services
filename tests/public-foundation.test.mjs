@@ -183,6 +183,6 @@ test("unapproved About and service catalog content is excluded from indexing and
   const detail = await read("../src/app/services/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [about, services, detail]) assert.match(page, /index: false/);
-  assert.match(sitemap, /const routes = \["\\/", "\\/contact"\]/);
+  assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
