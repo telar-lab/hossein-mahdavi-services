@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.8.0  
+**Version:** 2.9.0  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
 **Last reviewed:** 2026-12-12
 
@@ -70,7 +70,7 @@ Wireframe documents are textual design specifications, not Figma source files or
 - PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
 - PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`.
 - The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, and the approved emblem asset in the header.
-- A deterministic package-lock.json is not yet committed; the workflow still uses npm install rather than npm ci.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45. The Web Quality workflow now uses npm ci; exact-head validation of this change is pending.
 - Browser, responsive, keyboard, screen-reader, rendered contrast, and manual UX QA remain unverified.
 - Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
 
