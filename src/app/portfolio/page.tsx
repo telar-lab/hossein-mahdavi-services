@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = { title: "نمونه‌کارها" };
@@ -8,11 +9,7 @@ export default function PortfolioPage() {
   return (
     <>
       <div className="container page-wrap">
-        <nav className="breadcrumbs" aria-label="مسیر صفحه">
-          <Link href="/">خانه</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">نمونه‌کارها</span>
-        </nav>
+        <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "نمونه‌کارها" }]} />
         <PageIntro
           eyebrow="سوابق اجرایی"
           title="نمونه‌کارها"
