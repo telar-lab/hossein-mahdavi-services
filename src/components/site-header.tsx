@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation, site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -17,7 +18,10 @@ export function SiteHeader() {
   useEffect(() => {
     if (!menuOpen) return;
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
     }
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
@@ -49,6 +53,7 @@ export function SiteHeader() {
           </a>
           <div className="mobile-menu-wrap">
             <button
+              ref={menuToggleRef}
               className="mobile-menu-toggle"
               type="button"
               aria-label={menuOpen ? "بستن منوی صفحات" : "باز کردن منوی صفحات"}
@@ -63,7 +68,15 @@ export function SiteHeader() {
             <div className="mobile-menu-panel" id="mobile-primary-navigation" hidden={!menuOpen}>
                 <div className="mobile-menu-heading">
                   <span>دسترسی به صفحات</span>
-                  <button type="button" className="mobile-menu-close" onClick={() => setMenuOpen(false)} aria-label="بستن منو">×</button>
+                  <button
+                    type="button"
+                    className="mobile-menu-close"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      menuToggleRef.current?.focus();
+                    }}
+                    aria-label="بستن منو"
+                  >×</button>
                 </div>
                 <nav aria-label="ناوبری موبایل">
                   {navigation.map((item) => (
