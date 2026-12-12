@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.8.0  
-**Status:** Public/Admin UX specifications established; Phase 1 frontend foundation implemented on Draft PR #45 with exact-head Web Quality success; visual, contract, and hosting gates remain open  
+**Version:** 2.9.0  
+**Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -117,7 +117,7 @@ Exact-head evidence on that SHA:
 - Web Quality run #48970035813: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
 - Documentation quality run #48970035797: SUCCESS.
 
-These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` is still missing; CI currently uses `npm install`, not `npm ci`. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
+These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` (lockfileVersion 3) is now committed on PR #45. The Web Quality workflow now installs with `npm ci --no-audit --no-fund`. The first exact-head validation of this deterministic-install configuration is pending; the earlier Web Quality run #48970326828 passed before the lockfile workflow transition. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
 ## 12. Immediate next actions
 
