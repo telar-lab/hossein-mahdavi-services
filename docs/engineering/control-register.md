@@ -72,7 +72,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 
 1. This is a limited source, CI and browser-evidence review of the public frontend foundation, not a penetration, runtime, hosting or Production audit.
 2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web/Browser quality workflows are PR-only and backend/API CI does not exist.
-3. Branch protection was previously observed as main.protected=false; the latest protection API read returned 403, so current enforcement is unverified. Manual review/merge controls are not platform enforcement.
+3. GitHub branches/main currently reports protected=false. The dedicated branch-protection detail endpoint returns 403 to the connected app, so ruleset details are not visible; no platform merge enforcement is evidenced. Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
 
 
