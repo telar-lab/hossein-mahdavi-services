@@ -42,8 +42,8 @@ test("confirmed primary contact number is consistent", async () => {
 test("unapproved portfolio and blog content are not fabricated", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
-  assert.match(portfolio, /پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده/);
-  assert.match(blog, /مقاله‌ای منتشر نشده است/);
+  assert.match(portfolio, /نمونه‌کار تأییدشده‌ای برای نمایش وجود ندارد/);
+  assert.match(blog, /مطالب این بخش در حال آماده‌سازی است/);
   for (const page of [portfolio, blog]) {
     assert.ok(page.includes('href="/services"'));
     assert.ok(page.includes('href="/contact"'));
@@ -53,7 +53,7 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
 
 test("service request does not claim successful submission before API exists", async () => {
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(request, /ارسال درخواست هنوز فعال نشده است/);
+  assert.match(request, /ثبت آنلاین هنوز فعال نیست/);
   assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
 });
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
@@ -86,7 +86,7 @@ test("homepage uses the approved emblem watermark and a real contact-first conve
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
   assert.match(home, /href={site\.phoneHref}/);
   assert.doesNotMatch(home, /services\.map/);
-  assert.match(home, /فهرست تفصیلی خدمات پس از تأیید نهایی منتشر خواهد شد/);
+  assert.match(home, /فهرست خدمات جزئی پس از تأیید نهایی منتشر خواهد شد/);
 });
 
 test("mobile navigation is native, keyboard-operable disclosure and phone CTA is direct", async () => {
@@ -185,8 +185,8 @@ test("unapproved About and service catalog content is excluded from indexing and
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [about, services]) assert.match(page, /index: false/);
   assert.match(detail, /dynamicParams = false/);
-  assert.match(about, /متن نهایی معرفی دما گستر هنوز برای انتشار عمومی تأیید نشده است/);
-  assert.match(services, /فهرست نهایی خدمات و توضیحات آن‌ها هنوز برای انتشار عمومی تأیید نشده است/);
+  assert.match(about, /روایت دما گستر در حال تکمیل است/);
+  assert.match(services, /شرح خدمات و صفحات جزئی تا نهایی‌شدن فهرست و تأیید مالک کسب‌وکار منتشر نمی‌شوند/);
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
@@ -195,7 +195,7 @@ test("mobile header has compact 360px-safe layout rules", async () => {
   const css = await read("../src/app/globals.css");
   assert.match(css, /@media\(max-width:640px\)/);
   assert.match(css, /\.brand-copy small\{display:none\}/);
-  assert.match(css, /\.header-cta\{min-width:78px/);
+  assert.match(css, /\.header-cta\{min-width:82px/);
 });
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
@@ -216,4 +216,14 @@ test("page canonical URLs are absolute and omitted when no valid public origin e
     const page = await read(path);
     assert.ok(page.includes("getCanonicalUrl"));
   }
+});
+
+
+test("premium public art direction avoids publishing the unapproved tagline and preserves Persian tracking", async () => {
+  const home = await read("../src/app/page.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.doesNotMatch(home, /مهندسی دمای مطلوب، آسایش پایدار/);
+  assert.doesNotMatch(css, /letter-spacing:\s*-/);
+  assert.match(css, /--color-blue:#1768a8/);
+  assert.match(css, /--color-navy:#101923/);
 });
