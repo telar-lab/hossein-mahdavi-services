@@ -19,3 +19,9 @@ export function getPublicSiteOrigin(): URL | null {
     return null;
   }
 }
+
+export function getCanonicalUrl(path: string): string | undefined {
+  const origin = getPublicSiteOrigin();
+  if (!origin || !path.startsWith("/") || path.startsWith("//")) return undefined;
+  return new URL(path, origin).toString();
+}
