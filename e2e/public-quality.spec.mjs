@@ -6,7 +6,6 @@ const publicRoutes = [
   "/",
   "/about",
   "/services",
-  "/services/cooling-systems",
   "/portfolio",
   "/blog",
   "/contact",
@@ -112,7 +111,7 @@ test("production responses include the configured baseline security headers", as
 });
 
 test("browser metadata uses the configured HTTPS canonical origin and keeps indexing disabled", async ({ page }) => {
-  const canonicalRoutes = ["/", "/about", "/services", "/services/cooling-systems", "/contact"];
+  const canonicalRoutes = ["/", "/about", "/services", "/contact"];
 
   for (const route of publicRoutes) {
     await page.goto(route);
@@ -136,4 +135,9 @@ test("browser metadata uses the configured HTTPS canonical origin and keeps inde
   const sitemapResponse = await page.request.get("/sitemap.xml");
   expect(sitemapResponse.ok()).toBeTruthy();
   expect(await sitemapResponse.text()).not.toContain("<loc>");
+});
+
+test("unapproved service detail slugs are not publicly routable", async ({ request }) => {
+  const response = await request.get("/services/cooling-systems");
+  expect(response.status()).toBe(404);
 });
