@@ -70,7 +70,6 @@ test("all inner public pages use the shared accessible breadcrumb component", as
     read("../src/app/portfolio/page.tsx"),
     read("../src/app/request-service/page.tsx"),
     read("../src/app/services/page.tsx"),
-    read("../src/app/services/[slug]/page.tsx"),
   ]);
   const breadcrumbs = await read("../src/components/breadcrumbs.tsx");
   for (const page of pages) assert.match(page, /<Breadcrumbs/);
@@ -130,15 +129,17 @@ test("public pages declare canonical metadata and the empty request route is noi
   const about = await read("../src/app/about/page.tsx");
   const services = await read("../src/app/services/page.tsx");
   const contact = await read("../src/app/contact/page.tsx");
-  const detail = await read("../src/app/services/[slug]/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
-  for (const page of [about, services, contact, detail]) assert.match(page, /canonical/);
+  for (const page of [about, services, contact]) assert.match(page, /canonical/);
+  const detail = await read("../src/app/services/[slug]/page.tsx");
+  assert.match(detail, /dynamicParams = false/);
+  assert.match(detail, /index: false/);
   assert.match(request, /index: false/);
 });
 
 test("inactive request form is not used as a primary conversion action", async () => {
   const home = await read("../src/app/page.tsx");
-  const services = await read("../src/app/services/[slug]/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
@@ -182,7 +183,10 @@ test("unapproved About and service catalog content is excluded from indexing and
   const services = await read("../src/app/services/page.tsx");
   const detail = await read("../src/app/services/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
-  for (const page of [about, services, detail]) assert.match(page, /index: false/);
+  for (const page of [about, services]) assert.match(page, /index: false/);
+  assert.match(detail, /dynamicParams = false/);
+  assert.match(about, /متن نهایی معرفی دما گستر هنوز برای انتشار عمومی تأیید نشده است/);
+  assert.match(services, /فهرست نهایی خدمات و توضیحات آن‌ها هنوز برای انتشار عمومی تأیید نشده است/);
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
@@ -208,7 +212,7 @@ test("page canonical URLs are absolute and omitted when no valid public origin e
   assert.ok(helper.includes("export function getCanonicalUrl(path: string): string | undefined"));
   assert.ok(helper.includes("new URL(path, origin).toString()"));
   assert.ok(helper.includes('path.startsWith("//")'));
-  for (const path of ["../src/app/about/page.tsx", "../src/app/services/page.tsx", "../src/app/contact/page.tsx", "../src/app/services/[slug]/page.tsx"]) {
+  for (const path of ["../src/app/about/page.tsx", "../src/app/services/page.tsx", "../src/app/contact/page.tsx"]) {
     const page = await read(path);
     assert.ok(page.includes("getCanonicalUrl"));
   }
