@@ -40,8 +40,8 @@ jobs:
       - name: Install temporary browser-test tooling
         run: npm install --no-save --no-package-lock @playwright/test @axe-core/playwright
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, Firefox, and WebKit
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run browser, responsive, and accessibility checks
         run: npx playwright test
