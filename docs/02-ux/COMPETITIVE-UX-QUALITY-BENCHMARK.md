@@ -1,7 +1,7 @@
 # Competitive UX Benchmark and Quality Gates — Dama Gostar
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Reviewed:** 2026-12-12  
 **Status:** Research-backed implementation guidance; not a claim of visual QA or final brand approval
 
@@ -129,7 +129,7 @@ No automated test or green CI run alone can close the visual, accessibility, sec
 - The final palette is still provisional; exact sampling and approval remain open.
 - The local Vazirmatn font is integrated; rendered Persian shaping, numeral metrics, Latin fallback, and final typography approval still require browser verification.
 - The exact canonical domain is not yet verified.
-- Chromium screenshot capture and visual review have been performed. Automated Firefox/WebKit smoke, responsive, and keyboard checks passed on PR head `5099e869d8cd7bc21c4fe0de5ef30b8014aa1527`. Real assistive-technology testing, manual contrast sampling, and complete interaction-state design review remain outstanding.
+- Chromium screenshot capture and visual review have been performed. Automated Firefox/WebKit smoke, responsive, and keyboard checks passed on PR head `2646b448e9559e5fd09cd0409eace5cb3aec4367`. Real assistive-technology testing, manual contrast sampling, and complete interaction-state design review remain outstanding.
 - Backend, request persistence, admin authentication, private media, and API security remain blocked by Issue #42 contracts.
 - Do not merge or deploy until the applicable design, browser QA, contract, hosting, security, and owner-approval gates are closed.
 
