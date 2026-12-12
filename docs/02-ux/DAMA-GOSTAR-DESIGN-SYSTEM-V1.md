@@ -4,7 +4,7 @@
 **Version:** 1.0.0  
 **Status:** Initial visual direction and editable Figma artifacts created; design review and implementation mapping remain in progress.  
 **Figma:** https://www.figma.com/design/zc1TzjZKnBzGMrOrW23paZ  
-**Figma version:** `2432193208093390444`  
+**Last saved Figma version:** `2432192018387355329` (the live canvas also contains subsequent Services and Request desktop artboards)  
 **Design session:** `95fd8ed9-f8cf-49be-8101-4744b8438ffc`
 
 ## 1. Design intent
@@ -82,6 +82,8 @@ Reusable components:
 - Service card: `2:13`
 - Text field: `2:21`
 
+Mobile Services and Mobile Request artboards were not created in this session because the Figma Starter MCP call allowance was reached. The existing mobile Home artboard is present.
+
 ## 5. Interaction and contact hierarchy
 
 - Primary conversion action: **ثبت درخواست خدمت**.
@@ -109,13 +111,15 @@ The Figma file is the visual source of truth for the next design-to-code increme
 
 Do not replace the current implementation in one blind pass. Implement one representative route, compare the rendered result against Figma, correct deviations, then extend the validated system to remaining public pages.
 
+The first desktop Home frame was passed through Figma's design-context workflow and its rendered screenshot was inspected. The Figma MCP Starter call allowance was then reached. The generated hero image has an export URL, but it has not yet been materialized into the application repository; therefore the code implementation has deliberately not started and no temporary Figma asset URL has been added to the site.
+
 ## 8. Acceptance gates still open
 
-- Inspect the rendered Figma artboards at normal scale and review RTL text fit, contrast, image crop, and spacing.
+- Review Services Index and Service Request artboards visually at normal scale; Home desktop/mobile screenshot has been inspected.
 - Confirm palette against client logo/brand assets.
 - Replace conceptual photography with approved source assets before production.
-- Complete tablet and remaining public-page artboards.
-- Map and implement reusable components in Next.js.
+- Complete Mobile Services, Mobile Request, tablet, and remaining public-page artboards.
+- Map and implement reusable components in Next.js after the hero asset is available locally.
 - Run exact-head build, tests, responsive and accessibility checks.
 - Review protected Preview visually; deployment READY alone is not visual acceptance.
 - Keep PR #48 Draft until design, implementation, CI evidence, and visual QA gates pass.
@@ -125,7 +129,8 @@ Do not replace the current implementation in one blind pass. Implement one repre
 ### 2026-12-13 — Initial design-system build
 - Created a dedicated Figma design file and session.
 - Added 34 color, spacing, and radius variables and eight Persian typography styles.
-- Created editable desktop/mobile home concepts, service index, and request-service artboards.
+- Created editable desktop/mobile home concepts, desktop service index and desktop request-service artboards.
 - Added five reusable UI components.
 - Generated one conceptual hero photograph; Figma AI credits were consumed.
+- Figma Starter MCP call allowance was reached before the mobile service/request artboards and final version checkpoint.
 - No application code, production settings, domain, DNS, backend, or deployment were changed in this design increment.
