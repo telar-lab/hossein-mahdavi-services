@@ -41,8 +41,8 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
   assert.match(portfolio, /پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده/);
   assert.match(blog, /مقاله‌ای منتشر نشده است/);
   for (const page of [portfolio, blog]) {
-    assert.match(page, /href="\\/services"/);
-    assert.match(page, /href="\\/request-service"/);
+    assert.ok(page.includes('href="/services"'));
+    assert.ok(page.includes('href="/request-service"'));
     assert.match(page, /<Breadcrumbs/);
   }
 });
@@ -55,7 +55,7 @@ test("service request does not claim successful submission before API exists", a
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
   const header = await read("../src/components/site-header.tsx");
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
-  assert.match(header, /src="\\/brand\\/dama-gostar-emblem\\.jpeg"/);
+  assert.ok(header.includes('src="/brand/dama-gostar-emblem.jpeg"'));
   assert.match(header, /alt=""/);
 });
 test("all inner public pages use the shared accessible breadcrumb component", async () => {
