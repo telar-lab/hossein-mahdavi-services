@@ -73,7 +73,7 @@ PR #45 (draft, unmerged; branch `feat/44-phase1-application-foundation`) adds th
 - confirmed business content only, with explicit empty states for unpublished content and disabled request submission.
 
 Evidence boundaries:
-- PR #45 has not been merged. Exact-head workflow run #12 failed during `Setup Node.js` before dependency installation; source tests, lint, typecheck, and build were skipped. The npm cache configuration has been corrected in a follow-up commit; deterministic lockfile generation and a successful exact-head rerun remain pending.
+- PR #45 has not been merged. Workflow run #12 failed at Node setup because npm caching required a missing lockfile; the cache dependency was removed in commit `c088cb69ee213de189540dd36b8994002264b9f2`. Run #14 installed dependencies and passed all 6 source-level tests, then failed ESLint on a Persian digit used as a TypeScript numeric literal in `src/app/page.tsx`; typecheck and build were skipped. The code was corrected in commit `303dcfa1d05546a510520b815c8ac51ac5c89074`; exact-head CI rerun remains pending. A deterministic lockfile is still outstanding.
 - No lockfile, Laravel application, database migrations, API integration, admin authentication, automated application tests beyond source-level checks, staging, or production deployment is confirmed.
 - Brand palette/mark remain provisional; local licensed font asset integration remains pending.
 - PR #37 (architecture/CI baseline), PR #38 (visual handoff), PR #43 (contract decisions), and Issue #42 remain dependencies for subsequent implementation work.
