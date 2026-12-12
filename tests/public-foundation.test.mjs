@@ -46,7 +46,7 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
   assert.match(blog, /مقاله‌ای منتشر نشده است/);
   for (const page of [portfolio, blog]) {
     assert.ok(page.includes('href="/services"'));
-    assert.ok(page.includes('href="/request-service"'));
+    assert.ok(page.includes('href="/contact"'));
     assert.match(page, /<Breadcrumbs/);
   }
 });
@@ -131,4 +131,13 @@ test("public pages declare canonical metadata and the empty request route is noi
   const request = await read("../src/app/request-service/page.tsx");
   for (const page of [about, services, contact, detail]) assert.match(page, /canonical/);
   assert.match(request, /index: false/);
+});
+
+test("inactive request form is not used as a primary conversion action", async () => {
+  const home = await read("../src/app/page.tsx");
+  const services = await read("../src/app/services/[slug]/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
+  assert.match(services, /href={site\.phoneHref}/);
 });
