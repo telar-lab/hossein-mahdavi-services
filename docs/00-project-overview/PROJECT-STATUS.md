@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.13.0  
-**Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
+**Version:** 2.14.0  
+**Status:** Phase 1 frontend foundation implemented on Draft PR #45; Chromium, Firefox, and WebKit automated browser checks pass on current head; manual UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
