@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/lib/services";
+import { getCanonicalUrl } from "@/lib/site-origin";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  return service ? { title: service.title, description: service.summary, alternates: { canonical: `/services/${service.slug}` }, robots: { index: false, follow: true } } : { title: "خدمت پیدا نشد", robots: { index: false, follow: true } };
+  return service ? { title: service.title, description: service.summary, alternates: getCanonicalUrl(`/services/${service.slug}`) ? { canonical: getCanonicalUrl(`/services/${service.slug}`) } : undefined, robots: { index: false, follow: true } } : { title: "خدمت پیدا نشد", robots: { index: false, follow: true } };
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
