@@ -89,11 +89,15 @@ test("homepage uses the approved emblem watermark and a real contact-first conve
   assert.match(home, /فهرست خدمات جزئی پس از تأیید نهایی منتشر خواهد شد/);
 });
 
-test("mobile navigation is native, keyboard-operable disclosure and phone CTA is direct", async () => {
+test("navigation exposes the current route and closes the mobile disclosure after navigation", async () => {
   const header = await read("../src/components/site-header.tsx");
-  assert.match(header, /<details className="mobile-menu">/);
-  assert.match(header, /<summary aria-label=/);
-  assert.match(header, /aria-label="ناوبری موبایل"/);
+  const css = await read("../src/app/globals.css");
+  assert.match(header, /usePathname\(\)/);
+  assert.match(header, /aria-current={pathname === item\.href \? "page" : undefined}/);
+  assert.match(header, /mobileMenuRef\.current\?\.removeAttribute\("open"\)/);
+  assert.match(header, /onClick={closeMobileMenu}/);
+  assert.match(header, /aria-current={pathname === "\/request-service" \? "page" : undefined}/);
+  assert.match(css, /\.mobile-menu-panel a\[aria-current=page\]/);
   assert.match(header, /href={site\.phoneHref}/);
 });
 
