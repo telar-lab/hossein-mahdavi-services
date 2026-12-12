@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/lib/services";
 
@@ -23,9 +24,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <div className="container page-wrap">
-      <nav className="breadcrumbs" aria-label="مسیر صفحه">
-        <Link href="/">خانه</Link><span aria-hidden="true">/</span><Link href="/services">خدمات</Link><span aria-hidden="true">/</span><span aria-current="page">{service.title}</span>
-      </nav>
+      <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات", href: "/services" }, { label: service.title }]} />
       <PageIntro eyebrow="خدمات دما گستر" title={service.title} description={service.summary} />
       <section className="content-panel service-detail">
         <h2>دامنه خدمات</h2>
