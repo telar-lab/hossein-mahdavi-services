@@ -100,6 +100,7 @@ test("mobile navigation is native, keyboard-operable disclosure and phone CTA is
 
 test("public indexing is gated and empty or inactive routes are not indexable", async () => {
   const layout = await read("../src/app/layout.tsx");
+  const origin = await read("../src/lib/site-origin.ts");
   const robots = await read("../src/app/robots.ts");
   const sitemap = await read("../src/app/sitemap.ts");
   const portfolio = await read("../src/app/portfolio/page.tsx");
@@ -108,7 +109,8 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   const about = await read("../src/app/about/page.tsx");
   const services = await read("../src/app/services/page.tsx");
   const serviceDetail = await read("../src/app/services/[slug]/page.tsx");
-  assert.match(layout, /PUBLIC_INDEXING_ENABLED/);
+  assert.match(layout, /isPublicIndexingEnabled\(\)/);
+  assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /PUBLIC_INDEXING_ENABLED/);
   assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
@@ -197,8 +199,10 @@ test("mobile header has compact 360px-safe layout rules", async () => {
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
   const layout = await read("../src/app/layout.tsx");
-  assert.ok(layout.includes("PUBLIC_INDEXING_ENABLED"));
-  assert.ok(layout.includes("publicSiteOrigin !== null"));
+  const origin = await read("../src/lib/site-origin.ts");
+  assert.ok(layout.includes("isPublicIndexingEnabled()"));
+  assert.ok(origin.includes("PUBLIC_INDEXING_ENABLED"));
+  assert.ok(origin.includes("getPublicSiteOrigin() !== null"));
   assert.ok(layout.includes('alternates: metadataBase ? { canonical: "/" } : undefined'));
 });
 
