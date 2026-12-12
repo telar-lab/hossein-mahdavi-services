@@ -86,7 +86,7 @@ test("homepage uses the approved emblem watermark and a real contact-first conve
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
   assert.match(home, /href={site\.phoneHref}/);
   assert.doesNotMatch(home, /services\.map/);
-  assert.match(home, /فهرست خدمات جزئی پس از تأیید نهایی منتشر خواهد شد/);
+  assert.match(home, /شرح خدمات جزئی پس از نهایی‌شدن اطلاعات و تأیید مجموعه منتشر خواهد شد/);
 });
 
 test("navigation exposes the current route and uses an accessible controlled mobile menu", async () => {
@@ -223,7 +223,7 @@ test("mobile header has compact 360px-safe layout rules", async () => {
   const css = await read("../src/app/globals.css");
   assert.match(css, /@media\(max-width:640px\)/);
   assert.match(css, /\.brand-copy small\{display:none\}/);
-  assert.match(css, /\.header-cta\{min-width:82px/);
+  assert.match(css, /\.header-call\{min-height:42px/);
 });
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
