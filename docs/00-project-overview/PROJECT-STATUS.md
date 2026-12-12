@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Version:** 2.8.0  
+**Status:** Public/Admin UX specifications established; Phase 1 frontend foundation implemented on Draft PR #45 with exact-head Web Quality success; visual, contract, and hosting gates remain open  
+**Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -15,11 +15,11 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 Content source: Amirhossein Mahdavi (provided the initial business information). The client/brand owner and final publication approver remain as defined in the project agreement.
 
-Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Use the supplied logo/banner artwork unchanged; wording embedded in the images is not to be edited in this phase. The internal project ID HM-SERVICE-001 and repository name remain unchanged.
+Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Owner approval for public use and adaptation of both supplied brand images is recorded in PR #32. Preserve canonical originals unchanged; create and document derivatives separately. The approved emblem has been copied into the frontend public assets on PR #45. The internal project ID HM-SERVICE-001 and repository name remain unchanged.
 
 Client-supplied About copy describes building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and source provenance are recorded in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md.
 
-Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours and the all-working-days-except-holidays rule are confirmed in open PR #34; public use/adaptation permission for the two supplied brand images is also recorded in #34, with source assets in PR #32. Primary business phone is recorded in open PR #41, stacked on #34. These client-content changes are not yet merged to main. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
+Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours are 08:00–20:00 Asia/Tehran on working days excluding holidays. Primary business phone is 09054945338. These owner-confirmed content details and brand-use permission are recorded in open PRs #32, #34, and #41 and are not yet merged to main. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
 
 Target audiences: household and commercial customers.
 
@@ -53,20 +53,19 @@ Original source texts 1–9 were supplied in the project conversation. Reconcile
 
 ## 6. Verified technical evidence and unresolved decisions
 
-Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
+ADR-0001 is approved and merged through PR #37. The approved Phase 1 architecture is a Modular Monolith with Next.js App Router + TypeScript for crawlable public pages, Laravel 13 + PHP 8.4 target, MySQL 8, REST API under /api/v1, and Laravel Sanctum for SPA/session authentication. The exact AzarOnline cPanel plan and domain topology remain unverified; host compatibility is a deployment gate, not permission to change the approved architecture.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+PR #45 contains the first Next.js/TypeScript frontend foundation on its feature branch; it is Draft/open and not merged. The backend source, migrations, API integration, and admin authentication have not started.
 
 Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
-- Select SEO-capable frontend rendering/deployment based on host evidence.
-- Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior.
+- Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior using verified domain/host evidence.
 - Finalize private file serving, session policy, request retention/deletion, and preferred-contact-time representation.
 - Define production monitoring, log retention, backup/restore ownership, and incident/rollback procedure.
 
 ## 7. Client information pending
 
-Confirm exact «دما گستر» spelling and tagline; approve edited About copy; verify service areas and working days/hours; provide actual logo/banner files and usage rights; supply verified phone/WhatsApp/email/public address/social links if they should be public; confirm service catalogue, brands/equipment/credentials, portfolio permissions, domain/hosting details. See DAMA-GOSTAR-CONTENT-BASELINE.md.
+Still pending: final approval of edited About copy and exact service catalogue; verified WhatsApp/email/public address/social links if they should be public; brands/equipment/credentials and any portfolio/project publication permissions; domain and hosting details. Brand-image use/adaptation permission, primary phone, service areas, and working hours are recorded as owner-confirmed in the open content PRs. See DAMA-GOSTAR-CONTENT-BASELINE.md.
 
 No unconfirmed content may reach Production.
 
@@ -112,16 +111,21 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The current PR #45 head is `6cfa402860c834713e59663a5939745a8552d406`.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+Exact-head evidence on that SHA:
+- Web Quality run #48969692169: SUCCESS — source-level tests, ESLint, TypeScript typecheck, and production build.
+- Documentation quality run #48969692133: SUCCESS.
+
+These checks do not replace browser, responsive, keyboard, screen-reader, rendered contrast, or manual UX QA. A deterministic `package-lock.json` is still missing; CI currently uses `npm install`, not `npm ci`. No backend source, migrations, API integration, admin authentication, Staging, or Production deployment is evidenced. PR #45 remains Draft/open and must not be treated as production-ready. Main branch protection is not assumed to be active; follow the repository's documented manual PR/review/CI gate.
 
 ## 12. Immediate next actions
 
-1. Complete PR #37 review and verify CI on its final exact head SHA.
-2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
-3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
-4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
+1. Generate and commit a deterministic `package-lock.json`, switch the Web Quality workflow to `npm ci`, and rerun checks on the exact PR #45 head.
+2. Complete Issue #35 / PR #38 visual design reconciliation, final token approval, and browser/accessibility QA for the public foundation.
+3. Complete Issue #42 / PR #43 database, API, privacy, and security contracts, including OpenAPI and contract tests, before backend implementation.
+4. Verify the actual AzarOnline plan/domain capabilities before locking runtime deployment details.
+5. Continue implementation in reviewable vertical slices; use Staging and obtain explicit Production authorization before release.
 
 ## 13. Release and truthfulness rules
 
