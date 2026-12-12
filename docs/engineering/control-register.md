@@ -90,7 +90,7 @@ Vercel Preview is verified for the latest PR head at this assessment: project `h
 
 Node runtime parity remains a tracked dependency: Vercel project reports Node 26.x; GitHub workflows configure Node 22. Current Vercel build succeeded, but the project has no approved runtime baseline yet.
 
-Latest assessment snapshot: PR head `a9c3c608272ad473cd2f0dfc4d74ef5f78091e16`; Web #164, Docs #188 and Browser #78 plus reruns all failed before executable steps (job steps=null; logs unavailable). Vercel Preview `dpl_F37WyZuVtMAjBoFtajiMsteinNLT` is READY for the same SHA, SSO-protected, and not Production.
+Latest assessment snapshot: PR head `79c8f8cda229eca856bfccad4db2ba7933eccb07`; Web #180, Docs #204 and Browser #94 failed before executable steps (job steps=null; logs unavailable). Vercel Preview `dpl_HCHD5D2DiZLprGZh6rwi9rr5FATn` is READY for the same SHA, SSO-protected, and not Production. Existing Production-target deployment remains BLOCKED pending exact owner approval and Production Branch inspection.
 
 ## Browser-toolchain reproducibility update — 2026-12-12
 
