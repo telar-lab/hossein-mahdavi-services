@@ -1,12 +1,13 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
 Project ID: HM-SERVICE-001
-Profile version: 1.0.0
+Profile version: 1.1.0
 Prepared: 2026-12-12
 Audit outcome: PARTIAL — initial adoption baseline; project execution evidence remains incomplete.
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
+Main SHA at initial assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
+Current main SHA verified as PR #45 base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
 Central standard: Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged.
 Immutable central baseline: 66d6cc02784a8145c165dcae26908dd74da2dedc
 Central main observed: 0fa89419c6a5965b3920a72350006d34ce23c131 (current main at assessment; not a substitute for the immutable baseline).
@@ -69,12 +70,17 @@ Approved architecture recorded in ADR-0001, merged through PR #37:
 
 Architecture approval does not prove that the purchased hosting plan supports the required Node/PHP runtime, extensions, process model, workers, storage, database version or deployment topology. Exact hosting plan evidence is not yet available; this is a deployment gate, not permission to silently replace the approved stack.
 
-Repository implementation state at assessment:
-- main contains project documentation and the approved ADR/documentation-quality workflow; it does not yet contain the frontend application.
-- PR #45 (feat/44-phase1-application-foundation) contains the initial Next.js frontend foundation, is Draft/open/unmerged, and has exact-head Web Quality run #48950483920 successful on 4676b33f0aabbeacb82118ca68beee6a45ae6b87.
-- PR #45 has no package-lock.json at that exact head. Its workflow currently uses npm install; deterministic dependency installation remains a corrective action.
+Repository implementation state — latest verified PR head (2026-12-12):
+- main remains documentation-first and contains the approved ADR/documentation-quality workflow; the frontend application is still unmerged.
+- PR #45 (feat/44-phase1-application-foundation) remains Draft/open/unmerged. Latest verified head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; base/main: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+- The frontend foundation includes Next.js App Router + TypeScript, Persian RTL public shell, responsive navigation, shared content/contact config, contact-first CTAs, licensed self-hosted Vazirmatn, HTTPS canonical-origin validation, approval-aware robots/sitemap gates, and baseline security headers.
+- Detailed About copy and service catalogue are intentionally withheld pending client approval. Service-detail slugs are not publicly routable (404); no invented portfolio/blog items are shown; request submission remains inactive.
+- package-lock.json is committed and Web Quality uses npm ci. On the exact current PR head: Web Quality run #129 passed (25 source tests, ESLint, TypeScript, Production Build, npm audit --audit-level=high; zero vulnerabilities); Documentation Quality run #153 passed; Browser Quality run #43 passed (20 passed, 4 intentional skips). The skipped cases are Chromium-only axe/screenshots under Firefox and WebKit projects.
+- Chromium axe checks now fail on any WCAG-tagged violation and passed on all public routes. Browser tests also cover route rendering, responsive overflow, mobile keyboard navigation, actual HTTP security headers, canonical/robots/sitemap behavior, and the 404 behavior of unapproved service slugs.
+- Browser evidence artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 screenshots across six public routes and three viewport classes; expires 2026-12-26 17:52 UTC. A sample of the latest desktop/mobile screenshots was manually inspected; full UX sign-off is not complete.
+- The Browser Quality workflow installs @playwright/test and @axe-core/playwright temporarily without pinned versions or a lockfile entry. Track as a reproducibility follow-up; do not describe the browser-test toolchain as fully locked.
 - No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
-- Browser/responsive/keyboard/screen-reader/visual QA has not been evidenced.
+- A Vercel bot comment on PR #45 references a Ready deployment from a project named hossein-mahdavi-services-tests, but the connected Vercel account currently lists no project linked to this repository/commit and cannot resolve that deployment. Treat the Preview association as unverified until team/project/Git source and exact SHA are confirmed.
 
 ## 5. Data, security and privacy
 
@@ -93,7 +99,7 @@ No production personal data or secrets were inspected during this baseline audit
 |---|---|
 | Local frontend source | Exists on PR #45 only; not merged to main |
 | Documentation CI | Active on main after PR #37; exact-head run #48833900582 passed; post-merge run #48964568665 passed |
-| Frontend CI | Web Quality workflow and source-level tests exist on PR #45; exact-head run #48950483920 passed |
+| Frontend CI | Web Quality #129, Documentation Quality #153, and Browser Quality #43 passed on exact PR head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; not yet on main |
 | Backend / database CI | Not present / not assessed because application source is not on main |
 | GitHub main protection | protected=false; manual branch/PR/review/CI procedure only, not platform enforcement |
 | Staging | Not evidenced |
@@ -116,5 +122,5 @@ Adoption outcome: PARTIAL. The profile, control register, dependency register, e
 
 Adoption owner: Company Engineering System Owner, with project-specific authority to be verified.
 Last assessed: 2026-12-12.
-Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
+Next review: after PR #45 independent review and manual UX sign-off, PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 design audit, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
