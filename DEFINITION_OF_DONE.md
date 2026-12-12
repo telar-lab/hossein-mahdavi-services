@@ -18,7 +18,7 @@ A work item is Done only when every applicable condition below is satisfied.
 - [ ] Appropriate unit, integration, end-to-end, or manual tests are added/updated.
 - [ ] Regression coverage exists for the defect where practical.
 - [ ] Relevant tests were actually executed and results inspected.
-- [ ] Required CI checks pass on the exact PR head commit.
+- [ ] All currently applicable required CI checks pass on the exact PR head commit; inactive checks are explicitly identified and never represented as passed.
 - [ ] No tests were removed, skipped, or weakened to conceal failures.
 
 ## Review and documentation

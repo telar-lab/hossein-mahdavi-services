@@ -30,7 +30,7 @@
 - A bug should have a reproducible test where practical, followed by regression coverage.
 - A failed test or CI check blocks completion until its cause is understood, fixed, and rechecked.
 - Never report a test as passed unless it was actually executed and its result inspected.
-- Never merge or release a change with unexplained failing checks.
+- Never merge or release a change with unexplained failing checks. Required CI enforcement must be verified in GitHub settings; documentation alone does not make a check mandatory.
 - Keep requirements, design, implementation, tests, and release notes consistent.
 - Do not silently change approved scope or architecture. Record a decision and obtain the appropriate approval.
 

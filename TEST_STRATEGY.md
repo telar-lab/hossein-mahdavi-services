@@ -1,7 +1,7 @@
 # Test Strategy
 
 **Version:** 1.0.0  
-**Status:** Approved baseline; implementation-specific commands pending stack verification.
+**Status:** Approved baseline; stack-specific checks are aligned to the approved architecture and become executable as application code is added.
 
 ## 1. Objectives
 Verify agreed user behavior, prevent regressions, protect request and admin data, and ensure releases are reproducible.

@@ -4,7 +4,7 @@
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab  
 **Version:** 1.0.0  
-**Status:** Reconciled baseline — visual values pending brand approval  
+**Status:** Visual design baseline in progress; existing brand artwork is to be used unchanged  
 **Source:** User-supplied Design System Specification v1.0, with implementation clarifications.
 
 ## 1. Purpose
@@ -43,7 +43,7 @@ Required semantic groups:
 - color-error
 - color-info
 
-Final brand palette is pending review of the client's logo and brand assets. Do not invent final brand colors before that review.
+Use the supplied Dama Gostar logo/banner artwork as-is; do not redraw, retouch, or correct wording embedded in the images. The artwork is currently present in PR #32 (`assets/dama-gostar-brand`); do not claim it is merged into `main` until that PR is merged. Derive and document semantic palette values from the actual artwork during visual design; do not invent brand colors.
 
 Admin request status colors must be semantic and must never rely on color alone:
 - New
@@ -239,4 +239,4 @@ Changes to shared tokens/components must identify affected pages, update documen
 
 The Design System is ready for implementation when brand/semantic colors are approved; typography tokens and font weights are specified; spacing, radius, shadows, breakpoints, container/grid behavior are recorded; core components and variants are documented; interaction states are specified; RTL/mixed-direction text is tested; accessibility checks are testable; public/admin distinctions are clear; and component usage/change process is understood.
 
-**Current readiness:** structural rules are established. Final brand colors, exact type scale, final container widths, and component measurements remain pending visual design and client brand inputs.
+**Current readiness:** structural rules are established. Existing logo/banner artwork is the approved visual source and must remain unchanged. Exact extracted color values, type scale, container widths, and component measurements are to be finalized in the visual design handoff and verified in browser.
