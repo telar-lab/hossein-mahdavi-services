@@ -8,7 +8,7 @@ The Next.js App Router application is under `src/`.
 
 ### Local setup
 1. Copy `.env.example` to `.env.local`.
-2. Run `npm install`.
+2. Run `npm ci`.
 3. Run `npm run dev`.
 4. Open `http://localhost:3000`.
 
