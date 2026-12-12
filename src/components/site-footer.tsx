@@ -7,7 +7,6 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <Link className="footer-brand" href="/">{site.name}</Link>
-          <p>{site.tagline}</p>
           <p className="muted">{site.description}</p>
         </div>
         <div>
