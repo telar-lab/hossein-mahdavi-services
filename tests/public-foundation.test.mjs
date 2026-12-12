@@ -32,7 +32,7 @@ test("confirmed primary contact number is consistent", async () => {
   assert.match(site, /09054945338/);
   assert.match(contact, /site\.phone/);
   assert.match(request, /09054945338/);
-  assert.doesNotMatch(site, /0905\s+494\s+5338/);
+  assert.doesNotMatch(site, /0905\\s+494\\s+5338/);
 });
 
 test("unapproved portfolio and blog content are not fabricated", async () => {
@@ -41,8 +41,8 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
   assert.match(portfolio, /پروژه‌ای برای نمایش عمومی تأیید و منتشر نشده/);
   assert.match(blog, /مقاله‌ای منتشر نشده است/);
   for (const page of [portfolio, blog]) {
-    assert.match(page, /href="\/services"/);
-    assert.match(page, /href="\/request-service"/);
+    assert.match(page, /href="\\/services"/);
+    assert.match(page, /href="\\/request-service"/);
     assert.match(page, /<Breadcrumbs/);
   }
 });
@@ -55,7 +55,7 @@ test("service request does not claim successful submission before API exists", a
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
   const header = await read("../src/components/site-header.tsx");
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
-  assert.match(header, /src="\/brand\/dama-gostar-emblem\.jpeg"/);
+  assert.match(header, /src="\\/brand\\/dama-gostar-emblem\\.jpeg"/);
   assert.match(header, /alt=""/);
 });
 test("all inner public pages use the shared accessible breadcrumb component", async () => {
@@ -70,6 +70,8 @@ test("all inner public pages use the shared accessible breadcrumb component", as
   ]);
   const breadcrumbs = await read("../src/components/breadcrumbs.tsx");
   for (const page of pages) assert.match(page, /<Breadcrumbs/);
-  assert.match(breadcrumbs, /aria-label="مسیر صفحه"/);
-  assert.match(breadcrumbs, /aria-current="page"/);
+  assert.match(breadcrumbs, /<nav className="breadcrumbs" aria-label="مسیر صفحه">/);
+  assert.match(breadcrumbs, /<ol>/);
+  assert.match(breadcrumbs, /aria-current={index === items.length - 1 \? "page" : undefined}/);
+  assert.match(breadcrumbs, /<Link href={item.href}>/);
 });
