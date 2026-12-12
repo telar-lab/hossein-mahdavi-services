@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 2.8.0  
+**Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
+**Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
 
@@ -25,6 +25,9 @@ The repository is the canonical source for approved requirements, decisions, des
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
 | 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
+| 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, tests/ in PR #45 | Draft/open; Web Quality #48969692169 and Documentation quality #48969692133 passed on exact head 6cfa402; lockfile and UX QA remain open |
 
 ## 3. Public wireframe register
 
@@ -64,16 +67,23 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+- PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
+- PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Exact-head Web Quality #48969692169 and Documentation quality #48969692133 passed on `6cfa402860c834713e59663a5939745a8552d406`.
+- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, and the approved emblem asset in the header.
+- A deterministic package-lock.json is not yet committed; the workflow still uses npm install rather than npm ci.
+- Browser, responsive, keyboard, screen-reader, rendered contrast, and manual UX QA remain unverified.
+- Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
+
+This register distinguishes branch implementation from merged main content and must be refreshed when PRs merge or new evidence is produced.
 
 ## 7. Rules
 
-- Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
+- Owner-confirmed brand-image usage/adaptation, phone, service areas, and business hours are recorded in the open content PRs; do not treat unmerged PR content as canonical main content or publish unapproved copy.
 
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
 - Record provenance, version, status, and unresolved decisions.
-- Do not turn logical database design into migrations until architecture, retention, and API decisions are sufficiently settled.
-- Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
+- Do not turn logical database design into migrations until the API, privacy, retention, security, and host-dependent decisions are sufficiently settled.
+- The approved frontend architecture is Next.js App Router + TypeScript; verify target-host capabilities before finalizing runtime/deployment topology.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
