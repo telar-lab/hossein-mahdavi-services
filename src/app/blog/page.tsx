@@ -31,7 +31,7 @@ export default function BlogPage() {
             <p className="eyebrow">راهنمایی تخصصی</p>
             <h2>برای بررسی نیاز خود درباره خدمات سرمایش و گرمایش با ما در ارتباط باشید.</h2>
           </div>
-          <Link className="button button-light" href="/request-service">ثبت درخواست خدمات</Link>
+          <Link className="button button-light" href="/contact">تماس با ما</Link>
         </div>
       </section>
     </>
