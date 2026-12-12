@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.10.0  
+**Version:** 2.11.0  
 **Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45; Phase 1 contract register on Draft PR #43  
 **Last reviewed:** 2026-12-12
 
@@ -27,7 +27,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
-| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; approved banner copied as exact blob; image-led home, mobile disclosure navigation, direct-contact CTAs, expanded footer, canonical metadata, sitemap/indexing gates, security headers, and regression tests added; exact-head CI pending; manual UX QA remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, package.json, package-lock.json, tests/ in PR #45 | Draft/open; approved banner copied byte-for-byte; licensed Vazirmatn variable font self-hosted; image-led home, mobile disclosure navigation, direct-contact CTAs, expanded footer, canonical-origin validation, approval-aware robots/sitemap gates, security headers, and regression tests added; Web Quality #48974367113 passed on exact snapshot 29b90d9; Documentation Quality #48974367121 pending; manual UX QA remains open |
 
 ## 3. Public wireframe register
 
@@ -69,8 +69,8 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 - PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
 - PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Historical exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`; these do not validate later commits.
-- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, approved emblem and banner assets, mobile disclosure navigation, and contact-first conversion paths. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
-- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Previous source snapshot `5ec239577204f1134312d5094fa266e890b25e8d` passed Web Quality #48972857791 and Documentation Quality #48972857810. Later UX, SEO, security-header, and asset changes require fresh exact-head checks. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
+- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, approved emblem and banner assets, self-hosted licensed Vazirmatn variable font, mobile disclosure navigation, and contact-first conversion paths. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Current source snapshot `29b90d9d0d417c5c94fd300f50d6b2f71b64e9a0` passed Web Quality #48974367113 (source tests, ESLint, TypeScript typecheck, and production build); Documentation Quality #48974367121 is pending. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
 - Breadcrumbs use semantic ordered-list navigation, the current page is marked with `aria-current="page"`, and keyboard focus is visible. The benchmark is a qualitative source review; browser screenshots, responsive layouts, keyboard, screen-reader, rendered contrast, image crop, and manual UX QA remain unverified.
 - Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
 
