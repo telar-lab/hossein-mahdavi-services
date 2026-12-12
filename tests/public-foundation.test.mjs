@@ -141,3 +141,14 @@ test("inactive request form is not used as a primary conversion action", async (
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
   assert.match(services, /href={site\.phoneHref}/);
 });
+
+test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
+  const helper = await read("../src/lib/site-origin.ts");
+  assert.match(helper, /origin\.protocol !== "https:"/);
+  assert.match(helper, /origin\.username/);
+  assert.match(helper, /origin\.password/);
+  const layout = await read("../src/app/layout.tsx");
+  const robots = await read("../src/app/robots.ts");
+  const sitemap = await read("../src/app/sitemap.ts");
+  for (const file of [layout, robots, sitemap]) assert.match(file, /getPublicSiteOrigin/);
+});
