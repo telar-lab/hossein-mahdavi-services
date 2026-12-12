@@ -92,3 +92,46 @@ test("responsive visual evidence is captured for key public pages", async ({ pag
     }
   }
 });
+
+
+test("production responses include the configured baseline security headers", async ({ request }) => {
+  for (const route of publicRoutes) {
+    const response = await request.get(route);
+    expect(response.ok(), `Route failed while checking headers: ${route}`).toBeTruthy();
+    const headers = response.headers();
+
+    expect(headers["x-content-type-options"], route).toBe("nosniff");
+    expect(headers["x-frame-options"], route).toBe("DENY");
+    expect(headers["referrer-policy"], route).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"], route).toBe("camera=(), microphone=(), geolocation=()");
+    expect(headers["cross-origin-opener-policy"], route).toBe("same-origin");
+    expect(headers["strict-transport-security"], route).toBe("max-age=31536000");
+  }
+});
+
+test("browser metadata uses the configured HTTPS canonical origin and keeps indexing disabled", async ({ page }) => {
+  const canonicalRoutes = ["/", "/about", "/services", "/services/cooling-systems", "/contact"];
+
+  for (const route of publicRoutes) {
+    await page.goto(route);
+    const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+    expect(robots, `Robots metadata on ${route}`).toContain("noindex");
+  }
+
+  for (const route of canonicalRoutes) {
+    await page.goto(route);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(canonical, `Canonical URL on ${route}`).toBeTruthy();
+    const parsed = new URL(canonical);
+    expect(parsed.origin).toBe("https://example.invalid");
+    expect(parsed.pathname).toBe(route);
+  }
+
+  const robotsResponse = await page.request.get("/robots.txt");
+  expect(robotsResponse.ok()).toBeTruthy();
+  expect(await robotsResponse.text()).toContain("Disallow: /");
+
+  const sitemapResponse = await page.request.get("/sitemap.xml");
+  expect(sitemapResponse.ok()).toBeTruthy();
+  expect(await sitemapResponse.text()).not.toContain("<loc>");
+});
