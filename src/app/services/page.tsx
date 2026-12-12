@@ -20,7 +20,6 @@ export default function ServicesPage() {
         description="حوزه فعالیت دما گستر تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی است."
       />
       <section className="empty-state" aria-labelledby="services-pending-title">
-        <span aria-hidden="true">⌁</span>
         <h2 id="services-pending-title">فهرست خدمات در حال تکمیل است</h2>
         <p>فهرست نهایی خدمات و توضیحات آن‌ها هنوز برای انتشار عمومی تأیید نشده است.</p>
         <p>برای بررسی نیاز خود و امکان ارائه خدمت، مستقیماً تماس بگیرید.</p>
