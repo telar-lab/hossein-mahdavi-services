@@ -7,14 +7,14 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero-media" aria-hidden="true">
+        <div className="hero-mark" aria-hidden="true">
           <Image
-            className="hero-image"
-            src="/brand/dama-gostar-banner.jpeg"
+            className="hero-mark-image"
+            src="/brand/dama-gostar-emblem.jpeg"
             alt=""
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 640px) 180px, 420px"
           />
         </div>
         <div className="container hero-content">
@@ -27,7 +27,7 @@ export default function HomePage() {
           </div>
           <p className="hero-note">پاسخ‌گویی: {site.hours}</p>
         </div>
-        <span className="hero-scroll-cue" aria-hidden="true">دما گستر</span>
+        
       </section>
 
       <section className="quick-facts" aria-label="اطلاعات تماس و فعالیت">
