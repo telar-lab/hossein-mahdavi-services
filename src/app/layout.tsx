@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   title: { default: site.name, template: "%s | " + site.name },
   description: site.description,
   applicationName: site.name,
-  robots: { index: false, follow: false },
+  robots: {
+    index: process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true",
+    follow: process.env.NODE_ENV === "production" && process.env.PUBLIC_INDEXING_ENABLED === "true",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
