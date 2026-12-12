@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.12.0  
+**Version:** 2.13.0  
 **Status:** Phase 1 frontend foundation implemented on Draft PR #45; deterministic npm lockfile committed and CI moved to npm ci; final UX, contract, and hosting gates remain open  
 **Last reviewed:** 2026-12-12  
 **Project:** Dama Gostar Service Platform  
@@ -111,7 +111,7 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The latest verified application source snapshot is `1d14db5f9fce61fbbbe98cfaff139c8c49d35e56` on PR #45.
+The default branch remains documentation-first; the application source is currently on Draft PR #45 and has not been merged. The latest verified PR #45 head is `ecc870abfed09f1b8356bf14b11a3e84753e86b7`.
 
 PR #45 source snapshot `1d14db5f9fce61fbbbe98cfaff139c8c49d35e56` passed exact-head Web Quality #48975308222, Documentation Quality #48975308252, and Browser Quality #48975308215. Web Quality covers npm ci, source tests, ESLint, TypeScript typecheck, and production build. Browser Quality covers Chromium route rendering, keyboard-operable mobile navigation, responsive overflow at 360/390/768/1024/1280/1440px, axe WCAG 2.2 A/AA/2.1/2.2 AA checks, and 18 screenshot captures (6 key routes × 3 viewports). The screenshot artifact was visually inspected; it exposed and led to correction of the text-heavy hero banner overlap. The homepage now uses the approved emblem as a subtle watermark and keeps the banner for social preview metadata. The increment also includes a self-hosted SIL OFL Vazirmatn variable font with license/author attribution, contact-first CTAs while the request form is inactive, expanded footer navigation, validated HTTPS canonical-origin handling, approval-aware canonical/robots/sitemap rules, baseline security response headers, and regression tests. The npm lockfile (lockfileVersion 3) is committed and CI installs with `npm ci --no-audit --no-fund`.
 
