@@ -18,7 +18,16 @@ export function SiteHeader() {
             <Link href={item.href} key={item.href}>{item.label}</Link>
           ))}
         </nav>
-        <Link className="button button-primary header-cta" href="/request-service">ثبت درخواست</Link>
+        <details className="mobile-menu">
+          <summary aria-label="باز کردن فهرست صفحات">فهرست</summary>
+          <nav className="mobile-menu-panel" aria-label="ناوبری موبایل">
+            {navigation.map((item) => (
+              <Link href={item.href} key={item.href}>{item.label}</Link>
+            ))}
+            <Link href="/request-service">اطلاعات ثبت درخواست</Link>
+          </nav>
+        </details>
+        <a className="button button-primary header-cta" href={site.phoneHref}>تماس تلفنی</a>
       </div>
     </header>
   );
