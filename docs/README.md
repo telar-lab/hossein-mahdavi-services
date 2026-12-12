@@ -39,4 +39,4 @@ The project was designed in conversation before this repository was created. Som
 - [Engineering Event Log](engineering/event-log.md) — append-only project events and merge/check evidence.
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
-Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). This project-local adoption is PARTIAL until the records are merged, independently audited and controls verified.
+Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
