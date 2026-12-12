@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/lib/services";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = { title: "خدمات" };
 export default function ServicesPage() {
   return (
     <div className="container page-wrap">
+      <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات" }]} />
       <PageIntro eyebrow="خدمات دما گستر" title="خدمات تخصصی سرمایش و گرمایش" description="حوزه‌های اصلی فعالیت دما گستر را مرور کنید. دامنه نهایی خدمت پس از بررسی مشخصات درخواست تأیید می‌شود." />
       <div className="card-grid">
         {services.map((service, index) => (
