@@ -205,3 +205,13 @@ An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Execution checkpoint — 2026-12-13
+
+- PR #48 remains Draft/open/unmerged. Current branch head: `8d2aadb34588f3adf789b6953241700791cda3f0`.
+- Header/footer implementation remains in code commits `51663b2` and `beb04fb`; test-maintenance commit `8d2aadb` updates two stale assertions in `tests/public-foundation.test.mjs`.
+- Exact-head Web #212, Docs #236 and Browser #126 failed before executable steps (`steps=null`, no logs); no tests ran and no PASS is claimed.
+- Vercel Preview is READY for prior docs head `2156930757c576cda5eafae026c405b466120e05`, deployment `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7`. The current head differs only by test assertions; the deployment is not a build of `8d2aadb`.
+- Fresh Preview for `8d2aadb` was rejected by HTTP 402 daily deployment quota (>100/day; retry after 24 hours). SSO remains enabled. READY means build/deployment completion, not visual acceptance.
+- Responsive visual, keyboard/screen-reader, 200% zoom/reflow, contrast, cross-browser and owner sign-off remain open. No merge, Production, DNS, domain, backend/API/database/admin-auth change was performed.

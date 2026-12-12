@@ -173,3 +173,15 @@ Existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with targ
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Document transfer checkpoint — 2026-12-13
+
+Synced current execution evidence to PR #48 and the two Dama Gostar Notion governance pages.
+
+- Current PR head: `8d2aadb34588f3adf789b6953241700791cda3f0`.
+- Test file: `tests/public-foundation.test.mjs`; corrected stale homepage-copy and mobile CTA selector assertions.
+- Exact-head CI #212/#236/#126 did not execute steps; no test result is claimed.
+- READY Preview `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is on prior head `2156930`, which has identical app runtime but predates the test-only change.
+- New Preview attempt for `8d2aadb` blocked by Vercel daily quota.
+- Human visual/accessibility review and owner sign-off remain open.

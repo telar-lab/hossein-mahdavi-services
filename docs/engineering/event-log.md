@@ -118,3 +118,13 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Event — 2026-12-13: test assertion alignment and exact-head verification
+
+- Inspected current `site-header.tsx`, `site-footer.tsx`, homepage and public foundation tests.
+- Found two stale source assertions: outdated homepage copy and retired `.header-cta` CSS selector. Updated them to the current approved copy and `.header-call` selector.
+- Commit: `8d2aadb34588f3adf789b6953241700791cda3f0`.
+- Exact-head Web #212 (`49028745196`), Docs #236 (`49028745232`), Browser #126 (`49028745258`) all failed before executable steps; no tests ran.
+- Preview `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is READY on prior head `2156930`; it includes the same application runtime code but not the test-only commit.
+- Fresh Preview for `8d2aadb` blocked by HTTP 402 daily quota. No visual acceptance or merge.

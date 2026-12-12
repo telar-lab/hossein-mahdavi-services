@@ -199,3 +199,13 @@ An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Project status refresh — 2026-12-13
+
+- Implementation: responsive shared header/footer and navigation accessibility refinements are committed; two stale public-foundation test assertions corrected in `8d2aadb`.
+- Preview: READY on SHA `2156930757c576cda5eafae026c405b466120e05` (same app runtime as current head; test-only commit not deployed). SSO protected.
+- CI: NOT VERIFIED. Exact-head Web #212, Docs #236, Browser #126 failed before executable steps; no tests ran.
+- Visual/accessibility QA: NOT COMPLETE; owner visual approval outstanding.
+- PR #48: Draft/open/unmerged.
+- Release boundary: no Production, DNS, domain, backend, API, database or admin-auth changes.

@@ -169,3 +169,11 @@ The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Acceptance gate refresh — 2026-12-13
+
+- Exact-head CI is NOT VERIFIED: Web #212, Docs #236 and Browser #126 failed before any executable step; job payloads show `steps=null` and `logs_url=null`. No PASS.
+- Preview deployment `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is READY for SHA `2156930757c576cda5eafae026c405b466120e05`; build readiness does not satisfy visual, functional or accessibility acceptance.
+- PR #48 remains Draft. Do not merge until exact-head CI executes successfully and all manual QA/owner acceptance gates are evidenced.
+- Fresh deployment of test-only head `8d2aadb34588f3adf789b6953241700791cda3f0` is blocked by Vercel HTTP 402 daily quota. No project/billing settings changed.

@@ -111,3 +111,10 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Dependency refresh — 2026-12-13
+
+- GitHub Actions runner allocation remains blocked on exact-head Web #212, Docs #236 and Browser #126. All three jobs failed before steps/logs were created. Root cause is unknown; do not classify this as an application test failure.
+- Vercel free daily deployment API quota (>100/day) rejected a fresh Preview for test-only commit `8d2aadb34588f3adf789b6953241700791cda3f0` with HTTP 402 and 86400-second retry guidance. Existing READY Preview for `2156930` remains available; this commit changes tests only.
+- Manual rendered visual/accessibility QA and owner approval remain outstanding.

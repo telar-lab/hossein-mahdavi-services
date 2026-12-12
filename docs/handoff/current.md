@@ -162,3 +162,13 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
 - Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
 - Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Current handoff — 2026-12-13
+
+1. PR #48 head is `8d2aadb34588f3adf789b6953241700791cda3f0`, Draft/open/unmerged.
+2. Open the READY Preview at https://hossein-mahdi-services-bvy0nzhn0-mohammad-goli-talari.vercel.app (SSO protected). It is deployed from `2156930757c576cda5eafae026c405b466120e05`; the later `8d2aadb` change is test-only and does not change the rendered app.
+3. Manual review remains required at 360/390/640/768/900/1024/1280/1440 widths, keyboard navigation, screen reader semantics, 200% zoom/reflow, contrast, Firefox/WebKit and owner visual sign-off.
+4. Exact-head Web #212 / Docs #236 / Browser #126 did not execute any steps. Runner allocation remains unresolved; no CI PASS.
+5. Vercel fresh deployment of `8d2aadb` is blocked by HTTP 402 daily quota; wait at least the stated 24-hour cooldown before retry.
+6. Keep PR Draft. No merge, Production, DNS, domain, backend/API/database/admin-auth changes.
