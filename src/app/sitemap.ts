@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/services";
+import { getPublicSiteOrigin } from "@/lib/site-origin";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = process.env.NEXT_PUBLIC_SITE_URL;
+  const origin = getPublicSiteOrigin();
   if (process.env.NODE_ENV !== "production" || process.env.PUBLIC_INDEXING_ENABLED !== "true" || !origin) {
     return [];
   }
