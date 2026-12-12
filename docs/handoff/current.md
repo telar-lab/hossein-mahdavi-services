@@ -5,7 +5,8 @@ Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
 Main SHA at current PR base: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe
 Current working branch: feat/44-phase1-application-foundation
-Current PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
+Latest code-bearing PR head with all application checks green: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e
+Current PR branch includes docs-only record commits through: c4746d92a7829f150599ee5e7db0aed2fc15d648
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
 Handoff date: 2026-12-12
 Prepared by: Engineering reviewer
@@ -33,7 +34,7 @@ Lifecycle: G4 Build is limited to the public frontend foundation on Draft PR #45
 
 ## Exact-head quality evidence — PR #45
 
-Current exact PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
+Last validated code-bearing PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
 
 | Check | Exact SHA | Result | Evidence |
 |---|---|---|---|
@@ -44,6 +45,10 @@ Current exact PR head: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
 Browser coverage: all public routes render without runtime errors; responsive overflow checked at 360/390/768/1024/1280/1440px; mobile navigation keyboard-operable; baseline HTTP security headers checked; canonical, robots, sitemap and unapproved service-detail 404 behavior checked. Chromium runs axe against WCAG 2.2 A/AA tags and fails on any tagged violation; zero violations were reported. Axe and screenshot capture run only once in Chromium, hence the four intentional skips under Firefox/WebKit.
 
 Screenshot artifact: dama-gostar-browser-evidence, artifact ID 16630760872, 18 images across six routes and mobile/tablet/desktop classes. Artifact expires 2026-12-26 17:52 UTC. Latest desktop/mobile screenshots were sampled manually; this is not final design sign-off or screen-reader QA.
+
+## Current PR branch validation boundary
+
+After the code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed all three workflows, documentation-only record commits were added through c4746d92a7829f150599ee5e7db0aed2fc15d648. New workflow attempts on c474 reported failure before job steps and returned no logs/steps from GitHub Actions (Web Quality #136, Browser Quality #50, Documentation Quality #160). Cause is unknown; do not interpret these as product-test failures, but also do not claim current-branch CI is green. The application source has not changed since the last green code-bearing SHA. Retry the exact current branch head when GitHub Actions can execute jobs and retain the new results.
 
 ## Current implementation truth
 
