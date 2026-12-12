@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 
-export const metadata: Metadata = { title: "نمونه‌کارها" };
+export const metadata: Metadata = { title: "نمونه‌کارها", robots: { index: false, follow: true }, alternates: { canonical: "/portfolio" } };
 
 export default function PortfolioPage() {
   return (
