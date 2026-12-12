@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 
-export const metadata: Metadata = { title: "ثبت درخواست خدمات" };
+export const metadata: Metadata = { title: "ثبت درخواست خدمات", robots: { index: false, follow: true }, alternates: { canonical: "/request-service" } };
 
 export default function RequestServicePage() {
   return <div className="container page-wrap">
