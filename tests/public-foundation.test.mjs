@@ -79,3 +79,56 @@ test("all inner public pages use the shared accessible breadcrumb component", as
   assert.match(breadcrumbs, /aria-current={index === items.length - 1 \? "page" : undefined}/);
   assert.match(breadcrumbs, /<Link href={item.href}>/);
 });
+
+test("homepage uses the approved banner and a real contact-first conversion path", async () => {
+  const home = await read("../src/app/page.tsx");
+  await access(new URL("../public/brand/dama-gostar-banner.jpeg", import.meta.url));
+  assert.match(home, /dama-gostar-banner\.jpeg/);
+  assert.match(home, /href={site\.phoneHref}/);
+  assert.match(home, /services\.map/);
+  assert.doesNotMatch(home, /services\.slice/);
+});
+
+test("mobile navigation is native, keyboard-operable disclosure and phone CTA is direct", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  assert.match(header, /<details className="mobile-menu">/);
+  assert.match(header, /<summary aria-label=/);
+  assert.match(header, /aria-label="ناوبری موبایل"/);
+  assert.match(header, /href={site\.phoneHref}/);
+});
+
+test("public indexing is gated and empty or inactive routes are not indexable", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  const robots = await read("../src/app/robots.ts");
+  const sitemap = await read("../src/app/sitemap.ts");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  assert.match(layout, /PUBLIC_INDEXING_ENABLED/);
+  assert.match(robots, /disallow: "\/"/);
+  assert.match(sitemap, /PUBLIC_INDEXING_ENABLED/);
+  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
+  for (const page of [portfolio, blog, request]) assert.match(page, /index: false/);
+});
+
+test("production browser security headers are configured", async () => {
+  const config = await read("../next.config.ts");
+  for (const header of [
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "Cross-Origin-Opener-Policy",
+    "Strict-Transport-Security",
+  ]) assert.ok(config.includes(header), `Missing security header: ${header}`);
+});
+
+test("public pages declare canonical metadata and the empty request route is noindex", async () => {
+  const about = await read("../src/app/about/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const detail = await read("../src/app/services/[slug]/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  for (const page of [about, services, contact, detail]) assert.match(page, /canonical/);
+  assert.match(request, /index: false/);
+});
