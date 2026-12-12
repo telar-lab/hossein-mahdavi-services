@@ -58,7 +58,8 @@ test("mobile navigation opens with keyboard and exposes its links", async ({ pag
   await expect(menu.getByRole("link", { name: "خدمات" })).toBeVisible();
 });
 
-test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }) => {
+test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "Axe accessibility scan runs once in Chromium.");
   for (const route of publicRoutes) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
@@ -69,7 +70,8 @@ test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }) => 
   }
 });
 
-test("responsive visual evidence is captured for key public pages", async ({ page }) => {
+test("responsive visual evidence is captured for key public pages", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "Reference screenshots are captured once in Chromium.");
   const pages = ["/", "/services", "/about", "/contact", "/portfolio", "/blog"];
   const viewports = [
     { name: "mobile-360", width: 360, height: 800 },
