@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.18.0  
-**Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45 with all three exact-head workflows green; Phase 1 contract register on Draft PR #43; Vercel Preview identity remains unverified  
+**Version:** 2.19.0  
+**Status:** Public/Admin UX baseline established; approved architecture and documentation CI merged; frontend foundation on Draft PR #45 with last code-bearing SHA green; docs-only current branch CI attempts have no executable steps/logs; Phase 1 contract register on Draft PR #43; Vercel Preview identity remains unverified  
 **Last reviewed:** 2026-12-12
 
 ## 1. Purpose and provenance
@@ -27,7 +27,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
 | 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
 | 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
-| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; current exact head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities) passed in Web Quality #129; Documentation Quality #153 passed; Browser Quality #43 passed (20 passed, 4 intentional skips), including all-WCAG-tag axe checks with zero violations and 18 screenshots (artifact #16630760872). About/service catalogue content is withheld pending client approval; service detail slugs return 404; manual screen-reader/contrast/design review remains open. Browser test tools remain unpinned (DEP-013). Vercel Preview identity is unresolved (DEP-014). |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; last validated code-bearing head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; docs-only record commits through c4746d92a7829f150599ee5e7db0aed2fc15d648; npm ci, 25 source tests, ESLint, TypeScript, Production Build and npm audit (0 vulnerabilities) passed in Web Quality #129; Documentation Quality #153 passed; Browser Quality #43 passed (20 passed, 4 intentional skips), including all-WCAG-tag axe checks with zero violations and 18 screenshots (artifact #16630760872). About/service catalogue content is withheld pending client approval; service detail slugs return 404; manual screen-reader/contrast/design review remains open. Browser test tools remain unpinned (DEP-013). Vercel Preview identity is unresolved (DEP-014). |
 
 ## 3. Public wireframe register
 
@@ -88,3 +88,8 @@ This register distinguishes branch implementation from merged main content and m
 - The approved frontend architecture is Next.js App Router + TypeScript; verify target-host capabilities before finalizing runtime/deployment topology.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+
+## Current branch validation note — 2026-12-12
+
+The latest application-code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153 and Browser Quality #43. Subsequent commits changed project documentation only. On docs-only head c4746d92a7829f150599ee5e7db0aed2fc15d648, GitHub Actions attempts #136/#50/#160 returned failure before any job steps and no logs were available; root cause remains unknown. Do not classify the new branch snapshot as green or attribute the failures to application code without logs. Re-run all applicable workflows on the current exact PR head before merge.
