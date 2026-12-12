@@ -1,9 +1,9 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
+**Version:** 1.3.2  
 **Source:** Initial business information supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08  
-**Status:** Received; pending client/owner verification and publication approval  
+**Status:** Operating interval, working-day rule, public use/adaptation of supplied brand images, and business phone number supplied by project owner by 2026-12-11; remaining publication claims stay subject to their own verification  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
 
 ## 1. Brand identity
@@ -13,8 +13,9 @@
 | Persian brand/display name | دما گستر | Received; exact spacing/spelling confirmation pending |
 | English/transliterated name | Not supplied | Do not invent |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
-| Logo | Client says an image was provided | Image bytes not attached to this project conversation/repository; visual inspection and rights confirmation pending |
-| Work/banner image | Client says a work/banner-style image was provided | Image bytes not attached to this project conversation/repository; visual inspection, context, crop, and rights confirmation pending |
+| Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
+| Work/banner image | Supplied promotional/banner image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
+| Public business phone | 09054945338 | Supplied directly by project owner on 2026-12-11; use as the primary contact number in Contact/General Settings; do not assume WhatsApp is enabled without confirmation |
 | Brand colors | Not supplied separately | Derive only after inspecting approved logo; do not infer final palette yet |
 
 The public-facing brand name is changing from the provisional project naming to «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
@@ -55,65 +56,53 @@ Rules:
 - Do not infer a radius, travel time, all-neighborhood coverage, or map boundary.
 - Do not create a map pin from a list of service cities.
 - Confirm whether each listed city is actively serviced and whether travel/dispatch limitations apply.
-- The list may appear as text only after explicit approval for public display.
+- The list may appear as text only after explicit approval for public display. Until then, omit it from public pages and do not describe these cities as confirmed service coverage.
 
 ## 4. Working hours supplied
 
-Raw value: «ساعت کاری از ۸ تا ۸»
+Source statement: «ساعت کاری از ۸ تا ۸».
 
-Provisional interpretation: 08:00–20:00 (Asia/Tehran).
+**Confirmed interval:** 08:00–20:00 (Asia/Tehran), confirmed by the project owner on 2026-12-10.
 
-Not yet approved for public display because the source does not specify:
-- Whether 8 means 08:00 to 20:00.
-- Which days of the week apply.
-- Whether hours are continuous or split.
-- Holiday/seasonal exceptions.
-- Whether these are office hours, phone-response hours, or field-service availability.
+**Confirmed operating-day rule:** All working days of the week, excluding holidays, as confirmed by the project owner on 2026-12-11.
+
+The working-day rule is complete: normal working days apply, with official holidays and announced closures excluded. No separate holiday calendar needs to be collected for this content baseline.
+
+The 08:00–20:00 interval is the published business-hours window. Do not infer emergency support or guaranteed response times.
 
 Do not display «اکنون باز است», 24-hour availability, emergency support, or guaranteed response time.
 
 ## 5. Missing information — do not invent
 
-- Verified public phone number.
-- Separate WhatsApp number or confirmation that WhatsApp is enabled on the phone number.
+- Separate WhatsApp number or confirmation that WhatsApp is enabled on the supplied phone number.
 - Monitored business email.
 - Exact public business address and permission to publish it.
 - Official social profile URLs.
-- Confirmed operating days and final hours.
 - Exact list/limits of nearby service areas.
 - Actual service catalogue and exact names/descriptions.
 - Equipment/brand names, licenses, certifications, warranties, and authorized-dealer status.
-- Logo and banner source files, file formats, resolution, crop preferences, usage rights, and alt-text context.
+- Logo/banner source files are present and approved for unrestricted public use and adaptation; retain canonical originals and create derivatives separately as needed.
 - Domain and hosting details.
 
 ## 6. Asset intake requirements
 
-When the logo and banner images are supplied to the project workspace:
-1. Inspect both images before use.
-2. Identify file format, dimensions, aspect ratio, transparency, resolution, and legibility at mobile/desktop sizes.
-3. Confirm that the client has rights to use them on the website.
-4. Logo: create suitable variants only from the actual source (full logo, symbol-only, light/dark if needed); do not redraw or alter brand identity without approval.
-5. Banner: identify whether it is a real project/work photograph or a designed promotional banner. Do not describe it as a completed client project unless verified.
-6. Generate optimized web derivatives while preserving the original source.
-7. Record meaningful Persian alt text based on what is visibly present; do not infer unseen details.
-8. Keep asset source and approval record in the project asset register.
+The two supplied image files are stored in PR #32 and have been visually inspected. The project owner approved their public website use on 2026-12-11. Keep original source files as canonical originals; cropping, retouching, recoloring, resizing, recomposition, and optimized/adapted derivatives are approved and must be stored separately with provenance. Preserve brand meaning and do not describe the banner as a completed client project unless verified. Record Persian alt text only from visible content.
 
-Until the files are actually present, the website design must use neutral layout placeholders in development only. Do not publish placeholder art or pretend a file is already stored.
+The two approved source files are present in PR #32. Use them or documented derivatives where appropriate; retain the originals. PR #32 remains open/unmerged.
 
 ## 7. Publication approval checklist
 
 - [ ] Exact Persian spelling and spacing of «دما گستر» confirmed.
 - [ ] Tagline and final punctuation approved.
 - [ ] Edited About copy approved.
-- [ ] All service areas confirmed for actual coverage and public display.
-- [ ] Opening time 08:00–20:00 confirmed or corrected.
-- [ ] Days of operation and exceptions confirmed.
-- [ ] Clarify whether hours represent phone response, office, or field service.
-- [ ] Phone number verified.
+- [ ] All service areas confirmed for actual coverage and public display; until then, omit the received list from public pages.
+- [x] Time interval 08:00–20:00 confirmed by project owner on 2026-12-10.
+- [x] Working-day rule confirmed: all working days of the week except holidays (2026-12-11).
+- [x] Primary business phone number supplied by project owner: 09054945338 (2026-12-11).
 - [ ] WhatsApp number and enablement verified.
 - [ ] Public address visibility explicitly approved or left hidden.
 - [ ] Email/social profiles verified or omitted.
-- [ ] Logo/banner files attached, inspected, and usage rights confirmed.
+- [x] Two supplied logo/banner images inspected; public-use permission confirmed by the project owner on 2026-12-11. Preserve canonical originals; adaptation and derivatives are approved.
 - [ ] Final public services and equipment/brand claims approved.
 
 ## 8. Source-of-truth rules
@@ -124,3 +113,7 @@ Until the files are actually present, the website design must use neutral layout
 - Contact page reads approved public settings only.
 - Public pages must omit missing/unverified values.
 - Client approval must be recorded before Production publication.
+
+## 9. Contact value supplied on 2026-12-11
+
+Primary business contact phone supplied by the project owner: **09054945338**. Use this number as the primary phone value in the Contact page and General Settings. Do not automatically create a WhatsApp deep link or claim WhatsApp availability until that channel is independently confirmed. Do not invent email, address, social links, or additional contact channels.
