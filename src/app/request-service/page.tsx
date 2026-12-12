@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 
 export const metadata: Metadata = { title: "ثبت درخواست خدمات" };
 
 export default function RequestServicePage() {
   return <div className="container page-wrap">
+    <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "ثبت درخواست خدمات" }]} />
     <PageIntro eyebrow="درخواست خدمات" title="ثبت درخواست خدمات" description="فرم نهایی پس از تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری اطلاعات و مسیر امن ارسال فعال خواهد شد." />
     <section className="notice-panel" role="status">
       <h2>فرم در مرحله آماده‌سازی است</h2>
