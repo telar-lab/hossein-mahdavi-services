@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/page-intro";
 
-export const metadata: Metadata = { title: "مقالات" };
+export const metadata: Metadata = { title: "مقالات", robots: { index: false, follow: true }, alternates: { canonical: "/blog" } };
 
 export default function BlogPage() {
   return (
