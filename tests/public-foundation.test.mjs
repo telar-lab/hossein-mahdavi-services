@@ -186,3 +186,10 @@ test("unapproved About and service catalog content is excluded from indexing and
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
+
+test("mobile header has compact 360px-safe layout rules", async () => {
+  const css = await read("../src/app/globals.css");
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /\.brand-copy small\{display:none\}/);
+  assert.match(css, /\.header-cta\{min-width:78px/);
+});
