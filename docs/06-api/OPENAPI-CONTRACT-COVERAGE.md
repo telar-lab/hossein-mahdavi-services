@@ -144,3 +144,23 @@ No CI result is claimed by this document. The repository's currently observed Gi
 - [ ] Database/API/security documents agree with the OpenAPI file.
 - [ ] Host/domain-dependent auth and upload behavior is evidenced.
 - [ ] Issue #42 remains open until all acceptance criteria and implementation prerequisites are met.
+
+
+## 10. Cross-document conflicts discovered during endpoint reconciliation
+
+The following conflicts must be resolved before a machine-readable schema can be called authoritative:
+
+| ID | Source A | Source B | Conflict | Required action |
+|---|---|---|---|---|
+| CON-01 | PRD §5: `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled` | Admin UX §7: `New`, `Reviewing`, `Contacted`, `Completed`, `Closed`; DB design: unconstrained `status` | Different lifecycle vocabularies and no agreed transition matrix | Project owner/client must approve one canonical machine vocabulary, Persian labels, transitions, terminal states and reopening rules. Do not select one by engineering preference. |
+| CON-02 | PRD §4: Service is required in submitted form | Database design: `service_id` nullable for generic requests; API contract: service may be omitted | Required vs optional service selection | Confirm whether generic requests are in scope. Until resolved, request schema and DB nullability cannot be frozen. |
+| CON-03 | Public UI routes: `/blog`, `/blog/[slug]` | API baseline: `/articles`, `/articles/{slug}` | UI/API naming differs | Treat as a presentation-to-resource mapping only if explicitly documented; choose canonical API resource naming and test route mapping. |
+| CON-04 | DB model: preferred contact uses `preferred_contact_at OR preferred_contact_period` | PRD: preferred contact time optional, exact type pending | Field meaning and type unresolved | Owner/client selects date/time, time window, or call preference; only then define schema and timezone rules. |
+| CON-05 | PRD and DB model: attachment relation supports optional customer images | Security spec: proposed JPEG/PNG/WebP, 5 MB each, max 3; API says direct multipart or temporary flow | Upload policy and transport are not frozen | Confirm limits against product need and host capacity; select multipart unless evidence requires temporary upload; define total request limit and private download semantics. |
+| CON-06 | Admin UX: internal operational notes described as a possible detail-page field | DB/API baseline: `admin_notes` exists but no append/edit/audit semantics are specified | Notes could be mutable private field or auditable event stream | Decide whether notes are in Phase 1; if included, define visibility, edit/delete policy, audit history and response field classification. |
+
+### Conflict resolution status
+
+- CON-01 through CON-06 are recorded as unresolved. No conflicting value is silently selected.
+- The API coverage table above remains a planning inventory, not a frozen contract.
+- The OpenAPI document must include only decisions that have an approved source and a stable implementation meaning. Pending alternatives must not be encoded as permissive unions merely to make validation pass.
