@@ -85,3 +85,16 @@ Score both directions from 1–5 after comparing actual desktop/mobile compositi
 9. Consistency across Home, Services, About, Contact, Portfolio and Insights.
 
 The score is a decision aid, not a substitute for owner judgement.
+
+## Recommended execution choice — hybrid A/B
+
+**Recommendation:** use Architectural Cinema as the public brand-entry direction, with the Editorial Engineering Journal as the reading and explanation system inside service details and Insights.
+
+This is the strongest fit for the owner's stated requirements:
+- The Home page needs an immediate, memorable visual impact; the approved navy/blue/orange identity and an editorial mechanical-room image can create that without inventing scale or project proof.
+- Visitors need to discover cooling, heating and building-systems paths quickly; large image-led feature bands make those paths visible.
+- SEO requires substantial, crawlable explanatory copy; the service and article templates should use the calmer editorial reading layout rather than cinematic full-bleed sections throughout.
+- The mobile Home can preserve the image-led identity while switching to a compact stacked composition and keeping the primary contact action visible.
+- Motion can be purposeful and lightweight: image reveal, section reveal, and accessible state transitions only.
+
+This is the delivery team's recommended design decision, not a claim of client approval. Unless the owner later rejects it, use this hybrid as the implementation baseline and keep the unused alternative documented for comparison. No service content, asset or business claim is thereby approved for publication.
