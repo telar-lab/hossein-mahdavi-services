@@ -170,3 +170,8 @@ MagicPath now contains two additional build-successful templates under working d
 These are information-architecture and visual prototypes only. The D1 service copy and service scope are provisional pending client confirmation. D2 portfolio cards are sample structures; journal content is placeholder and must be authored/reviewed before publication. Source audit found placeholder href="#" destinations that must be resolved. MagicPath preview access was blocked by API quota exhaustion, so rendered QA is still outstanding despite successful builds.
 
 Acceptance gates before implementation: open previews and inspect at mobile/tablet/desktop widths; resolve every link; verify empty/loading/error states for dynamic content; run keyboard, focus, zoom/reflow, screen-reader and contrast checks; confirm all real project assets and editorial copy; and reconcile the final service catalogue with the client. Do not merge or deploy prototypes.
+
+
+## Admin panel baseline — 2026-12-13
+
+The Phase 1 admin information architecture and interaction requirements are now specified in `docs/02-ux/ADMIN-PANEL-UX-SPECIFICATION.md`. This is a design/acceptance baseline only; no admin route or backend implementation is implied. Use it as the source of truth when the admin implementation phase begins.
