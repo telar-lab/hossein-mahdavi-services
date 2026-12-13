@@ -21,7 +21,7 @@ The page should feel rich because of its composition, imagery, typography and in
 - Phone number is visible as a secondary quick action only if it does not compete with the main CTA.
 
 ### Section 01 — Signature cover (approx. 620–700px)
-- Full-width navy stage with a large editorial mechanical-room / architectural systems image occupying roughly 58–64% of the visual field.
+- Full-width navy stage with a large editorial residential/building-services image showing a real air-conditioning or heating system (illustrative, not a Dama Gostar project) occupying roughly 58–64% of the visual field.
 - RTL copy field: category eyebrow, one concise H1, two-line supporting copy, primary call action and quiet service-discovery link.
 - The image crop must leave enough quiet area for the copy; use an overlay only as needed for contrast.
 - A small technical index label may identify the section, but no fake engineering data, measurements or project code.
@@ -171,3 +171,7 @@ Review a full-page desktop and mobile render, not only the hero. Confirm:
 - image performance and no layout shift.
 
 This document is a composition proposal ready for implementation planning; final copy/service publication approval and rendered visual QA remain separate gates.
+
+## Business-positioning correction — 2026-12-14
+
+Visuals and motion must represent residential/building services: air conditioners, heating packages, building plumbing and ordinary building mechanical systems. Do not use industrial plants, factory equipment, large industrial HVAC scenes or imagery that implies an industrial contractor. Any generated imagery is illustrative, never evidence of completed Dama Gostar work.
