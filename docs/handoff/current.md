@@ -61,3 +61,14 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## Execution refresh — 2026-12-13: API contract decomposition
+
+- Active contract PR: [#43](https://github.com/telar-lab/hossein-mahdavi-services/pull/43), branch `docs/42-phase1-contract-decision-register`, base `main`. Latest branch SHA after this documentation refresh is recorded by the PR metadata; PR remains Draft/open/unmerged.
+- Added `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md` (commit `cfa225326c6f19645065caaacd1167aa2745ad6a`) to decompose the existing API baseline into public, request-intake, auth, admin and content-management operations; reusable schema inventory; error mapping; technical defaults; owner/host blockers; and OpenAPI/contract-test exit criteria.
+- Cross-checked the matrix against `docs/05-database/DATABASE-DESIGN.md`, `docs/06-api/API-CONTRACT.md`, `docs/07-security/AUTHENTICATION-AND-SECURITY.md` and Issue #42. The matrix intentionally does not invent the preferred-contact representation, request-status lifecycle, tracking behavior, retention policy, final upload limits, recovery channel, or Sanctum origin topology.
+- Updated `docs/engineering/event-log.md` with the work and evidence boundary. No machine-readable OpenAPI file, application/API code, migrations, auth, private upload implementation, CI PASS, or test PASS is claimed.
+- GitHub Actions runner allocation/log visibility remains unresolved. The new documentation has not been validated by an executed CI job; mark exact-head docs validation NOT VERIFIED until a run exposes executed steps and a successful result.
+- Next safe work: reconcile endpoint inventory with the approved PRD/admin UX, add a machine-readable OpenAPI 3.1 document only for contract fields that are stable, and implement local/CI OpenAPI validation plus contract tests. Keep Issue #42 open until all acceptance criteria and owner/host gates are satisfied.
+- No merge, Production, DNS/domain, billing, backend, database, credential, or external-client action was performed.
