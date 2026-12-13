@@ -72,3 +72,11 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - GitHub Actions runner allocation/log visibility remains unresolved. The new documentation has not been validated by an executed CI job; mark exact-head docs validation NOT VERIFIED until a run exposes executed steps and a successful result.
 - Next safe work: reconcile endpoint inventory with the approved PRD/admin UX, add a machine-readable OpenAPI 3.1 document only for contract fields that are stable, and implement local/CI OpenAPI validation plus contract tests. Keep Issue #42 open until all acceptance criteria and owner/host gates are satisfied.
 - No merge, Production, DNS/domain, billing, backend, database, credential, or external-client action was performed.
+
+
+## Contract conflict audit — 2026-12-13
+
+- Updated `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md` to v1.2.1 and added six cross-document conflicts, backed by the PRD, database/API/security baselines and Admin Panel UX specification.
+- Added the same conflicts to `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`: (1) three competing request-status vocabularies, (2) required service in PRD versus nullable/generic request in DB/API, (3) `/blog` UI routes versus `/articles` API resources, (4) unresolved preferred-contact representation, (5) provisional upload limits and transport, and (6) undefined admin-note semantics.
+- These are now explicit blockers rather than hidden assumptions. No schema or endpoint behavior has been chosen on behalf of the owner/client. No machine-readable OpenAPI contract or backend implementation is claimed.
+- Documentation validation has not been executed in this session; exact-head CI remains NOT VERIFIED until workflow steps run successfully. PR #43 remains Draft/open/unmerged.
