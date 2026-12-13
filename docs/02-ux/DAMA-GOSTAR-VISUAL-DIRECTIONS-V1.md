@@ -12,7 +12,7 @@ This document defines two materially different page-composition systems. Both pr
 **Core idea:** the building and its mechanical systems become the visual stage; the brand appears as a confident technical guide.
 
 ### Home composition
-1. Full-bleed dark hero with a wide architectural/mechanical-room image, text anchored to the RTL-leading side and a strong single contact action.
+1. Full-bleed dark hero with a wide residential/building-services image, such as a real home cooling or heating installation (illustrative unless supplied as an approved company photo), text anchored to the RTL-leading side and a strong single contact action.
 2. A narrow, high-contrast need selector immediately below the hero; each choice has a short label, one-line explanation and a real destination.
 3. Three large editorial feature bands (cooling, heating, building systems) with alternating image/copy balance, not identical cards.
 4. A compact three-step “how to start” sequence, framed as an inquiry path rather than an unverified delivery promise.
@@ -98,3 +98,8 @@ This is the strongest fit for the owner's stated requirements:
 - Motion can be purposeful and lightweight: image reveal, section reveal, and accessible state transitions only.
 
 This is the delivery team's recommended design decision, not a claim of client approval. Unless the owner later rejects it, use this hybrid as the implementation baseline and keep the unused alternative documented for comparison. No service content, asset or business claim is thereby approved for publication.
+
+
+## Business-positioning correction — 2026-12-14
+
+Visuals and motion must represent residential/building services: air conditioners, heating packages, building plumbing and ordinary building mechanical systems. Do not use industrial plants, factory equipment, large industrial HVAC scenes or imagery that implies an industrial contractor. Any generated imagery is illustrative, never evidence of completed Dama Gostar work.
