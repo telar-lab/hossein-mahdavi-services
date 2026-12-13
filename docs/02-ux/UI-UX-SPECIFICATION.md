@@ -128,3 +128,18 @@ The initial Dama Gostar visual direction is now authored in Figma rather than be
 6. Run exact-head build, automated tests, responsive/RTL/accessibility QA and protected Preview visual review.
 
 This visual direction is an initial design proposal, not final client brand approval or production acceptance. The prior UI implementation remains unapproved for visual acceptance until reconciled with the Figma source.
+
+
+## Governance correction — 2026-12-13: exploratory design reset
+
+The Figma file linked above is retained as **exploratory material only**. It is not the approved visual source of truth, is not a complete page system, and must not be used as the basis for design-to-code implementation. The previous visual direction and its artboards are superseded as a delivery baseline by the owner's decision to restart the design process from research and UX architecture.
+
+Required sequence:
+1. Complete category-specific competitive UX research and evidence review (see `COMPETITIVE-UX-RESEARCH-BASELINE.md`; preliminary only).
+2. Define audience intents, user journeys, sitemap, page hierarchy, and content evidence requirements.
+3. Create and compare three materially distinct visual directions before selecting a design route.
+4. Establish and validate the design system only after a direction is selected.
+5. Design the complete responsive page inventory, interactions, and states.
+6. Prototype and run design/accessibility review before any design-to-code work.
+
+No existing Figma frame is considered approved. No application implementation should be changed to match the exploratory Figma file. Preserve current code and keep PR #48 Draft until a complete, reviewed design and implementation acceptance path exists.
