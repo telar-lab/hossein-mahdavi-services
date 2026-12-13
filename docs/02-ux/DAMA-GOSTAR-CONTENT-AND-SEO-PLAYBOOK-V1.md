@@ -408,3 +408,14 @@ Therefore:
 - The separate emblem image public/brand/dama-gostar-emblem.jpeg contains the symbol without the conflicting wordmark and may be used as a visual symbol, subject to the existing permission and suitable crop.
 - Preserve both canonical files unchanged. Any corrected banner must be a separate derivative with the approved name and truthful building-services language.
 - This visual audit does not revoke the owner's earlier public-use permission; it identifies a content/brand consistency issue that must be resolved before public display.
+
+
+### Implemented illustrative assets — 2026-12-14
+
+Four original, custom SVG illustrations were added under public/images/:
+- dg-home-systems.svg — residential building cutaway with cooling and heating equipment.
+- dg-cooling-home.svg — residential split air-conditioning scene.
+- dg-heating-home.svg — heating package/boiler and pipework scene.
+- dg-plumbing-building.svg — conceptual building plumbing layout.
+
+These are purpose-made explanatory illustrations, not photographs, not completed Dama Gostar jobs, and not proof of staff, installation quality or project history. The Home page now uses them with Persian alt text. The standalone emblem remains the header mark; the inconsistent banner is withheld pending correction.
