@@ -18,7 +18,7 @@ const areas = [
 
 export default function ServicesPage() {
   return (
-    <main className="container page-wrap services-page-v2">
+    <div className="container page-wrap services-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "حوزه فعالیت" }]} />
       <header className="services-cover">
         <div className="services-cover-copy">
@@ -56,6 +56,6 @@ export default function ServicesPage() {
         <span>برای مطرح‌کردن موضوع پروژه</span>
         <Link className="button button-primary" href="/contact">راه‌های ارتباطی</Link>
       </div>
-    </main>
+    </div>
   );
 }
