@@ -264,3 +264,7 @@ Inspected PR #48 head a83fe77c805fb5a84f13a69411116acec8c0f61f. GitHub Actions r
 ## CI retry follow-up — 2026-12-13
 
 Correction to the earlier retry note: the first retry request used an incorrectly spelled repository slug and returned 404; this was an invocation error, not evidence that GitHub Actions write access was unavailable. The three jobs were subsequently retried against the correct repository and GitHub accepted all three retry requests. New job IDs: Web Quality 151042418393, Browser Quality 151042424145, Documentation integrity 151042431813. All three retry jobs again concluded failure, with the Jobs API returning empty step arrays and no logs URL; log downloads returned BlobNotFound/404. This is consistent with a pre-step job failure but does not prove its cause. Root cause remains undiagnosed; no source changes were made to guess at a fix.
+
+## Admin panel UX baseline — 2026-12-13
+
+Created `docs/02-ux/ADMIN-PANEL-UX-SPECIFICATION.md` as the Phase 1 design/acceptance baseline. It covers the single-admin route map, shared shell, login, dashboard, request inbox/detail, proposed request status lifecycle, services/portfolio/articles management, general settings, responsive/accessibility behavior, and security constraints. Existing architecture/API/security documents were reconciled before writing. Inspected likely admin route entrypoints (`src/app/admin/**`) are currently absent; this is a specification, not implemented functionality. No backend, database, auth, or production changes.
