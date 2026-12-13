@@ -67,7 +67,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   assert.match(request, /هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود/);
 
   for (const selector of [
-    /\.services-v2-row/,
+    /\.dg-service-row/,
     /\.about-principles-v2/,
     /\.contact-direct-v2/,
     /\.portfolio-empty-v2/,
