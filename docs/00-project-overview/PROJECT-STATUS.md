@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.23.0  
+**Version:** 2.24.0  
 **Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux; current head 4c83375a); latest code-bearing SHA d1b8f1d has a READY Preview; current-head Actions are not verified; previous visual direction rejected and v2 art direction documented; implementation and owner visual QA remain open
 **Last reviewed:** 2026-12-13  
 **Project:** Dama Gostar Service Platform  
@@ -301,3 +301,12 @@ The first implementation increment has been committed to PR #48:
 - Combined Vercel status returned `failure` with a build-rate-limit/upgrade URL. No successful Preview for this new code head and no rendered screenshot evidence are available.
 - Therefore implementation is **source-complete for this increment only**, while functional/rendered visual QA is **BLOCKED / NOT VERIFIED**. Do not claim tests passed or visual acceptance.
 - PR #48 remains Draft/open/unmerged. No Production, DNS/domain, backend/API/database/auth or canonical artwork change.
+
+
+## Latest exact-head verification checkpoint — 2026-12-13
+
+- Branch head: `271c4613aebee286959fc3cc7a411d2df44db6d9`.
+- Latest change aligns the Services and Portfolio regression assertions with the v2 copy/layout; no application runtime behavior changed in this correction.
+- Exact-head Web Quality #190 (run `49146122643`), Browser Quality #276 (run `49146122946`) and Documentation Quality #311 (run `49146122654`) all failed before executable steps. Each job returned `steps=null` and `logs_url=null`; therefore none of the tests, build, documentation checks or browser checks can be claimed as executed.
+- Vercel combined status is `failure`; the previously observed build-rate-limit limitation remains unresolved. No Preview or rendered screenshot is available.
+- Source changes are present, but implementation is not build-verified or visually accepted. PR #48 remains Draft/open/unmerged.
