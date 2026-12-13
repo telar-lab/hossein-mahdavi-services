@@ -106,3 +106,8 @@ The following remain explicitly open until evidence is recorded:
 Phase 1 UI/UX is accepted only when all applicable page-level requirements, responsive and accessibility checks, interaction states, content-integrity controls, and visual-review gates have evidence tied to the exact candidate SHA, with unresolved limitations explicitly approved or closed.
 
 This document does not authorize Production deployment, domain/DNS changes, backend activation, purchases, or public publication of unapproved content.
+
+
+## Brand palette decision — 2026-12-13
+
+Owner decision: derive the digital interface identity from the canonical supplied logo and banner, not the exploratory green/sage/ivory/copper direction. The current semantic tokens and contrast usage rules are defined in `BRAND-COLOR-IMPLEMENTATION.md`. This applies to every public route and the admin interface. The supplied original artwork remains unchanged and is retained as canonical source material. Rendered contrast, screen-reader, zoom/reflow, and full visual review remain open; the palette decision itself is no longer provisional.

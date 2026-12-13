@@ -185,3 +185,17 @@ Status changes must be explicit, validated server-side, timestamped, and recorde
 ## 13. Out-of-scope guardrails
 
 Do not add multi-user roles, customer accounts, technician scheduling, dispatch, appointment booking, work orders, finance, inventory, ecommerce, payments, automated SMS, WhatsApp/call ingestion, or AI automation to this Phase 1 admin panel.
+
+
+## Brand palette supersession — 2026-12-13
+
+The exploratory green/sage/ivory/copper admin palette previously described in this document is superseded and is not approved for implementation. Both public and admin experiences must use the canonical Dama Gostar identity defined in `docs/02-ux/BRAND-COLOR-IMPLEMENTATION.md`:
+
+- Navy `#101923` for strong structural surfaces.
+- Technical blue `#1768a8` for primary actions and navigation emphasis.
+- Artwork orange `#f39a4a` for restrained accents only; do not use as small text or white-text button background.
+- Accessible deep orange `#b85b16` for focus indicators and orange text on light surfaces.
+- Silver `#aab9c5` for neutral borders and structural details.
+- White / soft neutral `#ffffff` / `#f5f7f9` for readable working surfaces.
+
+Admin density and workflow requirements remain unchanged. Apply semantic tokens, verify actual component-state contrast, and retain WCAG 2.2 AA as the acceptance target. No admin implementation is authorized until the authentication/session/CSRF/origin and API/database contracts in Issue #42 are approved and available on the integration base.

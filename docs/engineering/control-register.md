@@ -192,3 +192,11 @@ The owner-approved premium UI/UX acceptance standard is recorded in `docs/02-ux/
 - Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
 - Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
 - No conclusion about root cause of GitHub runner failures.
+
+## Execution evidence refresh — 2026-12-13
+
+- UX-04 is updated: semantic brand palette is now owner-decided from the supplied canonical logo/banner and implemented on PR #48 head `a869dcd5d43f0f2cbadf361c9a6d3c55184a3f0c`; rendered contrast and full visual verification remain pending. This supersedes older green/sage/copper palette references in admin specifications.
+- PR #48 remains OPEN / DRAFT, based on `feat/44-phase1-application-foundation`; no merge is authorized or performed.
+- Vercel deployment status for the current SHA is success/READY, but no Preview screenshot or reviewer-access acceptance has been established from this status alone.
+- No GitHub Actions runs were returned for the exact current push SHA; required exact-head CI remains NOT VERIFIED. Do not treat absence of a run as PASS.
+- Admin UX specification remains design-only. Backend/auth/persistence implementation remains blocked by Issue #42 and integration-base dependency. No admin route or secure session implementation is claimed.
