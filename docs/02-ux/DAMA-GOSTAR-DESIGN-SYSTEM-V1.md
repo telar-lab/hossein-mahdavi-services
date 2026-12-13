@@ -2,7 +2,7 @@
 
 **Project:** HM-SERVICE-001 / Dama Gostar  
 **Version:** 1.0.0  
-**Status:** Initial visual direction and editable Figma artifacts created; design review and implementation mapping remain in progress.  
+**Status:** Superseded as the active visual direction by the owner rejection on 2026-12-13; retained as historical record only.  
 **Figma:** https://www.figma.com/design/zc1TzjZKnBzGMrOrW23paZ  
 **Last saved Figma version:** `2432192018387355329` (the live canvas also contains subsequent Services and Request desktop artboards)  
 **Design session:** `95fd8ed9-f8cf-49be-8101-4744b8438ffc`
@@ -161,3 +161,8 @@ See `COMPETITIVE-UX-RESEARCH-BASELINE.md` and the reset decision in `UI-UX-SPECI
 ## Binding owner decision — canonical brand palette (2026-12-13)
 
 Any earlier forest/teal/green/sage/ivory/copper palette or exploratory visual direction described above is superseded and must not be used for implementation. The owner selected the colors of the supplied canonical Dama Gostar logo and banner as the only approved brand source for both public and admin interfaces. The current implementation tokens and usage constraints are defined in `BRAND-COLOR-IMPLEMENTATION.md`: navy `#101923`, technical blue `#1768a8`, artwork orange `#f39a4a` (restrained accents only), accessible deep orange `#b85b16` (focus and text on light surfaces), silver `#aab9c5`, and neutral white/soft surfaces. Canonical source files remain unchanged. The palette decision is approved; rendered contrast and complete visual/accessibility verification remain open and must not be inferred from token values alone.
+
+
+## Supersession notice — 2026-12-13
+
+The owner rejected the overall visual outcome as insufficiently distinctive. This v1 concept palette and its original composition are not an active implementation target. In particular, do not implement or revive the Forest/Teal/Mint/Ivory/Copper palette from this document. The active proposed direction is [Art Direction & Visual Composition v2](DAMA-GOSTAR-ART-DIRECTION-V2.md), using the canonical navy/technical-blue/orange/silver brand system documented in `BRAND-COLOR-IMPLEMENTATION.md`. The original Figma artifacts remain historical/exploratory; no Figma edit or owner visual approval is claimed.
