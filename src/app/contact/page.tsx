@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="container page-wrap contact-page-v2">
+    <div className="container page-wrap contact-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "تماس با ما" }]} />
       <header className="contact-cover-v2">
         <div>
@@ -51,6 +51,6 @@ export default function ContactPage() {
         <p>ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.</p>
         <Link className="button button-secondary" href="/request-service">وضعیت درخواست آنلاین</Link>
       </section>
-    </main>
+    </div>
   );
 }
