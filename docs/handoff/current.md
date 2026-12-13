@@ -200,3 +200,10 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Figma MCP Starter quota is currently exhausted; further Figma work is blocked until the tool quota resets or access changes. Do not create mock completion claims.
 - The owner should only be interrupted for material creative direction selection after the three concepts exist, client-only facts/assets/approvals, or actions requiring explicit authorization.
 - Application code remains untouched by this design reset. Existing CI runner-allocation and Preview quota blockers remain as last verified; recheck before relying on old deployment/CI status.
+
+
+## Handoff addition — UX architecture baseline
+
+- Proposed audience journeys, public sitemap, request form UX, admin journeys, responsive/accessibility matrix and content evidence matrix are recorded in `docs/02-ux/UX-ARCHITECTURE-AND-JOURNEYS.md`.
+- Next unblocked step: direct desktop/mobile teardown of the selected HVAC reference sites and regional service-provider sites; convert findings into a comparative evidence matrix, then draft three materially different visual directions.
+- Do not implement from the prior Figma frames. Figma MCP quota remains an active constraint; recheck availability before any Figma edit.
