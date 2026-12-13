@@ -230,3 +230,16 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Next: comparative scoring against the agreed premium UX criteria; verify concept behavior at mobile/tablet/desktop widths, keyboard and screen-reader semantics, contrast and content integrity; reconcile with client-owned logo/colors/photos and confirmed contact details. Only then choose a direction and create the complete page system.
 - MagicPath quota snapshot after creation/build: 49 of 50 weekly API calls remaining at the time checked; reset timestamp reported as 2026-12-20T09:12:01.657Z. Quota may change with further calls.
 - PR #48 remains Draft/open/unmerged. Do not copy concept code into the application or deploy without the design and implementation acceptance gates.
+
+
+## Handoff update — comparative concept review and Direction D — 2026-12-13
+
+- Reopened and checked original concepts A/B/C at source and preview level.
+- A has dead `#work` and `#journal` anchors; B has a dead `#work` anchor. All A/B/C contain fabricated `tel:01100000000` and no request form.
+- Built **Direction D — Human Engineering Hybrid** in the existing MagicPath project: component `482813757270147072`, revision `482813757270147073`, generated name `finely-earth-6342`. Build completed; rendered preview opened and visually inspected.
+- D synthesizes B's approachable language, C's service/process information architecture and A's restrained warm/green editorial palette.
+- D source checks: every in-page anchor has a target; no placeholder phone number; request form includes required name/phone/service/city/area and optional description; submission explicitly discloses that data is not sent/stored; semantic labels, skip link, visible focus styles and accessible mobile-menu state are present.
+- D includes mobile/tablet CSS breakpoints, but no real browser viewport capture has been performed. Keyboard, screen-reader, zoom/reflow, contrast and automated accessibility checks remain open.
+- **Recommended working direction: D**, subject to QA and client brand/content validation. This is not client approval.
+- D form is prototype-only; no backend, persistence, uploads, SMS, live booking or admin workflow is connected.
+- No application repository source code, Vercel, Production, DNS, domain, backend or database changed. PR #48 remains Draft/open/unmerged.
