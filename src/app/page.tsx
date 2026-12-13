@@ -36,14 +36,13 @@ export default function HomePage() {
               <span>تأسیسات ساختمان</span>
             </div>
           </div>
-          <div className="dg-cover-art" aria-label="نشان تجاری دما گستر">
-            <div className="dg-art-orbit dg-art-orbit-one" />
-            <div className="dg-art-orbit dg-art-orbit-two" />
+          <div className="dg-cover-art">
+            <div className="dg-art-orbit dg-art-orbit-one" aria-hidden="true" />
+            <div className="dg-art-orbit dg-art-orbit-two" aria-hidden="true" />
             <div className="dg-art-image">
-              <Image src="/brand/dama-gostar-emblem.jpeg" alt="نشان دما گستر" fill priority sizes="(max-width: 760px) 76vw, 38vw" />
+              <Image src="/images/dg-home-systems.svg" alt="تصویر مفهومی از یک ساختمان مسکونی و تجهیزات سرمایش و گرمایش آن" fill priority sizes="(max-width: 760px) 92vw, 44vw" />
             </div>
-            <div className="dg-art-caption"><span>دما گستر</span><small>مهندسی دمای مطلوب، آسایش پایدار</small></div>
-            <span className="dg-art-index">DG / BUILDING SERVICES</span>
+            <span className="dg-art-index">BUILDING COMFORT / 01</span>
           </div>
         </div>
         <div className="dg-cover-bottom"><span>راهکارهای سرمایش و گرمایش ساختمان</span><span>۰۸:۰۰ — ۲۰:۰۰</span></div>
@@ -73,7 +72,9 @@ export default function HomePage() {
 
       <ScrollReveal>
         <section className="dg-feature dg-feature-cooling" aria-labelledby="cooling-title">
-          <div className="dg-feature-visual dg-visual-cooling" role="img" aria-label="تصویر مفهومی از فضای مسکونی مجهز به سیستم سرمایش" />
+          <div className="dg-feature-visual dg-visual-cooling">
+            <Image src="/images/dg-cooling-home.svg" alt="تصویر مفهومی از کولر گازی دیواری در فضای مسکونی" fill sizes="(max-width: 700px) 100vw, 54vw" />
+          </div>
           <div className="dg-feature-copy">
             <p className="dg-feature-index">01 / COOLING</p>
             <p className="eyebrow">سرمایش ساختمان</p>
@@ -87,7 +88,9 @@ export default function HomePage() {
 
       <ScrollReveal>
         <section className="dg-feature dg-feature-heating" aria-labelledby="heating-title">
-          <div className="dg-feature-visual dg-visual-heating" role="img" aria-label="تصویر مفهومی از تجهیزات گرمایشی ساختمان" />
+          <div className="dg-feature-visual dg-visual-heating">
+            <Image src="/images/dg-heating-home.svg" alt="تصویر مفهومی از پکیج گرمایشی و لوله‌کشی مرتبط در ساختمان" fill sizes="(max-width: 700px) 100vw, 54vw" />
+          </div>
           <div className="dg-feature-copy">
             <p className="dg-feature-index">02 / HEATING</p>
             <p className="eyebrow">گرمایش ساختمان</p>
@@ -102,9 +105,9 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="dg-building-section" aria-labelledby="building-title">
           <div className="container dg-building-grid">
-            <div className="dg-building-visual" aria-hidden="true">
-              <div className="dg-building-plan"><span /><span /><span /><span /><b>HOME / SYSTEMS</b></div>
-              <div className="dg-building-label">تأسیسات داخلی ساختمان</div>
+            <div className="dg-building-visual">
+              <Image src="/images/dg-plumbing-building.svg" alt="تصویر مفهومی از مسیرهای لوله‌کشی و تأسیسات داخل ساختمان" fill sizes="(max-width: 700px) 100vw, 50vw" />
+              <div className="dg-building-label">لوله‌کشی و تأسیسات ساختمان</div>
             </div>
             <div className="dg-building-copy">
               <p className="eyebrow">تأسیسات و لوله‌کشی ساختمان <span>/ 03</span></p>
