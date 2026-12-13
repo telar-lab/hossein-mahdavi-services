@@ -1,104 +1,152 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
-const activityAreas = [
-  { number: "01", tone: "blue", title: "تأسیسات مکانیکی ساختمان", description: "چارچوب اصلی فعالیت مجموعه؛ موضوع درخواست پس از گفت‌وگو و بررسی نیاز مشخص می‌شود." },
-  { number: "02", tone: "blue", title: "سیستم‌های سرمایشی", description: "نیازهای مرتبط با سرمایش ساختمان در این حوزه بررسی و درباره امکان ارائه خدمت هماهنگی می‌شود." },
-  { number: "03", tone: "orange", title: "سیستم‌های گرمایشی", description: "موضوعات مرتبط با گرمایش ساختمان نیز در چارچوب فعالیت مجموعه قرار می‌گیرد." },
+const needs = [
+  { number: "01", title: "کولر گازی و سرمایش", text: "نصب، سرویس یا بررسی عملکرد سیستم سرمایش ساختمان.", href: "/services/cooling", tone: "cool" },
+  { number: "02", title: "پکیج و گرمایش", text: "رسیدگی به تجهیزات و نیازهای گرمایشی ساختمان.", href: "/services/heating", tone: "warm" },
+  { number: "03", title: "لوله‌کشی و تأسیسات", text: "موضوعات مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان.", href: "/services/building-installations", tone: "systems" },
+  { number: "04", title: "سرویس و تعمیرات", text: "بررسی مشکل دستگاه و هماهنگی برای سرویس یا تعمیر.", href: "/services/maintenance-repair", tone: "service" },
+];
+
+const steps = [
+  { number: "01", title: "نیازتان را توضیح دهید", text: "نوع دستگاه، شرایط ساختمان و مسئله‌ای را که با آن روبه‌رو هستید بیان کنید." },
+  { number: "02", title: "اطلاعات اولیه بررسی می‌شود", text: "برای شناخت بهتر موضوع، جزئیات لازم درباره دستگاه یا محل مشخص می‌شود." },
+  { number: "03", title: "درباره ادامه کار هماهنگ می‌کنیم", text: "در صورت قرارگرفتن درخواست در محدوده خدمات، گام بعدی با شما هماهنگ خواهد شد." },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero hero-v2" aria-labelledby="home-hero-title">
-        <div className="container hero-v2-grid">
-          <div className="hero-v2-copy">
-            <p className="hero-v2-kicker">
-              <span className="hero-v2-kicker-index">DG / 01</span>
-              <span>دما گستر · تأسیسات مکانیکی ساختمان</span>
-            </p>
-            <h1 id="home-hero-title">آسایش پایدار، از دلِ نگاه مهندسی به ساختمان</h1>
-            <p className="hero-v2-description">{site.description}</p>
-            <div className="hero-v2-actions">
-              <a className="button button-primary" href={site.phoneHref}>گفت‌وگو با دما گستر</a>
-              <Link className="hero-v2-secondary" href="/services">شناخت حوزه‌های فعالیت <span aria-hidden="true">←</span></Link>
+      <section className="dg-cover" aria-labelledby="home-hero-title">
+        <div className="dg-cover-glow" aria-hidden="true" />
+        <div className="container dg-cover-grid">
+          <div className="dg-cover-copy">
+            <p className="dg-kicker"><span /> خدمات تأسیسات ساختمانی</p>
+            <h1 id="home-hero-title">آسایش خانه، از عملکرد درست سیستم‌های آن آغاز می‌شود.</h1>
+            <p className="dg-cover-description">{site.description}</p>
+            <div className="dg-cover-actions">
+              <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a>
+              <a className="dg-text-link" href="#choose-need">پیدا کردن خدمت موردنیاز</a>
             </div>
-            <div className="hero-v2-domain-line" aria-label="حوزه‌های اصلی">
-              <span>تأسیسات مکانیکی</span>
-              <span>سرمایش</span>
-              <span>گرمایش</span>
+            <div className="dg-cover-proof">
+              <span>سرمایش و تهویه</span><i />
+              <span>گرمایش و پکیج</span><i />
+              <span>تأسیسات ساختمان</span>
             </div>
           </div>
-
-          <div className="hero-v2-stage" aria-hidden="true">
-            <div className="hero-v2-stage-meta">
-              <span>BUILDING SYSTEMS</span>
-              <span>01 — 03</span>
+          <div className="dg-cover-art" aria-label="نشان تجاری دما گستر">
+            <div className="dg-art-orbit dg-art-orbit-one" />
+            <div className="dg-art-orbit dg-art-orbit-two" />
+            <div className="dg-art-image">
+              <Image src="/brand/dama-gostar-emblem.jpeg" alt="نشان دما گستر" fill priority sizes="(max-width: 760px) 76vw, 38vw" />
             </div>
-            <div className="hero-v2-stage-frame">
-              <div className="hero-v2-emblem-plate">
-                <Image
-                  className="hero-v2-emblem"
-                  src="/brand/dama-gostar-emblem.jpeg"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 76vw, (max-width: 900px) 68vw, 38vw"
-                />
-              </div>
-              <span className="hero-v2-stage-axis" />
-              <span className="hero-v2-stage-vertical">PRECISION · COMFORT · SYSTEMS</span>
-              <span className="hero-v2-stage-code">DG—01</span>
-            </div>
-            <div className="hero-v2-temperature">
-              <span className="hero-v2-temperature-blue"><i /> سرمایش</span>
-              <span className="hero-v2-temperature-orange"><i /> گرمایش</span>
-            </div>
+            <div className="dg-art-caption"><span>دما گستر</span><small>مهندسی دمای مطلوب، آسایش پایدار</small></div>
+            <span className="dg-art-index">DG / BUILDING SERVICES</span>
           </div>
         </div>
-        <div className="container hero-v2-baseline">
-          <span>مهندسی دمای مطلوب، آسایش پایدار</span>
-          <span>ساری · ایران</span>
-        </div>
+        <div className="dg-cover-bottom"><span>راهکارهای سرمایش و گرمایش ساختمان</span><span>۰۸:۰۰ — ۲۰:۰۰</span></div>
       </section>
 
-      <section className="section container home-activity" aria-labelledby="activity-heading">
-        <div className="home-activity-intro">
-          <p className="eyebrow">حوزه‌های فعالیت <span className="home-section-index">/ 02</span></p>
-          <h2 id="activity-heading">سه محور، یک نگاه یکپارچه به آسایش ساختمان</h2>
-          <p>فعالیت دما گستر در سه محور کلی معرفی می‌شود. شرح خدمات جزئی پس از نهایی‌شدن اطلاعات و تأیید مجموعه منتشر خواهد شد.</p>
-          <Link className="text-link" href="/services">مرور حوزه‌های فعالیت</Link>
-        </div>
-        <div className="activity-editorial-list">
-          {activityAreas.map((area) => (
-            <article className={`activity-editorial-row activity-editorial-row-${area.tone}`} key={area.number}>
-              <span className="activity-editorial-number">{area.number}</span>
-              <div className="activity-editorial-copy">
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-              </div>
-              <span className="activity-editorial-mark" aria-hidden="true">↙</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section-muted home-contact-section">
-        <div className="container">
-          <div className="contact-feature home-contact-feature">
-            <div>
-              <p className="eyebrow">شروع ارتباط <span className="home-section-index">/ 03</span></p>
-              <h2>هر ساختمان، نیاز مشخصی دارد. گفت‌وگو را از همان نیاز آغاز کنیم.</h2>
-              <p>برای شرح موضوع و بررسی امکان ارائه خدمت، از مسیر ارتباطی تأییدشده استفاده کنید.</p>
+      <ScrollReveal>
+        <section className="dg-need-section" id="choose-need" aria-labelledby="need-title">
+          <div className="container">
+            <div className="dg-section-heading">
+              <div><p className="eyebrow">از نیاز شما شروع می‌کنیم <span>/ 01</span></p><h2 id="need-title">برای چه موضوعی دنبال راهکار هستید؟</h2></div>
+              <p>مسیر مناسب را انتخاب کنید تا اطلاعات مرتبط با همان نیاز را ببینید. اگر مطمئن نیستید، می‌توانید مستقیم تماس بگیرید.</p>
             </div>
-            <div className="contact-feature-actions">
-              <Link className="button button-light" href="/contact">راه‌های ارتباطی</Link>
-              <span className="home-contact-note">دما گستر · تأسیسات مکانیکی ساختمان</span>
+            <div className="dg-need-grid">
+              {needs.map((item) => (
+                <Link className={`dg-need-card dg-need-${item.tone}`} href={item.href} key={item.number}>
+                  <span className="dg-need-number">{item.number}</span>
+                  <span className="dg-need-icon" aria-hidden="true">{item.tone === "cool" ? "❄" : item.tone === "warm" ? "◉" : item.tone === "systems" ? "⌁" : "↻"}</span>
+                  <strong>{item.title}</strong>
+                  <span className="dg-need-description">{item.text}</span>
+                  <span className="dg-need-arrow" aria-hidden="true">←</span>
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-feature dg-feature-cooling" aria-labelledby="cooling-title">
+          <div className="dg-feature-visual dg-visual-cooling" role="img" aria-label="تصویر مفهومی از فضای مسکونی مجهز به سیستم سرمایش" />
+          <div className="dg-feature-copy">
+            <p className="dg-feature-index">01 / COOLING</p>
+            <p className="eyebrow">سرمایش ساختمان</p>
+            <h2 id="cooling-title">هوای مطبوع، با شناخت درست از فضا شروع می‌شود.</h2>
+            <p>برای نصب یا رسیدگی به کولر گازی، فقط نام دستگاه مهم نیست. نوع فضا، شرایط نصب و وضعیت عملکرد تجهیزات هم در شناخت نیاز نقش دارند.</p>
+            <ul><li>نصب و راه‌اندازی کولر گازی</li><li>سرویس و بررسی عملکرد دستگاه</li><li>عیب‌یابی و تعمیرات مرتبط</li></ul>
+            <Link className="button button-primary" href="/services/cooling">اطلاعات خدمات سرمایش <span aria-hidden="true">←</span></Link>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-feature dg-feature-heating" aria-labelledby="heating-title">
+          <div className="dg-feature-visual dg-visual-heating" role="img" aria-label="تصویر مفهومی از تجهیزات گرمایشی ساختمان" />
+          <div className="dg-feature-copy">
+            <p className="dg-feature-index">02 / HEATING</p>
+            <p className="eyebrow">گرمایش ساختمان</p>
+            <h2 id="heating-title">گرمایش مناسب، باید با شرایط ساختمان هماهنگ باشد.</h2>
+            <p>پکیج و تجهیزات گرمایشی برای عملکرد مناسب به نصب اصولی، نگهداری و رسیدگی متناسب با وضعیت دستگاه نیاز دارند.</p>
+            <ul><li>نصب و راه‌اندازی پکیج</li><li>سرویس و نگهداری تجهیزات</li><li>بررسی ایرادها و تعمیرات مرتبط</li></ul>
+            <Link className="button button-primary" href="/services/heating">اطلاعات خدمات گرمایش <span aria-hidden="true">←</span></Link>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-building-section" aria-labelledby="building-title">
+          <div className="container dg-building-grid">
+            <div className="dg-building-visual" aria-hidden="true">
+              <div className="dg-building-plan"><span /><span /><span /><span /><b>HOME / SYSTEMS</b></div>
+              <div className="dg-building-label">تأسیسات داخلی ساختمان</div>
+            </div>
+            <div className="dg-building-copy">
+              <p className="eyebrow">تأسیسات و لوله‌کشی ساختمان <span>/ 03</span></p>
+              <h2 id="building-title">جزئیات فنی ساختمان، در آسایش روزمره آن نقش دارند.</h2>
+              <p>لوله‌کشی و تأسیسات ساختمانی باید با شرایط بنا و نیاز استفاده‌کنندگان هماهنگ باشند. شرح دقیق موضوع کمک می‌کند دامنه کار و امکان ارائه خدمت مشخص شود.</p>
+              <Link className="dg-text-link" href="/services/building-installations">آشنایی با خدمات تأسیسات <span aria-hidden="true">←</span></Link>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-process-section" aria-labelledby="process-title">
+          <div className="container">
+            <div className="dg-section-heading">
+              <div><p className="eyebrow">مسیر شروع همکاری <span>/ 04</span></p><h2 id="process-title">شروع کار، با یک گفت‌وگوی روشن</h2></div>
+              <p>سه گام ساده برای اینکه موضوع شما بهتر شناخته شود و درباره ادامه کار تصمیم بگیریم.</p>
+            </div>
+            <div className="dg-process-grid">
+              {steps.map((step) => <article className="dg-process-step" key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-prepare-section">
+          <div className="container dg-prepare-grid">
+            <div><p className="eyebrow">پیش از تماس <span>/ 05</span></p><h2>این چند نکته، شروع گفت‌وگو را ساده‌تر می‌کند.</h2><p>برای اینکه موضوع سریع‌تر روشن شود، اگر امکان دارد این اطلاعات را آماده داشته باشید.</p></div>
+            <ul><li>شهر و محدوده ساختمان</li><li>نوع دستگاه یا سیستم موجود</li><li>شرح کوتاه مشکل یا نیاز</li><li>زمان مناسب برای تماس</li></ul>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="dg-contact-close" aria-labelledby="contact-close-title">
+          <div className="container dg-contact-close-inner">
+            <div><p className="eyebrow">ارتباط مستقیم <span>/ 06</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا تأسیسات ساختمان، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
+            <div className="dg-contact-close-action"><a className="button button-light" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a><strong dir="ltr">{site.phone}</strong><small>{site.hours}</small></div>
+          </div>
+        </section>
+      </ScrollReveal>
     </>
   );
 }
