@@ -207,3 +207,11 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Proposed audience journeys, public sitemap, request form UX, admin journeys, responsive/accessibility matrix and content evidence matrix are recorded in `docs/02-ux/UX-ARCHITECTURE-AND-JOURNEYS.md`.
 - Next unblocked step: direct desktop/mobile teardown of the selected HVAC reference sites and regional service-provider sites; convert findings into a comparative evidence matrix, then draft three materially different visual directions.
 - Do not implement from the prior Figma frames. Figma MCP quota remains an active constraint; recheck availability before any Figma edit.
+
+
+## Handoff addition — direct reference teardown
+
+- Direct content/IA teardown completed for Guin Service, Hargrave Heating, Lozier Heating & Cooling, Taunton Trades, and Evergreen Home Heating & Energy; findings are in the competitive research baseline.
+- Structural teardown only: no pixel-level screenshot or responsive interaction audit is claimed.
+- Next: translate findings into a scored-but-not-ranked comparison matrix against Dama Gostar requirements, define three distinct visual territories (editorial/architectural, human-service/documentary, and technical/diagrammatic as initial exploration hypotheses), then create actual visual concepts when Figma access is available.
+- Figma MCP Starter quota remains the current visual-production blocker.
