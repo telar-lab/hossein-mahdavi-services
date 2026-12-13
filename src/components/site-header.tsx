@@ -34,7 +34,7 @@ export function SiteHeader() {
           <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={48} height={48} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>
-            <small>تأسیسات مکانیکی ساختمان</small>
+            <small>خدمات تأسیسات ساختمانی</small>
           </span>
         </Link>
 
