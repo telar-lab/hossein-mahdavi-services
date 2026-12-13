@@ -18,7 +18,7 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <main className="container page-wrap about-page-v2">
+    <div className="container page-wrap about-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "درباره ما" }]} />
       <header className="about-cover-v2">
         <p className="eyebrow">DAMA GOSTAR <span>/ 03 — ABOUT</span></p>
@@ -56,6 +56,6 @@ export default function AboutPage() {
         <p>برای انتشار روایت دقیق‌تر از دما گستر، اطلاعات رسمی درباره شکل فعالیت، دامنه خدمات و سابقه مجموعه باید توسط مالک کسب‌وکار تأیید شود.</p>
         <Link className="button button-primary" href="/contact">ارتباط با مجموعه</Link>
       </section>
-    </main>
+    </div>
   );
 }
