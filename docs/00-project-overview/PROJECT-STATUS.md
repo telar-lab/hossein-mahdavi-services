@@ -248,3 +248,13 @@ The pilot makes the design gates explicit: preflight, evidence-based discovery, 
 ## Exact-head CI refresh — 2026-12-13
 
 Project PR #48 exact head `ddf5410b30f77c5627e562a767c0a385b6846ecc` triggered Web Quality run [#254](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710123), Documentation Quality run [#278](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710129), and Browser Quality run [#168](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710128). All three concluded failure before exposing executable steps; GitHub Jobs API returned `steps=null` for each. No test/build/browser command is evidenced as executed and no PASS is claimed. The exact rejection reason is not available in the connected API response. Investigate account Billing/Actions usage and repository Actions policy; do not infer a code defect or change billing/permissions without the exact message.
+
+## 12. Free-tier operating policy and current CI diagnosis — 2026-12-13
+
+The owner has confirmed that Telar Otagh Lab cannot purchase GitHub subscriptions, paid Figma seats, or other paid tooling. All project and company workflows must operate within free tiers or local/self-hosted execution. No paid upgrade, payment-method change, budget increase, or paid seat is authorized.
+
+The supplied GitHub Billing view shows GitHub Free ($0/month), gross metered usage $12.00 and included usage discounts $12.00 for December 2026; next payment due is blank. Repository usage totals $12.00: Otragh $8.84, this repository $2.05, Engineering System $1.11. This suggests the included usage is exhausted for the period, but does not independently establish the Actions failure cause or a payable balance.
+
+On current project head `933c1c832088fa49c115dbc7652e72e39e6044fd`, Web Quality #257, Documentation quality #281 and Browser Quality #171 completed with failure. The Jobs API returned empty step arrays; log downloads returned BlobNotFound/404. No checks are evidenced as having run. Exact cause remains unknown; do not describe this as an application test failure or a pass.
+
+Policy: preserve all quality gates. Use feasible local/free checks while hosted Actions is unavailable; report BLOCKED/NOT RUN honestly. Recheck hosted Actions when included usage is available. Figma remains Starter/View-only with editing unconfirmed; do not purchase a Full/Edit seat. Use repository-owned design specs and free preview/browser capabilities where available. Do not claim visual QA without rendered evidence.
