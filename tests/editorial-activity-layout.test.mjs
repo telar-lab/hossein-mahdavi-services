@@ -4,42 +4,45 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("homepage presents activity areas as an editorial sequence rather than repeated cards", async () => {
+test("homepage presents building-services needs with original illustrative image assets", async () => {
   const home = await read("../src/app/page.tsx");
   const css = await read("../src/app/globals.css");
-  assert.match(home, /home-activity-intro/);
-  assert.match(home, /activity-editorial-list/);
-  assert.match(home, /activity-editorial-row/);
-  assert.doesNotMatch(home, /className="activity-grid"/);
-  assert.match(css, /\.activity-editorial-row/);
+  assert.match(home, /dg-cover/);
+  assert.match(home, /dg-need-grid/);
+  assert.match(home, /کولر گازی و سرمایش/);
+  assert.match(home, /پکیج و گرمایش/);
+  assert.match(home, /لوله‌کشی و تأسیسات/);
+  assert.match(home, /dg-home-systems\.svg/);
+  assert.match(home, /dg-cooling-home\.svg/);
+  assert.match(home, /dg-heating-home\.svg/);
+  assert.match(home, /dg-plumbing-building\.svg/);
+  assert.match(home, /<ScrollReveal>/);
+  assert.match(css, /\.dg-art-image img/);
+  assert.match(css, /\.dg-feature-visual img/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(home, /services\.map/);
 });
 
-test("services catalogue uses the Art Direction v2 editorial composition and preserves confirmed-information boundaries", async () => {
+test("services page explains the actual building-services categories without fake project proof", async () => {
   const services = await read("../src/app/services/page.tsx");
   const css = await read("../src/app/globals.css");
-  assert.match(services, /services-cover/);
-  assert.match(services, /services-v2-row/);
-  assert.match(services, /جزئیات تأییدنشده/);
-  assert.doesNotMatch(services, /className="activity-grid"/);
-  assert.match(css, /\\.services-v2-row/);
+  assert.match(services, /dg-services-intro/);
+  assert.match(services, /dg-service-row/);
+  assert.match(services, /نصب، سرویس و تعمیر کولر گازی/);
+  assert.match(services, /پکیج و تجهیزات گرمایشی/);
+  assert.match(services, /لوله‌کشی و تأسیسات ساختمانی/);
+  assert.match(services, /تماس برای هماهنگی/);
+  assert.match(css, /\.dg-service-row/);
 });
 
-
-test("homepage uses the new asymmetric brand-led cover instead of the rejected emblem-ring hero", async () => {
+test("homepage and social metadata do not reuse the inconsistent promotional banner", async () => {
   const home = await read("../src/app/page.tsx");
-  const css = await read("../src/app/globals.css");
-  assert.match(home, /className="hero hero-v2"/);
-  assert.match(home, /hero-v2-stage/);
-  assert.match(home, /hero-v2-emblem-plate/);
-  assert.match(home, /hero-v2-temperature-blue/);
-  assert.doesNotMatch(home, /hero-visual-ring|hero-emblem-image|dama-gostar-banner\.jpeg/);
-  assert.match(css, /\.hero-v2-stage::before/);
-  assert.match(css, /\.hero-v2-emblem-plate/);
-  assert.match(css, /\.hero-v2-grid/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /--color-focus:#b85b16/);
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(home, /dg-home-systems\.svg/);
+  assert.match(layout, /dama-gostar-emblem\.jpeg/);
+  assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
+  assert.doesNotMatch(layout, /dama-gostar-banner\.jpeg/);
 });
-
 
 test("public routes use distinct Art Direction v2 editorial compositions", async () => {
   const services = await read("../src/app/services/page.tsx");
@@ -50,8 +53,8 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   const request = await read("../src/app/request-service/page.tsx");
   const css = await read("../src/app/globals.css");
 
-  assert.match(services, /services-cover/);
-  assert.match(services, /services-v2-row/);
+  assert.match(services, /dg-services-intro/);
+  assert.match(services, /dg-service-row/);
   assert.match(about, /about-cover-v2/);
   assert.match(about, /about-principles-v2/);
   assert.match(contact, /contact-direct-v2/);
