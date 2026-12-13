@@ -1,0 +1,115 @@
+# Admin UX Roadmap — HM-SERVICE-001
+
+**Project:** HM-SERVICE-001  
+**Version:** 1.6.0  
+**Status:** Login/Shell/Dashboard/Requests/Services/Portfolio/Blog/Settings merged; implementation readiness gates in PR #29  
+**Phase:** Phase 1
+
+## 1. Purpose and scope
+
+Define the protected administrator experience for the Phase 1 website. The product has one administrator account for Hossein. There is no public registration, customer account, technician account, multi-user role matrix, or full CRM in Phase 1.
+
+Admin UX prioritizes safe access to service requests and simple content management. Admin UI may be denser than the public website but must use the same Design System foundations.
+
+## 2. Admin route inventory
+
+| Route | Purpose | Status |
+|---|---|---|
+| /admin/login | Secure administrator sign-in | Merged in PR #17 |
+| /admin | Dashboard | Merged in PR #17 |
+| /admin/requests | Request list, search, filters, sorting, pagination | Merged in PR #19 |
+| /admin/requests/[id] | Request details, attachments, status, history | Merged in PR #19 |
+| /admin/services | Service list and management | Merged in PR #21 |
+| /admin/services/new | Create service | Merged in PR #21 |
+| /admin/services/[id]/edit | Edit service | Merged in PR #21 |
+| /admin/portfolio | Portfolio management | Merged in PR #23 |
+| /admin/portfolio/new | Create portfolio project | Merged in PR #23 |
+| /admin/portfolio/[id]/edit | Edit portfolio project | Merged in PR #23 |
+| /admin/blog | Article management | Merged in PR #25 |
+| /admin/blog/new | Create article | Merged in PR #25 |
+| /admin/blog/[id]/edit | Edit article | Merged in PR #25 |
+| /admin/settings | General business settings | Merged in PR #27 |
+
+## 3. Shared admin shell
+
+Specification: WIREFRAME-ADMIN-SHELL.md, merged in PR #17.
+
+- Desktop RTL sidebar on the right.
+- Topbar with page context, administrator account menu, and logout.
+- Main content container and breadcrumb.
+- Responsive mobile drawer.
+- Global feedback for loading, validation, success, error, 401, and 403.
+- Protected routes and API authorization are server-side responsibilities.
+- Public shell and admin shell are separate.
+
+## 4. Admin design sequence
+
+1. Admin Login + shared Admin Shell + Dashboard — merged in PR #17.
+2. Requests list, filters, sorting, details, attachment access, status updates, and status history — merged in PR #19.
+3. Services management (list, create/edit, draft/publish, active/inactive) — merged in PR #21.
+4. Portfolio management (list, create/edit, images/gallery, service relation, publication lifecycle) — merged in PR #23.
+5. Blog management (list, create/edit, category/media, draft/publish) — merged in PR #25.
+6. General Settings (business identity/contact, service areas, hours, logo/media, social links) — merged in PR #27.
+
+## 5. Core interaction and security rules
+
+- No public signup or default credentials.
+- Initial administrator is created through a secure deployment/administrative process.
+- Login uses the administrator email credential and secure session authentication; exact host/origin settings remain an architecture gate.
+- Use HttpOnly, Secure-in-Production, appropriately scoped cookies; never store privileged session tokens in localStorage.
+- CSRF protection for cookie-authenticated mutations.
+- Explicit CORS allowlist and Sanctum stateful domains.
+- Session rotation on login; server-side invalidation on logout.
+- Generic login errors; do not reveal whether the email/account exists.
+- Rate-limit login attempts and monitor security events.
+- Server-side authorization on every admin route and API endpoint.
+- No multi-user roles/permissions in Phase 1.
+- Private request attachments must be access-controlled.
+- Do not display sensitive request data on the dashboard when it is not needed.
+
+## 6. Shared states
+
+All admin screens must define:
+- Initial/loading state.
+- Empty state.
+- Validation errors.
+- Recoverable API/network error.
+- Unauthorized (401) and forbidden (403) behavior.
+- Success feedback only after server-confirmed persistence.
+- Destructive confirmation where applicable.
+- Session-expired behavior.
+
+Never display raw server exceptions, SQL messages, stack traces, secrets, or internal identifiers.
+
+## 7. Design and accessibility
+
+- Persian RTL; logical CSS properties.
+- Keyboard operability and visible focus.
+- Clear form labels and inline validation.
+- Semantic tables/lists and accessible mobile transformations.
+- Status must not be conveyed by color alone.
+- Adequate contrast and touch targets.
+- Reduced-motion support.
+- Responsive desktop/tablet/mobile layouts.
+- Protect against accidental destructive actions and unsaved data loss.
+
+## 8. Implementation gates
+
+Admin implementation must wait for:
+- Hosting/origin verification.
+- Final Laravel/Sanctum + frontend deployment decision.
+- Cookie, CORS, CSRF, session, and trusted-proxy configuration.
+- OpenAPI/auth contract and database user fields reconciliation.
+- Secure initial-admin provisioning procedure.
+- CI, automated test harness, and Staging environment.
+
+## 9. Definition of done for each admin screen
+
+- Route and authorization behavior match Sitemap/Security.
+- Layout and responsive behavior are specified.
+- All loading/empty/error/success states are defined.
+- Data shown is real and permission-appropriate.
+- Every action has a server/API contract.
+- Validation, accessibility, and keyboard behavior are defined.
+- Acceptance criteria and QA checklist are included.
+- Project Status and Document Transfer Register are updated.

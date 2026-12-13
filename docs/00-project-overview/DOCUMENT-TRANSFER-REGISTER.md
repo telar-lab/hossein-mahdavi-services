@@ -1,0 +1,204 @@
+# Document Transfer Register
+
+**Project:** HM-SERVICE-001  
+**Version:** 2.20.0  
+**Status:** Public/Admin UX baseline established; frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; Phase 1 contract register on Draft PR #43; manual UX, client-content, contract and independent-review gates remain open  
+**Last reviewed:** 2026-12-12
+
+## 1. Purpose and provenance
+
+The original source texts for documents 1–9 were supplied by the user in the project conversation. Repository files are reconciled project baselines prepared from those source texts and subsequent evidence checks. They are not represented as byte-for-byte or verbatim archival transcripts unless explicitly stated.
+
+The repository is the canonical source for approved requirements, decisions, design specifications, code, tests, and release records.
+
+## 2. Source document register
+
+| # | Source document | Original source text received | Current repository baseline | Status |
+|---|---|---|---|---|
+| 1 | Project Charter v1.0 | Yes | 01-product/PROJECT-CHARTER.md | Reconciled |
+| 2 | PRD v1.0 | Yes | 01-product/PRD-BASELINE.md | Reconciled; field requirements aligned |
+| 3 | Sitemap & User Flow v1.0 | Yes | 01-product/SITEMAP-AND-USER-FLOWS.md | Route/flow baseline retained |
+| 4 | Technical Architecture v1.0 | Yes | 04-architecture/TECHNICAL-ARCHITECTURE.md; OTRAGH-STACK-VERIFICATION.md | Reconciled; host-dependent decisions open |
+| 5 | Database Design v1.0 | Yes | 05-database/DATABASE-DESIGN.md | Logical model reconciled; migrations not approved |
+| 6 | API Contract v1.0 | Yes | 06-api/API-CONTRACT.md | Reconciled; OpenAPI and implementation schemas pending |
+| 7 | Authentication & Security v1.0 | Yes | 07-security/AUTHENTICATION-AND-SECURITY.md | Reconciled; origin/host details open |
+| 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
+| 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
+| 10 | Dama Gostar initial client content and brand assets | Received 2026-12-08; usage/adaptation approval recorded 2026-12-11 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md; source assets in PR #32 | Phone, working hours/day rule, and brand-image usage confirmed in open PRs #32/#34/#41; service-area list received but coverage/publication approval and remaining copy approvals pending |
+| 11 | Approved Phase 1 architecture (ADR-0001) | Approved and merged through PR #37 | 04-architecture/ADR-0001-approved-phase-1-architecture.md | Approved baseline on main |
+| 12 | Phase 1 contract decision register v1.2.0 | Reconciled 2026-12-12 | 04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md in PR #43 | Draft/open; Documentation quality exact-head run #48969277961 passed; Issue #42 remains open |
+| 13 | Frontend application foundation | Implemented on feature branch | src/, public/brand/dama-gostar-emblem.jpeg, public/fonts/, package.json, package-lock.json, tests/ and e2e/ in PR #45 | Draft/open; last audited PR branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07; resolve live tip from PR #45 metadata; last fully green code-bearing head 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e; latest Web #180, Docs #204 and Browser #94 failed before executable steps with steps=null/no logs. Latest code-bearing workflow change f44 pins Playwright 1.66.0 and axe Playwright 4.14.1; CI verification pending due runner allocation. About/service catalogue remain withheld pending client approval; service-detail slugs return 404; manual screen-reader/contrast/design review remains open. Vercel Preview dpl_HCHD5D2DiZLprGZh6rwi9rr5FATn READY for exact branch head, root ".", SSO-protected. Existing Production-target deployment dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ from feature branch is a BLOCKED R3 governance finding pending exact owner approval and Production Branch inspection. |
+
+## 3. Public wireframe register
+
+| Stage | Artifact | Repository evidence | Actual status |
+|---|---|---|---|
+| 10.1 | Home page | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.2 | Service Request Form | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.3 | Services Listing and Service Detail | Existing project specification/history | Prepared textual baseline; visual artifact not independently verified in this register |
+| 10.4 | Portfolio Listing and Portfolio Detail | WIREFRAME-10-4-PORTFOLIO.md v2.0.0 | Merged in PR #8 |
+| 10.5 | Blog Listing and Article Detail | WIREFRAME-10-5-BLOG.md v2.0.0 | Merged in PR #9 |
+| 10.6 | About | WIREFRAME-10-6-ABOUT.md v1.0.0 | Merged in PR #11 |
+| 10.7 | Contact | WIREFRAME-10-7-CONTACT.md v1.0.0 | Merged in PR #13 |
+| 10.8 | Shared public shell and global states | WIREFRAME-10-8-SHARED-SHELL.md v1.0.0 | Merged in PR #15 |
+
+## 4. Admin UX register
+
+| Area | Artifact | Repository evidence | Actual status |
+|---|---|---|---|
+| Admin UX roadmap | ADMIN-UX-ROADMAP.md v1.0.0 | PR #17 | Merged |
+| Admin Login | WIREFRAME-ADMIN-LOGIN.md v1.0.0 | PR #17 | Merged |
+| Admin Shared Shell | WIREFRAME-ADMIN-SHELL.md v1.0.0 | PR #17 | Merged |
+| Admin Dashboard | WIREFRAME-ADMIN-DASHBOARD.md v1.0.0 | PR #17 | Merged |
+| Requests list/detail/status workflow | WIREFRAME-ADMIN-REQUESTS.md v1.0.0 | PR #19 | Merged |
+| Services management | WIREFRAME-ADMIN-SERVICES.md v1.0.0 | PR #21 | Merged |
+| Portfolio management | WIREFRAME-ADMIN-PORTFOLIO.md v1.0.0 | PR #23 | Merged |
+| Blog management | WIREFRAME-ADMIN-BLOG.md v1.0.0 | PR #25 | Merged |
+| General Settings | WIREFRAME-ADMIN-SETTINGS.md v1.0.0 | PR #27 | Merged |
+
+Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
+
+## 5. Architecture and implementation readiness
+
+| Artifact | Repository evidence | Status |
+|---|---|---|
+| Engineering Delivery Baseline | docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md | Merged baseline |
+| Implementation Readiness and Hosting Gates | docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md | Merged in PR #29 |
+
+## 6. Repository implementation evidence
+
+- PR #37 merged ADR-0001 and the documentation-integrity workflow to main.
+- PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; it remains Draft/open and unmerged. Historical exact-head Web Quality #48970035813 and Documentation quality #48970035797 passed on `8197681c5307653961cf05f8af05b77f68249e08`; these do not validate later commits.
+- The frontend includes initial public routes, shared service catalog, RTL shell, SEO handlers, source-level tests, approved emblem and banner assets, self-hosted licensed Vazirmatn variable font, mobile disclosure navigation, contact-first conversion paths, and Playwright/axe browser quality with screenshot artifacts. Breadcrumbs use semantic ordered-list navigation; unconfirmed service-area claims are withheld from all public routes and the shared footer.
+- A deterministic package-lock.json (lockfileVersion 3) is committed on PR #45 and the Web Quality workflow uses npm ci. Application-code commit `612f167a4306351b0527598135c9d9c9b1e2a1f2` passed Web Quality #48980490828, Documentation Quality #48980490810, and Browser Quality #48980490817. The latest PR head including documentation, `983e0f6f5d2ac2d6d11eac3903f4a1fc5b94641d`, independently passed Web Quality #48981671451, Documentation Quality #48981671535, and Browser Quality #48981671456. Browser Quality route rendering, responsive overflow, and keyboard navigation passed in Chromium, Firefox, and WebKit; axe and screenshot capture ran in Chromium. Latest exact-head browser run: https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/48981671456.
+- The connected Vercel context on 2026-12-12 lists no accessible project linked to this repository. A historical Vercel bot comment reports a Ready project named hossein-mahdavi-services-tests with rootDirectory=tests; that is not the Next.js app at repository root and cannot be used for app visual acceptance. Project/deployment API lookups return 404. A valid app Preview remains unverified; import must use rootDirectory=. and the intended feature branch, without promoting it to Production. Competitive UX benchmark and quality gates are recorded in `docs/02-ux/COMPETITIVE-UX-QUALITY-BENCHMARK.md`. ESLint 9.39.5 remains pinned as an explicit EOL compatibility exception because the currently resolved Next.js lint plugins declare peer ranges only through ESLint 9; see Issue #44 discussion.
+- Breadcrumbs use semantic ordered-list navigation, the current page is marked with `aria-current="page"`, and keyboard focus is visible. The benchmark includes qualitative reference research plus Chromium screenshots and automated responsive/keyboard/axe checks. Manual screen-reader testing, rendered contrast sampling, final brand palette approval, and full design sign-off remain open. Automated Firefox/WebKit coverage passed on the latest exact head; manual browser and assistive-technology review remains necessary.
+- Backend/API integration, migrations, admin authentication, request persistence, Staging, and Production are not evidenced.
+
+This register distinguishes branch implementation from merged main content and must be refreshed when PRs merge or new evidence is produced.
+
+## 7. Rules
+
+- Owner-confirmed brand-image usage/adaptation, phone, service areas, and business hours are recorded in the open content PRs; do not treat unmerged PR content as canonical main content or publish unapproved copy.
+
+- Never label reconstructed/reconciled files as verbatim originals.
+- User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
+- Record provenance, version, status, and unresolved decisions.
+- Do not turn logical database design into migrations until the API, privacy, retention, security, and host-dependent decisions are sufficiently settled.
+- The approved frontend architecture is Next.js App Router + TypeScript; verify target-host capabilities before finalizing runtime/deployment topology.
+- Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
+- Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+
+## Current branch validation note — 2026-12-12
+
+The last fully green code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web #129, Docs #153 and Browser #43. UI cleanup SHA 04dc passed Web #131 and Docs #155; Browser #45 was cancelled. Code-bearing head f44fdccf113e3d1061e6bb15b695727b46afadf9 failed Web #167, Docs #191 and Browser #81 before executable steps. Reruns were attempted and again failed with steps=null/no logs. No current-head tests executed; classify as Actions runner-allocation failure of unknown cause, not code-test failure or PASS.
+
+## Production deployment governance — R3 blocker
+
+Existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with target=production, branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, and production-domain aliases. GitHub default branch is `main`; exact owner approval and Vercel Production Branch configuration are not verified. No production controls or aliases were changed. Do not treat this deployment as an approved release; owner confirmation and exact approval evidence are required before any R3 follow-up.
+
+
+
+## Execution addendum — 2026-12-12 20:12 UTC
+
+- Owner-confirmed acceptance: Phase 1 must achieve best-in-class premium UI/UX quality comparable to leading large HVAC/building-systems/technical-services websites. A generic or merely functional interface is not acceptable. The durable acceptance standard is `docs/02-ux/PHASE1-PREMIUM-QUALITY-ACCEPTANCE.md`; Issue #35 records the owner decision.
+- Implementation branch: `feat/35-premium-public-ux`; Draft PR #48 targets `feat/44-phase1-application-foundation` (PR #45 base SHA `863a42e79ab88b879759bb9e8ba09314cf3de989`). PR #48 head at this snapshot: `04ebbdf91e4a0b9c2c0b1166ed8ed3d7a1f73286`.
+- Code changes: consolidated semantic/responsive RTL design tokens and shared page styles; re-composed Home and refined Services, About, Contact, Blog, Portfolio, Request and shared header. Detailed service/About content remains gated; Portfolio/Blog remain honest empty states; request submission remains inactive pending Issue #42.
+- Vercel Preview: deployment `dpl_FKAmpKenpuHJeLonaDASvBMkUFca` is READY for the exact PR #48 head SHA, project `hossein-mahdavi-services`, Next.js, repository root, `target=null` (Preview, not Production). Preview URL: https://hossein-mahdavi-services-git-feat-3-960560-mohammad-goli-talari.vercel.app. Existing Vercel SSO protection applies; reviewer access must be authorized.
+- Exact-head GitHub Actions: Web Quality run `49020667933`, Documentation Quality run `49020667941`, and Browser Quality run `49020667969` initially failed before executable steps; each job reports `steps=null` and no logs. Failed-job reruns were accepted and are currently queued; no PASS is claimed until their actual results are observed.
+- Visual acceptance remains open: full screenshot review, manual responsive review, screen-reader, 200% zoom/reflow, rendered contrast, cross-browser QA, final source-color sampling and owner visual sign-off have not been completed for this new implementation.
+- Production remains untouched. The separate R3 deployment from SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` remains blocked pending owner approval and Production Branch verification. No merge, promotion, domain, DNS, access or production-setting change was performed.
+
+
+## Final checkpoint for this work session — 2026-12-12 20:16 UTC
+
+- Current implementation branch: `feat/35-premium-public-ux`; Draft PR #48 targets `feat/44-phase1-application-foundation` (PR #45 head/base SHA `863a42e79ab88b879759bb9e8ba09314cf3de989`). PR #48 remains open, Draft, and unmerged.
+- Current branch head: `0a8a3728c4e3cda309691624754732886158942f`.
+- Exact-head Preview: Vercel deployment `dpl_BgJd317uHdC2xfttCp8pMcu7jVcC` is READY, `target=preview`, Next.js, root `.`. URL: https://hossein-mahdavi-services-3rpvq55m5-mohammad-goli-talari.vercel.app. SSO protection remains enabled. Build logs confirm successful compilation, TypeScript completion, 11 generated routes, and completed deployment.
+- Exact-head Actions: Web Quality #195 / run `49021231523`; Documentation Quality #219 / run `49021231555`; Browser Quality #109 / run `49021231516`. All failed before executable steps; each job reports `steps=null` and no logs. Failed-job reruns were requested again and still did not produce executable steps. No test PASS is claimed; this is a runner-allocation blocker, not evidence of code-test failure.
+- Latest code refinements: removed unapproved tagline from public hero; removed negative letter-spacing on Persian text; replaced static request-page live status semantics with a labelled section; labelled the pending services section; aligned regression assertions with approved page states.
+- Current public UI increment includes shared design tokens/layout and Home, Services, About, Contact, Blog, Portfolio, Request and shared header. No backend, API, database, admin authentication, form persistence, merge, Production, DNS, domain or Vercel setting changes.
+- Visual acceptance is still open: inspect the latest Preview, verify all routes at responsive widths, review actual screenshots, keyboard/screen-reader behavior, 200% zoom/reflow, rendered contrast, cross-browser behavior, exact brand-color sampling, and owner visual sign-off. Provisional palette remains provisional.
+- The service catalogue and About copy remain gated by client approval; Portfolio/Blog remain empty until approved content exists; online request submission remains inactive pending Issue #42 contracts.
+- The separate Production-target deployment from SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` remains a BLOCKED R3 finding. No Production operation was performed.
+
+
+## Follow-up implementation checkpoint — 2026-12-12 20:24 UTC
+
+- Additional navigation UX/accessibility refinement committed on this branch: current route is exposed through `aria-current="page"` in desktop and mobile navigation; mobile navigation disclosure closes after selecting a route and when the pathname changes; current-page mobile item has a distinct selected state.
+- Regression coverage added to `tests/public-foundation.test.mjs` for current-route semantics, mobile disclosure dismissal, and selected-state styling.
+- Current branch head: `fdbc8855e2a0bb692d537195d1192b07edef51a0`.
+- Exact-head Vercel Preview: deployment `dpl_GLLkhNsW2bPess7yRDzn2KMZCNPg`, READY, target=null (Preview), Next.js, repository root. Preview URL: https://hossein-mahdavi-services-git-feat-3-960560-mohammad-goli-talari.vercel.app. Build logs confirm successful Next.js compilation, TypeScript completion, 11/11 static page generation, and deployment completion. This does not constitute visual or accessibility acceptance.
+- Exact-head GitHub Actions: Web Quality run `49021878488` (#201), Documentation Quality run `49021878576` (#225), Browser Quality run `49021878532` (#115). All failed before executable steps; jobs report `steps=null`, `logs_url=null`. Failed-job reruns were accepted and again failed without steps/logs. No test PASS is claimed. Runner allocation remains a blocker; the exact underlying account/runner cause is not exposed by available job evidence.
+- PR #48 remains Draft/open/unmerged and stacked on PR #45. No Production, DNS, domain, Vercel configuration, backend or persistence change was made.
+- Remaining acceptance gates: manual screenshot review at all specified widths, keyboard and screen-reader testing, 200% zoom/reflow, rendered contrast, Chromium/Firefox/WebKit verification, exact source-brand color sampling and owner sign-off. Admin experience and backend/API remain future implementation work.
+
+
+## Editorial layout refinement — 2026-12-12 21:10 UTC
+
+- Code commit: `f276fe9193a14525aa1b2c90451677f4cc0d5973` — replaced repeated activity-card grids on Home and Services with distinct editorial list compositions. The Home section now pairs its activity introduction with numbered, ruled rows; Services uses a separate three-column editorial list with responsive collapse rules.
+- Regression coverage added in `tests/editorial-activity-layout.test.mjs` to assert the two route-specific layouts and preservation of the approved pending-service state.
+- Content boundaries unchanged: the three broad activity categories are the only published scope; no detailed services, credentials, case studies, service-area or outcome claims were added.
+- Exact-code Preview: Vercel deployment `dpl_4XCQowgHkVnNvTTETt65G65joRw4`, READY, target=null (Preview), branch `feat/35-premium-public-ux`, SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`; alias URL: https://hossein-mahdavi-services-git-feat-3-960560-mohammad-goli-talari.vercel.app. Deployment API confirms READY; this is build/deploy evidence only, not screenshot review or final visual acceptance. SSO protection remains applicable.
+- Exact-head GitHub Actions for SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`: Web Quality #205 / run `49026548807`; Browser Quality #119 / run `49026548797`; Documentation Quality #229 / run `49026548877`. All failed before any executable step; job payloads show `steps=null` and `logs_url=null`. No tests executed and no PASS is claimed. Runner allocation remains a blocker of unknown underlying cause.
+- PR #48 remains Draft/open/unmerged, stacked on PR #45. Manual rendered visual review, viewport matrix, keyboard/screen-reader, 200% zoom/reflow, contrast, Firefox/WebKit and owner sign-off remain open.
+- No Production, DNS, domain, Vercel settings, backend, API, database, request persistence or admin-auth changes were made.
+
+
+## Latest exact-head synchronization — 2026-12-12 21:11 UTC
+
+- Latest branch / PR #48 head: `d46037776fafee689541c02cb786e5bb212c1ecb` (documentation-only commit after code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973)).
+- The code-bearing Vercel Preview remains deployment `dpl_4XCQowgHkVnNvTTETt65G65joRw4`, READY, target=preview, exact code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`; branch alias: https://hossein-mahdavi-services-git-feat-3-960560-mohammad-goli-talari.vercel.app. The docs-only commit does not change application code. READY is not visual acceptance.
+- Exact latest PR-head Actions on docs head `d46037776fafee689541c02cb786e5bb212c1ecb`: Web Quality #206 / run `49026681359`; Browser Quality #120 / run `49026681320`; Documentation Quality #230 / run `49026684117`. All failed before executable steps; all three job payloads show `steps=null` and `logs_url=null`. No tests executed; no PASS is claimed. Runner allocation remains a blocker with unknown underlying cause.
+- PR #48 remains Draft/open/unmerged and stacked on PR #45. Manual visual/accessibility/owner acceptance remains open. Production and DNS remain untouched.
+
+
+## Header and footer redesign — 2026-12-12 21:22 UTC
+
+- Owner feedback: current header/footer, especially mobile, was not acceptable; previous iteration must not be represented as best-in-class or final.
+- Code commit: `51663b232ad7d918d32b4f05c7fad5f6634c9c3b`; follow-up accessibility fix: `beb04fb087effa74c70bb5f7096bbb59b4858f36`.
+- Header: replaced the text-based `<details>` menu with a controlled mobile navigation disclosure, icon menu toggle, visible close control, active-route state, Escape dismissal, stable `aria-controls` target, direct call action, compact brand lockup, and sticky translucent shared bar. Desktop retains full primary navigation.
+- Footer: replaced simple stacked columns with a clearer brand/contact block, prominent verified phone action, navigation links, hours, and responsive tablet/mobile hierarchy. Only confirmed phone and hours are shown; no WhatsApp/social channel or unsupported address is implied.
+- Added/updated automated source regression assertions for menu semantics, active route, mobile disclosure, and footer hierarchy. These assertions are not a substitute for executed tests or rendered visual review.
+- GitHub Actions exact-head runs for `beb04fb087effa74c70bb5f7096bbb59b4858f36`: Web Quality #209 / `49027721496`; Documentation Quality #233 / `49027721508`; Browser Quality #123 / `49027721471`. All failed before executable steps; each job reports `steps=null` and `logs_url=null`. No tests or build checks ran; no PASS is claimed.
+- Vercel Preview deployment for the new exact SHA was not created. Vercel API returned HTTP 402 `api-deployments-free-per-day`, rate limit exceeded (>100/day), retry after 24 hours. No settings or billing changes were made. The last known READY Preview remains code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973` and therefore does NOT contain this header/footer redesign.
+- PR #48 remains Draft/open/unmerged. Manual review at 360/390/640/768/900/1024/1280/1440, keyboard and screen-reader review, 200% zoom/reflow, contrast, Firefox/WebKit, rendered Preview review, and owner visual approval remain open.
+- No Production, DNS, domain, Vercel project settings, API, database, or admin-auth changes were made.
+
+
+## Latest exact-head CI refresh — 2026-12-12 21:23 UTC
+
+- Documentation head before this update: `4cbd627696f904b9a15f656c186fb0c1ee8c29f0`.
+- Exact-head Web Quality #210 / run `49027870381`, Browser Quality #124 / run `49027870304`, and Documentation Quality #234 / run `49027870287`: all failed before executable steps; every job reports `steps=null` and `logs_url=null`. No tests ran; no PASS is claimed.
+- Header/footer code remains `beb04fb087effa74c70bb5f7096bbb59b4858f36`; this docs-only synchronization does not change application code.
+- Preview creation remains blocked by Vercel API HTTP 402 daily deployment quota (>100 deployments/day; retryAfter 86400 seconds). Last known READY Preview is older code SHA `f276fe9193a14525aa1b2c90451677f4cc0d5973`, not the current header/footer.
+
+
+## Document transfer checkpoint — 2026-12-13
+
+Synced current execution evidence to PR #48 and the two Dama Gostar Notion governance pages.
+
+- Current PR head: `8d2aadb34588f3adf789b6953241700791cda3f0`.
+- Test file: `tests/public-foundation.test.mjs`; corrected stale homepage-copy and mobile CTA selector assertions.
+- Exact-head CI #212/#236/#126 did not execute steps; no test result is claimed.
+- READY Preview `dpl_9G6UcDAMwLDHquNY7tbYpJLiAeR7` is on prior head `2156930`, which has identical app runtime but predates the test-only change.
+- New Preview attempt for `8d2aadb` blocked by Vercel daily quota.
+- Human visual/accessibility review and owner sign-off remain open.
+
+## Document transfer addendum — 2026-12-13
+
+Synced latest mobile-navigation keyboard-accessibility refinement and CI evidence to project governance records.
+
+- Component commit `7c011ec`; test commit/current PR head `456960e`.
+- Escape and explicit close now restore focus to the menu toggle; regression assertions added.
+- Exact-head Web #215 / Docs #239 / Browser #129 failed before steps/logs. No test result claimed.
+- Existing READY Preview is older than this change; current-head Preview and owner visual sign-off remain outstanding.
+
+## CI coverage statement correction — 2026-12-13
+
+- Inspected all three workflow definitions and found the Documentation Quality workflow still echoed an obsolete statement that the repository had no application source and that frontend/browser checks were not yet present.
+- Corrected `.github/workflows/docs-quality.yml` to accurately assign frontend checks/builds to Web Quality, browser/responsive/accessibility checks to Browser Quality, and reserve backend/database/API checks for when those layers are implemented.
+- Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
+- Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
+- No conclusion about root cause of GitHub runner failures.
