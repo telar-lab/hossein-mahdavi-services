@@ -14,14 +14,14 @@ test("homepage presents activity areas as an editorial sequence rather than repe
   assert.match(css, /\.activity-editorial-row/);
 });
 
-test("services catalogue uses a distinct editorial layout and preserves its honest pending state", async () => {
+test("services catalogue uses the Art Direction v2 editorial composition and preserves confirmed-information boundaries", async () => {
   const services = await read("../src/app/services/page.tsx");
   const css = await read("../src/app/globals.css");
-  assert.match(services, /services-editorial/);
-  assert.match(services, /services-editorial-row/);
+  assert.match(services, /services-cover/);
+  assert.match(services, /services-v2-row/);
+  assert.match(services, /جزئیات تأییدنشده/);
   assert.doesNotMatch(services, /className="activity-grid"/);
-  assert.match(services, /فهرست تفصیلی خدمات هنوز منتشر نشده است/);
-  assert.match(css, /\.services-editorial-row/);
+  assert.match(css, /\\.services-v2-row/);
 });
 
 
