@@ -40,7 +40,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <span>© {new Date().getFullYear()} {site.name}</span>
-          <span>تأسیسات مکانیکی ساختمان</span>
+          <span>خدمات تأسیسات ساختمانی</span>
         </div>
       </div>
     </footer>
