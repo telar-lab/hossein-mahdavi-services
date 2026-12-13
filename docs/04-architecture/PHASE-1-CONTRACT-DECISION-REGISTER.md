@@ -1,6 +1,6 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.2.1  
+**Version:** 1.2.2  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
 **Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
