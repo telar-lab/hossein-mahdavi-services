@@ -446,3 +446,27 @@
 .dg-services-intro{max-width:900px;padding-block:38px 58px}.dg-services-intro h1{max-width:820px;margin:0;color:var(--color-navy);font-size:clamp(34px,4.4vw,56px);line-height:1.5}.dg-services-intro>p:not(.eyebrow){max-width:760px;margin:18px 0 26px;color:var(--color-ink-soft);font-size:16px;line-height:2.1}
 .dg-services-list{border-top:1px solid var(--color-line)}.dg-service-row{scroll-margin-top:28px;display:grid;grid-template-columns:130px minmax(0,1fr) 190px;align-items:start;gap:32px;padding:48px 0;border-bottom:1px solid var(--color-line)}.dg-service-row-meta{display:grid;gap:8px}.dg-service-row-meta span{color:var(--color-blue);font-size:28px;font-weight:900}.dg-service-row-meta small{color:var(--color-ink-soft);font-size:11px}.dg-service-row-main h2{margin:0;color:var(--color-navy);font-size:clamp(23px,2.7vw,32px);line-height:1.6}.dg-service-row-main>p{max-width:720px;color:var(--color-ink-soft);font-size:14px;line-height:2}.dg-service-row-main ul{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0;padding:0;list-style:none}.dg-service-row-main li{padding:7px 12px;border:1px solid var(--color-line);border-radius:8px;background:#f7f9fa;color:#42505b;font-size:11px}.dg-service-contact{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--color-line);border-radius:9px;color:var(--color-blue);font-size:12px;font-weight:850}.dg-service-contact:hover{border-color:var(--color-blue);background:var(--color-blue-tint)}.dg-service-warm .dg-service-row-meta span{color:#c77a37}.dg-service-note,.dg-services-note{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:64px;padding:38px;border-radius:20px;background:#f1f4f6}.dg-services-note h2{margin:0;color:var(--color-navy);font-size:clamp(22px,2.8vw,32px);line-height:1.6}.dg-services-note>p{margin:0;color:var(--color-ink-soft);font-size:14px;line-height:2}
 @media(max-width:760px){.dg-service-row{grid-template-columns:60px 1fr;gap:12px 18px;padding:32px 0}.dg-service-row-meta span{font-size:22px}.dg-service-row-meta small{font-size:9px}.dg-service-contact{grid-column:2;justify-self:start}.dg-services-note{grid-template-columns:1fr;gap:15px;margin-top:42px;padding:24px}.dg-services-intro{padding-block:20px 40px}.dg-services-intro h1{font-size:34px}}
+
+
+/* Dama Gostar image-led storytelling — original vector illustrations, not project evidence. */
+.dg-art-image{position:relative;z-index:1;width:min(100%,520px);aspect-ratio:920/760;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-radius:26px;background:#102131;box-shadow:0 28px 90px rgba(0,0,0,.28);transform:rotate(-2deg)}
+.dg-art-image img{object-fit:cover}
+.dg-art-index{position:absolute;inset-inline-start:2%;inset-block-end:5%;z-index:2;padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:7px;background:rgba(9,20,30,.76);color:#d5e4ed;font-size:9px;letter-spacing:.14em}
+.dg-feature-visual img,.dg-building-visual img{object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.dg-feature-visual:hover img,.dg-building-visual:hover img{transform:scale(1.035)}
+.dg-feature-visual{background:#dce8ee}
+.dg-building-visual{isolation:isolate}
+.dg-building-visual img{z-index:-1}
+.dg-building-label{z-index:1}
+.dg-reveal-root .dg-reveal-pending{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.dg-reveal-root .dg-reveal-pending.is-revealed{opacity:1;transform:translateY(0)}
+.dg-reveal-root .dg-reveal-pending:nth-child(even){transition-delay:.06s}
+@media(max-width:700px){
+ .dg-art-image{width:min(100%,460px);border-radius:20px;transform:none}
+ .dg-art-index{inset-inline-start:0;inset-block-end:0}
+ .dg-feature-visual img,.dg-building-visual img{object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){
+ .dg-reveal-root .dg-reveal-pending,.dg-reveal-root .dg-reveal-pending.is-revealed{opacity:1;transform:none;transition:none}
+ .dg-feature-visual img,.dg-building-visual img{transition:none}
+}
