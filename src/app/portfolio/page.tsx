@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <main className="container page-wrap portfolio-page-v2">
+      <div className="container page-wrap portfolio-page-v2">
         <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "نمونه‌کارها" }]} />
         <header className="portfolio-cover-v2">
           <div><p className="eyebrow">DAMA GOSTAR <span>/ 05 — SELECTED WORK</span></p><h1>هر پروژه، یک روایت مستند.</h1><p>این بخش برای نمایش تجربه‌های اجرایی واقعی و دارای مجوز انتشار طراحی شده است.</p></div>
@@ -26,7 +26,7 @@ export default function PortfolioPage() {
             <div className="empty-state-actions"><Link className="button button-primary" href="/services">حوزه‌های فعالیت</Link><Link className="button button-secondary" href="/contact">ارتباط با مجموعه</Link></div>
           </div>
         </section>
-      </main>
+      </div>
       <section className="portfolio-footer-band"><div className="container"><p className="eyebrow">PROJECT INQUIRY / 06</p><h2>برای بررسی نیاز پروژه خود، گفت‌وگو را آغاز کنید.</h2><Link className="button button-light" href="/contact">راه‌های ارتباطی</Link></div></section>
     </>
   );
