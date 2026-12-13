@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,19 +11,18 @@ export const metadata: Metadata = {
 
 export default function RequestServicePage() {
   return (
-    <div className="container page-wrap">
+    <main className="container page-wrap request-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "درخواست خدمات" }]} />
-      <PageIntro
-        eyebrow="درخواست خدمات"
-        title="نیاز خود را با ما مطرح کنید"
-        description="مسیر ثبت آنلاین درخواست پس از تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری اطلاعات و ارسال امن فعال خواهد شد."
-      />
-      <section className="notice-panel" aria-labelledby="request-status-title">
-        <span className="notice-label">ثبت آنلاین هنوز فعال نیست</span>
-        <h2 id="request-status-title">برای حفظ امنیت و پیگیری درخواست، این بخش در حال آماده‌سازی است</h2>
-        <p>در حال حاضر اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود. تا زمان تکمیل زیرساخت امن ثبت درخواست، می‌توانید مستقیماً تماس بگیرید.</p>
-        <a className="button button-primary" href={site.phoneHref} dir="ltr">{site.phone}</a>
+      <header className="request-cover-v2">
+        <div><p className="eyebrow">DAMA GOSTAR <span>/ 07 — SERVICE REQUEST</span></p><h1>درخواست خود را با ما مطرح کنید.</h1><p>مسیر ثبت آنلاین پس از تکمیل زیرساخت امن دریافت، اعتبارسنجی و نگهداری اطلاعات فعال خواهد شد.</p></div>
+        <div className="request-cover-code"><span>INTAKE</span><strong>07</strong><small>SECURE REQUEST</small></div>
+      </header>
+      <section className="request-status-v2">
+        <div className="request-status-mark" aria-hidden="true"><span>!</span></div>
+        <div className="request-status-copy"><p className="eyebrow">وضعیت ثبت آنلاین</p><h2>فرم دریافت اطلاعات هنوز فعال نیست.</h2><p>در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود. برای حفظ امنیت و امکان پیگیری درخواست، فرم تا زمان تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری و امنیت بارگذاری فایل فعال نخواهد شد.</p></div>
+        <div className="request-status-action"><a className="button button-primary" href={site.phoneHref}>تماس مستقیم</a><Link className="text-link" href="/contact">اطلاعات تماس</Link></div>
       </section>
-    </div>
+      <section className="request-next-v2"><span>BEFORE CONTACT</span><p>برای گفت‌وگوی اولیه، نوع سیستم، شرح کوتاه مسئله و شرایط کلی ساختمان را آماده کنید. از ارسال اطلاعات شخصی یا فایل از مسیرهای تأییدنشده خودداری کنید.</p></section>
+    </main>
   );
 }
