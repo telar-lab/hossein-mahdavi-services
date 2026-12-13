@@ -1,0 +1,179 @@
+# Dama Gostar — Art Direction & Visual Composition v2
+
+**Project:** HM-SERVICE-001 — Dama Gostar  
+**Version:** 2.0.0  
+**Date:** 2026-12-13  
+**Status:** Proposed replacement direction after owner rejection; not yet implemented or visually accepted  
+**Applies to:** Home, Services, About, Contact, Blog, Portfolio, Service Request and shared public shell  
+**Supersedes:** The exploratory forest/sage/ivory/copper concept direction and the generic emblem-in-rings hero composition  
+**Decision source:** `OWNER-FEEDBACK-VISUAL-DIRECTION-RESET-2026-12-13.md`
+
+## 1. Design decision
+
+The previous visual outcome is rejected at direction level. Do not treat this document as a request to polish the existing layout. Re-compose the public experience around a recognisable visual idea:
+
+**Precision-engineered comfort — a confident technical identity expressed through architectural composition, purposeful geometry, strong Persian typography and a disciplined cooling/heating colour relationship.**
+
+The website must feel like a specialist building-systems company, not a generic local-services template and not a consumer HVAC marketplace.
+
+This is a proposed art direction for implementation planning. It is not owner approval, client approval, or permission to publish unverified content.
+
+## 2. Binding brand and asset rules
+
+1. Preserve the canonical source artwork unchanged:
+   - `public/brand/dama-gostar-emblem.jpeg`
+   - `public/brand/dama-gostar-banner.jpeg`
+2. Use the approved digital palette in `BRAND-COLOR-IMPLEMENTATION.md`: navy, technical blue, artwork orange, accessible deep orange, silver and neutral surfaces.
+3. Do not reintroduce the superseded forest/sage/ivory/copper palette.
+4. The full banner's embedded wordmark must be checked against the approved public brand spelling before it is used as a prominent hero image. Until verified, it is reference material only. Do not crop, rewrite, recolour or retouch the canonical source.
+5. The emblem may be placed in a designed composition, but must not be trapped inside generic concentric rings, floating circles or ornamental badges.
+6. No generic stock HVAC images, AI-generated technicians, fake equipment installations, fabricated project photography, ratings, certifications, guarantees or performance metrics.
+7. Real photography may enter the public design only after its source, publication permission and subject/context are recorded.
+
+## 3. Visual grammar
+
+### 3.1 Composition
+
+- Use an editorial grid with intentional asymmetry; do not repeat the same two-column hero/card-section pattern on every route.
+- Establish one dominant visual anchor per major section. Supporting elements must reinforce it, not compete with it.
+- Use large, confident surfaces and carefully controlled negative space.
+- Use architectural alignment, sectional divisions, measurement-like ticks, fine rules, numbered labels and restrained technical annotations as a coherent system.
+- Technical linework must remain abstract and explanatory; it must not imply a real installation, measured result or engineering drawing for a client project.
+- Prefer horizontal editorial rows, split fields, layered panels and typographic compositions over generic icon cards.
+- Do not use decorative rings, excessive gradients, glassmorphism, heavy shadows, neon effects or motion-heavy decoration.
+
+### 3.2 Colour
+
+- **Navy** is the principal identity field for high-impact moments and section anchors.
+- **Technical blue** carries primary navigation and primary actions.
+- **Warm artwork orange** is a restrained visual signal for heating, emphasis and short highlights.
+- **Accessible deep orange** is used where orange text/focus must meet contrast requirements.
+- Blue/orange can distinguish cooling/heating pathways, but never as the only means of communicating meaning; labels and text remain explicit.
+- Silver/line colours define structure, not low-contrast body copy.
+- Neutral white/soft surfaces carry long-form reading.
+
+### 3.3 Typography
+
+- Persian-first, RTL-first, Vazirmatn.
+- Headlines should be short, decisive and compositionally integrated—not oversized text floating above generic cards.
+- Use a clear contrast between display headline, section title, explanatory body, eyebrow and technical metadata.
+- Avoid negative letter spacing on Persian text.
+- Preserve readable line lengths and generous line-height.
+
+## 4. Page composition blueprint
+
+### 4.1 Home — signature cover
+
+**Purpose:** establish the brand and category immediately, then give visitors one clear next step.
+
+Desktop:
+- Build a full-bleed navy editorial cover with a deliberately uneven split, not a conventional equal two-column hero.
+- Keep the headline and short category statement in the RTL-leading field; reserve a substantial visual field for the actual emblem as a large identity plate or cropped architectural anchor.
+- Compose the emblem with hard-edged framing, a controlled blue field and one restrained orange signal. No concentric rings.
+- Introduce a single strong horizontal or vertical technical axis that can become a recurring brand motif on later pages.
+- Place one primary action for contact/request and one quieter service-discovery link. Do not repeat the phone CTA in hero metadata and adjacent sections.
+- Do not use the full banner until its embedded wordmark is verified.
+
+Mobile:
+- Design a separate composition, not a scaled desktop grid.
+- Start with a compact brand signature and a concise two/three-line headline.
+- Use a stacked or edge-to-edge emblem plate with a clear crop and strong contrast.
+- Keep the primary action visible without requiring a long scroll; move secondary information below it.
+- Do not introduce horizontal scrolling, tiny technical labels or decorative geometry that competes with the headline.
+
+### 4.2 Home — activity discovery
+
+- Replace the repeated card-grid treatment with three editorial service-domain rows.
+- Each row has a clear number/label, short approved description and a distinct blue or orange structural cue.
+- Cooling and heating may have distinct visual accents, while building mechanical installations remain the broader context.
+- Use a compact overview; route detailed information to the Services page.
+- Do not publish a service detail that has not been approved by the business owner.
+
+### 4.3 Home — trust and contact
+
+- Build trust through clarity of process and accurate information, not unsupported claims or fabricated proof.
+- Use a single deliberate contact panel with phone and hours only where currently approved.
+- Do not add testimonials, review stars, years in business, warranty, emergency response or project metrics without evidence.
+
+### 4.4 Services
+
+- Present service domains as a structured catalogue with strong typographic hierarchy and varied editorial rows.
+- Give cooling and heating distinct visual cues; keep building mechanical installations as a coherent overarching category.
+- Service-detail pages use a consistent but non-generic sequence: need/context, confirmed scope, what information is useful before contact, process (only if verified), related service and one CTA.
+- Avoid a wall of identical cards and avoid technical claims that have not been checked by the client.
+
+### 4.5 About
+
+- Use a restrained editorial narrative, not a fabricated company-history timeline.
+- Prioritise verified identity, operating approach and service philosophy.
+- Leave team, workshop, technician and project imagery out until real approved assets exist.
+- Do not invent founding dates, staff size, licences, experience or partnerships.
+
+### 4.6 Portfolio
+
+- The page must remain honest while approved project evidence is unavailable.
+- Use a designed empty state that explains that verified examples will be published after approval; do not render fake cards or placeholder project thumbnails.
+- When real items are approved, use large editorial case-study entries rather than a generic masonry grid.
+
+### 4.7 Blog
+
+- Use a publication-like typographic system with strong title hierarchy and readable metadata.
+- If there are no approved articles, show an intentional empty state; do not fabricate article titles, authors, dates or thumbnails.
+- Article pages must prioritise readability and Persian typography.
+
+### 4.8 Contact and Service Request
+
+- Contact page should be direct, compact and action-oriented; avoid duplicating contact blocks throughout the site.
+- The request page should feel like a focused intake task, not a marketing landing page.
+- Keep form labels, required/optional status, validation, privacy explanation and error/success states explicit.
+- The form remains non-operational until the approved API, privacy, upload, retention and security contracts are implemented. Never show a false success state.
+
+## 5. Shared shell and responsive rules
+
+- Header must be compact and visually quiet; the brand mark/name are the anchor.
+- Desktop navigation should not compete with the hero headline.
+- Mobile navigation must have clear open/close state, keyboard operation and focus restoration.
+- Footer should close the visual narrative with concise navigation and verified contact details, not a second marketing hero.
+- Each route must have its own compositional rhythm while sharing the same brand grammar.
+- Validate at 360, 390, 640, 768, 900, 1024, 1280 and 1440 CSS pixels plus content-driven widths.
+- Mobile layout must have its own hierarchy, spacing and visual crop decisions.
+
+## 6. Motion and interaction
+
+- Use motion only to explain state or support hierarchy.
+- Keep transitions short and subtle; honour `prefers-reduced-motion`.
+- Focus-visible must be visually strong and never rely on colour alone.
+- Hover must not be the only way to reveal information.
+- Ensure all navigation, buttons, links and form controls have keyboard-accessible states.
+
+## 7. Implementation sequence
+
+1. Reconcile this direction with the current source and list the components/styles that must be retired or rewritten.
+2. Confirm banner wordmark consistency and canonical asset provenance; do not block the rest of the design on banner usage.
+3. Build the Home cover and responsive composition first, using only approved local assets.
+4. Recompose activity discovery and contact, then derive the page-level grammar for Services, About, Portfolio, Blog and Request.
+5. Remove obsolete generic patterns only when no remaining route depends on them; do not leave competing legacy styles active.
+6. Capture full-page rendered screenshots for every public route at mobile, tablet and desktop widths.
+7. Complete functional, keyboard, screen-reader, 200% zoom/reflow, reduced-motion and rendered-contrast checks.
+8. Record exact-head Web, Documentation and Browser Quality evidence. If hosted Actions cannot execute, mark them BLOCKED/NOT RUN and perform only verifiable free/local checks.
+9. Keep PR #48 Draft until owner visual approval, independent review and all release gates are complete.
+
+## 8. Acceptance checklist
+
+- [ ] The Home page has a distinctive composition that is visibly different from the rejected version.
+- [ ] The hero does not use generic concentric rings or the old emblem-in-rings motif.
+- [ ] The canonical emblem and banner originals are unchanged.
+- [ ] Banner wordmark consistency is checked before prominent use.
+- [ ] Approved navy/blue/orange palette is used; exploratory green palette is absent.
+- [ ] Service discovery uses varied editorial compositions, not repetitive generic cards.
+- [ ] Mobile is composed independently and reviewed at narrow widths.
+- [ ] All routes share a coherent visual grammar without becoming identical templates.
+- [ ] No fabricated imagery, claims, projects, testimonials or article content is present.
+- [ ] Contact and request journeys are clear and accurate.
+- [ ] All public routes have full-page mobile/tablet/desktop screenshot evidence.
+- [ ] Accessibility, interaction, contrast and exact-head quality gates are evidenced.
+- [ ] Owner visual approval is explicitly recorded.
+
+## 9. Non-authorizations
+
+This direction does not authorize PR merge, Production deployment, domain/DNS changes, Vercel settings changes, backend/API/database/auth activation, request persistence, changes to canonical artwork, paid tooling, or publication of unapproved content.
