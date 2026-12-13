@@ -189,3 +189,14 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
 - Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
 - No conclusion about root cause of GitHub runner failures.
+
+## Current handoff — 2026-12-13: design reset
+
+- Current PR #48 remains Draft/open/unmerged. Do not merge or deploy.
+- Existing Figma source is exploratory only and must not be used as the design-to-code source.
+- Preliminary research baseline is recorded at `docs/02-ux/COMPETITIVE-UX-RESEARCH-BASELINE.md`.
+- Follow the new autonomous execution protocol at `docs/engineering/AUTONOMOUS-EXECUTION-PROTOCOL.md`.
+- Next unblocked work: deepen direct competitor review, define customer intents and journey map, build sitemap/page architecture and content evidence matrix, then prepare three differentiated design concepts.
+- Figma MCP Starter quota is currently exhausted; further Figma work is blocked until the tool quota resets or access changes. Do not create mock completion claims.
+- The owner should only be interrupted for material creative direction selection after the three concepts exist, client-only facts/assets/approvals, or actions requiring explicit authorization.
+- Application code remains untouched by this design reset. Existing CI runner-allocation and Preview quota blockers remain as last verified; recheck before relying on old deployment/CI status.
