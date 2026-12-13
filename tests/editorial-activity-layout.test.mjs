@@ -82,3 +82,20 @@ test("public information architecture avoids invented credentials and project pr
   assert.match(portfolio, /مستند و مجاز به انتشار/);
   assert.match(blog, /عنوان، نویسنده یا تاریخ ساختگی/);
 });
+
+
+test("public routes use the single main landmark provided by the root layout", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(layout, /<main id="main-content">/);
+  for (const path of [
+    "../src/app/services/page.tsx",
+    "../src/app/about/page.tsx",
+    "../src/app/contact/page.tsx",
+    "../src/app/portfolio/page.tsx",
+    "../src/app/blog/page.tsx",
+    "../src/app/request-service/page.tsx",
+  ]) {
+    const page = await read(path);
+    assert.doesNotMatch(page, /<main(?:\\s|>)/);
+  }
+});
