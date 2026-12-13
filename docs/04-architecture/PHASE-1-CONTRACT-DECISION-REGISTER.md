@@ -1,6 +1,6 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
 **Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
@@ -161,3 +161,18 @@ The next repository work must:
 4. Keep PR #45 separate from main until its lockfile, reproducible dependency installation, exact-head CI, design integration, and applicable UX QA are complete.
 5. Do not start migrations, backend request persistence, admin authentication, or private upload implementation until the corresponding contract and host/security gates are closed.
 6. Do not claim Staging or Production readiness without actual environment and acceptance evidence.
+
+## 11. Cross-document contract conflicts — 2026-12-13
+
+Endpoint-level reconciliation against the PRD and Admin UX found material conflicts that were not explicit in the prior gap tables:
+
+| ID | Conflict | Evidence | Required decision |
+|---|---|---|---|
+| CON-01 | Request status vocabulary | PRD §5 defines `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; Admin UX §7 proposes `New`, `Reviewing`, `Contacted`, `Completed`, `Closed`; database design leaves `status` unconstrained | Owner/client approves canonical machine values, Persian labels, allowed transitions, terminal states and reopening rules. No migrations or status API before approval. |
+| CON-02 | Service selection requiredness | PRD §4 says Service is required in the submitted form; DB design permits nullable service for a generic request; API contract says service may be omitted | Owner/client confirms whether generic requests are in scope. Align form, API and database nullability. |
+| CON-03 | Blog vs articles API naming | Public routes use `/blog` and `/blog/[slug]`; API baseline proposes `/articles` and `/articles/{slug}` | Document the UI-to-API resource mapping and choose canonical API naming before OpenAPI generation. |
+| CON-04 | Preferred-contact meaning | PRD says optional preferred contact time with type pending; DB lists `preferred_contact_at OR preferred_contact_period` | Owner/client chooses date/time, time window or call preference. |
+| CON-05 | Upload policy and transport | Security proposal lists JPEG/PNG/WebP, 5 MB/image and max 3; API leaves multipart vs temporary upload open; host capacity is unknown | Confirm limits against product need and actual host constraints; freeze request-size and private media semantics. |
+| CON-06 | Admin notes semantics | DB includes `admin_notes`; Admin UX mentions an internal note field only if separately approved | Decide inclusion, visibility, mutability, audit history and deletion semantics before exposing an endpoint. |
+
+The endpoint-level coverage and conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. These conflicts are deliberately not resolved by engineering inference. Issue #42 remains open.
