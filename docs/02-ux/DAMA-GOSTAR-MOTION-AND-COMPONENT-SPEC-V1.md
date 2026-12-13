@@ -229,3 +229,8 @@ Before coding the next visual increment:
 ## 12. Definition of done
 
 A component is complete only when its responsive behavior, interaction states, keyboard behavior, reduced-motion behavior, semantic markup, content source, image provenance and tests are documented. A smooth animation or attractive screenshot alone is not acceptance.
+
+
+## Business-positioning correction — 2026-12-14
+
+Visuals and motion must represent residential/building services: air conditioners, heating packages, building plumbing and ordinary building mechanical systems. Do not use industrial plants, factory equipment, large industrial HVAC scenes or imagery that implies an industrial contractor. Any generated imagery is illustrative, never evidence of completed Dama Gostar work.
