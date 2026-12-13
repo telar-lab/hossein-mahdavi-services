@@ -88,3 +88,10 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Proposed preservation defaults: RESTRICT for request/history/media references; SET NULL only where the child remains independently meaningful; soft-delete/archive instead of ordinary hard delete; storage-object cleanup is separate from relational deletion and requires an approved lifecycle.
 - Linked the matrix from DB-05 in `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md` v1.2.2. This is a technical proposal, not a migration specification or authorization.
 - Retention/anonymization, attachment cleanup, business-settings media representation, attribution snapshots and exact host database compatibility remain open. No migrations, data changes or DB test PASS are claimed.
+
+
+## Exact-head documentation CI result — 2026-12-13
+
+- Latest PR #43 head at verification: `ad02e0b2ef65e473e6af6e1030ea59ccbc0bef9b`.
+- Documentation Quality run #49140563655 / job #151164262372 completed as failure before any steps. Jobs API returned `runner_id=0`, empty runner identity and `steps=[]`. This indicates no documentation validator/test command is evidenced as executed; do not classify it as a content/test failure or a PASS.
+- Root cause is still not exposed by the connected GitHub API. CI remains NOT VERIFIED / BLOCKED. No paid runner, billing, plan or permission changes attempted.
