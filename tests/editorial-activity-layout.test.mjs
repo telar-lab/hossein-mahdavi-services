@@ -96,6 +96,6 @@ test("public routes use the single main landmark provided by the root layout", a
     "../src/app/request-service/page.tsx",
   ]) {
     const page = await read(path);
-    assert.doesNotMatch(page, /<main(?:\\s|>)/);
+    assert.doesNotMatch(page, /<main(?:\s|>)/);
   }
 });
