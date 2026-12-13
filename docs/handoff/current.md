@@ -80,3 +80,11 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Added the same conflicts to `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`: (1) three competing request-status vocabularies, (2) required service in PRD versus nullable/generic request in DB/API, (3) `/blog` UI routes versus `/articles` API resources, (4) unresolved preferred-contact representation, (5) provisional upload limits and transport, and (6) undefined admin-note semantics.
 - These are now explicit blockers rather than hidden assumptions. No schema or endpoint behavior has been chosen on behalf of the owner/client. No machine-readable OpenAPI contract or backend implementation is claimed.
 - Documentation validation has not been executed in this session; exact-head CI remains NOT VERIFIED until workflow steps run successfully. PR #43 remains Draft/open/unmerged.
+
+
+## Database referential-integrity proposal — 2026-12-13
+
+- Added `docs/05-database/FOREIGN-KEY-AND-DELETE-MATRIX.md` with a relation-by-relation proposed FK action matrix for services, categories, requests, attachments, status history, portfolio, articles, media and administrator references.
+- Proposed preservation defaults: RESTRICT for request/history/media references; SET NULL only where the child remains independently meaningful; soft-delete/archive instead of ordinary hard delete; storage-object cleanup is separate from relational deletion and requires an approved lifecycle.
+- Linked the matrix from DB-05 in `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md` v1.2.2. This is a technical proposal, not a migration specification or authorization.
+- Retention/anonymization, attachment cleanup, business-settings media representation, attribution snapshots and exact host database compatibility remain open. No migrations, data changes or DB test PASS are claimed.
