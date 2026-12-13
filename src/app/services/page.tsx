@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { PageIntro } from "@/components/page-intro";
 import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
 
@@ -11,35 +11,51 @@ export const metadata: Metadata = {
 };
 
 const areas = [
-  { number: "01", title: "تأسیسات مکانیکی ساختمان", note: "چارچوب اصلی فعالیت اعلام‌شده مجموعه" },
-  { number: "02", title: "سیستم‌های سرمایشی", note: "بررسی نیاز و امکان ارائه خدمت با هماهنگی" },
-  { number: "03", title: "سیستم‌های گرمایشی", note: "بررسی نیاز و امکان ارائه خدمت با هماهنگی" },
+  { number: "01", code: "BUILDING SYSTEMS", tone: "blue", title: "تأسیسات مکانیکی ساختمان", note: "چارچوب اصلی فعالیت اعلام‌شده مجموعه؛ جزئیات هر درخواست بر اساس شرایط پروژه بررسی می‌شود." },
+  { number: "02", code: "COOLING", tone: "blue", title: "سیستم‌های سرمایشی", note: "موضوعات مرتبط با سرمایش ساختمان در این حوزه مطرح و برای بررسی اولیه هماهنگ می‌شود." },
+  { number: "03", code: "HEATING", tone: "orange", title: "سیستم‌های گرمایشی", note: "نیازهای مرتبط با گرمایش ساختمان نیز در چارچوب فعالیت مجموعه قرار می‌گیرد." },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="container page-wrap">
+    <main className="container page-wrap services-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "حوزه فعالیت" }]} />
-      <PageIntro
-        eyebrow="دما گستر"
-        title="حوزه فعالیت"
-        description="دما گستر در زمینه تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. جزئیات خدمات قابل ارائه پس از بررسی نیاز و هماهنگی مشخص می‌شود."
-      />
-      <section className="services-editorial" aria-label="محورهای فعالیت مجموعه">
+      <header className="services-cover">
+        <div className="services-cover-copy">
+          <p className="eyebrow">DAMA GOSTAR <span>/ 02 — EXPERTISE</span></p>
+          <h1>سیستم‌های ساختمان، با نگاهی یکپارچه به آسایش</h1>
+          <p>حوزه فعالیت دما گستر بر تأسیسات مکانیکی ساختمان و دو قلمرو اصلی سرمایش و گرمایش متمرکز است. شرح دقیق خدمات پس از بررسی نیاز و هماهنگی مشخص می‌شود.</p>
+        </div>
+        <div className="services-cover-index" aria-hidden="true">
+          <span>DG</span><strong>03</strong><small>AREAS OF ACTIVITY</small>
+        </div>
+      </header>
+
+      <section className="services-catalogue-v2" aria-label="محورهای فعالیت مجموعه">
         {areas.map((area) => (
-          <article className="services-editorial-row" key={area.number}>
-            <span className="services-editorial-number">{area.number}</span>
-            <h2>{area.title}</h2>
-            <p>{area.note}</p>
+          <article className={`services-v2-row services-v2-row-${area.tone}`} key={area.number}>
+            <span className="services-v2-number">{area.number}</span>
+            <div className="services-v2-main">
+              <p>{area.code}</p>
+              <h2>{area.title}</h2>
+            </div>
+            <p className="services-v2-note">{area.note}</p>
+            <span className="services-v2-axis" aria-hidden="true" />
           </article>
         ))}
       </section>
-      <section className="notice-panel services-notice" aria-labelledby="services-pending-title">
-        <span className="notice-label">اطلاعات در حال تکمیل</span>
-        <h2 id="services-pending-title">فهرست تفصیلی خدمات هنوز منتشر نشده است</h2>
-        <p>برای جلوگیری از نمایش اطلاعات تأییدنشده، شرح خدمات و صفحات جزئی تا نهایی‌شدن فهرست و تأیید مالک کسب‌وکار منتشر نمی‌شوند.</p>
-        <a className="button button-primary" href={site.phoneHref}>تماس برای بررسی نیاز</a>
+
+      <section className="services-process-note">
+        <div>
+          <p className="eyebrow">شفافیت در معرفی خدمات</p>
+          <h2>هر درخواست، ابتدا نیازسنجی می‌شود.</h2>
+        </div>
+        <p>فهرست جزئی خدمات، محدوده پوشش، شرایط اجرا و تعهدات هنوز نیازمند تأیید نهایی مجموعه است. برای جلوگیری از ارائه اطلاعات نادرست، جزئیات تأییدنشده در این صفحه درج نشده‌اند.</p>
       </section>
-    </div>
+      <div className="services-page-cta">
+        <span>برای مطرح‌کردن موضوع پروژه</span>
+        <Link className="button button-primary" href="/contact">راه‌های ارتباطی</Link>
+      </div>
+    </main>
   );
 }
