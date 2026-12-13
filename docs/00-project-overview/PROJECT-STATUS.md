@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.22.0  
+**Version:** 2.23.0  
 **Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux; current head 4c83375a); latest code-bearing SHA d1b8f1d has a READY Preview; current-head Actions are not verified; previous visual direction rejected and v2 art direction documented; implementation and owner visual QA remain open
 **Last reviewed:** 2026-12-13  
 **Project:** Dama Gostar Service Platform  
