@@ -51,3 +51,33 @@ Search results surfaced local service listings including Sari Warm (boiler/packa
 ## 6. Decision boundary
 
 This document is a research baseline, not a visual direction approval. The existing Figma file is retained as exploratory material only until the research, information architecture, and competing visual concepts are completed and reviewed.
+
+
+## 7. Direct website teardown — selected references
+
+This pass inspected the live page structure and publicly rendered content available through the web index. It is a content/IA teardown, not a pixel-perfect screenshot audit; viewport-specific visual behavior and accessibility still require browser capture.
+
+| Reference | Observable pattern | Transferable lesson | Do not copy without evidence |
+|---|---|---|---|
+| Guin Service — https://www.guinservice.com/ | Multi-service architecture; separate HVAC, plumbing, water-heater and generator branches; service-area pages; booking/quote actions; testimonials and maintenance plan | Group services into a comprehensible taxonomy; connect service pages to one clear next step; create location pages only when coverage is real | 24/7 availability, 65+ years, licenses, guarantees, review statements, maintenance plan and other proof claims |
+| Hargrave Heating — https://hargraveheating.com/ | Distinct Heating/Cooling/Ductwork/Hydronic/Air Quality services; maintenance plan; partner-brand section; visible Book Now; review widget with source attribution | Service taxonomy and trust evidence should be specific and sourced; distinguish actual service scope from broad positioning | Brand partnerships, licensed technician claims, awards, review totals, financing and maintenance coverage |
+| Lozier Heating & Cooling — https://www.lozierheatingcooling.com/ | Explicit Residential/Commercial segmentation; separate commercial service paths; request quote flow changes by customer type and equipment category | Consider a lightweight household/commercial intent choice if it materially changes the questions and follow-up process | 24-hour emergency claims, response-time promise, product catalog and long multi-step fields without operational need |
+| Taunton Trades — https://tauntontrades.ca/ | Work/project showcase, services, supplier list, location coverage, contact CTA | A genuine project library can serve as visual proof and explain capabilities when the business has documented examples | Supplier relationships, licensing/insurance, years of experience, service regions or project volume |
+| Evergreen Home Heating — https://evergreenhomeheatingandenergy.com/ | Strong category-led hero, clear estimate/service split, segmented service taxonomy, review totals and process video | First screen should identify category and next action; offer separate paths for planned estimate versus existing-service need | Review scores/counts, operating since date, rebates, financing, 24/7 service, or quantified experience |
+
+### 7.1 Cross-reference findings
+
+- **Service architecture:** Guin, Hargrave, Lozier and Evergreen all expose service-specific pathways rather than hiding all work under one generic “Services” page. Dama Gostar should use distinct service detail routes once the client confirms the exact catalogue.
+- **Residential vs commercial:** Lozier makes the distinction explicit before quote intake. This supports evaluating a simple customer-type selector for Dama Gostar, but the form should not be expanded until the client's response workflow is known.
+- **Evidence-led trust:** Hargrave and Evergreen attach reviews to a named third-party source; Guin shows testimonials and maintenance claims; Taunton uses project evidence. The lesson is provenance, not adding decorative stars or claims.
+- **Different conversion intents:** Evergreen distinguishes free estimate from scheduling a service; Guin distinguishes schedule from instant quote. Dama Gostar's Phase 1 has request intake but not live scheduling, so use “request service” and “contact” rather than “book appointment”.
+- **Content depth:** service pages should explain actual scope and customer need. Do not copy the competitor's broad service taxonomy; the client's confirmed service list is the sole source for what Dama Gostar offers.
+
+### 7.2 Research decisions updated
+
+1. Keep the public sitemap service-led and create individual service detail pages only for confirmed services.
+2. Keep the service-request path distinct from direct phone contact; no live calendar or booking language.
+3. Test a household/commercial selector in UX exploration, but keep it optional until the owner confirms the operational difference.
+4. Reserve trust and portfolio sections for verifiable evidence with source/permission records.
+5. The three visual directions must explore different editorial compositions and image strategies, not simply recolor the same template.
+
