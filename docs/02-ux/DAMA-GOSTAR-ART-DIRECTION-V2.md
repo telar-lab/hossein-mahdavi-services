@@ -250,3 +250,136 @@ The old generic empty-state patterns are replaced on these routes with distinct 
 - Exact-source GitHub Actions on this commit: Web `49147898725`, Documentation `49147898730`, Browser `49147898729`; all completed with failure before steps. Jobs `151187769171`, `151187769455`, `151187769397` each report `steps=null` and `logs_url=null`; no tests or browser checks are evidenced as executed.
 - Vercel combined status for this code SHA remains failure with the previously observed build-rate-limit/upgrade target. No deployment was found for this exact source SHA. The latest READY Preview predates this source correction and must not be used as evidence that this fix was built or rendered.
 - Continue with free-tier paths only. Do not upgrade or create a billable Vercel Sandbox. PR #48 remains Draft/open/unmerged. No Production, DNS/domain, Vercel settings, billing, backend/API/database/auth or canonical artwork changes.
+
+
+## 12. Owner clarification — target is a complete, high-impact company experience — 2026-12-14
+
+The owner clarified the intended quality bar through three live references:
+- Pure Air Cooling & Heating: https://www.pureair-coolingheating.com/
+- KONE: https://www.kone.com/
+- Schindler: https://www.schindler.com/en.html
+
+These are references for ambition and experience quality, not templates to copy. The intended result is emphatically **not** a minimal brochure site, a simple corporate landing page, or a stack of generic service cards.
+
+### 12.1 Product-level design goal
+
+Build a complete, visually distinctive, highly usable digital front door for Dama Gostar: a visitor should immediately understand what the company does, recognise that the company can address their need, find the relevant solution without hunting, trust the presentation, and take a clear next step.
+
+Visual impact is a first-class requirement alongside usability, accessibility and findability. These qualities are not trade-offs:
+- Visually memorable, not visually noisy.
+- Rich and complete, not cluttered.
+- Premium and confident, not an imitation of a global brand.
+- Easy to navigate, not simplified by hiding important content.
+- Action-oriented, not pushy or full of competing calls to action.
+
+### 12.2 What to learn from the references
+
+**Pure Air — service conversion and local clarity**
+- A clear service menu spanning cooling, heating, maintenance, repair and related needs.
+- Repeated but purposeful paths to request a quote, schedule repair or maintenance, and contact the company.
+- A practical visitor journey: identify need → select service → understand offering → contact/request.
+- Use this as a reference for making services and actions immediately discoverable, not as a visual ceiling.
+
+**KONE — brand confidence, editorial storytelling and breadth**
+- A confident brand statement and strong visual storytelling.
+- Clear separation between company, offering, innovation, sustainability and news.
+- Product/service discovery that supports different audiences and stages of the equipment lifecycle.
+- Strong imagery and editorial modules that communicate scale and capability.
+- Use this as a reference for brand presence, content depth and coherent navigation, without inventing Dama Gostar's scale, history, credentials or capabilities.
+
+**Schindler — audience and solution pathways**
+- Product categories are explicit and quickly discoverable.
+- Distinct paths for building owners/managers and architects/specifiers.
+- Clear paths to product information, service, modernization, digital solutions, resources and contact.
+- Use this as a reference for task-based navigation and audience-aware information architecture.
+
+### 12.3 Required visitor journeys
+
+The experience must serve at least these visitor intents, with terminology validated against the client's actual business:
+
+1. I need a new heating/cooling system or equipment.
+2. I need repair, troubleshooting or maintenance.
+3. I need building mechanical installations or a project-level solution.
+4. I am planning/designing a building and need technical guidance or a proposal.
+5. I want to understand the company, see evidence of completed work, and decide whether to contact it.
+6. I need a fast way to call or submit an inquiry.
+
+The home page must not force every visitor through the same generic "Contact us" path. It should make the most likely needs visible and route visitors to the appropriate service or inquiry flow. Do not expose a journey as an available service until the client confirms that Dama Gostar actually provides it.
+
+### 12.4 Experience and information architecture implications
+
+Re-evaluate the entire public information architecture rather than treating the current route list as fixed. Candidate top-level navigation, subject to client confirmation:
+- Home
+- Solutions / Services
+  - Cooling
+  - Heating
+  - Building mechanical installations
+  - Repair and maintenance (only confirmed scopes)
+- Projects / Portfolio
+- Industries or building types (only if Dama Gostar serves distinct segments)
+- About the company
+- Knowledge / Insights
+- Contact / Request consultation
+
+The header should provide clear access to primary solutions and a persistent, visually distinct contact/request action. On mobile, priority tasks and phone/contact access must remain obvious, not buried in a complex menu.
+
+### 12.5 Home page must behave like a real company gateway
+
+The Home page should be planned as a sequence of useful, visually varied modules, not a single hero followed by repetitive cards. Evaluate this composition:
+1. High-impact brand cover: a strong, memorable visual, concise positioning, and one primary next step.
+2. Need-based solution selector: let visitors identify their requirement (cooling, heating, installation/project, repair/maintenance where confirmed).
+3. Featured capabilities: rich editorial sections with meaningful imagery/diagrams and clear routes to detail.
+4. How engagement works: explain inquiry, assessment, proposal, execution and support only to the extent the client verifies this process.
+5. Project proof: approved real project stories, photography, scope and outcomes; if none are approved, do not fabricate them.
+6. Why Dama Gostar: evidence-backed differentiators, not generic claims.
+7. Knowledge/technical guidance: useful educational content if editorial ownership exists.
+8. Prominent contact/request module with multiple appropriate contact methods, validated details and clear expectations.
+
+The order and modules should be tested against real content and business priorities; this is a planning blueprint, not a mandate to publish empty sections.
+
+### 12.6 Visual quality bar
+
+- The first viewport must create a strong impression through scale, art direction, imagery, typography, colour, contrast and composition—not merely a large logo and slogan.
+- Use high-quality, relevant, real imagery of HVAC equipment, building environments, installations and technical work where rights and provenance are confirmed. If approved project photography is unavailable, commission/create a coherent non-deceptive visual system (e.g. product imagery, abstract technical illustration, architectural details); do not fabricate completed work.
+- Create varied page rhythms: full-bleed visual sections, asymmetric editorial layouts, product/service showcases, split panels, technical diagrams, proof-led case studies and restrained data visualisations where real data exists.
+- Use purposeful micro-interactions and restrained motion to improve orientation and perceived quality; respect reduced-motion preferences and never sacrifice performance or accessibility.
+- Every page must feel intentionally art-directed while belonging to one recognisable brand system.
+- Do not use the current v2 direction as a reason to keep the site sparse. The existing navy/blue/orange technical language is a foundation, not a limit on depth, richness or visual ambition.
+
+### 12.7 Conversion, usability and accessibility requirements
+
+- Primary user tasks must be reachable within one or two clear navigation decisions.
+- Service detail pages must answer: what need does this solve, who is it for, what is included, what information is needed, what happens next, and how to contact the company.
+- Use persistent contact affordances where helpful, but avoid duplicating competing CTA blocks.
+- Forms must be short, understandable, mobile-friendly, secure and operational only after backend/privacy contracts are approved.
+- Provide clear active/current states, breadcrumbs where useful, search only if the content volume warrants it, and helpful empty/error/success states.
+- Meet keyboard, screen-reader, focus, contrast, zoom/reflow, touch-target and reduced-motion requirements.
+- Performance is part of UX: optimize image delivery, loading strategy, font use and client-side JavaScript.
+
+### 12.8 Mandatory design process reset
+
+Do not continue adding isolated visual fixes to the current page implementation. Before further page coding:
+1. Produce a complete sitemap and audience/task matrix.
+2. Define the actual service taxonomy and content model from confirmed client scope.
+3. Create a section-by-section Home page storyboard with real content needs and asset requirements.
+4. Define at least two materially different visual composition directions, both meeting the quality bar; select one based on the client's brand and content, not convenience.
+5. Define reusable components and page templates for Home, service category, service detail, project detail, About, Insights and Contact.
+6. Create desktop and mobile design compositions, including the first viewport and at least one full-page Home concept.
+7. Audit assets and identify missing real photography/content; create an explicit client-input list.
+8. Only then implement and validate the approved direction in the application.
+
+### 12.9 Acceptance standard
+
+A design is not accepted merely because it compiles or is responsive. It must demonstrate:
+- A memorable, premium and credible first impression.
+- Immediate understanding of Dama Gostar's real offering.
+- Clear task-based navigation for the visitor journeys above.
+- Enough depth and content architecture to answer customer questions.
+- Strong visual storytelling and intentional image use.
+- Distinctive but consistent page compositions.
+- Mobile usability equal in quality to desktop.
+- Accessible interaction and readable content.
+- Evidence-based claims and authentic assets.
+- Owner review of rendered desktop and mobile pages before PR approval.
+
+**Owner clarification supersedes any interpretation of v2 that would lead to a sparse, generic, minimalist or card-only company site.** This section resets the design process; it does not authorize publishing unverified claims/assets, merging PR #48, Production deployment, domain/DNS changes, backend activation, or paid tooling.
