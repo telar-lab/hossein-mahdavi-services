@@ -340,3 +340,8 @@ Implemented on the feature branch:
 - Updated UI/content tests to match the actual current page structure and keep unapproved service detail routes disabled.
 
 No production deployment, merge, DNS/domain, API/database/auth, paid tooling or public service catalogue activation. Tests have been edited but not yet run; CI/build/rendered visual QA must be checked on the current head.
+
+
+## Latest CI observation — 2026-12-14
+
+After the owner-scope and image implementation commits, the latest PR head was 67c642a59653ae7a4a0c3bb3e3d09ad471ce327d. GitHub Actions created runs 49180834540 (Documentation integrity), 49180834537 (Browser Quality) and 49180834530 (Web Quality); all completed as failure, but each job returned zero steps. The job-step endpoints were empty and log download returned BlobNotFound/404. This indicates the jobs did not expose a test/build step or actionable diagnostic; it is not evidence that the new tests failed. Vercel status also reported failure. Runtime build, test execution and rendered QA remain unverified. A source-level assertion review confirmed the new page references and service labels are present, but that is not a substitute for running the suite.
