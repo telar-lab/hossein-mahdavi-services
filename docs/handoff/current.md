@@ -450,3 +450,8 @@ Technology note: package.json currently contains Next.js/React only; shadcn/ui, 
 Visual assets: a generated industrial-mechanical-room image was created as an illustrative visual candidate. It is not a Dama Gostar project photograph or evidence of work, and it has not yet been committed into the repository. Any generated imagery used publicly must be clearly non-evidentiary and must not depict fake staff, project proof, logos or claims.
 
 The two visual directions are proposals, not owner selection. No application code was changed in this increment. PR #48 remains Draft/open/unmerged. Exact-head build, CI, rendered screenshot, responsive, keyboard, screen-reader, reduced-motion and visual acceptance must be rechecked after these documentation commits. No merge, Production, DNS/domain, backend/API/database/auth or paid tooling changes.
+
+
+## Recommended design execution direction — 2026-12-14
+
+The delivery recommendation is a hybrid: Architectural Cinema for the Home brand entrance and major service features, with the Editorial Engineering Journal layout for service detail pages and Insights. This balances the requested high-impact imagery and smooth section reveals with the content depth, readability and crawlable explanatory copy required for SEO. It is the recommended implementation baseline following the owner's delegation to devise the experience; it does not approve unverified business claims or assets. See DAMA-GOSTAR-VISUAL-DIRECTIONS-V1.md.
