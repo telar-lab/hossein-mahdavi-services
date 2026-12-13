@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: [{ url: "/brand/dama-gostar-banner.jpeg", alt: site.name }],
+    images: [{ url: "/images/dg-home-systems.svg", alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: ["/brand/dama-gostar-banner.jpeg"],
+    images: ["/images/dg-home-systems.svg"],
   },
   robots: { index: indexingEnabled, follow: indexingEnabled },
 };
