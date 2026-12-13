@@ -128,3 +128,84 @@
 .section-muted{background:var(--color-surface-soft)}
 .text-link{color:var(--color-blue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.activity-card,.text-link::after{transition:none}}
+
+
+/* Art Direction v2 — asymmetrical architectural cover (Home only). */
+.hero-v2{min-height:690px;display:block;padding-block:0;background:var(--color-navy);color:#fff}
+.hero-v2::before{display:none}
+.hero-v2-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(34px,6vw,92px);padding-block:76px 54px}
+.hero-v2-copy{position:relative;z-index:2;max-width:660px}
+.hero-v2-kicker{display:flex;align-items:center;gap:14px;margin:0 0 25px;color:#d4e0e9;font-size:12px;font-weight:800}
+.hero-v2-kicker-index{display:inline-flex;min-height:28px;align-items:center;padding:3px 9px;border:1px solid rgba(255,255,255,.25);color:#f5bd8c;font-size:10px;letter-spacing:.08em}
+.hero-v2 h1{max-width:660px;margin:0;color:#fff;font-size:clamp(42px,5.5vw,76px);font-weight:850;line-height:1.42;letter-spacing:normal}
+.hero-v2-description{max-width:570px;margin:22px 0 0;color:#cbd7e0;font-size:16px;line-height:2.1}
+.hero-v2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:31px}
+.hero-v2-actions .button{min-height:54px;padding-inline:25px}
+.hero-v2-secondary{display:inline-flex;align-items:center;gap:10px;color:#e5edf3;font-size:13px;font-weight:800}
+.hero-v2-secondary span{color:var(--color-orange);font-size:20px;transition:transform .18s ease}
+.hero-v2-secondary:hover span{transform:translateX(-4px)}
+.hero-v2-domain-line{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;padding-top:17px;border-top:1px solid rgba(255,255,255,.17)}
+.hero-v2-domain-line span{padding-inline:15px;border-inline-start:1px solid rgba(255,255,255,.2);color:#b8c6d1;font-size:11px}
+.hero-v2-domain-line span:first-child{padding-inline-start:0;border-inline-start:0;color:#fff}
+.hero-v2-stage{position:relative;min-height:510px;isolation:isolate}
+.hero-v2-stage::before{position:absolute;inset:30px 11% 22px 0;z-index:-1;border:1px solid rgba(174,199,217,.35);border-inline-start:8px solid var(--color-blue);content:""}
+.hero-v2-stage::after{position:absolute;inset-inline-start:0;inset-block-end:22px;width:62%;height:8px;background:var(--color-orange);content:""}
+.hero-v2-stage-meta{position:absolute;inset-block-start:0;inset-inline:11% 0;display:flex;justify-content:space-between;color:#91a5b5;font-size:9px;font-weight:800;letter-spacing:.12em}
+.hero-v2-stage-frame{position:absolute;inset:48px 16% 58px 8%;overflow:hidden;background:#dce4e9}
+.hero-v2-emblem-plate{position:absolute;inset:0;overflow:hidden;background:#fff;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
+.hero-v2-emblem{object-fit:contain;padding:7%;mix-blend-mode:multiply}
+.hero-v2-stage-axis{position:absolute;inset-block:0;inset-inline-start:13%;width:1px;background:rgba(16,25,35,.18)}
+.hero-v2-stage-vertical{position:absolute;inset-inline-end:12px;inset-block:18px;color:#526373;font-size:8px;font-weight:900;letter-spacing:.14em;writing-mode:vertical-rl}
+.hero-v2-stage-code{position:absolute;inset-inline-start:16px;inset-block-end:13px;color:#33495a;font-size:10px;font-weight:900;letter-spacing:.08em}
+.hero-v2-temperature{position:absolute;inset-inline-end:0;inset-block-end:0;display:flex;gap:18px;padding:10px 0 0 14px;background:var(--color-navy)}
+.hero-v2-temperature span{display:inline-flex;align-items:center;gap:7px;color:#d7e1e9;font-size:11px;font-weight:800}
+.hero-v2-temperature i{display:block;width:8px;height:8px;background:var(--color-blue)}
+.hero-v2-temperature-orange i{background:var(--color-orange)}
+.hero-v2-baseline{display:flex;justify-content:space-between;gap:16px;padding-block:15px 19px;border-top:1px solid rgba(255,255,255,.15);color:#9eafbc;font-size:10px}
+.home-section-index{color:#9aaab6;font-size:10px;font-weight:700}
+.activity-editorial-row-blue .activity-editorial-number{color:var(--color-blue)}
+.activity-editorial-row-orange .activity-editorial-number{color:var(--color-focus)}
+.activity-editorial-row-orange .activity-editorial-mark{border-color:rgba(184,91,22,.25);background:#fff5ed;color:var(--color-focus)}
+.home-contact-feature{grid-template-columns:minmax(0,1fr) auto}
+.home-contact-feature .contact-feature-actions{min-width:190px}
+.home-contact-note{max-width:190px;color:#aebdca;font-size:10px;line-height:1.8}
+.home-contact-section{padding-block:82px}
+@media(max-width:900px){
+ .hero-v2{min-height:0}
+ .hero-v2-grid{grid-template-columns:1fr;gap:42px;padding-block:58px 38px}
+ .hero-v2-copy{max-width:760px}
+ .hero-v2 h1{max-width:720px;font-size:clamp(40px,7vw,66px)}
+ .hero-v2-stage{width:min(100%,660px);min-height:430px;margin-inline:auto}
+ .hero-v2-stage-frame{inset-inline:13% 17%}
+ .hero-v2-stage::before{inset-inline-start:8%;inset-inline-end:8%}
+ .hero-v2-stage-meta{inset-inline:8%}
+ .hero-v2-baseline{margin-top:0}
+}
+@media(max-width:640px){
+ .hero-v2-grid{gap:30px;padding-block:42px 25px}
+ .hero-v2-kicker{gap:10px;margin-bottom:18px;font-size:10px}
+ .hero-v2 h1{max-width:560px;font-size:clamp(34px,9vw,46px);line-height:1.52}
+ .hero-v2-description{margin-top:15px;font-size:13px;line-height:2}
+ .hero-v2-actions{align-items:flex-start;flex-direction:column;gap:14px;margin-top:23px}
+ .hero-v2-actions .button{width:100%}
+ .hero-v2-domain-line{gap:0;margin-top:26px;padding-top:13px}
+ .hero-v2-domain-line span{padding-inline:9px;font-size:9px}
+ .hero-v2-stage{min-height:300px}
+ .hero-v2-stage::before{inset:18px 7% 18px 0;border-inline-start-width:5px}
+ .hero-v2-stage::after{inset-block-end:17px;width:55%;height:5px}
+ .hero-v2-stage-meta{inset-inline:7%;font-size:8px}
+ .hero-v2-stage-frame{inset:37px 13% 43px 8%}
+ .hero-v2-stage-vertical{inset-inline-end:7px;inset-block:12px;font-size:7px}
+ .hero-v2-stage-code{inset-inline-start:10px;inset-block-end:8px;font-size:8px}
+ .hero-v2-temperature{gap:12px;padding-inline-start:10px}
+ .hero-v2-temperature span{font-size:9px}
+ .hero-v2-temperature i{width:6px;height:6px}
+ .hero-v2-baseline{padding-block:12px 14px;font-size:9px}
+ .home-contact-feature{grid-template-columns:1fr;gap:24px}
+ .home-contact-feature .contact-feature-actions{min-width:0}
+ .home-contact-note{max-width:none}
+ .home-contact-section{padding-block:54px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-v2-secondary span{transition:none}
+}
