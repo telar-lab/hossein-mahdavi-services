@@ -83,3 +83,36 @@ This matrix is a qualitative design-team hypothesis, not a user-research score o
 ## Scope of changes
 
 No files in the application repository were modified by this visual exploration. No Vercel project/deployment, Production, domain, DNS, backend, database, request persistence or admin authentication was changed.
+
+
+## Comparative review and fourth synthesis — 2026-12-13
+
+### Source + preview review of A/B/C
+- **A — Editorial Architecture:** premium whitespace and service taxonomy, but header links `#work` and `#journal` have no targets; fabricated `tel:01100000000`; no request form.
+- **B — Human Service Documentary:** strongest human tone, but `#work` has no target; fabricated `tel:01100000000`; no request form. Hero person is illustration, not real staff.
+- **C — Technical Precision:** clearest service catalogue and process structure; inspected anchors resolve, but it still has fabricated `tel:01100000000` and no request form. Tone may feel less approachable to household customers.
+
+### Direction D — Human Engineering Hybrid
+- Component: `482813757270147072`; revision: `482813757270147073`; generated name: `finely-earth-6342`.
+- Build status: `completed`; rendered preview opened and visually inspected.
+- Synthesizes B's approachable service language, C's clear service/process structure, and A's restrained warm/green editorial palette.
+- Adds complete navigation targets; removes invented phone details; includes a request-form prototype with required name, phone, service, city and area, plus optional description.
+- Form explicitly discloses that data is not sent to or stored on a server. It is not a live form or appointment booking.
+- Includes semantic sections/labels, skip link, visible focus styles, mobile menu state (`aria-expanded` / `aria-controls`) and CSS breakpoints for tablet/mobile/small mobile.
+- Source checks: no unresolved in-page anchors, no phone placeholder, form and non-persistence disclosure present.
+- Graphics are illustrative; no real team, project, rating, licence, warranty or experience claims are implied.
+
+### Initial decision
+**Recommended working direction: D — Human Engineering Hybrid.** It best combines an approachable tone with clear service discovery and request intake for the Phase 1 audience mix. This is an internal recommendation, not client approval or a frozen brand decision. A/B/C remain reference explorations, not implementation targets.
+
+### Remaining QA gates
+1. Real-browser full-page captures at 360/390/430, 768/900 and 1280/1440 widths.
+2. Test menu, anchors, keyboard, focus, zoom/reflow, reduced motion and screen-reader labels.
+3. Automated accessibility checks and manual contrast measurements; CSS alone does not establish WCAG conformance.
+4. Verify Persian text wrapping and font loading across supported browsers.
+5. Obtain approved logo/brand assets, contact details, service coverage, final service taxonomy and content.
+6. Connect the form only to an approved backend contract; verify persistence, validation, upload limits, abuse protection and admin visibility end-to-end.
+7. Design remaining public pages and admin UI after public direction validation.
+
+### Implementation boundary
+D exists only in MagicPath. It has not been copied into the application repository or deployed. Its form is non-persistent. No Vercel, DNS, domain, Production or database state changed.
