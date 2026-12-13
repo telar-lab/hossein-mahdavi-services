@@ -175,3 +175,30 @@ This document is a composition proposal ready for implementation planning; final
 ## Business-positioning correction — 2026-12-14
 
 Visuals and motion must represent residential/building services: air conditioners, heating packages, building plumbing and ordinary building mechanical systems. Do not use industrial plants, factory equipment, large industrial HVAC scenes or imagery that implies an industrial contractor. Any generated imagery is illustrative, never evidence of completed Dama Gostar work.
+
+
+## 8. Owner correction — building-services business, not industrial contractor
+
+The owner clarified that Hossein is approximately 20 years old with around 2–3 years of practical experience. This is internal context only; do not publish his age or overstate company history. The business is a young, hands-on building-services provider, not an industrial contractor or large engineering group.
+
+Use these grounded content priorities in the composition:
+1. کولر گازی — نصب، سرویس و تعمیر
+2. پکیج و سیستم‌های گرمایشی — نصب، سرویس و تعمیر
+3. لوله‌کشی ساختمان
+4. سایر تأسیسات ساختمانی only where Hossein confirms the exact work
+
+The four broad service features in the earlier storyboard must be mapped to these actual building/residential tasks. Do not make a generic industrial mechanical-systems feature. Avoid claims of industrial work, large-scale engineering, project execution at scale, extensive engineering consultancy or energy savings.
+
+Suggested hero copy:
+- Eyebrow: دما گستر | خدمات تأسیسات ساختمانی
+- H1: آسایش خانه، با رسیدگی درست به سیستم‌های سرمایش و گرمایش آغاز می‌شود.
+- Supporting copy: دما گستر خدمات نصب، سرویس و تعمیر تجهیزات سرمایشی و گرمایشی ساختمان، از جمله کولر گازی و پکیج، و خدمات مرتبط با تأسیسات ساختمانی را ارائه می‌کند. برای بررسی نیاز ساختمان یا دستگاه خود تماس بگیرید.
+
+Suggested Home feature rhythm:
+- کولر گازی و سرمایش (full-width image + practical explanatory copy)
+- پکیج و گرمایش (reverse editorial feature)
+- لوله‌کشی و تأسیسات ساختمان (detail-led image + confirmed scope)
+- سرویس و تعمیر (symptom/need-led explainer)
+- Useful guide: how to prepare information before calling
+
+All detailed service claims remain subject to final confirmation by Hossein. The original source introduction is in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md §2 and was supplied by Hossein in the initial project conversation. The provisional name in that draft was «کرماکستر»; current public brand is «دما گستر».
