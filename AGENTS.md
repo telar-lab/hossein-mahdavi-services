@@ -60,3 +60,11 @@ Every PR must state:
 - Security/privacy considerations
 - Documentation updated
 - Deployment impact and rollback considerations
+
+## 7. Project-local Skills
+
+- Before material product-design or UI work, read `.agents/skills/product-design-workflow/SKILL.md` and follow its required sequence.
+- Load only the specialist Skills needed for the current stage: product-management, ux-ui-engineering, design-system-engineering, frontend-engineering, visual-design-qa, quality-engineering, documentation-engineering, and release-management.
+- These local Skills are a provisional pilot snapshot from the central Engineering System. Their exact source revision and release status are recorded in `docs/engineering/SKILLS-ADOPTION.md`. They do not override this file, project contracts, POL-15, security controls, or human approval boundaries.
+- No material UI implementation may begin before the visual direction and design handoff are accepted. Preserve the canonical Dama Gostar logo and banner unchanged. Derive and verify interface colors from those approved source assets; do not reuse provisional palettes or exploratory Figma/MagicPath concepts as approved design sources.
+- Before a task is marked complete, distinguish source inspection, executed automated tests, rendered visual QA, accessibility review, and client/owner acceptance. A blocked runner or deployment is not a test pass.
