@@ -5,57 +5,48 @@ import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
-  title: "حوزه فعالیت",
+  title: "خدمات تأسیسات ساختمانی، سرمایش و گرمایش",
+  description: "آشنایی با خدمات دما گستر در زمینه نصب، سرویس و تعمیر کولر گازی، پکیج و تجهیزات سرمایشی و گرمایشی و تأسیسات ساختمانی.",
   alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined,
   robots: { index: false, follow: true },
 };
 
-const areas = [
-  { number: "01", code: "BUILDING SYSTEMS", tone: "blue", title: "تأسیسات مکانیکی ساختمان", note: "چارچوب اصلی فعالیت اعلام‌شده مجموعه؛ جزئیات هر درخواست بر اساس شرایط پروژه بررسی می‌شود." },
-  { number: "02", code: "COOLING", tone: "blue", title: "سیستم‌های سرمایشی", note: "موضوعات مرتبط با سرمایش ساختمان در این حوزه مطرح و برای بررسی اولیه هماهنگ می‌شود." },
-  { number: "03", code: "HEATING", tone: "orange", title: "سیستم‌های گرمایشی", note: "نیازهای مرتبط با گرمایش ساختمان نیز در چارچوب فعالیت مجموعه قرار می‌گیرد." },
+const services = [
+  { id: "cooling", number: "01", label: "سرمایش ساختمان", title: "نصب، سرویس و تعمیر کولر گازی", description: "برای رسیدگی به کولر گازی و سیستم‌های سرمایشی، شرایط فضا، وضعیت نصب و نشانه‌های عملکرد دستگاه باید در نظر گرفته شود.", items: ["نصب و راه‌اندازی تجهیزات سرمایشی", "سرویس و نگهداری کولر گازی", "عیب‌یابی و تعمیرات مرتبط"], tone: "cool" },
+  { id: "heating", number: "02", label: "گرمایش ساختمان", title: "نصب و رسیدگی به پکیج و تجهیزات گرمایشی", description: "تجهیزات گرمایشی متناسب با نوع ساختمان و شرایط استفاده انتخاب و نگهداری می‌شوند. نوع دستگاه و وضعیت فعلی آن، نقطه شروع بررسی است.", items: ["نصب و راه‌اندازی پکیج گرمایشی", "سرویس و نگهداری تجهیزات", "بررسی ایرادها و تعمیرات مرتبط"], tone: "warm" },
+  { id: "building-installations", number: "03", label: "تأسیسات ساختمان", title: "لوله‌کشی و تأسیسات ساختمانی", description: "موضوعات مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان با توجه به نوع بنا و نیاز مطرح‌شده بررسی می‌شوند.", items: ["لوله‌کشی ساختمان", "تأسیسات مکانیکی مرتبط با ساختمان", "بررسی نیاز و هماهنگی درباره دامنه کار"], tone: "systems" },
+  { id: "maintenance-repair", number: "04", label: "سرویس و تعمیرات", title: "سرویس، عیب‌یابی و تعمیر تجهیزات", description: "شرح نشانه‌های مشکل، نوع دستگاه و شرایط استفاده کمک می‌کند موضوع اولیه روشن شود و درباره امکان ارائه خدمت هماهنگی انجام گیرد.", items: ["سرویس و نگهداری دوره‌ای", "عیب‌یابی تجهیزات سرمایشی و گرمایشی", "تعمیرات مرتبط با دستگاه‌های مورد پشتیبانی"], tone: "service" },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="container page-wrap services-page-v2">
-      <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "حوزه فعالیت" }]} />
-      <header className="services-cover">
-        <div className="services-cover-copy">
-          <p className="eyebrow">DAMA GOSTAR <span>/ 02 — EXPERTISE</span></p>
-          <h1>سیستم‌های ساختمان، با نگاهی یکپارچه به آسایش</h1>
-          <p>حوزه فعالیت دما گستر بر تأسیسات مکانیکی ساختمان و دو قلمرو اصلی سرمایش و گرمایش متمرکز است. شرح دقیق خدمات پس از بررسی نیاز و هماهنگی مشخص می‌شود.</p>
-        </div>
-        <div className="services-cover-index" aria-hidden="true">
-          <span>DG</span><strong>03</strong><small>AREAS OF ACTIVITY</small>
-        </div>
+    <div className="container page-wrap dg-services-page">
+      <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات" }]} />
+      <header className="dg-services-intro">
+        <p className="eyebrow">دما گستر / خدمات ساختمانی</p>
+        <h1>خدمات سرمایش، گرمایش و تأسیسات ساختمان</h1>
+        <p>دما گستر در زمینه نصب، سرویس و تعمیر تجهیزات سرمایشی و گرمایشی و خدمات مرتبط با تأسیسات ساختمانی فعالیت می‌کند. برای بررسی هر درخواست، نوع دستگاه و شرایط ساختمان اهمیت دارد.</p>
+        <a className="button button-primary" href={site.phoneHref}>برای هماهنگی تماس بگیرید</a>
       </header>
 
-      <section className="services-catalogue-v2" aria-label="محورهای فعالیت مجموعه">
-        {areas.map((area) => (
-          <article className={`services-v2-row services-v2-row-${area.tone}`} key={area.number}>
-            <span className="services-v2-number">{area.number}</span>
-            <div className="services-v2-main">
-              <p>{area.code}</p>
-              <h2>{area.title}</h2>
+      <div className="dg-services-list">
+        {services.map((service) => (
+          <section className={`dg-service-row dg-service-${service.tone}`} id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
+            <div className="dg-service-row-meta"><span>{service.number}</span><small>{service.label}</small></div>
+            <div className="dg-service-row-main">
+              <h2 id={`${service.id}-title`}>{service.title}</h2>
+              <p>{service.description}</p>
+              <ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
-            <p className="services-v2-note">{area.note}</p>
-            <span className="services-v2-axis" aria-hidden="true" />
-          </article>
+            <a className="dg-service-contact" href={site.phoneHref}>تماس برای هماهنگی <span aria-hidden="true">←</span></a>
+          </section>
         ))}
-      </section>
-
-      <section className="services-process-note">
-        <div>
-          <p className="eyebrow">شفافیت در معرفی خدمات</p>
-          <h2>هر درخواست، ابتدا نیازسنجی می‌شود.</h2>
-        </div>
-        <p>فهرست جزئی خدمات، محدوده پوشش، شرایط اجرا و تعهدات هنوز نیازمند تأیید نهایی مجموعه است. برای جلوگیری از ارائه اطلاعات نادرست، جزئیات تأییدنشده در این صفحه درج نشده‌اند.</p>
-      </section>
-      <div className="services-page-cta">
-        <span>برای مطرح‌کردن موضوع پروژه</span>
-        <Link className="button button-primary" href="/contact">راه‌های ارتباطی</Link>
       </div>
+
+      <section className="dg-services-note">
+        <div><p className="eyebrow">شروع گفت‌وگو</p><h2>برای شناخت بهتر نیازتان، چند جزئیات ساده کافی است.</h2></div>
+        <p>نوع دستگاه یا سیستم، شهر و محدوده ساختمان و شرح کوتاه مسئله را آماده کنید. درباره امکان ارائه خدمت و گام بعدی از طریق تماس هماهنگ می‌کنیم.</p>
+      </section>
     </div>
   );
 }
