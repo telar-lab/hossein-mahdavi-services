@@ -81,3 +81,46 @@ This pass inspected the live page structure and publicly rendered content availa
 4. Reserve trust and portfolio sections for verifiable evidence with source/permission records.
 5. The three visual directions must explore different editorial compositions and image strategies, not simply recolor the same template.
 
+
+
+## Local Sari market scan — 2026-12-13
+
+### Evidence and limitations
+
+A preliminary local scan was run for Sari, Mazandaran using business listings and indexed local directories. This is a market-discovery pass, not a complete census, verified competitor interview, or full website teardown. Directory categories, hours, phone numbers, review counts and service descriptions can be stale or user-submitted; confirm directly before relying on them.
+
+### Visible local landscape
+
+- **Mixed-scope mechanical/building-services providers:** Sahand Mechanical Installations / تاسیسات سهند is listed as a local mechanical/building-services contractor in Sari, with HVAC/plumbing/building-installation categories. Public map listing includes an address in Laleh Ave and a phone number. This suggests that broad installation capability is already represented locally; do not claim category uniqueness.
+- **HVAC specialists and repair-led listings:** Bana Sazan Avijeh is categorized as an HVAC contractor and has a listed website, http://www.avijehconst.com/; Term Fix, تاسیسات لطیفی, تهویه مطبوع روشنی, and multiple package-repair listings appear in local map/directories. Service scope should be verified before classifying each as a direct competitor.
+- **Package/boiler repair density:** Bilbooard's Sari repair directory reports 15 package/water-heater repair listings and 10 air-conditioner installation/repair listings within its 193 businesses/11 subcategories. This is directory inventory, not audited active market share.
+- **Retail and supply overlap:** جمالکاران سپید (پلیمر صنعت), پارس پلیمر نوین, آبی سازه, and تاسیسات رویگر are listed in the heating/cooling/building-installations supply ecosystem. These are not necessarily service competitors, but they influence customer discovery, product trust and referral pathways.
+- **General small-service listings:** Local classified ads describe broad on-site plumbing, pump, heating and AC repair work. This indicates fragmented individual-provider competition alongside more formal contractors.
+
+### Strategic implications for Dama Gostar
+
+1. Avoid positioning based only on "we install and repair package/AC"; that is not a defensible differentiator in a market with many listings.
+2. Build the public experience around clarity and accountability: service-specific pages, what information is needed, how request review works, how contact/coordination happens, and what the customer should expect next.
+3. Distinguish the business only with evidence the client can supply: actual team/technician identities, training, brands/authorizations, real projects, before/after photos, service coverage, response commitments and warranty terms. No such claims should be invented.
+4. Consider separating household service requests from commercial/building-project inquiries only if the business can operationally handle both paths.
+5. The strongest immediate digital opportunity may be better information architecture and request conversion rather than visual novelty alone: many visible local competitors appear primarily through directory/map listings, while a polished, useful owned website could provide better service explanation and lead qualification. This remains a hypothesis until the named competitors' own sites and customer search journeys are directly inspected.
+6. Treat local retailers/suppliers as possible referral/partner ecosystem actors, not as direct service competitors by default.
+
+### Sources
+
+- [Sari repair directory — Bilbooard](https://bilbooard.ir/sari/c/appliance-device-repair) — local category/subcategory counts and visible listing examples.
+- [Sari construction and building-services directory — Irangaah](https://irangaah.ir/business/construction/sari) — includes mechanical/building-installation and HVAC categories.
+- [Sahand Mechanical Installations — map listing](https://www.google.com/maps/search/?api=1&query=Sahand+Mechanical+Installations+Sari+Iran) — map listing metadata.
+- [Bana Sazan Avijeh — listed website](http://www.avijehconst.com/) — listed by local business data; website content still needs direct inspection.
+- [Jamalakaran Sepid / Polymer Sanat](https://irangaah.ir/business/stores/sari/jamalakaran-sepid-polymer-sanat) — local heating/cooling supply listing.
+- [Pars Polymer Novin](https://irangaah.ir/business/stores/sari/pars-polymer-novin) — local building-services supply listing.
+- [Abi Saze](https://irangaah.ir/business/stores/sari/abi-saze) — local installation supply listing.
+- [Ruygar installations and fittings](https://www.google.com/maps/search/?api=1&query=تاسیسات+رویگر+ساری) — map listing; retail rather than confirmed service competitor.
+- [Local on-site building repairs listing — Kardorost](https://kardoroost.ir/p/انجام-انواع-خدمات-فنی-و-تعمیرات-جزئی-ساختمان/2276) — classified-service description.
+
+### Follow-up required
+
+- Verify active status, exact services, geographic coverage and customer type for the named local contractors.
+- Inspect the Avijeh website and any other first-party competitor sites that can be reliably identified.
+- Ask the client which local providers they encounter most often and what they consider their real differentiators.
+- Do not publish a market-leadership, competitor-comparison or "best in Sari" claim based on this scan.
