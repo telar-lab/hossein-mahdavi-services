@@ -150,3 +150,12 @@ No existing Figma frame is considered approved. No application implementation sh
 The earlier Figma-only production assumption is superseded. Figma remains exploratory material and its Starter quota does not block design work. Three alternative visual concepts have now been built and rendered in MagicPath; see `docs/02-ux/MAGICPATH-VISUAL-DIRECTIONS-2026-12-13.md`.
 
 These concepts are independent explorations, not the approved design system. The earlier palette, components, artboards and generated imagery in the Figma file remain non-authoritative. Do not implement from them or from the MagicPath concepts until comparative evaluation, responsive and accessibility QA, and client brand/content reconciliation are complete.
+
+
+## Comparative concept review — 2026-12-13
+
+The initial A/B/C MagicPath concepts were reviewed at source and preview level. A and B have unresolved navigation anchors; all three contain invented phone contact links and omit a request form. These are exploratory references only.
+
+A fourth synthesis, **D — Human Engineering Hybrid** (MagicPath component `482813757270147072`, revision `482813757270147073`), is now the recommended working direction. It combines human-centred service language, clear service/process structure and restrained warm/green visual styling. It includes a prototype-only request form with explicit non-persistence disclosure, working in-page anchors, semantic labels, skip link, focus styles and mobile menu state.
+
+This is not approved for implementation. Responsive source breakpoints are not visual QA. Real-browser viewport captures, keyboard/screen-reader/contrast/zoom checks, final client assets/content and backend form contract remain acceptance gates. Do not copy the prototype into the application or deploy before those checks.
