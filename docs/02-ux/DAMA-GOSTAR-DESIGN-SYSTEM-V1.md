@@ -156,3 +156,8 @@ The next design baseline must be built in this order:
 7. Design-to-code only after design acceptance.
 
 See `COMPETITIVE-UX-RESEARCH-BASELINE.md` and the reset decision in `UI-UX-SPECIFICATION.md`.
+
+
+## Binding owner decision — canonical brand palette (2026-12-13)
+
+Any earlier forest/teal/green/sage/ivory/copper palette or exploratory visual direction described above is superseded and must not be used for implementation. The owner selected the colors of the supplied canonical Dama Gostar logo and banner as the only approved brand source for both public and admin interfaces. The current implementation tokens and usage constraints are defined in `BRAND-COLOR-IMPLEMENTATION.md`: navy `#101923`, technical blue `#1768a8`, artwork orange `#f39a4a` (restrained accents only), accessible deep orange `#b85b16` (focus and text on light surfaces), silver `#aab9c5`, and neutral white/soft surfaces. Canonical source files remain unchanged. The palette decision is approved; rendered contrast and complete visual/accessibility verification remain open and must not be inferred from token values alone.
