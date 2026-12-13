@@ -155,3 +155,11 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 - Added `docs/engineering/AUTONOMOUS-EXECUTION-PROTOCOL.md`: orient → choose → execute → verify → correct → record → continue. Routine next-step approval is not required; material business decisions, missing client facts, irreversible actions and permission boundaries remain approval gates.
 - Figma MCP Starter call quota currently blocks further file inspection/editing. No claim is made that the previous Figma file has been re-audited or that new concepts have been created.
 - PR #48 remains Draft/open/unmerged. No code, merge, Preview, Production, DNS, backend, persistence or admin-auth change is authorized by this design reset.
+
+
+## Event — 2026-12-13: UX architecture baseline drafted
+
+- Created `docs/02-ux/UX-ARCHITECTURE-AND-JOURNEYS.md`.
+- Defined four audience-intent models, five core journeys, proposed public sitemap, service detail/page composition rules, request-form field hierarchy, admin operational journeys, responsive matrix, accessibility requirements, and a content-evidence matrix.
+- Explicitly separated confirmed project scope from client facts still requiring verification; no invented portfolio, testimonials, credentials, coverage, emergency availability, booking, or scheduling claims.
+- This is a proposed architecture baseline, not a final client content approval or visual design sign-off.
