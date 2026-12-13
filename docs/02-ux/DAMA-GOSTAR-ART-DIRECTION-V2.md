@@ -191,3 +191,20 @@ The first source implementation of this direction is now present on PR #48:
 - `tests/editorial-activity-layout.test.mjs` now contains source-level regression assertions for the new composition and the focus token.
 
 **Verification boundary:** this is source implementation only. The new GitHub Actions runs on the exact code head failed before executable steps (`steps=null`), so no tests/build/browser checks are evidenced as executed. Vercel reported a build-rate-limit failure for the latest push. No new rendered Preview or screenshot QA is available; visual acceptance remains blocked pending a usable preview/browser review.
+
+
+## 11. Remaining public-route implementation checkpoint — 2026-12-13
+
+The second implementation increment applies the v2 editorial language to the remaining Phase 1 public routes:
+
+- `/services`: technical catalogue cover, numbered service-domain rows, restrained cooling/heating distinction and a clear confirmed-information boundary.
+- `/about`: editorial statement, approach narrative and principles; no unverified company history, team, licences or experience claims.
+- `/contact`: direct phone contact as the primary action, availability and preparation details; no fabricated address, map, social channels or extra contact methods.
+- `/portfolio`: designed archive empty state; no fabricated projects, customer names or project imagery.
+- `/blog`: publication-style empty state; no invented articles, authors, dates or thumbnails.
+- `/request-service`: explicit inactive-state notice; no data is accepted or stored through this route.
+- Shared responsive page-specific styles are added in `src/app/globals.css`; source-level regression coverage is extended in `tests/editorial-activity-layout.test.mjs`.
+
+The old generic empty-state patterns are replaced on these routes with distinct compositions. The shared header/footer and navigation were not structurally changed in this increment.
+
+**Verification boundary:** GitHub Actions on the immediately observed commit `4c01566f8378717d6000e5f2085903d50744c956` again failed before executable steps; Vercel returned a build-rate-limit failure. The later route implementation commits have not been successfully built or visually rendered. No tests/build/browser QA is claimed as executed. Full-page screenshot review at desktop/tablet/mobile, keyboard and screen-reader QA, zoom/reflow, contrast and owner approval remain open.
