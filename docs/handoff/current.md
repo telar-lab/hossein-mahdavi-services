@@ -356,3 +356,19 @@ Continue with free/local source and documentation checks. Preserve tests and qua
 - Code checkpoint: `b44838178b8b181ec2822f0f3a0d6d8f04a32cbc`.
 - Verification is blocked: Browser #190, Docs #311 and Web #276 failed before steps (`steps=null`); Vercel combined status returned a build-rate-limit failure. No tests/build/browser execution or visual screenshot review is evidenced for this head.
 - Do not claim visual acceptance. Next: restore a free Preview/browser review path, inspect the Home at the full viewport matrix, then continue route-by-route re-composition. PR #48 remains Draft/open/unmerged.
+
+
+## All Phase 1 public routes — Art Direction v2 — 2026-12-13
+
+Second implementation increment completed in source on `feat/35-premium-public-ux`:
+- `/services`: numbered editorial catalogue with explicit service-information boundary.
+- `/about`: approach-led page and principles without invented history or credentials.
+- `/contact`: call-first contact page using confirmed phone and hours only.
+- `/portfolio`: designed empty archive, no fake project proof.
+- `/blog`: publication-style empty state, no invented posts or metadata.
+- `/request-service`: inactive-state notice; no user data is accepted or stored.
+- Page-specific responsive CSS and source-level regression tests updated. Existing services test was updated to the new v2 selectors; unused import removed.
+
+**Do not claim verification:** Actions observed at code checkpoint `4c01566f8378717d6000e5f2085903d50744c956` failed before executable steps; Vercel build-rate-limit failure persists. Later page commits have no successful build or rendered screenshot evidence yet. All route screenshot QA, responsive/accessibility testing, independent review and owner visual approval remain open.
+
+Next: resolve a free Preview/browser verification path, inspect every route at desktop/tablet/mobile, fix any rendered defects, then request owner visual review. No merge or Production action.
