@@ -332,3 +332,15 @@ Continue with free/local source and documentation checks. Preserve tests and qua
 - Tool constraints: MagicPath external-agent API quota is exhausted (50/50); Figma remains Starter/View-only. No paid upgrade, billing change or seat purchase is authorized. Do not retry quota-consuming design calls or claim new prototype inspection. Continue with repository-owned evidence and free/local verification only.
 - Admin remains specification-only; no route, authentication/session, API, database, persistence or CRUD implementation. Issue #42 contracts remain a prerequisite. Request submission stays inactive.
 - No merge, Production promotion, domain/DNS, project settings, backend, database, billing, paid tool or access changes were performed.
+
+
+## Current Dama Gostar visual handoff — 2026-12-13 (supersedes older visual-direction notes above)
+
+- Active public-experience PR: [#48](https://github.com/telar-lab/hossein-mahdavi-services/pull/48), branch `feat/35-premium-public-ux`, Draft/open/unmerged.
+- Live PR metadata at handoff refresh: current head `4c83375a3d6365e9f4b0fafa14e5f296e15828c9`; latest code-bearing SHA in PR description `d1b8f1df676a1f3d0518d0d1a4b722c6aeb3663f`.
+- The owner rejected the previous overall visual direction. Do not continue with polish-only changes or treat the old Figma/MagicPath concepts as accepted.
+- Read `docs/02-ux/OWNER-FEEDBACK-VISUAL-DIRECTION-RESET-2026-12-13.md` first, then `docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md` and `docs/02-ux/BRAND-COLOR-IMPLEMENTATION.md` before implementing.
+- `DAMA-GOSTAR-DESIGN-SYSTEM-V1.md` is now historical/superseded; do not use its forest/sage/ivory/copper palette.
+- Canonical logo/banner sources must remain unchanged. The banner's embedded wordmark must be checked before prominent use. Do not invent or use unapproved project/service photography.
+- The code SHA `d1b8f1d` has a READY Preview; that evidence does not establish visual acceptance and does not apply automatically to the current docs-only head. Hosted Actions failed before executable steps on that code SHA; no tests are claimed as run on the current head.
+- Remaining gates: implement the new visual composition, capture every public route at mobile/tablet/desktop, verify interaction and accessibility, obtain independent review and owner visual approval. No merge, Production, domain/DNS or backend/API/database/auth changes.
