@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
 **Version:** 2.20.0  
-**Status:** Frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Vercel Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; client-content, manual UX, contract, hosting and independent-review gates remain open  
-**Last reviewed:** 2026-12-12  
+**Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux, head af4537e before Skills adoption); provisional company Skills pilot is being added on the same branch; visual direction and final owner QA remain open
+**Last reviewed:** 2026-12-13  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -238,3 +238,9 @@ Correction to the earlier retry note: the first retry request used an incorrectl
 ## Admin panel design status — 2026-12-13
 
 Phase 1 admin UX specification created at `docs/02-ux/ADMIN-PANEL-UX-SPECIFICATION.md`. It defines one administrator, protected routes, request inbox/detail/status history, content CRUD and general settings, plus responsive/accessibility/security acceptance. Application admin route files inspected at `src/app/admin/**` are not present yet. No admin implementation or backend/auth work was performed in this step.
+
+## 11. Company Product Design Skills pilot — 2026-12-13
+
+Project-local Codex Skills are being added under `.agents/skills/` on the active PR #48 branch. The pinned source is central Engineering System PR #27, branch `feat/26-product-design-skills-workflow`, SHA `75b163b47a2a2ab358ecffee4de447a2992a29cb`. This is a provisional pilot snapshot only: central PR #27 remains Draft and its Documentation Quality job fails before runner assignment (`runner_id=0`, no steps). The workflow is not marked released or verified.
+
+The pilot makes the design gates explicit: preflight, evidence-based discovery, UX architecture, brand-derived design system, selected visual direction and handoff, implementation, exact-SHA/browser/accessibility/visual QA, and release readiness. Dama Gostar's canonical logo and banner remain unchanged; the old Figma/MagicPath directions and current interface palette are not approved design sources. No design or application code is changed by the Skills adoption itself.
