@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RequestServicePage() {
   return (
-    <main className="container page-wrap request-page-v2">
+    <div className="container page-wrap request-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "درخواست خدمات" }]} />
       <header className="request-cover-v2">
         <div><p className="eyebrow">DAMA GOSTAR <span>/ 07 — SERVICE REQUEST</span></p><h1>درخواست خود را با ما مطرح کنید.</h1><p>مسیر ثبت آنلاین پس از تکمیل زیرساخت امن دریافت، اعتبارسنجی و نگهداری اطلاعات فعال خواهد شد.</p></div>
@@ -23,6 +23,6 @@ export default function RequestServicePage() {
         <div className="request-status-action"><a className="button button-primary" href={site.phoneHref}>تماس مستقیم</a><Link className="text-link" href="/contact">اطلاعات تماس</Link></div>
       </section>
       <section className="request-next-v2"><span>BEFORE CONTACT</span><p>برای گفت‌وگوی اولیه، نوع سیستم، شرح کوتاه مسئله و شرایط کلی ساختمان را آماده کنید. از ارسال اطلاعات شخصی یا فایل از مسیرهای تأییدنشده خودداری کنید.</p></section>
-    </main>
+    </div>
   );
 }
