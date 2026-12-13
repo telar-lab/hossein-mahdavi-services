@@ -143,3 +143,10 @@ Required sequence:
 6. Prototype and run design/accessibility review before any design-to-code work.
 
 No existing Figma frame is considered approved. No application implementation should be changed to match the exploratory Figma file. Preserve current code and keep PR #48 Draft until a complete, reviewed design and implementation acceptance path exists.
+
+
+## Design-tool execution correction — 2026-12-13
+
+The earlier Figma-only production assumption is superseded. Figma remains exploratory material and its Starter quota does not block design work. Three alternative visual concepts have now been built and rendered in MagicPath; see `docs/02-ux/MAGICPATH-VISUAL-DIRECTIONS-2026-12-13.md`.
+
+These concepts are independent explorations, not the approved design system. The earlier palette, components, artboards and generated imagery in the Figma file remain non-authoritative. Do not implement from them or from the MagicPath concepts until comparative evaluation, responsive and accessibility QA, and client brand/content reconciliation are complete.
