@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.20.0  
-**Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux, exact observed head d1b8f1d); exact-SHA Preview is READY; exact-head Actions are NOT VERIFIED; design direction and final owner QA remain open
+**Version:** 2.21.0  
+**Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux; current head 4c83375a); latest code-bearing SHA d1b8f1d has a READY Preview; current-head Actions are not verified; previous visual direction rejected and v2 art direction documented; implementation and owner visual QA remain open
 **Last reviewed:** 2026-12-13  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -270,3 +270,15 @@ Policy: preserve all quality gates. Use feasible local/free checks while hosted 
 - Tool constraints: MagicPath external-agent API quota is exhausted (50/50); Figma remains Starter/View-only. No paid upgrade, billing change or seat purchase is authorized. Do not retry quota-consuming design calls or claim new prototype inspection. Continue with repository-owned evidence and free/local verification only.
 - Admin remains specification-only; no route, authentication/session, API, database, persistence or CRUD implementation. Issue #42 contracts remain a prerequisite. Request submission stays inactive.
 - No merge, Production promotion, domain/DNS, project settings, backend, database, billing, paid tool or access changes were performed.
+
+
+## Owner visual-direction reset — 2026-12-13
+
+The owner rejected the overall visual outcome as insufficiently distinctive. This is a direction-level rejection, not a request for minor polish. The findings and binding asset constraints are recorded in `docs/02-ux/OWNER-FEEDBACK-VISUAL-DIRECTION-RESET-2026-12-13.md`; the replacement composition and page-level implementation blueprint are recorded in `docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md`.
+
+- Current PR #48 head at this status refresh: `4c83375a3d6365e9f4b0fafa14e5f296e15828c9` (Draft/open/unmerged).
+- Latest code-bearing SHA: `d1b8f1df676a1f3d0518d0d1a4b722c6aeb3663f`; READY Preview evidence applies to that code SHA, not automatically to later documentation-only commits or the current PR head.
+- The current proposed art direction uses the canonical navy/technical-blue/orange/silver system. The older forest/sage/ivory/copper concept is superseded and retained only as history.
+- Preserve canonical artwork unchanged. Do not prominently use the full banner until its embedded wordmark is verified against the approved public brand name.
+- No real approved service/portfolio photography is currently available; do not fabricate visual proof.
+- Full-page visual captures, responsive/manual accessibility QA, exact-current-head checks and owner sign-off remain open. No merge or Production action is authorized.
