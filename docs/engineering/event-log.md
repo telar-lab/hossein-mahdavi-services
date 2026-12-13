@@ -145,3 +145,13 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 - Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
 - Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
 - No conclusion about root cause of GitHub runner failures.
+
+## Event — 2026-12-13: research-led design reset and autonomous execution protocol
+
+- Owner confirmed that the prior visual design process was not professional or methodologically sound and directed a full restart of the design path.
+- Decision: previous Figma file, palette, components, tokens and artboards are exploratory only; not approved for implementation or design-to-code.
+- Added preliminary category-specific competitive UX research: `docs/02-ux/COMPETITIVE-UX-RESEARCH-BASELINE.md`. Findings are explicitly bounded as secondary research; no controlled conversion claims or fabricated competitor/customer facts.
+- Updated `UI-UX-SPECIFICATION.md` and `DAMA-GOSTAR-DESIGN-SYSTEM-V1.md` to supersede the prior Figma implementation direction and define the research → UX architecture → three visual concepts → selected direction → design system → complete responsive prototype → design-to-code sequence.
+- Added `docs/engineering/AUTONOMOUS-EXECUTION-PROTOCOL.md`: orient → choose → execute → verify → correct → record → continue. Routine next-step approval is not required; material business decisions, missing client facts, irreversible actions and permission boundaries remain approval gates.
+- Figma MCP Starter call quota currently blocks further file inspection/editing. No claim is made that the previous Figma file has been re-audited or that new concepts have been created.
+- PR #48 remains Draft/open/unmerged. No code, merge, Preview, Production, DNS, backend, persistence or admin-auth change is authorized by this design reset.
