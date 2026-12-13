@@ -340,3 +340,60 @@ This is an editorial adaptation of the supplied description and owner clarificat
 - Explain services in customer language: کولر گازی، پکیج، گرمایش، سرمایش، لوله‌کشی و تأسیسات ساختمان.
 - Prefer useful checklists, symptoms, preparation guides and process explanations over abstract corporate claims.
 - Do not use language implying a large company, broad industrial portfolio, national service network or a large technical department.
+
+
+## 12. Source correction and truthful positioning — owner clarification (2026-12-14)
+
+### Correct source provenance
+The original introduction reproduced in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md §2 was supplied by **Hossein Mahdavi in the initial project conversation**. It was not supplied by Amirhossein. Any earlier handoff note or PR comment attributing that original introduction to Amirhossein is incorrect and is superseded by this correction.
+
+The original draft used the provisional name «کرماکستر». The current public-facing name is «دما گستر». Do not mix the two names or publish the provisional one.
+
+### Owner-confirmed business reality
+- Hossein is approximately 20 years old and has around 2–3 years of practical work experience. This is internal context for truthful positioning; do not publish his age. Do not claim a long company history.
+- Work is **building/residential and building-services focused**, not industrial services, factory systems or industrial-scale contracting.
+- Core practical scope described by the owner: installation, servicing and repair of split air conditioners, heating packages/boilers, heating and cooling equipment, plumbing and building installations.
+- Keep the original text as source material, but edit public copy so that it does not imply a large engineering group, extensive engineering consultancy, industrial projects, national coverage, a large team or capabilities beyond this hands-on service scope.
+- Do not use «افزایش بهره‌وری انرژی» as a guaranteed outcome. It may only be retained as a general aspiration if the client approves it and the wording does not imply measured savings.
+
+### Recommended public-facing About copy (draft; approval required)
+
+**درباره دما گستر**
+
+دما گستر در زمینه خدمات تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. تمرکز این مجموعه بر نصب، سرویس و تعمیر تجهیزات مورد استفاده در ساختمان، از جمله کولرهای گازی و پکیج‌های گرمایشی، و همچنین خدمات لوله‌کشی و تأسیسات مرتبط است.
+
+در هر کار، شناخت شرایط ساختمان و دستگاه، بررسی نیاز واقعی و انتخاب روش مناسب اهمیت دارد. هدف ما ارائه خدمات فنی دقیق، اجرای مسئولانه و کمک به ایجاد آسایش بیشتر در فضای زندگی و کار است.
+
+**مهندسی دمای مطلوب، آسایش پایدار.**
+
+Editorial notes:
+- This is a proposed, grounded rewrite of the client's supplied introduction plus the owner's scope clarification.
+- “مهندسی” remains only in the supplied tagline; the body does not present the business as an engineering consultancy.
+- Publish only after Hossein approves the wording and exact service list.
+- Do not add a founding date, company age, team size, qualifications, licences, certifications, warranties, project count, named brands or quantified energy savings.
+
+### Service taxonomy — grounded draft, not yet public catalogue
+1. کولر گازی و سیستم‌های سرمایشی — installation, servicing and repair, subject to exact equipment/service confirmation.
+2. پکیج و سیستم‌های گرمایشی — installation, servicing and repair, subject to exact equipment/service confirmation.
+3. لوله‌کشی ساختمان — exact types of plumbing work must be confirmed.
+4. تأسیسات ساختمانی — use only for the specific building-system work Hossein actually accepts; do not imply industrial or large-scale mechanical contracting.
+5. عیب‌یابی و سرویس تجهیزات — describe the actual supported devices and exclusions after confirmation.
+
+These are content groupings for navigation and discovery, not evidence that every listed task is currently offered. Until the catalogue is approved, keep service detail routes non-indexed and do not imply operational request-form submission.
+
+### Homepage language correction
+Prefer:
+- «خدمات تأسیسات ساختمانی و تجهیزات سرمایشی و گرمایشی»
+- «نصب، سرویس و تعمیر کولر گازی و پکیج»
+- «لوله‌کشی و خدمات مرتبط با تأسیسات ساختمان» (only after exact scope confirmation)
+- «برای بررسی نیاز ساختمان یا دستگاه خود تماس بگیرید»
+
+Avoid:
+- «پروژه‌های صنعتی»، «تأسیسات صنعتی»، «کارخانه‌ها و مجموعه‌های بزرگ»
+- «گروه مهندسی»، «شرکت بزرگ»، «پیمانکار ملی»
+- Unsupported claims of extensive project experience, large-scale execution, engineering design/consultancy, guaranteed savings or guaranteed response times.
+
+### Image and storytelling correction
+Use the approved original brand mark and promotional/banner artwork already in public/brand/ as the first source for brand storytelling; keep originals intact and make separately named derivatives. The banner is brand artwork, not proof of a completed customer project. Supplement with licensed/appropriately sourced or generated illustrative building-services imagery (split AC, wall-mounted boiler/package, residential mechanical/plumbing details). Such images must be treated as illustrative, never as photos of Dama Gostar's completed work. Do not generate fake technicians presented as actual staff, fake before/after jobs, or fake project galleries.
+
+This section supersedes any previous copy direction that suggests industrial work, overstates company scale, or misattributes the original client introduction.
