@@ -292,3 +292,12 @@ GitHub account usage for December 2026 shows $12 gross metered usage and $12 inc
 Current exact project head at diagnosis: `933c1c832088fa49c115dbc7652e72e39e6044fd`. Web Quality #257, Documentation quality #281 and Browser Quality #171 failed before any steps were exposed; Jobs API step arrays were empty and log download returned BlobNotFound/404. No tests/build/browser checks are evidenced as executed. Keep CI status NOT VERIFIED/BLOCKED, not PASS.
 
 Continue with free/local source and documentation checks. Preserve tests and quality gates; never bypass or weaken them. Use only currently available free Figma/browser/preview capabilities. If visual/browser evidence cannot be captured, report that gate as BLOCKED and do not claim a visual audit. No application, Figma, Vercel, DNS, backend, database, or Production change is authorized by this operational note.
+
+
+## Brand palette correction — 2026-12-13
+
+- Owner decision: use the actual colors of the supplied canonical Dama Gostar logo and banner, not the exploratory forest/sage/ivory/copper palette.
+- PR #48 working branch commit: `86a486c93975a1d5ce312509e8c05f2155e0cf24` implements navy `#101923`, technical blue `#1768a8`, artwork orange `#f39a4a`, and silver `#aab9c5` semantic tokens; removes the green Direction D override; adds a regression assertion and `docs/02-ux/BRAND-COLOR-IMPLEMENTATION.md`.
+- Follow-up contrast refinement: use deep orange `#b85b16` for focus indication and navy foreground on orange selected marks. The lighter artwork orange is retained only for accents.
+- Automated GitHub Actions remain constrained by the previously recorded included-usage exhaustion; no paid runner, subscription, plan upgrade or billing change is authorized. No new Actions PASS is claimed.
+- Manual rendered contrast, Preview screenshots, responsive/browser review, screen-reader/zoom and independent owner acceptance remain open. No Production, domain, DNS, backend, database or Vercel configuration change.

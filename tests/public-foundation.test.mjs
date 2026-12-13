@@ -275,6 +275,8 @@ test("digital brand tokens follow the supplied Dama Gostar artwork palette", asy
   assert.match(css, /--color-navy:\s*#101923/i);
   assert.match(css, /--color-blue:\s*#1768a8/i);
   assert.match(css, /--color-orange:\s*#f39a4a/i);
+  assert.match(css, /--color-focus:\s*#b85b16/i);
+  assert.match(css, /activity-editorial-mark[^}]*color:var\(--color-navy\)/i);
   assert.match(css, /--color-line-strong:\s*#aab9c5/i);
   assert.doesNotMatch(css, /#173b32|#214b40|#527b66|#3f6653|#c77d52|#132f29|#edf3ee|#f6f5ef/i);
 });

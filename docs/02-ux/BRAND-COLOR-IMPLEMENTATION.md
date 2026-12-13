@@ -21,7 +21,8 @@ The artwork visibly establishes a dark graphite/navy foundation, saturated techn
 | Technical blue | `#1768a8` | Primary actions, links, navigation emphasis |
 | Blue hover | `#125787` | Hover/active emphasis |
 | Blue tint | `#eaf2f8` | Subtle selected and information surfaces |
-| Warm orange | `#f39a4a` | Accent, focus, selected highlights |
+| Warm orange | `#f39a4a` | Brand accent and restrained highlights |
+| Accessible deep orange | `#b85b16` | Focus indicator and orange text where a 4.5:1 contrast ratio is required |
 | Silver/line strong | `#aab9c5` | Dividers, borders and neutral metallic cue |
 | Surface | `#ffffff` | Main reading surface |
 | Soft surface | `#f5f7f9` | Alternating sections and panels |
@@ -32,7 +33,7 @@ These are implementation values selected to harmonize with the supplied artwork;
 
 1. Keep navy as the principal dark brand field; do not replace it with green.
 2. Use blue for primary actions and navigational emphasis.
-3. Reserve orange for concise accents, focus indicators, and selected states; do not use it for long text blocks.
+3. Reserve the artwork orange for concise accents and decorative highlights. Use the darker accessible orange companion for focus indicators or text on light surfaces; do not use the light artwork orange for small text or white text on orange.
 4. Use silver as a neutral structural color, not as low-contrast body text.
 5. Keep the canonical logo and banner unchanged; do not recolor or recreate them with CSS.
 6. Use semantic CSS variables instead of introducing new one-off brand hex values.
