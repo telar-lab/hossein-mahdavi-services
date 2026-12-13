@@ -215,3 +215,18 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Structural teardown only: no pixel-level screenshot or responsive interaction audit is claimed.
 - Next: translate findings into a scored-but-not-ranked comparison matrix against Dama Gostar requirements, define three distinct visual territories (editorial/architectural, human-service/documentary, and technical/diagrammatic as initial exploration hypotheses), then create actual visual concepts when Figma access is available.
 - Figma MCP Starter quota remains the current visual-production blocker.
+
+
+## Handoff addition — MagicPath visual directions — 2026-12-13
+
+- Figma was bypassed rather than treated as a blocker. Created private MagicPath project **Dama Gostar — Visual Directions** (project ID: `482790104532922368`).
+- Three independently built Persian RTL React concepts are available in the MagicPath project:
+  - A — Editorial Architecture: component `482812153548640256`, revision `482812153548640257`.
+  - B — Human Service Documentary: component `482812161438126080`, revision `482812161438126081`.
+  - C — Technical Precision: component `482812168727830528`, revision `482812168727830529`.
+- All three MagicPath builds completed successfully and their rendered previews were opened and visually inspected. They are explorations, not accepted final design.
+- The concepts use illustrative vector/CSS artwork and placeholder contact details (011-000-0000); do not publish those details or represent the graphics as real staff, projects, equipment or client evidence.
+- No source code in the Hossein Mahdavi Services repository was changed by this visual exploration. No Vercel deployment, Production, DNS, domain, backend or persistence operation was performed.
+- Next: comparative scoring against the agreed premium UX criteria; verify concept behavior at mobile/tablet/desktop widths, keyboard and screen-reader semantics, contrast and content integrity; reconcile with client-owned logo/colors/photos and confirmed contact details. Only then choose a direction and create the complete page system.
+- MagicPath quota snapshot after creation/build: 49 of 50 weekly API calls remaining at the time checked; reset timestamp reported as 2026-12-20T09:12:01.657Z. Quota may change with further calls.
+- PR #48 remains Draft/open/unmerged. Do not copy concept code into the application or deploy without the design and implementation acceptance gates.
