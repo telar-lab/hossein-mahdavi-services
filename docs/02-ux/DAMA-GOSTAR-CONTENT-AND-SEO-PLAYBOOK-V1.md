@@ -1,0 +1,316 @@
+# Dama Gostar — Website Content & SEO Playbook v1
+
+**Project:** HM-SERVICE-001  
+**Version:** 1.0.0  
+**Status:** Editorial draft — publication approval required  
+**Language:** Persian (fa-IR), RTL  
+**Source baseline:** docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.3.2, Project Charter v1.0.0, PRD baseline, owner decisions recorded through 2026-12-14.
+
+## 1. Editorial principle
+
+The website is a service-discovery and trust-building experience, not a keyword landing-page collection. Every page must answer a real visitor question, explain the next useful step, and link naturally to related information.
+
+Use plain, confident Persian. Explain technical terms when they first appear. Do not repeat the same paragraph across every page. Search phrases belong in meaningful headings and explanations, not in unnatural keyword lists.
+
+### Publication status vocabulary
+
+- **Confirmed:** explicitly approved for public use.
+- **Received / draft:** information exists in the source record but has not received final publication approval.
+- **Proposed:** editorial structure or wording created by the delivery team; must not be presented as a verified business fact.
+- **Withheld:** must not appear publicly until the stated approval is recorded.
+
+## 2. Verified facts and content gates
+
+| Item | Current record | Public use |
+|---|---|---|
+| Display name | دما گستر | Received; exact spacing/spelling confirmation still pending |
+| Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Draft; final punctuation/style approval pending |
+| Primary phone | 09054945338 | Confirmed for public contact |
+| Business hours | 08:00–20:00, working days excluding holidays, Asia/Tehran | Confirmed |
+| Base city | Sari | Project context; do not infer a public street address |
+| Service areas | Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar and nearby areas | Received only; coverage and public-display approval pending — withhold |
+| WhatsApp | Not verified | Do not create a WhatsApp link or label |
+| Email / address / social URLs | Not supplied | Omit |
+| Services | Mechanical building systems, cooling and heating; initial supplied copy also mentions installation, service and repair of air conditioners, heating packages, heating systems, plumbing and building installations | Catalogue and exact scope require client confirmation |
+| Portfolio / testimonials / credentials / brands | No approved evidence recorded | Do not invent or publish |
+
+**Source provenance:** the content baseline says the initial business information was supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08. The later phone, hours and image-use approvals were recorded by the project owner. Do not rewrite this provenance as a direct quotation or direct approval by Hossein unless the source record is updated.
+
+## 3. Audience and task model
+
+| Audience | Main question | Best next step |
+|---|---|---|
+| Homeowner / resident | My cooling or heating system needs attention; where do I start? | Read the relevant service explanation, then call |
+| Building owner / manager | I need a building-level mechanical systems solution | Explore building systems, then discuss the project |
+| Business / commercial operator | I need a suitable solution for a working space | Describe the site and requirement by phone |
+| Person planning a building / renovation | What should be considered before selecting or executing systems? | Read the technical guide and request a consultation |
+| Existing equipment owner | Is this a maintenance, fault-finding or repair request? | Review the relevant service scope and call |
+| Returning visitor | I need the business phone and working hours | Contact page / persistent phone action |
+
+Do not publish residential/commercial specialisms, emergency response, dispatch speed, warranties, service guarantees or technical capabilities unless verified.
+
+## 4. Public sitemap and SEO index policy
+
+| Route | Purpose | Indexing rule |
+|---|---|---|
+| / | Brand introduction and need-based discovery | Index only after public copy and canonical origin approval |
+| /services | Complete confirmed service catalogue | Noindex until catalogue is approved and substantive |
+| /services/cooling | Cooling category | Noindex/404 until exact scope and copy are approved |
+| /services/heating | Heating category | Noindex/404 until exact scope and copy are approved |
+| /services/building-systems | Building mechanical systems | Noindex/404 until exact scope and copy are approved |
+| /services/maintenance-repair | Maintenance / fault finding / repair | Noindex/404 until scope is approved |
+| /about | Business identity and approach | Noindex until About copy is approved |
+| /portfolio | Evidence of actual completed work | Noindex or honest empty state; never create sample projects |
+| /portfolio/[slug] | Individual approved case study | Index only after owner permission and complete project evidence |
+| /insights or /blog | Educational articles | Index only after technically reviewed articles are ready |
+| /blog/[slug] | Article detail | Index only when published and reviewed |
+| /contact | Phone, hours and practical contact information | Index after shared business facts are approved |
+| /request-service | Request intake | Do not claim operational until API, privacy, upload and security contracts are implemented |
+| /admin/** | Private administration | noindex, nofollow, private caching policy |
+
+Navigation can say «دانش و راهنما» if the editorial section exists; do not add a dead link or publish an empty archive as if it contains resources.
+
+## 5. Homepage storyboard and proposed copy
+
+### 5.1 Signature cover — first viewport
+
+**Eyebrow:** دما گستر | تأسیسات مکانیکی ساختمان  
+**H1:** آسایش ساختمان، از انتخاب درست سیستم آغاز می‌شود.  
+**Supporting copy:** دما گستر در حوزه تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. برای شناخت مسیر مناسب، ابتدا نوع نیاز و شرایط فضای خود را مشخص کنید.  
+**Primary CTA:** تماس برای بررسی نیاز  
+**Secondary CTA:** آشنایی با حوزه‌های فعالیت
+
+Visual: a wide, premium editorial image of a modern mechanical room or building systems environment. It must be an illustrative editorial visual, not a representation of a Dama Gostar project. The image must not contain fake company marks, people presented as employees, performance statistics or embedded claims.
+
+### 5.2 Need selector — «برای چه موضوعی دنبال راهکار هستید؟»
+
+Intro: «از نقطه‌ای شروع کنید که برای شما مهم‌تر است. هر مسیر، اطلاعات مرتبط با همان نیاز را در اختیارتان می‌گذارد.»
+
+Proposed routes (publish only after service scope confirmation):
+- **سرمایش:** برای بررسی نیازهای سرمایش و تهویه فضای شما.
+- **گرمایش:** برای شناخت راهکارهای گرمایش و تجهیزات مرتبط.
+- **تأسیسات مکانیکی ساختمان:** برای موضوعات مرتبط با سیستم‌ها و زیرساخت‌های مکانیکی ساختمان.
+- **سرویس و عیب‌یابی:** برای مطرح‌کردن مشکل یا نیاز به بررسی تجهیزات موجود.
+
+Each item must open a meaningful detail page. Do not make decorative cards with no destination.
+
+### 5.3 Cooling editorial feature
+
+**Label:** 01 / سرمایش  
+**H2:** هوای مطبوع، با شناخت درست از فضا شروع می‌شود.  
+**Copy:** انتخاب یا بررسی سیستم سرمایش فقط به نام دستگاه محدود نیست. متراژ و کاربری فضا، شرایط نصب، وضعیت تجهیزات موجود و الگوی استفاده، همگی در شناخت نیاز نقش دارند. پیش از هر تصمیم، مسئله و شرایط محل باید روشن شود.  
+**CTA:** بررسی نیاز سرمایشی
+
+Use a dedicated wide image showing a modern cooling system or air-handling equipment. Avoid implying that a particular product, brand or installation is supplied by Dama Gostar.
+
+### 5.4 Heating editorial feature
+
+**Label:** 02 / گرمایش  
+**H2:** گرمایش مناسب، باید با شرایط ساختمان هماهنگ باشد.  
+**Copy:** نوع فضا، تجهیزات موجود، زیرساخت‌های ساختمان و شیوه استفاده، در بررسی نیاز گرمایشی اهمیت دارند. اگر برای انتخاب، سرویس یا بررسی سیستم گرمایش پرسشی دارید، موضوع را با مجموعه مطرح کنید تا امکان ارائه راهکار متناسب بررسی شود.  
+**CTA:** گفت‌وگو درباره گرمایش
+
+### 5.5 Building mechanical systems feature
+
+**Label:** 03 / تأسیسات مکانیکی ساختمان  
+**H2:** اجزای فنی ساختمان باید در کنار هم دیده شوند.  
+**Copy:** سیستم‌های مکانیکی بخشی از عملکرد روزمره ساختمان را شکل می‌دهند. شناخت ارتباط تجهیزات، مسیرهای تأسیساتی و نیاز واقعی فضا، نقطه شروع یک تصمیم فنی مناسب است. برای مطرح‌کردن موضوع پروژه، اطلاعات اولیه ساختمان و انتظارتان را آماده کنید.  
+**CTA:** طرح موضوع پروژه
+
+### 5.6 Service and maintenance feature
+
+**Label:** 04 / نگهداری و بررسی تجهیزات  
+**H2:** پیش از تعویض یا تعمیر، مسئله را دقیق بشناسید.  
+**Copy:** تغییر عملکرد دستگاه، صدای غیرمعمول، افت کارایی یا نیاز به سرویس، هرکدام می‌توانند دلایل متفاوتی داشته باشند. شرح نشانه‌ها، نوع دستگاه و زمان بروز مشکل به گفت‌وگوی اولیه کمک می‌کند. دامنه خدمات قابل ارائه پس از دریافت اطلاعات و بررسی امکان اجرا مشخص می‌شود.  
+**CTA:** تماس برای بررسی دستگاه
+
+### 5.7 How to start — process, not an unverified promise
+
+**H2:** شروع همکاری، با یک گفت‌وگوی روشن  
+1. **شرح نیاز:** نوع فضا، دستگاه یا مسئله را توضیح دهید.
+2. **بررسی اولیه:** اطلاعات لازم برای شناخت موضوع مشخص می‌شود.
+3. **هماهنگی گام بعد:** در صورت قرارگرفتن درخواست در دامنه خدمات، درباره ادامه کار هماهنگ می‌شود.
+
+This is a proposed communication flow, not a promise of site visit, free inspection, fixed response time, quotation turnaround or project execution. Confirm the real operational process before publication.
+
+### 5.8 Trust through useful information
+
+**H2:** برای گفت‌وگوی فنی، این اطلاعات را آماده کنید.
+- شهر و محدوده محل
+- نوع ساختمان و کاربری فضا
+- نوع دستگاه یا سیستم موجود، اگر مشخص است
+- شرح کوتاه نیاز یا نشانه‌ای که مشاهده می‌کنید
+- زمان مناسب برای تماس
+
+Do not publish fabricated reviews, project counts, years of experience, certifications, warranties, partner logos or satisfaction percentages.
+
+### 5.9 Contact close
+
+**H2:** موضوعتان را مطرح کنید؛ از همان‌جا شروع می‌کنیم.  
+**Copy:** برای ارتباط با دما گستر با شماره زیر تماس بگیرید.  
+**Phone:** 09054945338  
+**Hours:** ۰۸:۰۰ تا ۲۰:۰۰، روزهای کاری به‌جز تعطیلات  
+**CTA:** تماس با دما گستر
+
+## 6. Service-page content model and initial drafts
+
+Every service page should use this order:
+1. Breadcrumb and clear service title.
+2. Short answer: what this service area concerns.
+3. Visitor situations / symptoms / planning needs.
+4. What information helps the first conversation.
+5. Confirmed scope only — installation, maintenance, troubleshooting, repair or execution must each be individually approved.
+6. What happens next (approved process only).
+7. Related service links.
+8. One primary contact CTA.
+9. FAQ only where the answer is confirmed by a qualified source.
+
+### 6.1 Cooling — proposed draft
+
+**SEO title:** خدمات سرمایش ساختمان | دما گستر  
+**Meta description:** برای بررسی نیازهای سرمایش ساختمان، شرایط فضا و تجهیزات موجود را بشناسید و درباره راهکار مناسب با دما گستر گفت‌وگو کنید.  
+**H1:** بررسی و راهکارهای سیستم‌های سرمایشی  
+**Intro:** سیستم سرمایش باید با شرایط واقعی فضا و شیوه استفاده از آن هماهنگ باشد. پیش از انتخاب یا بررسی تجهیزات، شناخت نوع کاربری، متراژ، وضعیت نصب و نیاز ساکنان یا کاربران اهمیت دارد.  
+**Section — چه زمانی به بررسی نیاز دارید؟** هنگام انتخاب سیستم برای فضای جدید، تغییر کاربری، جایگزینی تجهیزات قدیمی یا مواجهه با عملکرد نامطلوب دستگاه، بهتر است ابتدا شرایط موجود و هدف مورد انتظار روشن شود.  
+**Section — چه اطلاعاتی آماده کنید؟** شهر و محدوده، نوع فضا، متراژ تقریبی، نوع دستگاه در صورت اطلاع، وضعیت فعلی و شرح مسئله.  
+**CTA:** برای مطرح‌کردن نیاز سرمایشی تماس بگیرید.
+
+Do not state capacity calculations, energy savings, refrigerant handling capabilities, brand authorizations or specific equipment models without technical/client confirmation.
+
+### 6.2 Heating — proposed draft
+
+**SEO title:** سیستم‌های گرمایشی ساختمان | دما گستر  
+**Meta description:** نیاز گرمایشی ساختمان را با توجه به نوع فضا، تجهیزات و زیرساخت بررسی کنید؛ برای گفت‌وگو درباره موضوع با دما گستر تماس بگیرید.  
+**H1:** بررسی سیستم‌های گرمایشی ساختمان  
+**Intro:** آسایش حرارتی در فصل سرد به تناسب سیستم گرمایش با ساختمان و نحوه استفاده از فضا وابسته است. شناخت تجهیزات موجود و شرایط زیرساخت، به روشن‌شدن مسیر بررسی کمک می‌کند.  
+**Section — چه موضوعاتی را مطرح کنید؟** انتخاب سیستم برای فضای جدید، بررسی عملکرد تجهیزات موجود، نیاز به سرویس یا طرح مسئله درباره گرمایش ساختمان. نوع و امکان ارائه خدمت پس از بررسی موضوع مشخص می‌شود.  
+**Section — اطلاعات مفید برای شروع:** نوع ساختمان، شهر و محدوده، نوع سیستم یا پکیج در صورت اطلاع، نشانه‌های مشکل و زمان مناسب تماس.  
+**CTA:** درباره نیاز گرمایشی گفت‌وگو کنید.
+
+Do not publish claims about guaranteed heat output, lower bills, exact efficiency, emergency support or all boiler brands.
+
+### 6.3 Building mechanical systems — proposed draft
+
+**SEO title:** تأسیسات مکانیکی ساختمان | دما گستر  
+**Meta description:** برای طرح نیازهای تأسیسات مکانیکی ساختمان، نوع پروژه، کاربری فضا و شرایط موجود را آماده کنید و با دما گستر تماس بگیرید.  
+**H1:** تأسیسات مکانیکی ساختمان؛ از شناخت نیاز تا انتخاب مسیر اجرا  
+**Intro:** تأسیسات مکانیکی مجموعه‌ای از سیستم‌ها و اجزایی است که در عملکرد ساختمان نقش دارند. تصمیم‌گیری درباره آن‌ها باید با توجه به نوع ساختمان، کاربری، زیرساخت و نیاز پروژه انجام شود.  
+**Section — برای شروع چه چیزهایی مهم است؟** نوع پروژه، مرحله ساخت یا بهره‌برداری، کاربری فضا، سیستم‌های موجود و مسئله‌ای که باید بررسی شود.  
+**Section — گفت‌وگوی اولیه:** شرح دقیق مسئله کمک می‌کند مشخص شود چه اطلاعات فنی دیگری لازم است و آیا موضوع در دامنه خدمات مجموعه قرار می‌گیرد یا خیر.  
+**CTA:** موضوع تأسیسات ساختمان را مطرح کنید.
+
+Do not claim engineering design, supervision, licensed execution, large-scale contracting or specific disciplines until scope and qualifications are confirmed.
+
+### 6.4 Maintenance, troubleshooting and repair — proposed draft
+
+**SEO title:** سرویس و بررسی تجهیزات سرمایشی و گرمایشی | دما گستر  
+**Meta description:** اگر عملکرد سیستم سرمایش یا گرمایش تغییر کرده است، نوع دستگاه و نشانه‌های مشکل را آماده کنید و برای بررسی امکان خدمت با دما گستر تماس بگیرید.  
+**H1:** سرویس و بررسی تجهیزات سرمایشی و گرمایشی  
+**Intro:** عملکرد نامطلوب یک دستگاه همیشه یک علت مشخص ندارد. نوع تجهیزات، شرایط نصب، سابقه سرویس و نشانه‌های مشاهده‌شده در شناخت مسئله اهمیت دارند.  
+**Section — چه چیزهایی را توضیح دهید؟** مدل دستگاه در صورت اطلاع، زمان شروع مشکل، نشانه‌های عملکردی، صدا یا تغییرات قابل مشاهده و سابقه سرویس.  
+**Section — پیش از تماس:** از بازکردن قطعات یا دست‌کاری بخش‌های برقی، گازی یا پرفشار خودداری کنید؛ شرح وضعیت برای گفت‌وگوی اولیه کافی است.  
+**CTA:** برای مطرح‌کردن مشکل تماس بگیرید.
+
+This safety wording must be reviewed by a qualified technical owner before publication. Do not imply 24/7 or emergency service.
+
+## 7. About page — supplied-copy editorial draft
+
+**SEO title:** درباره دما گستر | تأسیسات مکانیکی و سیستم‌های سرمایش و گرمایش  
+**Meta description:** با دما گستر و حوزه فعالیت آن در تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی آشنا شوید.  
+**H1:** درباره دما گستر  
+**Copy:** دما گستر در حوزه تأسیسات ساختمانی و سیستم‌های تهویه مطبوع فعالیت می‌کند. تمرکز این مجموعه بر موضوعات مرتبط با تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی است.  
+در نگاه دما گستر، شناخت نیاز واقعی فضا و شرایط تجهیزات، نقطه شروع انتخاب مسیر مناسب است. به همین دلیل، گفت‌وگو درباره نوع ساختمان، کاربری، وضعیت سیستم موجود و انتظاری که از آن دارید، به روشن‌شدن موضوع کمک می‌کند.  
+هدف این رویکرد، نزدیک‌کردن تصمیم فنی به نیاز واقعی ساختمان و توجه به آسایش و بهره‌وری در استفاده از سیستم‌هاست.  
+**Closing line:** مهندسی دمای مطلوب، آسایش پایدار.
+
+This copy is a meaning-preserving edit of supplied material, but remains pending final client approval. Do not add a founding story, team biographies, years of experience or credentials.
+
+## 8. Contact page — confirmed fields only
+
+**SEO title:** تماس با دما گستر | شماره تماس و ساعات کاری  
+**Meta description:** برای ارتباط با دما گستر با شماره 09054945338 تماس بگیرید؛ ساعات کاری ۸ تا ۲۰ در روزهای کاری به‌جز تعطیلات است.  
+**H1:** ارتباط با دما گستر  
+**Intro:** برای مطرح‌کردن نیاز یا پرسش خود درباره تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی، از طریق شماره تماس زیر با مجموعه در ارتباط باشید.  
+**Phone label:** تماس تلفنی  
+**Hours label:** ساعات کاری  
+**Hours value:** ۰۸:۰۰ تا ۲۰:۰۰، روزهای کاری به‌جز تعطیلات  
+Omit map, street address, email, WhatsApp, social links and service-area claims until separately approved.
+
+## 9. FAQ — candidate questions, not yet publishable answers
+
+These are useful search-intent questions. Answers must be completed and approved before indexing:
+- برای انتخاب سیستم سرمایش ساختمان چه اطلاعاتی لازم است؟
+- برای بررسی سیستم گرمایش ساختمان از کجا شروع کنم؟
+- آیا دما گستر خدمات نصب و راه‌اندازی ارائه می‌دهد؟
+- آیا امکان سرویس یا تعمیر کولر گازی وجود دارد؟
+- آیا خدمات پکیج گرمایشی ارائه می‌شود؟
+- دما گستر در کدام شهرها فعالیت می‌کند؟
+- ساعات کاری دما گستر چیست؟
+- برای درخواست بررسی یک پروژه ساختمانی چه اطلاعاتی آماده کنم؟
+
+The only currently publishable direct answer in this list is the confirmed business-hours statement. Other answers require scope confirmation.
+
+## 10. Knowledge / SEO editorial roadmap
+
+Publish a small set of genuinely useful, technically reviewed guides rather than many thin keyword pages.
+
+| Priority | Proposed article | Search intent | Required reviewer |
+|---|---|---|---|
+| 1 | پیش از انتخاب سیستم سرمایش ساختمان چه چیزهایی را بررسی کنیم؟ | Informational / planning | HVAC technical reviewer |
+| 2 | نشانه‌های نیاز به بررسی سیستم گرمایشی ساختمان | Informational / troubleshooting | Heating technical reviewer |
+| 3 | چه اطلاعاتی برای شروع بررسی تأسیسات مکانیکی یک ساختمان لازم است؟ | Planning / commercial | Mechanical systems reviewer |
+| 4 | تفاوت سرویس دوره‌ای و تعمیر موردی تجهیزات چیست؟ | Informational | Service technician / technical owner |
+| 5 | پیش از تماس برای بررسی کولر گازی چه اطلاعاتی آماده کنیم؟ | Local / service intent | HVAC technical reviewer |
+| 6 | راهنمای نگهداری عمومی سیستم‌های سرمایش و گرمایش در تغییر فصل | Seasonal | Technical reviewer |
+
+Each article needs: a distinct intent, original explanation, source/reviewer, last-reviewed date, author/byline policy, internal links to relevant services, a useful next step, and a factual review. Avoid medical, legal, energy-savings or safety guarantees.
+
+## 11. Technical SEO implementation checklist
+
+- One descriptive H1 per page; logical H2/H3 hierarchy.
+- Unique Persian title and meta description for every indexable route.
+- Canonical URL only after production domain is verified.
+- Persian slug policy documented; preserve stable URLs and add redirects for changes.
+- SSR/SSG crawlable content; no critical text hidden behind client-only interactions.
+- XML sitemap includes only published, approved, indexable pages.
+- noindex for admin, drafts, inactive/unapproved service details and inactive request workflow.
+- Open Graph/Twitter metadata with approved brand artwork derivatives.
+- Descriptive Persian alt text for meaningful images; empty alt for purely decorative imagery.
+- Internal links between category, detail, related guides and contact.
+- Breadcrumbs on detail and article routes.
+- Organization/LocalBusiness structured data only after address and legal/business details are verified. Never invent rating, price, opening exceptions or geo coordinates.
+- FAQ structured data only for visible, approved answers; do not add hidden keyword FAQ.
+- No keyword stuffing, doorway pages, duplicate city pages, fake reviews or fabricated service-area pages.
+- Monitor indexing, crawl errors, Core Web Vitals and search queries after real publication. No ranking or lead-volume guarantee.
+
+## 12. Image and media direction
+
+Approved original brand assets may be adapted; preserve the canonical source files and store derivatives separately with provenance.
+
+For additional imagery:
+- Prefer commissioned/owner-supplied photographs of actual equipment, team, installations and projects when available and approved.
+- Generated or licensed editorial visuals may be used to explain a category, but must never be presented as Dama Gostar staff, a completed Dama Gostar project, an actual customer site or proof of a service.
+- Do not generate fake logos, certificates, testimonials, project captions, labels or embedded Persian copy.
+- Use one coherent photographic grade: architectural, technical, natural materials, controlled navy/blue with restrained warm highlights.
+- Provide responsive crops, modern formats, explicit dimensions, meaningful alt text and lazy loading below the fold. The hero image may be prioritized; do not lazy-load the LCP image.
+- Decorative overlays must not reduce text contrast or obscure image meaning.
+
+## 13. Owner/client approval queue
+
+Before public publication, obtain explicit confirmation for:
+1. Exact display spelling and tagline.
+2. Final About copy.
+3. Exact service catalogue and which of installation, startup, maintenance, troubleshooting, repair, plumbing and building installations are currently offered.
+4. Whether each proposed service page can be publicly described.
+5. Exact cities/areas served and permission to publish them.
+6. WhatsApp enablement, email, address and social channels, if any.
+7. Actual workflow from first call through assessment, quote, execution and aftercare.
+8. Real project photographs, project descriptions and publication permission.
+9. Team photographs/biographies and any qualifications or credentials.
+10. Technical reviewer for educational articles and safety copy.
+
+Until approval is recorded, keep drafts out of the public sitemap and noindex them.
+
+## 14. Definition of editorial completion
+
+A page is ready only when its intent, source, copy, service claims, metadata, links, media rights, alt text, responsive layout, technical review and publication approval are all recorded. A page is not complete merely because placeholder copy has been replaced with longer text.
