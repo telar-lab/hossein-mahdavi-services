@@ -184,3 +184,8 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-13 | Engineering reviewer | Exact-head CI status audit | PR #48 / head a83fe77c805fb5a84f13a69411116acec8c0f61f | GitHub Actions runs 49101292055 Documentation quality, 49101292060 Browser Quality, 49101292086 Web Quality | All three runs report completed/failure for the inspected head. Combined commit status separately reports Vercel success. | Job-log download and run-artifact listing returned 404/empty results, so the failing step/root cause cannot be established from available evidence. Vercel success is not a substitute for application checks. No CI retry could be started (GitHub returned 404). Do not label these checks as application failures or runner failures without logs; status remains FAIL/UNDIAGNOSED. PR remains open, Draft, unmerged. |
+
+
+## CI retry follow-up — 2026-12-13
+
+Correction to the earlier retry note: the first retry request used an incorrectly spelled repository slug and returned 404; this was an invocation error, not evidence that GitHub Actions write access was unavailable. The three jobs were subsequently retried against the correct repository and GitHub accepted all three retry requests. New job IDs: Web Quality 151042418393, Browser Quality 151042424145, Documentation integrity 151042431813. All three retry jobs again concluded failure, with the Jobs API returning empty step arrays and no logs URL; log downloads returned BlobNotFound/404. This is consistent with a pre-step job failure but does not prove its cause. Root cause remains undiagnosed; no source changes were made to guess at a fix.
