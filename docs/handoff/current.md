@@ -282,3 +282,13 @@ Created `docs/02-ux/ADMIN-PANEL-UX-SPECIFICATION.md` as the Phase 1 design/accep
 ## Exact-head CI refresh — 2026-12-13
 
 Project PR #48 exact head `ddf5410b30f77c5627e562a767c0a385b6846ecc` triggered Web Quality run [#254](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710123), Documentation Quality run [#278](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710129), and Browser Quality run [#168](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/49113710128). All three concluded failure before exposing executable steps; GitHub Jobs API returned `steps=null` for each. No test/build/browser command is evidenced as executed and no PASS is claimed. The exact rejection reason is not available in the connected API response. Investigate account Billing/Actions usage and repository Actions policy; do not infer a code defect or change billing/permissions without the exact message.
+
+## 2026-12-13 — Free-tier constraints and revised handoff
+
+The owner reviewed the GitHub Billing page and confirmed that paid GitHub plans, paid runner usage, Figma seat upgrades, and other paid subscriptions are not feasible. This supersedes earlier handoff wording that implied the owner should obtain a Full/Edit Figma seat. Do not request or initiate any paid upgrade.
+
+GitHub account usage for December 2026 shows $12 gross metered usage and $12 included usage discounts, with no next payment due displayed. Repository breakdown: Otragh $8.84, hossein-mahdavi-services $2.05, engineering-system $1.11. Included usage appears consumed, but exact Actions root cause remains unproven.
+
+Current exact project head at diagnosis: `933c1c832088fa49c115dbc7652e72e39e6044fd`. Web Quality #257, Documentation quality #281 and Browser Quality #171 failed before any steps were exposed; Jobs API step arrays were empty and log download returned BlobNotFound/404. No tests/build/browser checks are evidenced as executed. Keep CI status NOT VERIFIED/BLOCKED, not PASS.
+
+Continue with free/local source and documentation checks. Preserve tests and quality gates; never bypass or weaken them. Use only currently available free Figma/browser/preview capabilities. If visual/browser evidence cannot be captured, report that gate as BLOCKED and do not claim a visual audit. No application, Figma, Vercel, DNS, backend, database, or Production change is authorized by this operational note.
