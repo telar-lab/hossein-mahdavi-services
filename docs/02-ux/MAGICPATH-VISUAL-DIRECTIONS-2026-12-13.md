@@ -116,3 +116,16 @@ No files in the application repository were modified by this visual exploration.
 
 ### Implementation boundary
 D exists only in MagicPath. It has not been copied into the application repository or deployed. Its form is non-persistent. No Vercel, DNS, domain, Production or database state changed.
+
+
+## Page-template expansion — 2026-12-13
+
+Two additional MagicPath components were created in project 482790104532922368:
+- **D1 — Service Detail Page Template**: component 482816300855476224, revision 482816300855476225; build status completed.
+- **D2 — Portfolio & Journal Listing Templates**: component 482816309827080192, revision 482816309827080193; build status completed.
+
+D1 provides a service-detail structure with breadcrumb, service hero, explanation, process steps, FAQ and request CTA. Its sample text is provisional; the service catalogue, service scope, pricing language and operational commitments remain subject to client confirmation. D2 provides switchable portfolio/journal listings and a portfolio category filter. Portfolio cards are visibly marked as sample structures; article titles and copy are editorial placeholders and must not be published as factual advice until reviewed and authored.
+
+Both components passed MagicPath's TypeScript/Vite build. The attempt to open their stored preview images was blocked because the MagicPath external-agent API-call quota reached 50/50. Therefore build success is confirmed, but rendered visual inspection, responsive viewport QA, link/anchor audit and accessibility testing are NOT confirmed. Source review noted remaining placeholder href="#" links in footer/CTA areas; these must be replaced with real routes or removed before implementation.
+
+No application repository source, backend, database, Vercel, DNS, domain or Production was changed. These components remain design prototypes only.
