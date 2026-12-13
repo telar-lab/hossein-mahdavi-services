@@ -13,15 +13,15 @@ Build a Persian, RTL, responsive website for the Dama Gostar service brand, with
 
 ## 2. Client and business context
 
-Content source: Amirhossein Mahdavi. The client/brand owner and final publication approver remain as defined in the project agreement.
+Content source: original business introduction supplied by Hossein Mahdavi in the initial project conversation; later contact and asset approvals recorded by the project owner. Corrected source and wording are preserved in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
 
 Public brand/display name: «دما گستر»; tagline: «مهندسی دمای مطلوب، آسایش پایدار». Owner approval for public use and adaptation of both supplied brand images is recorded in PR #32. Preserve canonical originals unchanged; create and document derivatives separately. The approved emblem is used in the frontend.
 
-Client-supplied service domains include building mechanical installations, HVAC, cooling/heating systems, installation/commissioning, servicing, troubleshooting, and specialized repair of air conditioners, heating packages, and related equipment. Edited draft and provenance are recorded in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
+The business is a young, hands-on building-services operation, not an industrial company. Owner clarification (2026-12-14): Hossein is approximately 20 years old with around 2–3 years of practical experience. The original client introduction describes building mechanical installations, cooling/heating systems, installation/commissioning, maintenance, troubleshooting and repair of air conditioners, heating packages and related equipment, plumbing and building installations. Do not inflate this into industrial contracting, large engineering teams, long company history or unverified qualifications. Do not publish personal age without separate approval. Edited draft and provenance are recorded in `docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md`.
 
 Received service-area list: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours: 08:00–20:00 Asia/Tehran on working days excluding holidays. Primary phone: 09054945338. These owner-confirmed details are recorded in open content PRs and are not yet merged to main. Public service coverage, final service catalogue and About copy remain unapproved. WhatsApp enablement, email, public address, social links, credentials, and project publication permissions remain pending.
 
-Target audiences: household and commercial customers.
+Target audience: people responsible for homes and buildings who need installation, servicing or repair of cooling/heating equipment, packages, plumbing or building services. Commercial work must not be presented as a specialty until confirmed.
 
 ## 3. Commercial baseline
 
@@ -389,3 +389,8 @@ The delivery recommendation is a hybrid: Architectural Cinema for the Home brand
 ## Home desktop/mobile composition completed — 2026-12-14
 
 Added docs/02-ux/DAMA-GOSTAR-HOME-COMPOSITION-V1.md with a full 10-section desktop sequence and separately art-directed 390px mobile composition, responsive image rules, section-specific motion mapping, content dependencies and acceptance review. Recommended execution remains Architectural Cinema for the Home entrance/features with Editorial Engineering Journal for long-form service and Insights content. This completes the current design-handoff documentation set; it does not mean the application has been reimplemented or visually accepted.
+
+
+## 15. Owner correction — business scale and service positioning (2026-12-14)
+
+The initial client-provided introduction in the content baseline is the primary narrative source. Its original provisional brand spelling «کرماکستر» is superseded by the current display brand «دما گستر». The actual work is building-focused, not industrial. Position the site as a professional, capable, honest small service business with direct practical experience. Hossein is around 20 with 2–3 years of practical experience; do not put his age on the public website without approval and do not claim long-established corporate history or large-scale engineering credentials. The current final service list still needs owner/client sign-off before individual detail routes are indexed.
