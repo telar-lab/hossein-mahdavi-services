@@ -397,3 +397,14 @@ Avoid:
 Use the approved original brand mark and promotional/banner artwork already in public/brand/ as the first source for brand storytelling; keep originals intact and make separately named derivatives. The banner is brand artwork, not proof of a completed customer project. Supplement with licensed/appropriately sourced or generated illustrative building-services imagery (split AC, wall-mounted boiler/package, residential mechanical/plumbing details). Such images must be treated as illustrative, never as photos of Dama Gostar's completed work. Do not generate fake technicians presented as actual staff, fake before/after jobs, or fake project galleries.
 
 This section supersedes any previous copy direction that suggests industrial work, overstates company scale, or misattributes the original client introduction.
+
+
+### Additional visual-asset audit — embedded brand mismatch
+
+The approved repository asset public/brand/dama-gostar-banner.jpeg was visually inspected. Its embedded Persian wordmark appears to read «گرماگستر» (not «دما گستر») and its embedded descriptor says «شرکت فنی و مهندسی», with claims/labels including design, consulting, execution, commissioning and maintenance. This conflicts with the current public brand spelling and the owner's clarified small, building-services positioning.
+
+Therefore:
+- Do not use this banner image unchanged in the public header, Home hero or footer until the owner confirms the exact brand name shown in the artwork and authorizes a corrected derivative.
+- The separate emblem image public/brand/dama-gostar-emblem.jpeg contains the symbol without the conflicting wordmark and may be used as a visual symbol, subject to the existing permission and suitable crop.
+- Preserve both canonical files unchanged. Any corrected banner must be a separate derivative with the approved name and truthful building-services language.
+- This visual audit does not revoke the owner's earlier public-use permission; it identifies a content/brand consistency issue that must be resolved before public display.
