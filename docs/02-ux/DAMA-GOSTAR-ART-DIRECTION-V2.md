@@ -208,3 +208,12 @@ The second implementation increment applies the v2 editorial language to the rem
 The old generic empty-state patterns are replaced on these routes with distinct compositions. The shared header/footer and navigation were not structurally changed in this increment.
 
 **Verification boundary:** GitHub Actions on the immediately observed commit `4c01566f8378717d6000e5f2085903d50744c956` again failed before executable steps; Vercel returned a build-rate-limit failure. The later route implementation commits have not been successfully built or visually rendered. No tests/build/browser QA is claimed as executed. Full-page screenshot review at desktop/tablet/mobile, keyboard and screen-reader QA, zoom/reflow, contrast and owner approval remain open.
+
+
+## Latest exact-head verification checkpoint — 2026-12-13
+
+- Branch head: `271c4613aebee286959fc3cc7a411d2df44db6d9`.
+- Latest change aligns the Services and Portfolio regression assertions with the v2 copy/layout; no application runtime behavior changed in this correction.
+- Exact-head Web Quality #190 (run `49146122643`), Browser Quality #276 (run `49146122946`) and Documentation Quality #311 (run `49146122654`) all failed before executable steps. Each job returned `steps=null` and `logs_url=null`; therefore none of the tests, build, documentation checks or browser checks can be claimed as executed.
+- Vercel combined status is `failure`; the previously observed build-rate-limit limitation remains unresolved. No Preview or rendered screenshot is available.
+- Source changes are present, but implementation is not build-verified or visually accepted. PR #48 remains Draft/open/unmerged.
