@@ -243,3 +243,14 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - **Recommended working direction: D**, subject to QA and client brand/content validation. This is not client approval.
 - D form is prototype-only; no backend, persistence, uploads, SMS, live booking or admin workflow is connected.
 - No application repository source code, Vercel, Production, DNS, domain, backend or database changed. PR #48 remains Draft/open/unmerged.
+
+
+## Handoff update — service detail and listing templates — 2026-12-13
+
+- Created D1 **Service Detail Page Template**: MagicPath component 482816300855476224, revision 482816300855476225; build completed.
+- Created D2 **Portfolio & Journal Listing Templates**: component 482816309827080192, revision 482816309827080193; build completed.
+- D1 structure: breadcrumb, service hero, service overview, process steps, FAQ and request CTA.
+- D2 structure: portfolio/journal tab switch, portfolio category filter, project cards explicitly marked as sample structures, and editorial article cards whose copy is placeholder content.
+- Build success is not visual acceptance. The MagicPath preview tool could not be called because the external-agent quota reached 50/50. No viewport screenshots or responsive/accessibility QA were completed for D1/D2.
+- Source review flags placeholder href="#" destinations. Replace with real routes/anchors or remove before any implementation. Do not publish placeholder projects/articles or unconfirmed service descriptions.
+- Continue using D as the working visual direction, not client-approved brand. No application source, backend, database, Vercel, DNS, domain or Production changed. PR #48 status must be rechecked before any further branch operation.
