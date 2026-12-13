@@ -4,11 +4,11 @@
 **Version:** 1.0.0  
 **Status:** Editorial draft — publication approval required  
 **Language:** Persian (fa-IR), RTL  
-**Source baseline:** docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md v1.3.2, Project Charter v1.0.0, PRD baseline, owner decisions recorded through 2026-12-14.
+**Source baseline:** docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md (corrected 2026-12-14), Project Charter v1.0.0, PRD baseline, and owner clarification recorded 2026-12-14.
 
 ## 1. Editorial principle
 
-The website is a service-discovery and trust-building experience, not a keyword landing-page collection. Every page must answer a real visitor question, explain the next useful step, and link naturally to related information.
+The website represents a young, hands-on building-services business. Its design and copy must be confident and polished without pretending it is a large industrial company, a long-established engineering group or a national contractor. It is a service-discovery and trust-building experience, not a keyword landing-page collection. Every page must answer a real visitor question, explain the next useful step, and link naturally to related information.
 
 Use plain, confident Persian. Explain technical terms when they first appear. Do not repeat the same paragraph across every page. Search phrases belong in meaningful headings and explanations, not in unnatural keyword lists.
 
@@ -34,7 +34,7 @@ Use plain, confident Persian. Explain technical terms when they first appear. Do
 | Services | Mechanical building systems, cooling and heating; initial supplied copy also mentions installation, service and repair of air conditioners, heating packages, heating systems, plumbing and building installations | Catalogue and exact scope require client confirmation |
 | Portfolio / testimonials / credentials / brands | No approved evidence recorded | Do not invent or publish |
 
-**Source provenance:** the content baseline says the initial business information was supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08. The later phone, hours and image-use approvals were recorded by the project owner. Do not rewrite this provenance as a direct quotation or direct approval by Hossein unless the source record is updated.
+**Source provenance:** the original business introduction was supplied by Hossein Mahdavi in the initial project conversation. The current public name «دما گستر» replaces the provisional name «کرماکستر» found in that original text. The owner clarified on 2026-12-14 that Hossein is approximately 20 years old, has around 2–3 years of practical experience, and works in building services—not industrial services. Later phone, hours and image-use approvals were recorded by the project owner. Do not describe the business as an industrial contractor or overstate its scale, history or credentials. Do not publish Hossein's age without separate approval.
 
 ## 3. Audience and task model
 
@@ -76,7 +76,7 @@ Navigation can say «دانش و راهنما» if the editorial section exists;
 
 **Eyebrow:** دما گستر | تأسیسات مکانیکی ساختمان  
 **H1:** آسایش ساختمان، از انتخاب درست سیستم آغاز می‌شود.  
-**Supporting copy:** دما گستر در حوزه تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. برای شناخت مسیر مناسب، ابتدا نوع نیاز و شرایط فضای خود را مشخص کنید.  
+**Supporting copy:** دما گستر در زمینه خدمات تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند؛ از نصب و سرویس تجهیزات تا بررسی و تعمیر سیستم‌های مرتبط. برای شروع، نوع نیاز و شرایط فضای خود را مشخص کنید.  
 **Primary CTA:** تماس برای بررسی نیاز  
 **Secondary CTA:** آشنایی با حوزه‌های فعالیت
 
@@ -218,9 +218,9 @@ This safety wording must be reviewed by a qualified technical owner before publi
 **SEO title:** درباره دما گستر | تأسیسات مکانیکی و سیستم‌های سرمایش و گرمایش  
 **Meta description:** با دما گستر و حوزه فعالیت آن در تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی آشنا شوید.  
 **H1:** درباره دما گستر  
-**Copy:** دما گستر در حوزه تأسیسات ساختمانی و سیستم‌های تهویه مطبوع فعالیت می‌کند. تمرکز این مجموعه بر موضوعات مرتبط با تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی است.  
-در نگاه دما گستر، شناخت نیاز واقعی فضا و شرایط تجهیزات، نقطه شروع انتخاب مسیر مناسب است. به همین دلیل، گفت‌وگو درباره نوع ساختمان، کاربری، وضعیت سیستم موجود و انتظاری که از آن دارید، به روشن‌شدن موضوع کمک می‌کند.  
-هدف این رویکرد، نزدیک‌کردن تصمیم فنی به نیاز واقعی ساختمان و توجه به آسایش و بهره‌وری در استفاده از سیستم‌هاست.  
+**Copy:** دما گستر با تمرکز بر خدمات تأسیسات ساختمانی و سیستم‌های تهویه مطبوع فعالیت می‌کند. حوزه کار آن شامل نصب، سرویس و تعمیر تجهیزات سرمایشی و گرمایشی، کولرهای گازی، پکیج‌ها و خدمات مرتبط با لوله‌کشی و تأسیسات ساختمان است. هدف، ارائه خدمات فنی دقیق و متناسب با نیاز واقعی هر ساختمان است.  
+دما گستر فعالیت خود را بر تجربه عملی و رسیدگی مستقیم به نیازهای سرمایش، گرمایش و تأسیسات ساختمان متمرکز کرده است. شناخت وضعیت دستگاه و شرایط ساختمان، نقطه شروع انتخاب مسیر مناسب برای نصب، سرویس یا تعمیر است.  
+کیفیت اجرا، دقت در کار، انتخاب راهکار مناسب و رضایت مشتری از اصولی هستند که در متن معرفی اولیه دما گستر بر آن‌ها تأکید شده است.  
 **Closing line:** مهندسی دمای مطلوب، آسایش پایدار.
 
 This copy is a meaning-preserving edit of supplied material, but remains pending final client approval. Do not add a founding story, team biographies, years of experience or credentials.
@@ -314,3 +314,29 @@ Until approval is recorded, keep drafts out of the public sitemap and noindex th
 ## 14. Definition of editorial completion
 
 A page is ready only when its intent, source, copy, service claims, metadata, links, media rights, alt text, responsive layout, technical review and publication approval are all recorded. A page is not complete merely because placeholder copy has been replaced with longer text.
+
+
+## 15. Corrected business positioning — owner clarification (2026-12-14)
+
+The business is a small, hands-on building-services operation, not an industrial company. The owner describes Hossein as approximately 20 years old with around 2–3 years of practical experience. This informs tone and scale but his age is not public website copy unless separately approved. Do not claim a large engineering team, industrial capability, long corporate history, large-scale projects, national coverage, or extensive credentials.
+
+The original supplied text used the provisional name «کرماکستر» and the tagline «مهندسی دمای مطلوب، آسایش پایدار». The current public-facing name is «دما گستر». Do not mix the former name into page copy, metadata, alt text, schema or visual assets.
+
+### Practical service taxonomy for content planning
+1. Cooling equipment: installation, servicing and repair of air conditioners / air-conditioning systems — exact equipment types and scope require final confirmation.
+2. Heating equipment: installation, servicing and repair of heating packages/boilers and related systems — exact equipment types and scope require final confirmation.
+3. Building plumbing and mechanical installations — specify the actual work types before publishing a detailed service page.
+4. General building cooling/heating systems — explanatory category, not an additional unsupported capability.
+
+Avoid positioning around industrial HVAC, factory systems, industrial plants, large-scale EPC, design/supervision licensing or commercial-scale engineering unless evidence and explicit confirmation are supplied.
+
+### Better truthful About positioning (draft)
+«دما گستر در زمینه خدمات تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. حوزه کار شامل نصب، سرویس و تعمیر کولرهای گازی، پکیج‌ها و تجهیزات مرتبط با گرمایش و سرمایش، در کنار خدمات لوله‌کشی و تأسیسات ساختمان است. در هر کار، شناخت شرایط ساختمان و دستگاه، دقت در اجرا و انتخاب راهکار متناسب با نیاز اهمیت دارد. هدف، کمک به ایجاد آسایش و عملکرد مناسب‌تر سیستم‌های ساختمان است.»
+
+This is an editorial adaptation of the supplied description and owner clarification. It remains a draft pending Hossein's approval. Do not claim "مهندسی" as a professional licensed service unless the relevant qualifications/scope are verified.
+
+### Content tone
+- Speak as a real local building-services provider, with direct, practical Persian.
+- Explain services in customer language: کولر گازی، پکیج، گرمایش، سرمایش، لوله‌کشی و تأسیسات ساختمان.
+- Prefer useful checklists, symptoms, preparation guides and process explanations over abstract corporate claims.
+- Do not use language implying a large company, broad industrial portfolio, national service network or a large technical department.
