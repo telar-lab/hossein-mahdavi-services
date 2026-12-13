@@ -332,3 +332,14 @@ The first implementation increment has been committed to PR #48:
 - New exact-head Actions: Browser Quality run `49147692164` (job `151187111476`), Documentation quality run `49147692151` (job `151187111069`), Web Quality run `49147692152` (job `151187111106`). All completed with failure before executable steps; each job reports `steps=null` and `logs_url=null`. No workflow checks are evidenced as executed. Root cause remains undiagnosed.
 - Keep the distinctions explicit: Vercel Preview is READY and its build succeeded for the unchanged application source; GitHub Actions remain BLOCKED / NOT VERIFIED; rendered browser and accessibility QA remain NOT RUN.
 - PR #48 remains Draft/open/unmerged. No merge, Production, domain/DNS, Vercel configuration, billing, backend/API/database/auth or canonical artwork change.
+
+
+## Accessibility source correction — nested main landmark — 2026-12-13
+
+- Static source review found that the root layout already provides the document's single `<main id="main-content">`, while six public route components also rendered nested `<main>` elements. This created invalid nested main landmarks and a screen-reader landmark issue.
+- Corrected Services, About, Contact, Portfolio, Blog and Request Service page wrappers to use non-landmark `<div>` containers; the root layout remains the sole main landmark.
+- Added a regression test to `tests/editorial-activity-layout.test.mjs` asserting that the root main landmark exists and none of those six route files introduce another main landmark. The assertion regex was checked and corrected.
+- Application-source correction and regression test are committed through `805ad4e8ddca124df08626732dc1330d417324dc` (current source checkpoint). The source edits are present in PR #48; no local test command was executed in this environment.
+- Exact-source GitHub Actions on this commit: Web `49147898725`, Documentation `49147898730`, Browser `49147898729`; all completed with failure before steps. Jobs `151187769171`, `151187769455`, `151187769397` each report `steps=null` and `logs_url=null`; no tests or browser checks are evidenced as executed.
+- Vercel combined status for this code SHA remains failure with the previously observed build-rate-limit/upgrade target. No deployment was found for this exact source SHA. The latest READY Preview predates this source correction and must not be used as evidence that this fix was built or rendered.
+- Continue with free-tier paths only. Do not upgrade or create a billable Vercel Sandbox. PR #48 remains Draft/open/unmerged. No Production, DNS/domain, Vercel settings, billing, backend/API/database/auth or canonical artwork changes.
