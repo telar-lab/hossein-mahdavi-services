@@ -337,7 +337,7 @@ Continue with free/local source and documentation checks. Preserve tests and qua
 ## Current Dama Gostar visual handoff — 2026-12-13 (supersedes older visual-direction notes above)
 
 - Active public-experience PR: [#48](https://github.com/telar-lab/hossein-mahdavi-services/pull/48), branch `feat/35-premium-public-ux`, Draft/open/unmerged.
-- Live PR metadata at handoff refresh: current head `4c83375a3d6365e9f4b0fafa14e5f296e15828c9`; latest code-bearing SHA in PR description `d1b8f1df676a1f3d0518d0d1a4b722c6aeb3663f`.
+- At the owner-feedback reset, the PR head was `4c83375a3d6365e9f4b0fafa14e5f296e15828c9`; subsequent commits in this documentation sync are docs-only. Latest code-bearing SHA in the PR description remains `d1b8f1df676a1f3d0518d0d1a4b722c6aeb3663f`.
 - The owner rejected the previous overall visual direction. Do not continue with polish-only changes or treat the old Figma/MagicPath concepts as accepted.
 - Read `docs/02-ux/OWNER-FEEDBACK-VISUAL-DIRECTION-RESET-2026-12-13.md` first, then `docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md` and `docs/02-ux/BRAND-COLOR-IMPLEMENTATION.md` before implementing.
 - `DAMA-GOSTAR-DESIGN-SYSTEM-V1.md` is now historical/superseded; do not use its forest/sage/ivory/copper palette.
