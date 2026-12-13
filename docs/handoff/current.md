@@ -259,3 +259,8 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 ## Exact-head CI audit — 2026-12-13
 
 Inspected PR #48 head a83fe77c805fb5a84f13a69411116acec8c0f61f. GitHub Actions reports Documentation quality run 49101292055 = failure, Browser Quality run 49101292060 = failure, and Web Quality run 49101292086 = failure. The separate combined commit status reports Vercel = success; this does not prove tests/build/browser quality passed. Job log retrieval returned 404 and no workflow artifacts were available. A retry request also returned 404. Therefore the exact failing steps and root cause remain undiagnosed; do not assume runner allocation or application defect. Next operator must obtain actionable run logs or trigger fresh exact-head checks after confirming GitHub Actions access. PR #48 remains open/Draft/unmerged. No merge or Production action taken.
+
+
+## CI retry follow-up — 2026-12-13
+
+Correction to the earlier retry note: the first retry request used an incorrectly spelled repository slug and returned 404; this was an invocation error, not evidence that GitHub Actions write access was unavailable. The three jobs were subsequently retried against the correct repository and GitHub accepted all three retry requests. New job IDs: Web Quality 151042418393, Browser Quality 151042424145, Documentation integrity 151042431813. All three retry jobs again concluded failure, with the Jobs API returning empty step arrays and no logs URL; log downloads returned BlobNotFound/404. This is consistent with a pre-step job failure but does not prove its cause. Root cause remains undiagnosed; no source changes were made to guess at a fix.
