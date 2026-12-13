@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.21.0  
+**Version:** 2.22.0  
 **Status:** Public-experience implementation is on Draft PR #48 (branch feat/35-premium-public-ux; current head 4c83375a); latest code-bearing SHA d1b8f1d has a READY Preview; current-head Actions are not verified; previous visual direction rejected and v2 art direction documented; implementation and owner visual QA remain open
 **Last reviewed:** 2026-12-13  
 **Project:** Dama Gostar Service Platform  
@@ -282,3 +282,22 @@ The owner rejected the overall visual outcome as insufficiently distinctive. Thi
 - Preserve canonical artwork unchanged. Do not prominently use the full banner until its embedded wordmark is verified against the approved public brand name.
 - No real approved service/portfolio photography is currently available; do not fabricate visual proof.
 - Full-page visual captures, responsive/manual accessibility QA, exact-current-head checks and owner sign-off remain open. No merge or Production action is authorized.
+
+
+## Home Art Direction v2 implementation checkpoint — 2026-12-13
+
+The first implementation increment has been committed to PR #48:
+
+- Home route re-composed in `src/app/page.tsx` with an asymmetric navy cover, canonical emblem plate, clear contact/service actions, labelled cooling/heating cues and an editorial activity sequence.
+- Responsive desktop/tablet/mobile rules added to `src/app/globals.css`; the previous concentric-ring hero is not used by the Home route.
+- The Home contact feature now directs visitors to the Contact page instead of repeating a second prominent phone CTA.
+- Accessible focus orange restored to `#b85b16`.
+- Source-level regression assertions added in `tests/editorial-activity-layout.test.mjs`.
+
+### Exact-head verification boundary
+
+- Latest code-bearing source commit: `b44838178b8b181ec2822f0f3a0d6d8f04a32cbc` (includes the Home implementation, focus-token correction and regression assertions).
+- Browser Quality #190 (run `49145082565`), Documentation Quality #311 (run `49145082530`) and Web Quality #276 (run `49145082534`) all failed before executable steps. Each job returned `steps=null` and `logs_url=null`; no tests, build, documentation check or browser check are evidenced as executed.
+- Combined Vercel status returned `failure` with a build-rate-limit/upgrade URL. No successful Preview for this new code head and no rendered screenshot evidence are available.
+- Therefore implementation is **source-complete for this increment only**, while functional/rendered visual QA is **BLOCKED / NOT VERIFIED**. Do not claim tests passed or visual acceptance.
+- PR #48 remains Draft/open/unmerged. No Production, DNS/domain, backend/API/database/auth or canonical artwork change.
