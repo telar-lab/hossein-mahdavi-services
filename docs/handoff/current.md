@@ -372,3 +372,12 @@ Second implementation increment completed in source on `feat/35-premium-public-u
 **Do not claim verification:** Actions observed at code checkpoint `4c01566f8378717d6000e5f2085903d50744c956` failed before executable steps; Vercel build-rate-limit failure persists. Later page commits have no successful build or rendered screenshot evidence yet. All route screenshot QA, responsive/accessibility testing, independent review and owner visual approval remain open.
 
 Next: resolve a free Preview/browser verification path, inspect every route at desktop/tablet/mobile, fix any rendered defects, then request owner visual review. No merge or Production action.
+
+
+## Latest exact-head verification checkpoint — 2026-12-13
+
+- Branch head: `271c4613aebee286959fc3cc7a411d2df44db6d9`.
+- Latest change aligns the Services and Portfolio regression assertions with the v2 copy/layout; no application runtime behavior changed in this correction.
+- Exact-head Web Quality #190 (run `49146122643`), Browser Quality #276 (run `49146122946`) and Documentation Quality #311 (run `49146122654`) all failed before executable steps. Each job returned `steps=null` and `logs_url=null`; therefore none of the tests, build, documentation checks or browser checks can be claimed as executed.
+- Vercel combined status is `failure`; the previously observed build-rate-limit limitation remains unresolved. No Preview or rendered screenshot is available.
+- Source changes are present, but implementation is not build-verified or visually accepted. PR #48 remains Draft/open/unmerged.
