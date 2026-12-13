@@ -21,7 +21,7 @@ const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
   metadataBase,
-  title: { default: site.name + " | خدمات تأسیسات ساختمان", template: "%s | " + site.name },
+  title: { default: site.name + " | خدمات تأسیسات ساختمانی، کولر گازی و پکیج", template: "%s | " + site.name },
   description: site.description,
   applicationName: site.name,
   alternates: metadataBase ? { canonical: "/" } : undefined,
