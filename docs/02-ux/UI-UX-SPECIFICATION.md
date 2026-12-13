@@ -159,3 +159,14 @@ The initial A/B/C MagicPath concepts were reviewed at source and preview level. 
 A fourth synthesis, **D — Human Engineering Hybrid** (MagicPath component `482813757270147072`, revision `482813757270147073`), is now the recommended working direction. It combines human-centred service language, clear service/process structure and restrained warm/green visual styling. It includes a prototype-only request form with explicit non-persistence disclosure, working in-page anchors, semantic labels, skip link, focus styles and mobile menu state.
 
 This is not approved for implementation. Responsive source breakpoints are not visual QA. Real-browser viewport captures, keyboard/screen-reader/contrast/zoom checks, final client assets/content and backend form contract remain acceptance gates. Do not copy the prototype into the application or deploy before those checks.
+
+
+## Public page templates — 2026-12-13
+
+MagicPath now contains two additional build-successful templates under working direction D:
+- D1 Service Detail: breadcrumb, hero, overview, process, FAQ and request CTA.
+- D2 Portfolio + Journal Listing: tab switch between project portfolio and educational journal; portfolio category filter; sample project cards and provisional article cards.
+
+These are information-architecture and visual prototypes only. The D1 service copy and service scope are provisional pending client confirmation. D2 portfolio cards are sample structures; journal content is placeholder and must be authored/reviewed before publication. Source audit found placeholder href="#" destinations that must be resolved. MagicPath preview access was blocked by API quota exhaustion, so rendered QA is still outstanding despite successful builds.
+
+Acceptance gates before implementation: open previews and inspect at mobile/tablet/desktop widths; resolve every link; verify empty/loading/error states for dynamic content; run keyboard, focus, zoom/reflow, screen-reader and contrast checks; confirm all real project assets and editorial copy; and reconcile the final service catalogue with the client. Do not merge or deploy prototypes.
