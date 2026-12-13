@@ -140,3 +140,15 @@ Primary business contact phone supplied by the project owner: **09054945338**. U
 ## 10. Owner clarification — truthful business positioning (2026-12-14)
 
 The business is focused on building services and residential/building systems, not industrial systems or industrial-scale contracting. The practical service scope described by the owner includes installation, servicing and repair of air conditioners, heating packages/boilers and heating/cooling systems, plumbing and building installations. The final public service catalogue still requires explicit confirmation from the client. Hossein is approximately 20 years old with around 2–3 years of practical experience; do not inflate this into long-standing company history or extensive project credentials. Do not publish personal age without separate approval. Use an honest, capable, hands-on small-service-business positioning.
+
+
+## 11. Visual inspection correction — approved banner wording mismatch (2026-12-14)
+
+The two approved assets were visually inspected again after the owner clarified the real business positioning.
+
+- public/brand/dama-gostar-emblem.jpeg is a standalone symbol without a visible wordmark and can be used as the brand symbol.
+- public/brand/dama-gostar-banner.jpeg visibly appears to contain the Persian wordmark «گرماگستر» (not «دما گستر») and the descriptor «شرکت فنی و مهندسی», plus labels for design, consulting, execution, commissioning and maintenance.
+
+This conflicts with the current public-facing name «دما گستر» and the owner's clarification that the business is a young, hands-on residential/building-services provider, not an industrial-scale engineering company.
+
+The owner's previous permission for public use of the asset remains recorded, but do not publish the banner unchanged until its wording and claims are reconciled. Preserve the canonical original; a corrected derivative must be a separate file and must use the approved name and truthful building-services copy. This does not affect use of the standalone emblem.
