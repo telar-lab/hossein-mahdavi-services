@@ -86,51 +86,45 @@
 @media(max-width:640px){.container{width:min(var(--container),calc(100% - 36px))}.header-inner{min-height:68px;gap:10px}.brand{gap:8px}.brand-mark{width:40px;height:40px;border-radius:11px}.brand-copy strong{font-size:16px}.brand-copy small{display:none}.header-actions{gap:7px}.header-call{min-height:42px;gap:6px;padding:7px 12px;font-size:12px}.header-call svg{width:15px;height:15px}.mobile-menu-toggle{width:42px;height:42px;border-radius:12px}.mobile-menu-panel{inset-inline-end:-2px;width:min(350px,calc(100vw - 28px));padding:16px;border-radius:17px}.mobile-menu-panel nav{grid-template-columns:1fr 1fr;gap:3px}.mobile-menu-panel nav a{min-height:46px;padding:8px;font-size:12px}.mobile-menu-contact{padding:11px 12px}.footer-main{grid-template-columns:1fr;gap:30px;padding-block:38px 34px}.footer-identity>p{max-width:unset;margin:13px 0 17px;font-size:12px}.footer-primary-contact{max-width:none;padding:13px 15px}.footer-navigation{padding-top:23px;border-top:1px solid rgba(255,255,255,.12)}.footer-navigation h2{margin-bottom:14px}.footer-navigation ul{grid-template-columns:1fr 1fr;gap:12px 14px}.footer-navigation a{display:flex;min-height:36px;align-items:center;font-size:12px}.footer-contact{grid-column:auto;grid-template-columns:1fr;gap:5px;padding-top:23px}.footer-contact h2{grid-column:auto;margin-bottom:8px}.footer-phone-link{margin-bottom:6px}.footer-hours-label{align-self:auto;margin-top:7px}.footer-contact p{margin-bottom:8px}.footer-contact-link{grid-column:auto;width:max-content;margin-top:4px}.footer-bottom-inner{min-height:58px;align-items:flex-start;flex-direction:column;justify-content:center;gap:2px;padding-block:10px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.mobile-menu-panel{animation:none}.mobile-menu-toggle span{transition:none}}
 
-
-/* Direction D — Human Engineering Hybrid: warm architectural palette. */
+/* Brand-aligned direction: canonical artwork palette (navy, blue, orange and silver). */
 :root{
-  --color-ink:#26332e;
-  --color-ink-soft:#68766e;
-  --color-navy:#173b32;
-  --color-navy-soft:#214b40;
-  --color-blue:#527b66;
-  --color-blue-hover:#3f6653;
-  --color-blue-tint:#edf3ee;
-  --color-orange:#c77d52;
-  --color-surface:#fffefa;
-  --color-surface-soft:#f6f5ef;
-  --color-line:#e2e4da;
-  --color-line-strong:#bdc9bd;
-  --color-focus:#c77d52;
-  --shadow-card:0 18px 48px rgba(29,55,43,.08);
-  --shadow-floating:0 24px 70px rgba(29,55,43,.16);
+  --color-ink:#20252b;
+  --color-ink-soft:#666f79;
+  --color-navy:#101923;
+  --color-navy-soft:#182432;
+  --color-blue:#1768a8;
+  --color-blue-hover:#125787;
+  --color-blue-tint:#eaf2f8;
+  --color-orange:#f39a4a;
+  --color-surface:#ffffff;
+  --color-surface-soft:#f5f7f9;
+  --color-line:#d7e0e7;
+  --color-line-strong:#aab9c5;
+  --color-focus:#f39a4a;
+  --shadow-card:0 18px 48px rgba(16,25,35,.08);
+  --shadow-floating:0 24px 70px rgba(16,25,35,.16);
 }
-body{background:var(--color-surface)}
-.site-header{border-bottom-color:rgba(226,228,218,.88);background:rgba(255,254,250,.94)}
-.hero{background:#173b32}
-.hero-kicker{color:#e6b99b}
+.site-header{border-bottom-color:rgba(215,224,231,.88);background:rgba(255,255,255,.96)}
+.hero{background:var(--color-navy)}
+.hero-kicker{color:#f5bd8c}
 .hero-kicker::before,.hero-bottom-line{background:var(--color-orange)}
-.hero-visual::before{border-color:rgba(203,222,204,.28)}
-.hero-visual::after{border-color:rgba(199,125,82,.42)}
-.hero-emblem{border-color:rgba(255,255,255,.32);box-shadow:0 24px 70px rgba(0,0,0,.2)}
-.hero-meta{border-top-color:rgba(255,255,255,.2)}
-.hero .button-primary{background:#c77d52}
-.hero .button-primary:hover{background:#ae6841}
-.header-call{border-color:rgba(82,123,102,.24);background:#527b66}
-.header-call:hover{background:#3f6653}
-.mobile-menu-panel nav a:hover,.mobile-menu-panel nav a[aria-current=page]{background:#edf3ee;color:#3f6653}
-.site-footer{background:#132f29}
-.footer-primary-contact:hover{border-color:rgba(199,125,82,.6)}
-.footer-contact-arrow{color:#e0a17b}
+.hero-visual::before{border-color:rgba(168,203,232,.23)}
+.hero-visual::after{border-color:rgba(243,154,74,.32)}
+.hero .button-primary,.button-primary{background:var(--color-blue)}
+.hero .button-primary:hover,.button-primary:hover{background:var(--color-blue-hover)}
+.header-call{border-color:rgba(23,104,168,.24);background:var(--color-blue)}
+.header-call:hover{background:var(--color-blue-hover)}
+.mobile-menu-panel nav a:hover,.mobile-menu-panel nav a[aria-current=page]{background:var(--color-blue-tint);color:var(--color-blue-hover)}
+.site-footer{background:#0c1721}
+.footer-primary-contact:hover{border-color:rgba(243,154,74,.6)}
+.footer-contact-arrow{color:#f5bd8c}
 .activity-editorial-row{border-color:var(--color-line)}
-.activity-editorial-number{color:#a76b4a}
-.activity-editorial-mark{border-color:#d9e3d8;background:#edf3ee;color:#527b66}
-.activity-editorial-row:hover .activity-editorial-mark{border-color:#c77d52;background:#c77d52;color:#fff}
-.notice-panel{border-inline-start-color:#527b66;background:#f5f7f1}
-.notice-panel .notice-label{background:#e8f0e9;color:#416a54}
-.contact-feature{background:#173b32}
-.section-muted{background:#f6f5ef}
-.button-primary{background:#527b66}
-.button-primary:hover{background:#3f6653}
-.text-link{color:#527b66}
+.activity-editorial-number{color:var(--color-blue)}
+.activity-editorial-mark{border-color:var(--color-line);background:var(--color-blue-tint);color:var(--color-blue)}
+.activity-editorial-row:hover .activity-editorial-mark{border-color:var(--color-orange);background:var(--color-orange);color:#fff}
+.notice-panel{border-inline-start-color:var(--color-blue);background:#f7fafc}
+.notice-panel .notice-label{background:var(--color-blue-tint);color:var(--color-blue-hover)}
+.contact-feature{background:var(--color-navy)}
+.section-muted{background:var(--color-surface-soft)}
+.text-link{color:var(--color-blue)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.activity-card,.text-link::after{transition:none}}

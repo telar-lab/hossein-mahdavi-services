@@ -269,3 +269,12 @@ test("static pending states use labelled sections instead of live status announc
   assert.match(request, /id="request-status-title"/);
   assert.doesNotMatch(request, /role="status"/);
 });
+
+test("digital brand tokens follow the supplied Dama Gostar artwork palette", async () => {
+  const css = await read("../src/app/globals.css");
+  assert.match(css, /--color-navy:\s*#101923/i);
+  assert.match(css, /--color-blue:\s*#1768a8/i);
+  assert.match(css, /--color-orange:\s*#f39a4a/i);
+  assert.match(css, /--color-line-strong:\s*#aab9c5/i);
+  assert.doesNotMatch(css, /#173b32|#214b40|#527b66|#3f6653|#c77d52|#132f29|#edf3ee|#f6f5ef/i);
+});
