@@ -268,3 +268,13 @@ Correction to the earlier retry note: the first retry request used an incorrectl
 ## Admin panel UX baseline — 2026-12-13
 
 Created `docs/02-ux/ADMIN-PANEL-UX-SPECIFICATION.md` as the Phase 1 design/acceptance baseline. It covers the single-admin route map, shared shell, login, dashboard, request inbox/detail, proposed request status lifecycle, services/portfolio/articles management, general settings, responsive/accessibility behavior, and security constraints. Existing architecture/API/security documents were reconciled before writing. Inspected likely admin route entrypoints (`src/app/admin/**`) are currently absent; this is a specification, not implemented functionality. No backend, database, auth, or production changes.
+
+## 2026-12-13 — Product Design Skills pilot handoff
+
+- Active public UI PR: [#48](https://github.com/telar-lab/hossein-mahdavi-services/pull/48), branch `feat/35-premium-public-ux`, verified head before this Skills commit: `af4537e6ee668d9906604280726316186ba851da`, base `feat/44-phase1-application-foundation`. PR remains Draft/open/unmerged.
+- Central Skills source: [engineering-system PR #27](https://github.com/telar-lab/engineering-system/pull/27), pinned source SHA `75b163b47a2a2ab358ecffee4de447a2992a29cb`. Project copies under `.agents/skills/` are provisional until central release.
+- Read `docs/engineering/SKILLS-ADOPTION.md` before using or synchronizing local Skills.
+- Design status: previous Figma/MagicPath directions are exploratory, not approved. Preserve canonical logo/banner; derive the interface palette from those exact brand assets. Do not treat the current forest/teal/ivory/copper palette as final.
+- User action pending: restore GitHub Actions runner allocation; current job records show `runner_id=0`, empty runner name and no steps. Inspect account Billing/Actions usage and repository Actions policy; report the exact GitHub annotation if shown. Do not change billing or permissions without review.
+- User action pending: Figma account currently reports Starter + View seat. A Full/Edit seat and available MCP quota are required before Figma edits; no Figma changes have been made.
+- No production, DNS, domain, backend, database, request persistence or admin-auth changes are authorized by this handoff.
