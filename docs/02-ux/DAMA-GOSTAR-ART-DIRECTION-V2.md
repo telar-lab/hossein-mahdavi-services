@@ -177,3 +177,17 @@ Mobile:
 ## 9. Non-authorizations
 
 This direction does not authorize PR merge, Production deployment, domain/DNS changes, Vercel settings changes, backend/API/database/auth activation, request persistence, changes to canonical artwork, paid tooling, or publication of unapproved content.
+
+
+## 10. Initial Home implementation checkpoint — 2026-12-13
+
+The first source implementation of this direction is now present on PR #48:
+
+- `src/app/page.tsx` uses the new `hero-v2` composition, the canonical emblem, a structured cooling/heating cue, and the editorial activity sequence.
+- `src/app/globals.css` adds a separate responsive composition for desktop/tablet/mobile; the old ring-based hero is no longer rendered by the Home route.
+- The full banner is not used. No fabricated photography, project evidence, metrics or credentials were added.
+- The Home contact panel links to the Contact page rather than repeating the phone number as another prominent CTA.
+- The focus token is set to the accessible deep orange companion `#b85b16`.
+- `tests/editorial-activity-layout.test.mjs` now contains source-level regression assertions for the new composition and the focus token.
+
+**Verification boundary:** this is source implementation only. The new GitHub Actions runs on the exact code head failed before executable steps (`steps=null`), so no tests/build/browser checks are evidenced as executed. Vercel reported a build-rate-limit failure for the latest push. No new rendered Preview or screenshot QA is available; visual acceptance remains blocked pending a usable preview/browser review.
