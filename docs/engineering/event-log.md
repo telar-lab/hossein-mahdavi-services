@@ -163,3 +163,12 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 - Defined four audience-intent models, five core journeys, proposed public sitemap, service detail/page composition rules, request-form field hierarchy, admin operational journeys, responsive matrix, accessibility requirements, and a content-evidence matrix.
 - Explicitly separated confirmed project scope from client facts still requiring verification; no invented portfolio, testimonials, credentials, coverage, emergency availability, booking, or scheduling claims.
 - This is a proposed architecture baseline, not a final client content approval or visual design sign-off.
+
+
+## Event — 2026-12-13: direct HVAC reference teardown
+
+- Inspected live page structure and public content for Guin Service, Hargrave Heating, Lozier Heating & Cooling, Taunton Trades, and Evergreen Home Heating & Energy.
+- Recorded the comparison, transferable patterns and non-transferable proof claims in `docs/02-ux/COMPETITIVE-UX-RESEARCH-BASELINE.md`.
+- Key findings: dedicated service pathways, clear request actions, residential/commercial segmentation where operationally meaningful, evidence-backed trust sections, and genuine project proof.
+- Explicit boundary: competitor claims (24/7 service, ratings, years, credentials, partners, guarantees, rebates, etc.) must not be copied to Dama Gostar without client evidence. Phase 1 request intake is not live appointment booking.
+- This is a structural/content teardown, not a viewport screenshot, interaction or accessibility audit.
