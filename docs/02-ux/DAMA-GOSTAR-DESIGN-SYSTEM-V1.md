@@ -134,3 +134,25 @@ The first desktop Home frame was passed through Figma's design-context workflow 
 - Generated one conceptual hero photograph; Figma AI credits were consumed.
 - Figma Starter MCP call allowance was reached before the mobile service/request artboards and final version checkpoint.
 - No application code, production settings, domain, DNS, backend, or deployment were changed in this design increment.
+
+
+## Status correction — 2026-12-13: exploratory / superseded
+
+**Current status: EXPLORATORY ONLY — NOT APPROVED FOR IMPLEMENTATION.**
+
+The previous Figma file and all artboards, components, tokens, palette, and typography decisions documented above are retained as exploratory artifacts. They are not an approved design system and are not the visual source of truth for implementation. The owner's explicit direction is to restart from category-specific research, customer journeys, UX architecture, and competing visual concepts.
+
+The forest/teal/ivory/copper palette, type ramp, component choices, layout patterns, and AI-generated hero image must not be treated as approved brand decisions. Do not map these tokens to CSS or implement pages from these frames. The concept hero image remains non-evidentiary and must never be represented as a real technician, employee, or completed project.
+
+The Figma MCP Starter call allowance was reached during the prior session. Further inspection or editing of this file is currently blocked by that service limit. No claim is made that the file has been visually re-audited or that the remaining artboards have been completed.
+
+The next design baseline must be built in this order:
+1. Competitive and customer-intent research.
+2. UX architecture and content evidence matrix.
+3. Three genuinely distinct visual concepts.
+4. Owner selection of a direction (a real creative decision, not a routine progress confirmation).
+5. Design system derived from the selected direction.
+6. Full responsive page inventory, interaction states, prototype, and QA.
+7. Design-to-code only after design acceptance.
+
+See `COMPETITIVE-UX-RESEARCH-BASELINE.md` and the reset decision in `UI-UX-SPECIFICATION.md`.
