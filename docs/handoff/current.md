@@ -344,3 +344,15 @@ Continue with free/local source and documentation checks. Preserve tests and qua
 - Canonical logo/banner sources must remain unchanged. The banner's embedded wordmark must be checked before prominent use. Do not invent or use unapproved project/service photography.
 - The code SHA `d1b8f1d` has a READY Preview; that evidence does not establish visual acceptance and does not apply automatically to the current docs-only head. Hosted Actions failed before executable steps on that code SHA; no tests are claimed as run on the current head.
 - Remaining gates: implement the new visual composition, capture every public route at mobile/tablet/desktop, verify interaction and accessibility, obtain independent review and owner visual approval. No merge, Production, domain/DNS or backend/API/database/auth changes.
+
+
+## Home Art Direction v2 — implementation checkpoint 2026-12-13
+
+- First implementation increment is on PR #48: Home route and its dedicated responsive hero styles were re-composed in `src/app/page.tsx` and `src/app/globals.css`.
+- The new cover uses the canonical emblem as a framed identity plate, not the former emblem-in-concentric-rings motif. The banner remains unused pending embedded-wordmark verification.
+- Cooling/heating labels are explicit and use restrained blue/orange signals. No fabricated photography, project examples, credentials or metrics were introduced.
+- The Home contact feature now routes to Contact rather than repeating the phone CTA.
+- Regression assertions were added in `tests/editorial-activity-layout.test.mjs`; focus indicator token is `#b85b16`.
+- Code checkpoint: `b44838178b8b181ec2822f0f3a0d6d8f04a32cbc`.
+- Verification is blocked: Browser #190, Docs #311 and Web #276 failed before steps (`steps=null`); Vercel combined status returned a build-rate-limit failure. No tests/build/browser execution or visual screenshot review is evidenced for this head.
+- Do not claim visual acceptance. Next: restore a free Preview/browser review path, inspect the Home at the full viewport matrix, then continue route-by-route re-composition. PR #48 remains Draft/open/unmerged.
