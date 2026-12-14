@@ -158,3 +158,19 @@ Architectural extensibility is allowed; speculative implementation is not.
 - Staging and Production readiness: **NOT READY**; existing Production-target deployment is separately tracked as an R3 governance blocker and must not be treated as an approved release.
 
 This audit should be used to update the project roadmap and implementation backlog. It does not authorize scope expansion, client-content publication, backend implementation before contract closure, merge, or Production operations.
+
+
+## Addendum — cross-document contract conflicts discovered in open PR #43 (2026-12-14)
+
+A subsequent review of the current open Draft PR #43 description identified six explicit cross-document conflicts being reconciled against the PRD and Admin UX specification. PR #43 is not merged, so these are active unresolved contract conflicts, not accepted changes:
+
+1. Request-status vocabulary — the PRD's canonical six-state lifecycle must be reconciled with API/admin documents before schema or UI implementation.
+2. Service requiredness — whether service selection is required must be identical across request form, validation, API schema and persistence.
+3. Public article route naming — /blog versus /articles must have one canonical route and explicit redirects/SEO behavior.
+4. Preferred-contact meaning — distinguish a contact channel from a preferred contact time; field semantics and storage must not be conflated.
+5. Upload policy/transport — allowed types, size limits, validation, storage privacy, transport and retention must be resolved together.
+6. Admin-note semantics — whether notes are internal-only, mutable, audited or included in exports must be explicit before implementation.
+
+PR #43 also states that its endpoint matrix is a planning/coverage artifact, not a frozen OpenAPI specification; it is documentation-only, and backend/request persistence/admin authentication/private upload remain blocked. No contract should be treated as approved merely because it appears in the PR body or branch. Reconcile all six conflicts in the canonical decision register and linked PRD/API/DB/Admin UX documents, with traceable decisions and tests, before backend implementation.
+
+Reference: [PR #43 — database, API, privacy and security decisions](https://github.com/telar-lab/hossein-mahdavi-services/pull/43). PR #43 and PR #48 are both Draft/open/unmerged at this checkpoint.
