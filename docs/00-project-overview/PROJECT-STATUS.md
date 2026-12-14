@@ -162,3 +162,13 @@ Every change needs an Issue, testable acceptance criteria, appropriate tests, re
 ## Latest exact-head CI evidence — 2026-12-14
 
 PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API test matrix and Admin API decomposition documentation commits. Documentation Quality run #49311756027 completed with failure; job #151730898310 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head documentation validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflow/tests.
+
+
+## UX-reconciled Admin API operation inventory — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` (commit `f2d44e8b537144b697bdedcba96cc52a253169e1`). It reconciles the Admin UX Roadmap and detailed Requests, Services, Portfolio, Blog and Settings specifications into the Phase 1 operation inventory, with candidate operation IDs, canonical `/api/v1` prefix, auth classification and test/gate links.
+- Scope corrected: standalone CRUD screens for categories, media library and redirects are not present in the Admin UX route inventory. Only embedded category lookups, media upload/attach/detach and supporting redirect behavior are proposed. Do not create standalone management modules without approved scope change.
+- Real cross-document conflict recorded: Requests UX describes general internal admin notes, while current DB Design/API Contract exclude them. They remain excluded from implementation until owner decision. Event-scoped status-history note is not equivalent to general notes.
+- Article UX permits multi-select only if supported by DB; current DB has nullable single `category_id` and no junction table. Current contract therefore one optional category per article. Multi-category requires an explicit change.
+- Portfolio publication requires approved real work and normally a featured image; text-only exception needs owner approval. Settings address visibility defaults private; public settings must be an allowlist.
+- Candidate action routes and operation IDs are not frozen OpenAPI. No endpoint, schema, migration, test or application code created. Contract/host/G4 gates remain.
