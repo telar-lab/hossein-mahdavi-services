@@ -1,14 +1,35 @@
+# Project Control Register — HM-SERVICE-001
 
+**Reviewed:** 2026-12-14  
+**Central baseline:** Engineering System v1.0.0 — `66d6cc02784a8145c165dcae26908dd74da2dedc`  
+**Status:** PARTIAL — controls mapped; many operational controls are not yet implemented or verified.
 
-## Central System and UX design-gate recheck — 2026-12-14
+The canonical, per-control applicability/status/evidence/owner/next-action mapping is maintained in [Engineering System Adoption and Project Control Map](ENGINEERING-SYSTEM-ADOPTION-AND-CONTROL-MAP-2026-12-14.md). This register is the navigation and current summary; do not create competing control lists in Issues or chat.
 
-- Central approved baseline pinned in Project Profile: v1.0.0 SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. Central PR #27 remains Draft; local design Skills are a provisional project pilot, not a released central Skill set.
-- UX-01/UX-02: working audience/task matrix, IA and critical/future journeys reconciled in `docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md`; hypotheses and unknowns remain explicitly gated.
-- UX-03: request/admin workflows remain future/design-only until API, privacy, auth, data and security contracts are approved.
-- UX-04: brand-aligned token direction exists, but final token/system handoff and rendered contrast evidence remain open.
-- UX-05/UX-06: responsive, keyboard, screen-reader, zoom/reflow and accessibility evidence for current exact head NOT VERIFIED.
-- UX-07: required UI states are specified in the UX foundation and existing UX specs; rendered implementation/state verification NOT RUN.
-- UX-08: design-to-code review against an accepted final design source NOT COMPARABLE / BLOCKED while G4 is open.
-- UX-09: no Critical/High defect exception requested; final owner/independent review remains pending.
-- UX-10: design sources and versions are inventoried, but accepted visual direction and final handoff ownership/approval remain open.
-- G4 remains BLOCKED. No further material UI implementation is authorized until accepted design handoff. Exact-head CI failures before steps remain BLOCKED/NOT VERIFIED, not PASS.
+## Current control posture
+
+| Control family | Current posture | Required next action |
+|---|---|---|
+| GOV-01…08 | PARTIAL | Verify named project/client authority; maintain risk, traceability and independent audit evidence. |
+| DATA-01 / SEC-01…04 | BLOCKED / PARTIAL / NOT VERIFIED | Complete data inventory, ownership, retention, threat review, access controls and vulnerability process before backend build. |
+| ARC-01 / ARC-02 | ADR IMPLEMENTED; R2 DESIGN BLOCKED | Preserve ADR-0001; close Issue #42 and complete API/DB/auth/upload failure and threat review. |
+| DEV-01…05 | PARTIAL / BLOCKED / NOT VERIFIED | Keep Issue→Branch→PR; obtain independent review and exact-head executable CI evidence. |
+| QA-01…04 | PARTIAL / NOT VERIFIED | Tie acceptance and regression tests to exact SHA; no PASS without execution. |
+| UX-01…10 | PARTIAL / BLOCKED / NOT VERIFIED | G4 design handoff remains blocked; complete responsive, accessibility, state and visual verification. |
+| DOC-01…02 | PARTIAL | Maintain profile, registers, event log and handoff; name operational runbook owner before operation. |
+| OPS-01…05 | BLOCKED / NOT VERIFIED / NOT TRIGGERED | Release, backup/restore, monitoring, incident and operational-readiness evidence remain open. |
+| DEL-01…02 | PARTIAL / NOT READY | Keep signed scope/change control; complete customer handover only at contractual handoff. |
+| AI-01…03 | NOT APPLICABLE to Phase 1 | Reassess only after an approved scope change. |
+
+## Evidence rules
+
+- Every Verified control must cite source, exact SHA/version, environment, date, result and owner.
+- Implemented is not Verified. Documentation alone does not prove runtime enforcement.
+- Not Applicable requires rationale and authorized approval.
+- Exceptions require risk owner, mitigation, approver, scope and expiry.
+- GitHub Free/private branch controls are manual compensating controls, not native enforcement.
+- Current exact-head Actions runner failures with no executable steps/logs are BLOCKED / NOT VERIFIED, not PASS and not proof of an application defect.
+
+## Review
+
+Review applicable controls on each PR/release, dependencies monthly, and the complete register quarterly or after material architecture, data, security, hosting or incident changes.
