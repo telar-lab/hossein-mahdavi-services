@@ -175,9 +175,9 @@ The field-level contract uses featured-media references across services, portfol
 
 | Candidate operation ID | Method / path or layer | Auth / protection | Coverage |
 |---|---|---|---|
-| `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads a staged private content-media file for an allowlisted purpose; returns opaque id and safe metadata only. No media-library CRUD/purge screen. |
+| `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads shared content media only; stores it private and returns opaque id plus safe metadata. Resource attachment validates relation compatibility. Request attachments are excluded. No media-library CRUD/purge screen. |
 | `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers public content media only; never staged files or private request attachments. |
-| Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media purpose/eligibility and attach the media reference transactionally with the resource mutation. |
+| Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media class/eligibility and attach the media reference transactionally with the resource mutation. |
 | `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | Request attachments remain a separate private class; direct multipart only if owner-approved and verified host limits allow it. Do not route through admin media upload. |
 | `publicRedirectResolve` | Next.js server/route layer | Public read | Resolve safe same-site redirects created atomically by published resource slug changes; not a Laravel CRUD endpoint by default. |
 
