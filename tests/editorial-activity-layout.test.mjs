@@ -27,16 +27,21 @@ test("homepage presents building-services needs with original illustrative image
   assert.doesNotMatch(home, /services\.map/);
 });
 
-test("services page explains the actual building-services categories without fake project proof", async () => {
+test("services overview uses the current editorial feature structure and honest service scope", async () => {
   const services = await read("../src/app/services/page.tsx");
   const css = await read("../src/app/globals.css");
   assert.match(services, /dg-services-intro/);
-  assert.match(services, /dg-service-row/);
-  assert.match(services, /نصب، سرویس و تعمیر کولر گازی/);
+  assert.match(services, /dg-services-feature/);
+  assert.match(services, /dg-services-index/);
+  assert.match(services, /نصب و راه‌اندازی کولر گازی/);
   assert.match(services, /پکیج و تجهیزات گرمایشی/);
   assert.match(services, /لوله‌کشی و تأسیسات ساختمانی/);
   assert.match(services, /تماس برای هماهنگی/);
-  assert.match(css, /\.dg-service-row/);
+  assert.match(services, /علت خرابی تنها پس از بررسی قابل تشخیص است/);
+  assert.match(services, /robots: \{ index: false, follow: true \}/);
+  assert.match(css, /\.dg-services-feature/);
+  assert.match(css, /\.dg-services-process/);
+  assert.match(css, /\.dg-services-disclaimer/);
 });
 
 test("homepage and social metadata do not reuse the inconsistent promotional banner", async () => {
@@ -58,7 +63,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   const css = await read("../src/app/globals.css");
 
   assert.match(services, /dg-services-intro/);
-  assert.match(services, /dg-service-row/);
+  assert.match(services, /dg-services-feature/);
   assert.match(about, /about-cover-v2/);
   assert.match(about, /about-principles-v2/);
   assert.match(contact, /contact-direct-v2/);
@@ -71,7 +76,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   assert.match(request, /هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود/);
 
   for (const selector of [
-    /\.dg-service-row/,
+    /\.dg-services-feature/,
     /\.about-principles-v2/,
     /\.contact-direct-v2/,
     /\.portfolio-empty-v2/,
@@ -85,11 +90,28 @@ test("public information architecture avoids invented credentials and project pr
   const about = await read("../src/app/about/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
-  assert.match(about, /سوابق اجرایی، تاریخچه، اعضای تیم، مجوزها/);
+  assert.match(about, /دما گستر در زمینه خدمات تأسیسات ساختمانی/);
+  assert.match(about, /دامنه هر خدمت با توجه به نوع دستگاه و جزئیات درخواست مشخص می‌شود/);
+  assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
   assert.match(blog, /عنوان، نویسنده یا تاریخ ساختگی/);
 });
 
+test("unapproved pages remain outside search indexing and sitemap stays allow-listed", async () => {
+  const services = await read("../src/app/services/page.tsx");
+  const about = await read("../src/app/about/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  const sitemap = await read("../src/app/sitemap.ts");
+  assert.match(services, /robots: \{ index: false, follow: true \}/);
+  assert.match(about, /robots: \{ index: false, follow: true \}/);
+  assert.match(portfolio, /robots: \{ index: false, follow: true \}/);
+  assert.match(blog, /robots: \{ index: false, follow: true \}/);
+  assert.match(request, /robots: \{ index: false, follow: true \}/);
+  assert.match(sitemap, /const routes = \["\/", "\/contact"\]/);
+  assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/blog"|"\/request-service"/);
+});
 
 test("public routes use the single main landmark provided by the root layout", async () => {
   const layout = await read("../src/app/layout.tsx");
