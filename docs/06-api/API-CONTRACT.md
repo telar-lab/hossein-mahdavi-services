@@ -49,9 +49,11 @@ Proposed resources:
 - GET /service-categories
 - GET /portfolio
 - GET /portfolio/{slug}
-- GET /articles
-- GET /articles/{slug}
+- GET /articles (API resource mapped to public /blog)
+- GET /articles/{slug} (API resource mapped to public /blog/{slug})
 - GET /article-categories
+
+The canonical public presentation routes are /blog and /blog/{slug}; /admin/articles is the admin UI route. API resource naming articles does not create a public /articles route.
 
 Only active and published content is returned. Public list endpoints support bounded pagination and allowlisted sort options. Draft/inactive records return 404 publicly and are excluded from sitemap.
 
@@ -60,10 +62,10 @@ Only active and published content is returned. Public list endpoints support bou
 - POST /service-requests
 - Accept request fields defined in PRD.
 - City and area are required.
-- Exact address, description, image attachment, and preferred contact time are optional.
-- Service ID may be omitted for a generic request; if supplied, it must reference a service that is active and published at submission time.
+- Exact address, description, image attachment, and preferred contact time are optional. Preferred contact means time only, not a preferred contact channel; the exact time representation remains open.
+- Service ID is required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. It must reference a service that is active and published at submission time.
 - Backend validates and normalizes all input.
-- Successful persistence creates status New and initial status-history record atomically.
+- Successful persistence creates status `new` and the initial status-history record atomically. Canonical statuses are `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, and `cancelled`; transition edges and reopening rules remain pending owner/client approval.
 - Response may return a non-guessable tracking reference only if that feature is approved and implemented.
 
 ### Attachments
