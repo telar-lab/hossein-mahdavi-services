@@ -62,4 +62,4 @@
 
 - Remaining contract blockers: preferred-time representation, upload limits/total body limit/transport feasibility/retention, admin-note approval and semantics, host/runtime/storage evidence, and OpenAPI schema/test validation.
 
-- No application source, backend, migrations, auth, request persistence, private uploads, deployment, merge or Production action. Contract freeze BLOCKED; PR #43/#48 remain Draft/open/unmerged; exact-head CI and browser/accessibility QA NOT VERIFIED.
+- Material public UI source changes are present on PR #48 (Art Direction v2); they remain Draft/unaccepted while G4 design handoff is BLOCKED. No backend, migrations, auth, request persistence, private uploads, deployment, merge or Production action was performed in this documentation checkpoint. Contract freeze BLOCKED; PR #43/#48 remain Draft/open/unmerged; exact-head CI and browser/accessibility QA NOT VERIFIED.
