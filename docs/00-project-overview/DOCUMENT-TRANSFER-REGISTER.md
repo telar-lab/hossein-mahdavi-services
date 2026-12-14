@@ -77,3 +77,12 @@ At this review, main contains only a partial source footprint (`src/app/about/pa
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+
+## 8. Live branch and implementation reconciliation — 2026-12-14
+
+- Main SHA `33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a` contains only a partial About page and an editorial test file, with no package manifest/lockfile or Web/Browser workflows. Two unlinked commits have no associated PRs; origin/approval remains unknown.
+- PR #45 contains the complete initial Next.js foundation, package-lock and Web/Browser workflows, but is Draft and dirty/non-mergeable against current main. Current exact-head checks are not verified.
+- PR #48 contains further Art Direction v2 UI implementation and design documents; it remains Draft and G4 handoff is blocked. Do not treat its code as accepted or add further material UI changes until handoff approval.
+- PR #43 contains DB/API contract reconciliation on a separate Draft branch; these changes are not canonical on main. Admin article route is `/admin/blog` per merged PR #25, not `/admin/articles`; the draft documents were corrected.
+- Exact live SHAs, workflow run IDs, source-read limitations and the full next-step sequence are recorded in `../engineering/MAINLINE-DRIFT-RECONCILIATION-2026-12-14.md`.
