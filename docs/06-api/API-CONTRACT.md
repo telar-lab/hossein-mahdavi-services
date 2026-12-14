@@ -53,7 +53,7 @@ Proposed resources:
 - GET /articles/{slug} (API resource mapped to public /blog/{slug})
 - GET /article-categories
 
-The canonical public presentation routes are /blog and /blog/{slug}; /admin/articles is the admin UI route. API resource naming articles does not create a public /articles route.
+The canonical public presentation routes are /blog and /blog/{slug}; /admin/blog is the admin UI route, consistent with the merged Admin UX Roadmap (PR #25). API resource naming articles does not create a public /articles route.
 
 Only active and published content is returned. Public list endpoints support bounded pagination and allowlisted sort options. Draft/inactive records return 404 publicly and are excluded from sitemap.
 
