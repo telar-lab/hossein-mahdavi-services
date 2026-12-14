@@ -351,3 +351,6 @@ After the owner-scope and image implementation commits, the latest PR head was 6
 
  
 | 2026-12-14 | Engineering reviewer | Exact-head CI and rerun audit | PR #48 / DEP-015 | feat/35-premium-public-ux; exact assessed SHA 1c24b9bff55bf9208b4b25b1f7ef4abc657cc978 | Documentation quality #386, Web Quality #349, Browser Quality #263 all failed; reruns requested; latest jobs again expose steps=null and logs_url=null | No test/build/browser steps are evidenced. Exact-head CI remains NOT VERIFIED; this is not evidence of application-test failure or PASS. Manual rendered QA remains NOT RUN. |
+
+
+| 2026-12-14 | Engineering execution | Service overview editorial journey | PR #48 | feat/35-premium-public-ux; commits 1af85ef, d113957, 20d8374 | Reworked Services overview with image-led sections, quick anchors, call-preparation guidance, explicit scope and non-diagnostic disclaimers; added responsive styles and source-level assertions | Services overview remains noindex; detail routes remain disabled pending client catalogue approval. Tests, build, rendered visual and accessibility QA not yet verified. No deployment or merge. |
