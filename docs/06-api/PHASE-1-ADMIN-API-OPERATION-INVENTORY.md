@@ -171,7 +171,7 @@ These are new test-design requirements, not tests already implemented or execute
 
 ## 9. Media and redirect operation coverage supplement — 2026-12-14
 
-The field-level contract uses featured-media references across services, portfolio, articles and settings, but the original operation table did not define a complete shared content-media upload/create operation. Issue #55 / PR #55 records this gap.
+The field-level contract uses featured-media references across services, portfolio, articles and settings, but the original operation table did not define a complete shared content-media upload/create operation. Issue #55 / PR #56 records this gap.
 
 | Candidate operation ID | Method / path or layer | Auth / protection | Coverage |
 |---|---|---|---|
@@ -187,7 +187,7 @@ Redirect creation is a side effect of a published service/portfolio/article slug
 
 ## 10. Validation status
 
-- Operation-to-field/test coverage supplement: documented in PR #55.
+- Operation-to-field/test coverage supplement: documented in PR #56.
 - Shared admin content-media upload operation identified: candidate only.
 - Public media delivery and private request attachment boundaries clarified: proposal only.
 - Redirect mutation atomicity clarified: proposal only.
