@@ -470,3 +470,14 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Exact-head Actions on `0dca3a9...`: Browser #298, Web #384 and Docs #450 failed before executable steps; jobs returned `steps=null` and `logs_url=null`. No test/build/validator/Playwright/axe execution is evidenced. Vercel success is not a GitHub Actions PASS.
 - Full screenshot-based visual review, responsive viewport acceptance, keyboard/screen-reader/200% zoom and rendered contrast verification remain NOT VERIFIED. Full evidence and limits: `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`.
 - PR #48 remains Draft/open/unmerged; G4 BLOCKED; PR #43 contract freeze BLOCKED. No application, backend, infrastructure or Production changes.
+
+
+## Phase 1 source-code architecture audit — 2026-12-14
+
+The source-level audit is recorded in `docs/04-architecture/PHASE-1-SOURCE-CODE-ARCHITECTURE-AUDIT-2026-12-14.md`. It supersedes any implication that the public frontend branch is a complete Phase 1 application foundation. The reviewed source is a Next.js public-web layer; Laravel backend, migrations, `/api/v1`, admin authentication/authorization, admin workflows, request persistence, private uploads and operational CMS are not demonstrated in source. Architecture conformance and future-phase readiness remain NOT DEMONSTRATED.
+
+The audit compared `main`, `feat/44-phase1-application-foundation`, `feat/35-premium-public-ux`, and the separate PR #43/#49 documentation branches. It preserves their independent status and does not merge or rewrite them. PR #43 remains contract-planning documentation, PR #48 remains a stacked Draft UI PR, and PR #49 remains a Draft mainline reconciliation.
+
+A static comparison also found at least three content assertions in `tests/public-foundation.test.mjs` that differ from current Portfolio, Blog and Request Service copy. The test suite was not run; no failure or PASS is claimed. Exact-head test/build/browser/accessibility validation remains NOT VERIFIED.
+
+Next critical path: close Issue #42 contracts and host evidence, then implement the ADR-0001 Modular Monolith and Phase 1 operational workflows. Do not start Phase 2 or speculative future modules.

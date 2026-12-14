@@ -289,3 +289,10 @@ No production deployment, merge, DNS/domain, API/database/auth, paid tooling or 
 ## Preview and source-to-direction audit handoff — 2026-12-14
 
 The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`. It includes the current READY Preview identity, seven public-route HTTP checks, source-level design/contrast findings, exact-head Actions evidence, positive content-integrity controls and explicit evidence limits. It is not a screenshot-based visual audit. No application source changed. G4 and contract freeze remain BLOCKED; PR #48/#43 remain Draft/open/unmerged.
+
+
+## Phase 1 source-code architecture audit handoff — 2026-12-14
+
+Canonical audit: `docs/04-architecture/PHASE-1-SOURCE-CODE-ARCHITECTURE-AUDIT-2026-12-14.md`.
+
+The audit establishes the implementation boundary between the Next.js public UI and the still-unimplemented operational Phase 1 product. It records branch refs and SHA snapshots, absent backend/admin/API/database capabilities, source-to-PRD gaps, proposed future-phase compatibility constraints, contract blockers, test-assertion drift and the implementation sequence. It is a source-read report, not a successful runtime test or architecture approval. PR #43/#48/#49 remain separate Draft workstreams; no merge or branch rewrite was performed. Exact-head execution evidence remains NOT VERIFIED.
