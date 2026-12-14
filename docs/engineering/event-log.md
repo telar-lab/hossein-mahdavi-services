@@ -357,3 +357,6 @@ After the owner-scope and image implementation commits, the latest PR head was 6
 
 
 | 2026-12-14 | Engineering execution | Exact-head Vercel build verification | PR #48 | feat/35-premium-public-ux; SHA bd098fc6a2d46c77393758b250af0faa426af8a8 | Exact SHA deployment dpl_GFK781CLpQ2rPxEDLyr3xJo8jtSQ reached READY; Next.js compile, TypeScript and generation of 11 static/SSG routes completed | GitHub Actions lookup returned no runs for pull_request or push; no test command executed by agent. Browser/screenshot QA remains NOT RUN; preview could not be opened through available retrieval path. PR remains Draft/unmerged. |
+
+
+| 2026-12-14 | Quality maintenance | Editorial regression assertions | PR #48 | feat/35-premium-public-ux; SHA c954a0bfe4cecfedec5d62c35ddc8b3882135b94 | Replaced stale assertions from old Services/About markup; added checks for current editorial structure, SEO allow-list and publication guardrails. Exact-SHA Vercel Preview READY; Next build and TypeScript passed. | Node test suite not executed; no GitHub Actions runs found for push/PR; browser/screenshot QA unavailable. PR remains Draft/unmerged. |
