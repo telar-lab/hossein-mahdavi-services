@@ -13,3 +13,6 @@
 
 
 | 2026-12-14 | Product contract reconciliation | PR #43 conflict addendum to PRD conformance audit | PR #48 / PR #43 | Audit update commit `fc6c01582bf482e432a7d384f2b4d41d1a5053b4`; `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md` | Recorded six open cross-document conflicts named by PR #43: request status vocabulary, service requiredness, `/blog` vs `/articles`, preferred-contact semantics, upload policy/transport, admin-note semantics. PR #43 identifies endpoint inventory as planning coverage, not frozen OpenAPI. | Both PR #43 and #48 remain Draft/open/unmerged. Conflicts are unresolved; no backend implementation authorized by this record. No application source changed. |
+
+
+| 2026-12-14 | Project status reconciliation | Align Project Status with PRD audit and PR #43 conflicts | PR #48 | `docs/00-project-overview/PROJECT-STATUS.md`; commit `a0ec1bbe6fc7a7e055c6df7f6a0aae8d2c56e2f6` | Added current functional delivery state, Phase 1 exclusions, provisional service catalogue warning, six open PR #43 contract conflicts and quality/design gates. | Documentation-only update. PR #43/#48 remain Draft/open/unmerged; no tests or QA PASS claimed. |
