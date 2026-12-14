@@ -543,3 +543,13 @@ The source-level change set adds the symptom-led Home section, responsive CSS an
 - Illustrations are conceptual SVG assets, not project evidence. The overview remains noindex; detailed service routes remain disabled pending client confirmation of the exact catalogue.
 - Latest implementation commits: 1af85ef (service page), d113957 (service catalogue assertions), 20d8374 (responsive editorial styling).
 - No deployment, merge, production, DNS/domain, backend/API/database/auth, billing or paid-tooling action was taken. Manual browser/screenshot QA remains outstanding.
+
+
+## Exact-head Vercel build verification — 2026-12-14
+
+- Exact PR branch head: `bd098fc6a2d46c77393758b250af0faa426af8a8` (`feat/35-premium-public-ux`).
+- Vercel Preview deployment `dpl_GFK781CLpQ2rPxEDLyr3xJo8jtSQ` reached READY. Preview URL: https://hossein-mahdavi-services-ak5vnzgoy-mohammad-goli-talari.vercel.app . Deployment metadata confirms the exact branch and SHA.
+- Build log confirms `npm run build` / `next build` completed: Next.js 16.5.1 compiled successfully, TypeScript completed, all 11 static/SSG routes generated, and deployment completed.
+- GitHub Actions workflow-run lookup returned no runs for this exact SHA on either pull_request or push event. Do not claim Actions tests ran or passed. The source-level assertions were checked for expected markers, but no `npm test` command was executed by this agent.
+- Rendered browser/screenshot QA remains NOT RUN. Attempt to open the preview route through the available browser retrieval path was not accessible; READY deployment and successful build are not visual acceptance.
+- PR #48 remains Draft/open/unmerged. No Production, DNS/domain, billing, backend/API/database/auth or paid-tooling action.
