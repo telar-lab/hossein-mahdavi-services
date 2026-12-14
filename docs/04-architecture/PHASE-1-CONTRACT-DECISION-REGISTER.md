@@ -209,3 +209,8 @@ Still owner/client/host-dependent: status transition graph and reopening; Persia
 ## 15. Owner/client decision collection pack — 2026-12-14
 
 A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, general admin-note exclusion recommendation, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
+
+
+## 16. Hosting procurement status correction — 2026-12-14
+
+Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact hosting plan was to be supplied later. No plan-specific technical evidence exists yet. All runtime, PHP/MySQL version, SSH/Composer, cron/worker, storage/private-file, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. Do not treat the provider preference as a purchased service or as proof of platform capability. Host-dependent API, upload and Sanctum topology decisions remain blocked until a plan is selected and non-secret evidence is inspected.
