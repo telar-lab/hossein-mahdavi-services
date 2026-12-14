@@ -125,6 +125,6 @@ This profile is not a client acceptance record, production readiness declaration
 ## Exact PR head refresh — 2026-12-14
 
 - PR #43 current head `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`; Documentation Quality #442 (`49278799637`) failed before steps/logs.
-- PR #48 current head `c764cf9f9b0a8f8050db43b16f5c172cc70c3282`; Web #383 (`49278666744`), Docs #438 (`49278666835`) and Browser #297 (`49278666914`) failed before steps/logs.
+- PR #48 current head `0dca3a9afca2f63cd82a3421927f4064d4052faf`; latest workflow lookup returned no runs yet; previous Web #383 (`49278666744`), Docs #438 (`49278666835`) and Browser #297 (`49278666914`) failed before steps/logs.
 - PR #49 current head `15a1d03e269933c7dd20fff884972a81abb3470e`; Docs #434 (`49278036296`) failed before steps/logs.
 - All job metadata has `steps=null`, `logs_url=null`; no validator/test/build/browser execution is evidenced. Exact-head status remains NOT VERIFIED.
