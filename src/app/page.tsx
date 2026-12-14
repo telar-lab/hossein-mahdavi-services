@@ -164,7 +164,7 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="dg-contact-close" aria-labelledby="contact-close-title">
           <div className="container dg-contact-close-inner">
-            <div><p className="eyebrow">ارتباط مستقیم <span>/ 06</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا تأسیسات ساختمان، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
+            <div><p className="eyebrow">ارتباط مستقیم <span>/ 07</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا تأسیسات ساختمان، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
             <div className="dg-contact-close-action"><a className="button button-light" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a><strong dir="ltr">{site.phone}</strong><small>{site.hours}</small></div>
           </div>
         </section>
