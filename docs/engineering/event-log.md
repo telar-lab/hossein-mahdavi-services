@@ -74,3 +74,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Phase 1 future capability compatibility review | Issue #42 / PR #43 | Commit 1f317836943e481bcdcb5b1956d2e7ed6c2b85ae | Added Phase 1 Future Capability Compatibility Matrix | Mapped Phase 1 bounded areas to future concepts already documented in DB Design; preserved domain distinctions and review questions for PRs. | Review baseline only; no code/schema/future module implemented; current conformance not yet audited. |
+
+
+| 2026-12-14 | Phase 1 API field-level contract register | Issue #53 / parent Issue #42 / PR #53 | Branch docs/53-phase1-api-field-contract-register; base PR #43 head acf63ae91afed299b08b7caea6aed92278a2b8c9; document commit 31e1f90e47f018711e01d87949f8cd050a5d60e2 | Added docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md | Reconciled public/admin field allowlists and lifecycle semantics for requests/history, services, portfolio, articles, settings, media and redirects; corrected legacy admin_notes and article-category cardinality conflicts; linked existing contract-test IDs and unresolved owner/host/security gates. | Documentation only. PR #53 Draft/open/unmerged. No OpenAPI, backend, migrations, tests, validation, deployment or approval. Exact-head validation remains NOT VERIFIED until executable evidence is available. |
