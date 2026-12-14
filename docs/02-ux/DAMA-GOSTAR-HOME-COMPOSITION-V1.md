@@ -202,3 +202,12 @@ Suggested Home feature rhythm:
 - Useful guide: how to prepare information before calling
 
 All detailed service claims remain subject to final confirmation by Hossein. The original source introduction is in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md §2 and was supplied by Hossein in the initial project conversation. The provisional name in that draft was «کرماکستر»; the project owner confirmed «دما گستر» as the canonical public brand spelling and spacing on 2026-12-14.
+
+ 
+## Implementation addendum — symptom-led service discovery (2026-12-14)
+
+The Home page now includes a dedicated service/maintenance discovery section after the preparation panel. It asks visitors to describe observable symptoms (reduced cooling/heating, changed operating sound, failure to start/continue, or visible moisture/leakage) and provides short prompts that make a phone conversation more useful.
+
+The copy explicitly states that a single symptom does not establish a fault cause. It does not provide remote diagnosis, promise repairability, or imply emergency response. The section uses a responsive two-column editorial layout on desktop and a stacked layout on narrow screens, with direct phone contact as the next step.
+
+This is a user-task improvement to the service journey, not evidence that every equipment type or repair task is confirmed. Detailed service scope remains subject to client approval.
