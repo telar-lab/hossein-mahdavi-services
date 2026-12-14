@@ -6,10 +6,10 @@ Prepared: 2026-12-12
 Audit outcome: PARTIAL — initial adoption baseline; project execution evidence remains incomplete.
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at assessment: 1220bf834439c275330ee4f72526fd88bbd9048a
+Main SHA at assessment: 33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a
 Central standard: Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged.
 Immutable central baseline: 66d6cc02784a8145c165dcae26908dd74da2dedc
-Central main observed: 0fa89419c6a5965b3920a72350006d34ce23c131 (current main at assessment; not a substitute for the immutable baseline).
+Central main observed: df110635a40baf91b601a75497623dbf42658a27 (live main at this audit; not a substitute for the immutable approved baseline).
 
 ## 1. Identity and authority
 
@@ -69,12 +69,14 @@ Approved architecture recorded in ADR-0001, merged through PR #37:
 
 Architecture approval does not prove that the purchased hosting plan supports the required Node/PHP runtime, extensions, process model, workers, storage, database version or deployment topology. Exact hosting plan evidence is not yet available; this is a deployment gate, not permission to silently replace the approved stack.
 
-Repository implementation state at assessment:
-- main contains project documentation and the approved ADR/documentation-quality workflow; it does not yet contain the frontend application.
-- PR #45 (feat/44-phase1-application-foundation) contains the initial Next.js frontend foundation, is Draft/open/unmerged, and has exact-head Web Quality run #48950483920 successful on 4676b33f0aabbeacb82118ca68beee6a45ae6b87.
-- PR #45 has no package-lock.json at that exact head. Its workflow currently uses npm install; deterministic dependency installation remains a corrective action.
-- No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
-- Browser/responsive/keyboard/screen-reader/visual QA has not been evidenced.
+Repository implementation state at assessment (2026-12-14; detailed source-read evidence in docs/engineering/MAINLINE-DRIFT-RECONCILIATION-2026-12-14.md):
+- main contains only a partial source footprint: `src/app/about/page.tsx` and `tests/editorial-activity-layout.test.mjs`; it has no `package.json`, lockfile, Web Quality workflow or Browser Quality workflow. The only workflow on main is Documentation Quality.
+- Two commits after the prior main baseline (`50bdc5b8f4caa60432bccdc61e6dcfa48443a0fc` and `33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a`) have no associated PRs in GitHub's commit-to-PR endpoint. Their origin/approval is UNKNOWN; record as unlinked mainline commits and a process deviation pending attribution.
+- PR #45 remains Draft/open at head `863a42e79ab88b879759bb9e8ba09314cf3de989`; its branch contains the Next.js foundation, package.json, package-lock.json, Web/Browser workflows and tests. Its base SHA is `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; current main has two commits absent from it and GitHub reports `mergeable_state=dirty` / `mergeable=false`.
+- Older full green evidence exists at code-bearing SHA `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e`, but it does not apply to the current PR #45 head. Current-head Web/Docs/Browser jobs fail before exposing steps/logs; exact-head verification is NOT VERIFIED.
+- PR #48 is Draft/open, stacked on PR #45, and contains material Art Direction v2 UI changes and provisional local Skills. G4 design handoff remains BLOCKED; the code is not accepted for merge or further material UI expansion.
+- PR #43 is Draft/open and documentation-only. Its reconciled DB/API contract updates are branch-only, not on main. Exact-head Documentation Quality run #430 failed before steps/logs.
+- No Laravel application, migrations, live API, admin authentication, request persistence, Staging evidence or authorized Production release is established on main.
 
 ## 5. Data, security and privacy
 
