@@ -3,10 +3,10 @@
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
-Main SHA at handoff update: 2ef150310348c7b585989d79f9edb0cfd68868ef
-Current working branch: docs/engineering-system-adoption-hm-service-001
+Main SHA at handoff update: 33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a
+Current working branch: docs/36-mainline-state-reconciliation-2026-12-14
 Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Handoff date: 2026-12-12
+Handoff date: 2026-12-14
 Prepared by: Engineering reviewer
 
 ## Current approved scope and lifecycle gate
@@ -61,3 +61,24 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## Current mainline and PR reconciliation — 2026-12-14
+
+- Current main SHA: `33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a`. Main contains only `src/app/about/page.tsx` and `tests/editorial-activity-layout.test.mjs` as partial source; no package manifest/lockfile, Web/Browser workflows or complete app. The test references files absent from main; no test/build was run.
+- Commits `50bdc5b8f4caa60432bccdc61e6dcfa48443a0fc` and `33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a` have no associated PRs. Origin/approval is unknown; process deviation pending attribution. Do not rewrite history or merge branches until reconciled.
+- PR #45 remains Draft/open at `863a42e79ab88b879759bb9e8ba09314cf3de989`, based on `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; current main has two commits absent and PR reports dirty/non-mergeable. It does contain package-lock and Web/Browser workflows; current exact-head runs fail before steps/logs. Older green SHA is not current evidence.
+- PR #48 remains Draft/open at `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`, stacked on PR #45. It contains material Art Direction v2 UI code and provisional local Skills; G4 handoff is BLOCKED and exact-head Web/Docs/Browser jobs fail before steps/logs. No more material UI implementation until design handoff is accepted.
+- PR #43 remains Draft/open at `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52`; contract docs remain branch-only. The admin route was corrected from `/admin/articles` to canonical `/admin/blog` based on merged Admin UX Roadmap PR #25. Contract freeze remains BLOCKED.
+- Main Documentation Quality #321 and current PR #43/#45/#48 workflow runs expose no executable steps/logs. Exact-head tests/build/browser/accessibility remain NOT VERIFIED. Main branch protection is disabled.
+- No backend, migrations, auth, request persistence, private uploads, deployment, DNS, production setting, merge or customer communication was performed.
+- Detailed source-read evidence and next gates: `docs/engineering/MAINLINE-DRIFT-RECONCILIATION-2026-12-14.md`.
+
+## Next safe actions
+
+1. Establish origin/approval for the two unlinked main commits and resolve through a reviewed PR without rewriting history.
+2. Inspect and reconcile PR #45's dirty base; only then update the stacked PR #48 branch.
+3. Keep PR #48 UI changes Draft until G4 design handoff is accepted; no additional material UI code.
+4. Complete PR #43 contract decisions and OpenAPI/contract tests; no backend/migrations/auth until contract freeze.
+5. Diagnose Actions runner failure with actual logs/runner evidence; do not weaken gates.
+6. Recheck the R3 Vercel production-target deployment record and hosting/backup/restore gates before any deployment action.
