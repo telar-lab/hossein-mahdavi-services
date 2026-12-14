@@ -37,7 +37,7 @@ Do not treat a media file as a service, article, portfolio item, request or gene
 ### 2.2 Proposed content-media flow
 
 1. An authenticated administrator uploads a file for one allowed content purpose.
-2. The server validates the upload using server-side content inspection and verified host limits; it generates a storage name and keeps the file private/staged.
+2. The server validates the upload using server-side content inspection and verified host limits; it generates a storage name and keeps the media row private. A staged file is derived as a private media row with no content-media relation; no persisted staging-state column is assumed.
 3. The server returns an opaque media identifier and safe metadata only. It never returns a disk path, storage key, server path or private URL.
 4. A resource-specific create/update operation references the staged media identifier. The server verifies that the media is eligible for that purpose and that the administrator may attach it.
 5. The resource and relation are committed transactionally. Portfolio gallery order/alt/caption are persisted as relation data.
@@ -46,17 +46,15 @@ Do not treat a media file as a service, article, portfolio item, request or gene
 
 This staged flow is a candidate. If verified hosting constraints require direct resource-bound upload instead, the API contract may collapse steps 1–4 while retaining the same authorization, lifecycle and rollback invariants.
 
-### 2.3 Purpose allowlist
+### 2.3 Content-media class boundary
 
-Candidate `purpose` values for the admin upload operation:
-- `service_featured`
-- `portfolio_featured`
-- `portfolio_gallery`
-- `article_featured`
-- `settings_logo`
-- `settings_open_graph`
+The existing logical `media_files` model records `visibility` as public/private but does not define a persisted `purpose` or staging-state field. This proposal does not silently add either column.
 
-The purpose is a server-side allowlist, not a client-controlled visibility flag. A caller cannot request a private request attachment be treated as public content media or vice versa.
+- `adminMediaUpload` is exclusively for shared content media; request attachments are submitted through the separate public request flow.
+- Resource-specific attach operations validate that the media record is eligible for the requested content relation (featured media, gallery image, logo or Open Graph media).
+- A staged/unattached upload is derived from a private media row with no content-media relation. It is not a new persisted lifecycle status.
+- Public eligibility is derived from at least one approved, published relation; a client cannot set `visibility=public`.
+- The server must prevent a request-attachment relation from being reused as public content media. If future requirements need explicit media purpose/state, that schema change must be reviewed separately against the DB and FK contracts.
 
 ## 3. Candidate operation additions and clarifications
 
@@ -64,12 +62,12 @@ The purpose is a server-side allowlist, not a client-controlled visibility flag.
 |---|---|---|---|
 | `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF; upload rate/size limits once approved | Multipart upload for the purpose allowlist. Creates private staged media; returns opaque id and safe metadata. No browse/list/purge API is implied. |
 | `adminServiceCreate` / `adminServiceUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate purpose, existence and attachability in the same transaction as the resource mutation. |
-| `adminPortfolioCreate` / `adminPortfolioUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate purpose and publication requirements. |
+| `adminPortfolioCreate` / `adminPortfolioUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate media class and publication requirements. |
 | `adminPortfolioImageAttach` | Existing POST gallery relation | Admin session + CSRF | Attach an eligible media id to one portfolio project; persist alt text, caption and order. Enforce ownership/eligibility and unique or deterministic ordering policy. |
 | `adminPortfolioImageUpdate` | Existing PATCH gallery relation | Admin session + CSRF | Update relation-level alt/caption/order only; cannot change the underlying file or its privacy class. |
 | `adminPortfolioImageDetach` | Existing DELETE gallery relation | Admin session + CSRF | Remove one relation only; do not delete the media file. |
-| `adminArticleCreate` / `adminArticleUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate purpose and publication eligibility. |
-| `adminSettingsUpdate` | Existing settings PATCH | Admin session + CSRF | Accept logo/Open Graph media references only through the typed settings allowlist; validate purpose and public eligibility. |
+| `adminArticleCreate` / `adminArticleUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate media class and publication eligibility. |
+| `adminSettingsUpdate` | Existing settings PATCH | Admin session + CSRF | Accept logo/Open Graph media references only through the typed settings allowlist; validate media class and public eligibility. |
 | `publicMediaRead` | Public delivery layer; exact URL strategy pending | Public read only for published/eligible references | Serve approved public media only. Must not expose staged media, private request attachments, drafts or unapproved assets. Exact path/cache/CDN policy depends on host evidence. |
 | `adminRequestAttachmentRead` | Existing GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Admin session + per-request authorization | Private delivery, no-store; every read rechecks the request-to-attachment relation. |
 | `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + required idempotency | If owner-approved uploads remain in Phase 1 and host limits allow it, accepts request attachments in the same submission. Request files are never created through `adminMediaUpload`. |
@@ -94,7 +92,7 @@ Exact MIME allowlist, file signature/decoder policy, image dimensions, file coun
 ### 3.2 Attachment and ownership invariants
 
 - Uploading requires an authenticated admin session, CSRF protection and rate limiting.
-- Resource mutation verifies media existence, allowed purpose, current staged/attached state and target resource compatibility server-side.
+- Resource mutation verifies media existence, content-media class, current relation state and target resource compatibility server-side.
 - A media id supplied by a client is never proof of authorization.
 - Public content media cannot be attached to a request as a private customer attachment, and request attachments cannot be referenced by public content.
 - Public eligibility derives from approved content publication and relation state; a client cannot set `visibility=public`.
@@ -145,7 +143,7 @@ Manual redirect creation/edit/delete, bulk import and redirect analytics remain 
 |---|---|
 | Field-Level Contract Register | `featured_media_id`, logo/Open Graph references and private attachment metadata must map to the operations above; no storage path or private URL in DTOs |
 | Admin API Operation Inventory | Add `adminMediaUpload`; clarify resource-specific attach validation, public media delivery layer and atomic redirect mutation behavior |
-| Database Design | Media file, content relation and request attachment remain distinct; no cascade purge; purpose/visibility and staged state must be represented only after schema review |
+| Database Design | Existing `media_files.visibility` is public/private. Staged means private with no content relation; no purpose or lifecycle-state column is assumed. Media file, content relation and request attachment remain distinct; no cascade purge. |
 | FK/Delete Matrix | RESTRICT/reference checks remain authoritative; relation detach does not imply media-row or binary deletion |
 | Query/Index Plan | Any staged/orphan cleanup or reverse-reference query must be justified by the approved retention flow; do not add purge indexes pre-emptively |
 | Contract Test Matrix | Add explicit upload-purpose, staged/private, attachability, cross-class isolation, public eligibility, private authorization, orphan cleanup and atomic slug/redirect cases |
