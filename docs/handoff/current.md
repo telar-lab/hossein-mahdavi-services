@@ -35,3 +35,11 @@
 - Static Portfolio/Blog empty states and shared site configuration do not constitute CMS modules. No admin routes were found in the reviewed branch source.
 - No application source, API, database, auth, hosting or deployment settings changed in this audit. No test execution or PASS is claimed. PR #48 remains Draft/open/unmerged.
 - Use the audit's critical path and P0/P1/P2 backlog to sequence functional work. Contract, content approval and hosting gates precede backend/request workflow implementation. Separate G4 design gate still governs material UI work.
+
+
+## PR #43 contract-conflict addendum — 2026-12-14
+
+- Updated `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md` with six unresolved cross-document conflicts surfaced by open Draft PR #43: request-status vocabulary, service requiredness, `/blog` vs `/articles` route naming, preferred-contact meaning, upload policy/transport, and admin-note semantics.
+- PR #43 explicitly describes its endpoint inventory as planning/coverage, not a frozen OpenAPI specification. It remains documentation-only and unmerged; backend, request persistence, admin auth and private uploads remain blocked.
+- Treat these six items as contract gates. Reconcile canonical decision register, PRD, API/DB and Admin UX documents with traceable decisions and tests before implementation.
+- Both PR #43 and PR #48 remain Draft/open/unmerged. No application source, API, database, auth, hosting, Production or billing changes.
