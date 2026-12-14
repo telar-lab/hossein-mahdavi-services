@@ -106,3 +106,15 @@ Owner context confirms hosting/server/domain had NOT been purchased as of 2026-1
 ## Latest exact-head CI evidence — 2026-12-14
 
 PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API test matrix and Admin API decomposition documentation commits. Documentation Quality run #49311756027 completed with failure; job #151730898310 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head documentation validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflow/tests.
+
+
+## 11. UX-reconciled admin API inventory — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`, commit `f2d44e8b537144b697bdedcba96cc52a253169e1`. Reconciles Admin UX Roadmap and detailed Requests/Services/Portfolio/Blog/Settings specs.
+- Canonical API path prefix is `/api/v1`; browser admin routes remain `/admin/*`. Candidate operation IDs and methods are not frozen OpenAPI.
+- Phase 1 does not establish standalone category CRUD, media-library CRUD or redirect-management UI. Category lookups and embedded media/redirect support only.
+- Open conflict: Requests UX specifies general internal admin notes while DB Design/API Contract exclude them. Keep excluded pending explicit owner decision. Status-history event note is not a substitute.
+- Article category model currently supports one optional category_id; multi-select would require explicit schema change.
+- Portfolio content requires real owner-approved work; settings public address defaults private. No content invention.
+- New document is a design inventory only. No code, API, schema, migration or automated test was created/executed.
+- Next: update test matrix with operation-specific CMS/settings/media/slug lifecycle criteria; then finalize remaining owner/host decisions and OpenAPI schemas. Backend remains gated.
