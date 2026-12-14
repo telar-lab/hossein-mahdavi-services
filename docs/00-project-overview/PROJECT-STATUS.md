@@ -172,3 +172,11 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 - Article UX permits multi-select only if supported by DB; current DB has nullable single `category_id` and no junction table. Current contract therefore one optional category per article. Multi-category requires an explicit change.
 - Portfolio publication requires approved real work and normally a featured image; text-only exception needs owner approval. Settings address visibility defaults private; public settings must be an allowlist.
 - Candidate action routes and operation IDs are not frozen OpenAPI. No endpoint, schema, migration, test or application code created. Contract/host/G4 gates remain.
+
+
+## CMS contract-test coverage extension — 2026-12-14
+
+- Extended `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` in commit `89ee59df52fe634cb2fec81547fe0517578bc827`.
+- Added test-design suites for service draft/activation/publication separation and historical relations; portfolio owner approval, featured image, gallery and redirects; article sanitization, single optional category and publication lifecycle; settings public-field allowlist/address privacy; shared media ownership/retention; redirect atomicity and loop prevention.
+- The extension exposes rather than hides UX/data conflicts: general admin notes remain excluded pending owner decision; current DB supports one optional article category; category/media/redirect standalone admin screens are not in Phase 1 UX.
+- These are written acceptance scenarios, not executable tests. No test suite or OpenAPI validation was executed. Contract freeze remains blocked by owner/host/security/design gates.
