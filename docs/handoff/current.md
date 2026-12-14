@@ -106,7 +106,7 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 ## Contract conflict reconciliation — 2026-12-14
 
 - Added docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md on the PR #43 branch.
-- Resolved semantic contradictions by applying PRD v1.0.0 as the product baseline: six canonical request statuses; service required for every submitted request; public /blog routes mapped to admin /admin/articles and API articles; preferred contact is optional time, not a channel.
+- Resolved semantic contradictions by applying PRD v1.0.0 as the product baseline: six canonical request statuses; service required for every submitted request; public /blog routes mapped to admin /admin/blog and API articles; preferred contact is optional time, not a channel.
 - Still open: status transition graph/reopen rules, Persian labels, preferred-time representation, upload limits/total body limit/retention, admin-note inclusion and semantics, host/runtime/storage evidence, and OpenAPI contract validation.
 - No application source, migrations, API implementation, auth, request persistence, private uploads, deployment, merge or Production action was performed.
 - Contract freeze remains BLOCKED. PR #43 remains Draft/open/unmerged. Exact-head CI and application QA remain NOT VERIFIED.
@@ -116,6 +116,6 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 
 
 
-- Updated Database Design and API Contract on the PR #43 branch to reflect the PRD decisions: service_id required, no generic requests, canonical six statuses, optional preferred-contact time (representation still open), explicit /blog ↔ /admin/articles ↔ API articles mapping, and admin notes excluded pending approval.
+- Updated Database Design and API Contract on the PR #43 branch to reflect the PRD decisions: service_id required, no generic requests, canonical six statuses, optional preferred-contact time (representation still open), explicit /blog ↔ /admin/blog ↔ API articles mapping, and admin notes excluded pending approval.
 
 - These remain documentation contracts, not migrations or a frozen OpenAPI specification. No endpoint or application code was implemented and no tests were run.
