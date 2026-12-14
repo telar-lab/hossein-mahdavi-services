@@ -62,3 +62,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Admin API inventory reconciled to detailed UX | Issue #42 / PR #43 | Branch docs/42-phase1-contract-decision-register; inventory commit f2d44e8b537144b697bdedcba96cc52a253169e1 | Added docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md and indexed it | Reconciled exact admin route scope; distinguished browser routes from /api/v1; limited category/media/redirect to embedded/supporting capabilities; recorded general admin-notes conflict and single-category article model; linked candidate operations to test IDs. | Documentation only. No OpenAPI, endpoints, tests, migrations or app code. All candidate operation IDs/routes remain unfrozen. |
+
+
+| 2026-12-14 | CMS/API contract test coverage extension | Issue #42 / PR #43 | Commit 89ee59df52fe634cb2fec81547fe0517578bc827 | Extended Phase 1 contract matrix | Added service, portfolio, article, settings, shared-media and redirect acceptance scenarios; retained explicit owner/schema/host gates. | Test design only; no automated tests or OpenAPI validation. Contract freeze remains BLOCKED. |
