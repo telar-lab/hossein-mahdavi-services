@@ -16,6 +16,10 @@ test("homepage presents building-services needs with original illustrative image
   assert.match(home, /dg-cooling-home\.svg/);
   assert.match(home, /dg-heating-home\.svg/);
   assert.match(home, /dg-plumbing-building\.svg/);
+  assert.match(home, /dg-symptom-section/);
+  assert.match(home, /کاهش سرمایش یا گرمایش/);
+  assert.match(home, /صدای متفاوت دستگاه/);
+  assert.match(home, /از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد/);
   assert.match(home, /<ScrollReveal>/);
   assert.match(css, /\.dg-art-image img/);
   assert.match(css, /\.dg-feature-visual img/);
