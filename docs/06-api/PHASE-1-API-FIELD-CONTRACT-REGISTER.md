@@ -309,8 +309,8 @@ It does not implement or pre-create speculative CRM, customer accounts, technici
 
 Issue #55 / PR #56 adds a candidate shared content-media upload operation because `featured_media_id` and settings media references otherwise have no complete acquisition path in the operation inventory.
 
-- Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for a server-side purpose allowlist; returns opaque media id and safe metadata only.
-- Content media remains staged/private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state.
+- Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for shared content media only; returns opaque media id and safe metadata only.
+- Content media remains private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state. The current DB model has no persisted purpose/staging-state column; staged means private with no content-media relation.
 - Request attachments remain separate: public request intake may accept direct multipart only after owner approval and verified host limits; it must not reuse the admin content-media endpoint.
 - Public delivery must be relation/publication-aware; no draft, staged or private request file is exposed. Private request reads require per-request authorization and private/no-store caching.
 - Redirect records are created atomically as a side effect of a published resource slug change; public resolution remains a Next.js server-layer concern unless a later architecture decision requires otherwise.
