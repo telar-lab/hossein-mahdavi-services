@@ -131,3 +131,12 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 ## Latest exact-head CI evidence — 2026-12-14
 
 PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
+
+
+## 13. Mandatory future-phase readiness principle — 2026-12-14
+
+- New controlling project design constraint: `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md`, commit `bc9d955105d245f88ef69938469ac504d57e024a`.
+- Phase 1 must be a complete useful release while preserving safe additive evolution for later approved roadmap phases. Avoid core rewrites, destructive data migrations, duplicated rules and breaking contracts.
+- This is not permission to implement speculative features. No future-only tables/screens, microservices, queues or integrations until separately scoped and justified.
+- Database Design updated in commit `f8781fa0be98032e1fead8346fd52b29e33906b0`.
+- Standard is prospective; no claim that current code conforms. Next safe work: map every Phase 1 module/data/API decision against future capability pressure and the new checklist, then resolve contract/host/security/G4/CI gates before implementation.
