@@ -84,3 +84,14 @@
 - Static source review found at least three stale content assertions in `tests/public-foundation.test.mjs`; suite execution is still NOT VERIFIED. Do not claim test failure or PASS without execution.
 - Next: close Issue #42 (business/privacy/host decisions, database/API/security contract, OpenAPI and contract tests); then implement ADR-0001's Modular Monolith and Phase 1 admin/request lifecycle. Do not start Phase 2 or add speculative future tables/modules.
 - No application source, schema, API, authentication, deployment, DNS, production data or infrastructure was changed by the audit.
+
+
+## Engineering System governance and safe next action — 2026-12-14
+
+- The project is governed by central Engineering System v1.0.0 at immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`; effective policies POL-00…POL-18. Read root `AGENTS.md`, `PROJECT_RULES.md`, `docs/project-profile.md`, the current Issue, and the applicable central/local Skills before each task.
+- Detailed project control mapping: `docs/engineering/ENGINEERING-SYSTEM-ADOPTION-AND-CONTROL-MAP-2026-12-14.md`; register: `docs/engineering/control-register.md`; dependencies: `docs/engineering/dependencies.md`; event log: `docs/engineering/event-log.md`; Skills adoption: `docs/engineering/SKILLS-ADOPTION.md`.
+- Current governance increment: Issue #51 → branch `docs/51-engineering-system-governance-alignment` → PR #52, stacked on PR #50. Exact source/base and validation state must be refreshed from live GitHub before any merge decision.
+- Approved central Skills baseline is 12 Skills at SHA `66d6cc0...`. Local project pilot has nine Skills pinned to `75b163b...`. Central PR #27's 15-Skill proposal remains Draft/unreleased; do not sync it until a central immutable release and compatibility review exist.
+- Project conformance remains PARTIAL. The full-stack Phase 1 product is not implemented; source audit findings remain authoritative for the reviewed source snapshot. G4 design handoff is BLOCKED; exact-head CI is BLOCKED / NOT VERIFIED; backend work remains blocked by Issue #42 contract and hosting/security evidence.
+- Critical R3 item DEP-018 (existing Production-target Vercel deployment with unverified authorization) remains an owner-verification blocker. No action on that deployment is authorized by general "continue" instructions.
+- Next safe work: finish Issue #51 documentation/control reconciliation and review; then continue Issue #42 decision closure and host evidence. Only after contract freeze and R2 design/security review may the Phase 1 backend plan be implementation-ready. No Phase 2 modules, Production, DNS, access, billing, destructive data operation or client publication is authorized here.

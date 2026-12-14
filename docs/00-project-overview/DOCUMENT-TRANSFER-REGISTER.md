@@ -296,3 +296,11 @@ The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-
 Canonical audit: `docs/04-architecture/PHASE-1-SOURCE-CODE-ARCHITECTURE-AUDIT-2026-12-14.md`.
 
 The audit establishes the implementation boundary between the Next.js public UI and the still-unimplemented operational Phase 1 product. It records branch refs and SHA snapshots, absent backend/admin/API/database capabilities, source-to-PRD gaps, proposed future-phase compatibility constraints, contract blockers, test-assertion drift and the implementation sequence. It is a source-read report, not a successful runtime test or architecture approval. PR #43/#48/#49 remain separate Draft workstreams; no merge or branch rewrite was performed. Exact-head execution evidence remains NOT VERIFIED.
+
+
+## Engineering System adoption/control map — 2026-12-14
+
+- Canonical detailed record: `docs/engineering/ENGINEERING-SYSTEM-ADOPTION-AND-CONTROL-MAP-2026-12-14.md`.
+- Central approved baseline: Engineering System v1.0.0 at `66d6cc02784a8145c165dcae26908dd74da2dedc`; POL-00…POL-18 effective. Project-local pilot Skills remain pinned to `75b163b47a2a2ab358ecffee4de447a2992a29cb`; central PR #27 is Draft and not a released Skill source.
+- Issue #51 / PR #52 records the governance-alignment work. It maps applicable central controls, lifecycle gates, capability profiles, manual merge controls, project skill invocation and evidence requirements.
+- Project conformance remains PARTIAL. No code, API, DB, auth, hosting, Production or client-publication change was made by this documentation increment.
