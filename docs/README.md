@@ -40,3 +40,6 @@ The project was designed in conversation before this repository was created. Som
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
 Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
+
+
+- [Phase 1 Client / Project Owner Decision Request](04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md) — unsent draft for the remaining business/privacy decisions; not an approval record.
