@@ -56,7 +56,7 @@
 
 
 
-- The six PR #43 cross-document conflicts were reviewed against PRD v1.0.0. Canonical decisions: six status values (new, reviewing, contact_needed, in_progress, completed, cancelled); service required on every submitted request; public /blog routes map to admin /admin/articles and API resource articles; preferred contact is optional time, not channel.
+- The six PR #43 cross-document conflicts were reviewed against PRD v1.0.0. Canonical decisions: six status values (new, reviewing, contact_needed, in_progress, completed, cancelled); service required on every submitted request; public /blog routes map to admin /admin/blog and API resource articles; preferred contact is optional time, not channel.
 
 - Updated Admin Panel UX to remove the generic-request fallback and replace its five-state proposal with the canonical six PRD states. Transition edges, terminal/reopen behavior and Persian labels remain open.
 
