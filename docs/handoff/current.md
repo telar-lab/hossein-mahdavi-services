@@ -519,3 +519,17 @@ After the owner-scope and image implementation commits, the latest PR head was 6
 - PR #48 received a formal brand-decision comment; Notion Project Profile was updated.
 - Current branch: `feat/35-premium-public-ux`. PR #48 remains Draft/open/unmerged. No Production, DNS, domain, backend, database, authentication, billing or paid-tooling action was taken.
 - Exact-head test/build status must be refreshed after the latest code and test commits. Previous runner-allocation failures had zero steps and do not establish application test failure or success. No manual browser or screenshot QA has been completed for this new section.
+
+ 
+## Exact-head quality refresh — 2026-12-14 (Home symptom-discovery update)
+
+Latest assessed PR #48 branch head after documentation synchronization: `1c24b9bff55bf9208b4b25b1f7ef4abc657cc978`.
+
+GitHub Actions runs on this exact SHA:
+- Documentation quality #386 — failure before steps.
+- Web Quality #349 — failure before steps.
+- Browser Quality #263 — failure before steps.
+
+A rerun was requested for all three failed workflows. The resulting jobs again returned `steps=null` and `logs_url=null`; no test, lint, typecheck, build or browser step is evidenced. Treat exact-head CI as **NOT VERIFIED**, not application failure and not PASS. Cause remains unknown.
+
+The source-level change set adds the symptom-led Home section, responsive CSS and assertions in `tests/editorial-activity-layout.test.mjs`. These assertions have not been executed in a runner. Manual browser/screenshot QA remains NOT RUN. The last known Preview evidence must not be presented as a deployment of this new exact head.
