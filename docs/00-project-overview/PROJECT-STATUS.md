@@ -194,3 +194,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - It does **not** authorize speculative modules/tables/screens, microservices, queues, integrations or future workflows. It requires modular-monolith boundaries, stable/versioned contracts, data/history preservation, migration compatibility, centralized authorization, provider adapters when needed, and an evolution checklist for every material Phase 1 design.
 - Database Design principles now explicitly require future-phase-safe schema evolution (commit `f8781fa0be98032e1fead8346fd52b29e33906b0`).
 - This is a design standard, not evidence that the current application already conforms. Backend implementation remains blocked by contract, hosting, security/privacy, G4 and CI evidence gates.
+
+
+## Phase 1 / future capability compatibility matrix — 2026-12-14
+
+- Added `docs/04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md`, commit `1f317836943e481bcdcb5b1956d2e7ed6c2b85ae`.
+- Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
+- Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
+- This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.
