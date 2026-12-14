@@ -264,9 +264,9 @@ Candidate fields: `source_path`, `destination_path`, `status_code` (301/302), `i
 | Public content visibility, pagination, query allowlists, errors | PUB-001–009 |
 | Service publication/activation/history | SVC-001–008 |
 | Portfolio publication/media/slug behavior | PORT-001–007 |
-| Article content/category/publication | ART-001–006 (verify exact IDs and full matrix coverage before OpenAPI) |
-| Settings public allowlist/address visibility | SET-001–006 (verify exact IDs and full matrix coverage before OpenAPI) |
-| Redirect lifecycle | REDIR-001–004 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Article content/category/publication | ART-001–008 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Settings public allowlist/address visibility | SET-001–005 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Redirect lifecycle | RED-001–004 (verify exact IDs and full matrix coverage before OpenAPI) |
 | Operational retention, backup, recovery, logs | OPS-001–006 |
 
 A matrix row is a written acceptance scenario, not an executed test. Before OpenAPI freeze, verify all IDs and add tests for any field-level rule without coverage.
