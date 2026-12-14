@@ -202,3 +202,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
 - Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
 - This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.
+
+
+## Database query/index plan — 2026-12-14 (Draft PR #54)
+
+- Added `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` in PR #54, based on PR #43 contract branch.
+- Defines candidate Phase 1 query patterns/indexes for requests, history, attachments, public content, slugs and redirects; includes composite-index tradeoffs and exact/prefix vs substring search constraints.
+- No migrations, application query changes, DB provisioning, EXPLAIN/ANALYZE, or performance validation were performed. Index list is not an instruction to create every candidate.
+- PR #54 is Draft/open/unmerged. Issue #42 remains OPEN; backend implementation is still blocked by unresolved contracts and missing host evidence.
