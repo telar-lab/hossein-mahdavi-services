@@ -188,7 +188,7 @@ The detailed reconciliation is maintained in PR #43 at docs/04-architecture/CONT
 
 - CON-02: service is required for every submitted request; generic/no-service requests are excluded from Phase 1. The admin UX now reflects this; API and DB contracts must be non-null.
 
-- CON-03: public routes remain /blog and /blog/[slug]; admin content route is /admin/articles; API resource articles is a deliberate mapping, not a public /articles route.
+- CON-03: public routes remain /blog and /blog/[slug]; admin content route is /admin/blog (including its existing new/edit routes); API resource articles is a deliberate mapping, not a public /articles route.
 
 - CON-04: preferred contact means optional preferred contact time, not channel. Exact datetime vs time-window representation remains open.
 
