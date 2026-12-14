@@ -23,7 +23,7 @@ Use plain, confident Persian. Explain technical terms when they first appear. Do
 
 | Item | Current record | Public use |
 |---|---|---|
-| Display name | دما گستر | Received; exact spacing/spelling confirmation still pending |
+| Display name | دما گستر | Confirmed by project owner on 2026-12-14; canonical public spelling and spacing |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Draft; final punctuation/style approval pending |
 | Primary phone | 09054945338 | Confirmed for public contact |
 | Business hours | 08:00–20:00, working days excluding holidays, Asia/Tehran | Confirmed |
@@ -34,7 +34,7 @@ Use plain, confident Persian. Explain technical terms when they first appear. Do
 | Services | Mechanical building systems, cooling and heating; initial supplied copy also mentions installation, service and repair of air conditioners, heating packages, heating systems, plumbing and building installations | Catalogue and exact scope require client confirmation |
 | Portfolio / testimonials / credentials / brands | No approved evidence recorded | Do not invent or publish |
 
-**Source provenance:** the original business introduction was supplied by Hossein Mahdavi in the initial project conversation. The current public name «دما گستر» replaces the provisional name «کرماکستر» found in that original text. The owner clarified on 2026-12-14 that Hossein is approximately 20 years old, has around 2–3 years of practical experience, and works in building services—not industrial services. Later phone, hours and image-use approvals were recorded by the project owner. Do not describe the business as an industrial contractor or overstate its scale, history or credentials. Do not publish Hossein's age without separate approval.
+**Source provenance:** the original business introduction was supplied by Hossein Mahdavi in the initial project conversation. The confirmed public name «دما گستر» replaces the provisional name «کرماکستر» found in that original text. The project owner explicitly confirmed «دما گستر» as the canonical public spelling and spacing on 2026-12-14. The owner clarified on 2026-12-14 that Hossein is approximately 20 years old, has around 2–3 years of practical experience, and works in building services—not industrial services. Later phone, hours and image-use approvals were recorded by the project owner. Do not describe the business as an industrial contractor or overstate its scale, history or credentials. Do not publish Hossein's age without separate approval.
 
 ## 3. Audience and task model
 
