@@ -174,3 +174,28 @@ A subsequent review of the current open Draft PR #43 description identified six 
 PR #43 also states that its endpoint matrix is a planning/coverage artifact, not a frozen OpenAPI specification; it is documentation-only, and backend/request persistence/admin authentication/private upload remain blocked. No contract should be treated as approved merely because it appears in the PR body or branch. Reconcile all six conflicts in the canonical decision register and linked PRD/API/DB/Admin UX documents, with traceable decisions and tests, before backend implementation.
 
 Reference: [PR #43 — database, API, privacy and security decisions](https://github.com/telar-lab/hossein-mahdavi-services/pull/43). PR #43 and PR #48 are both Draft/open/unmerged at this checkpoint.
+
+
+## Addendum — PRD-based disposition of six contract conflicts (2026-12-14)
+
+
+
+The detailed reconciliation is maintained in PR #43 at docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md. The previous addendum's wording that all six conflicts were wholly unresolved is superseded as follows:
+
+
+
+- CON-01: use the PRD six-state vocabulary exactly: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition graph, terminal/reopen rules and Persian labels remain open.
+
+- CON-02: service is required for every submitted request; generic/no-service requests are excluded from Phase 1. The admin UX now reflects this; API and DB contracts must be non-null.
+
+- CON-03: public routes remain /blog and /blog/[slug]; admin content route is /admin/articles; API resource articles is a deliberate mapping, not a public /articles route.
+
+- CON-04: preferred contact means optional preferred contact time, not channel. Exact datetime vs time-window representation remains open.
+
+- CON-05: image types/count/size remain provisional. Direct multipart is preferred only if host/request limits support it; total body limit and retention remain open.
+
+- CON-06: admin notes remain disabled pending explicit owner/client approval; no endpoint or UI control is authorized.
+
+
+
+The Admin Panel UX specification was updated to remove the generic-request fallback, replace the five-state proposal with the PRD vocabulary, and document public/admin/API article routing. No application source changed. Contract freeze remains BLOCKED; backend, migrations, auth and request persistence are not authorized. Exact-head CI/browser/accessibility remain NOT VERIFIED.
