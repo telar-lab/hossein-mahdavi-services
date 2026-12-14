@@ -157,3 +157,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Search semantics are deliberately not invented: exact/prefix vs substring matching for Persian names/phones remains an API/UX decision; arbitrary substring search is not claimed to be B-tree efficient.
 - All indexes are candidates only. No MySQL host/DB was provisioned, no migrations or app queries changed, and no EXPLAIN/ANALYZE or performance test ran.
 - Issue #42 remains OPEN; host plan/version, owner decisions, retention/privacy, upload and Sanctum topology, OpenAPI and exact-head validation gates remain.
+
+
+## 17. Featured-media FK index reconciliation — 2026-12-14
+
+- Updated `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` on PR #54 with candidate index coverage for `services.featured_media_id`, `portfolio_projects.featured_media_id` and `articles.featured_media_id` (IDX-23–IDX-25).
+- The FK/Delete Matrix already defined those media references, but the original query/index candidate table omitted the child-side FK columns.
+- The business-settings logo/media relation remains structurally undefined; no column name or index is invented. Add coverage only after the settings relation is specified.
+- Candidates are not migrations: verify engine-created FK indexes and existing composite coverage to avoid duplicates. No database, migrations, EXPLAIN or performance test was run.
