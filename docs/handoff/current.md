@@ -562,3 +562,12 @@ A review of the existing editorial layout tests found stale assertions left over
 A fresh Vercel Preview for that exact SHA reached READY (`dpl_3v4GMH22Svv2GoJt8BpruUv6Eig5`). Build logs confirm successful Next.js 16.5.1 compilation, TypeScript completion, and generation of 11 static/SSG routes. This does not execute the Node test suite. GitHub Actions lookup for this SHA returned no runs for either `push` or `pull_request`; tests remain NOT EXECUTED. Browser/screenshot QA remains NOT RUN; the preview URL is not accessible through the available browser retrieval tool.
 
 The SEO publication boundary remains intentional: only `/` and `/contact` are allow-listed in the sitemap when public indexing is enabled; `/services`, `/about`, `/portfolio`, `/blog`, and `/request-service` remain noindex. PR #48 remains Draft/open/unmerged. No production deployment or infrastructure/billing changes.
+
+
+## Mobile navigation hidden-state fix — 2026-12-14
+
+- Current working branch for PR #48: `feat/35-premium-public-ux`. The mobile header component uses React state initialized to closed and passes `hidden={!menuOpen}` to the panel. CSS assigned `display:grid` to `.mobile-menu-panel`, overriding the browser's default hidden presentation and causing the panel to remain visible while closed.
+- Corrected with `.mobile-menu-panel[hidden]{display:none!important}` in `src/app/globals.css`.
+- Added regression assertions in `tests/editorial-activity-layout.test.mjs` for closed initial state, `aria-expanded`, toggle, close control and hidden-state CSS.
+- Fix commits: `d2ce16306717e572c19ef335804cb7c1c0b411e6`; regression test: `e19da9627989cc9a37ca87de65cf64ca06a9f80d`.
+- Assertions are authored but not executed. Rendered mobile browser/screenshot QA remains NOT RUN. PR #48 remains Draft/open/unmerged. No Production, DNS/domain, backend/API/database/auth, billing or paid-tooling action.
