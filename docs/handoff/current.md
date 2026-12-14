@@ -571,3 +571,11 @@ The SEO publication boundary remains intentional: only `/` and `/contact` are al
 - Added regression assertions in `tests/editorial-activity-layout.test.mjs` for closed initial state, `aria-expanded`, toggle, close control and hidden-state CSS.
 - Fix commits: `d2ce16306717e572c19ef335804cb7c1c0b411e6`; regression test: `e19da9627989cc9a37ca87de65cf64ca06a9f80d`.
 - Assertions are authored but not executed. Rendered mobile browser/screenshot QA remains NOT RUN. PR #48 remains Draft/open/unmerged. No Production, DNS/domain, backend/API/database/auth, billing or paid-tooling action.
+
+
+## Homepage editorial consistency refinement — 2026-12-14
+
+- Source review found the final direct-contact section reused the `/06` sequence label already assigned to the symptom-led service section. Updated the final section to `/07` so the homepage's editorial sequence is unique and ordered.
+- Added a source-level regression assertion for the final section number in `tests/editorial-activity-layout.test.mjs`.
+- Commits: `f88e124f9e1d1df4c385aadc4248f14a6edf74aa` (Home correction); `bc3b0a48393dc00a853f0ca1761773dad8b79655` (test assertion).
+- Test execution and rendered screenshot QA remain NOT RUN. PR #48 remains Draft/open/unmerged; no Production or infrastructure action.
