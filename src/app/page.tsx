@@ -143,6 +143,25 @@ export default function HomePage() {
       </ScrollReveal>
 
       <ScrollReveal>
+        <section className="dg-symptom-section" aria-labelledby="symptom-title">
+          <div className="container dg-symptom-grid">
+            <div className="dg-symptom-copy">
+              <p className="eyebrow">سرویس و بررسی تجهیزات <span>/ 06</span></p>
+              <h2 id="symptom-title">گاهی یک نشانه کوچک، شروع یک بررسی دقیق‌تر است.</h2>
+              <p>اگر عملکرد دستگاه مثل قبل نیست، شرح چیزی که مشاهده می‌کنید می‌تواند گفت‌وگوی اولیه را روشن‌تر کند. از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد؛ بررسی دستگاه و شرایط آن اهمیت دارد.</p>
+              <a className="button button-primary" href={site.phoneHref}>برای بررسی موضوع تماس بگیرید <span aria-hidden="true">←</span></a>
+            </div>
+            <div className="dg-symptom-list" aria-label="نمونه نشانه‌هایی که می‌توانید هنگام تماس توضیح دهید">
+              <div><span>01</span><strong>کاهش سرمایش یا گرمایش</strong><small>از چه زمانی و در چه شرایطی متوجه آن شده‌اید؟</small></div>
+              <div><span>02</span><strong>صدای متفاوت دستگاه</strong><small>صدا هنگام روشن‌شدن است یا در زمان کارکرد؟</small></div>
+              <div><span>03</span><strong>روشن نشدن یا توقف عملکرد</strong><small>دستگاه چه واکنشی نشان می‌دهد؟</small></div>
+              <div><span>04</span><strong>مشاهده رطوبت یا نشتی</strong><small>محل مشاهده‌شده را تا حد امکان دقیق توصیف کنید.</small></div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
         <section className="dg-contact-close" aria-labelledby="contact-close-title">
           <div className="container dg-contact-close-inner">
             <div><p className="eyebrow">ارتباط مستقیم <span>/ 06</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا تأسیسات ساختمان، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
