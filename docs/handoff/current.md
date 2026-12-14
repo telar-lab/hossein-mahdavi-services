@@ -553,3 +553,12 @@ The source-level change set adds the symptom-led Home section, responsive CSS an
 - GitHub Actions workflow-run lookup returned no runs for this exact SHA on either pull_request or push event. Do not claim Actions tests ran or passed. The source-level assertions were checked for expected markers, but no `npm test` command was executed by this agent.
 - Rendered browser/screenshot QA remains NOT RUN. Attempt to open the preview route through the available browser retrieval path was not accessible; READY deployment and successful build are not visual acceptance.
 - PR #48 remains Draft/open/unmerged. No Production, DNS/domain, billing, backend/API/database/auth or paid-tooling action.
+
+
+## Editorial regression-test maintenance — 2026-12-14
+
+A review of the existing editorial layout tests found stale assertions left over from an earlier Services page structure (`dg-service-row`) and an obsolete About-page phrase. Updated `tests/editorial-activity-layout.test.mjs` to assert the current `dg-services-feature` structure, current About copy, all editorial page templates, non-invention guardrails, single main landmark, and the explicit SEO publication allow-list. The test file change is committed as `c954a0bfe4cecfedec5d62c35ddc8b3882135b94`.
+
+A fresh Vercel Preview for that exact SHA reached READY (`dpl_3v4GMH22Svv2GoJt8BpruUv6Eig5`). Build logs confirm successful Next.js 16.5.1 compilation, TypeScript completion, and generation of 11 static/SSG routes. This does not execute the Node test suite. GitHub Actions lookup for this SHA returned no runs for either `push` or `pull_request`; tests remain NOT EXECUTED. Browser/screenshot QA remains NOT RUN; the preview URL is not accessible through the available browser retrieval tool.
+
+The SEO publication boundary remains intentional: only `/` and `/contact` are allow-listed in the sitemap when public indexing is enabled; `/services`, `/about`, `/portfolio`, `/blog`, and `/request-service` remain noindex. PR #48 remains Draft/open/unmerged. No production deployment or infrastructure/billing changes.
