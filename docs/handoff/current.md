@@ -24,3 +24,14 @@
 - Tests, lint, typecheck, audit, build, documentation validator, Playwright and axe are NOT RUN / NOT VERIFIED on this checkpoint. The repeated failure is an Actions execution/runner blocker of unknown cause; it is not PASS and not proof of application failure.
 - No more blind reruns or workflow weakening. Escalate runner allocation through authorized repository/account administration. No paid runner/plan change is authorized.
 - PR #48 remains Draft/open/unmerged. No Production, merge, domain/DNS, billing, backend/API/database/auth or Vercel configuration change.
+
+
+## PRD and functional-scope conformance audit — 2026-12-14
+
+- Added `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md`, linked from the product documentation index.
+- Scope of review: user roles, public routes, request-intake workflow, admin modules, content management, SEO/publication rules, data/architecture readiness, exclusions and dependency order. Visual design was intentionally excluded.
+- Overall product status: PARTIAL. Public information pages are in progress; visitor contact is partial; online request intake is intentionally blocked; administrator login/dashboard/request operations/CMS are not implemented; backend, migrations and API remain blocked by unresolved contracts and hosting evidence.
+- Important reconciliation: the Services page currently lists specific task examples while the final service catalogue remains unapproved. Treat those entries as provisional until client approval; do not convert them into public service promises or index them prematurely.
+- Static Portfolio/Blog empty states and shared site configuration do not constitute CMS modules. No admin routes were found in the reviewed branch source.
+- No application source, API, database, auth, hosting or deployment settings changed in this audit. No test execution or PASS is claimed. PR #48 remains Draft/open/unmerged.
+- Use the audit's critical path and P0/P1/P2 backlog to sequence functional work. Contract, content approval and hosting gates precede backend/request workflow implementation. Separate G4 design gate still governs material UI work.
