@@ -43,3 +43,10 @@
 - PR #43 explicitly describes its endpoint inventory as planning/coverage, not a frozen OpenAPI specification. It remains documentation-only and unmerged; backend, request persistence, admin auth and private uploads remain blocked.
 - Treat these six items as contract gates. Reconcile canonical decision register, PRD, API/DB and Admin UX documents with traceable decisions and tests before implementation.
 - Both PR #43 and PR #48 remain Draft/open/unmerged. No application source, API, database, auth, hosting, Production or billing changes.
+
+
+## Project Status reconciliation — 2026-12-14
+
+- `docs/00-project-overview/PROJECT-STATUS.md` now reflects the PRD conformance audit and six open contract conflicts in PR #43. Commit: `a0ec1bbe6fc7a7e055c6df7f6a0aae8d2c56e2f6`.
+- The current product state remains PARTIAL. The request intake and admin/CMS operational product are not implemented. Service task examples remain provisional until client approval.
+- PR #43 and #48 remain Draft/open/unmerged. Exact-head tests and browser QA remain NOT VERIFIED. G4 remains BLOCKED. No application source or infrastructure changed.
