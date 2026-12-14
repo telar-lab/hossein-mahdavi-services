@@ -167,3 +167,30 @@ These are new test-design requirements, not tests already implemented or execute
 - Automated tests created/executed: No.
 - Owner approvals implied: None.
 - Implementation authorization: No.
+
+
+## 9. Media and redirect operation coverage supplement — 2026-12-14
+
+The field-level contract uses featured-media references across services, portfolio, articles and settings, but the original operation table did not define a complete shared content-media upload/create operation. Issue #55 / PR #55 records this gap.
+
+| Candidate operation ID | Method / path or layer | Auth / protection | Coverage |
+|---|---|---|---|
+| `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads a staged private content-media file for an allowlisted purpose; returns opaque id and safe metadata only. No media-library CRUD/purge screen. |
+| `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers public content media only; never staged files or private request attachments. |
+| Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media purpose/eligibility and attach the media reference transactionally with the resource mutation. |
+| `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | Request attachments remain a separate private class; direct multipart only if owner-approved and verified host limits allow it. Do not route through admin media upload. |
+| `publicRedirectResolve` | Next.js server/route layer | Public read | Resolve safe same-site redirects created atomically by published resource slug changes; not a Laravel CRUD endpoint by default. |
+
+Portfolio gallery attach/update/detach operations remain relation operations. Detach never means physical media deletion. The full lifecycle and candidate test additions are specified in `PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`.
+
+Redirect creation is a side effect of a published service/portfolio/article slug mutation, committed in the same DB transaction as the slug change. A collision, self-loop or prohibited chain rejects the entire mutation. Cache revalidation happens only after commit.
+
+## 10. Validation status
+
+- Operation-to-field/test coverage supplement: documented in PR #55.
+- Shared admin content-media upload operation identified: candidate only.
+- Public media delivery and private request attachment boundaries clarified: proposal only.
+- Redirect mutation atomicity clarified: proposal only.
+- OpenAPI, endpoints, migrations, tests and host validation: not created or executed.
+- Owner/host approval: none implied.
+- Implementation authorization: none.
