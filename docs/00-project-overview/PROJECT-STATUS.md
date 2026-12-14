@@ -116,7 +116,7 @@ Current main (`33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a`) has only a partial sou
 
 The full Next.js application foundation, package.json/package-lock, Web/Browser workflows and tests are on Draft PR #45 (head `863a42e79ab88b879759bb9e8ba09314cf3de989`), not on main. PR #45 is dirty/non-mergeable because current main contains two unlinked commits absent from the PR base. Older green evidence at SHA `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e` is historical and does not verify the current PR head.
 
-PR #48 (head `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`) is stacked on PR #45 and contains material Art Direction v2 UI changes. The visual direction is proposed, not accepted; G4 design handoff remains BLOCKED. PR #43 (head `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52`) contains documentation-only contract reconciliation; these changes are not on main.
+PR #48 (head `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`) is stacked on PR #45 and contains material Art Direction v2 UI changes. The visual direction is proposed, not accepted; G4 design handoff remains BLOCKED. PR #43 (head `6b83bd8941c9556fce1c57e9dc7a5cc8e004c200`) contains documentation-only contract reconciliation; these changes are not on main.
 
 Main Documentation Quality run #321 (`49145883929`) failed before executable steps/logs; the main Vercel status is a build-rate-limit failure. PR #43 Docs #430 and PR #48 Web #382 / Docs #429 / Browser #296 also failed before steps/logs. No current exact-head test/build/browser PASS is established. `main.protected=false`; manual PR controls are not platform enforcement. No backend, migrations, admin auth, request persistence, Staging or authorized Production release is established.
 
