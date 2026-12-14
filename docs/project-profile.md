@@ -94,9 +94,9 @@ No production personal data or secrets were inspected during this baseline audit
 | Area | Verified state |
 |---|---|
 | Local frontend source | Exists on PR #45 only; not merged to main |
-| Documentation CI | Active on main after PR #37; exact-head run #48833900582 passed; post-merge run #48964568665 passed |
-| Frontend CI | Web Quality workflow and source-level tests exist on PR #45; exact-head run #48950483920 passed |
-| Backend / database CI | Not present / not assessed because application source is not on main |
+| Documentation CI | Active on main; historical PR #37 and post-merge runs passed; current main run #321 failed before steps/logs, so current-head execution is NOT VERIFIED |
+| Frontend CI | Web/Browser workflows and tests exist on unmerged PR #45/#48 only; historical code SHA 165ab passed, current PR heads fail before steps/logs; NOT VERIFIED |
+| Backend / database CI | Not present; backend, DB, API, migrations and auth are not implemented |
 | GitHub main protection | protected=false; manual branch/PR/review/CI procedure only, not platform enforcement |
 | Staging | Not evidenced |
 | Production | Not evidenced; no Production authorization granted |
@@ -117,6 +117,6 @@ Adoption outcome: PARTIAL. The profile, control register, dependency register, e
 ## 8. Review
 
 Adoption owner: Company Engineering System Owner, with project-specific authority to be verified.
-Last assessed: 2026-12-12.
+Last assessed: 2026-12-14.
 Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
