@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("unapproved service detail routes remain disabled while the homepage presents only grounded service groups", async () => {
+test("unapproved service detail routes remain disabled and the service overview stays non-indexable", async () => {
   const route = await readFile(new URL("../src/app/services/[slug]/page.tsx", import.meta.url), "utf8");
   const catalog = await readFile(new URL("../src/lib/services.ts", import.meta.url), "utf8");
   const listing = await readFile(new URL("../src/app/services/page.tsx", import.meta.url), "utf8");
@@ -14,9 +14,16 @@ test("unapproved service detail routes remain disabled while the homepage presen
   assert.match(route, /return \[\]/);
   assert.match(route, /notFound\(\)/);
   assert.match(listing, /robots: \{ index: false, follow: true \}/);
-  assert.match(listing, /نصب، سرویس و تعمیر کولر گازی/);
+  assert.match(listing, /برای آسایش ساختمان، از کجا شروع کنیم/);
+  assert.match(listing, /کولر گازی و سیستم‌های سرمایشی/);
   assert.match(listing, /پکیج و تجهیزات گرمایشی/);
   assert.match(listing, /لوله‌کشی و تأسیسات ساختمانی/);
+  assert.match(listing, /علت خرابی تنها پس از بررسی قابل تشخیص است/);
+  assert.match(listing, /درباره تناسب درخواست با خدمات دما گستر/);
+  assert.match(listing, /aria-label="دسترسی سریع به حوزه‌های خدمات"/);
+  assert.match(listing, /dg-cooling-home\.svg/);
+  assert.match(listing, /dg-heating-home\.svg/);
+  assert.match(listing, /dg-plumbing-building\.svg/);
   assert.match(home, /کولر گازی و سرمایش/);
   assert.match(home, /پکیج و گرمایش/);
   assert.match(home, /لوله‌کشی و تأسیسات/);
