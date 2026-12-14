@@ -42,7 +42,7 @@ This document does not replace the source specifications, approve unconfirmed cu
 | ID | Gap | Current evidence | Required resolution |
 |---|---|---|---|
 | DB-01 | Preferred contact representation | PRD means one optional preferred-contact time; DB/API now use `preferred_contact_time` | Meaning is resolved as time, not channel. Owner/client must select absolute datetime vs time-window representation; no call/channel field. |
-| DB-02 | Request status vocabulary | Status is an unconstrained `status` field; transition rules are not enumerated | Client/owner approves the exact status values and allowed transitions before migrations. |
+| DB-02 | Request status vocabulary | Database Design now restricts status to the six PRD machine values; transition graph is not yet enumerated | Owner/client approves allowed transitions, terminal/reopen behavior and Persian display labels before status API/migrations. |
 | DB-03 | Initial history event | Initial `New` history row is required but event name/actor/note semantics are not fully frozen | Define initial event as part of DB/API contract; system actor is nullable and timestamp is server-generated. |
 | DB-04 | History immutability | History is described as immutable, but enforcement and correction process are unspecified | Application exposes append-only history; no update/delete endpoint. Corrections use a separately audited compensating event if ever required. |
 | DB-05 | Foreign-key/delete behavior | General preservation rules exist; exact FK actions are not mapped per relation | Produce a relation-by-relation FK matrix before migrations. Historical requests/history must not cascade-delete with content. |
@@ -55,7 +55,7 @@ This document does not replace the source specifications, approve unconfirmed cu
 |---|---|---|---|
 | API-01 | OpenAPI | OpenAPI 3.x is required but no schema file is present on `main` | Add versioned OpenAPI document and validate it in CI. |
 | API-02 | Exact envelope | Success/error fields are described, but nullability and status-specific payloads are not frozen | Define reusable JSON schemas and contract tests. |
-| API-03 | Error code catalogue | Categories are listed, stable identifiers are not | Define machine-readable codes and map each to HTTP status. |
+| API-03 | Error code catalogue | API Contract now proposes stable machine identifiers and initial HTTP mapping | Freeze reusable OpenAPI response schemas and test endpoint-specific code/status mappings; do not expose framework exception names. |
 | API-04 | Pagination | Engineering default is page/per_page, default 10, min 1, max 100, deterministic unique tie-breaker | Proposed technical default; encode in OpenAPI and tests. No cursor pagination needed for Phase 1 unless measured scale justifies it. |
 | API-05 | Sorting/filtering | Allowlisting is required but fields and semantics are not enumerated | Publish per-endpoint allowlists; reject unknown sort/filter keys rather than silently accepting them. |
 | API-06 | Request retries/idempotency | API Contract now proposes UUID Idempotency-Key, stored as SHA-256 hash with unique constraint, same-payload replay and 409 on different-payload reuse | Add request+initial history+key hash atomically; key lifetime follows request-record retention; no separate TTL. Add replay/conflict/atomicity tests. |
@@ -97,7 +97,7 @@ These are engineering proposals, not silent product decisions:
 The following cannot be safely invented by engineering:
 
 - Exact request status labels and permitted transitions.
-- Whether preferred contact means a specific date/time, a time window, or a call preference.
+- Whether preferred contact time is represented as an absolute date/time or a defined time window; it is not a call/channel preference.
 - Whether request tracking is exposed to customers and what information it may reveal.
 - Public confirmation of the provisional image upload limits.
 - Request-data retention, deletion, anonymization and attachment retention policy.
