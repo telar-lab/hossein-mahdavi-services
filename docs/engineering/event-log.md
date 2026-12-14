@@ -360,3 +360,6 @@ After the owner-scope and image implementation commits, the latest PR head was 6
 
 
 | 2026-12-14 | Quality maintenance | Editorial regression assertions | PR #48 | feat/35-premium-public-ux; SHA c954a0bfe4cecfedec5d62c35ddc8b3882135b94 | Replaced stale assertions from old Services/About markup; added checks for current editorial structure, SEO allow-list and publication guardrails. Exact-SHA Vercel Preview READY; Next build and TypeScript passed. | Node test suite not executed; no GitHub Actions runs found for push/PR; browser/screenshot QA unavailable. PR remains Draft/unmerged. |
+
+
+| 2026-12-14 | Engineering execution | Mobile navigation hidden-state regression fix | PR #48 | feat/35-premium-public-ux; CSS fix d2ce16306717e572c19ef335804cb7c1c0b411e6; regression test e19da9627989cc9a37ca87de65cf64ca06a9f80d | Root cause: author CSS display:grid overrode the native hidden presentation on the mobile menu panel. Added explicit .mobile-menu-panel[hidden]{display:none!important} and source-level regression assertions for closed state, aria-expanded, toggle and close control. PR comment and Notion Project Profile updated. | Test assertions authored but not executed; rendered mobile browser QA NOT RUN. PR #48 remains Draft/open/unmerged. No Production/DNS/backend/billing action. |
