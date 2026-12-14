@@ -220,8 +220,21 @@ Requirements:
 | IDX-20 | redirects | UNIQUE `source_path` | Exact redirect lookup | Required if redirects table remains in Phase 1 |
 | IDX-21 | article_categories | UNIQUE `slug` | Category route/lookup | Required if slug exists |
 | IDX-22 | service_categories | UNIQUE `slug` | Category lookup | Required if slug exists |
+| IDX-23 | services | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
+| IDX-24 | portfolio_projects | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
+| IDX-25 | articles | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
 
 This is a candidate register, not a command to create all 22 indexes. Redundant/unused candidates must be removed after query-plan review.
+
+
+
+### 8.1 Featured-media FK index coverage
+
+The FK/Delete Matrix includes nullable featured-media references from `services`, `portfolio_projects` and `articles` to `media_files`. The original candidate register did not list those child-side FK columns. Candidates IDX-23–IDX-25 now make the coverage explicit.
+
+These are not automatic migration instructions: confirm whether the exact MySQL engine creates a usable FK index, whether an existing composite index already covers the leftmost column, and whether a reverse-reference query is actually required. Do not create a duplicate index.
+
+The business-settings logo/media relation remains structurally unresolved in the FK matrix. No exact column name or FK index is invented here; add an index candidate only after the settings schema defines the relation.
 
 ## 9. Required validation method
 
