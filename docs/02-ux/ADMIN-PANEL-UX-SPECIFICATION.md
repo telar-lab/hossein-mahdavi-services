@@ -75,7 +75,7 @@ Counts must derive from persisted request data and must link to the correspondin
 - Received date/time in local display format.
 - Customer name.
 - Phone number with click-to-call affordance.
-- Service type or “general request”.
+- Required service type. Generic/no-service requests are not part of the Phase 1 PRD baseline.
 - City and area.
 - Status.
 - Row action to open detail.
@@ -104,14 +104,15 @@ Phone and address are personal data. Do not place them in public URLs, analytics
 
 ## 7. Request status model
 
-Proposed simple Phase 1 lifecycle (backend contract must confirm before implementation):
-- New — received and not yet reviewed.
-- Reviewing — administrator is reviewing the request.
-- Contacted — customer has been contacted.
-- Completed — agreed work is completed.
-- Closed — request will not proceed or has been closed.
+Canonical Phase 1 status vocabulary (from PRD §5; replaces the earlier five-state proposal):
+- `new` — received and not yet reviewed.
+- `reviewing` — administrator is reviewing the request.
+- `contact_needed` — customer follow-up is needed.
+- `in_progress` — accepted work is in progress.
+- `completed` — agreed work is completed.
+- `cancelled` — request will not proceed.
 
-Status changes must be explicit, validated server-side, timestamped, and recorded in immutable or append-only status history with actor and previous/new values. The UI must confirm consequential transitions and prevent accidental double-submit. No appointment, technician, invoice, or work-order states are implied.
+These six machine values are canonical across DB, API, admin controls, history and reporting. Do not use the former Contacted/Closed labels or add extra states. The allowed transition graph, terminal/reopen behavior, and final Persian display labels remain pending owner/client review and must be recorded before implementation. Status changes must be explicit, validated server-side, timestamped, and recorded in immutable or append-only status history with actor and previous/new values. The UI must confirm consequential transitions and prevent accidental double-submit. No appointment, technician, invoice, or work-order states are implied.
 
 ## 8. Content management
 
@@ -127,6 +128,7 @@ Status changes must be explicit, validated server-side, timestamped, and recorde
 - No sample/fabricated work may be published. If no approved portfolio exists, the public page remains in a truthful empty state.
 
 ### Articles
+- Public canonical routes remain `/blog` and `/blog/[slug]`; this admin module remains `/admin/articles`. API resource naming `articles` is a deliberate presentation/resource mapping, not a public `/articles` route.
 - List articles with draft/published state, title, category, updated date.
 - Editor fields: title, slug, excerpt, body, cover image, alt text, SEO metadata, publication state.
 - Support preview before publication.
