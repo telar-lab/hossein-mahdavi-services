@@ -119,3 +119,10 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Updated Database Design and API Contract on the PR #43 branch to reflect the PRD decisions: service_id required, no generic requests, canonical six statuses, optional preferred-contact time (representation still open), explicit /blog ↔ /admin/blog ↔ API articles mapping, and admin notes excluded pending approval.
 
 - These remain documentation contracts, not migrations or a frozen OpenAPI specification. No endpoint or application code was implemented and no tests were run.
+
+## API/DB technical-default proposal — 2026-12-14
+
+- API Contract now proposes an `Idempotency-Key` UUID per logical request submission, SHA-256 hash stored uniquely with the request, same-payload replay, 409 conflict on key reuse with a different payload, and key lifetime tied to request retention.
+- Database Design includes the unique key hash and clarifies that `request_status_histories.note` is an optional append-only event-scoped note, not a general `admin_notes` field.
+- OpenAPI Coverage now proposes page/per_page pagination (default 10, max 100), stable error codes, named rate-limit buckets, direct multipart as preferred transport, and shared provisional JPEG/PNG/WebP 5 MB/image max 3 limits.
+- Remaining owner/client/host gates: status transition graph/reopen behavior/Persian labels; preferred-time representation; request/attachment retention and deletion; general admin-note approval; total request-body limit and host feasibility; Sanctum origin topology; public tracking-reference disclosure. No OpenAPI freeze or implementation authorization.
