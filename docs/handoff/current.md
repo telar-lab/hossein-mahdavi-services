@@ -126,3 +126,5 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Database Design includes the unique key hash and clarifies that `request_status_histories.note` is an optional append-only event-scoped note, not a general `admin_notes` field.
 - OpenAPI Coverage now proposes page/per_page pagination (default 10, max 100), stable error codes, named rate-limit buckets, direct multipart as preferred transport, and shared provisional JPEG/PNG/WebP 5 MB/image max 3 limits.
 - Remaining owner/client/host gates: status transition graph/reopen behavior/Persian labels; preferred-time representation; request/attachment retention and deletion; general admin-note approval; total request-body limit and host feasibility; Sanctum origin topology; public tracking-reference disclosure. No OpenAPI freeze or implementation authorization.
+
+Decision collection: `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md` is an unsent draft and is not an approval record.
