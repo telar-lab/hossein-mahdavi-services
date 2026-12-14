@@ -442,3 +442,14 @@ No production deployment, merge, DNS/domain, API/database/auth, paid tooling or 
 ## Latest CI observation — 2026-12-14
 
 After the owner-scope and image implementation commits, the latest PR head was 67c642a59653ae7a4a0c3bb3e3d09ad471ce327d. GitHub Actions created runs 49180834540 (Documentation integrity), 49180834537 (Browser Quality) and 49180834530 (Web Quality); all completed as failure, but each job returned zero steps. The job-step endpoints were empty and log download returned BlobNotFound/404. This indicates the jobs did not expose a test/build step or actionable diagnostic; it is not evidence that the new tests failed. Vercel status also reported failure. Runtime build, test execution and rendered QA remain unverified. A source-level assertion review confirmed the new page references and service labels are present, but that is not a substitute for running the suite.
+
+
+## Functional PRD conformance audit — 2026-12-14
+
+The functional product audit is maintained in `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md`. Overall Phase 1 delivery is PARTIAL: public information pages are in progress; visitor contact is partial; online request intake is intentionally inactive; administrator login/dashboard/request operations/CMS and backend/API/database/auth are not implemented in the reviewed branch state. Portfolio/Blog empty states are not CMS. Shared site configuration is not admin-managed settings.
+
+The Services overview lists specific task examples while the final service catalogue remains unapproved; treat those entries as provisional and retain publication/indexing gates until explicit client approval. Preserve the Phase 1 exclusions: full CRM, customer portal, technician dispatch, appointment scheduling, accounting, inventory, ecommerce/payments, automated SMS, automatic WhatsApp/call ingestion, mobile apps, AI automation and advanced analytics.
+
+Open Draft PR #43 identifies six unresolved contract conflicts: request-status vocabulary, service requiredness, `/blog` vs `/articles`, preferred-contact channel/time semantics, upload policy/transport and admin-note semantics. Its endpoint matrix is planning/coverage, not a frozen OpenAPI specification. Resolve these in the canonical contract documents before backend implementation. PR #43 and PR #48 remain Draft/open/unmerged.
+
+No application source changed in this audit. Exact-head tests and rendered browser QA remain NOT VERIFIED; no PASS is claimed. G4 design handoff remains a separate BLOCKED gate. See the PRD audit, Event Log and Current Handoff for detailed traceability and next steps.
