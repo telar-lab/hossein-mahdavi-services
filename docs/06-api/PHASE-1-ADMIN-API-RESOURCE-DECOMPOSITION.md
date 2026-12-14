@@ -100,3 +100,8 @@ These are API paths under `/api/v1`; they do not change frontend route names. Pu
 - Automated tests created/executed: No.
 - Owner/client approvals: None implied.
 - Implementation authorized: No.
+
+
+## 8. Reconciliation note — 2026-12-14
+
+For the authoritative Phase 1 scope and candidate operation list, see `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`. This supersedes any implication in this earlier decomposition that standalone category CRUD, general Media Library CRUD, or Redirect CRUD screens are already approved. Current detailed Admin UX supports embedded category lookup, contextual media upload/attach/detach, and supporting redirect creation after published slug changes. It does not define standalone management screens for those supporting resources.
