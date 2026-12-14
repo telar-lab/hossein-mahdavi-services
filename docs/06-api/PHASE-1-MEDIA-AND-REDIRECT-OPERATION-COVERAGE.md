@@ -36,10 +36,10 @@ Do not treat a media file as a service, article, portfolio item, request or gene
 
 ### 2.2 Proposed content-media flow
 
-1. An authenticated administrator uploads a file for one allowed content purpose.
+1. An authenticated administrator uploads a shared content-media file. This operation does not accept private request attachments.
 2. The server validates the upload using server-side content inspection and verified host limits; it generates a storage name and keeps the media row private. A staged file is derived as a private media row with no content-media relation; no persisted staging-state column is assumed.
 3. The server returns an opaque media identifier and safe metadata only. It never returns a disk path, storage key, server path or private URL.
-4. A resource-specific create/update operation references the staged media identifier. The server verifies that the media is eligible for that purpose and that the administrator may attach it.
+4. A resource-specific create/update operation references the staged media identifier. The server verifies that the media is content-class and compatible with the target relation, and that the administrator may attach it.
 5. The resource and relation are committed transactionally. Portfolio gallery order/alt/caption are persisted as relation data.
 6. Publication of a resource makes only the media needed by that published resource eligible for public delivery. Draft/unpublished references remain inaccessible publicly.
 7. Detach removes only the relation. Physical purge is a separate, retention-approved, reference-aware operation and is not part of ordinary Phase 1 CRUD.
@@ -58,10 +58,10 @@ The existing logical `media_files` model records `visibility` as public/private 
 
 ## 3. Candidate operation additions and clarifications
 
-| Candidate operation ID | Method / path or layer | Auth / protection | Purpose and contract |
+| Candidate operation ID | Method / path or layer | Auth / protection | Contract detail |
 |---|---|---|---|
-| `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF; upload rate/size limits once approved | Multipart upload for the purpose allowlist. Creates private staged media; returns opaque id and safe metadata. No browse/list/purge API is implied. |
-| `adminServiceCreate` / `adminServiceUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate purpose, existence and attachability in the same transaction as the resource mutation. |
+| `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF; upload rate/size limits once approved | Multipart upload for shared content media only. Stores the media private and returns an opaque id plus safe metadata. Request attachments are excluded. No browse/list/purge API is implied. |
+| `adminServiceCreate` / `adminServiceUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate media class, existence and relation compatibility in the same transaction as the resource mutation. |
 | `adminPortfolioCreate` / `adminPortfolioUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate media class and publication requirements. |
 | `adminPortfolioImageAttach` | Existing POST gallery relation | Admin session + CSRF | Attach an eligible media id to one portfolio project; persist alt text, caption and order. Enforce ownership/eligibility and unique or deterministic ordering policy. |
 | `adminPortfolioImageUpdate` | Existing PATCH gallery relation | Admin session + CSRF | Update relation-level alt/caption/order only; cannot change the underlying file or its privacy class. |
@@ -146,7 +146,7 @@ Manual redirect creation/edit/delete, bulk import and redirect analytics remain 
 | Database Design | Existing `media_files.visibility` is public/private. Staged means private with no content relation; no purpose or lifecycle-state column is assumed. Media file, content relation and request attachment remain distinct; no cascade purge. |
 | FK/Delete Matrix | RESTRICT/reference checks remain authoritative; relation detach does not imply media-row or binary deletion |
 | Query/Index Plan | Any staged/orphan cleanup or reverse-reference query must be justified by the approved retention flow; do not add purge indexes pre-emptively |
-| Contract Test Matrix | Add explicit upload-purpose, staged/private, attachability, cross-class isolation, public eligibility, private authorization, orphan cleanup and atomic slug/redirect cases |
+| Contract Test Matrix | Add explicit upload validation, staged/private, attachability, cross-class isolation, public eligibility, private authorization, orphan cleanup and atomic slug/redirect cases |
 | Security baseline | Validate file signatures/content, defend against path traversal/polyglots, use generated storage names, enforce CSRF/rate limits and private no-store delivery |
 
 ## 7. Required test-design additions
@@ -156,8 +156,8 @@ These are proposed acceptance scenarios, not executable tests:
 | ID (candidate) | Scenario | Expected result | Gate |
 |---|---|---|---|
 | MED-014 | Unauthenticated admin media upload | Reject; no file or media row persists | Implementation |
-| MED-015 | Upload with unsupported purpose/type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
-| MED-016 | Attach media to incompatible resource/purpose | Reject; resource remains unchanged | Implementation |
+| MED-015 | Upload with unsupported MIME type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
+| MED-016 | Attach request-attachment or otherwise incompatible media to a content relation | Reject; resource remains unchanged | Implementation |
 | MED-017 | Attach staged media then save resource | Relation and resource update commit atomically | Implementation |
 | MED-018 | Resource save fails after upload | Staged object remains private and enters bounded idempotent cleanup | Host + retention policy |
 | MED-019 | Draft resource references uploaded media | Public media delivery denies access | Implementation |
