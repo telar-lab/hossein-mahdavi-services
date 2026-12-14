@@ -19,7 +19,7 @@ The admin interface must be visually consistent with the public Dama Gostar iden
 - `/admin/requests/[id]` — request detail and status history.
 - `/admin/services` — service catalogue management.
 - `/admin/portfolio` — portfolio entry management.
-- `/admin/blog` — blog/article management (canonical route from the already-merged Admin UX Roadmap, PR #25).
+- `/admin/blog` — blog/article list; `/admin/blog/new` — create; `/admin/blog/[id]/edit` — edit (canonical routes from the already-merged Admin UX Roadmap, PR #25).
 - `/admin/settings` — general public business settings.
 
 All routes except login require server-verified administrator authentication. Direct navigation to a protected route must not expose page data before authorization. Hiding navigation items is not authorization.
@@ -63,7 +63,7 @@ The dashboard is a concise work queue, not an analytics product.
 Counts must derive from persisted request data and must link to the corresponding filtered inbox. Do not display fabricated totals, conversion rates, revenue, response-time metrics, or charts before reliable data exists.
 
 ### Work area
-- Latest requests list with reference, customer name, phone, service category (or generic request), city/area, received date, and current status.
+- Latest requests list with reference, customer name, phone, required selected service, city/area, received date, and current status. Generic/no-service requests are not supported.
 - Primary CTA to open the request inbox.
 - Empty state when no requests exist.
 - No calendar, technician assignment, dispatch board, or revenue dashboard in Phase 1.
@@ -92,13 +92,13 @@ Search and pagination must be server-side, bounded, and preserve filters when mo
 ### Request detail
 - Request reference and received timestamp.
 - Customer contact block.
-- Selected service (or general request).
+- Selected service (required; service must have been active and published at submission time).
 - City, area, optional exact address.
 - Customer description.
 - Attachment preview/download only through authorized private access.
 - Preferred contact time, if supplied.
 - Current status and chronological status history.
-- Internal operational note field only if separately approved; do not silently introduce customer-visible messaging.
+- General freeform admin notes are excluded from Phase 1 pending explicit approval. The optional PRD status-history note is scoped to one status-change event and is never customer-visible; do not add a separate notes module or response field without approval.
 
 Phone and address are personal data. Do not place them in public URLs, analytics events, or unnecessary logs.
 
