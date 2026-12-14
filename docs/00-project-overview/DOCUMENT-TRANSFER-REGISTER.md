@@ -86,3 +86,12 @@ The branch-level PRD conformance audit and contract reconciliation supersede old
 PR #43 branch docs/42-phase1-contract-decision-register reconciles four product semantics against the PRD: six canonical request states, mandatory service selection, public /blog + admin /admin/blog + API /api/v1/articles, and optional preferred-contact time (not channel). Remaining decisions and host/validation blockers are listed in docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md and docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md. The latter is unsent and is not approval evidence.
 
 Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is intended direction only. Contract freeze is BLOCKED; exact-head Docs validation NOT VERIFIED; no backend/migration/auth/persistence/private-upload implementation, merge or Production action is authorized. This addendum is the current transfer note; historical entries above remain preserved as dated history.
+
+
+## API field-level contract handoff — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md` in Issue #53 / Draft PR #53.
+- It is a reconciliation draft for public/admin DTOs, write payloads, privacy classification, lifecycle semantics and contract-test traceability; it is not OpenAPI and not implementation authorization.
+- It records the current DB baseline of one optional article category and excludes general admin notes pending formal approved scope/data-model change.
+- Remaining owner/client, host, privacy and security decisions stay open under Issue #42. No tests, OpenAPI validation, backend, migration, merge or deployment are claimed.
+- PR #53 is stacked on PR #43's contract branch and remains unmerged; preserve branch provenance.
