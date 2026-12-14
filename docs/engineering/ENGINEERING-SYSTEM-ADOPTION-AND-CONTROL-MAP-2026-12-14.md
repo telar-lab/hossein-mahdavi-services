@@ -3,7 +3,7 @@
 **Project:** HM-SERVICE-001 — Dama Gostar / Hossein Mahdavi Services  
 **Record date:** 2026-12-14  
 **Status:** Project governance alignment increment — review pending  
-**Related:** Issue #51; PR #51; source audit PR #50; Issue #42; PRs #43, #48, #49  
+**Related:** Issue #51; PR #52; source audit PR #50; Issue #42; PRs #43, #48, #49  
 **Central standard:** Telar Otragh Lab Engineering System v1.0.0 — Approved baseline, untagged  
 **Immutable central SHA:** `66d6cc02784a8145c165dcae26908dd74da2dedc`
 
@@ -121,7 +121,7 @@ At the 2026-12-14 review:
 - PR #48: public UX branch, Draft/open/unmerged, stacked on Phase 1 foundation PR #45.
 - PR #49: mainline documentation reconciliation, Draft/open/unmerged.
 - PR #50: source architecture audit, Draft/open/unmerged.
-- Issue #51 / PR #51: this governance-alignment documentation increment, stacked on PR #50.
+- Issue #51 / PR #52: this governance-alignment documentation increment, stacked on PR #50.
 - Do not collapse these branches or merge by convenience. Verify exact base/head SHA and dependencies before any merge decision.
 
 ## 9. Definition of done for this adoption increment
