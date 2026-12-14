@@ -51,3 +51,5 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 - [Phase 1 Admin API Operation Inventory](06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md) — reconciled against Admin UX Roadmap and detailed screen specifications; candidate operations only.
 
 - [Architecture Evolution and Future-Phase Readiness](04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md) — mandatory design constraints for Phase 1 and later approved phases; evolutionary architecture, no speculative implementation.
+
+- [Phase 1 Future Capability Compatibility Matrix](04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md) — maps Phase 1 bounded areas to already-documented future capability pressures and required extension safeguards; review baseline only.
