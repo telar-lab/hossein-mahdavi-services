@@ -517,3 +517,7 @@
 .dg-services-disclaimer>p:not(.eyebrow){max-width:820px;margin:12px 0 22px;color:#cbd7df;font-size:13px;line-height:2.1}
 @media(max-width:760px){.dg-services-feature{grid-template-columns:1fr;gap:24px;padding-block:38px}.dg-services-feature:nth-child(even) .dg-services-feature-visual{order:0}.dg-services-feature-visual{min-height:270px;border-radius:17px}.dg-services-feature-copy h2{font-size:27px}.dg-services-process{grid-template-columns:1fr;gap:24px;margin-top:40px;padding:24px}.dg-services-index{gap:9px 14px}.dg-services-index>span{width:100%}.dg-services-intro-actions{align-items:flex-start;flex-direction:column;gap:14px}}
 @media(max-width:420px){.dg-services-feature-visual{min-height:225px}.dg-services-feature-copy>p:not(.eyebrow){font-size:13px}.dg-services-index a{font-size:10px}}
+
+
+/* The author-level display:grid above must not override the native hidden attribute. */
+.mobile-menu-panel[hidden]{display:none!important}
