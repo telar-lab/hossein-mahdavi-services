@@ -120,3 +120,11 @@ Adoption owner: Company Engineering System Owner, with project-specific authorit
 Last assessed: 2026-12-14.
 Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
+
+
+## Exact PR head refresh — 2026-12-14
+
+- PR #43 current head `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`; Documentation Quality #442 (`49278799637`) failed before steps/logs.
+- PR #48 current head `c764cf9f9b0a8f8050db43b16f5c172cc70c3282`; Web #383 (`49278666744`), Docs #438 (`49278666835`) and Browser #297 (`49278666914`) failed before steps/logs.
+- PR #49 current head `15a1d03e269933c7dd20fff884972a81abb3470e`; Docs #434 (`49278036296`) failed before steps/logs.
+- All job metadata has `steps=null`, `logs_url=null`; no validator/test/build/browser execution is evidenced. Exact-head status remains NOT VERIFIED.
