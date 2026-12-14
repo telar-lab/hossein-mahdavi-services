@@ -1,7 +1,7 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.2  
+**Version:** 1.3.3  
 **Source:** Original business introduction supplied by Hossein Mahdavi in the initial project conversation; subsequent brand/contact approvals recorded by the project owner  
 **Status:** Operating interval, working-day rule, public use/adaptation of supplied brand images, and business phone number supplied by project owner by 2026-12-11; remaining publication claims stay subject to their own verification  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
@@ -10,7 +10,7 @@
 
 | Field | Supplied value | Status |
 |---|---|---|
-| Persian brand/display name | دما گستر | Received; exact spacing/spelling confirmation pending |
+| Persian brand/display name | دما گستر | Confirmed by project owner on 2026-12-14; canonical public spelling and spacing |
 | English/transliterated name | Not supplied | Do not invent |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
 | Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
@@ -110,7 +110,7 @@ The two approved source files are present in PR #32. Use them or documented deri
 
 ## 7. Publication approval checklist
 
-- [ ] Exact Persian spelling and spacing of «دما گستر» confirmed.
+- [x] Exact Persian spelling and spacing of «دما گستر» confirmed by project owner on 2026-12-14.
 - [ ] Tagline and final punctuation approved.
 - [ ] Edited About copy approved.
 - [ ] All service areas confirmed for actual coverage and public display; until then, omit the received list from public pages.
