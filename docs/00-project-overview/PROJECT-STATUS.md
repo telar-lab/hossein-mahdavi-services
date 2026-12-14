@@ -217,3 +217,13 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 ### PR #53 exact-head validation checkpoint — 2026-12-14
 
 Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality run #49349762549. Job #151867468375 failed before exposing executable steps; steps endpoint was empty and log download returned BlobNotFound/404. Exact-head validation is NOT VERIFIED, not PASS and not an evidenced content defect. No workflow weakening or blind retry.
+
+
+## Media and redirect operation coverage — 2026-12-14
+
+- Issue #55 / Draft PR #55 adds a dedicated coverage proposal and supplements the API operation inventory, field-level contract register and contract-test matrix.
+- A missing shared admin content-media upload operation was identified for featured media and settings media references. Candidate flow: authenticated staged/private upload, purpose allowlist, resource-specific attachment validation, publication-aware public delivery. No standalone media library is added.
+- Private request attachments remain isolated from shared content media; per-request authorization and private/no-store delivery remain mandatory.
+- Published resource slug changes must persist redirect records atomically with the slug update; public resolution remains in the Next.js server layer.
+- Candidate test-design IDs MED-014–024 and RED-005–008 were added. No executable tests, OpenAPI, backend, migrations or storage implementation were created.
+- PR #55 is stacked on PR #53 and remains Draft/open/unmerged. Issue #42 remains OPEN; owner approval, retention, media policy and hosting limits remain unresolved.
