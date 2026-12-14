@@ -444,3 +444,12 @@ Guardrails remain unchanged:
 - No request form, backend workflow, or remote diagnosis has been activated.
 
 The source-level regression test was expanded to assert the non-indexing gate, disabled detail routes, content groupings, illustrations and explicit non-diagnostic language. The test has not yet been executed; CI and runtime verification must be checked on the exact new head.
+
+
+## Editorial regression tests and SEO publication gates — 2026-12-14
+
+The editorial test suite was brought in line with the current page composition. Old checks for the retired `dg-service-row` markup and obsolete About copy were removed. The current checks cover the image-led `dg-services-feature` sections, preparation/disclaimer panels, distinct About/Contact/Portfolio/Knowledge/Request templates, factual-content guardrails, single main landmark, and the search-indexing allow-list.
+
+SEO publication remains conservative by design: the sitemap currently includes only `/` and `/contact` when public indexing is enabled. Services, About, Portfolio, Blog/Knowledge and Request Service remain noindex until their content and operational readiness are explicitly approved. This prevents placeholder and unverified content from being promoted into search results.
+
+The new test assertions have not yet been executed by a test runner. The exact commit `c954a0bfe4cecfedec5d62c35ddc8b3882135b94` has a READY Vercel Preview with successful Next.js compilation, TypeScript and static route generation; this is build evidence, not test-suite or browser QA evidence.
