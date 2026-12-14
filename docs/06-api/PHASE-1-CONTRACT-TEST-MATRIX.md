@@ -143,3 +143,81 @@ Every operation in `OPENAPI-CONTRACT-COVERAGE.md` must reference applicable test
 - OpenAPI validation executed: No.
 - Exact-head CI PASS: No.
 - Implementation authorized: No.
+
+
+## 8. CMS, publication, settings and slug lifecycle test design (added 2026-12-14)
+
+These scenarios extend the matrix. They are acceptance criteria only; no automated tests have been authored or run by this addition.
+
+### Services
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| SVC-001 | Create service | Draft + inactive by default; never public/selectable | Implementation |
+| SVC-002 | Publish incomplete service | Reject; keep private | Implementation |
+| SVC-003 | Published but inactive service | Not public and not selectable for requests | Implementation |
+| SVC-004 | Active but draft service | Not public and not selectable | Implementation |
+| SVC-005 | Active + published service | Public and selectable | Implementation |
+| SVC-006 | Deactivate/archive service with historical requests | Preserve requests/history and meaningful historical label; no cascade delete | Implementation |
+| SVC-007 | Assign inactive category | Do not offer for new assignment; preserve existing relation safely | Implementation |
+| SVC-008 | Published slug change | Create safe old-path redirect atomically; reject collision/loop | Contract |
+
+### Portfolio
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| PORT-001 | Create portfolio project | Draft by default; private | Implementation |
+| PORT-002 | Publish unapproved or fabricated project content | Reject; never expose publicly | Owner approval + implementation |
+| PORT-003 | Publish without featured image | Reject unless explicit owner-approved text-only exception | Owner decision |
+| PORT-004 | Attach/reorder gallery images | Persist order and alt text; server confirms | Implementation |
+| PORT-005 | Detach image referenced elsewhere | Detach relation only; do not purge shared media | Implementation |
+| PORT-006 | Archive/unpublish project | Remove from public list/detail/sitemap after revalidation | Implementation |
+| PORT-007 | Published project slug change | Old path redirects safely; loop/chain rejected | Contract |
+
+### Articles and categories
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| ART-001 | Create article | Draft by default; private | Implementation |
+| ART-002 | Save unsafe HTML/script/event handler | Reject or sanitize using frozen allowlist; no executable content | Rich-text policy |
+| ART-003 | Assign category | At most one optional category under current DB model | Schema baseline |
+| ART-004 | Attempt multi-category payload | Reject until approved junction-table/schema change | Schema decision |
+| ART-005 | Publish article | Server sets published_at; only approved published content appears publicly | Publication policy |
+| ART-006 | Unpublish/archive article | Remove from public list/detail/category/sitemap | Implementation |
+| ART-007 | Draft preview request without approved preview mechanism | Deny; no public slug-based access | Decision |
+| ART-008 | Published slug change | Redirect old path safely; prevent loops/chains | Contract |
+
+### Business settings
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| SET-001 | Public settings response | Strict field allowlist; never serialize private settings row | Implementation |
+| SET-002 | Address visibility default | Address private until owner explicitly enables public visibility | Owner approval |
+| SET-003 | Disable address visibility | Remove address from public API/pages/structured data after cache revalidation | Implementation |
+| SET-004 | Add unverified service area/contact/social profile | Do not publish without owner verification | Owner approval |
+| SET-005 | Missing hours/contact values | Omit; never substitute invented placeholders or availability | Implementation |
+
+### Shared media and redirects
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| MED-010 | Upload media for admin content | Validate signature/content, ownership, policy and limits; safe storage name | Host + media policy |
+| MED-011 | Detach shared media from one resource | Keep file while another reference exists | Implementation |
+| MED-012 | Permanently delete media with references | Reject; never cascade-delete referenced content | Implementation |
+| MED-013 | Upload succeeds but content save fails | Cleanup staged/orphan file deterministically | Implementation |
+| RED-001 | Published slug changes | Slug update + redirect record commit atomically | Implementation |
+| RED-002 | Redirect points to itself or creates loop/chain | Reject mutation | Implementation |
+| RED-003 | Redirect destination is unsafe/external without approval | Reject; allow only canonical same-site destinations by default | Security decision |
+| RED-004 | Old slug redirect resolves | Correct permanent redirect and canonical target; no private/draft exposure | Implementation |
+
+## 9. Traceability note
+
+These IDs supplement the request/security matrix in Sections 2–7. The Admin API Operation Inventory maps operation families to the relevant test suites. Final operationIds and endpoint-level request/response schemas must be recorded in OpenAPI 3.1 after contract decisions are closed.
+
+## 10. Validation status
+
+- Added CMS/settings/media/slug test design: Yes.
+- Automated tests created: No.
+- Tests executed: No.
+- OpenAPI validation executed: No.
+- Exact-head CI PASS: No.
