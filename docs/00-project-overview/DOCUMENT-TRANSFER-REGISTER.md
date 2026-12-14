@@ -86,3 +86,8 @@ The branch-level PRD conformance audit and contract reconciliation supersede old
 PR #43 branch docs/42-phase1-contract-decision-register reconciles four product semantics against the PRD: six canonical request states, mandatory service selection, public /blog + admin /admin/blog + API /api/v1/articles, and optional preferred-contact time (not channel). Remaining decisions and host/validation blockers are listed in docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md and docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md. The latter is unsent and is not approval evidence.
 
 Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is intended direction only. Contract freeze is BLOCKED; exact-head Docs validation NOT VERIFIED; no backend/migration/auth/persistence/private-upload implementation, merge or Production action is authorized. This addendum is the current transfer note; historical entries above remain preserved as dated history.
+
+
+## Database query/index handoff — 2026-12-14
+
+PR #54 adds `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` as a candidate query/index design for Phase 1. It maps actual admin/public query patterns, proposes measured indexes, explains search limitations and requires EXPLAIN/ANALYZE plus write-cost evidence before migrations. No DB, migrations, queries, host or performance tests were executed. PR #54 remains Draft/open/unmerged and Issue #42 remains open.
