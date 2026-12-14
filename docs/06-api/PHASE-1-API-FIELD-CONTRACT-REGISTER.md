@@ -307,7 +307,7 @@ It does not implement or pre-create speculative CRM, customer accounts, technici
 
 ## 15. Media and redirect operation coverage supplement — 2026-12-14
 
-Issue #55 / PR #55 adds a candidate shared content-media upload operation because `featured_media_id` and settings media references otherwise have no complete acquisition path in the operation inventory.
+Issue #55 / PR #56 adds a candidate shared content-media upload operation because `featured_media_id` and settings media references otherwise have no complete acquisition path in the operation inventory.
 
 - Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for a server-side purpose allowlist; returns opaque media id and safe metadata only.
 - Content media remains staged/private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state.
