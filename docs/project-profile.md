@@ -128,3 +128,8 @@ This profile is not a client acceptance record, production readiness declaration
 - PR #48 current head `0dca3a9afca2f63cd82a3421927f4064d4052faf`; latest workflow lookup returned no runs yet; previous Web #383 (`49278666744`), Docs #438 (`49278666835`) and Browser #297 (`49278666914`) failed before steps/logs.
 - PR #49 current head `15a1d03e269933c7dd20fff884972a81abb3470e`; Docs #434 (`49278036296`) failed before steps/logs.
 - All job metadata has `steps=null`, `logs_url=null`; no validator/test/build/browser execution is evidenced. Exact-head status remains NOT VERIFIED.
+
+
+## Client decision pack — latest PR #43 state
+
+The unsent decision request `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md` is present on PR #43 current head `7b647760036b46856249d899ab993f0393595db9`. It is not sent or approved. Docs #449 (`49279275542`) failed before steps/logs; no validator execution is evidenced.
