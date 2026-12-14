@@ -43,3 +43,5 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 
 
 - [Phase 1 Client / Project Owner Decision Request](04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md) — unsent draft for the remaining business/privacy decisions; not an approval record.
+
+- [Phase 1 API Contract Test Matrix](06-api/PHASE-1-CONTRACT-TEST-MATRIX.md) — test-design baseline; no automated tests have been created or executed by this document.
