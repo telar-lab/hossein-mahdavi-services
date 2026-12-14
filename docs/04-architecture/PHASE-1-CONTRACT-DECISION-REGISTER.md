@@ -203,3 +203,9 @@ Database Design and API Contract have now been updated on this branch to impleme
 API Contract and OpenAPI Coverage now propose: UUID `Idempotency-Key` with SHA-256 hash stored uniquely with request; same-payload replay and 409 conflict on key reuse with a different payload; key lifetime follows request retention; page/per_page pagination default 10/max 100/min 1 with deterministic ordering; stable machine error catalogue; named rate-limit buckets; direct multipart as preferred initial upload transport with shared provisional PRD/Security limits (JPEG/PNG/WebP, 5 MB each, max 3); and status-history notes scoped to one immutable event. These are engineering proposals, not a frozen OpenAPI schema.
 
 Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; approval/exclusion of general admin notes; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
+
+
+
+## 15. Owner/client decision collection pack — 2026-12-14
+
+A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, general admin-note exclusion recommendation, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
