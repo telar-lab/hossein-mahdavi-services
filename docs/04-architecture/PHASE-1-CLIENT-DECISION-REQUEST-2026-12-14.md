@@ -131,3 +131,8 @@ Do not share passwords, API keys, session cookies or private credentials in this
 ## 9. Implementation gate
 
 This request pack is not an approval record. No Backend, database migration, authentication, request persistence, private upload, tracking endpoint or Production operation is authorized until the required decisions are recorded in the Decision Register, API/Database/Security documents are aligned, the OpenAPI 3.1 document and contract tests are complete, and exact-head quality checks provide executable evidence.
+
+
+### Hosting procurement status — owner-context correction (2026-12-14)
+
+The owner previously confirmed (2026-12-11) that the hosting/server/domain had **not yet been purchased**. AzarOnline with cPanel is the intended provider/direction only; the exact plan is to be supplied later. Therefore, no purchased-plan evidence or verified runtime capability is currently available. Do not assume Node.js/Next.js process support, PHP 8.4, MySQL 8, SSH, Composer, cron, queue/worker support, private storage, upload limits, SSL/DNS or backup/restore capability. This is a procurement/evidence gate, not a completed host verification.
