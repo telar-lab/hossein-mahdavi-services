@@ -56,3 +56,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Admin API resource decomposition | Issue #42 / PR #43 | Branch docs/42-phase1-contract-decision-register; decomposition commit 1550c83eec3c3537f16c64b1e12293498fad35f6 | Added docs/06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md and indexed it in docs/README.md | Broke generic admin CRUD coverage into requests, services/categories, portfolio/images, articles/categories, media, business settings and conditional redirects. Candidate routes/methods remain proposals; field schemas, lifecycle, deletion and preview behavior remain open. | Documentation only. No OpenAPI, endpoints, app code, migrations or tests. Contract freeze BLOCKED; PR #43 Draft/open; Issue #42 open. |
+
+
+| 2026-12-14 | Exact-head documentation CI verification | PR #43 / Issue #42 | Head 43e170f84e19374c0cb8d81f2e6e8aac70c2fd09; run #49311756027; job #151730898310 | GitHub Actions run and Jobs API | Documentation Quality completed with failure; job returned steps=null and logs_url=null. | No executable validator step or content failure evidenced. Exact-head validation NOT VERIFIED / BLOCKED. No blind retry or workflow weakening. |
