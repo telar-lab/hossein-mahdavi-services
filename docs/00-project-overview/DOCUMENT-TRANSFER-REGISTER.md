@@ -91,3 +91,10 @@ Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is 
 ## Database query/index handoff — 2026-12-14
 
 PR #54 adds `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` as a candidate query/index design for Phase 1. It maps actual admin/public query patterns, proposes measured indexes, explains search limitations and requires EXPLAIN/ANALYZE plus write-cost evidence before migrations. No DB, migrations, queries, host or performance tests were executed. PR #54 remains Draft/open/unmerged and Issue #42 remains open.
+
+
+## Featured-media FK index note — 2026-12-14
+
+- PR #54 updates `ADMIN-QUERY-AND-INDEX-PLAN.md` with candidate IDX-23–IDX-25 for service, portfolio-project and article featured-media FK columns.
+- Business-settings media reference remains undefined; its field/index is intentionally not guessed.
+- No migration or database validation occurred. Candidates require engine/FK/composite-index review before implementation.
