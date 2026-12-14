@@ -59,3 +59,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Exact-head documentation CI verification | PR #43 / Issue #42 | Head 43e170f84e19374c0cb8d81f2e6e8aac70c2fd09; run #49311756027; job #151730898310 | GitHub Actions run and Jobs API | Documentation Quality completed with failure; job returned steps=null and logs_url=null. | No executable validator step or content failure evidenced. Exact-head validation NOT VERIFIED / BLOCKED. No blind retry or workflow weakening. |
+
+
+| 2026-12-14 | Admin API inventory reconciled to detailed UX | Issue #42 / PR #43 | Branch docs/42-phase1-contract-decision-register; inventory commit f2d44e8b537144b697bdedcba96cc52a253169e1 | Added docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md and indexed it | Reconciled exact admin route scope; distinguished browser routes from /api/v1; limited category/media/redirect to embedded/supporting capabilities; recorded general admin-notes conflict and single-category article model; linked candidate operations to test IDs. | Documentation only. No OpenAPI, endpoints, tests, migrations or app code. All candidate operation IDs/routes remain unfrozen. |
