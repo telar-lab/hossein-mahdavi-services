@@ -65,3 +65,20 @@ Record each decision with its approver, date, evidence/source and affected docum
 - PR #43 and PR #48: remain Draft/open/unmerged until their independent review and exact-head quality gates pass.
 - Exact-head CI/browser/accessibility evidence: **NOT VERIFIED**; no pass is claimed.
 
+
+
+## Source-document alignment update — 2026-12-14
+
+
+
+Following the dispositions above, the PR #43 branch source baselines were aligned:
+
+- Database Design: service_id is now non-null for new requests; generic requests are excluded; only PRD status values are allowed; preferred contact is one optional time field with representation still open; admin notes are excluded pending approval.
+
+- API Contract: service is required; preferred contact is time rather than channel; canonical six status values are listed; public /blog and admin /admin/articles are mapped to API articles resources.
+
+- Admin UX alignment is recorded separately in PR #48.
+
+
+
+These are documentation contract updates only. No migration, OpenAPI file, endpoint, application code or tests were implemented. Remaining owner/client and host-dependent decisions continue to block contract freeze.
