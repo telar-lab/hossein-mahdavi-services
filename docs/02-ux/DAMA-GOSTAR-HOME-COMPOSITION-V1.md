@@ -201,4 +201,4 @@ Suggested Home feature rhythm:
 - سرویس و تعمیر (symptom/need-led explainer)
 - Useful guide: how to prepare information before calling
 
-All detailed service claims remain subject to final confirmation by Hossein. The original source introduction is in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md §2 and was supplied by Hossein in the initial project conversation. The provisional name in that draft was «کرماکستر»; current public brand is «دما گستر».
+All detailed service claims remain subject to final confirmation by Hossein. The original source introduction is in docs/01-product/DAMA-GOSTAR-CONTENT-BASELINE.md §2 and was supplied by Hossein in the initial project conversation. The provisional name in that draft was «کرماکستر»; the project owner confirmed «دما گستر» as the canonical public brand spelling and spacing on 2026-12-14.
