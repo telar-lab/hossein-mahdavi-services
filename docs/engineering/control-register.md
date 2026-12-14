@@ -65,7 +65,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
 - Approved exceptions: none recorded
-- Critical / High findings: no critical/high technical finding asserted by this documentation-only baseline; unresolved R2 data/security/hosting dependencies remain material blockers
+- Critical / High findings: no Critical technical finding asserted; High governance/process finding exists for unlinked main commits and dirty PR #45 base; unresolved R2 data/security/hosting dependencies remain material blockers
 - Overall audit outcome: PARTIAL
 
 ## Important limitations
