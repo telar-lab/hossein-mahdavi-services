@@ -74,3 +74,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Phase 1 future capability compatibility review | Issue #42 / PR #43 | Commit 1f317836943e481bcdcb5b1956d2e7ed6c2b85ae | Added Phase 1 Future Capability Compatibility Matrix | Mapped Phase 1 bounded areas to future concepts already documented in DB Design; preserved domain distinctions and review questions for PRs. | Review baseline only; no code/schema/future module implemented; current conformance not yet audited. |
+
+
+| 2026-12-14 | Phase 1 database query/index plan | PR #54 / parent Issue #42 | Branch docs/54-phase1-database-query-index-plan; base PR #43 head acf63ae91afed299b08b7caea6aed92278a2b8c9; document commit 470d1fb56e6c51bbfef7f4dfcf27532a6df1ff7b | Added docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md | Mapped request/content query patterns to candidate MySQL indexes; documented search-semantic limits, FK/unique index overlap, pagination, EXPLAIN/ANALYZE and write-cost review. | Documentation proposal only. PR #54 Draft/open/unmerged. No migrations, application queries, DB provisioning, EXPLAIN, performance validation or Production access. Exact-head CI not yet verified. |
