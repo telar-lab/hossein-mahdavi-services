@@ -533,3 +533,13 @@ GitHub Actions runs on this exact SHA:
 A rerun was requested for all three failed workflows. The resulting jobs again returned `steps=null` and `logs_url=null`; no test, lint, typecheck, build or browser step is evidenced. Treat exact-head CI as **NOT VERIFIED**, not application failure and not PASS. Cause remains unknown.
 
 The source-level change set adds the symptom-led Home section, responsive CSS and assertions in `tests/editorial-activity-layout.test.mjs`. These assertions have not been executed in a runner. Manual browser/screenshot QA remains NOT RUN. The last known Preview evidence must not be presented as a deployment of this new exact head.
+
+
+## Service overview editorial implementation — 2026-12-14
+
+- Updated src/app/services/page.tsx to an image-led editorial overview with four broad service entry points, anchor navigation, call preparation guidance, and transparent scope/diagnosis copy.
+- Added responsive layouts for the service visuals, editorial content, quick index, preparation panel and scope disclaimer in src/app/globals.css.
+- Updated tests/services-catalog.test.mjs to cover the overview's key content and the existing publication gates. The assertions are source-level only until executed by a working test runner.
+- Illustrations are conceptual SVG assets, not project evidence. The overview remains noindex; detailed service routes remain disabled pending client confirmation of the exact catalogue.
+- Latest implementation commits: 1af85ef (service page), d113957 (service catalogue assertions), 20d8374 (responsive editorial styling).
+- No deployment, merge, production, DNS/domain, backend/API/database/auth, billing or paid-tooling action was taken. Manual browser/screenshot QA remains outstanding.
