@@ -47,3 +47,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Quality evidence | Exact-head Documentation Quality after hosting procurement correction | PR #43 / Issue #42 | SHA `c079ec0f12e9f4953a0e9c5024daa287228fefb7`; Docs #460 / run `49282696578`; job `151629335697` | Run completed with failure; job API returned `steps=null`, `logs_url=null`. Vercel combined status reported build-rate-limit. | No documentation validator execution evidenced; NOT VERIFIED / BLOCKED, not PASS and not proof of content failure. No blind retry or workflow weakening. |
+
+
+| 2026-12-14 | Cross-document contract and handoff reconciliation | PR #43 / Issue #42 / PR #48 | docs/42-phase1-contract-decision-register | Project Status and Document Transfer Register addenda; current handoff refreshed | Reconfirmed PRD-derived resolutions (six statuses, required service, /blog to /admin/blog and API articles, preferred contact time); separated event-scoped status-history note from general admin notes; retained all owner/client and host-dependent blockers; corrected stale implementation narrative. | Documentation only. Client decision pack remains unsent. Hosting not purchased. Contract freeze BLOCKED; exact-head validation NOT VERIFIED; no backend, migrations, auth, persistence, private uploads, merge or Production action. |
