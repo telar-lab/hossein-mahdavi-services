@@ -65,3 +65,6 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | CMS/API contract test coverage extension | Issue #42 / PR #43 | Commit 89ee59df52fe634cb2fec81547fe0517578bc827 | Extended Phase 1 contract matrix | Added service, portfolio, article, settings, shared-media and redirect acceptance scenarios; retained explicit owner/schema/host gates. | Test design only; no automated tests or OpenAPI validation. Contract freeze remains BLOCKED. |
+
+
+| 2026-12-14 | Latest exact-head documentation CI evidence | PR #43 / Issue #42 | Head 87ee3f723676baa47e715d3a9c749c2bb6121d36; run #49312688739; job #151734226340 | GitHub Actions run and Jobs API | Documentation Quality failed; job returned steps=null and logs_url=null. | No validator execution/content failure evidenced. Exact-head validation NOT VERIFIED / BLOCKED. |
