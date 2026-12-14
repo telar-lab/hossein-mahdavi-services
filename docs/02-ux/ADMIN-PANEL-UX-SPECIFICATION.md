@@ -19,7 +19,7 @@ The admin interface must be visually consistent with the public Dama Gostar iden
 - `/admin/requests/[id]` — request detail and status history.
 - `/admin/services` — service catalogue management.
 - `/admin/portfolio` — portfolio entry management.
-- `/admin/articles` — blog/article management.
+- `/admin/blog` — blog/article management (canonical route from the already-merged Admin UX Roadmap, PR #25).
 - `/admin/settings` — general public business settings.
 
 All routes except login require server-verified administrator authentication. Direct navigation to a protected route must not expose page data before authorization. Hiding navigation items is not authorization.
@@ -128,7 +128,7 @@ These six machine values are canonical across DB, API, admin controls, history a
 - No sample/fabricated work may be published. If no approved portfolio exists, the public page remains in a truthful empty state.
 
 ### Articles
-- Public canonical routes remain `/blog` and `/blog/[slug]`; this admin module remains `/admin/articles`. API resource naming `articles` is a deliberate presentation/resource mapping, not a public `/articles` route.
+- Public canonical routes remain `/blog` and `/blog/[slug]`; this admin module remains `/admin/blog`. API resource naming `articles` is a deliberate presentation/resource mapping, not a public `/articles` route.
 - List articles with draft/published state, title, category, updated date.
 - Editor fields: title, slug, excerpt, body, cover image, alt text, SEO metadata, publication state.
 - Support preview before publication.
