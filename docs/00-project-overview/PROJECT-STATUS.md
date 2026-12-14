@@ -185,3 +185,12 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 ## Latest exact-head CI evidence — 2026-12-14
 
 PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
+
+
+## Mandatory future-phase readiness principle — 2026-12-14
+
+- Added `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md` (commit `bc9d955105d245f88ef69938469ac504d57e024a`).
+- This makes explicit that Phase 1 must be useful independently while preserving a safe additive evolution path for later approved phases already documented in project roadmap/reports. Avoid future core rewrites, destructive data migrations, duplicated business rules and unstable interfaces.
+- It does **not** authorize speculative modules/tables/screens, microservices, queues, integrations or future workflows. It requires modular-monolith boundaries, stable/versioned contracts, data/history preservation, migration compatibility, centralized authorization, provider adapters when needed, and an evolution checklist for every material Phase 1 design.
+- Database Design principles now explicitly require future-phase-safe schema evolution (commit `f8781fa0be98032e1fead8346fd52b29e33906b0`).
+- This is a design standard, not evidence that the current application already conforms. Backend implementation remains blocked by contract, hosting, security/privacy, G4 and CI evidence gates.
