@@ -16,3 +16,6 @@
 
 
 | 2026-12-14 | Project status reconciliation | Align Project Status with PRD audit and PR #43 conflicts | PR #48 | `docs/00-project-overview/PROJECT-STATUS.md`; commit `a0ec1bbe6fc7a7e055c6df7f6a0aae8d2c56e2f6` | Added current functional delivery state, Phase 1 exclusions, provisional service catalogue warning, six open PR #43 contract conflicts and quality/design gates. | Documentation-only update. PR #43/#48 remain Draft/open/unmerged; no tests or QA PASS claimed. |
+
+
+| 2026-12-14 | Contract reconciliation | PRD-based disposition of cross-document conflicts | PR #43 / PR #48 | PR #43 reconciliation doc; Admin UX update commit f66825e89246f6a1f55b0ae781eef21d1ffcb180 | Applied canonical PRD values for six request statuses and required service selection; documented /blog public vs /admin/articles admin and API articles resource mapping; clarified preferred contact as time rather than channel. Preserved genuinely owner/client- and host-dependent decisions as open. | Documentation only; no application source, DB migrations or API implementation changed. Contract freeze BLOCKED. Exact-head CI/QA NOT VERIFIED. |
