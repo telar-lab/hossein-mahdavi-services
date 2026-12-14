@@ -1,0 +1,143 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("homepage presents building-services needs with original illustrative image assets", async () => {
+  const home = await read("../src/app/page.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(home, /dg-cover/);
+  assert.match(home, /dg-need-grid/);
+  assert.match(home, /کولر گازی و سرمایش/);
+  assert.match(home, /پکیج و گرمایش/);
+  assert.match(home, /لوله‌کشی و تأسیسات/);
+  assert.match(home, /dg-home-systems\.svg/);
+  assert.match(home, /dg-cooling-home\.svg/);
+  assert.match(home, /dg-heating-home\.svg/);
+  assert.match(home, /dg-plumbing-building\.svg/);
+  assert.match(home, /dg-symptom-section/);
+  assert.match(home, /کاهش سرمایش یا گرمایش/);
+  assert.match(home, /صدای متفاوت دستگاه/);
+  assert.match(home, /از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد/);\n  assert.match(home, /ارتباط مستقیم <span>\\/ 07<\\/span>/);
+  assert.match(home, /<ScrollReveal>/);
+  assert.match(css, /\.dg-art-image img/);
+  assert.match(css, /\.dg-feature-visual img/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(home, /services\.map/);
+});
+
+test("services overview uses the current editorial feature structure and honest service scope", async () => {
+  const services = await read("../src/app/services/page.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(services, /dg-services-intro/);
+  assert.match(services, /dg-services-feature/);
+  assert.match(services, /dg-services-index/);
+  assert.match(services, /نصب و راه‌اندازی کولر گازی/);
+  assert.match(services, /پکیج و تجهیزات گرمایشی/);
+  assert.match(services, /لوله‌کشی و تأسیسات ساختمانی/);
+  assert.match(services, /تماس برای هماهنگی/);
+  assert.match(services, /علت خرابی تنها پس از بررسی قابل تشخیص است/);
+  assert.match(services, /robots: \{ index: false, follow: true \}/);
+  assert.match(css, /\.dg-services-feature/);
+  assert.match(css, /\.dg-services-process/);
+  assert.match(css, /\.dg-services-disclaimer/);
+});
+
+test("homepage and social metadata do not reuse the inconsistent promotional banner", async () => {
+  const home = await read("../src/app/page.tsx");
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(home, /dg-home-systems\.svg/);
+  assert.match(layout, /dama-gostar-emblem\.jpeg/);
+  assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
+  assert.doesNotMatch(layout, /dama-gostar-banner\.jpeg/);
+});
+
+test("public routes use distinct Art Direction v2 editorial compositions", async () => {
+  const services = await read("../src/app/services/page.tsx");
+  const about = await read("../src/app/about/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  const css = await read("../src/app/globals.css");
+
+  assert.match(services, /dg-services-intro/);
+  assert.match(services, /dg-services-feature/);
+  assert.match(about, /about-cover-v2/);
+  assert.match(about, /about-principles-v2/);
+  assert.match(contact, /contact-direct-v2/);
+  assert.match(contact, /contact-details-v2/);
+  assert.match(portfolio, /portfolio-empty-v2/);
+  assert.match(portfolio, /پروژه‌ای برای انتشار تأیید نشده/);
+  assert.match(blog, /journal-empty-v2/);
+  assert.match(blog, /مقاله‌ای برای انتشار عمومی تأیید نشده/);
+  assert.match(request, /request-status-v2/);
+  assert.match(request, /هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود/);
+
+  for (const selector of [
+    /\.dg-services-feature/,
+    /\.about-principles-v2/,
+    /\.contact-direct-v2/,
+    /\.portfolio-empty-v2/,
+    /\.journal-empty-v2/,
+    /\.request-status-v2/,
+    /@media\(max-width:640px\)/,
+  ]) assert.match(css, selector);
+});
+
+test("public information architecture avoids invented credentials and project proof", async () => {
+  const about = await read("../src/app/about/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  assert.match(about, /دما گستر در زمینه خدمات تأسیسات ساختمانی/);
+  assert.match(about, /دامنه هر خدمت با توجه به نوع دستگاه و جزئیات درخواست مشخص می‌شود/);
+  assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
+  assert.match(portfolio, /مستند و مجاز به انتشار/);
+  assert.match(blog, /عنوان، نویسنده یا تاریخ ساختگی/);
+});
+
+test("unapproved pages remain outside search indexing and sitemap stays allow-listed", async () => {
+  const services = await read("../src/app/services/page.tsx");
+  const about = await read("../src/app/about/page.tsx");
+  const portfolio = await read("../src/app/portfolio/page.tsx");
+  const blog = await read("../src/app/blog/page.tsx");
+  const request = await read("../src/app/request-service/page.tsx");
+  const sitemap = await read("../src/app/sitemap.ts");
+  assert.match(services, /robots: \{ index: false, follow: true \}/);
+  assert.match(about, /robots: \{ index: false, follow: true \}/);
+  assert.match(portfolio, /robots: \{ index: false, follow: true \}/);
+  assert.match(blog, /robots: \{ index: false, follow: true \}/);
+  assert.match(request, /robots: \{ index: false, follow: true \}/);
+  assert.match(sitemap, /const routes = \["\/", "\/contact"\]/);
+  assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/blog"|"\/request-service"/);
+});
+
+test("public routes use the single main landmark provided by the root layout", async () => {
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(layout, /<main id="main-content">/);
+  for (const path of [
+    "../src/app/services/page.tsx",
+    "../src/app/about/page.tsx",
+    "../src/app/contact/page.tsx",
+    "../src/app/portfolio/page.tsx",
+    "../src/app/blog/page.tsx",
+    "../src/app/request-service/page.tsx",
+  ]) {
+    const page = await read(path);
+    assert.doesNotMatch(page, /<main(?:\s|>)/);
+  }
+});
+
+
+test("mobile navigation stays hidden until explicitly opened and exposes a working close control", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(header, /const \[menuOpen, setMenuOpen\] = useState\(false\)/);
+  assert.match(header, /aria-expanded=\{menuOpen\}/);
+  assert.match(header, /hidden=\{!menuOpen\}/);
+  assert.match(header, /onClick=\{\(\) => setMenuOpen\(\(open\) => !open\)\}/);
+  assert.match(header, /className="mobile-menu-close"/);
+  assert.match(header, /setMenuOpen\(false\)/);
+  assert.match(css, /\.mobile-menu-panel\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
+});

@@ -1,8 +1,8 @@
 # Dama Gostar — Initial Client Content Baseline
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.3.2  
-**Source:** Initial business information supplied by Amirhossein Mahdavi and relayed by the project owner on 2026-12-08  
+**Version:** 1.3.3  
+**Source:** Original business introduction supplied by Hossein Mahdavi in the initial project conversation; subsequent brand/contact approvals recorded by the project owner  
 **Status:** Operating interval, working-day rule, public use/adaptation of supplied brand images, and business phone number supplied by project owner by 2026-12-11; remaining publication claims stay subject to their own verification  
 **Applies to:** Public brand identity, About, Contact, General Settings, SEO defaults
 
@@ -10,7 +10,7 @@
 
 | Field | Supplied value | Status |
 |---|---|---|
-| Persian brand/display name | دما گستر | Received; exact spacing/spelling confirmation pending |
+| Persian brand/display name | دما گستر | Confirmed by project owner on 2026-12-14; canonical public spelling and spacing |
 | English/transliterated name | Not supplied | Do not invent |
 | Tagline | مهندسی دمای مطلوب، آسایش پایدار. | Received; final punctuation/style approval pending |
 | Logo | Supplied symbol/brand image in PR #32 | Present in repository PR branch; visually inspected; public use approved by project owner on 2026-12-11; source files remain preserved as canonical originals; adaptations and derivatives are approved |
@@ -18,9 +18,27 @@
 | Public business phone | 09054945338 | Supplied directly by project owner on 2026-12-11; use as the primary contact number in Contact/General Settings; do not assume WhatsApp is enabled without confirmation |
 | Brand colors | Not supplied separately | Derive only after inspecting approved logo; do not infer final palette yet |
 
-The public-facing brand name is changing from the provisional project naming to «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
+The public-facing brand name is «دما گستر». Keep the internal Project ID HM-SERVICE-001 and repository name unchanged unless the owner explicitly requests a repository rename. Do not imply that «دما گستر» is a registered legal entity; it is currently the supplied trading/display name.
 
-## 2. Edited About copy (meaning-preserving draft)
+## 2. Original client introduction and edited About copy
+
+### Original text supplied for the business
+
+> کرماکستر با تکیه بر دانش فنی، تجربه عملی و رویکرد تخصصی در حوزه تأسیسات ساختمانی و سیستم‌های تهویه مطبوع، فعالیت خود را با هدف ارائه خدمات مهندسی، اجرایی و تخصصی در زمینه سیستم‌های سرمایشی و گرمایشی توسعه داده است.
+>
+> حوزه فعالیت ما شامل اجرای سیستم‌های تأسیسات مکانیکی، نصب و راه‌اندازی تجهیزات سرمایشی و گرمایشی، سرویس و نگهداری، عیب‌یابی و تعمیرات تخصصی انواع سیستم‌های تهویه مطبوع، کولرهای گازی، پکیج‌های گرمایشی و تجهیزات مرتبط است.
+>
+> در کرماکستر، کیفیت اجرا، دقت فنی، انتخاب راهکار مناسب و جلب رضایت مشتری، اصول اساسی فعالیت ما هستند.
+>
+> نگاه ما فراتر از ارائه خدمات فنی است؛ ما به دنبال خلق آسایش، افزایش بهره‌وری انرژی و ارائه راهکارهای اصولی و ماندگار در صنعت تأسیسات هستیم.
+>
+> کرماکستر! مهندسی دمای مطلوب، آسایش پایدار.
+
+**Brand correction:** «کرماکستر» was the name appearing in the original draft. The current public-facing name supplied and selected for the website is «دما گستر». Do not publish the former name or mix the two brands.
+
+**Owner clarification (2026-12-14):** Hossein is approximately 20 years old and has around 2–3 years of practical work experience. His work is building-services focused, not industrial. Public positioning must be honest and proportionate: a young, hands-on building-services service provider, not a large industrial contractor, factory operator, engineering group or long-established company. Do not publish his age unless separately approved; experience duration may be described only after owner/client approval and should be phrased precisely.
+
+### Edited About copy (meaning-preserving draft)
 
 ### درباره دما گستر
 
@@ -92,7 +110,7 @@ The two approved source files are present in PR #32. Use them or documented deri
 
 ## 7. Publication approval checklist
 
-- [ ] Exact Persian spelling and spacing of «دما گستر» confirmed.
+- [x] Exact Persian spelling and spacing of «دما گستر» confirmed by project owner on 2026-12-14.
 - [ ] Tagline and final punctuation approved.
 - [ ] Edited About copy approved.
 - [ ] All service areas confirmed for actual coverage and public display; until then, omit the received list from public pages.
@@ -117,3 +135,20 @@ The two approved source files are present in PR #32. Use them or documented deri
 ## 9. Contact value supplied on 2026-12-11
 
 Primary business contact phone supplied by the project owner: **09054945338**. Use this number as the primary phone value in the Contact page and General Settings. Do not automatically create a WhatsApp deep link or claim WhatsApp availability until that channel is independently confirmed. Do not invent email, address, social links, or additional contact channels.
+
+
+## 10. Owner clarification — truthful business positioning (2026-12-14)
+
+The business is focused on building services and residential/building systems, not industrial systems or industrial-scale contracting. The practical service scope described by the owner includes installation, servicing and repair of air conditioners, heating packages/boilers and heating/cooling systems, plumbing and building installations. The final public service catalogue still requires explicit confirmation from the client. Hossein is approximately 20 years old with around 2–3 years of practical experience; do not inflate this into long-standing company history or extensive project credentials. Do not publish personal age without separate approval. Use an honest, capable, hands-on small-service-business positioning.
+
+
+## 11. Visual inspection correction — approved banner wording mismatch (2026-12-14)
+
+The two approved assets were visually inspected again after the owner clarified the real business positioning.
+
+- public/brand/dama-gostar-emblem.jpeg is a standalone symbol without a visible wordmark and can be used as the brand symbol.
+- public/brand/dama-gostar-banner.jpeg visibly appears to contain the Persian wordmark «گرماگستر» (not «دما گستر») and the descriptor «شرکت فنی و مهندسی», plus labels for design, consulting, execution, commissioning and maintenance.
+
+This conflicts with the current public-facing name «دما گستر» and the owner's clarification that the business is a young, hands-on residential/building-services provider, not an industrial-scale engineering company.
+
+The owner's previous permission for public use of the asset remains recorded, but do not publish the banner unchanged until its wording and claims are reconciled. Preserve the canonical original; a corrected derivative must be a separate file and must use the approved name and truthful building-services copy. This does not affect use of the standalone emblem.

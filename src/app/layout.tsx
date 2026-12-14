@@ -21,7 +21,7 @@ const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
   metadataBase,
-  title: { default: site.name + " | خدمات تأسیسات ساختمان", template: "%s | " + site.name },
+  title: { default: site.name + " | خدمات تأسیسات ساختمانی، کولر گازی و پکیج", template: "%s | " + site.name },
   description: site.description,
   applicationName: site.name,
   alternates: metadataBase ? { canonical: "/" } : undefined,
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: [{ url: "/brand/dama-gostar-banner.jpeg", alt: site.name }],
+    images: [{ url: "/brand/dama-gostar-emblem.jpeg", alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: ["/brand/dama-gostar-banner.jpeg"],
+    images: ["/brand/dama-gostar-emblem.jpeg"],
   },
   robots: { index: indexingEnabled, follow: indexingEnabled },
 };
