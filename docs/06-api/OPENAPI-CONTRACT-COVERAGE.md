@@ -178,3 +178,10 @@ The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](
 - CON-06: admin notes are disabled pending explicit approval; no request/response field or admin control is authorized.
 
 This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
+
+
+## 12. Source baseline alignment checkpoint — 2026-12-14
+
+
+
+The API Contract and Database Design documents now reflect the PRD-based resolutions for service requiredness, status vocabulary, preferred-contact meaning, and public/admin/API article mapping. The endpoint inventory in this file remains planning coverage only; no machine-readable OpenAPI contract or endpoint tests have been created. Remaining schema blockers are documented above.
