@@ -190,3 +190,10 @@ See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILI
 - CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
 
 Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence or private-upload implementation is authorized. Exact-head quality evidence remains NOT VERIFIED.
+
+
+## 13. Source-document alignment checkpoint — 2026-12-14
+
+
+
+Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and admin notes are excluded pending approval. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, admin-note policy, host evidence and exact-head validation remain open.
