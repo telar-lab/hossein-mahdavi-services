@@ -148,3 +148,12 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps each Phase 1 bounded area to later capabilities already named in Database Design and sets concrete safeguards. Important distinctions: request/customer/work order/appointment/invoice remain separate concepts; media file and attachment relation have separate lifecycles; request history is not a generic event bus; public settings/content remain separate from operational truth.
 - This is a design review baseline. Actual source conformance audit remains outstanding; no future feature, schema or application code was implemented.
 - Next: use both future-phase readiness documents as mandatory review criteria during Phase 1 contract closure and later implementation PRs.
+
+
+## 15. Database query/index plan — 2026-12-14
+
+- **PR #54** — https://github.com/telar-lab/hossein-mahdavi-services/pull/54 — Draft/open/unmerged; branch `docs/54-phase1-database-query-index-plan`, based on PR #43 contract branch at `acf63ae91afed299b08b7caea6aed92278a2b8c9`.
+- Added `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md`: Phase 1 request list/search/filter/detail/history/attachment query patterns, content publication queries, candidate single/composite indexes, FK/unique-index overlap, deterministic pagination, and EXPLAIN/ANALYZE evidence requirements.
+- Search semantics are deliberately not invented: exact/prefix vs substring matching for Persian names/phones remains an API/UX decision; arbitrary substring search is not claimed to be B-tree efficient.
+- All indexes are candidates only. No MySQL host/DB was provisioned, no migrations or app queries changed, and no EXPLAIN/ANALYZE or performance test ran.
+- Issue #42 remains OPEN; host plan/version, owner decisions, retention/privacy, upload and Sanctum topology, OpenAPI and exact-head validation gates remain.
