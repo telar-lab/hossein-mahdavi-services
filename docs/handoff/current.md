@@ -128,3 +128,10 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Remaining owner/client/host gates: status transition graph/reopen behavior/Persian labels; preferred-time representation; request/attachment retention and deletion; general admin-note approval; total request-body limit and host feasibility; Sanctum origin topology; public tracking-reference disclosure. No OpenAPI freeze or implementation authorization.
 
 Decision collection: `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md` is an unsent draft and is not an approval record.
+
+
+## Hosting procurement status correction — 2026-12-14
+
+- Owner context (2026-12-11): hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact plan was to be supplied later.
+- There is no verified purchased plan or host capability evidence. Node/Next.js process support, PHP 8.4, MySQL 8, SSH/Composer, cron/queue/worker, private storage, upload/request limits, SSL/DNS and backup/restore remain UNVERIFIED.
+- Do not infer technical compatibility from the cPanel/provider preference. Keep upload transport/body limit, Sanctum topology and deployment design blocked until the actual plan is selected and inspected. No credentials are requested or stored.
