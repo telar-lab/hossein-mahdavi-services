@@ -50,3 +50,16 @@
 - `docs/00-project-overview/PROJECT-STATUS.md` now reflects the PRD conformance audit and six open contract conflicts in PR #43. Commit: `a0ec1bbe6fc7a7e055c6df7f6a0aae8d2c56e2f6`.
 - The current product state remains PARTIAL. The request intake and admin/CMS operational product are not implemented. Service task examples remain provisional until client approval.
 - PR #43 and #48 remain Draft/open/unmerged. Exact-head tests and browser QA remain NOT VERIFIED. G4 remains BLOCKED. No application source or infrastructure changed.
+
+
+## Contract reconciliation checkpoint — 2026-12-14
+
+
+
+- The six PR #43 cross-document conflicts were reviewed against PRD v1.0.0. Canonical decisions: six status values (new, reviewing, contact_needed, in_progress, completed, cancelled); service required on every submitted request; public /blog routes map to admin /admin/articles and API resource articles; preferred contact is optional time, not channel.
+
+- Updated Admin Panel UX to remove the generic-request fallback and replace its five-state proposal with the canonical six PRD states. Transition edges, terminal/reopen behavior and Persian labels remain open.
+
+- Remaining contract blockers: preferred-time representation, upload limits/total body limit/transport feasibility/retention, admin-note approval and semantics, host/runtime/storage evidence, and OpenAPI schema/test validation.
+
+- No application source, backend, migrations, auth, request persistence, private uploads, deployment, merge or Production action. Contract freeze BLOCKED; PR #43/#48 remain Draft/open/unmerged; exact-head CI and browser/accessibility QA NOT VERIFIED.
