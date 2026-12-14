@@ -135,3 +135,11 @@ Decision collection: `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-
 - Owner context (2026-12-11): hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact plan was to be supplied later.
 - There is no verified purchased plan or host capability evidence. Node/Next.js process support, PHP 8.4, MySQL 8, SSH/Composer, cron/queue/worker, private storage, upload/request limits, SSL/DNS and backup/restore remain UNVERIFIED.
 - Do not infer technical compatibility from the cPanel/provider preference. Keep upload transport/body limit, Sanctum topology and deployment design blocked until the actual plan is selected and inspected. No credentials are requested or stored.
+
+
+## Exact-head quality evidence after hosting-status correction — 2026-12-14
+
+- PR #43 branch head at this check: `c079ec0f12e9f4953a0e9c5024daa287228fefb7`.
+- Documentation Quality #460 / run `49282696578` completed with failure. Job `151629335697` returned `steps=null` and `logs_url=null`; no documentation validator execution is evidenced. Mark NOT VERIFIED / BLOCKED, not PASS and not proof of a documentation defect.
+- Vercel combined status reports build-rate-limit failure. PR #43 is documentation-only; no app deployment is required to validate these contract docs.
+- No blind rerun, workflow weakening, paid runner/plan change, backend or infrastructure operation was performed.
