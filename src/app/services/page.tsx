@@ -1,51 +1,123 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
-  title: "خدمات تأسیسات ساختمانی، سرمایش و گرمایش",
-  description: "آشنایی با خدمات دما گستر در زمینه نصب، سرویس و تعمیر کولر گازی، پکیج و تجهیزات سرمایشی و گرمایشی و تأسیسات ساختمانی.",
+  title: "خدمات سرمایش، گرمایش و تأسیسات ساختمانی | دما گستر",
+  description: "آشنایی با حوزه‌های خدمات دما گستر در زمینه کولر گازی، تجهیزات گرمایشی، لوله‌کشی و تأسیسات ساختمان.",
   alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined,
   robots: { index: false, follow: true },
 };
 
 const services = [
-  { id: "cooling", number: "01", label: "سرمایش ساختمان", title: "نصب، سرویس و تعمیر کولر گازی", description: "برای رسیدگی به کولر گازی و سیستم‌های سرمایشی، شرایط فضا، وضعیت نصب و نشانه‌های عملکرد دستگاه باید در نظر گرفته شود.", items: ["نصب و راه‌اندازی تجهیزات سرمایشی", "سرویس و نگهداری کولر گازی", "عیب‌یابی و تعمیرات مرتبط"], tone: "cool" },
-  { id: "heating", number: "02", label: "گرمایش ساختمان", title: "نصب و رسیدگی به پکیج و تجهیزات گرمایشی", description: "تجهیزات گرمایشی متناسب با نوع ساختمان و شرایط استفاده انتخاب و نگهداری می‌شوند. نوع دستگاه و وضعیت فعلی آن، نقطه شروع بررسی است.", items: ["نصب و راه‌اندازی پکیج گرمایشی", "سرویس و نگهداری تجهیزات", "بررسی ایرادها و تعمیرات مرتبط"], tone: "warm" },
-  { id: "building-installations", number: "03", label: "تأسیسات ساختمان", title: "لوله‌کشی و تأسیسات ساختمانی", description: "موضوعات مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان با توجه به نوع بنا و نیاز مطرح‌شده بررسی می‌شوند.", items: ["لوله‌کشی ساختمان", "تأسیسات مکانیکی مرتبط با ساختمان", "بررسی نیاز و هماهنگی درباره دامنه کار"], tone: "systems" },
-  { id: "maintenance-repair", number: "04", label: "سرویس و تعمیرات", title: "سرویس، عیب‌یابی و تعمیر تجهیزات", description: "شرح نشانه‌های مشکل، نوع دستگاه و شرایط استفاده کمک می‌کند موضوع اولیه روشن شود و درباره امکان ارائه خدمت هماهنگی انجام گیرد.", items: ["سرویس و نگهداری دوره‌ای", "عیب‌یابی تجهیزات سرمایشی و گرمایشی", "تعمیرات مرتبط با دستگاه‌های مورد پشتیبانی"], tone: "service" },
+  {
+    id: "cooling",
+    number: "01",
+    label: "سرمایش ساختمان",
+    title: "کولر گازی و سیستم‌های سرمایشی",
+    description: "برای نصب، سرویس یا تعمیر کولر گازی، نوع دستگاه، شرایط محل نصب و نشانه‌های عملکرد آن باید در کنار هم بررسی شوند.",
+    items: ["نصب و راه‌اندازی کولر گازی", "سرویس و نگهداری", "بررسی ایرادها و تعمیرات مرتبط"],
+    image: "/images/dg-cooling-home.svg",
+    alt: "تصویر مفهومی از تجهیزات سرمایش یک فضای مسکونی",
+    tone: "cool",
+  },
+  {
+    id: "heating",
+    number: "02",
+    label: "گرمایش ساختمان",
+    title: "پکیج و تجهیزات گرمایشی",
+    description: "نوع سیستم گرمایشی، وضعیت دستگاه و شرایط استفاده، اطلاعات اولیه برای بررسی درخواست و هماهنگی درباره ادامه کار هستند.",
+    items: ["نصب و راه‌اندازی پکیج", "سرویس و نگهداری تجهیزات گرمایشی", "بررسی ایرادها و تعمیرات مرتبط"],
+    image: "/images/dg-heating-home.svg",
+    alt: "تصویر مفهومی از سیستم گرمایش یک ساختمان مسکونی",
+    tone: "warm",
+  },
+  {
+    id: "building-installations",
+    number: "03",
+    label: "تأسیسات ساختمان",
+    title: "لوله‌کشی و تأسیسات ساختمانی",
+    description: "درخواست‌های مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان با توجه به نوع بنا، محل اجرا و دامنه موردنیاز بررسی می‌شوند.",
+    items: ["لوله‌کشی ساختمان", "تأسیسات مرتبط با ساختمان", "بررسی اولیه دامنه کار"],
+    image: "/images/dg-plumbing-building.svg",
+    alt: "تصویر مفهومی از مسیر لوله‌کشی و تأسیسات داخلی ساختمان",
+    tone: "systems",
+  },
+  {
+    id: "maintenance-repair",
+    number: "04",
+    label: "سرویس و تعمیر",
+    title: "رسیدگی به عملکرد تجهیزات",
+    description: "اگر دستگاه درست کار نمی‌کند، شرح نشانه‌ها و مشخصات آن کمک می‌کند موضوع اولیه روشن شود؛ علت خرابی تنها پس از بررسی قابل تشخیص است.",
+    items: ["سرویس دوره‌ای تجهیزات", "بررسی نشانه‌های اختلال عملکرد", "هماهنگی درباره تعمیرات مرتبط"],
+    image: "/images/dg-home-systems.svg",
+    alt: "نمای مفهومی از ارتباط تجهیزات سرمایش و گرمایش در ساختمان",
+    tone: "service",
+  },
+];
+
+const preparation = [
+  "نوع دستگاه یا سیستم و در صورت امکان مدل آن",
+  "شرح کوتاه نشانه یا کاری که مدنظر دارید",
+  "شهر و محدوده ساختمان",
 ];
 
 export default function ServicesPage() {
   return (
     <div className="container page-wrap dg-services-page">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات" }]} />
+
       <header className="dg-services-intro">
         <p className="eyebrow">دما گستر / خدمات ساختمانی</p>
-        <h1>خدمات سرمایش، گرمایش و تأسیسات ساختمان</h1>
-        <p>دما گستر در زمینه نصب، سرویس و تعمیر تجهیزات سرمایشی و گرمایشی و خدمات مرتبط با تأسیسات ساختمانی فعالیت می‌کند. برای بررسی هر درخواست، نوع دستگاه و شرایط ساختمان اهمیت دارد.</p>
-        <a className="button button-primary" href={site.phoneHref}>برای هماهنگی تماس بگیرید</a>
+        <h1>برای آسایش ساختمان، از کجا شروع کنیم؟</h1>
+        <p>حوزه فعالیت دما گستر شامل خدمات مرتبط با سرمایش، گرمایش و تأسیسات ساختمانی است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
+        <div className="dg-services-intro-actions">
+          <a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>
+          <a className="dg-services-text-link" href="#service-paths">مشاهده حوزه‌های خدمات <span aria-hidden="true">↓</span></a>
+        </div>
       </header>
 
-      <div className="dg-services-list">
+      <nav className="dg-services-index" aria-label="دسترسی سریع به حوزه‌های خدمات">
+        <span>انتخاب موضوع</span>
         {services.map((service) => (
-          <section className={`dg-service-row dg-service-${service.tone}`} id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
-            <div className="dg-service-row-meta"><span>{service.number}</span><small>{service.label}</small></div>
-            <div className="dg-service-row-main">
+          <a href={`#${service.id}`} key={service.id}>{service.number} / {service.label}</a>
+        ))}
+      </nav>
+
+      <div className="dg-services-editorial-list" id="service-paths">
+        {services.map((service) => (
+          <section className={`dg-services-feature dg-services-feature-${service.tone}`} id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
+            <div className="dg-services-feature-visual">
+              <Image src={service.image} alt={service.alt} fill sizes="(max-width: 760px) 90vw, 42vw" />
+              <span>{service.number} / BUILDING SERVICES</span>
+            </div>
+            <div className="dg-services-feature-copy">
+              <p className="eyebrow">{service.label}</p>
               <h2 id={`${service.id}-title`}>{service.title}</h2>
               <p>{service.description}</p>
               <ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <a className="dg-service-contact" href={site.phoneHref}>برای این موضوع تماس بگیرید <span aria-hidden="true">←</span></a>
             </div>
-            <a className="dg-service-contact" href={site.phoneHref}>تماس برای هماهنگی <span aria-hidden="true">←</span></a>
           </section>
         ))}
       </div>
 
-      <section className="dg-services-note">
-        <div><p className="eyebrow">شروع گفت‌وگو</p><h2>برای شناخت بهتر نیازتان، چند جزئیات ساده کافی است.</h2></div>
-        <p>نوع دستگاه یا سیستم، شهر و محدوده ساختمان و شرح کوتاه مسئله را آماده کنید. درباره امکان ارائه خدمت و گام بعدی از طریق تماس هماهنگ می‌کنیم.</p>
+      <section className="dg-services-process" aria-labelledby="services-process-title">
+        <div>
+          <p className="eyebrow">پیش از تماس</p>
+          <h2 id="services-process-title">چه اطلاعاتی گفت‌وگو را دقیق‌تر می‌کند؟</h2>
+          <p>لازم نیست از قبل علت مشکل را بدانید. همین اطلاعات اولیه برای شروع گفت‌وگو کافی است.</p>
+        </div>
+        <ol>{preparation.map((item) => <li key={item}>{item}</li>)}</ol>
+      </section>
+
+      <section className="dg-services-disclaimer">
+        <p className="eyebrow">شفافیت در ارائه خدمت</p>
+        <h2>هر درخواست، پیش از هماهنگی بررسی می‌شود.</h2>
+        <p>این صفحه حوزه‌های کلی فعالیت را معرفی می‌کند، نه تأیید قطعی انجام هر نوع کار در هر محل. پس از شنیدن جزئیات، درباره تناسب درخواست با خدمات دما گستر و گام بعدی هماهنگ می‌کنیم. تشخیص علت خرابی نیز صرفاً از روی یک نشانه یا تماس تلفنی ممکن نیست.</p>
+        <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
       </section>
     </div>
   );
