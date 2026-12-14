@@ -180,3 +180,8 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 - Added test-design suites for service draft/activation/publication separation and historical relations; portfolio owner approval, featured image, gallery and redirects; article sanitization, single optional category and publication lifecycle; settings public-field allowlist/address privacy; shared media ownership/retention; redirect atomicity and loop prevention.
 - The extension exposes rather than hides UX/data conflicts: general admin notes remain excluded pending owner decision; current DB supports one optional article category; category/media/redirect standalone admin screens are not in Phase 1 UX.
 - These are written acceptance scenarios, not executable tests. No test suite or OpenAPI validation was executed. Contract freeze remains blocked by owner/host/security/design gates.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
