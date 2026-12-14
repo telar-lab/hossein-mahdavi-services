@@ -110,3 +110,12 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Still open: status transition graph/reopen rules, Persian labels, preferred-time representation, upload limits/total body limit/retention, admin-note inclusion and semantics, host/runtime/storage evidence, and OpenAPI contract validation.
 - No application source, migrations, API implementation, auth, request persistence, private uploads, deployment, merge or Production action was performed.
 - Contract freeze remains BLOCKED. PR #43 remains Draft/open/unmerged. Exact-head CI and application QA remain NOT VERIFIED.
+
+
+## Database/API source alignment — 2026-12-14
+
+
+
+- Updated Database Design and API Contract on the PR #43 branch to reflect the PRD decisions: service_id required, no generic requests, canonical six statuses, optional preferred-contact time (representation still open), explicit /blog ↔ /admin/articles ↔ API articles mapping, and admin notes excluded pending approval.
+
+- These remain documentation contracts, not migrations or a frozen OpenAPI specification. No endpoint or application code was implemented and no tests were run.
