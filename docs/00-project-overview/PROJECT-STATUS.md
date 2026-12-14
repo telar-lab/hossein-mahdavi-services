@@ -453,3 +453,10 @@ The Services overview lists specific task examples while the final service catal
 Open Draft PR #43 identifies six unresolved contract conflicts: request-status vocabulary, service requiredness, `/blog` vs `/articles`, preferred-contact channel/time semantics, upload policy/transport and admin-note semantics. Its endpoint matrix is planning/coverage, not a frozen OpenAPI specification. Resolve these in the canonical contract documents before backend implementation. PR #43 and PR #48 remain Draft/open/unmerged.
 
 No application source changed in this audit. Exact-head tests and rendered browser QA remain NOT VERIFIED; no PASS is claimed. G4 design handoff remains a separate BLOCKED gate. See the PRD audit, Event Log and Current Handoff for detailed traceability and next steps.
+
+
+## Contract reconciliation update — 2026-12-14
+
+
+
+The six conflicts identified by PR #43 have been reconciled against the canonical PRD where existing product requirements already determine the answer. Status vocabulary is the PRD six-state set; service is required (no generic request); public /blog routes map to admin /admin/articles and API articles; preferred contact is optional time, not channel. The Admin UX spec now reflects the first three corrections. Remaining gates: status transition graph/reopen rules and Persian labels, preferred-time representation, provisional upload limits/transport/retention and total body limit, admin-note inclusion/semantics, host capability evidence, and frozen OpenAPI validation. Contract freeze remains BLOCKED; backend and migrations are not authorized. PR #43 and #48 remain Draft/open/unmerged; exact-head quality checks remain NOT VERIFIED.
