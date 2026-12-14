@@ -58,8 +58,8 @@ No source code, tests, runtime configuration, deployment, DNS, production settin
 
 ### PR #43 contract evidence boundary
 
-- Latest head after route correction: `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52`.
-- Exact-head Documentation Quality run #430 / `49276986895` failed before steps/logs. No validator execution is evidenced.
+- Latest head after route correction and event-log update: `6b83bd8941c9556fce1c57e9dc7a5cc8e004c200`.
+- Exact-head Documentation Quality run #432 / `49277905573` failed before steps/logs. No validator execution is evidenced.
 - The PR branch contains the reconciled decision register, contract conflict record, Database Design, API Contract and coverage plan. These changes are not on main until reviewed and merged.
 - Contract freeze remains BLOCKED. Backend, migrations, auth, request persistence and private uploads remain NOT AUTHORIZED until required owner/client, host and security decisions and the OpenAPI contract are complete.
 
