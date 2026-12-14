@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Version:** 2.8.0  
+**Status:** ADR-0001 architecture approved; partial unlinked source exists on main; Next.js foundation is Draft PR #45 (dirty base); Art Direction v2 code is Draft PR #48 (G4 blocked); contract work is Draft PR #43; exact-head CI NOT VERIFIED  
+**Last reviewed:** 2026-12-14  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -55,7 +55,7 @@ Original source texts 1–9 were supplied in the project conversation. Reconcile
 
 Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+ADR-0001 approves the Phase 1 architecture: Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST `/api/v1`; Laravel Sanctum. Target hosting direction is AzarOnline cPanel. The purchased plan and deployment topology remain operational verification gates; they do not reopen architecture selection.
 
 Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
@@ -112,16 +112,21 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+Current main (`33907cfbfaf1c43c4113af0ccab1c00b4fbdd73a`) has only a partial source footprint: `src/app/about/page.tsx` and `tests/editorial-activity-layout.test.mjs`; it has no package manifest/lockfile, Web Quality workflow or Browser Quality workflow. The only workflow on main is Documentation Quality. The editorial test references several page/CSS files absent from main; the About page imports components/libs absent from main. This is a source-read finding, not a claimed test execution.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+The full Next.js application foundation, package.json/package-lock, Web/Browser workflows and tests are on Draft PR #45 (head `863a42e79ab88b879759bb9e8ba09314cf3de989`), not on main. PR #45 is dirty/non-mergeable because current main contains two unlinked commits absent from the PR base. Older green evidence at SHA `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e` is historical and does not verify the current PR head.
+
+PR #48 (head `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`) is stacked on PR #45 and contains material Art Direction v2 UI changes. The visual direction is proposed, not accepted; G4 design handoff remains BLOCKED. PR #43 (head `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52`) contains documentation-only contract reconciliation; these changes are not on main.
+
+Main Documentation Quality run #321 (`49145883929`) failed before executable steps/logs; the main Vercel status is a build-rate-limit failure. PR #43 Docs #430 and PR #48 Web #382 / Docs #429 / Browser #296 also failed before steps/logs. No current exact-head test/build/browser PASS is established. `main.protected=false`; manual PR controls are not platform enforcement. No backend, migrations, admin auth, request persistence, Staging or authorized Production release is established.
 
 ## 12. Immediate next actions
 
-1. Complete PR #37 review and verify CI on its final exact head SHA.
-2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
-3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
-4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
+1. Resolve the two unlinked main commits through the approved Issue → branch → PR process; establish origin/approval and inspect the resulting source/test consistency.
+2. Reconcile PR #45's dirty base against current main without blind rebase or merge; rerun exact-head Web/Docs/Browser checks when Actions exposes real execution evidence.
+3. Keep PR #48 Draft and do not add material UI code until G4 design handoff is accepted.
+4. Complete PR #43 / Issue #42 contract decisions, correct route mapping, OpenAPI schemas and executable contract tests before backend/migrations/auth.
+5. Verify the purchased hosting plan, domain and operational capabilities; resolve the R3 Vercel production-target governance finding before any Production action.
 
 ## 13. Release and truthfulness rules
 
