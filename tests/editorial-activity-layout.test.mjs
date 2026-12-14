@@ -128,3 +128,16 @@ test("public routes use the single main landmark provided by the root layout", a
     assert.doesNotMatch(page, /<main(?:\s|>)/);
   }
 });
+
+
+test("mobile navigation stays hidden until explicitly opened and exposes a working close control", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  const css = await read("../src/app/globals.css");
+  assert.match(header, /const \[menuOpen, setMenuOpen\] = useState\(false\)/);
+  assert.match(header, /aria-expanded=\{menuOpen\}/);
+  assert.match(header, /hidden=\{!menuOpen\}/);
+  assert.match(header, /onClick=\{\(\) => setMenuOpen\(\(open\) => !open\)\}/);
+  assert.match(header, /className="mobile-menu-close"/);
+  assert.match(header, /setMenuOpen\(false\)/);
+  assert.match(css, /\.mobile-menu-panel\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
+});
