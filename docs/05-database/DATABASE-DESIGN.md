@@ -7,6 +7,8 @@
 
 Use a relational schema, normalized entities, foreign keys, explicit indexes, timestamps, publication states, audit history, safe deletion rules, and private/public media separation. Avoid speculative generic tables for future modules. Use migrations and keep development/staging/production data isolated.
 
+**Future-phase readiness is mandatory:** Phase 1 schema decisions must preserve additive paths for the later capabilities documented in the roadmap without implementing those capabilities prematurely. Preserve stable identifiers, historical relationships and lifecycle boundaries; avoid destructive cascades and database designs that bind unrelated domains together. Future entities must be introduced only after their owner, lifecycle, relationships, privacy/retention, invariants, query patterns and migration plan are documented. Review every schema change against `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md`.
+
 Preferred DB direction is MySQL 8-compatible, subject to target-host verification.
 
 ## 2. Core entities
