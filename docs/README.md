@@ -56,3 +56,6 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 
 
 - [Phase 1 API Field-Level Contract Register](06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md) — Draft field allowlists and privacy boundaries for Phase 1 API resources; reconciliation input for OpenAPI 3.1, not a frozen contract or implementation authorization.
+
+
+- [Phase 1 Media and Redirect Operation Coverage](06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md) — candidate shared-media upload, public/private lifecycle and atomic slug-redirect operation contract; proposal only, not implementation authorization.
