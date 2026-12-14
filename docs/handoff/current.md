@@ -101,3 +101,12 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 
 - After the FK matrix and handoff updates, latest branch SHA `a5859cb2f1f8d45a92191b6a81748c003ed32e1d` triggered Documentation Quality run #49140605220 / job #151164397013.
 - It again failed before steps with `runner_id=0`, empty runner name and `steps=[]`. No documentation validator command is evidenced as executed. This is not a content-test failure and not a PASS; CI remains NOT VERIFIED / BLOCKED.
+
+
+## Contract conflict reconciliation — 2026-12-14
+
+- Added docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md on the PR #43 branch.
+- Resolved semantic contradictions by applying PRD v1.0.0 as the product baseline: six canonical request statuses; service required for every submitted request; public /blog routes mapped to admin /admin/articles and API articles; preferred contact is optional time, not a channel.
+- Still open: status transition graph/reopen rules, Persian labels, preferred-time representation, upload limits/total body limit/retention, admin-note inclusion and semantics, host/runtime/storage evidence, and OpenAPI contract validation.
+- No application source, migrations, API implementation, auth, request persistence, private uploads, deployment, merge or Production action was performed.
+- Contract freeze remains BLOCKED. PR #43 remains Draft/open/unmerged. Exact-head CI and application QA remain NOT VERIFIED.
