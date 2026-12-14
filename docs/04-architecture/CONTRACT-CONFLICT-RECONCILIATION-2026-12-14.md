@@ -82,3 +82,11 @@ Following the dispositions above, the PR #43 branch source baselines were aligne
 
 
 These are documentation contract updates only. No migration, OpenAPI file, endpoint, application code or tests were implemented. Remaining owner/client and host-dependent decisions continue to block contract freeze.
+
+## Status-history note clarification — 2026-12-14
+
+The PRD permits an optional note on a status-history event. This is not the same as a general editable `admin_notes` field. The Database Design retains `request_status_histories.note` only as an optional event-scoped reason tied to the actor, old/new status and timestamp; it is append-only. General freeform admin notes remain excluded from Phase 1 pending explicit approval. The API Contract and Admin Panel UX specification now state this distinction.
+
+## Technical API defaults added — 2026-12-14
+
+The API Contract and OpenAPI coverage now propose an idempotency key (UUID per logical submission, SHA-256 hash stored uniquely with the request, same-payload replay, 409 on different-payload reuse, lifetime follows request retention), deterministic page/per_page pagination (default 10, max 100), stable error codes, named rate-limit buckets, and direct multipart as preferred initial upload transport with the shared provisional PRD/Security image limits. These are engineering proposals, not a frozen OpenAPI file. Host-dependent body limits and numeric rate thresholds remain open.
