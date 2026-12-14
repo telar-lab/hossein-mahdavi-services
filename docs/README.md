@@ -47,3 +47,5 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 - [Phase 1 API Contract Test Matrix](06-api/PHASE-1-CONTRACT-TEST-MATRIX.md) — test-design baseline; no automated tests have been created or executed by this document.
 
 - [Phase 1 Admin API Resource Decomposition](06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md) — proposed resource-level endpoint capabilities and open contract decisions; not frozen OpenAPI.
+
+- [Phase 1 Admin API Operation Inventory](06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md) — reconciled against Admin UX Roadmap and detailed screen specifications; candidate operations only.
