@@ -101,3 +101,8 @@ Owner context confirms hosting/server/domain had NOT been purchased as of 2026-1
 - Candidate routes/methods are not frozen. Detailed UX reconciliation is still needed for category/media/redirect standalone scope, content field allowlists, publication/archive lifecycle, rich-text sanitization, media handling, preview, cache revalidation and delete/restore policy.
 - Contract test matrix currently defines 54 scenarios; it remains a test-design document only, not executable tests.
 - Next: reconcile endpoint inventory to detailed UX specs; add operation IDs and map test IDs; then freeze stable OpenAPI schemas after owner/host decisions. No backend implementation until contract, host, design and security gates close.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API test matrix and Admin API decomposition documentation commits. Documentation Quality run #49311756027 completed with failure; job #151730898310 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head documentation validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflow/tests.
