@@ -164,3 +164,17 @@ The following conflicts must be resolved before a machine-readable schema can be
 - CON-01 through CON-06 are recorded as unresolved. No conflicting value is silently selected.
 - The API coverage table above remains a planning inventory, not a frozen contract.
 - The OpenAPI document must include only decisions that have an approved source and a stable implementation meaning. Pending alternatives must not be encoded as permissive unions merely to make validation pass.
+
+
+## 11. Superseding PRD-based conflict reconciliation — 2026-12-14
+
+The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](../04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md). This section supersedes the earlier statement in §10 that all six conflicts are wholly unresolved:
+
+- CON-01: canonical status values are the PRD set: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition edges, terminal/reopen rules and Persian labels remain open.
+- CON-02: service is required on request creation; generic requests are excluded. API schema and database relation must be non-null.
+- CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/articles; API resource naming articles is a deliberate mapping.
+- CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
+- CON-05: JPEG/PNG/WebP, 5 MB/image and max 3 images remain provisional. Direct multipart is preferred only if host/request limits support it; retention and total body limit remain open.
+- CON-06: admin notes are disabled pending explicit approval; no request/response field or admin control is authorized.
+
+This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
