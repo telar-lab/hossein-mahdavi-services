@@ -39,3 +39,5 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-14 | Contract technical-default proposal | Extend API/DB/OpenAPI coverage without freezing unresolved policy | PR #43 / Issue #42 | PR #43 branch | API Contract, Database Design, OpenAPI Coverage and Decision Register updates | Added proposed UUID Idempotency-Key/hash/replay contract; page/per_page pagination defaults; stable machine error catalogue; named rate-limit buckets; direct multipart preference with shared provisional image limits; clarified event-scoped status-history note vs general admin_notes. OpenAPI remains draft; owner/client and host gates remain open. |
+
+| 2026-12-14 | Client decision preparation | Draft unsent Phase 1 owner/client decision request pack | Issue #42 / PR #43 | `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md` | Contract reconciliation and remaining owner/host gates | Prepared a decision pack for status transitions, preferred contact time, upload policy, admin notes, retention, tracking reference and host evidence. Not sent; no approval implied. |
