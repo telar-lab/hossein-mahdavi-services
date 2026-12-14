@@ -176,3 +176,17 @@ Endpoint-level reconciliation against the PRD and Admin UX found material confli
 | CON-06 | Admin notes semantics | DB includes `admin_notes`; Admin UX mentions an internal note field only if separately approved | Decide inclusion, visibility, mutability, audit history and deletion semantics before exposing an endpoint. |
 
 The endpoint-level coverage and conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. These conflicts are deliberately not resolved by engineering inference. Issue #42 remains open.
+
+
+## 12. Superseding cross-document reconciliation — 2026-12-14
+
+See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md). This addendum supersedes the earlier blanket “all six unresolved” wording in §11 where the PRD already provides a canonical answer:
+
+- CON-01 status vocabulary is aligned to the PRD six-value set; transition graph, terminal/reopen behavior and Persian labels remain open.
+- CON-02 service is required for every submitted request; generic/no-service requests are excluded from the current baseline. DB/API must be non-null; approved active/published catalogue remains client-dependent.
+- CON-03 public routes remain /blog and /blog/[slug]; /admin/articles is the admin route; API articles is a resource mapping, not a public route conflict.
+- CON-04 preferred contact means optional preferred contact time, not channel; exact value representation remains owner-dependent.
+- CON-05 upload limits remain provisional; direct multipart is a preferred technical default only if host limits support it. Retention and total request limits remain open.
+- CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
+
+Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence or private-upload implementation is authorized. Exact-head quality evidence remains NOT VERIFIED.
