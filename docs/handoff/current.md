@@ -118,3 +118,11 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 - Portfolio content requires real owner-approved work; settings public address defaults private. No content invention.
 - New document is a design inventory only. No code, API, schema, migration or automated test was created/executed.
 - Next: update test matrix with operation-specific CMS/settings/media/slug lifecycle criteria; then finalize remaining owner/host decisions and OpenAPI schemas. Backend remains gated.
+
+
+## 12. CMS contract test coverage extension — 2026-12-14
+
+- Extended `PHASE-1-CONTRACT-TEST-MATRIX.md` (commit `89ee59df52fe634cb2fec81547fe0517578bc827`) with service lifecycle, portfolio approval/gallery, article sanitization/category/publication, business settings privacy, media ownership and redirect safety scenarios.
+- Current article model remains one optional category; multi-category needs explicit schema change. General admin notes conflict between Requests UX and DB/API; remain excluded pending owner decision. No standalone category/media/redirect admin screens are defined by current Phase 1 UX.
+- The matrix remains design-only. Automated tests created/executed: none. OpenAPI validation: none.
+- Next: consolidate owner/client decision list and host evidence requirements; then produce a decision pack that can be sent without ambiguity. Backend remains gated.
