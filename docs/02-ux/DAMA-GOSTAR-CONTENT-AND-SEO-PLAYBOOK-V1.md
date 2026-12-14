@@ -419,3 +419,14 @@ Four original, custom SVG illustrations were added under public/images/:
 - dg-plumbing-building.svg — conceptual building plumbing layout.
 
 These are purpose-made explanatory illustrations, not photographs, not completed Dama Gostar jobs, and not proof of staff, installation quality or project history. The Home page now uses them with Persian alt text. The standalone emblem remains the header mark; the inconsistent banner is withheld pending correction.
+
+ 
+### Home page addition — symptom-led service discovery (2026-12-14)
+
+A new Home section helps visitors describe what they observe before calling:
+- reduced cooling or heating;
+- a change in equipment sound;
+- the equipment not starting or stopping during operation;
+- visible moisture or leakage.
+
+The copy must not imply a diagnosis from symptoms alone. It asks for observations only and directs the visitor to contact the business for an initial discussion. No safety instructions, fault causes, repair guarantees, response-time promises or unsupported equipment claims are added. Keep this section informational and avoid turning symptom labels into separate SEO landing pages.
