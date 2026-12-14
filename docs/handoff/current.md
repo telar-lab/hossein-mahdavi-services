@@ -171,7 +171,7 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 
 ## 16. Media and redirect operation coverage — 2026-12-14
 
-- Issue #55 / PR #55 adds `docs/06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`, stacked on PR #53 field-level contract head `fe249676019f1c79c6d95813b26cb8bff5c15e00`.
+- Issue #55 / PR #56 adds `docs/06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`, stacked on PR #53 field-level contract head `fe249676019f1c79c6d95813b26cb8bff5c15e00`.
 - Found a contract gap: media references for service/article/portfolio/settings content did not have a complete shared upload/create operation in the API inventory.
 - Candidate `adminMediaUpload` uses admin session + CSRF and a server-side purpose allowlist; upload is staged/private until attached to a compatible resource. Public delivery is publication/relation-aware. Request attachments remain a separate private class and must not use this endpoint.
 - Published slug changes create redirects atomically with the resource update; public resolution remains a Next.js server-layer concern. Detach never means physical file deletion.
