@@ -64,7 +64,7 @@ The following reusable OpenAPI components are required. Their field-level defini
 | `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
 | `ServiceRequestCreate` | Required contact/location fields and optional approved fields | Partial; preferred-contact and upload contracts unresolved |
 | `AdminServiceRequest` | Private request data with explicit field allowlist | Privacy review pending |
-| `StatusHistoryEntry` | Old/new status, actor semantics, note, server timestamp | Blocked by status/event decisions |
+| `StatusHistoryEntry` | Old/new status from the canonical six-value set, actor, optional event-scoped note, server timestamp | Field intent known; allowed transitions, actor representation and exact schema remain pending |
 | `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
 | `AdminSessionIdentity` | Minimal safe identity fields for the one administrator | Pending auth contract |
 | `Idempotency` | UUID `Idempotency-Key`, hash stored uniquely with request, same-payload replay, different-payload `409`; lifetime follows request retention | Engineering proposal specified; include in OpenAPI and contract tests |
@@ -91,8 +91,8 @@ Do not expose stack traces, SQL details, storage paths, secrets, session values 
 
 | Decision | Owner needed | Consequence if unresolved |
 |---|---|---|
-| Exact status values and allowed transitions | Project owner/client | Cannot freeze status PATCH, dashboard aggregates or history schema |
-| Preferred contact meaning: date/time, time window or call preference | Project owner/client | Cannot define stable request field type or timezone behavior |
+| Allowed status transitions, terminal/reopen behavior and Persian labels | Project owner/client | Machine values are fixed by PRD; cannot freeze status PATCH, dashboard aggregates or full history workflow until transition rules are approved |
+| Preferred contact value representation: absolute date/time vs time window | Project owner/client | Meaning is fixed as optional time, not channel; exact field type and timezone/display rules remain open |
 | Customer tracking reference and disclosure | Project owner/client | Cannot define public tracking endpoint/response or expose tracking token |
 | Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
 | Upload count/size/types | PRD/Security provisional JPEG/PNG/WebP, 5 MB each, max 3; host owner + engineering | Cannot freeze total body limit, 413 behavior or production upload configuration until host limits are verified |
