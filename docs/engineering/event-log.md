@@ -29,3 +29,6 @@
 
 
 | 2026-12-14 | Quality evidence | Exact-head Documentation Integrity attempt for governance adoption PR #52 | PR #52 | Candidate SHA `9b35ecedafcf2aab72e05d2275e1f4410769d024`; run #49329218378; job #151793409412 | GitHub reported completed/failure; fresh jobs endpoint returned `steps=null`, `logs_url=null`; steps endpoint returned an empty list. | No documentation validator execution is evidenced. BLOCKED / NOT VERIFIED, not PASS and not proof of content failure. The later event-log-only commit creates a newer PR head; its own exact-head validation must be checked separately. Do not retry blindly or weaken checks. |
+
+
+| 2026-12-14 | Quality evidence | Exact-head Documentation Integrity recheck for governance adoption PR #52 | PR #52 | Candidate SHA `c6ada6beef5a7b6e3b9563ab19f3ae1cdc03c57f`; run #49330064852; job #151796469187 | GitHub reported completed/failure. Jobs API returned `steps=null`, `logs_url=null`; steps endpoint returned an empty list. | No documentation validator execution is evidenced. BLOCKED / NOT VERIFIED, not PASS and not proof of content failure. Do not retry blindly or weaken checks. Subsequent documentation-only event-log/control-register update has a newer head and is not validated by this run. |
