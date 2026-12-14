@@ -184,7 +184,7 @@ See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILI
 
 - CON-01 status vocabulary is aligned to the PRD six-value set; transition graph, terminal/reopen behavior and Persian labels remain open.
 - CON-02 service is required for every submitted request; generic/no-service requests are excluded from the current baseline. DB/API must be non-null; approved active/published catalogue remains client-dependent.
-- CON-03 public routes remain /blog and /blog/[slug]; /admin/articles is the admin route; API articles is a resource mapping, not a public route conflict.
+- CON-03 public routes remain /blog and /blog/[slug]; /admin/blog (and its existing new/edit routes) is the admin route per merged PR #25; API articles is a resource mapping, not a public route conflict.
 - CON-04 preferred contact means optional preferred contact time, not channel; exact value representation remains owner-dependent.
 - CON-05 upload limits remain provisional; direct multipart is a preferred technical default only if host limits support it. Retention and total request limits remain open.
 - CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
