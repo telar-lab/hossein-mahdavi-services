@@ -348,3 +348,6 @@ After the owner-scope and image implementation commits, the latest PR head was 6
 
  
 | 2026-12-14 | Project owner / engineering execution | Brand decision and Home UX implementation | PR #48 | feat/35-premium-public-ux; Home implementation commits 389db7e, 4e90587, test commit 5093be5 | Owner confirmed canonical public name «دما گستر»; Home symptom-led service discovery section, responsive styles and source-level assertions added; three UX/content documents and Notion Project Profile updated | Brand spelling is no longer pending. PR remains Draft/open/unmerged. Exact-head CI/build and manual rendered QA remain required; no Production/DNS/backend/billing action. |
+
+ 
+| 2026-12-14 | Engineering reviewer | Exact-head CI and rerun audit | PR #48 / DEP-015 | feat/35-premium-public-ux; exact assessed SHA 1c24b9bff55bf9208b4b25b1f7ef4abc657cc978 | Documentation quality #386, Web Quality #349, Browser Quality #263 all failed; reruns requested; latest jobs again expose steps=null and logs_url=null | No test/build/browser steps are evidenced. Exact-head CI remains NOT VERIFIED; this is not evidence of application-test failure or PASS. Manual rendered QA remains NOT RUN. |
