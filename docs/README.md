@@ -49,3 +49,5 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 - [Phase 1 Admin API Resource Decomposition](06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md) — proposed resource-level endpoint capabilities and open contract decisions; not frozen OpenAPI.
 
 - [Phase 1 Admin API Operation Inventory](06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md) — reconciled against Admin UX Roadmap and detailed screen specifications; candidate operations only.
+
+- [Architecture Evolution and Future-Phase Readiness](04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md) — mandatory design constraints for Phase 1 and later approved phases; evolutionary architecture, no speculative implementation.
