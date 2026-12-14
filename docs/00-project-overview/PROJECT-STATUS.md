@@ -210,3 +210,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Defines candidate Phase 1 query patterns/indexes for requests, history, attachments, public content, slugs and redirects; includes composite-index tradeoffs and exact/prefix vs substring search constraints.
 - No migrations, application query changes, DB provisioning, EXPLAIN/ANALYZE, or performance validation were performed. Index list is not an instruction to create every candidate.
 - PR #54 is Draft/open/unmerged. Issue #42 remains OPEN; backend implementation is still blocked by unresolved contracts and missing host evidence.
+
+
+## Featured-media FK index reconciliation — 2026-12-14
+
+- PR #54's query/index plan now includes candidate IDX-23–IDX-25 for the featured-media FK columns on services, portfolio projects and articles.
+- The settings media relation remains undefined in the FK matrix; no speculative field/index was added.
+- This is a documentation coverage correction only. Verify engine-generated FK index and composite coverage before any migration. No database, EXPLAIN or performance test was executed.
