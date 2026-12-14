@@ -221,3 +221,28 @@ These IDs supplement the request/security matrix in Sections 2–7. The Admin AP
 - Tests executed: No.
 - OpenAPI validation executed: No.
 - Exact-head CI PASS: No.
+
+
+## 11. Shared content-media and redirect coverage — 2026-12-14
+
+The following are proposed additions after the existing MED-001–013 and RED-001–004 identifiers. They extend acceptance design only; no automated tests are created or run.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| MED-014 | Unauthenticated admin media upload | Reject; no file or media row persists | Implementation |
+| MED-015 | Unsupported purpose/type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
+| MED-016 | Attach media to incompatible resource/purpose | Reject; resource remains unchanged | Implementation |
+| MED-017 | Attach staged media then save resource | Relation and resource update commit atomically | Implementation |
+| MED-018 | Resource save fails after upload | Staged object remains private and enters bounded idempotent cleanup | Host + retention policy |
+| MED-019 | Draft resource references uploaded media | Public media delivery denies access | Implementation |
+| MED-020 | Published resource references approved media | Public delivery succeeds without exposing storage metadata | Implementation |
+| MED-021 | Request attachment id supplied to content media endpoint | Reject cross-class access | Implementation |
+| MED-022 | Content media id supplied to request attachment relation | Reject cross-class access | Implementation |
+| MED-023 | Private attachment read without exact request authorization | Reject safely; no-store | Implementation |
+| MED-024 | Detach media used by another resource | Remove only target relation; keep file and other relation | Implementation |
+| RED-005 | Published service/article/portfolio slug changes | Resource and redirect commit atomically | Implementation |
+| RED-006 | Redirect source/new slug collision or self-loop/cycle | Reject entire mutation; no partial update | Implementation |
+| RED-007 | Draft slug changes | No public redirect is created by default | Contract |
+| RED-008 | Cache revalidation after successful slug change | Revalidate only after commit; canonical old path resolves safely | Implementation |
+
+The existing MED-010–013 and RED-001–004 identifiers remain unchanged. Candidate IDs must be checked for uniqueness against the full matrix before executable test authoring. Upload limits, cleanup timing and public URL/cache strategy remain owner/host-gated.
