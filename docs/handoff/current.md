@@ -140,3 +140,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - This is not permission to implement speculative features. No future-only tables/screens, microservices, queues or integrations until separately scoped and justified.
 - Database Design updated in commit `f8781fa0be98032e1fead8346fd52b29e33906b0`.
 - Standard is prospective; no claim that current code conforms. Next safe work: map every Phase 1 module/data/API decision against future capability pressure and the new checklist, then resolve contract/host/security/G4/CI gates before implementation.
+
+
+## 14. Phase 1 future capability compatibility review — 2026-12-14
+
+- Added `docs/04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md`, commit `1f317836943e481bcdcb5b1956d2e7ed6c2b85ae`.
+- Maps each Phase 1 bounded area to later capabilities already named in Database Design and sets concrete safeguards. Important distinctions: request/customer/work order/appointment/invoice remain separate concepts; media file and attachment relation have separate lifecycles; request history is not a generic event bus; public settings/content remain separate from operational truth.
+- This is a design review baseline. Actual source conformance audit remains outstanding; no future feature, schema or application code was implemented.
+- Next: use both future-phase readiness documents as mandatory review criteria during Phase 1 contract closure and later implementation PRs.
