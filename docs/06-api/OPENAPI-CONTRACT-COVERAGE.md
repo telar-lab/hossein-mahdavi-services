@@ -172,7 +172,7 @@ The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](
 
 - CON-01: canonical status values are the PRD set: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition edges, terminal/reopen rules and Persian labels remain open.
 - CON-02: service is required on request creation; generic requests are excluded. API schema and database relation must be non-null.
-- CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/articles; API resource naming articles is a deliberate mapping.
+- CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/blog (with /admin/blog/new and /admin/blog/{id}/edit); API resource naming articles is a deliberate mapping.
 - CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
 - CON-05: JPEG/PNG/WebP, 5 MB/image and max 3 images remain provisional. Direct multipart is preferred only if host/request limits support it; retention and total body limit remain open.
 - CON-06: admin notes are disabled pending explicit approval; no request/response field or admin control is authorized.
