@@ -302,5 +302,5 @@ The audit establishes the implementation boundary between the Next.js public UI 
 
 - Canonical detailed record: `docs/engineering/ENGINEERING-SYSTEM-ADOPTION-AND-CONTROL-MAP-2026-12-14.md`.
 - Central approved baseline: Engineering System v1.0.0 at `66d6cc02784a8145c165dcae26908dd74da2dedc`; POL-00…POL-18 effective. Project-local pilot Skills remain pinned to `75b163b47a2a2ab358ecffee4de447a2992a29cb`; central PR #27 is Draft and not a released Skill source.
-- Issue #51 / PR #51 records the governance-alignment work. It maps applicable central controls, lifecycle gates, capability profiles, manual merge controls, project skill invocation and evidence requirements.
+- Issue #51 / PR #52 records the governance-alignment work. It maps applicable central controls, lifecycle gates, capability profiles, manual merge controls, project skill invocation and evidence requirements.
 - Project conformance remains PARTIAL. No code, API, DB, auth, hosting, Production or client-publication change was made by this documentation increment.
