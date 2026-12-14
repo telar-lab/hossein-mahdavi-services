@@ -102,53 +102,10 @@ A gate marked PARTIAL, BLOCKED or NOT VERIFIED must not be reported as passed. A
 
 ## 6. Applicable central control map
 
-Status vocabulary follows the central control catalog. **Implemented** is not **Verified**. For this project, evidence must be tied to the current source, exact SHA, environment, date and result.
+The canonical per-control register, including applicability, status, enforcement mode, owner role, evidence and next action for each applicable central control, is maintained in [Project Control Register](control-register.md). The register covers GOV, DATA, ARC, DEV, QA, SEC, OPS, DOC, DEL, UX and AI controls and distinguishes implemented, verified, blocked, not verified and not applicable states.
 
-| Control | Applicability / current status | Evidence and next action |
-|---|---|---|
-| GOV-01 | Applicable — PARTIAL | Project Profile exists; verify client/project owners and contract authority. |
-| GOV-02 | Applicable — IMPLEMENTED / VERIFY PER CHANGE | Risk class is recorded in Issue #51 and audit; keep classification on every material Issue. |
-| GOV-03 | Applicable — CONTROL DEFINED / NOT TRIGGERED | No R3 action in this documentation PR; exact approval required for any future R3 operation. |
-| GOV-04 | Applicable — NO EXCEPTION REQUESTED | Do not create implied exceptions; formal record required if needed. |
-| GOV-05 | Applicable — IMPLEMENTED | Central baseline and immutable SHA pinned; local pilot Skill source separately recorded. |
-| GOV-06 | Applicable — IMPLEMENTED / PARTIAL | Capability profiles and exclusions declared; revisit on scope change. |
-| GOV-07 | Applicable — PARTIAL | Issue/branch/PR/SHA chain being established; exact CI and review evidence still open. |
-| GOV-08 | Applicable — PARTIAL | Source-read audit exists in PR #50; independent conformance audit and owner review remain pending. |
-| DATA-01 | Applicable — BLOCKED | Data inventory, classification, owner, retention/deletion and lifecycle need canonical approved record. |
-| ARC-01 | Applicable — IMPLEMENTED | ADR-0001 records Modular Monolith, Next.js, Laravel, MySQL, API and Sanctum target. Verify implementation separately. |
-| ARC-02 | Applicable — BLOCKED / PARTIAL | R2 API/DB/auth/upload threat and failure review must be completed before backend build. |
-| DEV-01 | Applicable — IMPLEMENTED / PARTIAL | Issue #51 → docs branch → PR #51; material code work follows same chain. |
-| DEV-02 | Applicable — NOT VERIFIED | Independent qualified review is required; author self-review alone is insufficient. |
-| DEV-03 | Applicable — BLOCKED / NOT VERIFIED | PR #50 exact-head Documentation Integrity job failed with no steps/logs; no CI PASS evidenced. |
-| DEV-04 | Applicable — NOT VERIFIED | Secret/restricted-data review required on implementation PRs; no secrets may be committed. |
-| DEV-05 | Applicable — NOT VERIFIED | Exact-head dependency/security audit must execute before code merge. |
-| QA-01 | Applicable — PARTIAL | PRD and acceptance sources exist; per-Issue executable test plan required. |
-| QA-02 | Applicable — NOT VERIFIED | Regression assertions exist, but exact-head test execution is not evidenced. |
-| QA-03 | Applicable — IMPLEMENTED | PASS / FAIL / BLOCKED / NOT RUN / NOT VERIFIED are distinguished in project reports. |
-| QA-04 | Applicable — PARTIAL | Material NFRs are documented; measurable acceptance and runtime evidence remain incomplete. |
-| SEC-01 | Applicable — PARTIAL | Personal request data and admin/private attachment boundary are identified; formal inventory/owner incomplete. |
-| SEC-02 | Applicable — NOT VERIFIED | Least-privilege, MFA/account and access review evidence not established. |
-| SEC-03 | Applicable — BLOCKED | Threat model for admin auth, request intake, uploads, API and privacy required before implementation. |
-| SEC-04 | Applicable — NOT VERIFIED | Vulnerability ownership, triage and remediation evidence must be established. |
-| UX-01 / UX-02 | Applicable — PARTIAL | Task inventory, journeys and IA working documents exist; discovery assumptions/client approval remain explicit. |
-| UX-03 | Applicable — BLOCKED for operational flows | Request/admin semantics depend on frozen API, privacy, auth and data contracts. |
-| UX-04 | Applicable — PARTIAL | Token direction exists; final design-system handoff and rendered contrast evidence remain open. |
-| UX-05 / UX-06 | Applicable — NOT VERIFIED | Responsive viewport, keyboard, screen-reader, zoom/reflow and accessibility evidence outstanding. |
-| UX-07 | Applicable — PARTIAL | State specifications exist; rendered implementation and state tests are not verified. |
-| UX-08 | Applicable — BLOCKED / NOT COMPARABLE | No accepted final visual source/handoff to compare against implementation. |
-| UX-09 | Applicable — REVIEW PENDING | No Critical/High exception is approved; review and disposition must be evidenced. |
-| UX-10 | Applicable — PARTIAL | Design sources/versions inventoried; final handoff owner and approval remain open. |
-| DOC-01 | Applicable — IMPLEMENTED / VERIFY EACH CHANGE | Profile, controls, dependencies, event log and handoff are maintained; synchronize each material change. |
-| DOC-02 | Applicable — NOT VERIFIED | Operational runbook owner and review cadence must be named before operation. |
-| OPS-01 | Applicable — NOT RELEASED | No Phase 1 release record exists. |
-| OPS-02 | Applicable — NOT VERIFIED | Backup/restore configuration and restore exercise absent. |
-| OPS-03 | Applicable — NOT VERIFIED | Health/logging/alerting/runbook not established. |
-| OPS-04 | Applicable — NOT TRIGGERED | No incident declared in this increment. |
-| OPS-05 | Applicable — BLOCKED | Operational readiness review required before release. |
-| DEL-01 | Applicable — IMPLEMENTED / PARTIAL | Phase 1 scope/exclusions documented; signed agreement and client change approvals remain controlling. |
-| DEL-02 | Applicable — NOT READY | Client handover/exit record required before contractual handover. |
-| AI-01/02/03 | Not Applicable to Phase 1 | AI/agent autonomy is explicitly excluded. Reassess only after an approved scope change. |
-
+The control map and control register must be updated together when a material control status, owner, evidence source, enforcement mode or next action changes. No control is Verified based solely on documentation or a PR being open.
+ 
 ## 7. Manual merge controls and platform limits
 
 The company baseline records GitHub Free/private repository limitations. Native branch protection/rulesets are not assumed active. The compensating procedure is manual:
