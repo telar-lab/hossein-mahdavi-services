@@ -126,3 +126,15 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 ## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+
+## Contract and delivery reconciliation — 2026-12-14 (PR #43 branch)
+
+- PR #43 (docs/42-phase1-contract-decision-register) contains a documentation-only reconciliation. PRD-based semantics now align across the contract reconciliation, Decision Register, Database Design, API Contract and OpenAPI Coverage: canonical statuses are new, reviewing, contact_needed, in_progress, completed, cancelled; service is mandatory for each submitted request; public /blog maps to admin /admin/blog and API resource /api/v1/articles; preferred contact is optional time, not a channel.
+- Still OPEN: status transition graph/terminal reopening/Persian labels; preferred-time representation; owner approval of provisional image type/count/size; total request-body limit and host feasibility; request/attachment retention and deletion; general admin-note policy; customer tracking-reference disclosure; Sanctum origin topology; OpenAPI schemas and executable contract tests.
+- Clarification: optional request_status_histories.note is event-scoped and append-only; it is not a general mutable admin_notes field. General admin notes remain excluded pending approval.
+- Client decision request docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft, not client approval.
+- Hosting/server/domain were confirmed not purchased as of 2026-12-11. AzarOnline/cPanel is only the intended direction. Node runtime, PHP 8.4, MySQL 8, SSH/Composer, cron/workers, private storage, upload limits, SSL/DNS and backup/restore remain UNVERIFIED.
+- Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence, private uploads, merge or Production action is authorized by this reconciliation.
+- Exact-head documentation validation remains NOT VERIFIED: the latest reported Docs run on PR #43 failed before executable steps/logs (steps=null, logs_url=null). No validator/test PASS is claimed.
+- PR #43 and PR #48 remain Draft/open/unmerged. The current source reconciliation is not client acceptance and does not authorize implementation.
