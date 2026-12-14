@@ -63,3 +63,12 @@
 - Remaining contract blockers: preferred-time representation, upload limits/total body limit/transport feasibility/retention, admin-note approval and semantics, host/runtime/storage evidence, and OpenAPI schema/test validation.
 
 - Material public UI source changes are present on PR #48 (Art Direction v2); they remain Draft/unaccepted while G4 design handoff is BLOCKED. No backend, migrations, auth, request persistence, private uploads, deployment, merge or Production action was performed in this documentation checkpoint. Contract freeze BLOCKED; PR #43/#48 remain Draft/open/unmerged; exact-head CI and browser/accessibility QA NOT VERIFIED.
+
+## Preview + source-to-direction audit — 2026-12-14
+
+- Current READY Preview from Vercel deployment listing: [dpl_25esHaZ7kbXt881FgpKjaJ2p3Duz](https://vercel.com/mohammad-goli-talari/hossein-mahdavi-services/25esHaZ7kbXt881FgpKjaJ2p3Duz), URL https://hossein-mahdavi-services-avumyafjs-mohammad-goli-talari.vercel.app, commit `0dca3a9afca2f63cd82a3421927f4064d4052faf`, branch `feat/35-premium-public-ux`, Preview only.
+- Route smoke checks returned HTTP 200 for `/`, `/services`, `/about`, `/portfolio`, `/blog`, `/contact` and `/request-service`; all remain noindex.
+- Static gap audit recorded Home rings/card-grid conflict with proposed Art Direction V2, repeated phone CTAs, and source-level contrast risks. Full detail: `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`.
+- No screenshots were captured; this is not visual acceptance. Responsive visual review, screen-reader/keyboard, 200% zoom/reflow, rendered contrast and cross-browser checks remain NOT VERIFIED.
+- Exact-head Actions: Browser #298, Web #384 and Docs #450 failed before executable steps (`steps=null`, `logs_url=null`). No test/build/validator/Playwright/axe PASS is established.
+- No UI source was changed because G4 remains BLOCKED. PR #48 stays Draft/open/unmerged; contract freeze remains blocked by PR #43 and host/client decisions. No backend, migrations, auth, persistence, private upload, Vercel configuration, DNS/domain or Production operation.
