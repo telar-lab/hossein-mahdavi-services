@@ -1,4 +1,3 @@
 
 
-### Central Engineering System conformance
-- [Central Engineering System Conformance Check — 2026-12-14](engineering/CENTRAL-SYSTEM-CONFORMANCE-CHECK-2026-12-14.md) — source-read audit of central baseline adoption, project-local Skills, UX/UI design gates and exact evidence status.
+- [UX Foundation & Design Gate Reconciliation](02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md) — working product/UX baseline and design handoff gate status; not a visual approval.
