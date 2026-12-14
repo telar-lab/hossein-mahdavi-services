@@ -85,3 +85,11 @@ Owner context confirms hosting/server/domain had NOT been purchased as of 2026-1
 - API contract/coverage: docs/06-api/API-CONTRACT.md, docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
 - UX/G4: docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md, docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md
 - Event Log: docs/engineering/event-log.md
+
+
+## 9. API test-design continuation — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` (v0.1.0), commit `880d37fa4d18eadd97fb58c3bbb69f5edb21b93a`. It defines test scenarios for public request intake, idempotency, attachments/private media, status/history, auth/session security, public content, pagination/errors and privacy/operations.
+- The matrix is planning only: no automated tests or OpenAPI schema were created/executed. CMS/admin CRUD endpoint-level decomposition is still required.
+- Current PR #43 head observed before this docs commit: `1bf65a370dd5ceec3831eadaddf8e1eed692cf08`; exact-head Docs run #49310000280 failed before executable steps/logs (job #151724710095, `steps=null`, `logs_url=null`). The new matrix commit itself has not yet been validated.
+- Next safe work: decompose CMS/admin CRUD contracts; reconcile API matrix and test IDs; preserve all owner/host blockers; then prepare machine-readable OpenAPI only when schemas are stable. Do not start backend/migrations/auth/request persistence/private uploads until gates close.
