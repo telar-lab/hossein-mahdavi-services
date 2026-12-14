@@ -39,9 +39,9 @@ No source code, tests, runtime configuration, deployment, DNS, production settin
 
 | PR | Current state | Base / head | Verified finding |
 |---|---|---|---|
-| #43 | Draft / Open | base `main`; head `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52` | Documentation-only contract work. Mergeable metadata is true, but exact-head Documentation Quality run #430 failed before steps/logs. The branch is based on the previous main baseline and is two commits behind current main. |
+| #43 | Draft / Open | base `main`; head `e0b23dd10da22f4240fff8b0b7c0452b61a9629e` | Documentation-only contract work. Mergeable metadata is true, but exact-head Documentation Quality run #442 (`49278799637`) failed before steps/logs (`steps=null`, `logs_url=null`). The branch is based on the previous main baseline and is two commits behind current main. |
 | #45 | Draft / Open | base `main`; head `863a42e79ab88b879759bb9e8ba09314cf3de989` | Contains the initial Next.js application foundation, package manifest/lockfile, Web/Browser workflows, source and tests. Its base SHA is `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; current main has two commits absent from it. GitHub reports `mergeable_state=dirty` / `mergeable=false`. Do not merge or auto-update/rebase without inspecting the exact conflicts. |
-| #48 | Draft / Open | base `feat/44-phase1-application-foundation` at `863a42e79ab88b879759bb9e8ba09314cf3de989`; head `b366b44f6bbb47700f2f6ecf7f441f332b7fb662` | Stacked on PR #45; contains the Art Direction v2 UI changes, design/UX docs and a provisional local Skill snapshot. Current exact-head Web #382, Docs #429 and Browser #296 failed before exposing steps/logs. |
+| #48 | Draft / Open | base `feat/44-phase1-application-foundation` at `863a42e79ab88b879759bb9e8ba09314cf3de989`; head `c764cf9f9b0a8f8050db43b16f5c172cc70c3282` | Stacked on PR #45; contains the Art Direction v2 UI changes, design/UX docs and a provisional local Skill snapshot. Current exact-head Web #383 (`49278666744`), Docs #438 (`49278666835`) and Browser #297 (`49278666914`) failed before exposing steps/logs (`steps=null`, `logs_url=null`). |
 
 ### PR #45 evidence boundary
 
