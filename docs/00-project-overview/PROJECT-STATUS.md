@@ -147,3 +147,13 @@ Every change needs an Issue, testable acceptance criteria, appropriate tests, re
 - The matrix separates stable invariants from owner/client, host and implementation gates. CMS/admin CRUD endpoint decomposition remains incomplete.
 - PR #43 current head at this check: `1bf65a370dd5ceec3831eadaddf8e1eed692cf08`. Exact-head Documentation Quality run #49310000280 failed; job #151724710095 returned `steps=null`, `logs_url=null`. No validator execution or content failure is evidenced. Validation remains NOT VERIFIED.
 - Issue #42 remains OPEN; contract freeze remains BLOCKED. PR #43 and #48 remain Draft/open/unmerged. Backend, migrations, auth, persistence, private uploads, merge and Production remain unauthorized.
+
+
+## Admin API resource decomposition — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md` (v0.1.0), commit `1550c83eec3c3537f16c64b1e12293498fad35f6`. It decomposes request operations, services/categories, portfolio/images, articles/categories, media, business settings and conditional redirects into candidate resource-level API capabilities.
+- Candidate routes/methods are proposals only. No endpoint paths, field schemas, PUT/PATCH semantics, deletion/archival policy, preview mechanism or upload behavior is frozen by this artifact.
+- Admin UX Roadmap confirms service request, service, portfolio, blog and settings management. Standalone category/media/redirect screen scope still requires reconciliation against detailed UX specifications.
+- The API test matrix contains 54 scenarios across request intake, media, status/history, auth, public content and operations/privacy. This is test design only; no automated tests have been created or executed.
+- Machine-readable OpenAPI remains gated. CMS field allowlists, publication/archive lifecycle, rich-text sanitization, media lifecycle, cache revalidation and host-dependent auth/upload details remain open.
+- PR #43 remains Draft/open/unmerged; Issue #42 remains open. No backend, migrations, auth, persistence, private uploads, merge or Production action was performed or authorized.
