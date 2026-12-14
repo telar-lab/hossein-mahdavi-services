@@ -460,3 +460,13 @@ No application source changed in this audit. Exact-head tests and rendered brows
 
 
 The six conflicts identified by PR #43 have been reconciled against the canonical PRD where existing product requirements already determine the answer. Status vocabulary is the PRD six-state set; service is required (no generic request); public /blog routes map to admin /admin/blog and API articles; preferred contact is optional time, not channel. The Admin UX spec now reflects the first three corrections. Remaining gates: status transition graph/reopen rules and Persian labels, preferred-time representation, provisional upload limits/transport/retention and total body limit, admin-note inclusion/semantics, host capability evidence, and frozen OpenAPI validation. Contract freeze remains BLOCKED; backend and migrations are not authorized. PR #43 and #48 remain Draft/open/unmerged; exact-head quality checks remain NOT VERIFIED.
+
+## Preview and source-to-direction audit — 2026-12-14
+
+- Latest READY Preview observed: [deployment dpl_25esHaZ7kbXt881FgpKjaJ2p3Duz](https://vercel.com/mohammad-goli-talari/hossein-mahdavi-services/25esHaZ7kbXt881FgpKjaJ2p3Duz), URL: https://hossein-mahdavi-services-avumyafjs-mohammad-goli-talari.vercel.app, branch `feat/35-premium-public-ux`, commit `0dca3a9afca2f63cd82a3421927f4064d4052faf`, Preview only (`target=null)).
+- Live route smoke check: Home, Services, About, Portfolio, Blog, Contact and Request Service all returned HTTP 200. All remain noindex; see the linked audit for per-route robots metadata.
+- Static source-to-Art Direction V2 review found unresolved Home composition mismatches (decorative orbit rings and four icon-led need cards), repeated phone CTAs, and two normal-text contrast risks: `#b66c2d` on white (4.06:1) and `#9aa8b3` on white (2.43:1). No visual fix was made because G4 is still BLOCKED.
+- Portfolio/Blog empty states and the inactive request-intake disclosure remain honest; Services task examples remain provisional pending client approval. Service-detail routes and admin application modules are not yet implemented.
+- Exact-head Actions on `0dca3a9...`: Browser #298, Web #384 and Docs #450 failed before executable steps; jobs returned `steps=null` and `logs_url=null`. No test/build/validator/Playwright/axe execution is evidenced. Vercel success is not a GitHub Actions PASS.
+- Full screenshot-based visual review, responsive viewport acceptance, keyboard/screen-reader/200% zoom and rendered contrast verification remain NOT VERIFIED. Full evidence and limits: `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`.
+- PR #48 remains Draft/open/unmerged; G4 BLOCKED; PR #43 contract freeze BLOCKED. No application, backend, infrastructure or Production changes.
