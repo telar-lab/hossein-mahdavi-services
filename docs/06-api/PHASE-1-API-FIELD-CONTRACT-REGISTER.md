@@ -1,0 +1,305 @@
+# Phase 1 API Field-Level Contract Register
+
+**Version:** 0.1.0  
+**Status:** Engineering reconciliation draft — not frozen OpenAPI and not implementation authorization  
+**Date:** 2026-12-14  
+**Project:** HM-SERVICE-001 — Dama Gostar  
+**Parent:** Issue #42  
+**Tracking:** Issue #53; based on PR #43 contract branch head `acf63ae91afed299b08b7caea6aed92278a2b8c9`
+
+## 1. Purpose and authority
+
+This register translates the current Phase 1 product, database, API, security, and Admin UX documents into field-level API boundaries. It is an intermediate contract artifact for the later OpenAPI 3.1 document.
+
+Authority order:
+1. Approved Phase 1 scope and PRD baseline.
+2. Approved ADR-0001 architecture.
+3. Database/API/security contracts, when consistent with product scope.
+4. Admin UX specifications as interaction requirements, not authority to expand data or product policy.
+5. This register, which records reconciliations and gaps but does not approve client-dependent policy.
+
+A field listed as *candidate* is not a frozen wire contract. Where the source documents do not define a type, length, format, or requiredness, this register says so rather than inventing one.
+
+## 2. Shared API rules
+
+| Concern | Current contract baseline | State |
+|---|---|---|
+| API root | `/api/v1` | Established |
+| Transport | HTTPS outside local development | Established |
+| Resource representation | JSON; multipart only for operations with uploads | Upload transport still host-gated |
+| Success envelope | `success: true`, optional `message`, typed `data`, optional `meta` | Shape known; exact nullability/status behavior pending OpenAPI |
+| Error envelope | `success: false`, safe `message`, stable machine `code`, optional field-keyed `errors` | Shape known; endpoint mapping pending |
+| Pagination | `page`, `per_page`; default 10, minimum 1, maximum 100; deterministic order with unique tie-breaker | Engineering proposal; exact metadata fields to freeze |
+| Search/filter/sort | Server-side; per-endpoint allowlists; reject unknown keys | Allowlist values still to be enumerated per operation |
+| Authentication | Laravel Sanctum SPA/session; secure HttpOnly cookie; CSRF for state-changing browser requests | Origin/cookie topology host-gated |
+| Private responses | Admin, request, auth, and private-media responses use `Cache-Control: private, no-store` | Required security invariant |
+| Public responses | Only active/published content and explicitly public settings/media | Established |
+| Idempotency | Public request creation requires UUID `Idempotency-Key`; store only SHA-256 hash with unique constraint; same key/same normalized payload replays; different payload returns 409 | Technical proposal; exact replay payload/retention follows approved request retention |
+| Versioning | Breaking changes require an API version strategy; Phase 1 root remains `/api/v1` | ADR/API policy |
+
+### 2.1 Common error catalogue (candidate)
+
+| Code | HTTP | Meaning |
+|---|---:|---|
+| `INVALID_QUERY_PARAMETER` | 400 | Malformed or unsupported query parameter |
+| `UNAUTHENTICATED` | 401 | Valid admin session required |
+| `FORBIDDEN` | 403 | Authenticated actor cannot perform operation |
+| `NOT_FOUND` | 404 | Resource unavailable without leaking private existence |
+| `CONFLICT` | 409 | Resource/state conflict |
+| `DUPLICATE_SLUG` | 409 | Slug already reserved |
+| `INVALID_STATUS_TRANSITION` | 409 | Transition not permitted by approved state graph |
+| `IDEMPOTENCY_CONFLICT` | 409 | Idempotency key reused with a different normalized payload |
+| `UPLOAD_TOO_LARGE` | 413 | Request or file exceeds final approved limit |
+| `UNSUPPORTED_MEDIA_TYPE` | 415 | Unsupported request/file media type |
+| `VALIDATION_ERROR` | 422 | Field or business validation failed |
+| `INVALID_UPLOAD_CONTENT` | 422 | File signature/decoded content invalid |
+| `RATE_LIMITED` | 429 | Named rate-limit bucket exceeded |
+| `INTERNAL_ERROR` | 500 | Safe generic internal failure |
+| `SERVICE_UNAVAILABLE` | 503 | Temporary service unavailability |
+
+The final OpenAPI must map these per operation and define which response codes have an envelope, an empty body, or a retry hint. Framework exception names and internal diagnostics must never be exposed.
+
+## 3. Public service request
+
+### 3.1 Create payload — candidate field allowlist
+
+| Field | Type / requiredness | Visibility | Contract notes |
+|---|---|---|---|
+| `full_name` | string; required | Private customer data | Exact max length and normalization rules must be frozen from validation policy |
+| `phone` | string; required | Private customer data | Server normalizes before persistence/search; exact canonical format/length must be specified |
+| `service_id` | stable service identifier; required | Private request relation | Must reference a service active and published at submission time; generic/no-service request is excluded |
+| `city` | string; required | Private request data | Exact max length and accepted-value policy not yet specified |
+| `area` | string; required | Private request data | Exact max length and accepted-value policy not yet specified |
+| `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
+| `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
+| `preferred_contact_time` | optional; representation unresolved | Private customer data | Means time only, not channel. Do not select datetime, time range, or enumerated window without owner decision |
+| `attachments[]` | optional; proposed images only | Private media | Current shared proposal: JPEG/PNG/WebP, 5 MB each, max 3. Owner approval and host limits remain open |
+| `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
+
+No customer account, customer email, payment, appointment, technician, invoice, device, campaign-source, or customer-entered status field is part of this payload.
+
+### 3.2 Admin request list DTO
+
+Candidate fields only:
+- `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
+- `reference`: human-readable request reference. Customer-facing disclosure is a separate unresolved decision.
+- `full_name`, `phone`.
+- `service`: safe historical display label and stable relation identifier where needed.
+- `city`, `area`.
+- `created_at`.
+- `status`.
+
+List responses must not include exact address, description, attachment content/URLs, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in OpenAPI.
+
+### 3.3 Admin request detail DTO
+
+Candidate fields:
+- All authorized list fields.
+- `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable, only after representation decision).
+- `attachments[]`: opaque attachment/media reference plus safe metadata only; no storage path or public URL.
+- `status_history[]`: ordered event records.
+- Current `status`.
+
+Access requires authenticated admin session and per-request authorization. Responses are private/no-store.
+
+### 3.4 Status change and history
+
+Candidate status mutation:
+- `status`: one of `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`.
+- `note`: optional note scoped to this one status-change event only.
+
+The allowed transition graph, terminal/reopen behavior, final Persian labels, and whether a reason is mandatory for any transition require owner/client approval. The server must reject transitions outside the approved graph.
+
+History event candidate fields:
+- `id`
+- `old_status`: nullable for the initial event.
+- `new_status`
+- `actor`: system for initial creation or the authenticated administrator for manual changes; exact public schema shape pending.
+- `note`: nullable, event-scoped, append-only, never customer-visible.
+- `created_at`: server-generated timestamp.
+
+Request mutation and history insertion are one database transaction. No update/delete history endpoint. Any correction, if ever required, is a separately audited compensating event, not an edit to prior history.
+
+## 4. Services
+
+### 4.1 Admin write/read fields
+
+| Field | Type / requiredness | Notes |
+|---|---|---|
+| `id` | stable identifier | Server-generated |
+| `title` | string; required to save/publish | Exact max length pending |
+| `slug` | string; required to save/publish | Unique, URL-safe; normalization rules must be defined |
+| `category_id` | nullable identifier | Optional; select existing active category |
+| `summary` | nullable string for draft; required for public publish | UX says summary required to publish |
+| `description` | string; required | Full service content; rich-text format/sanitization contract required |
+| `featured_media_id` | nullable identifier | Optional by default; only approved real media |
+| `status` | `draft` / `published` / `archived` | New service defaults to draft |
+| `is_active` | boolean | Independent from publication; new draft defaults inactive |
+| `display_order` | non-negative integer candidate | Exact ordering behavior to freeze |
+| `seo_title` | nullable string | Fallback to title |
+| `seo_description` | nullable string | Fallback to summary |
+| `published_at` | nullable timestamp | Server-controlled on publication |
+| `created_at`, `updated_at` | timestamps | Server-generated |
+
+Only `status=published` AND `is_active=true` is public and selectable for new requests. Deactivation/archive must preserve historical request references. Publish/unpublish/archive/activation are distinct actions; do not conflate them.
+
+### 4.2 Public service DTO
+
+Allowlist: stable public slug, title, summary, description, approved public category representation, approved featured-media representation, display order if needed by public ordering, SEO title/description, and publication metadata only where the public UX requires it. Never return draft/inactive/archive state or internal audit/uploader/storage fields.
+
+Service category management is not a standalone Phase 1 admin CRUD screen. Category lookup may be provided for the existing selector. Category field schema and public category fields require exact UX/content-source reconciliation.
+
+## 5. Portfolio
+
+### 5.1 Admin fields
+
+- `id`, `title` (required), `slug` (required/unique), `summary` (optional draft; required for publication), `description` (required for publication).
+- `service_id` (nullable; optional relation).
+- `project_date` (nullable; only verified/approved).
+- `featured_media_id` (nullable for draft; normally required for publication unless owner approves text-only exception).
+- `status`: draft/published/archived.
+- `display_order`, `seo_title`, `seo_description`, timestamps.
+- `images[]`: media reference plus informative `alt_text`, optional `caption`, and `display_order`.
+
+Only real work and approved media may be published. Never seed fabricated projects or infer customer, location, date, warranty, or result claims. Gallery attach/detach/reorder operations are related media relations, not a standalone media library product. Detaching a relation does not purge a shared media file.
+
+### 5.2 Public portfolio DTO
+
+Only published, approved project content and approved public media. Include title, slug, summary, description, optional related public service, approved project date, featured image and ordered gallery metadata with accurate alt text/caption. Do not expose draft state, internal identifiers unless required, uploader details, private media paths, or unapproved customer/location details.
+
+## 6. Articles / Blog
+
+### 6.1 Admin fields
+
+- `id`, `title` (required), `slug` (required/unique), `summary` (optional draft; required to publish), `content` (required for publication; safe rich text/approved structured format).
+- `category_id`: nullable single category identifier under the current database design.
+- `featured_media_id`: nullable; approved real media.
+- `status`: draft/published/archived.
+- `seo_title`, `seo_description`, `published_at`, timestamps.
+
+**Category cardinality reconciliation:** The Admin Blog UX describes multi-select only if supported by the data model. Current Phase 1 DB has one nullable `category_id` and no article-category junction table. Therefore the current contract is one optional category per article. Multi-category requires an explicit DB/API decision and migration; do not build multi-select or return category arrays as if many-to-many exists.
+
+No author profile, tags, comments, canonical override, newsletter, paid content, auto-posting, or AI publishing fields are included.
+
+### 6.2 Public article DTO
+
+Only published article title, slug, summary, safe content representation, optional approved category, approved featured media and alt text, SEO title/description, and publication timestamp. Never expose drafts, author account internals, private media/storage fields, or editorial-only notes. Public browser routes remain `/blog` and `/blog/{slug}`; API resource remains `/api/v1/articles`.
+
+## 7. Business settings
+
+Settings are a typed allowlist, not a pass-through settings blob.
+
+### 7.1 Admin settings candidate fields
+- Business/display name (required before shared identity is published).
+- Short factual description (optional, owner-approved).
+- Logo media reference (optional until supplied).
+- Primary phone and optional additional verified contact numbers.
+- WhatsApp number and explicit enabled/disabled state; do not assume it equals primary phone.
+- Optional monitored business email.
+- Address fields and explicit public-visibility control.
+- Confirmed service areas.
+- Confirmed opening hours and timezone.
+- Approved social/contact links.
+- Site title, factual default meta description and optional approved Open Graph media reference.
+
+Exact structured representation, field lengths, per-field approval metadata and update semantics remain to be defined from the settings UX and DB implementation plan.
+
+### 7.2 Public settings DTO
+Only verified, explicitly public values:
+- Public business/display name and approved short description.
+- Verified phone/WhatsApp/email only when enabled and approved for display.
+- Address only when the explicit visibility setting is public.
+- Confirmed service areas and business hours.
+- Approved logo/social links/site SEO defaults.
+
+Never return private address, hidden contact methods, internal notes, credentials, operational settings, or unapproved coordinates. Hiding an address must remove it from HTML, structured data, public API and cache after revalidation.
+
+## 8. Media and private attachments
+
+The media record and its attachment relation are distinct entities.
+
+### 8.1 Safe metadata candidate
+- Opaque `id`/reference.
+- Original display filename only if safe to disclose.
+- Validated MIME type, file size, and upload timestamp.
+- Visibility classification (public/private) where relevant to admin operations.
+- Alt text/caption belong to the content-media relation where context-specific.
+
+Never expose disk, filesystem path, stored filename, server location, internal uploader identifiers, or a private URL. Private delivery must authorize the administrator against the owning request on every read and use private/no-store caching.
+
+### 8.2 Lifecycle and transport gates
+- Phase 1 request images are proposed JPEG/PNG/WebP, max 5 MB each, max 3; these values remain provisional pending owner approval and host capacity.
+- Direct multipart request submission is preferred only if PHP/proxy/request-body limits support it.
+- Temporary upload is not assumed; if required by verified host constraints, define a separate short-lived, random, single-use token contract and cleanup behavior.
+- Public content media can be served publicly only after approval/publication; customer attachments remain private.
+- Detach is not physical delete. Physical purge requires approved retention, zero remaining references, backup-expiry/legal-hold checks, and auditable cleanup.
+
+No standalone media-management screen is established in the current Admin UX scope.
+
+## 9. Redirects
+
+Redirects are supporting behavior for published slug changes, not a standalone Phase 1 admin screen.
+
+Candidate fields: `source_path`, `destination_path`, `status_code` (301/302), `is_active`, timestamps. Require normalized safe paths, collision checks, no self-redirect, loop/chain prevention, and atomic creation when a published slug changes. Exact redirect API exposure remains unspecified; current inventory places resolution in the Next.js server/route layer rather than creating a separate CRUD surface.
+
+## 10. Explicit contradiction resolutions
+
+| Topic | Conflicting source | Current resolution |
+|---|---|---|
+| General admin notes | Older Requests wireframe says DB baseline has `admin_notes`; current DB Design/API/contract reconciliation excludes it | No general `admin_notes` field or CRUD/API response. Keep only optional event-scoped status-history note. This remains the contract baseline unless a formal approved scope/data-model change supersedes it |
+| Article categories | Blog UX allows multi-select only if DB supports it; current DB has nullable single `category_id` and no junction table | One optional category per article; no multi-select/junction table in Phase 1 |
+| Categories/media/redirects | UX navigation has no standalone CRUD routes | Embedded category lookup and media attach/detach only; redirects are supporting slug behavior |
+| Request vs later operations | Future capability matrix names CRM/customer/work-order/appointment concepts | Request remains distinct; do not add customer, technician, scheduling, work-order, invoice/payment, inventory or expense fields |
+| Request tracking | Database includes non-guessable tracking_code; customer disclosure is not approved | Admin may receive a reference; no public lookup endpoint or expanded customer disclosure without owner approval |
+
+## 11. Contract-test traceability
+
+| Field group / behavior | Existing test IDs |
+|---|---|
+| Request required/optional fields and service eligibility | REQ-001–010 |
+| Request idempotency and transaction atomicity | REQ-009–014 |
+| Upload content, limits, cleanup, private access/cache | MED-001–009 |
+| Status values, transitions, history immutability | ST-001–008 |
+| Admin auth/session/CSRF/private headers | AUTH-001–008 |
+| Public content visibility, pagination, query allowlists, errors | PUB-001–009 |
+| Service publication/activation/history | SVC-001–008 |
+| Portfolio publication/media/slug behavior | PORT-001–007 |
+| Article content/category/publication | ART-001–006 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Settings public allowlist/address visibility | SET-001–006 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Redirect lifecycle | REDIR-001–004 (verify exact IDs and full matrix coverage before OpenAPI) |
+| Operational retention, backup, recovery, logs | OPS-001–006 |
+
+A matrix row is a written acceptance scenario, not an executed test. Before OpenAPI freeze, verify all IDs and add tests for any field-level rule without coverage.
+
+## 12. Decisions and evidence still required
+
+| Gate | Owner / evidence | Impact |
+|---|---|---|
+| Status transition graph, terminal/reopen policy, Persian labels | Project owner/client approval | Status mutation schemas and dashboard status aggregation |
+| Preferred contact time representation or explicit omission | Project owner/client approval | Request DTO, DB column type, form/API validation |
+| Request image policy and whether uploads remain in Phase 1 | Project owner/client approval | Multipart schema and UX behavior |
+| Total body limit and direct multipart feasibility | Purchased host/proxy/PHP evidence | Upload request schema and implementation |
+| Request/attachment retention, deletion/anonymization, backup expiry/legal hold | Project owner/client approval | DB lifecycle, cleanup, privacy and idempotency lifetime |
+| Tracking-reference customer disclosure | Project owner/client approval | Public create response and any lookup endpoint |
+| Sanctum origin, CSRF, CORS, cookies, trusted proxy, session expiry | Exact domain/host evidence plus security decision | Auth OpenAPI and runtime configuration |
+| Numeric rate limits and recovery channel | Security review and verified monitored channel | 429 contract and admin recovery |
+| Public settings field representation and approval state | Reconcile settings wireframe/DB fields | Public/admin settings schemas |
+| Rich-text format and sanitizer allowlist | Security/UX technical decision | Service/article content schemas |
+| Exact field lengths and normalization | Product validation policy / implementation contract | OpenAPI string constraints and tests |
+| Backup RPO/RTO, log retention, incident responsibility | Owner + purchased host evidence | Production readiness, not a Phase 1 API endpoint |
+
+## 13. Phase boundary and future compatibility
+
+This contract intentionally keeps Phase 1 bounded. It preserves additive evolution through stable identifiers, immutable request history, historical service references, separation of media file and attachment, centralized authorization, typed public settings, and versioned API DTOs.
+
+It does not implement or pre-create speculative CRM, customer accounts, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications, integrations, mobile app, AI automation, multi-tenancy, or event-bus infrastructure. Future capabilities must be introduced only through an approved phase/change record and their own lifecycle, privacy, ownership, migration, API and test contracts.
+
+## 14. Validation record
+
+- Source documents reviewed: PRD baseline, Database Design, FK/Delete Matrix, API Contract, Authentication/Security, Admin UX Specification, Admin UX Roadmap, Requests/Services/Portfolio/Blog/Settings/Dashboard wireframes, Admin API Operation Inventory, Contract Test Matrix, Future Capability Compatibility Matrix.
+- Field-level reconciliation authored: 2026-12-14.
+- OpenAPI 3.1 file created: No.
+- Automated tests created or executed: No.
+- OpenAPI validation executed: No.
+- Exact-head CI PASS: No.
+- Backend, migrations, auth, request persistence, private uploads, deployment: Not authorized by this artifact.
