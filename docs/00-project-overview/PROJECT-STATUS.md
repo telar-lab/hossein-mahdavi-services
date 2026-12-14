@@ -138,3 +138,12 @@ Every change needs an Issue, testable acceptance criteria, appropriate tests, re
 - Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence, private uploads, merge or Production action is authorized by this reconciliation.
 - Exact-head documentation validation remains NOT VERIFIED: the latest reported Docs run on PR #43 failed before executable steps/logs (steps=null, logs_url=null). No validator/test PASS is claimed.
 - PR #43 and PR #48 remain Draft/open/unmerged. The current source reconciliation is not client acceptance and does not authorize implementation.
+
+
+## API test-design readiness — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` (v0.1.0) with traceable scenarios for public request intake, idempotency, private uploads/media, status/history, authentication, public content, pagination/errors and operational privacy lifecycle.
+- This is a test-design artifact only. It creates no executable tests, OpenAPI schema, endpoint, migration or application code. It does not imply tests passed.
+- The matrix separates stable invariants from owner/client, host and implementation gates. CMS/admin CRUD endpoint decomposition remains incomplete.
+- PR #43 current head at this check: `1bf65a370dd5ceec3831eadaddf8e1eed692cf08`. Exact-head Documentation Quality run #49310000280 failed; job #151724710095 returned `steps=null`, `logs_url=null`. No validator execution or content failure is evidenced. Validation remains NOT VERIFIED.
+- Issue #42 remains OPEN; contract freeze remains BLOCKED. PR #43 and #48 remain Draft/open/unmerged. Backend, migrations, auth, persistence, private uploads, merge and Production remain unauthorized.
