@@ -126,3 +126,8 @@ PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API
 - Current article model remains one optional category; multi-category needs explicit schema change. General admin notes conflict between Requests UX and DB/API; remain excluded pending owner decision. No standalone category/media/redirect admin screens are defined by current Phase 1 UX.
 - The matrix remains design-only. Automated tests created/executed: none. OpenAPI validation: none.
 - Next: consolidate owner/client decision list and host evidence requirements; then produce a decision pack that can be sent without ambiguity. Backend remains gated.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
