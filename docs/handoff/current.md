@@ -508,3 +508,14 @@ No production deployment, merge, DNS/domain, API/database/auth, paid tooling or 
 ## Latest CI observation — 2026-12-14
 
 After the owner-scope and image implementation commits, the latest PR head was 67c642a59653ae7a4a0c3bb3e3d09ad471ce327d. GitHub Actions created runs 49180834540 (Documentation integrity), 49180834537 (Browser Quality) and 49180834530 (Web Quality); all completed as failure, but each job returned zero steps. The job-step endpoints were empty and log download returned BlobNotFound/404. This indicates the jobs did not expose a test/build step or actionable diagnostic; it is not evidence that the new tests failed. Vercel status also reported failure. Runtime build, test execution and rendered QA remain unverified. A source-level assertion review confirmed the new page references and service labels are present, but that is not a substitute for running the suite.
+
+ 
+## Execution addendum — 2026-12-14 (brand confirmation and Home UX continuation)
+
+- Project owner confirmed the exact public brand spelling and spacing: **«دما گستر»**. This supersedes earlier pending-confirmation entries. Canonical public name is now confirmed; do not use «گرماگستر» or «کرماکستر» as public-facing alternatives.
+- Updated the content baseline, Content & SEO Playbook, and Home Composition document to record the brand decision.
+- Added a symptom-led service discovery section to the Home page, with responsive styling and explicit copy that symptoms alone do not establish a fault cause.
+- Added source-level test assertions for the new Home section and its non-diagnostic language.
+- PR #48 received a formal brand-decision comment; Notion Project Profile was updated.
+- Current branch: `feat/35-premium-public-ux`. PR #48 remains Draft/open/unmerged. No Production, DNS, domain, backend, database, authentication, billing or paid-tooling action was taken.
+- Exact-head test/build status must be refreshed after the latest code and test commits. Previous runner-allocation failures had zero steps and do not establish application test failure or success. No manual browser or screenshot QA has been completed for this new section.
