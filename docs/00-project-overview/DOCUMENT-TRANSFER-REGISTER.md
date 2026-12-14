@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 2.8.0  
+**Status:** Core docs and ADR-0001 approved; partial unlinked mainline source; Next.js app foundation on Draft PR #45 (dirty base); Art Direction v2 implementation on Draft PR #48 (G4 blocked); contract reconciliation on Draft PR #43  
+**Last reviewed:** 2026-12-14
 
 ## 1. Purpose and provenance
 
@@ -64,7 +64,7 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+At this review, main contains only a partial source footprint (`src/app/about/page.tsx` and `tests/editorial-activity-layout.test.mjs`) without a package manifest/lockfile or Web/Browser workflows. The complete Next.js foundation, package lock, Web/Browser workflows and tests are on Draft PR #45, not main. PR #48 contains further UI implementation and design documentation but remains Draft and G4-blocked. No backend/API/database/auth implementation, Staging or Production release is established. See `docs/engineering/MAINLINE-DRIFT-RECONCILIATION-2026-12-14.md` for exact SHA/PR/CI evidence.
 
 ## 7. Rules
 
