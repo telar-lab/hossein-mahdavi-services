@@ -23,15 +23,15 @@ id, category_id nullable, title, slug, summary, description, featured_media_id n
 Status and activation are independent. Only active + published records are public and selectable in the request form.
 
 ### service_requests
-id, tracking_code, full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (representation pending), status, timestamps, deleted_at. Admin notes are excluded from the Phase 1 schema baseline pending explicit owner/client approval.
+id, tracking_code, full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (representation pending), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline pending explicit owner/client approval.
 
-City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. The preferred-time representation (absolute datetime vs time window) remains open and must not be encoded as competing alternatives. Tracking code must be unique and non-guessable; do not expose sequential primary keys as public references.
+City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. Preferred-time representation (absolute datetime vs time window) remains open and must not be encoded as competing alternatives. The idempotency key hash is unique and is inserted atomically with the request; store no raw key. Tracking code must be unique and non-guessable; do not expose sequential primary keys as public references.
 
 ### service_request_attachments
 id, service_request_id, media_file_id, display_order, created_at. This explicit relation is required for optional customer images. Define FK behavior and ensure deletion/retention policy does not orphan private files.
 
 ### request_status_histories
-id, service_request_id, changed_by_user_id nullable for system events, old_status, new_status, note nullable, created_at. Immutable history. Insert history and update request status in one DB transaction, including initial New event.
+id, service_request_id, changed_by_user_id nullable for system events, old_status, new_status, note nullable, created_at. Immutable history. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert history and update request status in one DB transaction, including the initial `new` event.
 
 ### portfolio_projects
 id, title, slug, summary, description, service_id nullable, featured_media_id nullable, project_date nullable, status, display_order, SEO fields, timestamps, deleted_at.
