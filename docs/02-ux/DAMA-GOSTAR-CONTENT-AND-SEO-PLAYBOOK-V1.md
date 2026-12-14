@@ -430,3 +430,17 @@ A new Home section helps visitors describe what they observe before calling:
 - visible moisture or leakage.
 
 The copy must not imply a diagnosis from symptoms alone. It asks for observations only and directs the visitor to contact the business for an initial discussion. No safety instructions, fault causes, repair guarantees, response-time promises or unsupported equipment claims are added. Keep this section informational and avoid turning symptom labels into separate SEO landing pages.
+
+
+## Service overview implementation checkpoint — 2026-12-14
+
+The public-facing Services overview has been reshaped into an image-led editorial journey with four broad entry points: cooling / split AC, heating / package systems, building installations / plumbing, and maintenance / repair. The page now includes a quick section index, descriptive explanatory copy, preparation guidance for an initial call, and an explicit scope/diagnosis disclaimer.
+
+Guardrails remain unchanged:
+- /services is still noindex, follow; do not index until the client approves the exact public service catalogue and copy.
+- Detail routes remain disabled and the service data catalogue remains empty until explicit approval.
+- The overview describes broad service areas only; it does not promise that every request, device, repair, location or project can be accepted.
+- The page uses existing conceptual SVG illustrations; these are not project photographs or evidence of completed work.
+- No request form, backend workflow, or remote diagnosis has been activated.
+
+The source-level regression test was expanded to assert the non-indexing gate, disabled detail routes, content groupings, illustrations and explicit non-diagnostic language. The test has not yet been executed; CI and runtime verification must be checked on the exact new head.
