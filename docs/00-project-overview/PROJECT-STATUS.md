@@ -202,3 +202,13 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
 - Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
 - This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.
+
+
+## API field-level contract update — 2026-12-14 (unmerged PR #53)
+
+- Issue #53 / PR #53 adds a field-level API contract register at `docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md`, stacked on PR #43's contract reconciliation branch.
+- The register separates public DTOs, authenticated admin DTOs, write payloads and private media references for every Phase 1 resource.
+- It resolves two source inconsistencies against the current DB/API baseline: general `admin_notes` remain excluded (only event-scoped history note is retained), and articles have one optional category, not multi-category, until an approved schema change.
+- Contract test IDs are linked as acceptance-design evidence only. No automated tests or OpenAPI validation were created/executed by this work.
+- Issue #42 remains OPEN and contract freeze remains BLOCKED. Backend, migrations, authentication, request persistence and private upload implementation remain gated.
+- PR #53 is Draft/open/unmerged; do not treat its branch-only documentation as merged canonical main.
