@@ -1,5 +1,14 @@
 # Current Engineering Handoff — HM-SERVICE-001
 
+## POL-20 adoption update — 2026-12-18
+
+- Central policy and mandatory Skill: [POL-20](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md) and [agent-operating-protocol](https://github.com/telar-lab/engineering-system/blob/main/skills/agent-operating-protocol/SKILL.md).
+- Local adoption branch: `docs/adopt-pol-20-agent-protocol`; PR creation is pending. This is not yet merged or verified as adopted.
+- Root `AGENTS.md` now requires documentation-first startup, no-repeat questions, autonomous safe in-scope execution, concise reporting and API/token efficiency. The docs index points to the central standard.
+- Existing client approval, security, architecture, Staging/Production and quality gates remain unchanged.
+- Conformance remains PARTIAL until local PR merge and independent evidence review.
+
+
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
