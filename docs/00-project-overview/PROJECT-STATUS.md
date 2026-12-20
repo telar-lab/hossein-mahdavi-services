@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Version:** 2.8.0  
+**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress; Phase 1 contract baseline recorded  
+**Last reviewed:** 2026-12-20  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -21,19 +21,18 @@ Client-supplied About copy describes building mechanical installations, HVAC, co
 
 Service areas received: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. Working hours and the all-working-days-except-holidays rule are confirmed in open PR #34; public use/adaptation permission for the two supplied brand images is also recorded in #34, with source assets in PR #32. Primary business phone is recorded in open PR #41, stacked on #34. These client-content changes are not yet merged to main. WhatsApp enablement, email, public address, social links, exact service catalogue, and final copy approval remain pending.
 
-Target audiences: household and commercial customers.
-
 ## 3. Commercial baseline
 
-- Phase 1 development agreement: 30,000,000 toman.
+- Phase 1 development fee: 30,000,000 toman.
+- Recorded payment schedule from the contract preparation: 15,000,000 toman at signing; 15,000,000 toman after Phase 1 completion and test deployment to the real domain/server for testing and acceptance.
+- Public release and final handover are after full settlement, as stated in the prepared contract baseline.
 - Domain, hosting/server, and third-party service charges are separate.
 - Estimated Phase 1 duration: 18–28 working days, dependent on timely client inputs and approvals.
-- Technical warranty: 60 days after handover, limited to defects in agreed and delivered functionality.
-- Optional monthly support was discussed at 1,200,000 toman with limited scope; binding only if present in the final agreement.
-- Production setup/deployment work is part of Phase 1; domain and hosting purchases are separate.
+- Technical warranty: 60 days after final handover, limited to defects in agreed and delivered functionality.
+- Optional monthly support: 1,200,000 toman, binding only if separately agreed.
 - Future phases require separate discovery, scope, and pricing.
-- Do not record payment collection arrangements in client-facing documents.
-- The signed/final agreement takes precedence over this project summary.
+- The signed/final agreement takes precedence over this project summary. The exact final DOCX/PDF artifact and signature/execution status have not been verified in this repository update.
+- See docs/08-legal-commercial/CONTRACT-RECORD-AND-REUSABLE-BASELINE.md for provenance, recorded commercial terms, and reusable drafting checklist.
 
 ## 4. Phase 1 scope
 
@@ -50,6 +49,8 @@ Calls and WhatsApp conversations are not automatically captured. Only website-su
 ## 5. Document baseline
 
 Original source texts 1–9 were supplied in the project conversation. Reconciled repository baselines are present. See DOCUMENT-TRANSFER-REGISTER.md and BASELINE-RECONCILIATION-REPORT.md. Reconciled documents are not represented as verbatim transcripts.
+
+The Phase 1 contract commercial baseline is recorded in docs/08-legal-commercial/CONTRACT-RECORD-AND-REUSABLE-BASELINE.md. This summary is not the signed contract and does not replace the exact executed DOCX/PDF.
 
 ## 6. Verified technical evidence and unresolved decisions
 
@@ -98,11 +99,11 @@ Phase 1 has one administrator account. No public registration, customer accounts
 
 ## 10. Engineering delivery model
 
-The project is led through explicit product, architecture, implementation, QA, CI, and DevOps gates. See `docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md`.
+The project is led through explicit product, architecture, implementation, QA, CI, and DevOps gates. See docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md.
 
 Required controls:
 - Issue-first scope and acceptance criteria.
-- Separate feature/fix branches and pull requests; no direct development on `main`.
+- Separate feature/fix branches and pull requests; no direct development on main.
 - Diff review and security review for sensitive changes.
 - Automated CI on the exact PR head commit; failed required checks block merge.
 - Unit, integration, end-to-end, accessibility, SEO/rendering, security, and manual QA as applicable.
@@ -114,7 +115,7 @@ Required controls:
 
 The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for main was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
 
 ## 12. Immediate next actions
 
@@ -122,6 +123,7 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
 3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
 4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
+5. When the exact final contract DOCX/PDF is available, archive the approved artifact with controlled access and update the contract record with its exact filenames, version, and execution status.
 
 ## 13. Release and truthfulness rules
 
