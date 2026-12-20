@@ -30,7 +30,7 @@ The signed contract, once executed, is the controlling legal instrument between 
 | Item | Recorded agreement baseline |
 |---|---|
 | Contracting client | Hossein Mahdavi |
-| Provider presentation | TELAR OTAGH LAB | تلار اتراق لب |
+| Provider presentation | TELAR OTAGH LAB \| تلار اتراق لب |
 | Project reference | HM-SERVICE-001 |
 | Service | Analysis, design, development, implementation, and deployment of a Persian RTL service website with public pages, single-admin panel, and service-request management |
 | Phase 1 fee | 30,000,000 toman |
