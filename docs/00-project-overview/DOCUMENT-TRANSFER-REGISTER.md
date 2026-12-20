@@ -1,15 +1,15 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 2.8.0  
+**Status:** Public/Admin UX design baseline and commercial contract record maintained  
+**Last reviewed:** 2026-12-20
 
 ## 1. Purpose and provenance
 
 The original source texts for documents 1–9 were supplied by the user in the project conversation. Repository files are reconciled project baselines prepared from those source texts and subsequent evidence checks. They are not represented as byte-for-byte or verbatim archival transcripts unless explicitly stated.
 
-The repository is the canonical source for approved requirements, decisions, design specifications, code, tests, and release records.
+The repository is the canonical source for approved requirements, decisions, design specifications, code, tests, and release records. Executed legal agreements remain controlling over project summaries and must be archived as exact artifacts when received.
 
 ## 2. Source document register
 
@@ -25,6 +25,7 @@ The repository is the canonical source for approved requirements, decisions, des
 | 8 | UI/UX Design Specification v1.0 | Yes | 02-ux/UI-UX-SPECIFICATION.md | Reconciled |
 | 9 | Design System Specification v1.0 | Yes | 03-design-system/DESIGN-SYSTEM-SPECIFICATION.md | Reconciled; final visual values pending brand review |
 | 10 | Dama Gostar initial client content | Received 2026-12-08 | 01-product/DAMA-GOSTAR-CONTENT-BASELINE.md | Recorded; client approval and asset intake pending |
+| 11 | Phase 1 software services contract baseline | Terms and final QA summary supplied in conversation 2026-12-20; exact DOCX/PDF not available to this update | 08-legal-commercial/CONTRACT-RECORD-AND-REUSABLE-BASELINE.md | Commercial baseline recorded; exact artifact and execution/signature status not verified |
 
 ## 3. Public wireframe register
 
@@ -38,6 +39,8 @@ The repository is the canonical source for approved requirements, decisions, des
 | 10.6 | About | WIREFRAME-10-6-ABOUT.md v1.0.0 | Merged in PR #11 |
 | 10.7 | Contact | WIREFRAME-10-7-CONTACT.md v1.0.0 | Merged in PR #13 |
 | 10.8 | Shared public shell and global states | WIREFRAME-10-8-SHARED-SHELL.md v1.0.0 | Merged in PR #15 |
+
+Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
 
 ## 4. Admin UX register
 
@@ -53,8 +56,6 @@ The repository is the canonical source for approved requirements, decisions, des
 | Blog management | WIREFRAME-ADMIN-BLOG.md v1.0.0 | PR #25 | Merged |
 | General Settings | WIREFRAME-ADMIN-SETTINGS.md v1.0.0 | PR #27 | Merged |
 
-Wireframe documents are textual design specifications, not Figma source files or exported high-fidelity mockups. Do not infer the existence of image exports or editable design files unless exact repository artifacts are verified.
-
 ## 5. Architecture and implementation readiness
 
 | Artifact | Repository evidence | Status |
@@ -64,12 +65,11 @@ Wireframe documents are textual design specifications, not Figma source files or
 
 ## 6. Repository implementation evidence
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+At the last recorded review, the default branch contains project documentation. Application implementation and deployment evidence must be verified independently; this register does not imply completion.
 
 ## 7. Rules
 
 - Client-supplied brand/content received on 2026-12-08 is recorded in DAMA-GOSTAR-CONTENT-BASELINE.md; do not treat it as Production-approved until confirmation is recorded.
-
 - Never label reconstructed/reconciled files as verbatim originals.
 - User-supplied source text is the requirements source of truth, subject to recorded conflict resolution.
 - Record provenance, version, status, and unresolved decisions.
@@ -77,3 +77,4 @@ At this review, the default branch contains project documentation. No applicatio
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+- The executed contract is the legal source of truth. This register and project summaries are administrative references only.
