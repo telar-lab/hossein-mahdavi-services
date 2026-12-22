@@ -22,9 +22,9 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | DATA-01 | Data inventory, classification, ownership and lifecycle | Applicable | Planned | Manual | Request data fields documented; retention/deletion and exact data-owner duties pending |
 | ARC-01 | Stable architecture decisions in ADR | Applicable | Verified | Repository / PR | ADR-0001 merged in PR #37; main SHA 1220bf...; exact-head docs CI run #48833900582 passed |
 | ARC-02 | R2/R3 design and failure review | Applicable | Planned | Manual | Contract register PR #43 open; threat, failure, recovery and privacy decisions incomplete |
-| DEV-01 | Issue → branch → PR for material changes | Applicable | Implemented | Manual | Current material changes use PRs; branch protection remains disabled |
+| DEV-01 | Issue → branch → PR for material changes | Applicable | Deviation found / Open | Manual | Two main commits after 7a925 have no associated PRs; origin/approval UNKNOWN. Main remains unprotected; manual controls do not prevent admin bypass. See MAINLINE-DRIFT-RECONCILIATION-2026-12-14.md |
 | DEV-02 | Independent review proportionate to risk | Applicable | Planned | Manual | No independent human reviewer requirement enforced; review evidence to be recorded per PR |
-| DEV-03 | Exact-SHA CI | Applicable | Verified (limited scope) | CI | Docs run #48833900582 on PR #37 exact head; post-merge #48964568665. Web Quality run #48950483920 on PR #45 exact head. No backend CI yet |
+| DEV-03 | Exact-SHA CI | Applicable | Verified (historical limited scope) / Current heads NOT VERIFIED | CI | Docs #48833900582/#48964568665 and older PR #45 code SHA evidence are historical; main run #321 and current PR #43/#45/#48 runs fail before steps/logs. No current exact-head PASS. No backend CI |
 | DEV-04 | Secret and restricted-data handling | Applicable | Implemented | Manual | AGENTS / security docs prohibit committing secrets and private customer data; automated secret scan not evidenced |
 | DEV-05 | Dependency audit and patching | Applicable | Not Assessed | CI / Unknown | No dependency audit evidence; PR #45 has no lockfile |
 | QA-01 | Acceptance criteria and test plan | Applicable | Implemented | Manual | Issue #44 and PR #45 contain scope and acceptance; coverage remains limited |
@@ -61,11 +61,11 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 ## Summary
 
 - Controls recorded: 46 (43 Applicable; 3 Not Applicable to Phase 1)
-- Verified: 2 (ARC-01 and DEV-03 within explicitly limited scope)
+- Verified: 1 (ARC-01); DEV-03 is historical limited evidence only and current exact-head CI remains NOT VERIFIED.
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
 - Approved exceptions: none recorded
-- Critical / High findings: no critical/high technical finding asserted by this documentation-only baseline; unresolved R2 data/security/hosting dependencies remain material blockers
+- Critical / High findings: no Critical technical finding asserted; High governance/process finding exists for unlinked main commits and dirty PR #45 base; unresolved R2 data/security/hosting dependencies remain material blockers
 - Overall audit outcome: PARTIAL
 
 ## Important limitations
