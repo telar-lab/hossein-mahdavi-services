@@ -3,7 +3,7 @@
 **Project:** HM-SERVICE-001  
 **Project ID:** HM-SERVICE-001  
 **Owner / client:** Hossein Mahdavi  
-**Delivery team:** Telar Otagh Lab  
+**Delivery team:** Telar Otragh Lab  
 **Version:** 1.0.0  
 **Status:** Operating baseline proposal; implementation gates pending
 

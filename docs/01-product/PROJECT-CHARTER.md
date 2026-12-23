@@ -3,7 +3,7 @@
 **Project:** Hussein Mahdavi Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Client:** Hossein Mahdavi — Sari, Iran  
-**Delivery team:** Telar Otagh Lab  
+**Delivery team:** Telar Otragh Lab  
 **Version:** 1.0.0 — reconciled baseline  
 **Status:** Baseline; client business facts remain subject to confirmation.
 
