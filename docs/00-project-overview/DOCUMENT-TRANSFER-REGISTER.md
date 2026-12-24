@@ -89,6 +89,7 @@ Main currently contains documentation and the Documentation Quality workflow; it
 | POL-20 local adoption | PR #58 head `cf6423f6d2ca104be1386ac9ec787ff532cde9d4` synchronized with current main | Open/unmerged; no exact-head workflow run returned |
 | Contract / database proposals | PR #43, #53, #54, #56; Issue #42 remains open | Documentation proposals only; no OpenAPI freeze, migrations, backend or executable contract tests |
 | Client content approvals | PR #32, #34, #41 | Open/unmerged; do not treat as canonical main content |
+| Contract baseline | PR #60 / `docs/08-legal-commercial/CONTRACT-RECORD-AND-REUSABLE-BASELINE.md` | Draft/open; derived from conversation; exact DOCX/PDF and signature/execution status not verified |
 | Production / Staging | No authorized release evidence; prior R3 Vercel Production-target finding remains unresolved | No action performed; exact approval required |
 
 This register supersedes the dated implementation statement in Section 6. Open PR branches are evidence of work in progress, not merged product capability or client publication approval.
