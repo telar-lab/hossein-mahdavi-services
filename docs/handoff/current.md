@@ -3,7 +3,7 @@
 **Project:** Dama Gostar Service Platform  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Project ID:** HM-SERVICE-001  
-**Handoff date:** 2026-12-14  
+**Handoff date:** 2026-12-24  
 **Canonical brand:** «دما گستر»  
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
 **Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
@@ -193,6 +193,15 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - New test IDs: REQ-015/016, DASH-001, ST-009, SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, PUB-010/011.
 - The API Contract and OpenAPI Coverage Matrix now defer to the UX-reconciled Admin API Operation Inventory: category endpoints are lookup-only; media endpoints are scoped; redirects are supporting slug behavior, not standalone CRUD.
 - Static cross-document audit found 145 unique test ID definitions and no undefined IDs in the operation inventory. This is not executable test or OpenAPI validation.
-- PR #66 is stacked on PR #56, current head `b876749a62de939eeb8eba3489ef2c50e1c143b6`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`.
+- PR #66 is stacked on PR #56, current head `55baa2725782bac614b882a54331fc6babd8c893`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`.
 - Exact-head Documentation Quality run #51616664977 completed with failure; job #159541973036 returned `steps=null` and `logs_url=null`. No validator execution is evidenced. Exact-head validation is **NOT VERIFIED**, not PASS or an evidenced content defect. No blind retry or workflow weakening.
 - Issue #42 remains open; no backend, API endpoint, migration, auth, request persistence or private upload implementation is authorized.
+
+
+## 20. Shared response and query contract reconciliation — 2026-12-24
+
+- Follow-up work on branch `docs/42-contract-traceability-reconciliation`, based on PR #66 head `55baa2725782bac614b882a54331fc6babd8c893`, reconciles stale matrix language with the completed 50-operation traceability inventory.
+- The earlier matrix statement that CMS/admin operation decomposition was still outstanding is superseded. The remaining work is field-level DTO/query allowlists, response/error schemas, owner/host decisions, OpenAPI 3.1 and executable tests.
+- API Contract, Field-Level Contract Register and OpenAPI Coverage now agree on body-bearing 200/201 envelopes, bodyless 204, `meta.pagination`, `MALFORMED_REQUEST`/400, `INVALID_QUERY_PARAMETER`/422, `VALIDATION_ERROR`/422 and endpoint-specific conflict/upload/rate-limit mappings.
+- Added shared acceptance-design cases API-001–010. Static test-ID definitions now total 155, subject to the validation recorded in the PR; these are not executable tests.
+- No backend, endpoint, migration, auth, persistence, upload implementation, client decision, hosting change or deployment was performed. Issue #42 remains open and implementation-blocking.
