@@ -52,8 +52,10 @@ The existing logical `media_files` model records `visibility` as public/private 
 
 - `adminMediaUpload` is exclusively for shared content media; request attachments are submitted through the separate public request flow.
 - Resource-specific attach operations validate that the media record is eligible for the requested content relation (featured media, gallery image, logo or Open Graph media).
-- A staged/unattached upload is derived from a private media row with no content-media relation. It is not a new persisted lifecycle status.
-- Public eligibility is derived from at least one approved, published relation; a client cannot set `visibility=public`.
+- A staged/unattached admin content upload is derived from a private media row with no content-media relation. It is not a new persisted lifecycle status or a request attachment.
+- Request intake must persist the request and its `service_request_attachments` relations atomically; if storage is written before the DB transaction, a failed transaction must trigger compensating object cleanup so no unattached durable request-media row remains.
+- Media class is enforced from the relation lifecycle and server-side operation path, not a persisted purpose column. A media row must never be linked across request-attachment and public-content relation classes.
+- Public eligibility is derived from at least one approved, published content relation; a client cannot set `visibility=public`.
 - The server must prevent a request-attachment relation from being reused as public content media. If future requirements need explicit media purpose/state, that schema change must be reviewed separately against the DB and FK contracts.
 
 ## 3. Candidate operation additions and clarifications
