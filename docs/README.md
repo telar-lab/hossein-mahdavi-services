@@ -40,3 +40,10 @@ The project was designed in conversation before this repository was created. Som
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
 Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
+
+## Current engineering state — 2026-12-24
+
+- [Project Status](00-project-overview/PROJECT-STATUS.md) and [Current Engineering Handoff](handoff/current.md) carry the live branch/CI/gate checkpoint; historical snapshots are explicitly labelled.
+- [Project Engineering Profile](project-profile.md) and [Dependency and Blocker Register](engineering/dependencies.md) record current source, CI, client, host and R3 Production blockers.
+- Local POL-20 adoption is proposed in [PR #58](https://github.com/telar-lab/hossein-mahdavi-services/pull/58), open/unmerged and not exact-head validated. Central POL-20 is approved; local adoption is not yet claimed.
+- Main SHA: `a03d92bcb0641ef04a9918cb415603df199d483a`; PR #61 merged Documentation Quality routing to the private runner. PR #63 is testing application workflows on the same runner; exact-head runs remain queued at the latest checkpoint.
