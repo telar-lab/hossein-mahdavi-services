@@ -98,3 +98,8 @@ PR #54 adds `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` as a candidate quer
 - PR #54 updates `ADMIN-QUERY-AND-INDEX-PLAN.md` with candidate IDX-23–IDX-25 for service, portfolio-project and article featured-media FK columns.
 - Business-settings media reference remains undefined; its field/index is intentionally not guessed.
 - No migration or database validation occurred. Candidates require engine/FK/composite-index review before implementation.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+PR #54's `ADMIN-QUERY-AND-INDEX-PLAN.md` now correctly states that the candidate register contains 25 entries (IDX-01–IDX-25), not 22. This corrects documentation arithmetic only; it does not recommend creating all 25 indexes. Engine-generated FK indexes, left-prefix composite coverage, duplicate indexes and actual query plans still require verification on the purchased MySQL-compatible host. No DB or performance tests ran.
