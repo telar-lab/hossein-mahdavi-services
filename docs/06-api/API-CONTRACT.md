@@ -14,19 +14,21 @@
 
 ## 2. Response shape
 
-Success:
-- success: true
-- message: optional human-readable message
-- data: resource or result
-- meta: pagination or other metadata when relevant
+Success responses with a body (200/201):
+- `success: true`
+- `message`: optional human-readable message
+- `data`: typed resource or operation result; required when a success body is returned
+- `meta`: optional metadata; paginated collections use `meta.pagination` with `page`, `per_page`, `total`, and `last_page`
 
-Error:
-- success: false
-- message: safe user-facing message
-- errors: optional field-level validation errors
-- code: stable machine-readable error code
+A 204 response has no body and is used only when the operation contract explicitly declares no representation (for example, a successful logout or detach action if selected by the final operation schema). Do not wrap a 204 response in JSON.
 
-HTTP codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500, 503. Do not expose stack traces or secrets.
+Error responses:
+- `success: false`
+- `message`: safe user-facing message
+- `code`: stable machine-readable error code
+- `errors`: optional field-keyed arrays of safe validation messages; omit when not applicable
+
+Use the stable status/code mapping in Section 8. Do not expose stack traces, SQL details, storage paths, secrets or session values.
 
 ## 3. Authentication
 
@@ -86,11 +88,11 @@ Request list supports search by name/phone, filters by service/status/date, stab
 
 ## 7. Pagination and query rules
 
-Use page/per_page pagination for Phase 1. Engineering default: `per_page=10`, maximum `100`, minimum `1`; invalid values return `422 VALIDATION_ERROR`. Use deterministic ordering with `created_at` plus unique `id` tie-breaker. Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
+Use `page` and `per_page` pagination for Phase 1. Engineering default: `page=1`, `per_page=10`, minimum `1`, maximum `100`. Unknown or unsupported query keys return `422 INVALID_QUERY_PARAMETER`; invalid values for known pagination/filter fields return `422 VALIDATION_ERROR`. Use deterministic ordering with the selected sort field and unique `id` tie-breaker (default newest-first by `created_at`, then `id`). Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
 
 ## 8. Error codes
 
-Use stable machine codes, independent of framework exception names. Initial catalogue proposal: `INVALID_QUERY_PARAMETER` (400), `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` (409), `UPLOAD_TOO_LARGE` (413), `UNSUPPORTED_MEDIA_TYPE` (415), `VALIDATION_ERROR` / `INVALID_UPLOAD_CONTENT` (422), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500), and `SERVICE_UNAVAILABLE` (503). Map endpoint-specific status behavior in OpenAPI. Field errors should be actionable; Persian presentation belongs in the UI layer.
+Use stable machine codes, independent of framework exception names. Initial catalogue: `MALFORMED_REQUEST` (400); `UNAUTHENTICATED` (401); `FORBIDDEN` (403); `NOT_FOUND` (404); `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` (409); `UPLOAD_TOO_LARGE` (413); `UNSUPPORTED_MEDIA_TYPE` (415); `INVALID_QUERY_PARAMETER`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT` (422); `RATE_LIMITED` (429); `INTERNAL_ERROR` (500); `SERVICE_UNAVAILABLE` (503). `INVALID_QUERY_PARAMETER` is reserved for unknown/unsupported query keys; `VALIDATION_ERROR` covers invalid values for recognized parameters and invalid request fields. `MALFORMED_REQUEST` covers malformed JSON or structurally unreadable request bodies. Upload-specific codes apply only when the relevant upload operation and policy are approved. Map endpoint-specific status behavior in OpenAPI. Field errors should be actionable; Persian presentation belongs in the UI layer.
 
 ## 9. Caching and revalidation
 
