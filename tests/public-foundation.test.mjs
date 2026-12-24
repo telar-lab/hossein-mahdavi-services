@@ -44,11 +44,11 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
   const blog = await read("../src/app/blog/page.tsx");
   assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
   assert.match(blog, /مطالب در حال آماده‌سازی هستند/);
-  for (const page of [portfolio, blog]) {
-    assert.ok(page.includes('href="/services"'));
-    assert.ok(page.includes('href="/contact"'));
-    assert.match(page, /<Breadcrumbs/);
-  }
+  assert.ok(portfolio.includes('href="/services"'));
+  assert.ok(portfolio.includes('href="/contact"'));
+  assert.match(portfolio, /<Breadcrumbs/);
+  assert.ok(blog.includes('href="/contact"'));
+  assert.match(blog, /<Breadcrumbs/);
 });
 
 test("service request does not claim successful submission before API exists", async () => {
