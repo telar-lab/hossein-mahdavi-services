@@ -227,3 +227,11 @@ Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality 
 - Published resource slug changes must persist redirect records atomically with the slug update; public resolution remains in the Next.js server layer.
 - Candidate test-design IDs MED-014–024 and RED-005–008 were added. No executable tests, OpenAPI, backend, migrations or storage implementation were created.
 - PR #56 is stacked on PR #53 and remains Draft/open/unmerged. Issue #42 remains OPEN; owner approval, retention, media policy and hosting limits remain unresolved.
+
+
+## Media contract consistency correction — 2026-12-24
+
+- Reconciled the media upload proposal with the current logical DB model and FK/Delete Matrix.
+- Corrected stale test scenarios MED-015/016 that still referred to a persisted media purpose; now they validate MIME/signature and cross-class relation rejection.
+- Clarified that admin content uploads may remain private/unattached as staged content media, while request intake must create request and attachment relations atomically. No persisted purpose/staging-state column is introduced.
+- Documentation-only; no endpoint, migration, DB schema or executable test changed. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
