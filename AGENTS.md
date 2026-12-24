@@ -6,6 +6,15 @@
 **Document status:** Approved baseline rules  
 **Version:** 1.0.0
 
+## Mandatory read-first and autonomous execution — POL-20
+- Before each new task or continuation, read the central Engineering System instructions, POL-20 and relevant Skill, then inspect this repository's current instructions, PROJECT_RULES.md, docs index, Project Profile, current handoff/status, relevant ADRs, Issues/PRs, registers and reports.
+- Verify live branch, commit, PR and CI state when freshness matters; dated handoffs are snapshots, not live truth.
+- Search this conversation, central/project documentation and available decision records before asking the owner to repeat information. Never ask for already-documented facts.
+- Complete safe, reversible work within approved scope without routine confirmation. Do not ask whether to continue after a clear instruction or narrate tool calls.
+- Ask only for a material fact that cannot be retrieved or safely inferred. Preserve client-confirmation requirements and stop at exact human approval boundaries.
+- Prefer local Git/CLI and targeted reads; avoid unnecessary API/PAT calls, duplicate full reads, purposeless polling and unbounded retries. Respect rate limits and never expose token values.
+- Report meaningful outcomes, blockers, risks and decisions concisely.
+- Central standard: [POL-20](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md); central Skill: [agent-operating-protocol](https://github.com/telar-lab/engineering-system/blob/main/skills/agent-operating-protocol/SKILL.md); central change: [PR #41](https://github.com/telar-lab/engineering-system/pull/41).
 ## 1. Source of truth
 - This repository is the canonical, version-controlled source for project requirements, decisions, design specifications, code, tests, and release records.
 - Read this file, `PROJECT_RULES.md`, and the relevant documents under `docs/` before making changes.
