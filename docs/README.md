@@ -40,3 +40,7 @@ The project was designed in conversation before this repository was created. Som
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
 Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
+
+
+## Company-wide agent operating standard
+All contributors and assistants must follow [POL-20 — Agent Operating, Documentation-First and API Efficiency](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md) and the [agent-operating-protocol Skill](https://github.com/telar-lab/engineering-system/blob/main/skills/agent-operating-protocol/SKILL.md). Central adoption is tracked by [engineering-system PR #41](https://github.com/telar-lab/engineering-system/pull/41). Local adoption is proposed in [PR #58](https://github.com/telar-lab/hossein-mahdavi-services/pull/58), now synchronized with current main at merge commit `8be154abf8644bc616676efc5666f6a08cde0e3e`; exact-head CI and merge remain pending. Conformance remains PARTIAL until adoption is merged and controls are independently verified.
