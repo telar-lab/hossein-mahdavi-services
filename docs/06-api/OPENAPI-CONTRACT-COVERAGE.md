@@ -142,8 +142,10 @@ Once schemas are resolved, CI must:
 - parse and validate the OpenAPI 3.1 document;
 - fail on unresolved local references and duplicate operation IDs;
 - verify every implemented endpoint has an operation, request/response schema, auth classification and documented error responses;
-- test success and error envelopes;
-- test pagination bounds, stable ordering and rejected unknown filters;
+- test success/error envelopes and bodyless 204 semantics (API-001–003);
+- test pagination metadata, bounds, stable ordering and rejected unknown filters (API-004–006);
+- test malformed request and unsupported media-type mapping (API-007/008);
+- test upload size and rate-limit responses when their owner/host/security gates are finalized (API-009/010);
 - test admin authentication and server-side authorization, including direct-object access;
 - test request idempotency/replay and atomic initial history creation;
 - test status transition allowlist and append-only history;
@@ -232,6 +234,6 @@ Until these decisions and exact-head validation are complete, OpenAPI remains a 
 
 ## 15. Operation-to-test traceability update — 2026-12-24
 
-The candidate operation inventory now maps all 50 operation rows in its primary table to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. New admin operation test suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, REQ-015/016, DASH-001, ST-009 and PUB-010/011 are acceptance design only. They are not executable tests.
+The candidate operation inventory maps all 50 primary operation rows to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. Admin operation suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, REQ-015/016, DASH-001, ST-009 and PUB-010/011 plus shared response/error tests API-001–010 are acceptance design only; they are not executable tests.
 
 The generic admin CRUD line in the earlier matrix is superseded by the UX-reconciled operation inventory: category APIs are lookup-only; media APIs are scoped; redirects are supporting behavior. OpenAPI remains blocked until owner/host decisions and exact field/error schemas are stable.
