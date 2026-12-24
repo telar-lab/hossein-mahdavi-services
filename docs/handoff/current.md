@@ -123,3 +123,14 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## Live CI execution update — 2026-12-24 19:02 UTC
+
+PR #63 remains Draft/open at exact head `61f8f20091df18829186f544322fc0a267c726a1`.
+- Web Quality #51615139151 / job #159536894126: completed cancelled; no executable application-quality step is evidenced.
+- Documentation Quality #51615139170 / job #159536894903: setup and checkout passed, Python setup was cancelled, and the validator steps were skipped.
+- Browser Quality #51615139537 / job #159536895673: still in progress at the last observation; checkout and Node setup passed, while `npm ci` remained in progress. Browser installation and tests had not started.
+- Browser job log retrieval returned BlobNotFound/404. No cause is inferred. No test PASS or application defect is claimed.
+
+**Next action:** wait for the active Browser job to conclude; inspect exact steps/logs; then correct any evidenced runner/dependency issue and retry only justified cancelled jobs. Do not duplicate active jobs, change browser coverage, or weaken tests.
