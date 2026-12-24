@@ -176,3 +176,18 @@ PR #45's current branch includes a lockfile; older statements that it has no loc
 3. Continue Issue #42 technical contract reconciliation and record owner/host decisions as blockers; do not begin backend implementation.
 4. Reconcile stale branches with current main only through explicit merge commits/PRs, preserving stacked provenance.
 5. Refresh this status, the dependency/control registers and handoff after each material merge or verified check.
+
+
+## Exact-head private-runner execution update — 2026-12-24 19:02 UTC
+
+The latest observed PR #63 runs on exact head `61f8f20091df18829186f544322fc0a267c726a1` are no longer all queued:
+
+| Workflow | Run / job | Observed state | Executed evidence |
+|---|---|---|---|
+| Web Quality | #51615139151 / #159536894126 | Completed — cancelled | Only job setup was exposed; no application install, lint, typecheck, build, audit or source-test step is evidenced. |
+| Documentation Quality | #51615139170 / #159536894903 | Completed — cancelled | Job setup and checkout succeeded; Python setup was cancelled; validator and repository documentation steps were skipped. |
+| Browser Quality | #51615139537 / #159536895673 | In progress at 19:02 UTC | Checkout and Node setup succeeded; `npm ci` was still in progress. Playwright installation, browser installation, E2E, axe and screenshot steps had not started. |
+
+A log retrieval attempt for the active Browser job returned BlobNotFound/404. No root cause is established for the cancelled jobs or the prolonged dependency-install step. These outcomes are NOT VERIFIED, not application test failures, and not PASS. The exact PR #63 head remains without a completed application-quality result.
+
+Do not start duplicate runs while Browser Quality is active. After it concludes, inspect the final step/log evidence, determine whether runner/network/dependency provisioning needs correction, then retry only cancelled checks if justified. Preserve Chromium, Firefox, WebKit and the complete test suite; do not skip or weaken checks.
