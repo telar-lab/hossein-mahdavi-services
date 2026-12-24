@@ -32,8 +32,8 @@ concurrency:
 
 jobs:
   quality:
-    # Web Quality uses a clean hosted runner; standard public-repository runners are free.
-    runs-on: ubuntu-24.04
+    # Fork PRs use an ephemeral GitHub-hosted runner; trusted same-repository events use the private runner.
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON('["self-hosted", "linux-ci", "hossein-mahdavi-services"]') }}
     timeout-minutes: 30
     steps:
       - name: Checkout
