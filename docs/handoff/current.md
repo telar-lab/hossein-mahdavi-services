@@ -168,3 +168,12 @@ Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 exact head `61f8f2
 - Vercel env inventory is empty with decryption disabled; public indexing remains off by default. Existing READY Production-target deployment from feature branch remains unresolved; current main Production-target deployment is ERROR. Public reachability not verified.
 - Main branch protection absent; public GitHub Free supports it, but integration admin permission unavailable.
 - Documentation-only branches trigger failed Vercel preview builds because main lacks app source. No Vercel settings changed.
+
+## Current runner identity and CI handoff — 2026-12-24 19:30 UTC
+
+- Do not refer to the Dama trusted same-repository runner as MSI: completed PR #69 run #51649693681 reports `telar-private-ci-dama`, Linux/X64. Its physical host is not proven by job logs.
+- PR #63 exact head `1c92c8caae1ebb99846dce84cf4e790e68e179fa`: Browser #51652643904 hosted and installing browsers; Web #51652644175 and Docs #51652643974 queued on the repository-scoped runner.
+- PR #70 exact head `9b24613c0f0c3dc62650834d61bf95c38cb56369`: Browser #51652833514 hosted/in progress; Web #51652833457 and Docs #51652833446 queued.
+- PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`: Docs run #51649693681 passed on `telar-private-ci-dama`.
+- Browser is always hosted; Web/Docs trusted same-repo use the repo-scoped runner; public forks use hosted.
+- No host/runner permission changes. Main security fix remains unmerged; owner approval required because main merge may trigger a Vercel Production-target build.

@@ -252,3 +252,16 @@ This section supersedes earlier notes that the content/accessibility correction 
 - Main protection is currently absent: `protected=false`, rulesets empty. Public GitHub Free supports branch protection/rulesets, but this integration cannot administer them (403).
 
 G4 and Issue #42 remain blocked. No merge, backend, migration, auth, request persistence, private upload, Staging/Production, DNS, alias, domain, Vercel setting, secret or client communication was performed.
+
+## Superseding runner identity correction — 2026-12-24 19:30 UTC
+
+Earlier sections describing the trusted same-repository runner as MSI are superseded by exact job-log evidence:
+- PR #69 exact-head Documentation Quality run #51649693681 completed SUCCESS.
+- Its `Record runner identity` step reports `runner_name=telar-private-ci-dama`, `runner_os=Linux`, `runner_arch=X64`.
+- The workflow's repository-scoped labels are `self-hosted`, `linux-ci`, `hossein-mahdavi-services`.
+- This establishes the runner identity used by the job, but does not establish the underlying physical host. Do not call it MSI or Mac, and do not infer that it is the same host as the Otragh runner without independent host evidence.
+- Trusted same-repository Web/Docs jobs use this runner. Browser Quality is now GitHub-hosted Ubuntu for all events.
+- PR #63 exact head `1c92c8caae1ebb99846dce84cf4e790e68e179fa`: Browser #51652643904 on hosted Ubuntu, browser installation in progress; Web #51652644175 and Docs #51652643974 queued.
+- PR #70 exact head `9b24613c0f0c3dc62650834d61bf95c38cb56369`: Browser #51652833514 in progress on hosted Ubuntu; Web #51652833457 and Docs #51652833446 queued.
+- PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`: Docs #51649693681 SUCCESS on `telar-private-ci-dama`.
+- No runner host, permissions or services were changed.

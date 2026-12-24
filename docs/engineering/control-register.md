@@ -118,3 +118,11 @@ Branch `fix/phase1-content-integrity-mobile-nav`, based on PR #63 head `61f8f200
 - Main protection is absent (`protected=false`, rulesets empty); public GitHub Free supports branch protection/rulesets; connected integration lacks admin permission.
 - Vercel env inventory (decrypt=false): `envs=[]`, `hiddenProductionEnvCount=0`; no indexing override, so source default keeps public indexing disabled.
 - Production R3: READY old Production-target deployment remains from feature branch, latest main Production-target build is ERROR due missing root layout; public reachability not verified. No Production/domain action.
+
+## Runner identity evidence — 2026-12-24
+
+- Trusted same-repository Web/Docs runner identity is `telar-private-ci-dama` (Linux/X64), evidenced by completed PR #69 Documentation Quality run #51649693681.
+- Assigned labels: `self-hosted`, `linux-ci`, `hossein-mahdavi-services`.
+- The job log does not establish physical host/hardware. Do not describe this runner as MSI or Mac without separate host evidence.
+- Browser Quality moved to GitHub-hosted `ubuntu-24.04` for all events, using free standard public-repository runners and avoiding host-specific browser dependencies.
+- Public fork PRs use hosted runners. No fork PR is routed to a persistent self-hosted host.

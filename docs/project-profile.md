@@ -164,3 +164,12 @@ Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 head `61f8f20091df
 - Main protection absent; public GitHub Free supports branch protection/rulesets, but connector lacks admin write/read. Issue #33 open.
 - Existing Production-target deployment from feature branch remains owner-approval blocked; main production-target build failed due missing app source; public reachability not verified.
 - No backend, migrations, auth, request persistence, private uploads, Staging/Production, DNS, alias, Vercel settings or client content publication. G4 and Issue #42 remain blocked.
+
+## Runner identity correction — 2026-12-24
+
+- The Dama repository's completed PR #69 Documentation Quality run #51649693681 reports runner `telar-private-ci-dama`, Linux/X64. Its underlying physical host is not established by the GitHub job log; previous references to MSI are superseded.
+- Browser Quality now uses free GitHub-hosted Ubuntu for all events. Web/Docs trusted same-repository runs use the repository-scoped `telar-private-ci-dama` runner; public forks use hosted.
+- PR #63 current head `1c92c8caae1ebb99846dce84cf4e790e68e179fa`: Browser #51652643904 in progress; Web #51652644175 and Docs #51652643974 queued.
+- PR #70 current head `9b24613c0f0c3dc62650834d61bf95c38cb56369`: Browser #51652833514 in progress; Web #51652833457 and Docs #51652833446 queued.
+- PR #69 exact-head Docs Quality #51649693681 passed.
+- No runner host or permissions changed.

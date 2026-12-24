@@ -58,3 +58,5 @@ No host/runner permissions, secrets, Vercel settings, Production, DNS, customer 
 10. Vercel docs-only Preview builds fail because app source is not on main. Do not change Vercel ignore/build settings without owner approval.
 
 No host/runner permissions, secrets, Vercel settings, Production, DNS, customer data or client communication changed.
+
+| 2026-12-24 | CI runner identity corrected from completed PR #69 exact-head logs: `telar-private-ci-dama`, Linux/X64. Browser matrix moved to GitHub-hosted Ubuntu; Web/Docs same-repo remain on repository-scoped self-hosted runner. No host configuration changed. | PR #69 run #51649693681; PR #63 #51652643904; PR #70 #51652833514 |
