@@ -114,27 +114,26 @@ Do not expose stack traces, SQL details, storage paths, secrets, session values 
 
 ## 7. Technical decisions that can be specified without changing product policy
 
-These can be completed as engineering contracts once their exact values are reviewed:
+The following engineering contracts do not change product scope. They are sufficiently specified to become the baseline for OpenAPI authoring and corresponding tests, while endpoint-specific schemas still require review:
 
-1. Use server-generated UTC timestamps for absolute events; render in Asia/Tehran. A time-of-day preference must not be converted to UTC.
-2. Body-bearing success responses use a typed `data` member; paginated responses expose `meta.pagination` with `page`, `per_page`, `total`, and `last_page`. HTTP 204 responses have no body.
-3. Use `MALFORMED_REQUEST`/400 for unreadable request bodies; `INVALID_QUERY_PARAMETER`/422 for unknown query keys; `VALIDATION_ERROR`/422 for invalid values of recognized fields or parameters; preserve endpoint-specific 401/403/404/409/413/415/429/500/503 mappings as listed in Section 5.
-4. Keep error envelopes safe and stable: `success=false`, `message`, `code`, and optional field-keyed `errors`; never return framework diagnostics or storage/session details.
-2. Use deterministic pagination ordering with a unique tie-breaker.
-3. Reject unknown sort/filter keys and invalid page-size values.
-4. Insert request status and its history event in one database transaction.
-5. Keep history append-only at the application/API layer; expose no update/delete endpoint.
-6. Keep request, admin, session and private-media responses `Cache-Control: private, no-store`.
-7. Use random storage names and private storage for customer attachments; authorize every read.
-8. Validate image signature and decoded content, not only extension or client-provided MIME.
-9. Never expose sequential database identifiers as public authorization tokens.
-10. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
-11. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
-12. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified.
-13. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General admin notes remain excluded pending approval.
-14. Keep secrets outside Git and browser bundles.
+1. Generate absolute event timestamps on the server in UTC; render them in Asia/Tehran. A time-of-day preference must not be converted to UTC.
+2. Use deterministic pagination ordering with a unique tie-breaker. Default to page 1 and per_page 10; enforce per_page from 1 through 100.
+3. Reject unknown/unsupported sort and filter keys with `422 INVALID_QUERY_PARAMETER`; reject invalid values for recognized query fields with `422 VALIDATION_ERROR`.
+4. Body-bearing 200/201 success responses use `success=true`, required typed `data`, optional safe `message`, and optional `meta`. Paginated responses use `meta.pagination` with `page`, `per_page`, `total`, and `last_page`. A 204 response has no body.
+5. Malformed or unreadable request bodies return `400 MALFORMED_REQUEST`. Error envelopes use `success=false`, safe `message`, stable `code`, and optional field-keyed `errors`; never expose framework diagnostics or storage/session details.
+6. Insert request status and its initial history event in one database transaction; return success only after commit.
+7. Keep request status history append-only at the application/API layer; expose no update/delete endpoint.
+8. Keep request, admin, session and private-media responses `Cache-Control: private, no-store`.
+9. Use random storage names and private storage for customer attachments; authorize every read. Storage identifiers/paths are never returned.
+10. Validate image signature and decoded content, not only extension or client-provided MIME.
+11. Never expose sequential database identifiers as public authorization tokens or customer tracking secrets.
+12. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
+13. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
+14. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
+15. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General admin notes remain excluded pending explicit owner approval.
+16. Keep secrets outside Git and browser bundles.
 
-Each decision must be backed by an automated contract/security test before the corresponding endpoint is considered implemented.
+The shared response/error/query behavior is covered by API-001–010 in the contract test matrix. These are acceptance scenarios only; executable tests must be authored and run before the corresponding endpoint is considered implemented. Owner/client decisions and host-dependent values listed in Section 6 are deliberately not inferred by these technical defaults.
 
 ## 8. Required OpenAPI validation and contract tests
 
