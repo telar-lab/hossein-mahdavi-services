@@ -218,3 +218,19 @@ Do not automatically rerun these jobs until the cancellation source and runner s
 - Main SHA `a03d92bcb0641ef04a9918cb415603df199d483a` is unprotected; branch API reports `protected=false`, rulesets list is empty. GitHub documents protected branches/rulesets as available on public repositories with Free. The connected integration receives 403 for branch-protection administration and exposes no write action; configuration remains outstanding.
 - Vercel recheck: existing READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is sourced from `feat/44-phase1-application-foundation` at SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, with alias `hossein-mahdavi-services.vercel.app`. Project SSO protection is `all_except_custom_domains`, password protection is off, and the project domain is verified; public reachability is not verified. Latest main Production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` failed with `missing_root_layout` because main is docs-only and lacks app source. PR #63 has a READY Preview deployment `dpl_HrcQpGjSWzUeC2ifDSUuKP3KgjoR` on SHA `f02612702000071fbbef6e96d90ebbc17d959702`.
 - No host, runner permissions, secrets, Vercel settings, aliases, DNS, deployment, Production or client data changed. G4 remains blocked and Issue #42 still blocks backend/API/DB/auth/request persistence/private uploads.
+
+## Non-visual content and accessibility correction branch — 2026-12-24 19:18 UTC
+
+A focused correction branch was prepared from PR #63's exact base head `61f8f20091df18829186f544322fc0a267c726a1`:
+
+- Branch: `fix/phase1-content-integrity-mobile-nav`
+- Latest commit: `22031f4a84299a9918534b4ec1d9a46c7c57b614`
+- About: removed unapproved tagline and unapproved company-history/positioning copy; page remains noindex and clearly pending approved content.
+- Home and Services: retained only recorded broad service domains; removed detailed task/acceptance claims pending final client service-catalogue approval.
+- Mobile navigation: aligned CSS with the current button-based markup, explicitly hides the panel when its `hidden` attribute is set, and styles the real `header-call` class.
+- Accessibility/typography: labelled Services disclaimer and inactive request sections; removed negative letter spacing from the Persian home heading while preserving the Latin DG mark treatment.
+- Regression checks: updated `tests/public-foundation.test.mjs` to reflect current approved content boundaries and actual empty-state copy.
+
+A source-level harness executed the 25 assertions in that test file against the exact branch files: **25/25 passed**, and the test source parsed successfully. The referenced logo/font/license assets were verified to exist. This is not a full Node test-runner or `npm test` execution; no install, build, Playwright, axe, screenshot or rendered visual QA was run. No CI PASS is claimed.
+
+The branch has not yet been opened as a PR and has not been merged or deployed. This avoids starting another workflow while the preceding PR #63 runs were cancelled and their initiator/cause remains unknown. G4 visual handoff remains blocked; no visual direction or major layout redesign was approved or implemented. Issue #42 and backend/API/privacy gates remain open.
