@@ -257,7 +257,8 @@ test("premium public art direction avoids publishing the unapproved tagline and 
   const home = await read("../src/app/page.tsx");
   const css = await read("../src/app/globals.css");
   assert.doesNotMatch(home, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.doesNotMatch(css, /\.dg-cover h1[^}]*letter-spacing:\s*-/);\n  assert.match(css, /\.dg-cover h1[^}]*letter-spacing:normal/);
+  assert.doesNotMatch(css, /\.dg-cover h1[^}]*letter-spacing:\s*-/);
+  assert.match(css, /\.dg-cover h1[^}]*letter-spacing:normal/);
   assert.match(css, /--color-blue:#1768a8/);
   assert.match(css, /--color-navy:#101923/);
 });
