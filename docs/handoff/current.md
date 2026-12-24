@@ -1,5 +1,67 @@
 # Current Engineering Handoff — HM-SERVICE-001
 
+**Live checkpoint:** 2026-12-24  
+**Current main:** `a03d92bcb0641ef04a9918cb415603df199d483a`  
+**Repository:** [telar-lab/hossein-mahdavi-services](https://github.com/telar-lab/hossein-mahdavi-services)  
+**Central baseline:** Engineering System v1.0.0, immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`; central POL-20 v1.0.0 approved, local adoption pending PR #58.
+
+> The dated 2026-12-12 handoff below is retained as history. Use this live checkpoint and the linked current PR/Issue evidence for present work.
+
+## Current product state
+
+- Phase 1 scope remains the Persian RTL public website, single-admin panel, service-request intake and content management. No Phase 2 CRM, dispatch, scheduling, accounting, inventory, ecommerce, messaging automation, mobile app or AI features are authorized.
+- Main remains documentation-only; no application source is merged.
+- PR #45 is Draft/open/unmerged (head `863a42e79ab88b879759bb9e8ba09314cf3de989`, base `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`, 4 commits behind current main). It contains Next.js source, package-lock, source tests and Web/Browser workflows.
+- PR #48 is Draft/open/unmerged (head `92b0a9fe5dc2e72c7080ada5ae991b9e0e6a04bb`, base PR #45). G4 remains BLOCKED: Art Direction V2 is not the accepted visual handoff; no owner sign-off is recorded.
+- PR #63 is Draft/open and stacked on PR #48. It routes Documentation, Web and Browser workflows to private runner labels. Exact head `61f8f20091df18829186f544322fc0a267c726a1`; Web #51615139151, Docs #51615139170 and Browser #51615139537 were queued at last check. No PASS yet.
+- PR #61 merged to main at current SHA; exact-head Documentation Quality run #50778828916 passed on MSI WSL runner ID 21. This is documentation-only validation.
+- PR #58 local POL-20 adoption remains open/unmerged at head `cf6423f6d2ca104be1386ac9ec787ff532cde9d4`; synchronized with current main but no exact-head workflow run returned.
+
+## Current gates and dependencies
+
+| Gate / issue | State | Required next evidence |
+|---|---|---|
+| Issue #35 / G4 design | BLOCKED | Complete three-direction comparison, full desktop/mobile compositions and states, asset audit, rendered visual/accessibility QA and owner acceptance |
+| Issue #42 / backend contracts | OPEN / BLOCKING | Resolve client policy decisions and host evidence; freeze DB/API/security contracts and OpenAPI; no backend/migrations/auth/request persistence yet |
+| Issue #36 / CI controls | IN PROGRESS | Inspect PR #63 queued exact-head jobs; verify Node/npm/Playwright/browser OS dependencies on the private runner |
+| Issue #44 / frontend foundation | OPEN | PR #45 exact-head CI and branch synchronization; do not merge stale branches |
+| PR #32 / #34 / #41 client content | OPEN / UNMERGED | Review assets, hours and primary phone approvals in dependency order; do not publish unmerged facts as canonical main content |
+| DEP-018 / Production deployment | R3 BLOCKED | Prior audit recorded a Production-target deployment from feature branch SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`; approval/configuration not verified. No pause/rollback/promotion/alias/domain/settings action without exact authorization |
+| Hosting/domain/operations | OPEN | Verify purchased host plan, domain/DNS/SSL, Sanctum topology, backup/restore, monitoring, incident and support ownership |
+
+## Current contract work
+
+- PR #43 (head `acf63ae91afed299b08b7caea6aed92278a2b8c9`) remains Draft/open and is four commits behind current main. Child PR #53 (field contracts), #54 (query/index plan) and #56 (media/redirect coverage) are documentation-only and remain unmerged/unverified.
+- PR #56 latest head `575b35cc98611b13f4a1f209fe731178b5458bd8` corrects stale media test wording and distinguishes admin staged content media from request attachments. No schema, endpoint, migration or executable test was created.
+- Issue #42 remains open; owner/client decisions include status transition/reopen policy, preferred-time representation, tracking-reference disclosure, retention/deletion/anonymization, upload policy, recovery/incident ownership, host/runtime and Sanctum topology.
+
+## CI and validation evidence
+
+- Main Documentation Quality: PR #61 exact-head run #50778828916 PASS; no post-merge run was returned.
+- PR #45 current head: Web #49017972479, Browser #49017972514, Docs #49017972486 failed before executable steps (`steps=null`).
+- PR #48 current head: Web #49282362567, Browser #49282362508, Docs #49282362536 failed before executable steps (`steps=null`).
+- PR #63 current head: Web #51615139151, Docs #51615139170, Browser #51615139537 queued; no test results.
+- A missing runner step/log is NOT VERIFIED, not PASS and not evidence of application test failure.
+- Current branch-protection settings could not be read (403); last recorded observation 2026-12-12 was `protected=false`. Do not claim required checks are enforced.
+
+## Non-negotiable boundaries
+
+- No material UI implementation before accepted G4 visual handoff.
+- No Laravel/API/DB/migrations/Sanctum/request persistence/private uploads before Issue #42 gates close.
+- No Staging/Production, DNS/domain, access, spending, customer messaging/publication, destructive data operation or change to Vercel Production target without exact human approval.
+- Preserve Phase 1 scope and future extensibility; do not implement speculative future modules.
+
+## Next safe actions
+
+1. Inspect PR #63's exact-head Web/Browser/Docs jobs once the queued runs complete; fix runner host provisioning or workflow defects without skipping tests.
+2. Keep the CI branch stacked on PR #48; no UI or release merge until G4 is accepted.
+3. Continue technical contract reconciliation under Issue #42 and record owner/host decisions without inventing them.
+4. Synchronize stale PR branches only with explicit merge commits and preserved ancestry.
+5. Keep Project Status, Transfer Register, Control/Dependency Registers, Event Log and Notion synchronized after verified milestones.
+
+---
+
+
 Project: Dama Gostar Service Platform
 Repository: https://github.com/telar-lab/hossein-mahdavi-services
 Default branch: main
