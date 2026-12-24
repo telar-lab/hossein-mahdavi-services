@@ -235,3 +235,11 @@ Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality 
 - Corrected stale test scenarios MED-015/016 that still referred to a persisted media purpose; now they validate MIME/signature and cross-class relation rejection.
 - Clarified that admin content uploads may remain private/unattached as staged content media, while request intake must create request and attachment relations atomically. No persisted purpose/staging-state column is introduced.
 - Documentation-only; no endpoint, migration, DB schema or executable test changed. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
+
+
+## Phase 1 API operation-to-test traceability — 2026-12-24
+
+- Issue #65 / Draft PR #66 adds operation-level contract test design for requests/dashboard/history, services, portfolio/gallery, articles, settings and public categories.
+- All 50 primary operation rows in the UX-reconciled inventory now reference test IDs or explicit owner/host gates; supplemental media/redirect operations are also mapped.
+- Cross-document static audit checked 145 test ID definitions: no duplicates and no undefined operation references.
+- This is documentation/test-design only. No executable tests, OpenAPI validator, endpoint, migration or backend implementation was created or run. Issue #42 remains open.
