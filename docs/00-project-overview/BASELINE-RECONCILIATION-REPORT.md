@@ -14,7 +14,7 @@ Do not label reconstructed or consolidated documents as verbatim originals. Keep
 ## 2. Confirmed project and commercial baseline
 
 - Client: Hossein Mahdavi, Sari, Iran.
-- Delivery team: Telar Otagh Lab.
+- Delivery team: Telar Otragh Lab.
 - Project ID: HM-SERVICE-001.
 - Phase 1: Persian RTL responsive public website, initial admin panel, service-request intake.
 - Development agreement: 30,000,000 toman.

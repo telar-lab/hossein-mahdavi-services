@@ -2,7 +2,7 @@
 
 **Project:** Hossein Mahdavi Services Platform  
 **Repository:** telar-lab/hossein-mahdavi-services  
-**Maintainer / delivery team:** Telar Otagh Lab  
+**Maintainer / delivery team:** Telar Otragh Lab  
 **Document status:** Approved baseline rules  
 **Version:** 1.0.0
 

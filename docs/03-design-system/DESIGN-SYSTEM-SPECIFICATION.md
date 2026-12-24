@@ -2,7 +2,7 @@
 
 **Project:** Hussein Mahdavi Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab  
+**Delivery team:** Telar Otragh Lab  
 **Version:** 1.0.0  
 **Status:** Visual design baseline in progress; existing brand artwork is to be used unchanged  
 **Source:** User-supplied Design System Specification v1.0, with implementation clarifications.
