@@ -153,3 +153,14 @@ All three private-runner workflows on exact head `61f8f20091df18829186f544322fc0
 ## Source correction branch checkpoint — 2026-12-24 19:18 UTC
 
 Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 head `61f8f20091df18829186f544322fc0a267c726a1`, latest commit `22031f4a84299a9918534b4ec1d9a46c7c57b614`) contains content-integrity and accessibility fixes without selecting a new visual direction: About is a noindex placeholder until approved copy exists; Home/Services expose broad domains only; mobile navigation CSS now matches the button markup and honors `hidden`; CTA selector and Persian heading tracking are corrected; Services/request sections are labelled. The updated source assertions passed 25/25 in a dedicated source-level harness, and logo/font/license assets were verified. Full Node/npm tests, build, browser/axe and visual QA remain unrun. No PR, CI, merge or deployment yet. G4 and Issue #42 remain blocked.
+
+
+## Public-repository and content correction handoff — 2026-12-24
+
+- PR #69 main Documentation workflow: fork PRs to GitHub-hosted Ubuntu; same-repo trusted events to MSI.
+- PR #63 Docs/Web/Browser workflows: same routing; exact head `f02612702000071fbbef6e96d90ebbc17d959702`; Browser #51649680864 in progress at npm ci, Web #51649681004 and Docs #51649680933 queued.
+- PR #70 content-integrity/mobile accessibility fix: exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d`; Web #51650873757, Browser #51650873787 and Docs #51650873735 queued; Vercel Preview READY `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`.
+- PR #67 docs exact-head PASS #51649469872; documentation only.
+- Main protection absent; public GitHub Free supports branch protection/rulesets, but connector lacks admin write/read. Issue #33 open.
+- Existing Production-target deployment from feature branch remains owner-approval blocked; main production-target build failed due missing app source; public reachability not verified.
+- No backend, migrations, auth, request persistence, private uploads, Staging/Production, DNS, alias, Vercel settings or client content publication. G4 and Issue #42 remain blocked.

@@ -157,3 +157,14 @@ No cancellation initiator or cause is exposed by the retrieved metadata/logs. Do
 ## Prepared source corrections — 2026-12-24 19:18 UTC
 
 Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 exact head `61f8f20091df18829186f544322fc0a267c726a1`; latest commit `22031f4a84299a9918534b4ec1d9a46c7c57b614`) contains non-visual corrections: About placeholder/no unapproved tagline; Home/Services limited to broad recorded service domains; mobile menu CSS aligned to the button markup with an explicit hidden-state rule; header CTA selector corrected; Services and inactive request sections labelled; Persian hero tracking normalized; regression assertions updated. Source-level harness: 25/25 assertions passed against fetched branch files; referenced logo/font/license assets exist. This is not `npm test`, build, browser, axe or rendered visual evidence. No PR was opened, CI was not triggered, and no merge/deployment occurred while PR #63 cancellation intent remains unknown. G4 and Issue #42 remain blocked.
+
+
+## Superseding engineering checkpoint — 2026-12-24
+
+- Repository is Public; fork-safe runner routing is tracked in Issue #68, PR #69 (main Docs) and PR #63 (Docs/Web/Browser).
+- PR #70 exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d` contains bounded content-integrity/accessibility fixes and has Web #51650873757, Browser #51650873787 and Docs #51650873735 queued. Preview `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx` READY.
+- PR #63 exact head `f02612702000071fbbef6e96d90ebbc17d959702`; Browser #51649680864 at npm ci; Web #51649681004 and Docs #51649680933 queued.
+- PR #67 Docs exact-head PASS #51649469872 is documentation-only. Issue #42 and G4 remain blocked.
+- Vercel env inventory is empty with decryption disabled; public indexing remains off by default. Existing READY Production-target deployment from feature branch remains unresolved; current main Production-target deployment is ERROR. Public reachability not verified.
+- Main branch protection absent; public GitHub Free supports it, but integration admin permission unavailable.
+- Documentation-only branches trigger failed Vercel preview builds because main lacks app source. No Vercel settings changed.

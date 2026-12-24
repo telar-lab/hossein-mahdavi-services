@@ -102,3 +102,16 @@ This register supersedes the dated implementation statement in Section 6. Open P
 - Vercel: READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` remains sourced from feature branch SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` and has the verified alias `hossein-mahdavi-services.vercel.app`. SSO is enabled for `all_except_custom_domains`; public reachability is not verified. Latest main production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` is ERROR with `missing_root_layout` because main lacks app source. PR #63 source branch has a READY Preview deployment `dpl_HrcQpGjSWzUeC2ifDSUuKP3KgjoR`.
 - No Production/Preview setting, domain, alias, DNS or deployment was changed. DEP-018 remains owner-approval blocked.
 - Main protection remains absent: `protected=false`, no rulesets. Public GitHub Free now supports branch protection/rulesets, but this integration cannot administer them (403).
+
+## Transfer register — public CI security and content correction — 2026-12-24
+
+- Issue #68: public-fork/self-hosted runner security.
+- PR #69: main Documentation workflow routes fork PRs to GitHub-hosted and trusted same-repo events to MSI.
+- PR #63: Docs/Web/Browser routing and runner identity evidence.
+- PR #70: six-file content-integrity/accessibility correction stacked on PR #63; exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d`.
+- PR #67: contract documentation exact-head Documentation Quality PASS #51649469872; documentation-only.
+- PR #64 current evidence branch has been updated; latest commit after this addendum requires fresh Documentation Quality CI.
+- Vercel PR #70 Preview deployment READY `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`; not production acceptance.
+- Main protection absent; public GitHub Free supports branch protection/rulesets but connector admin access is unavailable.
+- Existing Production-target deployment from feature branch remains owner-approval blocked; main Production-target build is ERROR because main lacks app source. Public reachability not verified.
+- Notion Dama Gostar Project Engineering Profile updated with these findings; page: `432b73a4-48ec-81d7-8466-cbb61e80eccf`.

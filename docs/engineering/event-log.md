@@ -42,3 +42,19 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 No host/runner permissions, secrets, Vercel settings, Production, DNS, customer data or client communication changed.
 | 2026-12-24 | Engineering agent | Prepared non-visual content/accessibility correction branch | Issue #35 / PR #63 follow-up | Branch `fix/phase1-content-integrity-mobile-nav`; base `61f8f20091df18829186f544322fc0a267c726a1`; head `22031f4a84299a9918534b4ec1d9a46c7c57b614` | About copy/approved tagline removed pending approval; Home/Services narrowed to broad service domains; mobile header styles aligned with button markup and hidden state; request/services headings labelled; Persian hero tracking normalized; tests updated. Source-level harness 25/25 passed and required assets verified. | Not full npm/Node tests, build, Playwright, axe or visual QA. No PR opened or CI triggered while PR #63 cancellation cause/intent is unknown. No merge/deployment. G4 and Issue #42 unchanged. |
+
+
+## Current handoff — 2026-12-24 19:15 UTC (supersedes earlier branch status)
+
+1. PR #63 exact head `f02612702000071fbbef6e96d90ebbc17d959702`: Browser #51649680864 at npm ci after runner identity/Node steps; Web #51649681004 and Docs #51649680933 queued. Wait for complete logs; inspect runner identity and all Playwright/axe/artifacts.
+2. PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`, Documentation Quality #51649693681 queued. Verify same-repo runner identity after completion; fork route is hosted Ubuntu.
+3. PR #70 exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d`, Web #51650873757, Browser #51650873787, Docs #51650873735 queued. Vercel Preview READY `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`. Review source diff and exact-head test results before further changes.
+4. PR #64 branch was updated by another agent after earlier notes; previous statements that the fix branch was unassociated/no PR are superseded. Current PR #70 is the tracked correction. PR #64 current branch head before this update `bf5557ad374917bfc39c5746f9178a10c2f97646`; new exact-head Docs CI required.
+5. PR #67 exact-head Docs run #51649469872 passed; documentation only. PR #54 remains a sibling query/index-plan branch, not in the PR #53/#56/#66/#67 ancestry.
+6. PR #45 is 315 ahead / 4 behind main; PR #48 is stacked on PR #45. Reconcile branch topology before integration. G4 remains blocked; no material UI direction changes until owner selection/handoff.
+7. Issue #42 remains open; no backend/API/DB/migration/auth/request persistence/private upload until owner/client/host gates close.
+8. R3: do not pause, rollback, promote, reassign aliases, change domains or production settings. Existing READY Production-target deployment from feature branch remains owner-approval blocked; latest main Production-target build failed because main is docs-only. Public reachability not verified.
+9. Main protection remains absent; public GitHub Free supports branch protection/rulesets, but connected integration lacks admin write/read. Issue #33 remains open for owner/admin setup and read-back.
+10. Vercel docs-only Preview builds fail because app source is not on main. Do not change Vercel ignore/build settings without owner approval.
+
+No host/runner permissions, secrets, Vercel settings, Production, DNS, customer data or client communication changed.

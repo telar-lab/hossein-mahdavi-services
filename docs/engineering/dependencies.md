@@ -58,3 +58,13 @@ DEP-009 / DEP-013 / DEP-015 remain OPEN / NOT VERIFIED. All three PR #63 exact-h
 ## Prepared correction branch — 2026-12-24 19:18 UTC
 
 A non-visual source correction branch `fix/phase1-content-integrity-mobile-nav` is based on PR #63 head `61f8f20091df18829186f544322fc0a267c726a1` and currently ends at `22031f4a84299a9918534b4ec1d9a46c7c57b614`. It removes unapproved About/service-detail claims, aligns mobile header CSS with actual markup, fixes the hidden mobile-menu state, adds labelled sections and Persian heading tracking correction, and updates regression assertions. A source-level harness passed 25/25 assertions; this is not full npm/Node/build/browser/axe validation. No PR/CI was started because the previous private-runner workflows were cancelled with unknown initiator/cause. Keep all release and G4 gates unchanged.
+
+
+## DEP-018 / DEP-020 / DEP-021 / DEP-022 recheck — 2026-12-24
+
+- DEP-018 R3: existing READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` from feature branch SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, alias `hossein-mahdavi-services.vercel.app`; SSO `all_except_custom_domains`, password protection off, public reachability not verified. Latest main Production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` ERROR `missing_root_layout`. No Vercel settings/aliases/domains/DNS/deployment changed.
+- DEP-020 R2: public fork PRs must not execute on persistent self-hosted MSI. Issue #68, PR #69 (main Docs) and PR #63 (Docs/Web/Browser) route fork PRs to GitHub-hosted `ubuntu-24.04`, trusted same-repo events to MSI. Exact-head runs pending/in progress.
+- DEP-021 R2: main branch protection absent (`protected=false`, no rulesets). GitHub Free public supports branch protection/rulesets; connector lacks admin read/write (403).
+- DEP-022 R2/efficiency: Vercel auto-builds documentation-only branches as Preview deployments, which fail `missing_root_layout` because main is docs-only. Multiple Preview build failures were observed for PR #64 docs-only commits. This is not app CI failure; a future approved Vercel ignore/build-scope policy may reduce waste. No Vercel setting changed.
+- Indexing: Vercel env list with decryption disabled is empty (hiddenProductionEnvCount=0); no `PUBLIC_INDEXING_ENABLED` override exists, and code defaults to no public indexing without valid explicit config.
+- PR #70 exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d` has Web #51650873757, Browser #51650873787 and Docs #51650873735 queued; Preview READY `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`. This is not test or release acceptance.

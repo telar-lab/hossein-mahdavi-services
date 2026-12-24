@@ -234,3 +234,21 @@ A focused correction branch was prepared from PR #63's exact base head `61f8f200
 A source-level harness executed the 25 assertions in that test file against the exact branch files: **25/25 passed**, and the test source parsed successfully. The referenced logo/font/license assets were verified to exist. This is not a full Node test-runner or `npm test` execution; no install, build, Playwright, axe, screenshot or rendered visual QA was run. No CI PASS is claimed.
 
 The branch has not yet been opened as a PR and has not been merged or deployed. This avoids starting another workflow while the preceding PR #63 runs were cancelled and their initiator/cause remains unknown. G4 visual handoff remains blocked; no visual direction or major layout redesign was approved or implemented. Issue #42 and backend/API/privacy gates remain open.
+
+
+## Superseding execution checkpoint — 2026-12-24 19:15 UTC
+
+This section supersedes earlier notes that the content/accessibility correction branch had not been opened as a PR and that no CI was started.
+
+- [Draft PR #70](https://github.com/telar-lab/hossein-mahdavi-services/pull/70) now exists, stacked on PR #63 at base SHA `f02612702000071fbbef6e96d90ebbc17d959702`; exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d`.
+- PR #70 contains six source/test files only: About unapproved-copy removal, Home/Services detailed claim removal, labelled inactive request state, mobile menu accessibility/hidden-state styling, and regression assertions.
+- Exact-head PR #70 runs: Web #51650873757 queued; Browser #51650873787 queued; Docs #51650873735 queued. No test PASS yet.
+- Vercel Preview for PR #70 exact head is READY: `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`. This is build/Preview evidence only, not Browser QA, G4 acceptance or Production.
+- The original `fix/phase1-content-integrity-mobile-nav` branch is preserved. Its 25/25 source-level harness assertion result is historical supplemental evidence only; it is not npm test, build, Playwright, axe or rendered QA.
+- PR #63 exact head `f02612702000071fbbef6e96d90ebbc17d959702`: Browser #51649680864 is in progress at `npm ci` after setup/checkout/runner-identity/Node steps; Web #51649681004 and Docs #51649680933 queued. PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`, Docs #51649693681 queued.
+- PR #64 current head before this update was `bf5557ad374917bfc39c5746f9178a10c2f97646`; Docs #51650643400 queued. This update creates a new exact head and requires a fresh Docs run.
+- Vercel auto-created multiple failed Preview builds for docs-only commits on this branch because main has no app root/source (`missing_root_layout`). These are expected docs-branch build failures, not application test failures. Do not change Vercel project settings without owner approval.
+- Vercel env inventory with decryption disabled returned `envs=[]`, `hiddenProductionEnvCount=0`; no `PUBLIC_INDEXING_ENABLED` override exists. Source defaults keep public indexing disabled unless explicitly enabled with a valid canonical origin.
+- Main protection is currently absent: `protected=false`, rulesets empty. Public GitHub Free supports branch protection/rulesets, but this integration cannot administer them (403).
+
+G4 and Issue #42 remain blocked. No merge, backend, migration, auth, request persistence, private upload, Staging/Production, DNS, alias, domain, Vercel setting, secret or client communication was performed.

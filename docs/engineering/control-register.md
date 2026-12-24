@@ -106,3 +106,15 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 ## Prepared content/accessibility correction evidence — 2026-12-24 19:18 UTC
 
 Branch `fix/phase1-content-integrity-mobile-nav`, based on PR #63 head `61f8f20091df18829186f544322fc0a267c726a1`, latest commit `22031f4a84299a9918534b4ec1d9a46c7c57b614`. It addresses unapproved About/service-detail copy, mobile menu/header selector mismatch and hidden-state behavior, section labelling, and Persian heading tracking. The exact branch test assertions were executed in a source-level harness: 25/25 passed. **Do not mark DEV-03, QA-02, QA-03, DEV-05, UX-05, UX-08 or UX-09 Verified**: no actual Node/npm test runner, build, Browser/Playwright, axe, screenshot or rendered visual QA ran. No PR/CI/merge/deployment yet. G4 and Issue #42 remain open.
+
+
+## Superseding CI/content and release evidence — 2026-12-24
+
+- Issue #68 / PR #69: main Docs workflow routes fork PRs to `ubuntu-24.04`, trusted same-repo events to MSI.
+- PR #63: Docs/Web/Browser workflows use the same fork-safe routing and record runner identity. Exact head `f02612702000071fbbef6e96d90ebbc17d959702`; Browser #51649680864 at npm ci; Web #51649681004 and Docs #51649680933 queued.
+- PR #70: content-integrity and mobile accessibility corrections, exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d`; Web #51650873757, Browser #51650873787 and Docs #51650873735 queued. Vercel Preview `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx` READY. No exact-head test pass.
+- PR #67 docs exact-head PASS #51649469872 remains documentation-only evidence.
+- Public fork CI control is implemented in Draft branches but not yet verified by completed exact-head jobs or a real fork test. No public-fork code is intentionally run on MSI.
+- Main protection is absent (`protected=false`, rulesets empty); public GitHub Free supports branch protection/rulesets; connected integration lacks admin permission.
+- Vercel env inventory (decrypt=false): `envs=[]`, `hiddenProductionEnvCount=0`; no indexing override, so source default keeps public indexing disabled.
+- Production R3: READY old Production-target deployment remains from feature branch, latest main Production-target build is ERROR due missing root layout; public reachability not verified. No Production/domain action.
