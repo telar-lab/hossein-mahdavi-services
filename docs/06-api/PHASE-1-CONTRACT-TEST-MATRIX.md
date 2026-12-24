@@ -112,7 +112,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 ## 4. OpenAPI coverage linkage
 
-Every operation in `OPENAPI-CONTRACT-COVERAGE.md` must reference applicable test IDs. Admin CRUD for Services, Categories, Portfolio, Articles, Media, Business Settings and Redirects still requires endpoint-level operation IDs, schemas, permissions, validation, status codes, cache behavior and tests. Listing an operation in a matrix does not prove coverage.
+Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must reference one or more stable IDs in this matrix or an explicit owner/host decision gate. The 2026-12-24 traceability increment in PR #66 maps all 50 primary operation rows and the supplemental media/redirect operations to test IDs or explicit gates. This closes the inventory-to-test-design mapping task; it does not prove that DTOs, OpenAPI schemas, executable tests or endpoint implementations exist. The inventory is the Phase 1 operation boundary: category APIs are lookup-only, media APIs are scoped, and redirects are supporting slug-change behavior rather than standalone CRUD.
 
 ## 5. Contract-freeze blockers
 
@@ -122,17 +122,17 @@ Every operation in `OPENAPI-CONTRACT-COVERAGE.md` must reference applicable test
 4. Approved request/attachment retention, deletion/anonymization and backup-expiry policy.
 5. Customer tracking-reference disclosure decision.
 6. Verified hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS and runtime.
-7. Complete CMS/admin endpoint inventory and machine-readable OpenAPI 3.1 schemas.
+7. Complete the remaining request/response DTOs, field allowlists, stable error/status mapping and machine-readable OpenAPI 3.1 schemas. The 50-row operation inventory is now mapped to test IDs or explicit decision gates; do not repeat that decomposition as unfinished work.
 8. Executable contract/security tests and exact-head CI evidence.
 
 ## 6. Next implementation-ready sequence
 
-1. Reconcile this matrix against PRD, API Contract, DB Design, Security Baseline and OpenAPI Coverage.
-2. Decompose CMS/admin CRUD into endpoint-level contracts without inventing fields.
-3. Obtain pending owner/client and host decisions; update decision register and affected schemas.
-4. Author OpenAPI 3.1 after schemas are stable.
-5. Add schema validation and contract tests to CI; unresolved scenarios remain blocked, never silently passed.
-6. Close Issue #42 only with executable exact-head evidence.
+1. Treat the UX-reconciled 50-operation inventory and its test-ID mapping as the current coverage baseline; do not recreate generic CRUD inventories.
+2. Complete remaining field-level DTOs, query allowlists, success/error envelopes, HTTP status-to-error-code mapping, cache/auth classifications and publication/media lifecycle semantics.
+3. Separate technical defaults that can be finalized by engineering from owner/client decisions and host-dependent values; record each unresolved item in the decision register without guessing.
+4. Author OpenAPI 3.1 only for stable, approved contract behavior; keep owner/host-gated fields or operations explicitly blocked rather than permissive or ambiguous.
+5. Add OpenAPI validation and executable contract/security tests to CI; verify the exact PR head and inspect actual steps/logs.
+6. Close Issue #42 only when its owner/host gates, schemas, executable tests and exact-head evidence satisfy the acceptance criteria.
 7. Begin backend only after contract, host, design and security gates independently close.
 
 ## 7. Validation record
