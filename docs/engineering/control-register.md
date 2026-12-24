@@ -19,6 +19,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | GOV-06 | Capability profile and exclusions | Applicable | Implemented | Manual | Profile records corporate website, request intake, admin; ecommerce/AI/SaaS excluded |
 | GOV-07 | Requirement-to-Issue/PR/SHA/check traceability | Applicable | Implemented | Manual | Issues #35/#36/#39/#42/#44 and PR #37/#38/#40/#43/#45 exist; end-to-end traceability incomplete |
 | GOV-08 | Independent baseline / periodic conformance audit | Applicable | Planned | Manual | This is initial baseline review; independent follow-up audit not yet completed |
+| GOV-09 | POL-20 local agent-operating protocol adoption | Applicable | Planned | Manual | Central POL-20 v1.0.0 and `agent-operating-protocol` Skill are approved; local project adoption is proposed in open PR #58 head `cf6423f6d2ca104be1386ac9ec787ff532cde9d4`; no exact-head workflow run returned; do not claim local adoption until merged and verified |
 | DATA-01 | Data inventory, classification, ownership and lifecycle | Applicable | Planned | Manual | Request data fields documented; retention/deletion and exact data-owner duties pending |
 | ARC-01 | Stable architecture decisions in ADR | Applicable | Verified | Repository / PR | ADR-0001 merged in PR #37; main SHA 1220bf...; exact-head docs CI run #48833900582 passed |
 | ARC-02 | R2/R3 design and failure review | Applicable | Planned | Manual | Contract register PR #43 open; threat, failure, recovery and privacy decisions incomplete |
@@ -60,7 +61,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 
 ## Summary
 
-- Controls recorded: 46 (43 Applicable; 3 Not Applicable to Phase 1)
+- Controls recorded: 47 (44 Applicable; 3 Not Applicable to Phase 1)
 - Verified: 2 (ARC-01 and DEV-03 within explicitly limited scope)
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
