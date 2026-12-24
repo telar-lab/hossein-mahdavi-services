@@ -116,3 +116,11 @@ At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #4
 - MED-015/016 now cover MIME/signature validation and request/content cross-class relation rejection.
 - Admin staged content media and request attachments have distinct relation/transaction lifecycles. No new schema column or migration is proposed.
 - No executable tests or DB validation were run.
+
+
+## API operation-to-test coverage handoff — 2026-12-24
+
+- Issue #65 / Draft PR #66 adds operation-level acceptance scenarios and maps the primary operation inventory to test IDs.
+- Updated artifacts: `PHASE-1-CONTRACT-TEST-MATRIX.md`, `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`, `PHASE-1-API-FIELD-CONTRACT-REGISTER.md`, `API-CONTRACT.md` and `OPENAPI-CONTRACT-COVERAGE.md`.
+- Static audit checked 145 unique test ID definitions and found no missing references from the operation inventory. No executable tests or OpenAPI validator ran.
+- PR #66 is stacked on PR #56 and remains Draft/open/unmerged; Issue #42 remains open.
