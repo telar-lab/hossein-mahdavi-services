@@ -26,7 +26,11 @@ concurrency:
 jobs:
   documentation:
     name: Documentation integrity
-    runs-on: ubuntu-24.04
+    # Private repository-scoped Linux CI runners (MSI WSL and Mac UTM) carry these shared labels.
+    runs-on:
+      - self-hosted
+      - linux-ci
+      - hossein-mahdavi-services
     timeout-minutes: 5
     steps:
       - name: Checkout exact commit
