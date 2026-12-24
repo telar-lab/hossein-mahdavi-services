@@ -134,3 +134,13 @@ PR #63 remains Draft/open at exact head `61f8f20091df18829186f544322fc0a267c726a
 - Browser job log retrieval returned BlobNotFound/404. No cause is inferred. No test PASS or application defect is claimed.
 
 **Next action:** wait for the active Browser job to conclude; inspect exact steps/logs; then correct any evidenced runner/dependency issue and retry only justified cancelled jobs. Do not duplicate active jobs, change browser coverage, or weaken tests.
+
+
+## PR #63 cancellation outcome — 2026-12-24 19:05 UTC
+
+All three private-runner workflows on exact head `61f8f20091df18829186f544322fc0a267c726a1` are now completed/cancelled:
+- Web Quality #51615139151 / job #159536894126: only setup exposed; log retrieval BlobNotFound/404; no application validation step evidenced.
+- Documentation Quality #51615139170 / job #159536894903: checkout passed; Python 3.12.16 setup was cancelled at 17:58:03 UTC; documentation validator steps skipped.
+- Browser Quality #51615139537 / job #159536895673: Node 22.24.0 setup passed; `npm ci` was cancelled at 19:03:40 UTC; Playwright/browser install, E2E/axe and screenshot steps skipped; no artifact produced.
+
+No cancellation initiator or cause is exposed by the retrieved metadata/logs. Do not infer a code defect, dependency failure or runner failure. Exact-head application validation is NOT VERIFIED, not PASS. Do not auto-rerun until checking whether the cancellation was intentional and confirming the runner is ready.
