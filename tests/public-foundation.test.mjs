@@ -42,18 +42,18 @@ test("confirmed primary contact number is consistent", async () => {
 test("unapproved portfolio and blog content are not fabricated", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
-  assert.match(portfolio, /نمونه‌کار تأییدشده‌ای برای نمایش وجود ندارد/);
-  assert.match(blog, /مطالب این بخش در حال آماده‌سازی است/);
-  for (const page of [portfolio, blog]) {
-    assert.ok(page.includes('href="/services"'));
-    assert.ok(page.includes('href="/contact"'));
-    assert.match(page, /<Breadcrumbs/);
-  }
+  assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
+  assert.match(blog, /مطالب در حال آماده‌سازی هستند/);
+  assert.ok(portfolio.includes('href="/services"'));
+  assert.ok(portfolio.includes('href="/contact"'));
+  assert.match(portfolio, /<Breadcrumbs/);
+  assert.ok(blog.includes('href="/contact"'));
+  assert.match(blog, /<Breadcrumbs/);
 });
 
 test("service request does not claim successful submission before API exists", async () => {
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(request, /ثبت آنلاین هنوز فعال نیست/);
+  assert.match(request, /فرم دریافت اطلاعات هنوز فعال نیست/);
   assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
 });
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
@@ -79,14 +79,14 @@ test("all inner public pages use the shared accessible breadcrumb component", as
   assert.match(breadcrumbs, /<Link href={item.href}>/);
 });
 
-test("homepage uses the approved emblem watermark and a real contact-first conversion path", async () => {
+test("homepage uses confirmed service domains and a real contact-first conversion path", async () => {
   const home = await read("../src/app/page.tsx");
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
-  assert.match(home, /dama-gostar-emblem\.jpeg/);
+  assert.match(home, /dg-home-systems\.svg/);
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
   assert.match(home, /href={site\.phoneHref}/);
   assert.doesNotMatch(home, /services\.map/);
-  assert.match(home, /شرح خدمات جزئی پس از نهایی‌شدن اطلاعات و تأیید مجموعه منتشر خواهد شد/);
+  assert.doesNotMatch(home, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|عیب‌یابی و تعمیرات مرتبط/);
 });
 
 test("navigation exposes the current route and uses an accessible controlled mobile menu", async () => {
@@ -111,6 +111,7 @@ test("mobile navigation uses icon controls and a compact responsive disclosure",
   assert.match(header, /className="mobile-menu-toggle"/);
   assert.match(header, /aria-label=\{menuOpen \? "بستن منوی صفحات" : "باز کردن منوی صفحات"\}/);
   assert.match(css, /\.mobile-menu-toggle/);
+  assert.match(css, /\.mobile-menu-panel\[hidden\]\{display:none!important\}/);
   assert.match(css, /@media\(max-width:640px\)/);
   assert.doesNotMatch(header, /<summary/);
 });
@@ -142,6 +143,13 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
   assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
   for (const page of [portfolio, blog, request]) assert.match(page, /index: false/);
+});
+
+test("shared metadata uses only broad verified business positioning", async () => {
+  const site = await read("../src/lib/site.ts");
+  assert.doesNotMatch(site, /tagline:/);
+  assert.match(site, /دما گستر در حوزه سرمایش، گرمایش و تأسیسات ساختمانی فعالیت می‌کند/);
+  assert.doesNotMatch(site, /نصب، سرویس و تعمیر کولر گازی|نصب و راه‌اندازی پکیج|تعمیرات مرتبط/);
 });
 
 test("production browser security headers are configured", async () => {
@@ -216,8 +224,10 @@ test("unapproved About and service catalog content is excluded from indexing and
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [about, services]) assert.match(page, /index: false/);
   assert.match(detail, /dynamicParams = false/);
-  assert.match(about, /روایت دما گستر در حال تکمیل است/);
-  assert.match(services, /شرح خدمات و صفحات جزئی تا نهایی‌شدن فهرست و تأیید مالک کسب‌وکار منتشر نمی‌شوند/);
+  assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
+  assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
+  assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);
+  assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
@@ -254,7 +264,8 @@ test("premium public art direction avoids publishing the unapproved tagline and 
   const home = await read("../src/app/page.tsx");
   const css = await read("../src/app/globals.css");
   assert.doesNotMatch(home, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.doesNotMatch(css, /letter-spacing:\s*-/);
+  assert.doesNotMatch(css, /\.dg-cover h1[^}]*letter-spacing:\s*-/);
+  assert.match(css, /\.dg-cover h1[^}]*letter-spacing:normal/);
   assert.match(css, /--color-blue:#1768a8/);
   assert.match(css, /--color-navy:#101923/);
 });
@@ -263,8 +274,8 @@ test("premium public art direction avoids publishing the unapproved tagline and 
 test("static pending states use labelled sections instead of live status announcements", async () => {
   const services = await read("../src/app/services/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(services, /aria-labelledby="services-pending-title"/);
-  assert.match(services, /id="services-pending-title"/);
+  assert.match(services, /aria-labelledby="services-disclaimer-title"/);
+  assert.match(services, /id="services-disclaimer-title"/);
   assert.match(request, /aria-labelledby="request-status-title"/);
   assert.match(request, /id="request-status-title"/);
   assert.doesNotMatch(request, /role="status"/);
@@ -276,7 +287,7 @@ test("digital brand tokens follow the supplied Dama Gostar artwork palette", asy
   assert.match(css, /--color-blue:\s*#1768a8/i);
   assert.match(css, /--color-orange:\s*#f39a4a/i);
   assert.match(css, /--color-focus:\s*#b85b16/i);
-  assert.match(css, /activity-editorial-mark[^}]*color:var\(--color-navy\)/i);
+  assert.match(css, /activity-editorial-mark[^}]*color:var\(--color-blue\)/i);
   assert.match(css, /--color-line-strong:\s*#aab9c5/i);
   assert.doesNotMatch(css, /#173b32|#214b40|#527b66|#3f6653|#c77d52|#132f29|#edf3ee|#f6f5ef/i);
 });

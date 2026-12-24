@@ -45,16 +45,30 @@ test("homepage and primary routes reflow without horizontal overflow", async ({ 
   }
 });
 
-test("mobile navigation opens with keyboard and exposes its links", async ({ page }) => {
+test("mobile navigation opens by keyboard, closes on Escape and follows links", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  const menu = page.locator("details.mobile-menu");
-  const summary = menu.locator("summary");
-  await summary.focus();
+
+  const toggle = page.locator(".mobile-menu-toggle");
+  const panel = page.locator("#mobile-primary-navigation");
+
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.focus();
   await page.keyboard.press("Enter");
-  await expect(menu).toHaveAttribute("open", "");
-  await expect(menu.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
-  await expect(menu.getByRole("link", { name: "خدمات" })).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "خدمات" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+
+  await toggle.click();
+  await panel.getByRole("link", { name: "خدمات" }).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/services");
+  await expect(panel).toBeHidden();
 });
 
 test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, testInfo) => {
@@ -66,7 +80,16 @@ test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, tes
       .analyze();
     expect(
       results.violations,
-      `WCAG 2.2 AA violations on ${route}: ${JSON.stringify(results.violations.map((item) => ({ id: item.id, impact: item.impact, nodes: item.nodes.map((node) => node.target) }))) }`,
+      `WCAG 2.2 AA violations on ${route}: ${JSON.stringify(results.violations.map((item) => ({ id: item.id, impact: item.impact, nodes: item.nodes.map((node) => ({
+          target: node.target,
+          contrast: node.any?.map((check) => ({
+            fgColor: check.data?.fgColor,
+            bgColor: check.data?.bgColor,
+            contrastRatio: check.data?.contrastRatio,
+            expectedContrastRatio: check.data?.expectedContrastRatio,
+            fontSize: check.data?.fontSize,
+          })),
+        })) }))) }`,
     ).toEqual([]);
   }
 });

@@ -17,9 +17,9 @@ export default function RequestServicePage() {
         <div><p className="eyebrow">DAMA GOSTAR <span>/ 07 — SERVICE REQUEST</span></p><h1>درخواست خود را با ما مطرح کنید.</h1><p>مسیر ثبت آنلاین پس از تکمیل زیرساخت امن دریافت، اعتبارسنجی و نگهداری اطلاعات فعال خواهد شد.</p></div>
         <div className="request-cover-code"><span>INTAKE</span><strong>07</strong><small>SECURE REQUEST</small></div>
       </header>
-      <section className="request-status-v2">
+      <section className="request-status-v2" aria-labelledby="request-status-title">
         <div className="request-status-mark" aria-hidden="true"><span>!</span></div>
-        <div className="request-status-copy"><p className="eyebrow">وضعیت ثبت آنلاین</p><h2>فرم دریافت اطلاعات هنوز فعال نیست.</h2><p>در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود. برای حفظ امنیت و امکان پیگیری درخواست، فرم تا زمان تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری و امنیت بارگذاری فایل فعال نخواهد شد.</p></div>
+        <div className="request-status-copy"><p className="eyebrow">وضعیت ثبت آنلاین</p><h2 id="request-status-title">فرم دریافت اطلاعات هنوز فعال نیست.</h2><p>در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود. برای حفظ امنیت و امکان پیگیری درخواست، فرم تا زمان تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری و امنیت بارگذاری فایل فعال نخواهد شد.</p></div>
         <div className="request-status-action"><a className="button button-primary" href={site.phoneHref}>تماس مستقیم</a><Link className="text-link" href="/contact">اطلاعات تماس</Link></div>
       </section>
       <section className="request-next-v2"><span>BEFORE CONTACT</span><p>برای گفت‌وگوی اولیه، نوع سیستم، شرح کوتاه مسئله و شرایط کلی ساختمان را آماده کنید. از ارسال اطلاعات شخصی یا فایل از مسیرهای تأییدنشده خودداری کنید.</p></section>
