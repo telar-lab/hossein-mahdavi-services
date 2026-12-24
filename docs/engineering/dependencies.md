@@ -53,3 +53,8 @@ DEP-009 / DEP-013 / DEP-015 remain OPEN / NOT VERIFIED. All three PR #63 exact-h
 - DEP-020 (R2): public-fork PR code must not run on persistent self-hosted runners. Issue #68, Draft PR #69 (main Docs) and PR #63 (Docs/Web/Browser) route fork PRs to `ubuntu-24.04`, trusted same-repo events to MSI. Exact-head validation remains queued/in progress; no PASS.
 - DEP-021 (R2): main branch protection absent (`protected=false`, no rulesets). Public GitHub Free supports branch protection/rulesets; connected integration cannot administer/read branch-protection settings (403). Owner/admin configuration and read-back required.
 - Existing DEP-009/013/015 app CI remains NOT VERIFIED until all exact-head steps and logs complete. PR #63 Browser #51649680864 has only reached `npm ci`; Web #51649681004 and Docs #51649680933 are queued.
+
+
+## Prepared correction branch — 2026-12-24 19:18 UTC
+
+A non-visual source correction branch `fix/phase1-content-integrity-mobile-nav` is based on PR #63 head `61f8f20091df18829186f544322fc0a267c726a1` and currently ends at `22031f4a84299a9918534b4ec1d9a46c7c57b614`. It removes unapproved About/service-detail claims, aligns mobile header CSS with actual markup, fixes the hidden mobile-menu state, adds labelled sections and Persian heading tracking correction, and updates regression assertions. A source-level harness passed 25/25 assertions; this is not full npm/Node/build/browser/axe validation. No PR/CI was started because the previous private-runner workflows were cancelled with unknown initiator/cause. Keep all release and G4 gates unchanged.
