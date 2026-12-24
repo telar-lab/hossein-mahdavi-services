@@ -213,3 +213,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - The sibling plan is a useful candidate-only artifact. Its unresolved points include exact/prefix/substring name/phone search semantics, date-filter timezone/boundaries, allowed sort fields, history ordering/pagination, public content ordering, admin login identifier, and actual MySQL/host/index-plan evidence.
 - No DB was provisioned, no migrations or application queries were created, and no EXPLAIN/ANALYZE or performance test was executed. Keep candidate indexes distinct from approved schema.
 - Preserve PR #54's separate lineage. Reconcile its query contract into the main contract sequence only after reviewing its exact current head and resolving the remaining query semantics; do not silently merge or copy sibling branch history.
+
+## 22. Exact-head Documentation Quality evidence — 2026-12-24
+
+- PR #67 head `6b90e3ccce79fe33f9a940fa426d0975ace45f1f`: Documentation Quality run #51639628976 (run 553) completed with failure. Job #159618813881 returned `steps=null` and `logs_url=null`; the steps endpoint returned an empty array and log retrieval returned BlobNotFound/404. No validator step is evidenced. This is **NOT VERIFIED**, not a content failure and not PASS.
+- Sibling PR #54 head `a2d6c3cdeb42247a257f9ae855a7d53922109a13`: Documentation Quality run #51625688527 (run 551) has the same pre-step failure shape; job #159572245255 returned `steps=null`, the steps endpoint was empty and logs returned BlobNotFound/404. Its validation is also **NOT VERIFIED**.
+- Do not retry blindly or weaken workflow/tests. The failures do not establish that the documentation validator ran or that document content failed.
+- The evidence above applies only to the exact SHAs named. Any later documentation commit requires a fresh exact-head check; Issue #42 remains open and no backend implementation is authorized.
