@@ -32,7 +32,10 @@ concurrency:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on:
+      - self-hosted
+      - linux-ci
+      - hossein-mahdavi-services
     timeout-minutes: 15
     steps:
       - name: Checkout
