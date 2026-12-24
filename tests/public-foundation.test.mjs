@@ -110,7 +110,8 @@ test("mobile navigation uses icon controls and a compact responsive disclosure",
   const css = await read("../src/app/globals.css");
   assert.match(header, /className="mobile-menu-toggle"/);
   assert.match(header, /aria-label=\{menuOpen \? "بستن منوی صفحات" : "باز کردن منوی صفحات"\}/);
-  assert.match(css, /\.mobile-menu-toggle/);\n  assert.match(css, /\.mobile-menu-panel\\[hidden\\]\\{display:none!important\\}/);
+  assert.match(css, /\.mobile-menu-toggle/);
+  assert.match(css, /\.mobile-menu-panel\[hidden\]\{display:none!important\}/);
   assert.match(css, /@media\(max-width:640px\)/);
   assert.doesNotMatch(header, /<summary/);
 });
@@ -216,8 +217,10 @@ test("unapproved About and service catalog content is excluded from indexing and
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [about, services]) assert.match(page, /index: false/);
   assert.match(detail, /dynamicParams = false/);
-  assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);\n  assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);\n  assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
+  assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
+  assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
+  assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);
+  assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
   assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
 });
