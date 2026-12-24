@@ -125,6 +125,7 @@ This profile is not a client acceptance record, production readiness declaration
 - PR #61 merged to main at `a03d92bcb0641ef04a9918cb415603df199d483a`; Documentation Quality exact-head run #50778828916 passed on the private MSI WSL runner. This is docs-only evidence.
 - PR #58 local POL-20 adoption is open/unmerged and has no exact-head workflow run. The assistant is following the central policy and Skill, but project-local adoption is not claimed.
 - PR #63 is a Draft CI workstream on PR #48; three workflow runs are queued, not passed.
+- PR #60 records a commercial contract baseline from conversation only; the exact final DOCX/PDF and signature/execution status are unverified. It does not establish the legal signatory, client approval authority or executed terms.
 - PRs #32/#34/#41 client content and asset approvals remain open/unmerged. Do not publish from those branches as canonical main content.
 - PR #43 and child proposals #53/#54/#56 remain open and unverified; Issue #42 is open and blocks backend, API, DB, auth, private upload and live request persistence.
 - **R3 / DEP-018:** a prior Vercel audit recorded a Production-target deployment from feature branch `feat/44-phase1-application-foundation` at SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, with Production approval and branch configuration unverified. This record is not revalidated in this refresh. Do not pause, rollback, promote, reassign aliases, change domains or alter Production settings without exact human approval.
