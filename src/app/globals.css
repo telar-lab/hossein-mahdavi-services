@@ -320,11 +320,11 @@
 .journal-cover-v2{grid-template-columns:minmax(0,1fr) 240px}
 .journal-cover-side{min-height:205px;background:#eaf0f4;color:var(--color-navy)}
 .journal-cover-side::after{border-color:#b8c8d3}
-.journal-cover-side>span{color:#718391}
+.journal-cover-side>span{color:#586b79}
 .journal-cover-side strong{color:var(--color-navy)}
 .journal-cover-side small{color:var(--color-blue)}
 .journal-empty-v2{margin-top:56px;border-block:1px solid var(--color-line-strong)}
-.journal-empty-meta,.journal-empty-foot{display:flex;justify-content:space-between;gap:16px;padding:14px 0;color:#8b99a5;font-size:9px;font-weight:900;letter-spacing:.12em}
+.journal-empty-meta,.journal-empty-foot{display:flex;justify-content:space-between;gap:16px;padding:14px 0;color:#586b79;font-size:9px;font-weight:900;letter-spacing:.12em}
 .journal-empty-body{max-width:760px;padding:48px 0 58px}
 .journal-empty-body .eyebrow{margin-bottom:12px}
 .journal-empty-foot{border-top:1px solid var(--color-line);color:var(--color-blue)}
