@@ -185,3 +185,13 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Corrected MED-015 to test unsupported MIME/signature, and MED-016 to test request-attachment cross-class rejection. The current schema has no persisted purpose/staging-state column.
 - Clarified the relation-derived lifecycle: admin content upload may create a private unreferenced media row (staged); request intake must persist request + `service_request_attachments` atomically, with compensating storage cleanup if persistence fails.
 - No schema, endpoint, migration or executable test was changed/created. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
+
+
+## 19. Phase 1 operation-to-test traceability — 2026-12-24
+
+- Issue #65 / Draft PR #66 adds operation-level acceptance scenarios and maps the candidate operation inventory to stable test IDs.
+- New test IDs: REQ-015/016, DASH-001, ST-009, SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, PUB-010/011.
+- The API Contract and OpenAPI Coverage Matrix now defer to the UX-reconciled Admin API Operation Inventory: category endpoints are lookup-only; media endpoints are scoped; redirects are supporting slug behavior, not standalone CRUD.
+- Static cross-document audit found 145 unique test ID definitions and no undefined IDs in the operation inventory. This is not executable test or OpenAPI validation.
+- PR #66 is stacked on PR #56, head `e9d2b99cd44c56673974379f2a0383d3d1b3c716`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`. No exact-head CI result is claimed.
+- Issue #42 remains open; no backend, API endpoint, migration, auth, request persistence or private upload implementation is authorized.
