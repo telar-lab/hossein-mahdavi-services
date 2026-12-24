@@ -29,6 +29,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Record runner identity
+        run: |
+          echo "runner_name=$RUNNER_NAME"
+          echo "runner_os=$RUNNER_OS"
+          echo "runner_arch=$RUNNER_ARCH"
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
