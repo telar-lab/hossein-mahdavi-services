@@ -62,10 +62,11 @@ The following reusable OpenAPI components are required. Their field-level defini
 
 | Component | Required content | Current state |
 |---|---|---|
-| `SuccessEnvelope` | Boolean success, optional message, typed data, optional meta | Shape known; nullability and status-specific behavior pending |
-| `ErrorEnvelope` | Boolean success=false, safe message, stable code, optional field errors | Shape known; error catalogue and HTTP mapping pending |
-| `ValidationErrors` | Field-keyed arrays of safe validation messages | Structure pending |
-| `PaginationMeta` | page, per_page, total, last_page; default per_page 10, max 100, stable created_at/id ordering | Engineering default specified; confirm exact response fields in schema |
+| `SuccessEnvelope<T>` | `success: true`, optional `message`, required typed `data`, optional `meta` for body-bearing 200/201 responses | Technical envelope convention; instantiate per operation |
+| `ErrorEnvelope` | `success: false`, safe `message`, stable `code`, optional field-keyed `errors` arrays | Technical envelope convention; map per operation |
+| `ValidationErrors` | Object keyed by field/query name; each value is an array of safe messages | Technical structure; exact schema to be authored |
+| `PaginationMeta` | `meta.pagination` object with `page`, `per_page`, `total`, `last_page`; defaults page 1/per_page 10, bounds per_page 1–100 | Technical response convention; exact numeric formats to be authored |
+| `NoContent` | HTTP 204 with no body | Use only for operations explicitly defined as having no response representation |
 | `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
 | `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
 | `ServiceRequestCreate` | Required contact/location fields and optional approved fields | Partial; preferred-contact and upload contracts unresolved |
@@ -78,18 +79,23 @@ The following reusable OpenAPI components are required. Their field-level defini
 
 ## 5. Stable HTTP/error mapping worklist
 
-The existing API baseline lists HTTP statuses 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500 and 503. Before OpenAPI is frozen, map each status to stable error codes and endpoint-specific use. At minimum, the catalogue must distinguish:
+The API contract uses 200/201 for body-bearing success, 204 for explicitly bodyless success, and the following error status/code mapping. Endpoint-specific applicability must be declared in OpenAPI:
 
-- malformed request / invalid query parameter;
-- unauthenticated / unauthorized;
-- resource not found without leaking private resource existence;
-- duplicate or idempotency conflict;
-- validation failure;
-- invalid status transition;
-- unsupported, oversized, malformed or unsafe upload;
-- rate limit exceeded;
-- temporary service unavailability;
-- unexpected internal failure.
+| HTTP | Stable code(s) | Use |
+|---:|---|---|
+| 400 | `MALFORMED_REQUEST` | Malformed JSON or structurally unreadable body |
+| 401 | `UNAUTHENTICATED` | Admin session required |
+| 403 | `FORBIDDEN` | Authenticated actor lacks permission |
+| 404 | `NOT_FOUND` | Missing/unavailable resource; do not disclose private existence |
+| 409 | `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` | State, uniqueness or idempotency conflict |
+| 413 | `UPLOAD_TOO_LARGE` | Upload/request body exceeds final approved limit; remains host/policy-gated |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Unsupported content type for an enabled upload operation |
+| 422 | `INVALID_QUERY_PARAMETER`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT` | Unknown query key, invalid known field/value, or invalid decoded upload content |
+| 429 | `RATE_LIMITED` | Named rate-limit bucket exceeded; numeric thresholds remain security/load-gated |
+| 500 | `INTERNAL_ERROR` | Safe generic unexpected failure |
+| 503 | `SERVICE_UNAVAILABLE` | Temporary dependency/service unavailability |
+
+Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid values for recognized parameters use `VALIDATION_ERROR` (422). Malformed JSON uses `MALFORMED_REQUEST` (400). Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs.
 
 Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs.
 
@@ -111,6 +117,9 @@ Do not expose stack traces, SQL details, storage paths, secrets, session values 
 These can be completed as engineering contracts once their exact values are reviewed:
 
 1. Use server-generated UTC timestamps for absolute events; render in Asia/Tehran. A time-of-day preference must not be converted to UTC.
+2. Body-bearing success responses use a typed `data` member; paginated responses expose `meta.pagination` with `page`, `per_page`, `total`, and `last_page`. HTTP 204 responses have no body.
+3. Use `MALFORMED_REQUEST`/400 for unreadable request bodies; `INVALID_QUERY_PARAMETER`/422 for unknown query keys; `VALIDATION_ERROR`/422 for invalid values of recognized fields or parameters; preserve endpoint-specific 401/403/404/409/413/415/429/500/503 mappings as listed in Section 5.
+4. Keep error envelopes safe and stable: `success=false`, `message`, `code`, and optional field-keyed `errors`; never return framework diagnostics or storage/session details.
 2. Use deterministic pagination ordering with a unique tie-breaker.
 3. Reject unknown sort/filter keys and invalid page-size values.
 4. Insert request status and its history event in one database transaction.
@@ -123,7 +132,7 @@ These can be completed as engineering contracts once their exact values are revi
 11. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
 12. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified.
 13. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General admin notes remain excluded pending approval.
-10. Keep secrets outside Git and browser bundles.
+14. Keep secrets outside Git and browser bundles.
 
 Each decision must be backed by an automated contract/security test before the corresponding endpoint is considered implemented.
 
