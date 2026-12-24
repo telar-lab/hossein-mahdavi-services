@@ -76,3 +76,11 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 3. Last recorded main protection observation was `protected=false` on 2026-12-12; current branch-protection endpoint returned 403 to the connected integration. Current enforcement is NOT VERIFIED; manual review/merge controls remain the safe assumption.
 4. Do not mark planned controls Verified without current exact evidence.
 5. PR #61 merged the self-hosted Documentation Quality routing to main; exact-head run #50778828916 passed on MSI WSL. PR #63 is testing Web/Browser/Docs on the same runner; all three jobs were queued at last check. Mac UTM runner parity remains unverified.
+
+
+## Exact-head CI evidence correction — 2026-12-24 19:02 UTC
+
+- **DEV-03 / QA-02 / QA-03:** Application-level exact-head validation is still NOT VERIFIED. PR #63 Web Quality #51615139151 was cancelled before executable application steps; Documentation Quality #51615139170 did not reach its validator; Browser Quality #51615139537 had only reached `npm ci` and had not started Playwright/axe when last inspected. Do not promote these controls to Verified for application code.
+- **DEV-05:** No current npm audit result is evidenced for the PR #63 application head.
+- **UX-05 / UX-08 / UX-09:** No new responsive, rendered visual or accessibility acceptance evidence is produced by these incomplete runs; G4 remains blocked.
+- Browser log retrieval returned BlobNotFound/404; root cause remains unknown. Preserve the full browser matrix and investigate from final step evidence rather than weakening checks.
