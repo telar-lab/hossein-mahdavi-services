@@ -191,3 +191,18 @@ The latest observed PR #63 runs on exact head `61f8f20091df18829186f544322fc0a26
 A log retrieval attempt for the active Browser job returned BlobNotFound/404. No root cause is established for the cancelled jobs or the prolonged dependency-install step. These outcomes are NOT VERIFIED, not application test failures, and not PASS. The exact PR #63 head remains without a completed application-quality result.
 
 Do not start duplicate runs while Browser Quality is active. After it concludes, inspect the final step/log evidence, determine whether runner/network/dependency provisioning needs correction, then retry only cancelled checks if justified. Preserve Chromium, Firefox, WebKit and the complete test suite; do not skip or weaken checks.
+
+
+## Final status of PR #63 runner experiment — 2026-12-24 19:05 UTC
+
+The previously active Browser Quality job has now also completed as **cancelled**. All three PR #63 runs on exact head `61f8f20091df18829186f544322fc0a267c726a1` are cancelled; none reached application validation:
+
+| Workflow | Run / job | Last observed execution before cancellation |
+|---|---|---|
+| Web Quality | #51615139151 / #159536894126 | GitHub reports completed/cancelled. The job exposed only setup; log retrieval returned BlobNotFound/404. No application steps are evidenced. |
+| Documentation Quality | #51615139170 / #159536894903 | Checkout succeeded. Python 3.12.16 setup began but the log records `The operation was canceled` at 17:58:03 UTC. Documentation validator steps were skipped. |
+| Browser Quality | #51615139537 / #159536895673 | Node 22.24.0 setup succeeded. `npm ci --no-audit --no-fund` started at 18:47:40 UTC and the log records `The operation was canceled` at 19:03:40 UTC. Playwright/browser installation, E2E, axe and screenshots were skipped; no artifact was produced. |
+
+The logs and run metadata do not identify who initiated cancellation or why. Do not attribute this to npm, Python, the application, runner allocation, or a code defect without further evidence. These are cancelled/incomplete executions, not test failures and not PASS. Application CI remains NOT VERIFIED.
+
+Do not automatically rerun these jobs until the cancellation source and runner state are checked; a deliberate human cancellation must not be overridden. Once that is established, run the three existing workflows on the exact current source SHA without reducing browser coverage.
