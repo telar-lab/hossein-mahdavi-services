@@ -230,8 +230,8 @@ The following are proposed additions after the existing MED-001–013 and RED-00
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
 | MED-014 | Unauthenticated admin media upload | Reject; no file or media row persists | Implementation |
-| MED-015 | Unsupported purpose/type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
-| MED-016 | Attach media to incompatible resource/purpose | Reject; resource remains unchanged | Implementation |
+| MED-015 | Upload with unsupported MIME type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
+| MED-016 | Attach a request-attachment file or otherwise incompatible media to a content relation | Reject; resource remains unchanged | Implementation |
 | MED-017 | Attach staged media then save resource | Relation and resource update commit atomically | Implementation |
 | MED-018 | Resource save fails after upload | Staged object remains private and enters bounded idempotent cleanup | Host + retention policy |
 | MED-019 | Draft resource references uploaded media | Public media delivery denies access | Implementation |
