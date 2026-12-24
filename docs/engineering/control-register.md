@@ -24,7 +24,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | ARC-02 | R2/R3 design and failure review | Applicable | Planned | Manual | Contract register PR #43 open; threat, failure, recovery and privacy decisions incomplete |
 | DEV-01 | Issue → branch → PR for material changes | Applicable | Implemented | Manual | Current material changes use PRs; branch protection remains disabled |
 | DEV-02 | Independent review proportionate to risk | Applicable | Planned | Manual | No independent human reviewer requirement enforced; review evidence to be recorded per PR |
-| DEV-03 | Exact-SHA CI | Applicable | Verified (limited scope) | CI | Docs run #48833900582 on PR #37 exact head; post-merge #48964568665. Web Quality run #48950483920 on PR #45 exact head. PR #61 routes docs CI to the private MSI runner and passed exact-head run #50778117306; PR open/unmerged. No backend CI yet |
+| DEV-03 | Exact-SHA CI | Applicable | Verified (limited scope) | CI | Docs run #48833900582 on PR #37 exact head; post-merge #48964568665. Web Quality run #48950483920 on PR #45 exact head. PR #61 merged to main at `a03d92bcb0641ef04a9918cb415603df199d483a`; exact-head run #50778828916 SUCCESS on MSI WSL runner. No backend CI yet |
 | DEV-04 | Secret and restricted-data handling | Applicable | Implemented | Manual | AGENTS / security docs prohibit committing secrets and private customer data; automated secret scan not evidenced |
 | DEV-05 | Dependency audit and patching | Applicable | Not Assessed | CI / Unknown | No dependency audit evidence; PR #45 has no lockfile |
 | QA-01 | Acceptance criteria and test plan | Applicable | Implemented | Manual | Issue #44 and PR #45 contain scope and acceptance; coverage remains limited |
@@ -74,4 +74,4 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web Quality exists and passed only on the unmerged PR #45 head.
 3. Branch protection is disabled (main.protected=false). Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
-5. Self-hosted documentation CI routing exists only on the open PR #61 branch at this time; `main` still uses GitHub-hosted `ubuntu-24.04`, and Mac UTM runner parity is not yet evidenced.
+5. Self-hosted documentation CI routing is active on `main` after PR #61 merge (2026-12-24); exact-head Documentation quality run #50778828916 passed on MSI WSL. Mac UTM runner parity is not yet evidenced. Application Web/Browser workflows still need their own verified runner capability and exact-head execution.
