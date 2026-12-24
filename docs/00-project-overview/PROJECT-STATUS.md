@@ -5,7 +5,7 @@
 **Last reviewed:** 2026-12-20  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab
+**Delivery team:** Telar Otragh Lab
 
 ## 1. Purpose
 
