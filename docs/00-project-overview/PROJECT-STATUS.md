@@ -206,3 +206,15 @@ The previously active Browser Quality job has now also completed as **cancelled*
 The logs and run metadata do not identify who initiated cancellation or why. Do not attribute this to npm, Python, the application, runner allocation, or a code defect without further evidence. These are cancelled/incomplete executions, not test failures and not PASS. Application CI remains NOT VERIFIED.
 
 Do not automatically rerun these jobs until the cancellation source and runner state are checked; a deliberate human cancellation must not be overridden. Once that is established, run the three existing workflows on the exact current source SHA without reducing browser coverage.
+
+
+## Public repository, runner security and release recheck — 2026-12-24 19:10 UTC
+
+- Repository visibility is Public. Issue #68 tracks the public-fork/self-hosted runner security boundary.
+- Draft PR #69 routes fork PRs to standard GitHub-hosted `ubuntu-24.04` and trusted same-repository events to the MSI labels; exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`. Documentation Quality #51649693681 is queued; no PASS.
+- Draft PR #63 applies the same routing to Documentation, Web and Browser workflows and records runner name/OS/architecture. Exact head `f02612702000071fbbef6e96d90ebbc17d959702`. Latest Web #51649681004 and Docs #51649680933 are queued; Browser #51649680864 is in progress. It has passed setup, checkout, runner identity and Node setup; `npm ci` is in progress. Playwright/browser/axe steps have not started; no application-quality PASS.
+- Previous PR #63 runs on SHA `61f8f20091df18829186f544322fc0a267c726a1` were cancelled before application validation. No root cause was inferred.
+- PR #67 exact head `3abccb6ddf7f8acaa267f17ab50b3b144e4b6d8e` passed Documentation Quality #51649469872. This is documentation validation only, not OpenAPI or executable API tests.
+- Main SHA `a03d92bcb0641ef04a9918cb415603df199d483a` is unprotected; branch API reports `protected=false`, rulesets list is empty. GitHub documents protected branches/rulesets as available on public repositories with Free. The connected integration receives 403 for branch-protection administration and exposes no write action; configuration remains outstanding.
+- Vercel recheck: existing READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is sourced from `feat/44-phase1-application-foundation` at SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, with alias `hossein-mahdavi-services.vercel.app`. Project SSO protection is `all_except_custom_domains`, password protection is off, and the project domain is verified; public reachability is not verified. Latest main Production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` failed with `missing_root_layout` because main is docs-only and lacks app source. PR #63 has a READY Preview deployment `dpl_HrcQpGjSWzUeC2ifDSUuKP3KgjoR` on SHA `f02612702000071fbbef6e96d90ebbc17d959702`.
+- No host, runner permissions, secrets, Vercel settings, aliases, DNS, deployment, Production or client data changed. G4 remains blocked and Issue #42 still blocks backend/API/DB/auth/request persistence/private uploads.

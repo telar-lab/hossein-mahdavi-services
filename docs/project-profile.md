@@ -141,3 +141,11 @@ PR #63 exact head `61f8f20091df18829186f544322fc0a267c726a1`: Web Quality #51615
 ## PR #63 final execution checkpoint — 2026-12-24 19:05 UTC
 
 All three private-runner workflows on exact head `61f8f20091df18829186f544322fc0a267c726a1` completed as cancelled. Web Quality exposed no executable app step; Documentation Quality was cancelled during Python setup before its validator; Browser Quality was cancelled during `npm ci` before Playwright/browser installation or tests. Browser log records cancellation at 19:03:40 UTC; Docs at 17:58:03 UTC. The Web log endpoint returned BlobNotFound/404. No cancellation initiator or reason is known. Application CI remains NOT VERIFIED; no app defect or runner root cause is inferred. Do not auto-rerun until cancellation intent and runner readiness are checked. G4 and Issue #42 remain unchanged.
+
+
+## Public repository security and deployment checkpoint — 2026-12-24
+
+- [Issue #68](https://github.com/telar-lab/hossein-mahdavi-services/issues/68) tracks public-fork CI safety. [PR #69](https://github.com/telar-lab/hossein-mahdavi-services/pull/69) applies fork-to-hosted routing to main Documentation quality; [PR #63](https://github.com/telar-lab/hossein-mahdavi-services/pull/63) applies it to Docs/Web/Browser. Exact-head CI is not yet complete.
+- [PR #67](https://github.com/telar-lab/hossein-mahdavi-services/pull/67) contract docs latest head passed Documentation Quality run #51649469872; documentation-only validation.
+- Vercel Production target: old READY deployment from feature branch at SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` with verified `hossein-mahdavi-services.vercel.app` alias; current main Production-target deployment failed `missing_root_layout`. PR #63 code branch has READY Preview on SHA `f02612702000071fbbef6e96d90ebbc17d959702`. SSO protection `all_except_custom_domains`; public reachability not verified; no Production action.
+- Main branch is unprotected and has no rulesets; GitHub Free public now supports both, but integration admin permission is unavailable.

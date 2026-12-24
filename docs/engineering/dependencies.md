@@ -45,3 +45,11 @@ DEP-009 / DEP-013 / DEP-015 remain OPEN / IN PROGRESS. On PR #63 exact head `61f
 ## PR #63 cancellation outcome — 2026-12-24 19:05 UTC
 
 DEP-009 / DEP-013 / DEP-015 remain OPEN / NOT VERIFIED. All three PR #63 exact-head jobs are completed/cancelled: Web #51615139151 (job logs unavailable/BlobNotFound), Documentation #51615139170 (checkout passed; Python setup cancelled at 17:58:03 UTC; validator skipped), and Browser #51615139537 (Node setup passed; `npm ci` cancelled at 19:03:40 UTC; browser/test steps skipped). Logs do not expose cancellation initiator or cause. No application test/build/axe result exists. Do not classify this as an application failure or runner root cause; check whether cancellation was intentional and verify runner readiness before any retry.
+
+
+## Public repository runner and Vercel gates — 2026-12-24
+
+- DEP-018 (R3) was rechecked: READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ`, source feature branch SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, alias includes verified `hossein-mahdavi-services.vercel.app`; project SSO `all_except_custom_domains`, password protection disabled, public reachability not verified. Latest main Production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` is ERROR with `missing_root_layout` because main has no application source. No alias, DNS, deployment or protection change.
+- DEP-020 (R2): public-fork PR code must not run on persistent self-hosted runners. Issue #68, Draft PR #69 (main Docs) and PR #63 (Docs/Web/Browser) route fork PRs to `ubuntu-24.04`, trusted same-repo events to MSI. Exact-head validation remains queued/in progress; no PASS.
+- DEP-021 (R2): main branch protection absent (`protected=false`, no rulesets). Public GitHub Free supports branch protection/rulesets; connected integration cannot administer/read branch-protection settings (403). Owner/admin configuration and read-back required.
+- Existing DEP-009/013/015 app CI remains NOT VERIFIED until all exact-head steps and logs complete. PR #63 Browser #51649680864 has only reached `npm ci`; Web #51649681004 and Docs #51649680933 are queued.

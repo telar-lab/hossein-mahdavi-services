@@ -93,3 +93,12 @@ Main currently contains documentation and the Documentation Quality workflow; it
 | Production / Staging | No authorized release evidence; prior R3 Vercel Production-target finding remains unresolved | No action performed; exact approval required |
 
 This register supersedes the dated implementation statement in Section 6. Open PR branches are evidence of work in progress, not merged product capability or client publication approval.
+
+
+## Public repository CI and deployment evidence — 2026-12-24 19:10 UTC
+
+- Main documentation and the app CI branches now have a tracked public-fork runner security fix: Issue #68, Draft PR #69 (main docs workflow), and Draft PR #63 (Docs/Web/Browser workflows). Fork PRs route to GitHub-hosted `ubuntu-24.04`; trusted same-repository events route to MSI. Exact-head runs remain queued/in progress; no CI PASS is claimed.
+- PR #67 contract docs exact-head Documentation Quality run #51649469872 passed; documentation-only evidence.
+- Vercel: READY Production-target deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` remains sourced from feature branch SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a` and has the verified alias `hossein-mahdavi-services.vercel.app`. SSO is enabled for `all_except_custom_domains`; public reachability is not verified. Latest main production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` is ERROR with `missing_root_layout` because main lacks app source. PR #63 source branch has a READY Preview deployment `dpl_HrcQpGjSWzUeC2ifDSUuKP3KgjoR`.
+- No Production/Preview setting, domain, alias, DNS or deployment was changed. DEP-018 remains owner-approval blocked.
+- Main protection remains absent: `protected=false`, no rulesets. Public GitHub Free now supports branch protection/rulesets, but this integration cannot administer them (403).

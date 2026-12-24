@@ -144,3 +144,12 @@ All three private-runner workflows on exact head `61f8f20091df18829186f544322fc0
 - Browser Quality #51615139537 / job #159536895673: Node 22.24.0 setup passed; `npm ci` was cancelled at 19:03:40 UTC; Playwright/browser install, E2E/axe and screenshot steps skipped; no artifact produced.
 
 No cancellation initiator or cause is exposed by the retrieved metadata/logs. Do not infer a code defect, dependency failure or runner failure. Exact-head application validation is NOT VERIFIED, not PASS. Do not auto-rerun until checking whether the cancellation was intentional and confirming the runner is ready.
+
+
+## Public repository and current release/security status — 2026-12-24
+
+- Repository visibility is Public. Public fork PRs must route to ephemeral GitHub-hosted runners; persistent self-hosted MSI must run only trusted same-repository events. Issue #68, PR #69 (main Docs) and PR #63 (Docs/Web/Browser) implement this routing; exact-head runs are queued/in progress, so control verification is pending.
+- Main is `a03d92bcb0641ef04a9918cb415603df199d483a`, with no application source. Vercel's latest main Production-target build failed `missing_root_layout` and missing module imports. A previous READY Production-target deployment still exists from feature branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`, alias includes `hossein-mahdavi-services.vercel.app`. SSO protection is enabled with `all_except_custom_domains`; public reachability is not verified. No Production/domain action is authorized.
+- PR #63 code branch has a READY Preview deployment on exact SHA `f02612702000071fbbef6e96d90ebbc17d959702`; this is Preview, not Production.
+- Main branch protection is absent (`protected=false`, rulesets empty). GitHub Free public repositories support branch protection/rulesets; the connected integration cannot administer them (403).
+- PR #67 Docs exact-head validation passed, but this does not establish API/OpenAPI/runtime readiness. G4 and Issue #42 remain open.

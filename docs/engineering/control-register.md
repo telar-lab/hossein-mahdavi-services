@@ -92,3 +92,13 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - **DEV-05:** No npm audit result exists for this exact source head.
 - **UX-05 / UX-08 / UX-09:** No responsive, rendered visual or accessibility acceptance evidence was produced. G4 remains blocked.
 - Logs do not identify the cancellation initiator or cause. Do not infer application failure or runner failure; do not auto-rerun until cancellation intent and runner readiness are checked.
+
+
+## Public repository / self-hosted runner security — 2026-12-24
+
+- Repository is Public. Untrusted fork PR code must never execute on persistent self-hosted MSI.
+- Control under implementation: fork PRs use standard GitHub-hosted `ubuntu-24.04`; trusted same-repository PRs and push/workflow_dispatch retain MSI labels. Issue #68; Draft PR #69 covers main Documentation quality, Draft PR #63 covers Docs/Web/Browser. Both record runner identity.
+- Exact-head runs remain queued/in progress; no security control is marked Verified until actual runner identity is read from completed job logs and the fork route is checked.
+- GitHub documents standard hosted runners as free for public repositories and explicitly warns about public-fork code on persistent self-hosted runners.
+- Main branch protection is currently absent (`protected=false`, no rulesets). Public GitHub Free supports branch protection/rulesets; the connected integration cannot administer/read protection details (403). Keep issue #33 open until an authorized admin configures and verifies the rule.
+- Vercel R3: existing READY Production-target deployment from feature branch remains unresolved; no production action or public-reachability claim.
