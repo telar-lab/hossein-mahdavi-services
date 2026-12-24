@@ -22,10 +22,8 @@ concurrency:
 
 jobs:
   browser-quality:
-    runs-on:
-      - self-hosted
-      - linux-ci
-      - hossein-mahdavi-services
+    # Fork PRs use an ephemeral GitHub-hosted runner; trusted same-repository events use MSI.
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON('["self-hosted", "linux-ci", "hossein-mahdavi-services"]') }}
     timeout-minutes: 20
     steps:
       - name: Checkout
