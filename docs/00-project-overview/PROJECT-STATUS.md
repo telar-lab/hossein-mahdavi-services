@@ -164,6 +164,7 @@ PR #45's current branch includes a lockfile; older statements that it has no loc
 - Issue #42 remains OPEN and blocks Laravel/API/database/migrations/Sanctum/admin authentication/request persistence/private-upload implementation.
 - PR #43 (contract decision register) remains Draft/open; head `acf63ae91afed299b08b7caea6aed92278a2b8c9`, based on a main SHA four commits behind current main. PRs #53, #54 and #56 remain stacked documentation proposals; no exact-head CI run was returned for their latest heads.
 - PR #56's media contract correction now distinguishes admin staged content media from request attachments and removes unsupported persisted-purpose assumptions. It is documentation-only.
+- PR #60 is a Draft contract-record proposal; the exact DOCX/PDF artifact and signature/execution status are not verified. It is not proof of an executed agreement or client approval authority.
 - Purchased hosting plan, domain/DNS, Sanctum topology, retention/deletion, upload policy, incident ownership, backups/restore and support ownership remain unresolved.
 - A prior R3 finding records a Production-target Vercel deployment from a feature branch with approval/configuration unverified (DEP-018). This refresh does not revalidate or alter it. Do not pause, rollback, promote, reassign aliases or change Production settings without exact authorization.
 - No Staging or Production release, database migration, DNS change, purchase, Vercel setting change or client communication occurred.
