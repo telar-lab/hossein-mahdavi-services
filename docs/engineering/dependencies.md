@@ -20,6 +20,8 @@ Overall: Material blockers remain; no Production readiness claim.
 | DEP-011 | Admin authentication, private attachment access and operational security are not implemented | Security / Application | Admin and request workflow | Technical Owner | Blocked by DEP-003 | R2 | Complete contracts, threat review, implementation, tests and Staging evidence | Issue #42 / PR #43 |
 | DEP-012 | Backup, restore, monitoring, incident and support ownership are not established | Operations | Staging/Production operation | System Owner / Client | Open | High before release | Name owners, define RPO/RTO only if agreed, configure monitoring/backups and run a restore exercise before Production | Engineering delivery baseline |
 
+| DEP-020 | Phase 1 API operation-to-test mapping is proposed but not yet executable | API / QA / Contract | OpenAPI, admin/public API implementation and contract CI | Technical Owner | In Progress | Medium/high; operation inventory is now mapped to test IDs but schemas and tests are not frozen/executed | Review PR #66, close owner/host gates, freeze OpenAPI 3.1, then implement and execute contract/security tests on exact heads | Issue #65; PR #66; Issue #42 |
+
 ## Operating rules
 
 - Acknowledgement is not resolution. Verify the unblock condition and retain evidence.
