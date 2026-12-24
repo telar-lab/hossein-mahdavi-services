@@ -153,3 +153,7 @@ No cancellation initiator or cause is exposed by the retrieved metadata/logs. Do
 - PR #63 code branch has a READY Preview deployment on exact SHA `f02612702000071fbbef6e96d90ebbc17d959702`; this is Preview, not Production.
 - Main branch protection is absent (`protected=false`, rulesets empty). GitHub Free public repositories support branch protection/rulesets; the connected integration cannot administer them (403).
 - PR #67 Docs exact-head validation passed, but this does not establish API/OpenAPI/runtime readiness. G4 and Issue #42 remain open.
+
+## Prepared source corrections — 2026-12-24 19:18 UTC
+
+Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 exact head `61f8f20091df18829186f544322fc0a267c726a1`; latest commit `22031f4a84299a9918534b4ec1d9a46c7c57b614`) contains non-visual corrections: About placeholder/no unapproved tagline; Home/Services limited to broad recorded service domains; mobile menu CSS aligned to the button markup with an explicit hidden-state rule; header CTA selector corrected; Services and inactive request sections labelled; Persian hero tracking normalized; regression assertions updated. Source-level harness: 25/25 assertions passed against fetched branch files; referenced logo/font/license assets exist. This is not `npm test`, build, browser, axe or rendered visual evidence. No PR was opened, CI was not triggered, and no merge/deployment occurred while PR #63 cancellation intent remains unknown. G4 and Issue #42 remain blocked.
