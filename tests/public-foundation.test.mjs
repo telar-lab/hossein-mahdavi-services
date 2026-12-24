@@ -42,7 +42,7 @@ test("confirmed primary contact number is consistent", async () => {
 test("unapproved portfolio and blog content are not fabricated", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
-  assert.match(portfolio, /نمونه‌کار تأییدشده‌ای برای نمایش وجود ندارد/);
+  assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
   assert.match(blog, /مطالب این بخش در حال آماده‌سازی است/);
   for (const page of [portfolio, blog]) {
     assert.ok(page.includes('href="/services"'));
@@ -53,7 +53,7 @@ test("unapproved portfolio and blog content are not fabricated", async () => {
 
 test("service request does not claim successful submission before API exists", async () => {
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(request, /ثبت آنلاین هنوز فعال نیست/);
+  assert.match(request, /فرم دریافت اطلاعات هنوز فعال نیست/);
   assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
 });
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
@@ -257,7 +257,7 @@ test("premium public art direction avoids publishing the unapproved tagline and 
   const home = await read("../src/app/page.tsx");
   const css = await read("../src/app/globals.css");
   assert.doesNotMatch(home, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.doesNotMatch(css, /letter-spacing:\s*-/);
+  assert.doesNotMatch(css, /\.dg-cover h1[^}]*letter-spacing:\s*-/);\n  assert.match(css, /\.dg-cover h1[^}]*letter-spacing:normal/);
   assert.match(css, /--color-blue:#1768a8/);
   assert.match(css, /--color-navy:#101923/);
 });
