@@ -123,4 +123,5 @@ At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #4
 - Issue #65 / Draft PR #66 adds operation-level acceptance scenarios and maps the primary operation inventory to test IDs.
 - Updated artifacts: `PHASE-1-CONTRACT-TEST-MATRIX.md`, `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`, `PHASE-1-API-FIELD-CONTRACT-REGISTER.md`, `API-CONTRACT.md` and `OPENAPI-CONTRACT-COVERAGE.md`.
 - Static audit checked 145 unique test ID definitions and found no missing references from the operation inventory. No executable tests or OpenAPI validator ran.
+- Current PR #66 head is `b876749a62de939eeb8eba3489ef2c50e1c143b6` (base PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8`). Exact-head Documentation Quality run #51616664977 failed before executable steps/logs were available (job #159541973036; `steps=null`, `logs_url=null`); validation is NOT VERIFIED, not PASS.
 - PR #66 is stacked on PR #56 and remains Draft/open/unmerged; Issue #42 remains open.
