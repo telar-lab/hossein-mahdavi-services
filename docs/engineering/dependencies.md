@@ -20,6 +20,7 @@ Overall: Material blockers remain; no Production readiness claim. Current main S
 | DEP-011 | Admin authentication, private attachment access and operational security are not implemented | Security / Application | Admin and request workflow | Technical Owner | Blocked by DEP-003 | R2 | Complete contracts, threat review, implementation, tests and Staging evidence | Issue #42 / PR #43 |
 | DEP-012 | Backup, restore, monitoring, incident and support ownership are not established | Operations | Staging/Production operation | System Owner / Client | Open | High before release | Name owners, define RPO/RTO only if agreed, configure monitoring/backups and run a restore exercise before Production | Engineering delivery baseline |
 
+| DEP-021 | Exact executed Phase 1 contract artifact and signature status are not verified | Legal / Commercial / Governance | Contractual authority, acceptance, payment triggers, scope and release authority | Company Owner + Client | Open / Needs Verification | High; repository summaries are not the executed legal instrument | Obtain and verify the exact final DOCX/PDF with signatures/dates and confirm named legal parties, approver, technical owner, data owner and support contact; archive with restricted access | PR #60 records conversation baseline only; exact artifact/signature not available |
 ## Operating rules
 
 - Acknowledgement is not resolution. Verify the unblock condition and retain evidence.
