@@ -1,8 +1,8 @@
 # Phase 1 API Contract Test Matrix — HM-SERVICE-001
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** Test-design baseline only; NOT executable test evidence and NOT implementation authorization  
-**Date:** 2026-12-14  
+**Date:** 2026-12-24  
 **Related:** Issue #42; PR #43; ADR-0001; PRD v1.0.0; API Contract; OpenAPI Contract Coverage; Database Design; Authentication and Security Baseline
 
 ## 1. Evidence boundary
@@ -246,3 +246,58 @@ The following are proposed additions after the existing MED-001–013 and RED-00
 | RED-008 | Cache revalidation after successful slug change | Revalidate only after commit; canonical old path resolves safely | Implementation |
 
 The existing MED-010–013 and RED-001–004 identifiers remain unchanged. Candidate IDs must be checked for uniqueness against the full matrix before executable test authoring. Upload limits, cleanup timing and public URL/cache strategy remain owner/host-gated.
+
+## 12. Admin operation, query and public-category coverage — 2026-12-24
+
+The following cases close operation-level gaps between the candidate inventory and the earlier lifecycle-only suites. They are acceptance design only; no automated tests are created or run. Test IDs are unique additions and must be referenced by the corresponding operation row.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
+| REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
+| DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
+| ST-009 | Status history ordering and server attribution | History is returned in deterministic chronological order; actor and timestamp are server-derived; initial event has null old_status and system actor; existing events cannot be edited/deleted. | Implementation |
+| SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
+| SVC-010 | Create service defaults and required fields | New service is draft and inactive; required title/slug/description validated; invalid/unknown fields rejected; no public exposure. | Implementation |
+| SVC-011 | Read service in any admin lifecycle state | Authorized admin can read draft/published/archived service; unknown ID returns safe 404; public routes still hide non-published/inactive records. | Implementation |
+| SVC-012 | Update service field allowlist | Only editable service fields change; server-managed status, is_active, published_at, timestamps and unknown fields cannot be forged through generic update. | Implementation |
+| SVC-013 | Service slug collision atomicity | Duplicate/reserved slug rejects with stable conflict; resource and redirect state remain unchanged on failure. | Implementation |
+| SVC-014 | Publish service completeness | Incomplete service cannot publish; required public fields are present; publication timestamp is server-controlled; media remains optional unless separately approved. | Implementation + owner content approval |
+| SVC-015 | Unpublish service public removal | Unpublished service disappears from public list/detail/category/sitemap after commit and cache revalidation; historical requests remain intact. | Implementation |
+| SVC-016 | Archive service reference preservation | Archiving a service preserves request and portfolio references/history; no cascade delete or physical media purge occurs. | Implementation |
+| SVC-017 | Service activation/publication independence | Only active + published service is public and selectable; each other state combination remains hidden/unselectable. | Implementation |
+| SVC-018 | Service category lookup boundary | Admin selector returns active categories only; no standalone category CRUD operation is exposed in Phase 1. | Implementation / scope boundary |
+| PORT-008 | Admin portfolio list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; deterministic ordering; private/no-store response; unknown keys reject. | Contract + implementation |
+| PORT-009 | Create portfolio project defaults | New project is draft/private; required title/slug validated; no public exposure before approval and publication. | Implementation |
+| PORT-010 | Read portfolio project and ordered gallery | Authorized admin reads draft/published/archived project and gallery in stable display order; private storage paths/uploader internals are excluded. | Implementation |
+| PORT-011 | Update portfolio fields and service relation | Only allowlisted fields update; optional service relation must reference a valid service; client cannot forge publication/approval metadata. | Implementation |
+| PORT-012 | Publish portfolio approval and media gate | Only real owner-approved work may publish; featured image is required unless an explicit owner-approved text-only exception exists; unapproved/fabricated claims reject. | Owner approval + implementation |
+| PORT-013 | Unpublish portfolio public removal | Unpublished project disappears from public list/detail/sitemap and cache after commit; no media purge occurs. | Implementation |
+| PORT-014 | Archive portfolio preservation | Archive preserves project/gallery/media relations; no physical media delete or request-history impact. | Implementation |
+| PORT-015 | Attach portfolio gallery image | Attach accepts only compatible content media; rejects request attachments; validates project ownership, alt text and relation metadata; resource/relation commit atomically. | Implementation + media policy |
+| PORT-016 | Update portfolio gallery metadata/order | Only image relation metadata for the specified project can change; display order is deterministic; media file itself is not overwritten. | Implementation |
+| PORT-017 | Detach portfolio gallery relation | Detach removes only the selected relation; shared media file and other relations remain intact. | Implementation |
+| ART-009 | Admin article list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; deterministic ordering; private/no-store response; unknown keys reject. | Contract + implementation |
+| ART-010 | Create article defaults | New article is draft/private; required title/slug validated; category optional and single; no public exposure. | Implementation |
+| ART-011 | Read article in admin lifecycle | Authorized admin reads draft/published/archived article and approved media metadata; public routes never reveal draft content. | Implementation |
+| ART-012 | Update article content and category cardinality | Rich text is sanitized/validated under the approved format; only allowlisted fields update; at most one optional category; multi-category payload rejects. | Rich-text policy + implementation |
+| ART-013 | Publish article timestamp and completeness | Only complete approved content publishes; published_at is server-set; client-supplied publication timestamp is ignored/rejected. | Implementation + content approval |
+| ART-014 | Unpublish article public removal | Unpublished article disappears from public list/detail/category/sitemap and cache after commit. | Implementation |
+| ART-015 | Archive article preservation | Archive preserves content/media references; no hard delete or physical media purge occurs. | Implementation |
+| ART-016 | Article category lookup/cardinality | Admin lookup returns active categories only; article remains zero-or-one category under current schema; no category CRUD screen/API is implied. | Implementation / schema boundary |
+| SET-006 | Admin settings read allowlist | Admin settings response includes only editable, approved settings fields; excludes secrets, credentials, private operational data and unrelated storage internals. | Implementation + privacy |
+| SET-007 | Admin settings update allowlist | Only explicitly allowlisted fields can change; unknown fields and server-managed metadata reject; update is atomic. | Implementation |
+| SET-008 | Address visibility defaults private | New/unspecified settings never publish address; address is exposed only when explicit public-visibility approval is recorded. | Owner approval + implementation |
+| SET-009 | Hide address cache and structured-data removal | Disabling public address removes it from API, HTML, JSON-LD/structured data and cached responses after revalidation. | Implementation |
+| SET-010 | Public contact/settings verification | Public settings include only verified and explicitly approved phone/WhatsApp/email/hours/service areas/social links; hidden or unverified channels are omitted. | Owner approval + implementation |
+| SET-011 | Settings logo/Open Graph media validation | Settings media references accept only compatible content media; public delivery requires approved reference; no path/private URL is exposed. | Implementation + media policy |
+| PUB-010 | Public service category visibility | Public category list includes active categories only and never exposes inactive/draft service data through category counts or links. | Implementation |
+| PUB-011 | Public article category visibility | Public article category list includes only active categories; associated article listings expose published articles only; category cardinality remains single optional. | Implementation |
+
+### Operation mapping rules
+
+- Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must reference one or more IDs in this matrix or an explicit owner/host gate.
+- Generic CRUD shorthand is not implementation authorization. Use the UX-reconciled inventory as the Phase 1 operation boundary.
+- Query parameter names/allowlists remain candidate until OpenAPI freeze; tests must reject unknown keys once the exact allowlist is approved.
+- These cases do not resolve client-dependent content approval, address visibility, retention, upload limits, status transitions or hosting decisions.
+- No OpenAPI file, backend endpoint, migration, executable test or CI PASS is created by this section.
