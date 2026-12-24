@@ -205,3 +205,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - API Contract, Field-Level Contract Register and OpenAPI Coverage now agree on body-bearing 200/201 envelopes, bodyless 204, `meta.pagination`, `MALFORMED_REQUEST`/400, `INVALID_QUERY_PARAMETER`/422, `VALIDATION_ERROR`/422 and endpoint-specific conflict/upload/rate-limit mappings.
 - Added shared acceptance-design cases API-001–010. Static test-ID definitions now total 155, subject to the validation recorded in the PR; these are not executable tests.
 - No backend, endpoint, migration, auth, persistence, upload implementation, client decision, hosting change or deployment was performed. Issue #42 remains open and implementation-blocking.
+
+## 21. Database query/index plan branch reconciliation — 2026-12-24
+
+- PR #54 (`docs/54-phase1-database-query-index-plan`) is a sibling Draft PR based on PR #43 head `acf63ae91afed299b08b7caea6aed92278a2b8c9`; its live head is `a2d6c3cdeb42247a257f9ae855a7d53922109a13`.
+- PR #54 is not an ancestor of PR #56/#66 and `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` is therefore absent from the PR #66 base tree. Do not describe the query/index plan as merged or assume it is included in the operation-to-test branch.
+- The sibling plan is a useful candidate-only artifact. Its unresolved points include exact/prefix/substring name/phone search semantics, date-filter timezone/boundaries, allowed sort fields, history ordering/pagination, public content ordering, admin login identifier, and actual MySQL/host/index-plan evidence.
+- No DB was provisioned, no migrations or application queries were created, and no EXPLAIN/ANALYZE or performance test was executed. Keep candidate indexes distinct from approved schema.
+- Preserve PR #54's separate lineage. Reconcile its query contract into the main contract sequence only after reviewing its exact current head and resolving the remaining query semantics; do not silently merge or copy sibling branch history.
