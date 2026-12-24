@@ -342,7 +342,7 @@
 .request-status-action .button{min-width:145px}
 .request-status-action .text-link{font-size:12px}
 .request-next-v2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-top:36px;padding-top:22px;border-top:1px solid var(--color-line)}
-.request-next-v2>span{color:#82919d;font-size:10px;font-weight:900;letter-spacing:.12em}
+.request-next-v2>span{color:#586b79;font-size:10px;font-weight:900;letter-spacing:.12em}
 .request-next-v2 p{margin:0;color:var(--color-ink-soft);font-size:12px;line-height:2.1}
 
 @media(max-width:900px){
