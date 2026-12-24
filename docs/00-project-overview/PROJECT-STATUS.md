@@ -160,6 +160,7 @@ PR #45's current branch includes a lockfile; older statements that it has no loc
 
 ### 14.4 API, database, security and operations
 
+- Approved architecture remains Modular Monolith: Next.js App Router + TypeScript, Laravel 13 + PHP 8.4, MySQL 8, REST `/api/v1`, and Laravel Sanctum. The target hosting direction is AzarOnline cPanel; the exact purchased plan/runtime is not verified.
 - Issue #42 remains OPEN and blocks Laravel/API/database/migrations/Sanctum/admin authentication/request persistence/private-upload implementation.
 - PR #43 (contract decision register) remains Draft/open; head `acf63ae91afed299b08b7caea6aed92278a2b8c9`, based on a main SHA four commits behind current main. PRs #53, #54 and #56 remain stacked documentation proposals; no exact-head CI run was returned for their latest heads.
 - PR #56's media contract correction now distinguishes admin staged content media from request attachments and removes unsupported persisted-purpose assumptions. It is documentation-only.
