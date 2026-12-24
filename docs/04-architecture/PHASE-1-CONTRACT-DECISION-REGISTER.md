@@ -214,3 +214,13 @@ A draft, unsent decision request pack is available at `docs/04-architecture/PHAS
 ## 16. Hosting procurement status correction — 2026-12-14
 
 Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact hosting plan was to be supplied later. No plan-specific technical evidence exists yet. All runtime, PHP/MySQL version, SSH/Composer, cron/worker, storage/private-file, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. Do not treat the provider preference as a purchased service or as proof of platform capability. Host-dependent API, upload and Sanctum topology decisions remain blocked until a plan is selected and non-secret evidence is inspected.
+
+
+## Prior owner preferences — clarification, not client approval
+
+A prior project-owner discussion recorded two preferences that should not be re-asked as unknowns:
+
+1. **Preferred contact time:** the UI control should be an optional Select, not a free-text field and not a preferred contact-channel selector. This preference does not define the Select options or settle the persisted representation. The client-facing choices and whether they represent time windows or absolute date/time remain pending; no appointment or guaranteed callback is implied.
+2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
+
+These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
