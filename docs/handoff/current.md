@@ -165,3 +165,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - The FK/Delete Matrix already defined those media references, but the original query/index candidate table omitted the child-side FK columns.
 - The business-settings logo/media relation remains structurally undefined; no column name or index is invented. Add coverage only after the settings relation is specified.
 - Candidates are not migrations: verify engine-created FK indexes and existing composite coverage to avoid duplicates. No database, migrations, EXPLAIN or performance test was run.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+- PR #54 index plan contains 25 candidate rows, IDX-01–IDX-25; a stale sentence said 22. The plan now correctly states 25 and clarifies that candidate count does not mean all candidates should become physical indexes.
+- No database or migration work was performed. Engine FK auto-index behavior, composite left-prefix coverage, duplicate indexes and query plans remain unverified until the exact MySQL-compatible host/engine is available.
+- PR #54 remains Draft/open/unmerged; Issue #42 remains open.
