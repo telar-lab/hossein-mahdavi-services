@@ -19,7 +19,7 @@ export default function ContactPage() {
           <h1>از نیاز ساختمان‌تان بگویید.</h1>
           <p>برای دریافت اطلاعات و بررسی اولیه موضوع، از راه ارتباطی تأییدشده زیر با مجموعه تماس بگیرید.</p>
         </div>
-        <div className="contact-cover-stamp" aria-hidden="true"><span>DG</span><strong>04</strong><small>LET'S TALK</small></div>
+        <div className="contact-cover-stamp" aria-hidden="true"><span>DG</span><strong>04</strong><small>LET’S TALK</small></div>
       </header>
 
       <section className="contact-direct-v2" aria-label="اطلاعات تماس">
