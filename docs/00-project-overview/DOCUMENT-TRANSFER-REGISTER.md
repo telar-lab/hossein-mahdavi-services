@@ -108,3 +108,11 @@ At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #4
 - The proposal identifies the missing shared admin content-media upload operation and defines candidate staged/private upload, resource attachment, public eligibility, request attachment isolation and atomic redirect behavior.
 - It supplements the Admin API Operation Inventory, Field-Level Contract Register and Contract Test Matrix.
 - No endpoint, migration, executable test, OpenAPI, storage/host setup or deployment is claimed. Owner and host gates remain open. PR #56 is Draft/open/unmerged; Issue #42 remains open.
+
+
+## Media class contract correction — 2026-12-24
+
+- PR #56 updates the media/redirect operation coverage and contract test matrix to remove unsupported persisted-purpose assumptions.
+- MED-015/016 now cover MIME/signature validation and request/content cross-class relation rejection.
+- Admin staged content media and request attachments have distinct relation/transaction lifecycles. No new schema column or migration is proposed.
+- No executable tests or DB validation were run.
