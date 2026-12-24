@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
-**Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Version:** 2.8.0  
+**Status:** Textual UX baselines are merged; frontend source remains in Draft PRs #45/#48; main contains docs CI only; G4 and Issue #42 remain open  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and provenance
 
@@ -62,9 +62,9 @@ Wireframe documents are textual design specifications, not Figma source files or
 | Engineering Delivery Baseline | docs/04-architecture/ENGINEERING-DELIVERY-BASELINE.md | Merged baseline |
 | Implementation Readiness and Hosting Gates | docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md | Merged in PR #29 |
 
-## 6. Repository implementation evidence
+## 6. Repository implementation evidence — historical baseline superseded 2026-12-24
 
-At this review, the default branch contains project documentation. No application source tree/package manifests, CI workflow, completed application tests, or deployment evidence have been confirmed. This register must be updated when these artifacts are actually added and verified.
+Main currently contains documentation and the Documentation Quality workflow; it does not contain the frontend application. The Next.js application, package manifests/lockfile, source tests, Web Quality and Browser Quality workflows exist on open Draft PR #45 and its stacked public UX PR #48. Neither PR is merged. Latest exact-head Actions runs on both PRs failed before executable steps (`steps=null`); no application test PASS is evidenced. PR #63 routes the three workflows to the private runner, but its exact-head runs are still queued. No backend source, migrations, API, admin authentication, Staging or Production evidence is present on main.
 
 ## 7. Rules
 
@@ -77,3 +77,18 @@ At this review, the default branch contains project documentation. No applicatio
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+## 8. Live transfer and branch evidence — 2026-12-24
+
+| Artifact / workstream | Live repository evidence | Actual status |
+|---|---|---|
+| Main / Documentation CI | Main SHA `a03d92bcb0641ef04a9918cb415603df199d483a`; PR #61 merged; exact-head Documentation Quality run #50778828916 passed on MSI WSL | Merged / verified within docs-only scope |
+| Frontend foundation | PR #45 head `863a42e79ab88b879759bb9e8ba09314cf3de989`; includes lockfile and app source | Draft/open/unmerged; exact-head Actions failed before steps |
+| Premium public UX | PR #48 head `92b0a9fe5dc2e72c7080ada5ae991b9e0e6a04bb`; stacked on PR #45 | Draft/open/unmerged; G4 blocked; exact-head Actions failed before steps |
+| Private-runner application CI | PR #63 head `61f8f20091df18829186f544322fc0a267c726a1`; Web #51615139151, Docs #51615139170, Browser #51615139537 queued | Draft/open; no PASS yet |
+| POL-20 local adoption | PR #58 head `cf6423f6d2ca104be1386ac9ec787ff532cde9d4` synchronized with current main | Open/unmerged; no exact-head workflow run returned |
+| Contract / database proposals | PR #43, #53, #54, #56; Issue #42 remains open | Documentation proposals only; no OpenAPI freeze, migrations, backend or executable contract tests |
+| Client content approvals | PR #32, #34, #41 | Open/unmerged; do not treat as canonical main content |
+| Production / Staging | No authorized release evidence; prior R3 Vercel Production-target finding remains unresolved | No action performed; exact approval required |
+
+This register supersedes the dated implementation statement in Section 6. Open PR branches are evidence of work in progress, not merged product capability or client publication approval.
