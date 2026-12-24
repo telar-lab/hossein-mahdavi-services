@@ -301,3 +301,29 @@ The following cases close operation-level gaps between the candidate inventory a
 - Query parameter names/allowlists remain candidate until OpenAPI freeze; tests must reject unknown keys once the exact allowlist is approved.
 - These cases do not resolve client-dependent content approval, address visibility, retention, upload limits, status transitions or hosting decisions.
 - No OpenAPI file, backend endpoint, migration, executable test or CI PASS is created by this section.
+
+
+## 13. Shared response, error and query contract tests — 2026-12-24
+
+These tests make the technical response conventions explicit. They are acceptance design only; no executable tests or endpoint implementations are created by this section.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| API-001 | Body-bearing success envelope | Every 200/201 response uses `success=true`, typed `data`, optional safe `message`, and optional `meta`; no endpoint returns a success envelope with missing required data. | Contract + implementation |
+| API-002 | No-content success | A declared 204 response has an empty body and no JSON envelope; operations needing a representation use 200/201 instead. | Contract + implementation |
+| API-003 | Error envelope and information disclosure | Error responses use `success=false`, stable `code`, safe `message`, optional field-keyed `errors`; no stack trace, SQL, storage path, secret, session value or private attachment URL is exposed. | Contract + implementation |
+| API-004 | Pagination metadata | Paginated list responses expose `meta.pagination.page`, `per_page`, `total`, `last_page`; defaults are page 1/per_page 10 and per_page is bounded 1–100. | Contract + implementation |
+| API-005 | Unknown/unsupported query key | Reject with `422 INVALID_QUERY_PARAMETER`; do not silently ignore the key or interpolate it into a query. | Contract + implementation |
+| API-006 | Invalid value for recognized query parameter | Reject with `422 VALIDATION_ERROR`; include safe field/query errors where applicable. | Contract + implementation |
+| API-007 | Malformed JSON or unreadable request body | Reject with `400 MALFORMED_REQUEST`; no persistence or internal parser detail leakage. | Contract + implementation |
+| API-008 | Unsupported request media type | Reject with `415 UNSUPPORTED_MEDIA_TYPE` when an operation receives a content type outside its declared request media types. | Contract + implementation |
+| API-009 | Upload exceeds final approved body/file limit | Reject with `413 UPLOAD_TOO_LARGE`; no partial database relation or orphaned file remains. | Owner/host decision + implementation |
+| API-010 | Rate-limit response | Exceeded named bucket returns `429 RATE_LIMITED`; retry metadata/header behavior follows the finalized security policy and does not disclose internal limits unnecessarily. | Security policy + implementation |
+
+### Shared error mapping rules
+
+- `MALFORMED_REQUEST` is reserved for malformed/unreadable request bodies (400).
+- `INVALID_QUERY_PARAMETER` means an unknown/unsupported query key (422); `VALIDATION_ERROR` means an invalid value for a recognized field or parameter (422).
+- `UPLOAD_TOO_LARGE` (413) and `UNSUPPORTED_MEDIA_TYPE` (415) apply only to upload/request media types actually enabled by the approved operation contract; final upload limits remain host/policy-gated.
+- `RATE_LIMITED` (429) is tested against named buckets; numeric thresholds and retry behavior remain security/load-review decisions.
+- The error envelope is not assumed for 204; 204 is bodyless by definition.
