@@ -1,3 +1,12 @@
+## Live repository checkpoint — 2026-12-24
+
+- Current `main` head: `a03d92bcb0641ef04a9918cb415603df199d483a` (PR #61 squash merge).
+- Documentation quality now runs on the private repository-scoped runner labels `self-hosted`, `linux-ci`, `hossein-mahdavi-services`; PR #61 exact-head run #50778828916 passed on MSI WSL runner ID 21.
+- PR #61's separate Vercel status failure was caused by Vercel team-membership/deployment access and is not a Documentation quality failure. No Vercel settings or deployments were changed.
+- PR #58 is synchronized with current main through merge commit `8be154abf8644bc616676efc5666f6a08cde0e3e`; POL-20 local adoption remains pending exact-head Documentation quality validation and merge.
+- Branch protection remains unverified/inaccessible through the connected GitHub integration; retain manual PR/review/CI controls. No platform enforcement claim.
+- Main still has no application source tree; frontend source remains in Draft PR #45 and stacked PR #48. Issue #42 continues to block backend/API/DB/auth implementation; G4 design acceptance remains blocked.
+
 # Current Engineering Handoff — HM-SERVICE-001
 
 ## POL-20 adoption update — 2026-12-18
