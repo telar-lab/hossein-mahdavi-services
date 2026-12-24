@@ -137,26 +137,19 @@ The action-style publish/unpublish/archive/activation paths above are proposals 
 
 ## 6. Contract test linkage additions
 
-Extend `PHASE-1-CONTRACT-TEST-MATRIX.md` with operation-specific suites:
-- Service lifecycle: draft/inactive defaults; publish completeness; publication vs activation independence; only active+published service selectable; slug collision; historical request preservation; no cascade delete.
-- Portfolio lifecycle: approved real content gate; featured image/alt; optional service; ordered gallery; detach vs purge; published slug redirect; no fabricated data.
-- Article lifecycle: draft/private; sanitized rich text; single optional category; server publication timestamp; unpublish/archive; published slug redirect; draft preview excluded unless separately approved.
-- Settings: field allowlist; public/private address toggle; service-area verification; verified contact/social values; public response excludes private settings.
-- Embedded media: authorization, ownership, file signature, size, orphan cleanup and no path leakage.
-- Redirects: atomic slug change + redirect creation; reject self-loop/loop/chain; canonical destination and safe status code.
-
-These are new test-design requirements, not tests already implemented or executed.
+Completed in the 2026-12-24 operation-to-test traceability increment (Issue #65 / PR #66). The matrix now contains operation-level suites for service lifecycle, portfolio/gallery, articles/categories, settings, request query/detail privacy, dashboard, status history, public category lookups, shared media and redirects. The inventory's 50 primary rows and supplemental media/redirect operations map to stable test IDs or explicit owner/host gates. These are acceptance scenarios, not executable tests or PASS evidence.
 
 ## 7. Remaining decisions and gates
 
-1. Owner/client decision on general admin notes.
-2. Confirm one-category-per-article baseline or approve multi-category change.
-3. Confirm if standalone category/media/redirect management is out of Phase 1 (current UX evidence says it is).
-4. Final content field allowlists and rich-text format/sanitization policy.
-5. Exact slug normalization, redirect transaction/chain policy.
-6. Publication-time and republish timestamp behavior for articles.
-7. Media visibility, upload, processing and retention policies; host limits.
-8. Hosting/origin evidence for Sanctum/session/CSRF/CORS.
+1. Owner/client decision on whether general admin notes remain excluded from Phase 1. Until approved otherwise, do not add a notes field, table, UI or endpoint; the event-scoped status-history note remains distinct.
+2. Final public/admin/write DTO field allowlists and the permitted rich-text format/sanitization policy, reconciled with the actual UX and content approval rules.
+3. Exact slug normalization, reserved-slug rules, redirect transaction/chain policy and cache-revalidation behavior.
+4. Article publication timestamp semantics on first publish, unpublish and republish.
+5. Media visibility and upload/processing/retention policy, including host-verified request and storage limits.
+6. Hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS, trusted proxies and session behavior.
+7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests.
+
+Resolved by current UX/data evidence (not open decisions): one optional article category is the current schema baseline; category/media/redirect standalone management screens are outside the current Admin UX, with lookup/scoped/supporting operations only.
 9. Exact OpenAPI response/error schemas and executable contract tests.
 
 ## 8. Validation
