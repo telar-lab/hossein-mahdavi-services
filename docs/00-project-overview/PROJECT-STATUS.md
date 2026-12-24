@@ -1,11 +1,15 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Version:** 2.8.0  
+**Status:** Main contains documentation and verified Documentation CI; public frontend remains in open Draft PRs #45/#48; application CI is being re-enabled on private runners; G4 and Issue #42 remain blockers  
+**Last reviewed:** 2026-12-24  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab
+**Delivery team:** Telar Otragh Lab
+
+
+
+> **Live-evidence note — 2026-12-24:** This document previously contained dated snapshots that predate the current implementation branches and CI recovery. Read the current-state checkpoint in Section 14 first. Historical statements in Sections 6, 7, 11 and 12 are not live repository state and are superseded where they conflict with Section 14.
 
 ## 1. Purpose
 
@@ -126,3 +130,47 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 ## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+## 14. Current repository, implementation and release checkpoint — 2026-12-24
+
+### 14.1 Main and CI
+
+- Current `main`: `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- Main remains documentation-first; it does not contain the Next.js application source.
+- PR #61 merged to main at the current SHA. Documentation Quality exact-head run #50778828916 passed on MSI WSL runner ID 21. Main's Documentation quality workflow now targets `self-hosted`, `linux-ci`, `hossein-mahdavi-services`. A post-merge run was not returned in the latest check.
+- The Vercel check failure on PR #61 was a separate team-membership/deployment-access error, not a Documentation Quality failure. No Vercel settings or deployment were changed.
+- Main branch-protection details could not be read through the connected GitHub integration (403). The last recorded observation on 2026-12-12 was `protected=false`; current enforcement is NOT VERIFIED. Continue manual PR, review and exact-SHA gates.
+
+### 14.2 Frontend branches and evidence
+
+| Item | Current state | Evidence / boundary |
+|---|---|---|
+| PR #45 — application foundation | Draft/open/unmerged; head `863a42e79ab88b879759bb9e8ba09314cf3de989`; base `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; 4 commits behind current main | Contains Next.js source, `package-lock.json`, Web/Browser workflows and source tests. Exact-head Web #49017972479, Browser #49017972514 and Docs #49017972486 all failed before executable steps; jobs report `steps=null`. NOT VERIFIED, not app test failures or PASS. |
+| PR #48 — premium public UX | Draft/open/unmerged; head `92b0a9fe5dc2e72c7080ada5ae991b9e0e6a04bb`; base PR #45 head `863a42e79ab88b879759bb9e8ba09314cf3de989` | G4 remains BLOCKED. Art Direction V2 is a proposal, not accepted handoff. Exact-head Web #49282362567, Browser #49282362508 and Docs #49282362536 failed before executable steps; jobs report `steps=null`. No visual/owner acceptance is claimed. |
+| PR #63 — private runner CI recovery | Draft/open; head `61f8f20091df18829186f544322fc0a267c726a1`; stacked on PR #48 | Web #51615139151, Docs #51615139170 and Browser #51615139537 are queued. No exact-head test result is available yet. Browser workflow retains Chromium/Firefox/WebKit and the full suite; OS libraries must be provisioned on the non-sudo runner. |
+| PR #58 — POL-20 local adoption | Open/unmerged; head `cf6423f6d2ca104be1386ac9ec787ff532cde9d4`; synchronized with current main | No workflow run returned for the exact head. Local POL-20 adoption is pending; central policy is followed for this work but is not yet merged into project main. |
+
+PR #45's current branch includes a lockfile; older statements that it has no lockfile are superseded. The application checks are not currently verified because the exact-head workflows failed before steps. A previous green run on an earlier SHA does not validate the current head.
+
+### 14.3 Client content and design gates
+
+- Brand asset PR #32, business-hours PR #34 and primary-phone PR #41 remain open/unmerged. Their records are not yet canonical on main. Do not treat these unmerged branches as Production publication approval.
+- Issue #35 / PR #48: the owner rejected the previous visual outcome. Art Direction V2 and the three-direction exploration are not a final accepted visual handoff. G4 remains BLOCKED until the complete visual direction, responsive page compositions, states, asset provenance, rendered QA and owner acceptance are recorded.
+- No material UI implementation is authorized by this status refresh. No customer-facing content, project proof, credentials, service claims or portfolio items may be invented.
+
+### 14.4 API, database, security and operations
+
+- Issue #42 remains OPEN and blocks Laravel/API/database/migrations/Sanctum/admin authentication/request persistence/private-upload implementation.
+- PR #43 (contract decision register) remains Draft/open; head `acf63ae91afed299b08b7caea6aed92278a2b8c9`, based on a main SHA four commits behind current main. PRs #53, #54 and #56 remain stacked documentation proposals; no exact-head CI run was returned for their latest heads.
+- PR #56's media contract correction now distinguishes admin staged content media from request attachments and removes unsupported persisted-purpose assumptions. It is documentation-only.
+- Purchased hosting plan, domain/DNS, Sanctum topology, retention/deletion, upload policy, incident ownership, backups/restore and support ownership remain unresolved.
+- A prior R3 finding records a Production-target Vercel deployment from a feature branch with approval/configuration unverified (DEP-018). This refresh does not revalidate or alter it. Do not pause, rollback, promote, reassign aliases or change Production settings without exact authorization.
+- No Staging or Production release, database migration, DNS change, purchase, Vercel setting change or client communication occurred.
+
+### 14.5 Next safe sequence
+
+1. Inspect the exact-head results for PR #63 once the queued workflows complete; fix runner provisioning or workflow issues without skipping tests.
+2. Keep PR #63 stacked on PR #48; do not merge the UI branch or claim G4 until visual handoff and owner acceptance close.
+3. Continue Issue #42 technical contract reconciliation and record owner/host decisions as blockers; do not begin backend implementation.
+4. Reconcile stale branches with current main only through explicit merge commits/PRs, preserving stacked provenance.
+5. Refresh this status, the dependency/control registers and handoff after each material merge or verified check.
