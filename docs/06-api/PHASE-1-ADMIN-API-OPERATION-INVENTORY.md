@@ -30,56 +30,56 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 
 | Operation ID (proposed) | Method + API path | Capability | Auth | Matrix tests / gate |
 |---|---|---|---|---|
-| authCsrfBootstrap | GET `/api/v1/auth/csrf-cookie` | Browser CSRF/session bootstrap | Browser origin policy | AUTH-004/005; host/origin |
-| adminLogin | POST `/api/v1/auth/admin/login` | Single-admin login | Public + rate limit | AUTH-003/004; host + decision |
+| authCsrfBootstrap | GET `/api/v1/auth/csrf-cookie` | Browser CSRF/session bootstrap | Browser origin policy | AUTH-005 |
+| adminLogin | POST `/api/v1/auth/admin/login` | Single-admin login | Public + rate limit | AUTH-003/004 |
 | adminSessionRead | GET `/api/v1/auth/me` | Current admin identity | Admin session | AUTH-001/007 |
 | adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006 |
-| adminDashboardRead | GET `/api/v1/admin/dashboard` | Dashboard summary/recent requests | Admin session | AUTH-001/007; status aggregation decision |
-| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | AUTH-001; PUB-003–006; request privacy |
-| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | AUTH-001/002; private field allowlist |
-| adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–008; transition decision |
-| adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007 |
-| adminRequestAttachmentRead | GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Authenticated private attachment delivery | Admin session + per-record authorization | MED-006–009; upload/retention gates |
-| adminServiceList | GET `/api/v1/admin/services` | Search/filter/sort/paginate services | Admin session | AUTH-001; service lifecycle |
-| adminServiceCreate | POST `/api/v1/admin/services` | Create Draft/Inactive service | Admin session + CSRF | slug/content validation; publication rules |
-| adminServiceRead | GET `/api/v1/admin/services/{id}` | Read draft/published/archived service | Admin session | AUTH-001; safe 404 |
-| adminServiceUpdate | PATCH `/api/v1/admin/services/{id}` | Update service fields | Admin session + CSRF | slug conflict; field allowlist; content sanitization |
-| adminServicePublish | POST `/api/v1/admin/services/{id}/publish` | Explicit publish action | Admin session + CSRF | publish completeness; active remains separate |
-| adminServiceUnpublish | POST `/api/v1/admin/services/{id}/unpublish` | Remove service from public state | Admin session + CSRF | public visibility/cache tests |
-| adminServiceArchive | POST `/api/v1/admin/services/{id}/archive` | Archive service | Admin session + CSRF | history/reference preservation |
-| adminServiceActivationChange | PATCH `/api/v1/admin/services/{id}/activation` | Toggle active/inactive independently from publication | Admin session + CSRF | request selectable only active+published |
-| adminServiceCategoryLookup | GET `/api/v1/admin/service-categories` | Populate optional category selector | Admin session | only active categories; no category CRUD UI |
-| adminPortfolioList | GET `/api/v1/admin/portfolio` | Search/filter/sort/paginate projects | Admin session | AUTH-001; published/private separation |
-| adminPortfolioCreate | POST `/api/v1/admin/portfolio` | Create Draft project | Admin session + CSRF | content integrity; optional service |
-| adminPortfolioRead | GET `/api/v1/admin/portfolio/{id}` | Read project and gallery | Admin session | safe 404; private draft media |
-| adminPortfolioUpdate | PATCH `/api/v1/admin/portfolio/{id}` | Update project fields | Admin session + CSRF | slug/content validation |
-| adminPortfolioPublish | POST `/api/v1/admin/portfolio/{id}/publish` | Publish only approved real work | Admin session + CSRF | publication approval + featured image/alt rules |
-| adminPortfolioUnpublish | POST `/api/v1/admin/portfolio/{id}/unpublish` | Unpublish project | Admin session + CSRF | remove public/sitemap/cache |
-| adminPortfolioArchive | POST `/api/v1/admin/portfolio/{id}/archive` | Archive project | Admin session + CSRF | retain relations/media |
-| adminPortfolioImageAttach | POST `/api/v1/admin/portfolio/{id}/images` | Attach approved media with alt/caption/order | Admin session + CSRF | MED-001–005 adapted; host/media policy |
-| adminPortfolioImageUpdate | PATCH `/api/v1/admin/portfolio/{id}/images/{imageId}` | Update alt/caption/order | Admin session + CSRF | ownership + ordering validation |
-| adminPortfolioImageDetach | DELETE `/api/v1/admin/portfolio/{id}/images/{imageId}` | Detach image relation, not unconditional file purge | Admin session + CSRF | reference checks; retention |
-| adminArticleList | GET `/api/v1/admin/articles` | Search/filter/sort/paginate articles | Admin session | AUTH-001; article publication |
-| adminArticleCreate | POST `/api/v1/admin/articles` | Create Draft article | Admin session + CSRF | content sanitization; slug |
-| adminArticleRead | GET `/api/v1/admin/articles/{id}` | Read article and associated media | Admin session | safe 404 |
-| adminArticleUpdate | PATCH `/api/v1/admin/articles/{id}` | Update article fields | Admin session + CSRF | content format/field allowlist |
-| adminArticlePublish | POST `/api/v1/admin/articles/{id}/publish` | Publish approved article | Admin session + CSRF | published_at server policy; content approval |
-| adminArticleUnpublish | POST `/api/v1/admin/articles/{id}/unpublish` | Return article to private state | Admin session + CSRF | public listing/sitemap/cache removal |
-| adminArticleArchive | POST `/api/v1/admin/articles/{id}/archive` | Archive article | Admin session + CSRF | preserve content/history |
-| adminArticleCategoryLookup | GET `/api/v1/admin/article-categories` | Populate category selector | Admin session | active categories only; DB currently models nullable single category_id |
-| adminSettingsRead | GET `/api/v1/admin/settings` | Read editable verified business settings | Admin session | settings allowlist/privacy |
-| adminSettingsUpdate | PATCH `/api/v1/admin/settings` | Update approved settings | Admin session + CSRF | server validation; address visibility explicit |
-| publicSettingsRead | GET `/api/v1/settings/public` | Public allowlisted settings | Public | no private fields |
-| publicServiceList | GET `/api/v1/services` | Active+published services | Public | PUB-001/003–006 |
-| publicServiceRead | GET `/api/v1/services/{slug}` | Active+published service detail | Public | PUB-002 |
-| publicServiceCategoryList | GET `/api/v1/service-categories` | Active public service categories | Public | PUB-001 |
-| publicPortfolioList | GET `/api/v1/portfolio` | Published approved portfolio | Public | PUB-001 |
+| adminDashboardRead | GET `/api/v1/admin/dashboard` | Dashboard summary/recent requests | Admin session | DASH-001; AUTH-001/007 |
+| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001 |
+| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002 |
+| adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; transition decision |
+| adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007/009 |
+| adminRequestAttachmentRead | GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Authenticated private attachment delivery | Admin session + per-record authorization | MED-006–009/023; per-request authorization |
+| adminServiceList | GET `/api/v1/admin/services` | Search/filter/sort/paginate services | Admin session | SVC-009; AUTH-001 |
+| adminServiceCreate | POST `/api/v1/admin/services` | Create Draft/Inactive service | Admin session + CSRF | SVC-010 |
+| adminServiceRead | GET `/api/v1/admin/services/{id}` | Read draft/published/archived service | Admin session | SVC-011 |
+| adminServiceUpdate | PATCH `/api/v1/admin/services/{id}` | Update service fields | Admin session + CSRF | SVC-012/013 |
+| adminServicePublish | POST `/api/v1/admin/services/{id}/publish` | Explicit publish action | Admin session + CSRF | SVC-014 |
+| adminServiceUnpublish | POST `/api/v1/admin/services/{id}/unpublish` | Remove service from public state | Admin session + CSRF | SVC-015 |
+| adminServiceArchive | POST `/api/v1/admin/services/{id}/archive` | Archive service | Admin session + CSRF | SVC-016 |
+| adminServiceActivationChange | PATCH `/api/v1/admin/services/{id}/activation` | Toggle active/inactive independently from publication | Admin session + CSRF | SVC-017 |
+| adminServiceCategoryLookup | GET `/api/v1/admin/service-categories` | Populate optional category selector | Admin session | SVC-018 |
+| adminPortfolioList | GET `/api/v1/admin/portfolio` | Search/filter/sort/paginate projects | Admin session | PORT-008; AUTH-001 |
+| adminPortfolioCreate | POST `/api/v1/admin/portfolio` | Create Draft project | Admin session + CSRF | PORT-009 |
+| adminPortfolioRead | GET `/api/v1/admin/portfolio/{id}` | Read project and gallery | Admin session | PORT-010 |
+| adminPortfolioUpdate | PATCH `/api/v1/admin/portfolio/{id}` | Update project fields | Admin session + CSRF | PORT-011 |
+| adminPortfolioPublish | POST `/api/v1/admin/portfolio/{id}/publish` | Publish only approved real work | Admin session + CSRF | PORT-012 |
+| adminPortfolioUnpublish | POST `/api/v1/admin/portfolio/{id}/unpublish` | Unpublish project | Admin session + CSRF | PORT-013 |
+| adminPortfolioArchive | POST `/api/v1/admin/portfolio/{id}/archive` | Archive project | Admin session + CSRF | PORT-014 |
+| adminPortfolioImageAttach | POST `/api/v1/admin/portfolio/{id}/images` | Attach approved media with alt/caption/order | Admin session + CSRF | PORT-015; MED-016/017 |
+| adminPortfolioImageUpdate | PATCH `/api/v1/admin/portfolio/{id}/images/{imageId}` | Update alt/caption/order | Admin session + CSRF | PORT-016 |
+| adminPortfolioImageDetach | DELETE `/api/v1/admin/portfolio/{id}/images/{imageId}` | Detach image relation, not unconditional file purge | Admin session + CSRF | PORT-017; MED-024 |
+| adminArticleList | GET `/api/v1/admin/articles` | Search/filter/sort/paginate articles | Admin session | ART-009; AUTH-001 |
+| adminArticleCreate | POST `/api/v1/admin/articles` | Create Draft article | Admin session + CSRF | ART-010 |
+| adminArticleRead | GET `/api/v1/admin/articles/{id}` | Read article and associated media | Admin session | ART-011 |
+| adminArticleUpdate | PATCH `/api/v1/admin/articles/{id}` | Update article fields | Admin session + CSRF | ART-012 |
+| adminArticlePublish | POST `/api/v1/admin/articles/{id}/publish` | Publish approved article | Admin session + CSRF | ART-013 |
+| adminArticleUnpublish | POST `/api/v1/admin/articles/{id}/unpublish` | Return article to private state | Admin session + CSRF | ART-014 |
+| adminArticleArchive | POST `/api/v1/admin/articles/{id}/archive` | Archive article | Admin session + CSRF | ART-015 |
+| adminArticleCategoryLookup | GET `/api/v1/admin/article-categories` | Populate category selector | Admin session | ART-016 |
+| adminSettingsRead | GET `/api/v1/admin/settings` | Read editable verified business settings | Admin session | SET-006 |
+| adminSettingsUpdate | PATCH `/api/v1/admin/settings` | Update approved settings | Admin session + CSRF | SET-007–011 |
+| publicSettingsRead | GET `/api/v1/settings/public` | Public allowlisted settings | Public | SET-001–005 |
+| publicServiceList | GET `/api/v1/services` | Active+published services | Public | PUB-001/003–006; SVC-017 |
+| publicServiceRead | GET `/api/v1/services/{slug}` | Active+published service detail | Public | PUB-002; SVC-017 |
+| publicServiceCategoryList | GET `/api/v1/service-categories` | Active public service categories | Public | PUB-010 |
+| publicPortfolioList | GET `/api/v1/portfolio` | Published approved portfolio | Public | PUB-001/003–006 |
 | publicPortfolioRead | GET `/api/v1/portfolio/{slug}` | Published approved portfolio detail | Public | PUB-002 |
-| publicArticleList | GET `/api/v1/articles` | Published articles mapped to browser /blog | Public | PUB-001/009 |
+| publicArticleList | GET `/api/v1/articles` | Published articles mapped to browser /blog | Public | PUB-001/003–006/009 |
 | publicArticleRead | GET `/api/v1/articles/{slug}` | Published article mapped to /blog/{slug} | Public | PUB-002/009 |
-| publicArticleCategoryList | GET `/api/v1/article-categories` | Active public article categories | Public | PUB-001 |
-| publicServiceRequestCreate | POST `/api/v1/service-requests` | Public request submission | Public + rate limit + idempotency | REQ-001–014; decision/host |
-| publicRedirectResolve | GET path resolution at Next.js edge/server | Resolve approved old slug to canonical destination | Public read | slug-change/loop tests; redirect records are not a standalone CRUD UI |
+| publicArticleCategoryList | GET `/api/v1/article-categories` | Active public article categories | Public | PUB-011 |
+| publicServiceRequestCreate | POST `/api/v1/service-requests` | Public request submission | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
+| publicRedirectResolve | GET path resolution at Next.js edge/server | Resolve approved old slug to canonical destination | Public read | RED-005–008 |
 
 ## 4. UX-to-data conflict decisions
 
