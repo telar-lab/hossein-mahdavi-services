@@ -29,7 +29,7 @@ A field listed as *candidate* is not a frozen wire contract. Where the source do
 | Resource representation | JSON; multipart only for operations with uploads | Upload transport still host-gated |
 | Success envelope | Body-bearing 200/201: `success: true`, optional `message`, required typed `data`, optional `meta`; paginated lists use `meta.pagination` | Technical response convention; endpoint schemas remain to be authored |
 | 204 response | No response body; use only for an operation whose contract explicitly has no representation | Technical response convention |
-| Error envelope | `success: false`, safe `message`, stable machine `code`, optional field-keyed `errors` arrays | Technical response convention; endpoint-specific mapping remains to be authored |
+| Error envelope | `success: false`, safe `message`, stable machine `code`, optional field-keyed `errors` arrays | Technical response convention; endpoint-specific mapping remains to be authored; see API-001–010 |
 | Pagination | `page` default 1; `per_page` default 10, minimum 1, maximum 100; deterministic order with unique tie-breaker; paginated responses use `meta.pagination.{page,per_page,total,last_page}` | Engineering response convention; endpoint schemas remain to be authored |
 | Search/filter/sort | Server-side; per-endpoint allowlists; reject unknown keys | Allowlist values still to be enumerated per operation |
 | Authentication | Laravel Sanctum SPA/session; secure HttpOnly cookie; CSRF for state-changing browser requests | Origin/cookie topology host-gated |
