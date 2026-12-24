@@ -100,7 +100,7 @@ Public content can be cached according to freshness rules. Private requests, adm
 
 ## 10. API acceptance
 
-Every endpoint has request/response schema, auth requirements, validation, status codes, error codes, pagination, rate limits, privacy classification, and tests. OpenAPI is validated in CI. API and frontend contracts are tested together.
+Every endpoint has request/response schema, auth requirements, validation, status codes, error codes, pagination, rate limits, privacy classification, and tests. Shared envelope/error/query acceptance cases are defined as API-001–010 in `PHASE-1-CONTRACT-TEST-MATRIX.md`; endpoint-specific cases remain linked from the operation inventory. OpenAPI must be validated in CI. API and frontend contracts are tested together.
 
 ## 11. Operation inventory authority
 
