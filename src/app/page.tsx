@@ -4,8 +4,8 @@ import { site } from "@/lib/site";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
 const needs = [
-  { number: "01", title: "کولر گازی و سرمایش", text: "نصب، سرویس یا بررسی عملکرد سیستم سرمایش ساختمان.", href: "/services#cooling", tone: "cool" },
-  { number: "02", title: "پکیج و گرمایش", text: "رسیدگی به تجهیزات و نیازهای گرمایشی ساختمان.", href: "/services#heating", tone: "warm" },
+  { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services#cooling", tone: "cool" },
+  { number: "02", title: "پکیج و گرمایش", text: "حوزه گرمایش ساختمان و تجهیزات مرتبط.", href: "/services#heating", tone: "warm" },
   { number: "03", title: "لوله‌کشی و تأسیسات", text: "موضوعات مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان.", href: "/services#building-installations", tone: "systems" },
   { number: "04", title: "سرویس و تعمیرات", text: "بررسی مشکل دستگاه و هماهنگی برای سرویس یا تعمیر.", href: "/services#maintenance-repair", tone: "service" },
 ];
@@ -79,8 +79,8 @@ export default function HomePage() {
             <p className="dg-feature-index">01 / COOLING</p>
             <p className="eyebrow">سرمایش ساختمان</p>
             <h2 id="cooling-title">هوای مطبوع، با شناخت درست از فضا شروع می‌شود.</h2>
-            <p>برای نصب یا رسیدگی به کولر گازی، فقط نام دستگاه مهم نیست. نوع فضا، شرایط نصب و وضعیت عملکرد تجهیزات هم در شناخت نیاز نقش دارند.</p>
-            <ul><li>نصب و راه‌اندازی کولر گازی</li><li>سرویس و بررسی عملکرد دستگاه</li><li>عیب‌یابی و تعمیرات مرتبط</li></ul>
+            <p>حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. نوع دستگاه و شرایط ساختمان در شناخت درخواست اهمیت دارد؛ جزئیات دقیق خدمات پس از تأیید فهرست نهایی منتشر می‌شود.</p>
+            
             <Link className="button button-primary" href="/services#cooling">اطلاعات خدمات سرمایش <span aria-hidden="true">←</span></Link>
           </div>
         </section>
@@ -95,8 +95,8 @@ export default function HomePage() {
             <p className="dg-feature-index">02 / HEATING</p>
             <p className="eyebrow">گرمایش ساختمان</p>
             <h2 id="heating-title">گرمایش مناسب، باید با شرایط ساختمان هماهنگ باشد.</h2>
-            <p>پکیج و تجهیزات گرمایشی برای عملکرد مناسب به نصب اصولی، نگهداری و رسیدگی متناسب با وضعیت دستگاه نیاز دارند.</p>
-            <ul><li>نصب و راه‌اندازی پکیج</li><li>سرویس و نگهداری تجهیزات</li><li>بررسی ایرادها و تعمیرات مرتبط</li></ul>
+            <p>حوزه گرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. نوع سیستم و شرایط ساختمان در شناخت درخواست اهمیت دارد؛ جزئیات دقیق خدمات پس از تأیید فهرست نهایی منتشر می‌شود.</p>
+            
             <Link className="button button-primary" href="/services#heating">اطلاعات خدمات گرمایش <span aria-hidden="true">←</span></Link>
           </div>
         </section>

@@ -12,8 +12,12 @@ export function SiteHeader() {
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+    function closeOnHistoryNavigation() {
+      setMenuOpen(false);
+    }
+    window.addEventListener("popstate", closeOnHistoryNavigation);
+    return () => window.removeEventListener("popstate", closeOnHistoryNavigation);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;

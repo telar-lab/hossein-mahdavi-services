@@ -5,16 +5,10 @@ import { getCanonicalUrl } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
   title: "درباره دما گستر",
-  description: "آشنایی با دما گستر و خدمات آن در زمینه تأسیسات ساختمانی، کولر گازی، پکیج و سیستم‌های سرمایشی و گرمایشی.",
+  description: "اطلاعات رسمی معرفی دما گستر پس از تأیید نهایی منتشر خواهد شد.",
   alternates: getCanonicalUrl("/about") ? { canonical: getCanonicalUrl("/about") } : undefined,
   robots: { index: false, follow: true },
 };
-
-const principles = [
-  { n: "01", title: "دقت در اجرا", text: "توجه به شرایط ساختمان و وضعیت تجهیزات، بخشی از انجام درست هر کار فنی است." },
-  { n: "02", title: "راهکار متناسب", text: "نوع دستگاه، نیاز استفاده‌کننده و شرایط محل باید در انتخاب مسیر کار در نظر گرفته شوند." },
-  { n: "03", title: "رضایت مشتری", text: "ارتباط روشن و توجه به نیاز واقعی مشتری، از اصول مهم فعالیت دما گستر است." },
-];
 
 export default function AboutPage() {
   return (
@@ -22,41 +16,20 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "درباره دما گستر" }]} />
       <header className="about-cover-v2">
         <p className="eyebrow">دما گستر <span>/ درباره ما</span></p>
-        <h1>مهندسی دمای مطلوب، آسایش پایدار.</h1>
+        <h1>اطلاعات معرفی مجموعه در حال تکمیل است.</h1>
         <div className="about-cover-aside">
           <span className="about-aside-rule" />
-          <p>خدمات تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی؛ با توجه به نیاز و شرایط هر ساختمان.</p>
+          <p>شرح رسمی فعالیت، سوابق و اطلاعات تکمیلی پس از دریافت و تأیید نهایی از سوی مجموعه منتشر می‌شود.</p>
         </div>
       </header>
 
-      <section className="about-story-v2">
-        <div className="about-story-index"><span>درباره فعالیت ما</span><strong>01—03</strong></div>
-        <div className="about-story-copy">
-          <p className="eyebrow">حوزه فعالیت</p>
-          <h2>رسیدگی به سیستم‌هایی که آسایش ساختمان به آن‌ها وابسته است.</h2>
-          <p>دما گستر در زمینه خدمات تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند. تمرکز این مجموعه بر نصب، سرویس و تعمیر تجهیزات مورد استفاده در ساختمان، از جمله کولرهای گازی و پکیج‌های گرمایشی، و همچنین خدمات لوله‌کشی و تأسیسات مرتبط است.</p>
-          <p>در هر کار، شناخت شرایط ساختمان و دستگاه، بررسی نیاز واقعی و انتخاب روش مناسب اهمیت دارد. دامنه هر خدمت با توجه به نوع دستگاه و جزئیات درخواست مشخص می‌شود.</p>
-          <p>هدف دما گستر ارائه خدمات فنی دقیق، اجرای مسئولانه و کمک به ایجاد آسایش بیشتر در فضای زندگی و کار است.</p>
-        </div>
-      </section>
-
-      <section className="about-principles-v2" aria-label="اصول فعالیت دما گستر">
-        {principles.map((item) => (
-          <article key={item.n}>
-            <span>{item.n}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="about-confirmation-v2">
+      <section className="about-confirmation-v2" aria-labelledby="about-confirmation-title">
         <div>
           <p className="eyebrow">ارتباط با دما گستر</p>
-          <h2>برای بررسی نیاز ساختمان، گفت‌وگو را آغاز کنید.</h2>
+          <h2 id="about-confirmation-title">برای آشنایی با حوزه فعالیت، از صفحه خدمات بازدید کنید.</h2>
         </div>
-        <p>نوع دستگاه یا سیستم، شرایط ساختمان و مسئله‌ای را که با آن روبه‌رو هستید توضیح دهید تا درباره امکان ارائه خدمت هماهنگ کنیم.</p>
-        <Link className="button button-primary" href="/contact">تماس با دما گستر</Link>
+        <p>این صفحه تا زمان تأیید متن معرفی و اطلاعات رسمی مجموعه، جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند.</p>
+        <Link className="button button-primary" href="/contact">اطلاعات تماس</Link>
       </section>
     </div>
   );
