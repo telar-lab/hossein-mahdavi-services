@@ -102,3 +102,7 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - GitHub documents standard hosted runners as free for public repositories and explicitly warns about public-fork code on persistent self-hosted runners.
 - Main branch protection is currently absent (`protected=false`, no rulesets). Public GitHub Free supports branch protection/rulesets; the connected integration cannot administer/read protection details (403). Keep issue #33 open until an authorized admin configures and verifies the rule.
 - Vercel R3: existing READY Production-target deployment from feature branch remains unresolved; no production action or public-reachability claim.
+
+## Prepared content/accessibility correction evidence — 2026-12-24 19:18 UTC
+
+Branch `fix/phase1-content-integrity-mobile-nav`, based on PR #63 head `61f8f20091df18829186f544322fc0a267c726a1`, latest commit `22031f4a84299a9918534b4ec1d9a46c7c57b614`. It addresses unapproved About/service-detail copy, mobile menu/header selector mismatch and hidden-state behavior, section labelling, and Persian heading tracking. The exact branch test assertions were executed in a source-level harness: 25/25 passed. **Do not mark DEV-03, QA-02, QA-03, DEV-05, UX-05, UX-08 or UX-09 Verified**: no actual Node/npm test runner, build, Browser/Playwright, axe, screenshot or rendered visual QA ran. No PR/CI/merge/deployment yet. G4 and Issue #42 remain open.
