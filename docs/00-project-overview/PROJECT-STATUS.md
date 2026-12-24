@@ -276,3 +276,13 @@ Earlier sections describing the trusted same-repository runner as MSI are supers
 - PR #69 exact-head Docs #51649693681 succeeded, but PR #69 remains Draft/unmerged and no actual fork PR test was run. Main retains the old self-hosted docs workflow until safely integrated.
 - PR #64 previous head `4ac9eb3a335edea791c966796dbe987f818c59ea` passed Documentation Quality #51653134485. This commit updates evidence; new docs CI is required.
 - Vercel free daily deployment cap (>100 deployments/day) has been reached. Avoid repeated preview builds. No Production, DNS, domain, Vercel setting, runner permission, secret, or customer-data change. G4 and Issue #42 remain blocked.
+
+
+## Parent feature validation complete — 2026-12-24 20:00 UTC
+
+- PR #70 was merged into parent PR #63 only via `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22`; no main/Production change.
+- PR #63 exact head `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22` passed Web #51657134948 (39 tests, audit, lint, typecheck, production build), Browser #51657134888 (20 passed, 4 skipped, all route axe checks and artifacts), and Docs #51657135009 (validator and repo docs).
+- PR #63 remains Draft, 21 ahead / 0 behind PR #48. G4 and Issue #42 remain blocked.
+- Inventory: 47 branches; 44 PRs, 22 open, 22 closed, 21 merged; 26 Issues, 11 open.
+- PR #62 exact-head Docs retry #51297345083 passed. PR #64 previous head Docs #51655589522 passed; this update needs a fresh Docs run.
+- Main remains unprotected; PR #69 Draft/unmerged and main's current Docs workflow remains unsafe for public forks. Do not accept untrusted fork PRs on main until the security fix is integrated. Vercel free daily deployment cap reached. No Production or irreversible change.

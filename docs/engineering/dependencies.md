@@ -77,3 +77,12 @@ A non-visual source correction branch `fix/phase1-content-integrity-mobile-nav` 
 - PR #63 current head `481ddcf`: Browser #51655070231 in progress, Web #51655070178 and Docs #51655070252 queued. Trusted same-repo Web/Docs self-hosted; forks hosted; Browser hosted.
 - PR #69 Docs exact-head success #51649693681; Draft/unmerged; no actual fork simulation. Main remains exposed to old workflow until safe integration.
 - Main remains unprotected, rulesets empty. Vercel free daily build limit exceeded. G4 and Issue #42 remain blockers. No production, backend, migration, DNS, secrets or runner host changes.
+
+
+## Parent integration and CI completion — 2026-12-24 20:00 UTC
+
+- PR #70 merged into PR #63 only; merge commit `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22`.
+- PR #63 exact head `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22`: Web #51657134948 PASS (audit, 39 tests, lint, typecheck, build); Browser #51657134888 PASS (20 passed, 4 skipped, axe and artifact upload); Docs #51657135009 PASS (validator and repository docs).
+- PR #63 remains Draft, 21 ahead / 0 behind PR #48. G4 and Issue #42 remain blocked; no main merge.
+- PR #62 exact-head Docs retry #51297345083 PASS; PR #64 previous head Docs #51655589522 PASS. New evidence commit requires a new Docs run.
+- Main unprotected; PR #69 remains Draft/unmerged; public-fork security residual on main remains. Vercel free daily deployment cap reached.

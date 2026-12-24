@@ -136,3 +136,12 @@ Branch `fix/phase1-content-integrity-mobile-nav`, based on PR #63 head `61f8f200
 - PR #70 exact head `fd17ddd`: previous head source tests 39/39 and audit 0 vulnerabilities, lint issue fixed in latest commit; current Web queued, Browser in progress, Docs pending. Earlier axe contrast issues fixed at source; latest all-route scan not yet green.
 - Vercel free deployment daily cap (>100/day) reached; do not generate repeated preview builds. No Production or settings change.
 - Keep DEV/QA/UX controls NOT VERIFIED until exact-head CI and visual/browser evidence exist. G4 and Issue #42 remain open; no backend/data/production operation.
+
+
+## Exact parent feature-branch evidence — 2026-12-24 20:00 UTC
+
+- PR #70 is merged into PR #63 feature branch only (merge `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22`).
+- PR #63 current exact head passed Web #51657134948, Browser #51657134888 and Docs #51657135009. Web: audit, 39 tests, lint, typecheck, build. Browser: 20 passed, 4 skipped, axe checks and artifacts. Docs: validator and repository docs.
+- PR #63 remains Draft, 21 ahead / 0 behind PR #48. G4, Issue #42 and release controls remain open.
+- Main branch protection absent (`protected=false`, no rulesets). PR #69 Draft/unmerged; do not accept public-fork PRs on main while its old self-hosted workflow is active.
+- Vercel free daily cap reached; no Production/settings/secret/runner permission changes.

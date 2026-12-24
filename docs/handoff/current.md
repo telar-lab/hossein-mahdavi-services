@@ -189,3 +189,10 @@ PR #70 Web run #51654972658 on prior head: npm audit 0 vulnerabilities; npm test
 PR #63 head `481ddcf`: Browser #51655070231 in progress; Web #51655070178 and Docs #51655070252 queued. Same-repository Web/Docs use self-hosted; fork jobs hosted; Browser hosted. Actual runner identity from PR #69 is `telar-private-ci-dama`, Linux/X64; physical host not established.
 
 PR #64 previous Docs run #51653134485 passed. This evidence commit requires a new Docs run. PR #69 remains Draft; Issue #68 unresolved until fork routing is safely integrated and tested. Issue #33 main protection absent. Issue #42 and G4 remain blockers. Vercel daily free deployment cap reached; avoid repeated previews. No Production or irreversible changes.
+
+
+## Handoff — parent branch validation complete (2026-12-24 20:00 UTC)
+
+PR #70 was merged into PR #63 feature branch only via `cbbc419dc801c7a9dbbc760ea0f114b8eef6ae22`. PR #63 current exact head is that merge commit and all checks passed: Web #51657134948 (audit, 39 tests, lint, typecheck, build); Browser #51657134888 (20 passed, 4 skipped, all public-route axe checks and artifact upload); Docs #51657135009 (validator and repo docs). PR #63 remains Draft, 21 commits ahead / 0 behind PR #48. Do not merge to main; G4 and Issue #42 remain blocked.
+
+Inventory after child merge: 47 branches; 44 PRs (22 open, 22 closed, 21 merged); 26 Issues (11 open). PR #62 Docs retry passed; PR #64 previous Docs run passed and this evidence update needs a new check. Main is unprotected; PR #69 remains Draft and main's fork runner exposure remains open. Do not accept public-fork PRs on main until safely secured. Vercel daily free deployment cap reached. No Production or irreversible action.
