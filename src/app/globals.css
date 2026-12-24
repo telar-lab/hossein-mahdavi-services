@@ -293,7 +293,7 @@
 .contact-direct-action span{font-size:18px}
 .contact-details-v2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
 .contact-details-v2 article{min-height:190px;padding:28px;border:1px solid var(--color-line)}
-.contact-detail-index{color:#8493a0;font-size:9px;font-weight:900;letter-spacing:.12em}
+.contact-detail-index{color:#586b79;font-size:9px;font-weight:900;letter-spacing:.12em}
 .contact-details-v2 h2{margin:20px 0 8px;color:var(--color-navy);font-size:21px}
 .contact-details-v2 p{margin:0;color:var(--color-ink);font-size:14px;font-weight:800}
 .contact-details-v2 small{display:block;margin-top:8px;color:var(--color-ink-soft);font-size:11px;line-height:1.9}
