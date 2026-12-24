@@ -177,3 +177,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Published slug changes create redirects atomically with the resource update; public resolution remains a Next.js server-layer concern. Detach never means physical file deletion.
 - Added candidate contract-test scenarios MED-014–024 and RED-005–008; these are not executable tests.
 - No endpoints, migrations, tests, OpenAPI, host/storage configuration or deployment were created. Owner upload/retention decisions and host limits remain unresolved. Issue #42 remains open.
+
+
+## 18. Media contract consistency correction — 2026-12-24
+
+- Reconciled `PHASE-1-CONTRACT-TEST-MATRIX.md` against `DATABASE-DESIGN.md`, `FOREIGN-KEY-AND-DELETE-MATRIX.md` and the media/redirect coverage proposal.
+- Corrected MED-015 to test unsupported MIME/signature, and MED-016 to test request-attachment cross-class rejection. The current schema has no persisted purpose/staging-state column.
+- Clarified the relation-derived lifecycle: admin content upload may create a private unreferenced media row (staged); request intake must persist request + `service_request_attachments` atomically, with compensating storage cleanup if persistence fails.
+- No schema, endpoint, migration or executable test was changed/created. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
