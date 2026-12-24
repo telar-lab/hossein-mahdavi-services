@@ -217,3 +217,9 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - PR #54's query/index plan now includes candidate IDX-23–IDX-25 for the featured-media FK columns on services, portfolio projects and articles.
 - The settings media relation remains undefined in the FK matrix; no speculative field/index was added.
 - This is a documentation coverage correction only. Verify engine-generated FK index and composite coverage before any migration. No database, EXPLAIN or performance test was executed.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+- Cross-document audit found the index register contains 25 entries (IDX-01–IDX-25), while its closing note still referred to 22 indexes. PR #54 corrects the note to 25 listed candidates and explicitly states this is an inventory count, not a physical-index target.
+- No migration, database, EXPLAIN/ANALYZE or performance validation was performed. PR #54 remains Draft/open/unmerged; Issue #42 remains open.
