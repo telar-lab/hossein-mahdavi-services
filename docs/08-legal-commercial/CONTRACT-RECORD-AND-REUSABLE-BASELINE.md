@@ -2,10 +2,10 @@
 
 **Project:** HM-SERVICE-001  
 **Client:** Hossein Mahdavi  
-**Provider brand:** TELAR OTAGH LAB | تلار اتراق لب  
-**Record version:** 1.0  
+**Provider brand:** TELAR OTRAGH LAB | تلار اتراق لب  
+**Record version:** 1.1  
 **Record status:** Recorded from conversation; source contract artifact not yet archived  
-**Last reviewed:** 2026-12-20
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and source of truth
 
@@ -17,10 +17,12 @@ The signed contract, once executed, is the controlling legal instrument between 
 
 ## 2. Contract artifact status
 
+The provider brand presentation in this repository record is normalized to the official spelling **Telar Otragh Lab**. The original DOCX/PDF binaries are still unavailable, so this correction does not prove that the source contract artifact itself uses the official spelling. Verify the final client-facing artifact before signature; this record is not the executed contract.
+
 - A two-page A4 Word/PDF contract was reported as the latest output.
 - The reported QA found no orphaned headings, broken tables, unintended blank pages, or clipping.
 - Reported typography: Noto Sans Arabic, approximately 9.5 pt body text; A4 page size; embedded font subsets in PDF.
-- Reported header contains only the TELAR OTAGH LAB brand identity; the contract title appears once on page one.
+- Reported header contains only the TELAR OTRAGH LAB brand identity; the contract title appears once on page one.
 - Reported signature blocks provide space for both parties' identity details, signature, fingerprint, and date.
 - **Execution status:** Not confirmed. Do not describe the agreement as signed until the executed copy is received and verified.
 - **Archive status:** The final DOCX/PDF files have not been committed or attached to this repository because their actual binary files were not available during this update. Add the exact final, approved artifacts when obtained; do not reconstruct or regenerate them from this summary.
@@ -30,7 +32,7 @@ The signed contract, once executed, is the controlling legal instrument between 
 | Item | Recorded agreement baseline |
 |---|---|
 | Contracting client | Hossein Mahdavi |
-| Provider presentation | TELAR OTAGH LAB \| تلار اتراق لب |
+| Provider presentation | TELAR OTRAGH LAB \| تلار اتراق لب |
 | Project reference | HM-SERVICE-001 |
 | Service | Analysis, design, development, implementation, and deployment of a Persian RTL service website with public pages, single-admin panel, and service-request management |
 | Phase 1 fee | 30,000,000 toman |
@@ -56,7 +58,7 @@ Included:
 Explicitly excluded unless separately agreed in writing:
 - Full CRM, customer accounts, technician dispatch/work orders, advanced scheduling, accounting, inventory, ecommerce/payment processing, automated SMS, automatic WhatsApp/call capture, mobile applications, advanced AI/automation, ongoing SEO services, monthly content production, and advertising.
 
-## 5. Reusable contract drafting baseline for Telar Otagh Lab
+## 5. Reusable contract drafting baseline for Telar Otragh Lab
 
 Use this as a starting checklist for future software-service contracts, not as a ready-to-sign universal contract.
 
