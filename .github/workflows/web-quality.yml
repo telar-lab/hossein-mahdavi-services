@@ -34,19 +34,21 @@ jobs:
   quality:
     # Fork PRs use an ephemeral GitHub-hosted runner; trusted same-repository events use MSI.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON('["self-hosted", "linux-ci", "hossein-mahdavi-services"]') }}
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Record runner identity
         run: |
           echo "runner_name=$RUNNER_NAME"
           echo "runner_os=$RUNNER_OS"
           echo "runner_arch=$RUNNER_ARCH"
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit dependencies

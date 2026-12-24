@@ -22,12 +22,12 @@ concurrency:
 
 jobs:
   browser-quality:
-    # Fork PRs use an ephemeral GitHub-hosted runner; trusted same-repository events use MSI.
-    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON('["self-hosted", "linux-ci", "hossein-mahdavi-services"]') }}
-    timeout-minutes: 20
+    # Browser matrix uses a clean GitHub-hosted runner; standard runners are free for public repositories.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Record runner identity
         run: |
@@ -35,7 +35,7 @@ jobs:
           echo "runner_os=$RUNNER_OS"
           echo "runner_arch=$RUNNER_ARCH"
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
@@ -46,9 +46,8 @@ jobs:
       - name: Install temporary browser-test tooling
         run: npm install --no-save --no-package-lock @playwright/test@1.66.0 @axe-core/playwright@4.14.1
 
-      # Browser OS libraries are provisioned on the non-sudo self-hosted runner.
       - name: Install Chromium, Firefox, and WebKit
-        run: npx playwright install chromium firefox webkit
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run browser, responsive, and accessibility checks
         run: npx playwright test
@@ -57,7 +56,7 @@ jobs:
 
       - name: Upload screenshots and traces
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: dama-gostar-browser-evidence
           path: |
