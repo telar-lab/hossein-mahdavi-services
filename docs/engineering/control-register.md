@@ -126,3 +126,13 @@ Branch `fix/phase1-content-integrity-mobile-nav`, based on PR #63 head `61f8f200
 - The job log does not establish physical host/hardware. Do not describe this runner as MSI or Mac without separate host evidence.
 - Browser Quality moved to GitHub-hosted `ubuntu-24.04` for all events, using free standard public-repository runners and avoiding host-specific browser dependencies.
 - Public fork PRs use hosted runners. No fork PR is routed to a persistent self-hosted host.
+
+## Control evidence refresh — 2026-12-24 19:47 UTC
+
+- Branch inventory 47; PRs 44 total / 23 open; Issues 26 total / 11 open.
+- Main `a03d92bcb0641ef04a9918cb415603df199d483a`: public, `protected=false`, rulesets empty, required status checks not enforced. Issue #33 remains open for owner/admin setup and read-back.
+- Runner policy on PR #63 head `481ddcf`: trusted same-repository Web/Docs jobs use repository-scoped self-hosted labels; forks use hosted Ubuntu; Browser always hosted. Exact runner identity from PR #69 is `telar-private-ci-dama`, Linux/X64; physical host unknown.
+- PR #69 exact Docs run #51649693681 passed; no actual fork PR test. Draft/unmerged, so main's old workflow remains in effect.
+- PR #70 exact head `fd17ddd`: previous head source tests 39/39 and audit 0 vulnerabilities, lint issue fixed in latest commit; current Web queued, Browser in progress, Docs pending. Earlier axe contrast issues fixed at source; latest all-route scan not yet green.
+- Vercel free deployment daily cap (>100/day) reached; do not generate repeated preview builds. No Production or settings change.
+- Keep DEV/QA/UX controls NOT VERIFIED until exact-head CI and visual/browser evidence exist. G4 and Issue #42 remain open; no backend/data/production operation.

@@ -265,3 +265,14 @@ Earlier sections describing the trusted same-repository runner as MSI are supers
 - PR #70 exact head `9b24613c0f0c3dc62650834d61bf95c38cb56369`: Browser #51652833514 in progress on hosted Ubuntu; Web #51652833457 and Docs #51652833446 queued.
 - PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`: Docs #51649693681 SUCCESS on `telar-private-ci-dama`.
 - No runner host, permissions or services were changed.
+
+## Live repository and CI reconciliation — 2026-12-24 19:47 UTC
+
+- Live inventory: 47 branches; 44 PRs (23 open, 21 closed, 20 merged); 26 Issues (11 open). `main` is public at `a03d92bcb0641ef04a9918cb415603df199d483a`; branch API reports `protected=false`, rulesets empty, required checks unenforced.
+- Active source chain: PR #45 → #48 → #63 → #70. PR #70 head `fd17ddde56afa591fe60d9cf8f09f357490c1e1c` compares 5 ahead / 1 behind PR #63 after parent runner-policy correction; merge checks must use the current merge ref and branch reconciliation is required before merge.
+- PR #70: previous Web #51654972658 had 0 npm audit vulnerabilities and 39/39 source tests passed; lint failed on state reset in pathname effect, fixed in `fd17ddd` using a `popstate` listener. Current Web #51655247680 queued, Browser #51655247671 in progress, Docs #51655247690 pending. No exact-head PASS yet.
+- PR #70 Browser previously exposed About/Home contrast defects. Light-surface labels now use darker `#586b79`; dark-section labels remain light. Axe rules and tests were not weakened. Latest Browser scan still in progress.
+- PR #63 head `481ddcfdb15b2c0ba59ad9f18a28f09e14d5ca97`: Browser #51655070231 in progress; Web #51655070178 and Docs #51655070252 queued. Trusted same-repository Web/Docs use the repo-scoped self-hosted runner; forks use hosted Ubuntu; Browser always hosted.
+- PR #69 exact-head Docs #51649693681 succeeded, but PR #69 remains Draft/unmerged and no actual fork PR test was run. Main retains the old self-hosted docs workflow until safely integrated.
+- PR #64 previous head `4ac9eb3a335edea791c966796dbe987f818c59ea` passed Documentation Quality #51653134485. This commit updates evidence; new docs CI is required.
+- Vercel free daily deployment cap (>100 deployments/day) has been reached. Avoid repeated preview builds. No Production, DNS, domain, Vercel setting, runner permission, secret, or customer-data change. G4 and Issue #42 remain blocked.

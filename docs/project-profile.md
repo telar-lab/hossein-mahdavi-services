@@ -173,3 +173,12 @@ Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 head `61f8f20091df
 - PR #70 current head `9b24613c0f0c3dc62650834d61bf95c38cb56369`: Browser #51652833514 in progress; Web #51652833457 and Docs #51652833446 queued.
 - PR #69 exact-head Docs Quality #51649693681 passed.
 - No runner host or permissions changed.
+
+## Current execution profile — 2026-12-24 19:47 UTC
+
+- Repository: public, main SHA `a03d92bcb0641ef04a9918cb415603df199d483a`; 47 branches, 23 open PRs, 11 open Issues; main has no branch protection/rulesets.
+- Active app ancestry: #45 → #48 → #63 → #70. PR #70 current head `fd17ddd`, 5 ahead / 1 behind parent; exact-head Web queued, Browser in progress, Docs pending. Prior Web run had audit 0 vulnerabilities and tests 39/39; lint failure fixed in current head. Do not claim all green.
+- PR #63 current head `481ddcf`: Browser in progress, Web/Docs queued. Same-repository Web/Docs use private runner; fork PRs hosted; Browser hosted. Actual runner identity `telar-private-ci-dama` Linux/X64; physical host unknown.
+- PR #69 Docs run succeeded but security PR remains Draft/unmerged; no real fork test. Main still has old workflow.
+- About/Home axe contrast defects were corrected without weakening checks; latest all-route browser scan remains in progress.
+- Vercel free daily deployment cap reached; avoid repeated previews. G4 and Issue #42 remain blockers. No backend, migrations, auth, request persistence, private uploads, Production, DNS or Vercel settings changed.

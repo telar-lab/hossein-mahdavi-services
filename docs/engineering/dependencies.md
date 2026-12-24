@@ -68,3 +68,12 @@ A non-visual source correction branch `fix/phase1-content-integrity-mobile-nav` 
 - DEP-022 R2/efficiency: Vercel auto-builds documentation-only branches as Preview deployments, which fail `missing_root_layout` because main is docs-only. Multiple Preview build failures were observed for PR #64 docs-only commits. This is not app CI failure; a future approved Vercel ignore/build-scope policy may reduce waste. No Vercel setting changed.
 - Indexing: Vercel env list with decryption disabled is empty (hiddenProductionEnvCount=0); no `PUBLIC_INDEXING_ENABLED` override exists, and code defaults to no public indexing without valid explicit config.
 - PR #70 exact head `e8a6e9d1604b82bd8d6dd99017f6cd6fde50fc3d` has Web #51650873757, Browser #51650873787 and Docs #51650873735 queued; Preview READY `dpl_jVv4ymuTB5bAcLwHcoVuESueKBVx`. This is not test or release acceptance.
+
+## Live dependency reconciliation — 2026-12-24 19:47 UTC
+
+- PR ancestry: #45 → #48 → #63 → #70; #50 branches from #48 and #52 from #50. API contract chain: #43 → #53 → #56 → #66 → #67, with #54 as sibling of #53. #41 depends on #34. Do not merge child PRs without their base chain.
+- PR #70 is 5 commits ahead / 1 behind current PR #63 base after parent runner-policy commit `481ddcf`; current head `fd17ddd`. Reconcile before merge.
+- PR #70 prior Web #51654972658: audit 0 vulnerabilities, tests 39/39, lint failure fixed in `fd17ddd`. Exact-head Web #51655247680 queued, Browser #51655247671 in progress, Docs #51655247690 pending.
+- PR #63 current head `481ddcf`: Browser #51655070231 in progress, Web #51655070178 and Docs #51655070252 queued. Trusted same-repo Web/Docs self-hosted; forks hosted; Browser hosted.
+- PR #69 Docs exact-head success #51649693681; Draft/unmerged; no actual fork simulation. Main remains exposed to old workflow until safe integration.
+- Main remains unprotected, rulesets empty. Vercel free daily build limit exceeded. G4 and Issue #42 remain blockers. No production, backend, migration, DNS, secrets or runner host changes.

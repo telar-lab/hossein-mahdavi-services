@@ -177,3 +177,15 @@ Branch `fix/phase1-content-integrity-mobile-nav` (base PR #63 exact head `61f8f2
 - PR #69 exact head `f4bfca8910f80cd43cd239d29d78eba61601174a`: Docs run #51649693681 passed on `telar-private-ci-dama`.
 - Browser is always hosted; Web/Docs trusted same-repo use the repo-scoped runner; public forks use hosted.
 - No host/runner permission changes. Main security fix remains unmerged; owner approval required because main merge may trigger a Vercel Production-target build.
+
+## Handoff checkpoint — 2026-12-24 19:47 UTC
+
+Start from live GitHub, not older status notes. Inventory: 47 branches, 23 open PRs, 11 open Issues. Main SHA `a03d92bcb0641ef04a9918cb415603df199d483a`, public and unprotected (`protected=false`, no rulesets).
+
+Current development chain: PR #45 → #48 → #63 → #70. PR #70 head `fd17ddde56afa591fe60d9cf8f09f357490c1e1c`; compare is 5 ahead / 1 behind PR #63 after parent commit `481ddcf`. Do not merge until current merge-ref checks pass and branch relation is reconciled.
+
+PR #70 Web run #51654972658 on prior head: npm audit 0 vulnerabilities; npm test 39/39; lint failed due synchronous state reset in a pathname effect. Fixed with `popstate` listener in `fd17ddd`. Current Web #51655247680 queued; Browser #51655247671 in progress; Docs #51655247690 pending. Earlier axe runs found low-contrast labels on About and Home; light labels corrected to `#586b79`, dark-section labels preserved. No axe rule disabled.
+
+PR #63 head `481ddcf`: Browser #51655070231 in progress; Web #51655070178 and Docs #51655070252 queued. Same-repository Web/Docs use self-hosted; fork jobs hosted; Browser hosted. Actual runner identity from PR #69 is `telar-private-ci-dama`, Linux/X64; physical host not established.
+
+PR #64 previous Docs run #51653134485 passed. This evidence commit requires a new Docs run. PR #69 remains Draft; Issue #68 unresolved until fork routing is safely integrated and tested. Issue #33 main protection absent. Issue #42 and G4 remain blockers. Vercel daily free deployment cap reached; avoid repeated previews. No Production or irreversible changes.
