@@ -224,7 +224,7 @@ Requirements:
 | IDX-24 | portfolio_projects | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
 | IDX-25 | articles | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
 
-This is a candidate register, not a command to create all 22 indexes. Redundant/unused candidates must be removed after query-plan review.
+This is a candidate register, not a command to create all 25 listed index candidates. The count is a documentation inventory only; it does not imply that every candidate should become a physical index. Redundant/unused candidates must be removed after query-plan review.
 
 
 
