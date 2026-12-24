@@ -2,9 +2,19 @@ name: Documentation quality
 
 on:
   pull_request:
+    paths:
+      - "**/*.md"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/docs-quality.yml"
   push:
     branches:
       - main
+    paths:
+      - "**/*.md"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/docs-quality.yml"
 
 permissions:
   contents: read
@@ -16,7 +26,11 @@ concurrency:
 jobs:
   documentation:
     name: Documentation integrity
-    runs-on: ubuntu-24.04
+    # Same trusted private Linux runner labels as the verified documentation gate.
+    runs-on:
+      - self-hosted
+      - linux-ci
+      - hossein-mahdavi-services
     timeout-minutes: 5
     steps:
       - name: Checkout exact commit
