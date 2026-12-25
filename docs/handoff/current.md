@@ -167,3 +167,10 @@ Next sequence:
 5. Continue the independent PR/governance, Production-origin, hosting, Staging and rollback gates already listed above.
 
 PR #79 remains Draft/open/unmerged. No Production promotion, public indexing, domain/DNS or environment mutation was performed.
+
+
+## Local technical references added — 2026-12-25
+
+Article 03 now links the Office of National Building Regulations page for Mبحث ۱۷, fifth edition (1403). Article 08 links the Mبحث ۱۹ fifth-edition (1404) publication and the notice permitting concurrent use of editions 1399 and 1404 through 29 Esfand 1405. Mبحث ۱۴ third edition (1396) is retained only as a research reference until current applicability is confirmed. Details and links are in the Editorial Governance document and Article Review Register.
+
+These are source-traceability improvements, not a clause-level legal/technical review. All eight articles remain L2 / Pending Technical Review. The next required action is review by a qualified HVAC/building-mechanical specialist, with heightened safety scrutiny for Articles 03 and 07.
