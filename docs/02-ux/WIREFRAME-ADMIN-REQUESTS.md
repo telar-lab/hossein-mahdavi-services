@@ -127,9 +127,8 @@ Mobile:
 3. Primary actions: status update and optional phone contact.
 4. Customer and request information.
 5. Attachments (if present).
-6. Internal admin notes.
-7. Status history.
-8. Back to Requests.
+6. Status history (including an optional note attached to one status-change event).
+7. Back to Requests.
 
 ### 4.2 Request information fields
 
@@ -147,7 +146,6 @@ Mobile:
 | Submitted date/time | Admin | Display in agreed local timezone |
 | Current status | Admin | Controlled status value |
 | Attachments | Admin | Private authorized access only |
-| Internal admin notes | Admin only | Never exposed through public APIs/pages |
 
 Do not add customer email, payment, appointment, technician, invoice, or device fields unless separately scoped.
 
@@ -171,14 +169,15 @@ Do not add customer email, payment, appointment, technician, invoice, or device 
 - Do not execute or inline untrusted file content.
 - File type/size rules must match Security/API: proposed JPEG/PNG/WebP, 5 MB per image, max 3 images; final values depend on implementation approval and host limits.
 
-### 4.5 Internal notes
+### 4.5 Event-scoped status-history note
 
-- Internal notes are admin-only and never returned by public endpoints.
-- Current DB baseline has an admin_notes field; if multiple notes/history are needed, that requires a separate data-model decision.
-- Label clearly «یادداشت داخلی — فقط برای مدیر».
+- General mutable `admin_notes` and a separate freeform notes module are excluded from Phase 1.
+- The only permitted note is optional, append-only and attached to one specific status-history event; it is not a general request-level field.
+- The note is visible only in that event's admin status-history entry and is never returned by public endpoints.
 - Warn the administrator not to enter passwords, payment-card details, or unnecessary sensitive information.
 - Save feedback appears only after server-confirmed persistence.
-- If note history/audit is not supported, do not imply that previous note versions are preserved.
+- The note is immutable with its event; it cannot be edited or deleted independently.
+- Reintroducing general request notes requires a formal owner-approved scope and data-model change.
 
 ## 5. Status management
 
@@ -304,7 +303,7 @@ Target WCAG 2.2 AA:
 5. Mobile list is usable without page-level horizontal scrolling.
 6. Detail displays all agreed request fields and omits absent optional fields.
 7. Attachments are private and authorized server-side.
-8. Internal notes are clearly marked private and never public.
+8. General request-level admin notes are absent; only the optional append-only event-scoped status-history note may be entered and it is never public.
 9. Status updates are explicit, server-validated, and never triggered by viewing/calling.
 10. Status history is immutable and status/history writes are atomic.
 11. Transition rules are not guessed; an approved matrix is required before implementation.
@@ -328,7 +327,7 @@ Target WCAG 2.2 AA:
 - [ ] Status transition matrix is enforced by backend.
 - [ ] Status and history are persisted atomically.
 - [ ] Opening phone dialer does not mutate status or claim contact success.
-- [ ] Internal notes never appear in public API/page responses.
+- [ ] The event-scoped status-history note never appears in public API/page responses and cannot be edited/deleted independently.
 - [ ] 401/403/404 and attachment errors are safe.
 - [ ] Desktop/tablet/mobile, RTL, keyboard, screen reader, contrast, and zoom/reflow reviewed.
 
@@ -337,10 +336,16 @@ Target WCAG 2.2 AA:
 | Decision | Status | Resolution |
 |---|---|---|
 | Allowed status-transition matrix | Open | Product/domain decision before implementation |
-| Internal notes version history | Open | Current DB has one admin_notes field; separate history needs approval |
+
 | Recent/list page size | API proposal default 10, max 100 | Confirm after query/performance review |
 | Search matching semantics | Open | Define contains/prefix and normalization in OpenAPI |
 | Date filter timezone boundaries | Open | Use local display timezone and UTC storage consistently |
 | Attachment preview formats | Open | Limit to safe image formats and host capability |
 | Status-change confirmation | Conditional | Apply to transitions classified as terminal by approved rules |
+| General mutable admin notes | Excluded from Phase 1 | Only an optional append-only note attached to a specific status-history event is permitted; reintroduction requires owner-approved scope/data-model change |
 | Audit logging for contact clicks | Not included | Separate privacy/product decision if required |
+
+
+## Contract alignment correction — 2026-12-25
+
+This wireframe's legacy request-level `admin_notes` field and separate Internal Notes section are superseded by the Phase 1 Contract Decision Register v1.3.2 and PR #67 exact-head Docs validation #51804402617. General mutable request notes are excluded from Phase 1. Only an optional append-only note attached to one specific status-history event is permitted. The note is immutable with that event and is never public. The Admin Panel UX Specification already reflects this rule; this correction brings the detailed Requests wireframe into alignment. No new client decision is required for general notes.
