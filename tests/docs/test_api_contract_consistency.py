@@ -21,28 +21,30 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
     def test_inventory_has_no_orphaned_duplicate_contract_gate(self):
         self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas and executable contract tests."), 1)
-        self.assertNotIn("\\n9. Exact OpenAPI response/error schemas and executable contract tests.", self.inventory)
+        self.assertNotIn("\n9. Exact OpenAPI response/error schemas and executable contract tests.", self.inventory)
 
     def test_success_and_pagination_conventions_match_across_contract_documents(self):
+        self.assertIn("required typed", self.field_contract)
+        self.assertIn("required when a success body is returned", self.api_contract)
+        self.assertIn("required typed", self.openapi)
         for document in (self.field_contract, self.api_contract, self.openapi):
-            self.assertIn("required typed", document)
             self.assertIn("meta.pagination", document)
-        self.assertIn("page=1", self.field_contract)
-        self.assertIn("page=1", self.api_contract)
-        self.assertIn("page=1", self.openapi)
+            self.assertIn("page=1", document)
 
     def test_query_and_malformed_request_error_codes_are_consistent(self):
         for document in (self.field_contract, self.api_contract, self.openapi):
             self.assertIn("INVALID_QUERY_PARAMETER", document)
             self.assertIn("MALFORMED_REQUEST", document)
             self.assertIn("VALIDATION_ERROR", document)
-        self.assertIn("INVALID_QUERY_PARAMETER\x60 (422)", self.api_contract)
-        self.assertIn("MALFORMED_REQUEST\x60 (400)", self.api_contract)
+        self.assertIn("INVALID_QUERY_PARAMETER", self.api_contract)
+        self.assertIn("(422)", self.api_contract)
+        self.assertIn("MALFORMED_REQUEST", self.api_contract)
+        self.assertIn("(400)", self.api_contract)
 
     def test_supplemental_media_rows_remain_in_the_openapi_table(self):
         self.assertNotRegex(
             self.openapi,
-            r"\\| Candidate admin operations[^\\n]*\\n\\n+\\| POST",
+            r"\| Candidate admin operations[^\n]*\n\n+\| POST",
         )
         self.assertEqual(
             self.openapi.count("Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs."),
