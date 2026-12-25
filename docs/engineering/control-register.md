@@ -12,3 +12,12 @@
 - UX-09: no Critical/High defect exception requested; final owner/independent review remains pending.
 - UX-10: design sources and versions are inventoried, but accepted visual direction and final handoff ownership/approval remain open.
 - G4 remains BLOCKED. No further material UI implementation is authorized until accepted design handoff. Exact-head CI failures before steps remain BLOCKED/NOT VERIFIED, not PASS.
+
+
+## Deadline-specific release controls — 2026-12-25
+
+- REL-01 — Full Phase 1 scope: NOT READY / NOT FEASIBLE TO PROMISE for 2027-01-01. Backend, DB migrations, API, auth, admin, request persistence and private media are absent or gated by Issue #42.
+- REL-02 — Limited public website candidate: CONDITIONAL. G4 acceptance, content/legal truth, SEO/indexing, exact-head CI, main protection, hosted-only workflows, domain/hosting/environment, staging smoke, rollback and explicit Production approval must all be evidenced.
+- REL-03 — Deadline override: PROHIBITED. No deployment, merge, data migration, privacy/security exception or unapproved public claim to meet the date.
+- REL-04 — Evidence integrity: every check must be tied to exact head SHA and run/artifact. Prior SHA success does not validate later commits.
+- REL-05 — Fallback: if any release gate remains open on 2027-01-01, issue a verified release candidate and residual blocker report; do not force Production.
