@@ -2,13 +2,13 @@
 
 Repository: telar-lab/hossein-mahdavi-services
 Owner: Project Lead / Technical Lead to be confirmed
-Last reviewed: 2026-12-12 (branch synchronization and runner status reverified)
+Last reviewed: 2026-12-25 (owner baseline and implementation coverage reverified)
 Overall: Material blockers remain; no Production readiness claim. Latest Actions runner-allocation failure is tracked as DEP-015.
 
 | ID | Dependency / blocker | Category | Affected scope | Owner | Status | Impact / risk | Unblock condition | Evidence |
 |---|---|---|---|---|---|---|---|---|
 | DEP-001 | Client decision authority and project role map not verified against signed agreement | Customer / Governance | All client acceptance, content publication, data and release decisions | Company Owner + Client | Open | High governance / contractual uncertainty | Verify signed agreement and record named business owner, approver, technical owner, data owner and support contact | Project Profile; Issue #42 |
-| DEP-002 | Visual design handoff and UX audit remain open | Design / PR | Final visual tokens, component states, responsive/accessibility acceptance | Product + Design Owner | In Progress | Medium; frontend visual system provisional | Review and complete Issue #35 and PR #38; resolve palette, typography/license and contrast findings | Issue #35; PR #38 |
+| DEP-002 | Customer-reviewed homepage visual baseline accepted; full page-template handoff and rendered QA remain open | Design / PR | Complete Phase 1 public page templates, shared tokens/components, responsive/RTL/accessibility acceptance | Product + Design Owner | In Progress | Medium; preserve accepted homepage and avoid unapproved redesign | Extract actual source tokens/components, map approved wireframes 10.1–10.8, complete page-specific templates and rendered QA; correct only evidence-backed defects | Issue #35; PR #48; docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md |
 | DEP-003 | DB/API/privacy/security contracts contain unresolved decisions | API / Data / Security / Customer | Request status, preferred contact, uploads, auth topology, retention, OpenAPI and operational controls | Product Owner + Technical Owner + Client | Open / Blocking | R2; blocks backend, migrations, auth and live intake | Complete Issue #42 and review PR #43; obtain explicit owner/client decisions for policy-dependent items | Issue #42; PR #43 |
 | DEP-004 | Client content/asset approvals are recorded in open PRs, not yet canonical on main | Customer Content / PR | Published phone, hours, service areas, brand assets and content | Client approver + Product Owner | In Progress | Medium; avoid publishing from unmerged branches | Review and merge PR #32, #34 and stacked PR #41 in dependency order after exact-head checks | PR #32, #34, #41 |
 | DEP-005 | Frontend foundation PR #45 remains Draft/open; app lockfile is now committed and npm ci passes; manual UX/review gates remain | Code / Dependency / CI | Public website application foundation | Frontend Owner | In Progress | Medium; app dependencies are locked, but browser test tooling is not pinned and independent review/manual UX remain open | Pin Playwright/axe test-tool versions into devDependencies + lockfile or exact install versions; complete manual UX review and independent PR review; keep PR unmerged until gates close | Issue #44; PR #45; Web #129; Browser #43 |
@@ -254,15 +254,12 @@ The documentation-only contract stack is now ancestry-aligned from the root thro
 - Contract PR stack remains ancestry-aligned: PR #43 Docs #51802766429 PASS; PR #56 Docs #51803095158 PASS; PR #66 Docs #51803685847 PASS; PR #67 current Docs #51804402617 PASS. All remain Draft/open/unmerged. No Production date is fixed; no merge or deployment occurred.
 
 
-## Remaining owner and repository-governance gates — 2026-12-25
+## Current G4 and repository-governance state — 2026-12-25
 
-### G4 visual direction — owner selection required
-The canonical brand palette is already selected from the supplied logo/banner; it must not be re-opened. The complete visual composition is not selected. The three documented alternatives are:
-- **A — Architectural editorial:** large architectural compositions, asymmetric editorial typography, material/space imagery and restrained technical overlays.
-- **B — Precision systems atlas:** diagrammatic building/system visualization, structured navigation and technical information hierarchy, without fake measurements or industrial scale.
-- **C — Human service journal:** warm residential context, practical service storytelling, close-up equipment details and approachable editorial modules.
+### G4 — customer-reviewed homepage baseline accepted; page handoff and QA in progress
+The owner confirms the current homepage/template has already been presented to and liked by the client. It is the accepted public visual baseline. Preserve its composition; do not recompose it to satisfy exploratory A/B/C concepts. The A/B/C owner-selection gate is superseded and is not an outstanding decision.
 
-PR #48 Art Direction v2 is a proposal/blueprint, not accepted design handoff. No further material UI implementation should proceed until the owner selects one complete direction and the responsive compositions, tokens, component states, RTL/accessibility and rendered QA evidence are accepted. Selection is distinct from palette approval.
+G4 now covers source/render inspection of the accepted homepage, extraction and verification of its actual tokens/components, mapping the existing public wireframes 10.1–10.8 to page-specific templates, consistent use of the shared public shell, RTL/mixed-direction behavior, responsive and interaction states, accessibility and rendered visual QA. The source-derived values and route matrix are in docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md. Material UI work may proceed within this accepted baseline and existing page wireframes; any homepage change must be a bounded correction supported by a concrete defect. G4 is IN PROGRESS, not blocked on choosing a new art direction. Final rendered visual acceptance remains open.
 
 ### Main protection — owner/admin configuration required
 - Repository is Public; default branch is `main`; repository rulesets read returned empty array (`[]`).
