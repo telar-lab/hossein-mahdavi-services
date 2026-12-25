@@ -152,7 +152,7 @@ Once schemas are resolved, CI must:
 - test no-store cache headers for private resources;
 - ensure the generated/documented contract is synchronized with implementation.
 
-No CI result is claimed by this document. The repository's currently observed GitHub Actions runner failures mean exact-head automated validation remains NOT VERIFIED until a run actually executes its steps.
+No CI result is claimed by this document. Exact-head Documentation Quality evidence is tracked in PR #67 and Issue #65; even a successful documentation workflow validates document integrity only, not OpenAPI schema validity, executable contract tests, API behavior or implementation.
 
 ## 9. Exit criteria
 
@@ -181,7 +181,13 @@ The following conflicts must be resolved before a machine-readable schema can be
 
 ### Conflict resolution status
 
-- CON-01 through CON-06 are recorded as unresolved. No conflicting value is silently selected.
+- CON-01: canonical machine status values are resolved to the PRD set; transition edges, terminal/reopen behavior and Persian labels remain open.
+- CON-02: service requiredness and exclusion of generic requests are resolved; the approved service catalogue remains owner-dependent.
+- CON-03: public `/blog`, admin `/admin/blog` and API `/api/v1/articles` route/resource mapping is resolved.
+- CON-04: preferred contact means time, not channel; absolute datetime vs time-window representation and timezone handling remain open.
+- CON-05: provisional JPEG/PNG/WebP and per-file/count limits are aligned; total request-body size, host feasibility, retention and cleanup remain open.
+- CON-06: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains in the baseline.
+- These reconciliations do not freeze OpenAPI or authorize implementation. No conflicting owner/host-dependent value is silently selected.
 - The API coverage table above remains a planning inventory, not a frozen contract.
 - The OpenAPI document must include only decisions that have an approved source and a stable implementation meaning. Pending alternatives must not be encoded as permissive unions merely to make validation pass.
 
