@@ -1,5 +1,7 @@
 # Wireframe 10.5 — Blog Listing and Article Detail
 
+> **Owner-confirmed visual baseline update — 2026-12-25:** The current homepage/template has been shown to and liked by the client. Preserve its composition and extend its actual source-derived visual language to this page without copying the homepage's section structure. Use the tokens, shared components and constraints in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). The earlier exploratory visual-direction selection is superseded. This page's information architecture, content hierarchy, responsive behavior and interaction requirements remain authoritative.
+
 **Project:** HM-SERVICE-001  
 **Stage:** 10.5  
 **Version:** 2.0.0  
@@ -37,7 +39,7 @@ Use the same contemporary, premium technical-services aesthetic defined in Stage
 - Warm/neutral page surfaces, strong text contrast, restrained borders, and generous whitespace.
 - Clear editorial hierarchy: a strong article title, readable summary/metadata, and a calm long-form reading surface.
 - Avoid clutter, excessive shadows, decorative gradients, glass effects, autoplay, and intrusive conversion banners.
-- Use semantic Design System tokens. Final brand colors must come from the client's approved logo/brand assets; this specification does not invent a final palette.
+- Use the source-derived semantic tokens recorded in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md` (including navy, blue, orange and neutral surfaces). The canonical approved logo/emblem remains unchanged. Do not invent a new palette; verify rendered contrast and focus visibility.
 - Keep article cards visually consistent with Portfolio/Service cards while using a reading-oriented content hierarchy.
 - Use real approved cover/inline images only. No placeholder content or unlicensed stock images may be published as client content.
 
