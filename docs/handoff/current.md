@@ -1,3 +1,17 @@
+# Current Engineering Handoff — 2026-12-25
+
+**Current owner decision:** The customer-reviewed homepage/template is accepted. Preserve its composition and extend its actual visual language to the agreed Phase 1 pages with page-specific layouts. The previous A/B/C owner-selection gate is superseded. See `docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`.
+
+**Current delivery state:** PR #77 is a Draft frontend/CI integration candidate at exact head `921411c01ff51b68df85bf4f9c4698e3dd86e067`; Web #51792738167, Browser #51792738162 and Docs #51792738305 passed on that exact head. It is not full Phase 1. The source has public Home/About/Services/Contact/Portfolio/Blog/Request pages; Service Detail remains deliberate 404 pending approved catalogue; Portfolio Detail and Article Detail modules and functional admin routes are absent; Request intake remains inactive pending secure backend contracts. About/Portfolio/Blog content remains approval-gated.
+
+**Current G4:** IN PROGRESS — extract/verify source-derived design system, complete page-specific public templates against wireframes 10.1–10.8, responsive/RTL/accessibility states and rendered visual QA. Preserve the accepted homepage; make only bounded evidence-backed corrections.
+
+**Current blockers:** Issue #42 remains OPEN/BLOCKING for DB/API/privacy/security/client decisions and actual hosting evidence. Do not implement backend, migrations, auth, persistence or private uploads until gates close. Issue #33 main protection/required checks remains an owner/admin configuration gate. No PR merge, deployment, DNS change or Production authorization is implied.
+
+**Latest documentation continuity:** PR #72 head `56453b20c73d9089f32463125c43840b0f8be04f` passed Documentation Quality #51810740537. PR #72 remains Draft/open/unmerged.
+
+---
+
 
 
 ## UX foundation and design gate reconciliation — 2026-12-14
