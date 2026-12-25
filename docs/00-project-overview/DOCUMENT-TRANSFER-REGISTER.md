@@ -84,7 +84,7 @@ At this review, the default branch contains project documentation. No applicatio
 - Current default-branch baseline for this update: `main` at `a03d92bcb0641ef04a9918cb415603df199d483a`.
 - The default branch remains documentation-first; proposed application source on feature branches is not described as merged or canonical.
 - Temporary public-repository policy: all project CI uses GitHub-hosted runners. No Mac/MSI/UTM/WSL runner is in this project's current workflow scope.
-- Issue #68 records the policy. PR #71 contains the main Documentation Quality workflow change and static regression tests; merge and exact-head validation are still pending.
+- Issue #68 records the policy. PR #71 contains the main Documentation Quality workflow change and static regression tests; exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; main integration remains pending.
 - Any later move to self-hosted runners requires separate security qualification and explicit approval. A visibility change alone is not authorization.
 
 
