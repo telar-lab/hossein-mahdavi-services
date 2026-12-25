@@ -500,3 +500,14 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Latest docs-synchronized SHA `965a262c4fb60d0072a8514ad9b52c80242619a6` passed all exact-head workflows: Web #51816628685, Documentation #51816628684, Browser #51816628675. Browser job #160193745312 completed its browser checks and screenshot/trace upload successfully.
 - The code-bearing SHA `ba9adc1e833267076116e6524f11699347de9392` separately passed Web #51816273235, Browser #51816273229 and Docs #51816273202.
 - PR #79 remains Draft/open/unmerged and stacked on PR #78. No Vercel Preview or Production deployment was created; Preview API quota was exhausted.
+
+
+## Final PR #79 article quality checkpoint — 2026-12-25
+
+- Latest code-bearing SHA: \`d22e40e90ea36fde62c432318ac594877c4697a7\`.
+- Eight original Persian technical articles are published in the PR candidate with distinct topic-specific vector artwork. Each article is approximately 630–770 Persian words and has 4–5 structured sections, takeaways and technical references.
+- Replaced one inaccessible-to-verify PDF reference with the verified DOE HVAC Design and Implementation Guidance page.
+- Corrected related-article ordering; three distinct recommendations are now tested on all eight article routes, with no self-link.
+- Web #51823954599 PASS; Docs #51823954565 PASS; Browser #51823954580 PASS (29 passed / 4 expected skips, WCAG 2.2 AA, responsive and article-route tests). Browser artifact 17863572870.
+- Vercel Preview exact-head deployment \`dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs\` READY: https://hossein-mahdavi-services-bdyjff3da-mohammad-goli-talari.vercel.app.
+- PR #79 remains Draft/open/unmerged; no Production deployment. Issue #42 still blocks CMS/admin publication, database persistence and media workflows.

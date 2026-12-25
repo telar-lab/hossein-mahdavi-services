@@ -30,3 +30,6 @@
 
 
 | 2026-12-25 | PR #79 final exact-head confirmation | Eight-article Persian editorial library and docs sync | PR #79 | Latest docs SHA 965a262c4fb60d0072a8514ad9b52c80242619a6 | Web #51816628685 PASS; Docs #51816628684 PASS; Browser #51816628675 PASS (job #160193745312; browser checks and evidence upload succeeded). | PR Draft/unmerged; Preview API quota exhausted; no Preview or Production deployment. |
+
+
+| 2026-12-25 | PR #79 final article quality / Preview | Eight original articles, unique artwork, verified references and related-content behavior | PR #79 | Code-bearing SHA d22e40e90ea36fde62c432318ac594877c4697a7 | Web #51823954599 PASS; Docs #51823954565 PASS; Browser #51823954580 PASS (29 passed / 4 expected skips; article routes, related links, 404, responsive, WCAG 2.2 AA); artifact 17863572870. Vercel Preview dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs READY. | PR Draft/unmerged; no Production deployment. Issue #42 remains CMS/backend/media gate. |

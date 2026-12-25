@@ -305,3 +305,14 @@ The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-
 - Latest docs-synchronized SHA: `965a262c4fb60d0072a8514ad9b52c80242619a6`.
 - Web Quality #51816628685 PASS; Documentation Quality #51816628684 PASS; Browser Quality #51816628675 PASS (job #160193745312, including screenshot/trace upload).
 - PR #79 remains Draft/open/unmerged; content remains code-managed; CMS/admin/database/media workflows remain blocked by Issue #42. No Preview/Production deployment.
+
+
+## Final article increment and Preview — 2026-12-25
+
+- PR #79 code-bearing SHA: \`d22e40e90ea36fde62c432318ac594877c4697a7\`.
+- Article inventory: eight original Persian technical guides, 8 unique slugs/titles/excerpts and 36 unique section headings; 8 topic-specific vector illustrations; DOE/EPA/GSA technical references.
+- Corrected related-article ordering and added browser assertions for three unique related articles on each detail route.
+- Replaced one PDF source whose accessibility could not be verified with the accessible DOE HVAC Design and Implementation Guidance page.
+- Exact-head validation: Web #51823954599 PASS; Docs #51823954565 PASS; Browser #51823954580 PASS (29 passed, 4 expected skips; artifact 17863572870).
+- Vercel Preview READY: \`dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs\`, https://hossein-mahdavi-services-bdyjff3da-mohammad-goli-talari.vercel.app.
+- PR remains Draft/open/unmerged. No Production deployment. CMS/admin, persistence and media remain gated by Issue #42.

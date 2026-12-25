@@ -74,3 +74,16 @@
 
 - Latest docs-synchronized SHA `965a262c4fb60d0072a8514ad9b52c80242619a6` has all three exact-head workflows completed successfully: Web #51816628685, Documentation #51816628684 and Browser #51816628675 (job #160193745312; browser checks and screenshot/trace upload succeeded).
 - The earlier Browser-in-progress note above is superseded by this final confirmation.
+
+
+## Final editorial quality and preview confirmation — 2026-12-25
+
+- Final code-bearing SHA: \`d22e40e90ea36fde62c432318ac594877c4697a7\`.
+- Article source audit found one reference PDF whose accessibility could not be verified. It was replaced with the accessible U.S. Department of Energy page **HVAC Design and Implementation Guidance**: https://www.energy.gov/cmei/buildings/hvac-design-and-implementation-guidance.
+- Article detail pages now select the next three related articles in a circular order, excluding the current article. Playwright verifies three unique related links and no self-link on all eight article routes.
+- Eight distinct subject-specific vector illustrations replace the earlier shared generic illustration.
+- Exact-head Web Quality #51823954599: SUCCESS (source tests, dependency audit, lint, TypeScript, production build).
+- Exact-head Documentation Quality #51823954565: SUCCESS (7 validator tests and repository documentation validation).
+- Exact-head Browser Quality #51823954580: SUCCESS — 29 passed / 4 expected skips; eight article routes, related-article recommendations, unknown slug 404, responsive checks and Chromium axe WCAG 2.2 AA passed. Screenshot/trace evidence artifact: 17863572870.
+- Vercel Preview deployment \`dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs\` is READY for the exact SHA. URL: https://hossein-mahdavi-services-bdyjff3da-mohammad-goli-talari.vercel.app. Build completed; only a non-blocking npm warning for the existing \`cache-dir\` environment setting was observed.
+- No Production deployment occurred. PR #79 remains Draft/open/unmerged and stacked on PR #78. CMS/admin publication, database persistence and media management remain gated by Issue #42.

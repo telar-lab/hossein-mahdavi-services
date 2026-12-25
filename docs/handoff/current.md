@@ -99,3 +99,13 @@
 
 - Latest docs-synchronized head `965a262c4fb60d0072a8514ad9b52c80242619a6`: Web #51816628685 PASS, Docs #51816628684 PASS, Browser #51816628675 PASS (job #160193745312, including screenshot/trace upload).
 - PR #79 remains Draft/open/unmerged. It is stacked on PR #78; no Preview or Production deployment was created due Vercel deployment API daily quota exhaustion.
+
+
+## PR #79 final handoff — 2026-12-25
+
+- Exact code-bearing SHA: \`d22e40e90ea36fde62c432318ac594877c4697a7\`.
+- Web Quality #51823954599 PASS; Documentation Quality #51823954565 PASS; Browser Quality #51823954580 PASS (29 passed, 4 expected skips; article routes, three related links per article, unknown slug 404, responsive and Chromium axe WCAG 2.2 AA). Evidence artifact 17863572870.
+- One inaccessible-to-verify article PDF reference was replaced by the verified DOE HVAC Design and Implementation Guidance page.
+- Eight subject-specific vector illustrations are included.
+- Exact-head Vercel Preview READY: \`dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs\`, https://hossein-mahdavi-services-bdyjff3da-mohammad-goli-talari.vercel.app.
+- PR #79 remains Draft/open/unmerged; no Production deployment. Backend/CMS/admin/database/media workflows remain blocked by Issue #42.
