@@ -22,7 +22,7 @@ class PublicRepositoryRunnerPolicyTests(unittest.TestCase):
             with self.subTest(workflow=path.relative_to(ROOT).as_posix()):
                 workflow = path.read_text(encoding="utf-8")
                 runner_targets = re.findall(
-                    r"(?m)^\\s*runs-on:\\s*(.*?)\\s*$",
+                    r"(?m)^\s*runs-on:\s*(.*?)\s*$",
                     workflow,
                 )
                 self.assertTrue(
@@ -34,7 +34,7 @@ class PublicRepositoryRunnerPolicyTests(unittest.TestCase):
                     f"{path.relative_to(ROOT)} must use ubuntu-24.04 for every job; "
                     f"found {runner_targets!r}.",
                 )
-                self.assertNotRegex(workflow.lower(), r"\\bself-hosted\\b")
+                self.assertNotRegex(workflow.lower(), r"\bself-hosted\b")
                 self.assertNotIn("linux-ci", workflow)
                 self.assertNotIn("hossein-mahdavi-services]", workflow)
 
@@ -44,7 +44,7 @@ class PublicRepositoryRunnerPolicyTests(unittest.TestCase):
                 workflow = path.read_text(encoding="utf-8")
                 self.assertRegex(
                     workflow,
-                    r"(?ms)^permissions:\\s*\\n\\s+contents:\\s*read\\s*$",
+                    r"(?ms)^permissions:\s*\n\s+contents:\s*read\s*$",
                 )
 
 
