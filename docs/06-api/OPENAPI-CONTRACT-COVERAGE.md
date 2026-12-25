@@ -1,9 +1,9 @@
 # Phase 1 OpenAPI Contract Coverage Matrix — HM-SERVICE-001
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** Engineering coverage draft; not an approved API contract or implementation authorization  
 **Related:** Issue #42; `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`; `docs/06-api/API-CONTRACT.md`; ADR-0001  
-**Reviewed:** 2026-12-13
+**Reviewed:** 2026-12-24
 
 ## 1. Purpose
 
@@ -48,7 +48,13 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 | `GET /admin/service-requests/{id}` | Admin session | Opaque/typed resource identifier; numeric DB IDs must not be treated as public secrets | Private request detail, attachment metadata and history; exact field allowlist pending | Partial / privacy gate |
 | `PATCH /admin/service-requests/{id}/status` | Admin session | Target status and optional note | Updated request + appended history event in one transaction | Blocked by owner-approved transition matrix |
 | `GET /admin/service-requests/{id}/history` | Admin session | Request identifier; bounded pagination if needed | Append-only history; actor and timestamp semantics must be frozen | Blocked by history semantics |
-| Admin CRUD for services/categories, portfolio, articles/categories, media, business settings and redirects | Admin session | Resource-specific schemas not yet inventoried endpoint-by-endpoint | Resource-specific envelopes and validation not yet defined | Not yet decomposed |
+| Candidate admin operations (see `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`) | Admin session; CSRF for mutations; per-record checks for private resources | Operation IDs, candidate paths and test IDs are inventoried; exact DTOs/query allowlists still require freeze | Resource-specific envelopes, field schemas and error mappings remain pending | Partial — operation/test inventory mapped; schemas pending |
+
+
+
+| POST `/admin/media` (candidate `adminMediaUpload`) | Admin session + CSRF | Multipart shared-content media upload only; request attachments excluded | Opaque media reference + safe metadata; no path/private URL | Partial — MED-014–018; owner media policy and host limits open |
+| Public media delivery (exact route pending) | Public only for eligible published content relations | No client-controlled visibility; no draft/staged/request attachment delivery | Public media response; exact URL/cache/CDN strategy host-gated | Blocked by host/media policy |
+| Redirect resolution (Next.js server/route layer) | Public read | Safe same-site path resolution; no standalone CRUD endpoint | Permanent/approved redirect to canonical published target | Partial — RED-005–008; status/cache policy pending |
 
 ## 4. Shared schema inventory
 
@@ -214,3 +220,9 @@ The following implementation-neutral defaults are proposed to reduce ambiguity w
 7. Decide whether a public tracking reference is shown to the customer and its disclosure behavior.
 
 Until these decisions and exact-head validation are complete, OpenAPI remains a coverage draft and backend/migrations/auth/request persistence/private uploads remain unauthorized.
+
+## 15. Operation-to-test traceability update — 2026-12-24
+
+The candidate operation inventory now maps all 50 operation rows in its primary table to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. New admin operation test suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, REQ-015/016, DASH-001, ST-009 and PUB-010/011 are acceptance design only. They are not executable tests.
+
+The generic admin CRUD line in the earlier matrix is superseded by the UX-reconciled operation inventory: category APIs are lookup-only; media APIs are scoped; redirects are supporting behavior. OpenAPI remains blocked until owner/host decisions and exact field/error schemas are stable.

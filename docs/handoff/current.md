@@ -187,6 +187,17 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - No schema, endpoint, migration or executable test was changed/created. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
 
 
+## 19. Phase 1 operation-to-test traceability — 2026-12-24
+
+- Issue #65 / Draft PR #66 adds operation-level acceptance scenarios and maps the candidate operation inventory to stable test IDs.
+- New test IDs: REQ-015/016, DASH-001, ST-009, SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, PUB-010/011.
+- The API Contract and OpenAPI Coverage Matrix now defer to the UX-reconciled Admin API Operation Inventory: category endpoints are lookup-only; media endpoints are scoped; redirects are supporting slug behavior, not standalone CRUD.
+- Static cross-document audit found 145 unique test ID definitions and no undefined IDs in the operation inventory. This is not executable test or OpenAPI validation.
+- PR #66 is stacked on PR #56, current head `b876749a62de939eeb8eba3489ef2c50e1c143b6`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`.
+- Exact-head Documentation Quality run #51616664977 completed with failure; job #159541973036 returned `steps=null` and `logs_url=null`. No validator execution is evidenced. Exact-head validation is **NOT VERIFIED**, not PASS or an evidenced content defect. No blind retry or workflow weakening.
+- Issue #42 remains open; no backend, API endpoint, migration, auth, request persistence or private upload implementation is authorized.
+
+
 ## PR #56 exact-head Documentation Quality evidence — 2026-12-25
 
 - PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8` was revalidated after its first Documentation Quality attempt failed before executable steps were exposed.

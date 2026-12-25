@@ -1,6 +1,6 @@
 # API Contract and Communication Standards — HM-SERVICE-001
 
-**Version:** 1.0.0 — reconciled baseline  
+**Version:** 1.0.1 — operation scope reconciliation  
 **Status:** Contract baseline; endpoint schemas and OpenAPI must be completed before implementation.
 
 ## 1. Conventions
@@ -80,7 +80,7 @@ Protected by server-side admin authorization:
 - GET /admin/service-requests/{id}
 - PATCH /admin/service-requests/{id}/status
 - GET /admin/service-requests/{id}/history
-- CRUD endpoints for services/categories, portfolio, articles/categories, media, business settings, and redirects as approved.
+- The candidate Phase 1 operations and canonical API paths are maintained in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`; use that inventory rather than generic CRUD shorthand. Services, portfolio, articles, requests and settings have scoped resource operations. Category endpoints are lookup-only; media supports scoped content upload/attach/delivery and private request attachment reads; redirects are created as a side effect of published slug changes and resolved publicly. No standalone category/media/redirect CRUD screen or broad management API is implied without an approved scope change.
 
 Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from Phase 1 pending explicit approval.
 
@@ -99,3 +99,7 @@ Public content can be cached according to freshness rules. Private requests, adm
 ## 10. API acceptance
 
 Every endpoint has request/response schema, auth requirements, validation, status codes, error codes, pagination, rate limits, privacy classification, and tests. OpenAPI is validated in CI. API and frontend contracts are tested together.
+
+## 11. Operation inventory authority
+
+The UX-reconciled `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` is the detailed candidate operation source for Phase 1. It supersedes broad references to generic CRUD in this document where those references could imply standalone category, media-library or redirect administration. Operation IDs and test references remain proposals until OpenAPI 3.1 and executable contract tests are completed. This clarification does not authorize implementation or change approved scope.

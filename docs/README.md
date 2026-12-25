@@ -59,3 +59,6 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 
 
 - [Phase 1 Media and Redirect Operation Coverage](06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md) — candidate shared-media upload, public/private lifecycle and atomic slug-redirect operation contract; proposal only, not implementation authorization.
+
+
+- [Phase 1 Admin API Operation Inventory](06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md) and [Contract Test Matrix](06-api/PHASE-1-CONTRACT-TEST-MATRIX.md) now include operation-to-test traceability proposals in Draft PR #66 / Issue #65; these are not executable tests or implementation authorization.

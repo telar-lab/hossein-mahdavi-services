@@ -1,8 +1,8 @@
 # Phase 1 API Field-Level Contract Register
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** Engineering reconciliation draft — not frozen OpenAPI and not implementation authorization  
-**Date:** 2026-12-14  
+**Date:** 2026-12-24  
 **Project:** HM-SERVICE-001 — Dama Gostar  
 **Parent:** Issue #42  
 **Tracking:** Issue #53; based on PR #43 contract branch head `acf63ae91afed299b08b7caea6aed92278a2b8c9`
@@ -317,3 +317,16 @@ Issue #55 / PR #56 adds a candidate shared content-media upload operation becaus
 - Candidate test additions MED-014–024 and RED-005–008 are in the contract test matrix. They are test-design identifiers, not executable tests.
 
 No media purpose, MIME allowlist, file limit, retention period, cleanup schedule, public URL strategy, or hosting capability is approved by this supplement. The detailed operation/lifecycle proposal is in `PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`.
+
+## 16. Operation-to-test traceability — 2026-12-24
+
+The candidate API operation set and its stable operation IDs are maintained in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`. Each operation row now references acceptance IDs in `PHASE-1-CONTRACT-TEST-MATRIX.md`, including:
+- Requests/dashboard/history: REQ-015/016, DASH-001, ST-009.
+- Services: SVC-009–018.
+- Portfolio and gallery relations: PORT-008–017.
+- Articles and category lookup: ART-009–016.
+- Settings: SET-006–011 (public settings remain SET-001–005).
+- Public category listings: PUB-010/011.
+- Media and redirects: MED-014–024, RED-005–008.
+
+The mapping is test-design traceability, not executable test evidence. DTO field types/lengths, query parameter names, endpoint-specific success/error mappings, rate-limit numbers, upload limits, privacy retention and host topology remain open where identified above. Do not generate a final OpenAPI 3.1 file from these candidate records until the corresponding gates close.
