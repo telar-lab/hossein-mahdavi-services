@@ -493,3 +493,13 @@ Evidence checkpoint 2026-12-25: PR #72 documentation head `82c1831c8be9485c0f401
 Open gates: G4 / Issue #35 is not accepted; Issue #42 database/API/privacy/security decisions remain open and block backend implementation; Issue #33 main protection remains disabled/unverified; PR #71 main Docs hosted-runner integration remains Draft/unmerged. The main branch and project status headers contain older baseline data and must not be mistaken for the current feature-branch implementation. No merge or release readiness is implied.
 
 Next execution order: refresh current PR/branch/check state; reconcile hosted-only main workflow and exact-head Docs validation; progress non-client-dependent contract and test traceability work without implementing blocked behavior; prepare G4 decision package and request only actual owner/client decisions; keep Notion, Issue #76, roadmap, status, handoff, dependency/control registers and event log synchronized.
+
+## Latest contract and workflow checkpoint — 2026-12-25
+
+Exact-head checkpoint:
+- PR #72 documentation and governance-policy head `da408c7d618fd511fc22e0ad2f7a9f14cd725d3b` passed Documentation Quality run #51789949678 on GitHub-hosted `ubuntu-24.04`; runner identity, validator unit tests and repository docs validation all succeeded. This validates only that exact docs head.
+- PR #67 cross-document audit changes and regression guard are on head `c4a4ec15a49abff694775f7a3ee2dee9f99e76e8`; no exact-head Docs run is yet observed. Earlier failed runs exposed test assertion defects and a table-continuity defect; those have been corrected in subsequent commits. Do not infer a PASS until a run for the current SHA completes.
+- PR #56 latest head `dfcd4e59327a878be4c25e15323cc9fcb0c6f52e` has no matching Documentation Quality run; its earlier PASS applies only to SHA `575b35cc98611b13f4a1f209fe731178b5458bd8`. PR metadata reports `mergeable=false` because the PR still targets older PR #53 base SHA `fe249676019f1c79c6d95813b26cb8bff5c15e00` while PR #53 has advanced to `ca02940ecf06408430737e0f0eec296d139cf290`. Reconcile/rebase before merge.
+- The Vercel status context is a separate failure caused by the known daily deployment build-rate limit. It is not a GitHub-hosted Docs workflow failure and no deployment is authorized.
+
+PR #67 changes remain documentation/test-design only. PR #56 remains documentation/contract proposal only. Issue #42 remains open and blocks backend/API/database/auth/request persistence/private uploads pending owner and host decisions. Active quality-first delivery remains Issue #76; no fixed Production date.
