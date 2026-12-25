@@ -134,7 +134,7 @@ The repository is intentionally public during the current development period to 
 
 - Current base `main` SHA at this update: `a03d92bcb0641ef04a9918cb415603df199d483a`.
 - The current main tree is documentation-first and contains no confirmed application source tree or runnable application package manifest. Earlier frontend source and quality evidence belongs to unmerged feature branches/PRs and is not canonical on main.
-- Main's Documentation Quality workflow still references self-hosted labels at the base SHA. PR #71 proposes `ubuntu-24.04` and adds a static regression test to prevent self-hosted labels from returning to that workflow. Its exact-head CI result is pending.
+- Main's Documentation Quality workflow still references self-hosted labels at the base SHA. PR #71 proposes `ubuntu-24.04` and adds a static regression test to prevent self-hosted labels from returning to that workflow. Final exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; main integration remains pending.
 - During public mode, all project workflows (Docs, Web, Browser and future Backend/API/Database/Security checks) must use GitHub-hosted runners. Mac/MSI/UTM/WSL runner work is separate and out of scope for this project.
 - Do not automatically switch to self-hosted runners if repository visibility changes. Require separate runner qualification, security review and explicit approval.
 - This status update does not claim that Frontend, Backend, Database, Admin UI, Staging or Production are ready. See the current feature PRs and their exact-head evidence before treating proposed code as integrated product functionality.
