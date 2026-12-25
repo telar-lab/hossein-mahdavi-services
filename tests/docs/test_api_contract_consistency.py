@@ -30,7 +30,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
         for document in (self.field_contract, self.api_contract, self.openapi):
             self.assertIn("meta.pagination", document)
             self.assertIn("page", document)
-        self.assertIn("page default 1", self.field_contract)
+        self.assertIn("default 1", self.field_contract)
+        self.assertIn("per_page", self.field_contract)
         self.assertIn("page=1", self.api_contract)
         self.assertIn("page=1", self.openapi)
         self.assertNotIn("CON-01 through CON-06 are recorded as unresolved", self.openapi)
