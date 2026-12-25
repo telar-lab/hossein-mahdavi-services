@@ -116,3 +116,28 @@ Use the same tokens, header/footer, CTA treatment, typography and visual hierarc
 ### Verification boundary
 
 The source inspection does not prove that the client-approved rendering is pixel-identical to the current PR #77 source, nor that all responsive breakpoints and interaction states have passed manual review. Capture/review current rendered screenshots at mobile/tablet/desktop and intermediate widths before declaring G4 complete. Any difference between the customer-reviewed screenshot and current source must be reconciled before broad page implementation.
+
+
+## Implementation coverage matrix — PR #77 source head 921411c — 2026-12-25
+
+| Phase 1 route/module | Current source state | Correct next action |
+|---|---|---|
+| Home `/` | Implemented; customer-reviewed baseline | Preserve composition; only bounded defect fixes; finish rendered visual QA |
+| About `/about` | Implemented safe placeholder | Apply approved About copy when client approval is recorded; retain truthful sections |
+| Services `/services` | Implemented broad catalogue placeholder | Keep scope-qualified until final service names/descriptions/eligibility are approved |
+| Service Detail `/services/[slug]` | Route module exists and intentionally returns 404 | Keep unpublished/404 until approved service records exist; then implement detail template and service-prefilled request CTA |
+| Portfolio `/portfolio` | Implemented truthful empty state | Preserve empty state until real project evidence and publication permission are supplied |
+| Portfolio Detail `/portfolio/[slug]` | No explicit route module in PR #77 candidate; no approved records | Implement data-driven detail template when approved records and content model are ready; never fabricate sample projects |
+| Blog `/blog` | Implemented truthful empty state | Publish only reviewed, approved articles |
+| Article Detail `/blog/[slug]` | No explicit route module in PR #77 candidate; no approved articles | Implement data-driven reading template when approved article records exist |
+| Contact `/contact` | Implemented with confirmed phone and hours | Keep only verified public channels; do not infer WhatsApp/address/email/social links |
+| Request `/request-service` | Implemented safe inactive state | Activate only after Issue #42 intake, privacy, upload, retention, rate-limit and API gates pass |
+| Admin Login/Dashboard/Requests/Services/Portfolio/Blog/Settings | UX wireframes exist; no functional admin route/source in PR #77 candidate | Prepare UI against approved admin wireframes; functional auth/data mutations wait for Issue #42 |
+
+### Client-supplied content still not publishable by assumption
+
+The content baseline records: About copy approval, tagline punctuation, final service catalogue and descriptions, actual service coverage/public display, WhatsApp enablement, public address visibility, email/social profiles, real portfolio evidence and publication permissions, and approved article content. Confirmed facts already available include Persian brand name «دما گستر», primary phone `09054945338`, hours `08:00–20:00` on working days excluding holidays, and the broad building-services activity description. Do not re-ask already confirmed values; do not publish unapproved facts.
+
+### Functional completion boundary
+
+The UI/UX wireframes for public Stages 10.1–10.8 and the admin modules already exist in the repository. This is not permission to invent missing content or bypass Issue #42. The next development increments should map each implementation to its existing wireframe and acceptance criteria, add tests, and preserve the accepted homepage language. Admin design-only screens can be prepared, but a working admin panel requires real authentication, authorization, API, database persistence and secure media operations.
