@@ -1,6 +1,6 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.3.1  
+**Version:** 1.3.2  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
 **Reviewed against:** current main and open PR heads fetched on 2026-12-25; exact-head evidence recorded in §18
@@ -173,9 +173,9 @@ Endpoint-level reconciliation against the PRD and Admin UX found material confli
 | CON-03 | Blog vs articles API naming | Public `/blog` and `/blog/[slug]`; admin `/admin/blog` routes per merged PR #25; API resource `/api/v1/articles` | Route/resource mapping RESOLVED. No public `/articles` route; keep UI and API presentation/resource names distinct. |
 | CON-04 | Preferred-contact meaning | PRD, DB and API define one optional preferred-contact time; no preferred channel | Meaning RESOLVED as time only. Owner/client selects absolute datetime vs time window; timezone rules follow that choice. |
 | CON-05 | Upload policy and transport | PRD/Security/API align on provisional JPEG/PNG/WebP, 5 MB/image, max 3 and direct multipart preference | Shared proposal aligned; total body limit, host feasibility, retention, orphan cleanup and private download schemas remain open. |
-| CON-06 | Admin notes semantics | PRD permits internal notes only where approved; DB/API exclude freeform `admin_notes`; status-history note remains event-scoped | General admin notes EXCLUDED pending explicit approval. The optional status-history note is not a general notes module. |
+| CON-06 | Admin notes semantics | Current DB/API/field-level baseline excludes general mutable `admin_notes`; the optional status-history note remains event-scoped and append-only | RESOLVED for the Phase 1 baseline: general mutable admin notes are excluded. Reintroduction requires a formal owner-approved scope/data-model change. |
 
-The endpoint-level coverage and conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. These conflicts are deliberately not resolved by engineering inference. Issue #42 remains open.
+The endpoint-level coverage and remaining conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. Business, privacy and host-dependent decisions remain open where they cannot be inferred safely. Issue #42 remains open.
 
 
 ## 12. Superseding cross-document reconciliation — 2026-12-14
@@ -187,7 +187,7 @@ See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILI
 - CON-03 public routes remain /blog and /blog/[slug]; /admin/blog (and its existing new/edit routes) is the admin route per merged PR #25; API articles is a resource mapping, not a public route conflict.
 - CON-04 preferred contact means optional preferred contact time, not channel; exact value representation remains owner-dependent.
 - CON-05 upload limits remain provisional; direct multipart is a preferred technical default only if host limits support it. Retention and total request limits remain open.
-- CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
+- CON-06 is resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains. Reintroduction requires a formal owner-approved scope/data-model change.
 
 Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence or private-upload implementation is authorized. Exact-head quality evidence remains NOT VERIFIED.
 
@@ -196,19 +196,19 @@ Contract freeze remains BLOCKED. No backend, migrations, auth, request persisten
 
 
 
-Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and admin notes are excluded pending approval. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, admin-note policy, host evidence and exact-head validation remain open.
+Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and general mutable admin notes are excluded from the Phase 1 baseline. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, host evidence and exact-head validation remain open.
 
 ## 14. Technical contract proposals and remaining owner gates — 2026-12-14
 
 API Contract and OpenAPI Coverage now propose: UUID `Idempotency-Key` with SHA-256 hash stored uniquely with request; same-payload replay and 409 conflict on key reuse with a different payload; key lifetime follows request retention; page/per_page pagination default 10/max 100/min 1 with deterministic ordering; stable machine error catalogue; named rate-limit buckets; direct multipart as preferred initial upload transport with shared provisional PRD/Security limits (JPEG/PNG/WebP, 5 MB each, max 3); and status-history notes scoped to one immutable event. These are engineering proposals, not a frozen OpenAPI schema.
 
-Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; approval/exclusion of general admin notes; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
+Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. General mutable admin notes are not a pending Phase 1 decision; they are excluded from the baseline, and reintroduction requires formal scope/data-model change. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
 
 
 
 ## 15. Owner/client decision collection pack — 2026-12-14
 
-A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, general admin-note exclusion recommendation, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
+A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, Phase 1 general-admin-notes exclusion boundary and formal change-control condition, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
 
 
 ## 16. Hosting procurement status correction — 2026-12-14
