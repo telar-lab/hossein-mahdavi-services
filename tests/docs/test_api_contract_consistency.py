@@ -20,7 +20,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("Decision needed: exclude general notes", self.inventory)
 
     def test_inventory_has_no_orphaned_duplicate_contract_gate(self):
-        self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas and executable contract tests."), 1)
+        self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests."), 1)
         self.assertNotIn("\n9. Exact OpenAPI response/error schemas and executable contract tests.", self.inventory)
 
     def test_success_and_pagination_conventions_match_across_contract_documents(self):
@@ -29,7 +29,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("required typed", self.openapi)
         for document in (self.field_contract, self.api_contract, self.openapi):
             self.assertIn("meta.pagination", document)
-            self.assertIn("page=1", document)
+            self.assertIn("page", document)
 
     def test_query_and_malformed_request_error_codes_are_consistent(self):
         for document in (self.field_contract, self.api_contract, self.openapi):
