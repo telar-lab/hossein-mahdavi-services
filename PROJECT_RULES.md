@@ -71,3 +71,17 @@ The agreed Phase 1 development amount is 30,000,000 toman. Domain, hosting/serve
 - This policy applies to Docs, Web, Browser, Backend, API, Database, Security and approved deployment automation. Use GitHub Actions service containers for ephemeral DB/service dependencies.
 - Repository visibility must not be changed automatically to alter runner eligibility. Any exception requires a separately approved security decision.
 - The current hosted-only implementation is present in the PR #63 → #77 → #79 integration ancestry and must be validated on the exact final head before merge.
+
+
+## 9. Dama Gostar business-domain boundary — 2026-12-25
+
+The public identity and content scope must follow the Dama Gostar client content baseline, not other projects in the organization.
+
+- **Core:** building mechanical services, especially cooling/air-conditioning and heating systems/packages; recorded work examples include installation, commissioning, servicing, maintenance, troubleshooting and repair. The exact public service catalogue remains subject to client confirmation.
+- **Adjacent educational subjects:** ventilation/indoor-air quality, HVAC filters, airflow/thermal comfort, preventive maintenance and general building energy-use schedules. These topics do not automatically establish a commercial service offer.
+- **Unconfirmed candidate scope:** plumbing and building installations from the original client introduction; do not activate public service claims until exact work and limits are confirmed.
+- **Explicit separation:** elevators/escalators/vertical transportation belong to the separate Sania Elevator project. They must not be imported into Dama Gostar. Industrial/process HVAC, factories and unsupported industrial-scale contracting are outside the current Dama Gostar baseline.
+
+For any content/service/SEO change, read the current Content Baseline, Editorial Governance v1.0.0, Article Review Register and Content & SEO Playbook. All eight current educational articles are L2 / Pending Technical Review; Articles 03 and 07 require heightened safety-language review. CI does not equal technical or publication approval.
+
+The received service-area list is not yet approved for public display. Do not invent coverage, exact radius, dispatch time, licenses, credentials, years of experience, case studies, authorized brands, warranties, prices or performance outcomes.
