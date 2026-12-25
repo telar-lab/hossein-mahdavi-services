@@ -392,3 +392,33 @@ The following must not be silently inferred or invented:
 7. Update status, event log, registers, handoff and Notion after each meaningful checkpoint.
 
 **Non-authorizations:** this plan does not authorize PR merges, Production or Staging deployment, DNS/domain changes, hosting purchases, secrets/access changes, billing, repository visibility changes, destructive migrations, or client communication.
+
+
+## 10. Execution delta — 2026-12-25
+
+### Sprint 1 tracker
+The Sprint 1 execution container is now tracked as [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75), covering 2026-12-26 through 2027-01-08. It links the hosted CI, G4, contract closure and documentation synchronization commitments.
+
+### Hosted-only regression expansion
+[Draft PR #73](https://github.com/telar-lab/hossein-mahdavi-services/pull/73) replaces the fixed workflow-path list with dynamic discovery of every `.yml` and `.yaml` file under `.github/workflows/`. It requires every declared job runner to be exactly `ubuntu-24.04`, rejects self-hosted/custom labels and verifies `contents: read`.
+
+- Exact head: `4a1a3bcff99a3148e39c1ed1c9c738854d984041`.
+- Documentation Quality #51785981075: SUCCESS; 7 Python tests passed, including all 3 runner-policy regression tests; repository documentation validation passed.
+- Web Quality #51785981141: SUCCESS; npm audit 0 vulnerabilities, 39/39 source tests, ESLint, TypeScript and Next.js production build passed.
+- Runner log confirms GitHub-hosted Ubuntu 24.04 and `contents: read`.
+- All 3 currently present workflow files were discovered and checked. PR #73 remains Draft/open/unmerged.
+
+### SEO metadata correction discovered by CI
+The prior successful Web build exposed a Next.js warning: relative Open Graph/Twitter image URLs with no verified `NEXT_PUBLIC_SITE_URL` caused a fallback to `http://localhost:3000`. [Draft PR #74](https://github.com/telar-lab/hossein-mahdavi-services/pull/74) adds a fail-closed social image URL resolver, omits social images without a verified HTTPS origin, and adds regression tests. It does not hardcode a production origin or enable indexing.
+
+- Exact head: `bab89c6627285caeb42b3398e8949f6014bae68c`.
+- Web Quality #51786248970: SUCCESS; npm audit 0 vulnerabilities, 40/40 source tests, ESLint, TypeScript and Next.js production build passed.
+- Documentation Quality #51786248977: SUCCESS.
+- The Web build log no longer contains the `metadataBase` / localhost fallback warning.
+- Browser Quality #51786248934 is still in progress at the time of this update; no Browser PASS is claimed until it completes.
+
+### PR #48 evidence interpretation
+The three workflow jobs associated with PR #48's exact head `92b0a9fe5dc2e72c7080ada5ae991b9e0e6a04bb` failed with `steps=null` and unavailable logs. This establishes no executed test failure and no PASS for those runs. The application source from PR #48 is included in the child hosted-runner branch PR #63, whose exact-head Web/Browser/Docs checks passed at `9d053ddd99a6ffaf4d9735cf9394b6106a18650c`. G4 manual visual direction/acceptance remains independently BLOCKED.
+
+### Current non-closures
+PR #71 remains Draft/unmerged; main's Docs workflow integration and public-fork exposure remain open. Issue #33 Main protection is not verified. Issue #42 remains open and blocks backend/API/DB/auth/request persistence/private uploads. No Staging or Production action is authorized.
