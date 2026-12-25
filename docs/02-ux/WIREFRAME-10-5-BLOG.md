@@ -7,6 +7,8 @@
 **Related Issue:** #3  
 **Dependencies:** Project Charter, PRD, Sitemap & User Flows, UI/UX Specification, Design System, Technical Architecture, Database Design, API Contract, Security Specification, and wireframes 10.1–10.4.
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 > This is the implementation-ready UX handoff for Stage 10.5. The owner does not require visual previews in chat; design decisions are recorded here for direct implementation. This document is not a Figma file or a deployed page. All article content, author identity, publication dates, categories, claims, and media must be real and approved before publication.
 
 ## 1. Objectives and scope
