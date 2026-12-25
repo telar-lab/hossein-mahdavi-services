@@ -103,3 +103,10 @@ PR #54 adds `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` as a candidate quer
 ## Index candidate count reconciliation — 2026-12-24
 
 PR #54's `ADMIN-QUERY-AND-INDEX-PLAN.md` now correctly states that the candidate register contains 25 entries (IDX-01–IDX-25), not 22. This corrects documentation arithmetic only; it does not recommend creating all 25 indexes. Engine-generated FK indexes, left-prefix composite coverage, duplicate indexes and actual query plans still require verification on the purchased MySQL-compatible host. No DB or performance tests ran.
+
+
+## PR #54 query/index and contract consistency update — 2026-12-25
+
+- PR #54 branch's copy of the Admin API Operation Inventory now aligns with Database Design and API Contract: general mutable admin notes are excluded from Phase 1; only an optional append-only status-history event note remains. The legacy Requests wireframe wording is stale.
+- Query/index plan contains 25 candidate index rows and seven request-query patterns. These remain proposals only; no MySQL EXPLAIN/ANALYZE, migration, database provisioning or performance validation is claimed.
+- Prior Docs run #51625688527 failed before steps/logs were available; exact-head validation was NOT VERIFIED. New head CI pending.
