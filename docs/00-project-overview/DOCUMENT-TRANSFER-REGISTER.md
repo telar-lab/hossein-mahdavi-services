@@ -135,3 +135,8 @@ Exact-head reconciliation: commit `4af910700d36022a72233d43097fbc07b8cd658d` cha
 After this reconciliation, the branch requires fresh exact-head Documentation Quality validation. A passing documentation workflow will not validate OpenAPI, executable API tests, backend, database, storage, upload security, host capabilities or deployment.
 
 All project records must remain consistent with the fixed Modular Monolith architecture and Phase 1 exclusions. GitHub-hosted Actions on `ubuntu-24.04` only; no local/self-hosted runner. No fabricated business facts, merge, deployment, DNS, hosting purchase, secrets/access/billing/visibility change or destructive migration without the applicable approval.
+
+
+## PR #53 contract reconciliation incorporated — 2026-12-25
+
+Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
