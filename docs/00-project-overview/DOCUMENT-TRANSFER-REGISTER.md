@@ -77,3 +77,17 @@ At this review, the default branch contains project documentation. No applicatio
 - Do not finalize frontend rendering/deployment until target hosting capabilities are verified.
 - Keep the public design sequence 10.4 -> 10.5 -> 10.6 -> 10.7 -> 10.8, then Admin UX.
 - Update this register when a document is recovered, reconciled, approved, superseded, or split.
+
+
+## 8. Live repository and runner-policy evidence — 2026-12-25
+
+- Current default-branch baseline for this update: `main` at `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- The default branch remains documentation-first; proposed application source on feature branches is not described as merged or canonical.
+- Temporary public-repository policy: all project CI uses GitHub-hosted runners. No Mac/MSI/UTM/WSL runner is in this project's current workflow scope.
+- Issue #68 records the policy. PR #71 contains the main Documentation Quality workflow change and static regression tests; exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; main integration remains pending.
+- Any later move to self-hosted runners requires separate security qualification and explicit approval. A visibility change alone is not authorization.
+
+
+### Application quality evidence update — 2026-12-25
+
+PR #63 exact feature-branch head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c` passed Web #51703951741, Browser #51703951857 and Documentation Quality #51703951715 on GitHub-hosted Ubuntu 24.04. This evidence covers the unmerged feature branch only; PR #63 and parent PR #48 remain Draft, and manual G4/design approval remains open. See PR #63 for exact test details and artifact #17816506143.

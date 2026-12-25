@@ -126,3 +126,34 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 ## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+
+## 14. Live repository and CI status — 2026-12-25
+
+The repository is intentionally public during the current development period to use GitHub-hosted Actions runners. This is a temporary delivery choice, not a change to the product architecture or a commitment to keep the repository public permanently.
+
+- Current base `main` SHA at this update: `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- The current main tree is documentation-first and contains no confirmed application source tree or runnable application package manifest. Earlier frontend source and quality evidence belongs to unmerged feature branches/PRs and is not canonical on main.
+- Main's Documentation Quality workflow still references self-hosted labels at the base SHA. PR #71 proposes `ubuntu-24.04` and adds a static regression test to prevent self-hosted labels from returning to that workflow. Final exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; main integration remains pending.
+- During public mode, all project workflows (Docs, Web, Browser and future Backend/API/Database/Security checks) must use GitHub-hosted runners. Mac/MSI/UTM/WSL runner work is separate and out of scope for this project.
+- Do not automatically switch to self-hosted runners if repository visibility changes. Require separate runner qualification, security review and explicit approval.
+- This status update does not claim that Frontend, Backend, Database, Admin UI, Staging or Production are ready. See the current feature PRs and their exact-head evidence before treating proposed code as integrated product functionality.
+
+Issue #68 and PR #71 track the runner-policy change. Main branch protection remains a separate unresolved governance control; this PR does not change repository settings.
+
+
+### Exact feature-branch quality evidence — 2026-12-25
+
+The latest application-quality evidence is on unmerged PR #63 head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c`, not on main:
+
+- Web Quality #51703951741: SUCCESS — 39/39 source tests, npm audit 0 vulnerabilities, ESLint, TypeScript and Next.js production build.
+- Browser Quality #51703951857: SUCCESS — 20 passed, 4 intentional skips; Chromium axe WCAG 2.2 AA checks passed; artifact #17816506143 uploaded.
+- Documentation Quality #51703951715: SUCCESS — documentation validation and hosted-only runner policy regression tests.
+- All three ran on GitHub-hosted Ubuntu 24.04 with `contents: read`.
+
+PR #63 remains Draft and stacked on PR #48. This is not a merge, G4 design acceptance, Staging verification or Production readiness. Main remains documentation-first until the frontend PR chain is safely integrated.
+
+
+### Final main-workflow CI fix validation — 2026-12-25
+
+PR #71 final head `2d30f3c138376fd42fa16116865ddba499299c9b` passed Documentation Quality #51704406051 on GitHub-hosted Ubuntu 24.04. Six Python tests passed; documentation validation passed (required files, UTF-8, local links); token permissions were `contents: read`. PR #71 remains Draft/unmerged, so main's current workflow is not yet changed. No application build or Production readiness is implied.

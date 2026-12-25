@@ -61,3 +61,32 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## Current handoff addendum — 2026-12-25
+
+**This addendum supersedes earlier runner-routing statements above where they conflict.**
+
+- Repository is intentionally public during the current development period to use standard GitHub-hosted Actions runners.
+- All workflows in this project must use GitHub-hosted runners while the repository is public. Do not route trusted same-repository jobs to MSI, Mac, UTM, WSL or any other self-hosted runner.
+- Mac/MSI runner construction and qualification is a separate workstream and is not part of Dama Gostar development.
+- Issue #68 now records this policy. Draft PR #71 (`ci/71-public-github-hosted-runners`) changes the main Documentation Quality workflow to `ubuntu-24.04` and adds static regression tests. Final exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; the PR is not merged.
+- Until PR #71 is integrated, main still contains the old self-hosted workflow configuration. Do not run untrusted public-fork PRs against that base workflow.
+- A future repository visibility change must not automatically switch runner type. Require a separate security review and explicit approval first.
+- No runner host, registration, permissions, secrets, branch protection, DNS, deployment or Production changes were performed.
+
+**Next action:** complete the independent diff/security review and resolve the main-merge/Vercel Production-target boundary for PR #71; then continue project design/API/DB readiness in dependency order. Do not treat this CI policy change as evidence that application code or backend is implemented.
+
+
+## Application branch quality snapshot — 2026-12-25
+
+- PR #63 current head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c` includes the PR #70 content-integrity/accessibility corrections and all three CI workflows on GitHub-hosted Ubuntu 24.04. Exact-head checks: Web #51703951741 SUCCESS (39/39 source tests, npm audit 0 vulnerabilities, ESLint, TypeScript, Next.js build); Browser #51703951857 SUCCESS (20 passed, 4 intentional skips, Chromium axe WCAG 2.2 AA checks, artifact #17816506143); Docs #51703951715 SUCCESS (documentation validator and hosted-only runner policy regression tests).
+- This is feature-branch evidence, not merged application source. PR #63 remains Draft and stacked on PR #48. G4 visual direction, manual screen-reader/zoom/visual review and owner sign-off remain open.
+- PR #71 changes main's Documentation Quality runner to GitHub-hosted Ubuntu 24.04. Exact-head run #51703782658 passed on `cc08ade59fedcb580dabc76f217b11dcd0000262` (6 Python tests and docs validation). PR #71 remains Draft/unmerged because main integration may trigger the connected Vercel Production-target build.
+- PR #69 was closed without merge as superseded. Main still has the old self-hosted workflow until PR #71 is integrated; no untrusted fork PRs should be run against current main.
+- No Mac/MSI/UTM/WSL runner work, host/permission/secret change, Vercel setting, DNS, Production, billing or branch-protection change was made.
+
+
+## Final PR #71 exact-head validation — 2026-12-25
+
+PR #71 final head `2d30f3c138376fd42fa16116865ddba499299c9b` passed Documentation Quality #51704406051 on GitHub-hosted Ubuntu 24.04. Token permissions were `contents: read`; all 6 Python tests passed and the repository documentation validator passed (required files, UTF-8 and local links). The run also emitted a non-blocking Node.js 20 deprecation warning from the pinned checkout/setup-python actions. PR #71 remains Draft/unmerged; no main merge, Vercel/Production, DNS or settings change was performed.
