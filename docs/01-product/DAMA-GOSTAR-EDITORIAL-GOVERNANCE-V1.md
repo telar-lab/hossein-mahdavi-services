@@ -146,3 +146,12 @@ All eight are L2 and remain **Pending Technical Review**. No named qualified rev
 ## 11. Change control
 
 This standard is separate from the Sania Elevator project. Changes to Dama Gostar's scope must be based on Dama Gostar client/owner evidence and recorded in its own content baseline, issue/decision record and repository. Similarity to another project's industry is not sufficient justification to import its services, terminology, reviewers or editorial plan.
+
+
+### Verified source links and current edition notes — 2026-12-25
+
+- **Mبحث ۱۷:** the official Office of National Building Regulations page lists the fifth edition (1403) download: https://inbr.ir/?p=6070. It is directly relevant to the Article 03 references to gas-fired equipment, combustion air, flues and safety boundaries. The article remains general safety guidance and does not interpret clauses or provide gas-system work instructions.
+- **Mبحث ۱۹:** the fifth-edition (1404) publication PDF is available from the Iranian Construction Engineering Organization: https://static0.irceo.ir/servev2/OGNkNAT8Ewpf/lgax4Op8x6k5CUTWbZszXbbJmCHlw5ISu1nbqwkXWZy6TtQwfVyWBCMwERybPv4CM9_AR0Jt85wcIyAAhsJNNA%2C%2C/file.pdf. The Organization's notice confirms concurrent use of the fourth (1399) and fifth (1404) editions through **29 Esfand 1405**: https://irceo.ir/fa/news/36375/تمدید-اجرای-همزمان-ویرایش-چهارم-و-پنجم-مبحث-نوزدهم. Article 08 links the publication and transition notice as background; it does not claim that a particular building complies.
+- **Mبحث ۱۴:** the accessible publication is the third edition (1396): https://minagar.ir/wp-content/uploads/2023/10/mabhas-14-1396_minagar.ir_.pdf. Its title and scope are relevant to building mechanical installations, heating, ventilation, air-conditioning and refrigeration. Its current applicability must be verified before any compliance claim; this copy is not treated here as proof of the latest applicable edition.
+
+These links improve source traceability; they do not constitute a clause-by-clause review or a substitute for a qualified Iranian technical reviewer.
