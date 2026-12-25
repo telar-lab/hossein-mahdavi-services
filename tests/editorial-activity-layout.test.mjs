@@ -19,7 +19,8 @@ test("homepage presents building-services needs with original illustrative image
   assert.match(home, /dg-symptom-section/);
   assert.match(home, /کاهش سرمایش یا گرمایش/);
   assert.match(home, /صدای متفاوت دستگاه/);
-  assert.match(home, /از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد/);\n  assert.match(home, /ارتباط مستقیم <span>\\/ 07<\\/span>/);
+  assert.match(home, /از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد/);
+  assert.match(home, /ارتباط مستقیم <span>\/ 07<\/span>/);
   assert.match(home, /<ScrollReveal>/);
   assert.match(css, /\.dg-art-image img/);
   assert.match(css, /\.dg-feature-visual img/);
@@ -33,11 +34,12 @@ test("services overview uses the current editorial feature structure and honest 
   assert.match(services, /dg-services-intro/);
   assert.match(services, /dg-services-feature/);
   assert.match(services, /dg-services-index/);
-  assert.match(services, /نصب و راه‌اندازی کولر گازی/);
+  assert.match(services, /حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است/);
   assert.match(services, /پکیج و تجهیزات گرمایشی/);
   assert.match(services, /لوله‌کشی و تأسیسات ساختمانی/);
   assert.match(services, /تماس برای هماهنگی/);
-  assert.match(services, /علت خرابی تنها پس از بررسی قابل تشخیص است/);
+  assert.match(services, /لازم نیست از قبل علت مشکل را بدانید/);
+  assert.match(services, /فهرست دقیق خدمات، شرایط پذیرش، محدوده پوشش و جزئیات اجرایی تا زمان تأیید نهایی مجموعه منتشر نمی‌شوند/);
   assert.match(services, /robots: \{ index: false, follow: true \}/);
   assert.match(css, /\.dg-services-feature/);
   assert.match(css, /\.dg-services-process/);
@@ -65,7 +67,8 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   assert.match(services, /dg-services-intro/);
   assert.match(services, /dg-services-feature/);
   assert.match(about, /about-cover-v2/);
-  assert.match(about, /about-principles-v2/);
+  assert.match(about, /about-confirmation-v2/);
+  assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
   assert.match(contact, /contact-direct-v2/);
   assert.match(contact, /contact-details-v2/);
   assert.match(portfolio, /portfolio-empty-v2/);
@@ -77,7 +80,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
 
   for (const selector of [
     /\.dg-services-feature/,
-    /\.about-principles-v2/,
+    /\.about-confirmation-v2/,
     /\.contact-direct-v2/,
     /\.portfolio-empty-v2/,
     /\.journal-empty-v2/,
@@ -90,8 +93,8 @@ test("public information architecture avoids invented credentials and project pr
   const about = await read("../src/app/about/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
-  assert.match(about, /دما گستر در زمینه خدمات تأسیسات ساختمانی/);
-  assert.match(about, /دامنه هر خدمت با توجه به نوع دستگاه و جزئیات درخواست مشخص می‌شود/);
+  assert.match(about, /شرح رسمی فعالیت، سوابق و اطلاعات تکمیلی پس از دریافت و تأیید نهایی/);
+  assert.match(about, /جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند/);
   assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
   assert.match(blog, /عنوان، نویسنده یا تاریخ ساختگی/);

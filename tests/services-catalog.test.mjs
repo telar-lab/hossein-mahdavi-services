@@ -18,8 +18,9 @@ test("unapproved service detail routes remain disabled and the service overview 
   assert.match(listing, /کولر گازی و سیستم‌های سرمایشی/);
   assert.match(listing, /پکیج و تجهیزات گرمایشی/);
   assert.match(listing, /لوله‌کشی و تأسیسات ساختمانی/);
-  assert.match(listing, /علت خرابی تنها پس از بررسی قابل تشخیص است/);
-  assert.match(listing, /درباره تناسب درخواست با خدمات دما گستر/);
+  assert.match(listing, /لازم نیست از قبل علت مشکل را بدانید/);
+  assert.match(listing, /فهرست دقیق خدمات، شرایط پذیرش، محدوده پوشش و جزئیات اجرایی تا زمان تأیید نهایی مجموعه منتشر نمی‌شوند/);
+  assert.match(listing, /این صفحه به‌تنهایی به معنی پذیرش قطعی هر درخواست یا امکان ارائه خدمت در هر محل نیست/);
   assert.match(listing, /aria-label="دسترسی سریع به حوزه‌های خدمات"/);
   assert.match(listing, /dg-cooling-home\.svg/);
   assert.match(listing, /dg-heating-home\.svg/);
