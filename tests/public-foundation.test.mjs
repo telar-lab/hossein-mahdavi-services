@@ -41,16 +41,42 @@ test("confirmed primary contact number is consistent", async () => {
   assert.doesNotMatch(site, /0905\s+494\s+5338/);
 });
 
-test("unapproved portfolio and blog content are not fabricated", async () => {
+test("unapproved portfolio content remains unpublished", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
-  const blog = await read("../src/app/blog/page.tsx");
   assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
-  assert.match(blog, /مطالب در حال آماده‌سازی هستند/);
   assert.ok(portfolio.includes('href="/services"'));
   assert.ok(portfolio.includes('href="/contact"'));
   assert.match(portfolio, /<Breadcrumbs/);
-  assert.ok(blog.includes('href="/contact"'));
-  assert.match(blog, /<Breadcrumbs/);
+});
+
+test("eight original editorial articles are available through the public blog", async () => {
+  const articles = await read("../src/lib/articles.ts");
+  const blog = await read("../src/app/blog/page.tsx");
+  const detail = await read("../src/app/blog/[slug]/page.tsx");
+  const slugs = [...articles.matchAll(/slug:"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 8);
+  assert.equal(new Set(slugs).size, 8);
+  assert.match(blog, /articles\.map/);
+  assert.match(detail, /generateStaticParams/);
+  assert.match(detail, /getArticleBySlug/);
+  assert.match(detail, /notFound\(\)/);
+  assert.match(articles, /U\.S\. Department of Energy/);
+  assert.match(articles, /U\.S\. Environmental Protection Agency/);
+  assert.match(articles, /U\.S\. General Services Administration/);
+  assert.doesNotMatch(articles, /TODO|lorem ipsum|نمونه مقاله/);
+});
+
+test("article routes use canonical metadata and the environment indexing gate", async () => {
+  const blog = await read("../src/app/blog/page.tsx");
+  const detail = await read("../src/app/blog/[slug]/page.tsx");
+  const sitemap = await read("../src/app/sitemap.ts");
+  for (const page of [blog, detail]) {
+    assert.match(page, /getCanonicalUrl/);
+    assert.match(page, /isPublicIndexingEnabled/);
+    assert.match(page, /index: indexingEnabled/);
+  }
+  assert.match(sitemap, /articles\.map/);
+  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
 });
 
 test("service request does not claim successful submission before API exists", async () => {

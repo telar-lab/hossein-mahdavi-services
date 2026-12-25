@@ -198,6 +198,11 @@ test("approved article slugs render unique, index-gated educational content", as
   await expect(page.getByRole("heading", { name: "دانش فنی، برای تصمیم‌های روشن‌تر." })).toBeVisible();
 });
 
+test("unapproved portfolio detail slugs remain 404s", async ({ request }) => {
+  const response = await request.get("/portfolio/unapproved-project");
+  expect(response.status()).toBe(404);
+});
+
 test("unknown article slugs remain indistinguishable 404s", async ({ request }) => {
   const response = await request.get("/blog/unpublished-random-slug");
   expect(response.status()).toBe(404);
