@@ -84,7 +84,8 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
     /\.about-confirmation-v2/,
     /\.contact-direct-v2/,
     /\.portfolio-empty-v2/,
-    /\.journal-library/,\n    /\.journal-article-card/,
+    /\.journal-library/,
+    /\.journal-article-card/,
     /\.request-status-v2/,
     /@media\(max-width:640px\)/,
   ]) assert.match(css, selector);
@@ -100,7 +101,9 @@ test("public information architecture avoids invented credentials and project pr
   assert.match(about, /جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند/);
   assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
-  assert.match(blog, /محتوای آموزشی تدوین شده‌اند/);\n  assert.match(articleDetail, /راهنمای آموزشی/);\n  assert.doesNotMatch(articles, /author:/);
+  assert.match(blog, /برای آشنایی عمومی تدوین شده‌اند/);
+  assert.match(articleDetail, /راهنمای آموزشی/);
+  assert.doesNotMatch(articles, /author:/);
 });
 
 test("unapproved pages remain outside search indexing and sitemap stays allow-listed", async () => {
@@ -115,8 +118,9 @@ test("unapproved pages remain outside search indexing and sitemap stays allow-li
   assert.match(portfolio, /robots: \{ index: false, follow: true \}/);
   assert.match(blog, /robots: \{ index: indexingEnabled, follow: indexingEnabled \}/);
   assert.match(request, /robots: \{ index: false, follow: true \}/);
-  assert.match(sitemap, /const routes = \["\/", "\/contact"\]/);
-  assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/blog"|"\/request-service"/);
+  assert.match(sitemap, /const routes = \["\/", "\/contact", "\/blog"\]/);
+  assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/request-service"/);
+  assert.match(sitemap, /articles\.map/);
 });
 
 test("public routes use the single main landmark provided by the root layout", async () => {
