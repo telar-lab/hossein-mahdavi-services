@@ -97,3 +97,16 @@ Do not record secret values, access tokens, private keys, payment credentials, s
 
 
 | 2026-12-25 | Issue #65 cross-document consistency correction | PR #67 / PR #66 / Issue #65 / parent Issue #42 | Branch `docs/42-contract-traceability-reconciliation`; latest correction commit recorded on PR #67 | Updated `docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` §4.1 and remaining gates | Removed stale “unresolved conflict” language for general admin notes. Phase 1 baseline excludes general mutable admin notes; only optional append-only status-history event note remains. Legacy Requests wireframe wording is stale; reintroduction requires owner-approved scope/data-model change. | Documentation-only correction on Draft PR #67. No OpenAPI freeze, executable API tests, backend, migration, client approval, merge or deployment. Issue #42 remains open; exact-head CI pending verification. |
+
+## PR #67 cross-document audit and exact-head Docs validation — 2026-12-25
+
+Completed a bounded cross-document consistency pass across the Phase 1 operation inventory, field-level contract register, API Contract, OpenAPI Coverage and contract-test matrix.
+- Removed the orphaned duplicate numbered contract gate from the operation inventory.
+- Aligned OpenAPI coverage with the required typed success data, pagination metadata/defaults and the canonical 400/422 error-code semantics.
+- Repaired the Markdown endpoint table so supplemental media/redirect rows remain part of the same table; removed duplicated private-data disclosure wording.
+- Reconciled the stale claim that all CON-01–06 remain unresolved with the current partial resolutions and still-open owner/host decisions.
+- Added `tests/docs/test_api_contract_consistency.py`; the exact-head workflow executed 9 Python documentation tests, all passed.
+
+PR #67 exact head `c4a4ec15a49abff694775f7a3ee2dee9f99e76e8`; Documentation Quality run #51790052954 completed SUCCESS. The job executed the documentation-validator unit tests and repository documentation validation successfully. This is documentation integrity and static consistency evidence only; it is not OpenAPI schema validation, executable API/backend/database/security tests or implementation authorization.
+
+Issue #42 remains OPEN/BLOCKING until owner/host decisions, final schemas, executable contract/security tests and exact-head evidence satisfy its exit criteria. No backend, migrations, auth, request persistence, private uploads, merge or deployment is authorized by this documentation work.
