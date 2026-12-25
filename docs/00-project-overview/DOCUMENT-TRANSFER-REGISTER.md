@@ -132,3 +132,16 @@ At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #4
 - Draft PR #67 updates the 50-operation Admin API Inventory to align its admin-notes section with Database Design, API Contract and the Field-Level Contract Register.
 - Phase 1 excludes general mutable admin notes; only the optional append-only status-history event note remains. Legacy Requests wireframe wording is stale until formally revised. Reintroduction requires an owner-approved scope/data-model change.
 - This is documentation-only work on the unmerged PR #67 branch. No OpenAPI freeze, executable API tests, implementation, client approval or deployment is implied; Issue #42 remains open.
+
+## PR #67 cross-document audit and exact-head Docs validation — 2026-12-25
+
+Completed a bounded cross-document consistency pass across the Phase 1 operation inventory, field-level contract register, API Contract, OpenAPI Coverage and contract-test matrix.
+- Removed the orphaned duplicate numbered contract gate from the operation inventory.
+- Aligned OpenAPI coverage with the required typed success data, pagination metadata/defaults and the canonical 400/422 error-code semantics.
+- Repaired the Markdown endpoint table so supplemental media/redirect rows remain part of the same table; removed duplicated private-data disclosure wording.
+- Reconciled the stale claim that all CON-01–06 remain unresolved with the current partial resolutions and still-open owner/host decisions.
+- Added `tests/docs/test_api_contract_consistency.py`; the exact-head workflow executed 9 Python documentation tests, all passed.
+
+PR #67 exact head `c4a4ec15a49abff694775f7a3ee2dee9f99e76e8`; Documentation Quality run #51790052954 completed SUCCESS. The job executed the documentation-validator unit tests and repository documentation validation successfully. This is documentation integrity and static consistency evidence only; it is not OpenAPI schema validation, executable API/backend/database/security tests or implementation authorization.
+
+Issue #42 remains OPEN/BLOCKING until owner/host decisions, final schemas, executable contract/security tests and exact-head evidence satisfy its exit criteria. No backend, migrations, auth, request persistence, private uploads, merge or deployment is authorized by this documentation work.
