@@ -148,3 +148,48 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps each Phase 1 bounded area to later capabilities already named in Database Design and sets concrete safeguards. Important distinctions: request/customer/work order/appointment/invoice remain separate concepts; media file and attachment relation have separate lifecycles; request history is not a generic event bus; public settings/content remain separate from operational truth.
 - This is a design review baseline. Actual source conformance audit remains outstanding; no future feature, schema or application code was implemented.
 - Next: use both future-phase readiness documents as mandatory review criteria during Phase 1 contract closure and later implementation PRs.
+
+
+## 15. Database query/index plan — 2026-12-14
+
+- **PR #54** — https://github.com/telar-lab/hossein-mahdavi-services/pull/54 — Draft/open/unmerged; branch `docs/54-phase1-database-query-index-plan`, based on PR #43 contract branch at `acf63ae91afed299b08b7caea6aed92278a2b8c9`.
+- Added `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md`: Phase 1 request list/search/filter/detail/history/attachment query patterns, content publication queries, candidate single/composite indexes, FK/unique-index overlap, deterministic pagination, and EXPLAIN/ANALYZE evidence requirements.
+- Search semantics are deliberately not invented: exact/prefix vs substring matching for Persian names/phones remains an API/UX decision; arbitrary substring search is not claimed to be B-tree efficient.
+- All indexes are candidates only. No MySQL host/DB was provisioned, no migrations or app queries changed, and no EXPLAIN/ANALYZE or performance test ran.
+- Issue #42 remains OPEN; host plan/version, owner decisions, retention/privacy, upload and Sanctum topology, OpenAPI and exact-head validation gates remain.
+
+
+## 17. Featured-media FK index reconciliation — 2026-12-14
+
+- Updated `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` on PR #54 with candidate index coverage for `services.featured_media_id`, `portfolio_projects.featured_media_id` and `articles.featured_media_id` (IDX-23–IDX-25).
+- The FK/Delete Matrix already defined those media references, but the original query/index candidate table omitted the child-side FK columns.
+- The business-settings logo/media relation remains structurally undefined; no column name or index is invented. Add coverage only after the settings relation is specified.
+- Candidates are not migrations: verify engine-created FK indexes and existing composite coverage to avoid duplicates. No database, migrations, EXPLAIN or performance test was run.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+- PR #54 index plan contains 25 candidate rows, IDX-01–IDX-25; a stale sentence said 22. The plan now correctly states 25 and clarifies that candidate count does not mean all candidates should become physical indexes.
+- No database or migration work was performed. Engine FK auto-index behavior, composite left-prefix coverage, duplicate indexes and query plans remain unverified until the exact MySQL-compatible host/engine is available.
+- PR #54 remains Draft/open/unmerged; Issue #42 remains open.
+
+
+## Query/index branch consistency correction — 2026-12-25
+
+- Cross-branch review of PR #54 found that its copy of the Admin API Operation Inventory retained stale wording for general admin notes, even though its Database Design and API Contract already exclude general mutable admin notes from Phase 1.
+- Corrected the inventory on PR #54's branch: the legacy Requests wireframe section is stale; no general notes field/table/UI/API is in scope. Only an optional append-only note attached to an individual status-history event remains. Reintroduction requires a formal owner-approved scope/data-model change.
+- PR #54 query/index proposal remains candidate-only: 25 candidate index rows, no migrations or MySQL EXPLAIN/ANALYZE. Its prior Documentation Quality run #51625688527 failed before any executable steps (runner_id=0, empty steps); that is NOT VERIFIED, not a content failure or PASS. New exact-head CI is pending.
+
+
+## Query/index candidate register completeness — 2026-12-25
+
+- Further review found that §5 of `ADMIN-QUERY-AND-INDEX-PLAN.md` described conditional query indexes not yet represented in the §8 candidate register. Added IDX-26–IDX-32 for active category lookups, conditional service/portfolio/category filters, the single portfolio list-order alternative, and the conditional unique admin email lookup.
+- The candidate register now contains 32 rows (IDX-01–IDX-32). Conditional candidates are not instructions to create indexes: omit when the query is not in the frozen contract or an equivalent FK/left-prefix index already exists. For portfolio ordering, choose only one strategy after UX ordering is frozen.
+- No database, migrations, MySQL EXPLAIN/ANALYZE, or performance tests were run. Exact-head Docs CI is pending for the updated PR #54 branch.
+
+
+## Foreign-key index verification register — 2026-12-25
+
+- Added §8.2 to `ADMIN-QUERY-AND-INDEX-PLAN.md` to map every FK/Delete Matrix relation to its child-side column and candidate index or engine-generated-index verification requirement.
+- The FK matrix has **15 defined child-side FK columns plus one unresolved business-settings media relation** (16 rows total). The unresolved settings relation is not treated as an implemented FK and cannot receive an index candidate until its column is defined.
+- This is a verification register, not a physical index prescription. Exact MySQL engine/version, auto-created FK indexes, composite left-prefix coverage and write cost must be inspected before migrations. No DB provisioning, migration or EXPLAIN/ANALYZE was run.

@@ -83,13 +83,13 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 
 ## 4. UX-to-data conflict decisions
 
-### 4.1 Internal admin notes — unresolved conflict
+### 4.1 Internal admin notes — resolved for the Phase 1 baseline
 
-- `WIREFRAME-ADMIN-REQUESTS.md` includes a distinct internal admin-notes section and says the current DB baseline has `admin_notes`.
-- Current canonical `DATABASE-DESIGN.md` explicitly excludes freeform admin notes pending owner/client approval.
-- Current `API-CONTRACT.md` also excludes a general mutable `admin_notes` field; the status-history `note` is event-scoped and append-only.
-- This is a real unresolved product/data conflict. The database and API baseline remain authoritative for implementation safety until an explicit owner decision. Do not build notes UI/API/table or silently treat a history note as equivalent to a general note.
-- Decision needed: exclude general notes from Phase 1, or approve a defined model (single mutable field vs append-only note entries), visibility, edit/delete, audit, retention and export semantics.
+- `WIREFRAME-ADMIN-REQUESTS.md` contains a legacy internal admin-notes section and an older statement that the DB baseline includes `admin_notes`.
+- The current canonical `DATABASE-DESIGN.md` and `API-CONTRACT.md` supersede that legacy wording: **general mutable admin notes are excluded from Phase 1**.
+- The only note-like field in the current contract is the optional `request_status_histories.note`, scoped to one status-change event and append-only. It is not a general notes module.
+- Do not build a notes UI, API operation, table/column, or mutable notes field. The old wireframe text must be treated as a stale design reference until formally revised.
+- Reintroducing general notes requires a formal owner-approved scope/data-model change covering visibility, edit/delete, audit, retention, export and tests.
 
 ### 4.2 Article categories
 
@@ -149,7 +149,7 @@ These are new test-design requirements, not tests already implemented or execute
 
 ## 7. Remaining decisions and gates
 
-1. Owner/client decision on general admin notes.
+1. General mutable admin notes are excluded from the Phase 1 baseline. Any later reintroduction requires a formal owner-approved scope/data-model change; until then, do not add a notes field, table, UI or endpoint. The optional event-scoped status-history note remains distinct and append-only.
 2. Confirm one-category-per-article baseline or approve multi-category change.
 3. Confirm if standalone category/media/redirect management is out of Phase 1 (current UX evidence says it is).
 4. Final content field allowlists and rich-text format/sanitization policy.

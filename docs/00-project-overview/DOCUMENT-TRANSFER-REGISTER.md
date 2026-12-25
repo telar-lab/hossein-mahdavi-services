@@ -86,3 +86,40 @@ The branch-level PRD conformance audit and contract reconciliation supersede old
 PR #43 branch docs/42-phase1-contract-decision-register reconciles four product semantics against the PRD: six canonical request states, mandatory service selection, public /blog + admin /admin/blog + API /api/v1/articles, and optional preferred-contact time (not channel). Remaining decisions and host/validation blockers are listed in docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md and docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md. The latter is unsent and is not approval evidence.
 
 Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is intended direction only. Contract freeze is BLOCKED; exact-head Docs validation NOT VERIFIED; no backend/migration/auth/persistence/private-upload implementation, merge or Production action is authorized. This addendum is the current transfer note; historical entries above remain preserved as dated history.
+
+
+## Database query/index handoff — 2026-12-14
+
+PR #54 adds `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` as a candidate query/index design for Phase 1. It maps actual admin/public query patterns, proposes measured indexes, explains search limitations and requires EXPLAIN/ANALYZE plus write-cost evidence before migrations. No DB, migrations, queries, host or performance tests were executed. PR #54 remains Draft/open/unmerged and Issue #42 remains open.
+
+
+## Featured-media FK index note — 2026-12-14
+
+- PR #54 updates `ADMIN-QUERY-AND-INDEX-PLAN.md` with candidate IDX-23–IDX-25 for service, portfolio-project and article featured-media FK columns.
+- Business-settings media reference remains undefined; its field/index is intentionally not guessed.
+- No migration or database validation occurred. Candidates require engine/FK/composite-index review before implementation.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+PR #54's `ADMIN-QUERY-AND-INDEX-PLAN.md` now correctly states that the candidate register contains 25 entries (IDX-01–IDX-25), not 22. This corrects documentation arithmetic only; it does not recommend creating all 25 indexes. Engine-generated FK indexes, left-prefix composite coverage, duplicate indexes and actual query plans still require verification on the purchased MySQL-compatible host. No DB or performance tests ran.
+
+
+## PR #54 query/index and contract consistency update — 2026-12-25
+
+- PR #54 branch's copy of the Admin API Operation Inventory now aligns with Database Design and API Contract: general mutable admin notes are excluded from Phase 1; only an optional append-only status-history event note remains. The legacy Requests wireframe wording is stale.
+- Query/index plan contains 25 candidate index rows and seven request-query patterns. These remain proposals only; no MySQL EXPLAIN/ANALYZE, migration, database provisioning or performance validation is claimed.
+- Prior Docs run #51625688527 failed before steps/logs were available; exact-head validation was NOT VERIFIED. New head CI pending.
+
+
+## PR #54 index candidate register completeness — 2026-12-25
+
+- Updated `ADMIN-QUERY-AND-INDEX-PLAN.md` so every query-specific candidate in §5 is represented in the §8 candidate register. Added IDX-26–IDX-32; total candidate rows are now 32.
+- Conditional entries remain proposals only. The portfolio list-order index must choose one ordering strategy after UX confirmation; category/filter/email indexes are conditional on the final query and existing FK/unique index coverage.
+- No migrations, MySQL provisioning, EXPLAIN/ANALYZE or performance tests are claimed. Exact-head Docs CI pending.
+
+
+## PR #54 FK index verification map — 2026-12-25
+
+- Added an explicit FK index verification register in `ADMIN-QUERY-AND-INDEX-PLAN.md` §8.2. It maps 15 defined child-side FK columns plus one unresolved business-settings media relation to candidate coverage or engine-generated-index checks.
+- This avoids treating all candidate indexes as mandatory and prevents inventing an index for an undefined settings relation. Exact engine/version and index coverage remain unverified; no MySQL execution or migration is claimed.

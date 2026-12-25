@@ -202,3 +202,45 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
 - Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
 - This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.
+
+
+## Database query/index plan — 2026-12-14 (Draft PR #54)
+
+- Added `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` in PR #54, based on PR #43 contract branch.
+- Defines candidate Phase 1 query patterns/indexes for requests, history, attachments, public content, slugs and redirects; includes composite-index tradeoffs and exact/prefix vs substring search constraints.
+- No migrations, application query changes, DB provisioning, EXPLAIN/ANALYZE, or performance validation were performed. Index list is not an instruction to create every candidate.
+- PR #54 is Draft/open/unmerged. Issue #42 remains OPEN; backend implementation is still blocked by unresolved contracts and missing host evidence.
+
+
+## Featured-media FK index reconciliation — 2026-12-14
+
+- PR #54's query/index plan now includes candidate IDX-23–IDX-25 for the featured-media FK columns on services, portfolio projects and articles.
+- The settings media relation remains undefined in the FK matrix; no speculative field/index was added.
+- This is a documentation coverage correction only. Verify engine-generated FK index and composite coverage before any migration. No database, EXPLAIN or performance test was executed.
+
+
+## Index candidate count reconciliation — 2026-12-24
+
+- Cross-document audit found the index register contains 25 entries (IDX-01–IDX-25), while its closing note still referred to 22 indexes. PR #54 corrects the note to 25 listed candidates and explicitly states this is an inventory count, not a physical-index target.
+- No migration, database, EXPLAIN/ANALYZE or performance validation was performed. PR #54 remains Draft/open/unmerged; Issue #42 remains open.
+
+
+## PR #54 cross-branch contract correction — 2026-12-25
+
+- Corrected stale general admin-notes wording in the PR #54 branch copy of the Admin API Operation Inventory. The Phase 1 baseline excludes general mutable admin notes; only the optional append-only status-history event note remains. Legacy Requests wireframe wording is stale until formally revised. Reintroduction requires a formal owner-approved scope/data-model change.
+- PR #54 still contains a candidate query/index plan with 25 candidate index rows. No MySQL database, migrations, EXPLAIN/ANALYZE or performance validation was run. Candidate indexes are not approved schema.
+- Previous exact-head Documentation Quality run #51625688527 failed before executable steps were exposed (runner_id=0, steps=[]). Treat as NOT VERIFIED, not content failure. A new exact-head run is pending after this correction.
+
+
+## PR #54 index candidate register completeness — 2026-12-25
+
+- Reconciled §5 query candidates with §8 index register in `ADMIN-QUERY-AND-INDEX-PLAN.md`. Added IDX-26–IDX-32 for category lookup, conditional service/portfolio/article category filters, one portfolio list-order alternative, and conditional unique admin email lookup.
+- Current candidate register count is 32 (IDX-01–IDX-32). These are conditional/provisional; no index should be created without exact query/engine/FK/left-prefix/EXPLAIN evidence. No MySQL or performance validation was performed.
+- PR #54 remains Draft/unmerged; exact-head Documentation Quality CI is pending.
+
+
+## PR #54 FK index coverage map — 2026-12-25
+
+- Added §8.2 in `ADMIN-QUERY-AND-INDEX-PLAN.md`, mapping all 15 defined child-side FK columns plus one unresolved business-settings media relation (16 FK-matrix rows) to candidate index coverage or explicit engine-generated-index verification.
+- The unresolved business-settings media relation is not treated as an implemented FK. No index is invented until the settings schema defines the relation.
+- This remains a proposal. Exact MySQL engine/version, FK auto-index behavior, composite left-prefix coverage and write cost are unverified; no DB, migrations, EXPLAIN/ANALYZE or performance tests were run. Exact-head Docs CI pending.
