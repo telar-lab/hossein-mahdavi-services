@@ -26,7 +26,7 @@ concurrency:
 jobs:
   documentation:
     name: Documentation integrity
-    # Project policy: all jobs use GitHub-hosted ubuntu-24.04; self-hosted runners are prohibited.
+    # Project policy: all jobs use GitHub-hosted ubuntu-24.04; private runners are not permitted.
     # Mac/MSI/WSL execution is outside this project's CI scope.
     runs-on: ubuntu-24.04
     timeout-minutes: 5
