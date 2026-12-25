@@ -1,9 +1,9 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.2.2  
+**Version:** 1.3.0  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
-**Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
+**Reviewed against:** current main and open PR heads fetched on 2026-12-25; exact-head evidence recorded in §18
 
 ## 1. Purpose and scope
 
@@ -224,3 +224,29 @@ A prior project-owner discussion recorded two preferences that should not be re-
 2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
 
 These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
+
+## 18. Current delivery and exact-head evidence — 2026-12-25
+
+### 18.1 Current product and release posture
+- The one-week delivery target has been withdrawn by the owner. Active delivery is governed by Issue #76 (quality-first, evidence-gated milestones); no fixed Production date is set. The earlier 18–28 working-day figure remains a planning estimate only and does not override acceptance gates or authorize a forced release.
+- Main remains documentation-first; frontend source exists on the PR #63/PR #77 feature branches, not on main. PR #77 is the current Draft integration candidate based on PR #63. It does not include backend, DB migrations, API persistence, admin authentication, private upload implementation or Staging.
+- PR #77 exact head `9e73d467d6a3e17cfc905055232e6fab02cc20e2` passed Web #51790754352 (40/40 source tests, 0 dependency vulnerabilities, lint/typecheck/build), Browser #51790754363 (20 passed, 4 expected skips; responsive/navigation and Chromium axe WCAG 2.2 AA), and Docs #51790754398. This validates the frontend/CI candidate only.
+- PR #70 was closed as superseded after its 13 changed files were verified byte-identical to PR #63 head. PR #73 and #74 were closed as superseded after their changes were included in PR #77 and all exact-head checks passed. PR #69 was closed as superseded because it retained self-hosted runners for trusted same-repository events.
+
+### 18.2 Hosted-runner and governance status
+- PR #71 updates the main Documentation Quality workflow to GitHub-hosted `ubuntu-24.04` for all events, adds runner identity and a repository-wide runner-policy regression test. Exact head `28f5a87bfb90f495a76ad03efedfe409e3f70af9`; Docs run #51791574395 passed; runner identity GitHub Actions/Linux/X64; 7 tests passed; docs validation passed. PR #71 remains Draft/unmerged.
+- PR #77 is based on the hosted-only PR #63 branch and also contains the broader workflow runner-policy test. All executable project checks must remain on GitHub-hosted `ubuntu-24.04`; no local/Mac/MSI/UTM/WSL/self-hosted runner dependency is allowed.
+- Issue #33 remains open: main branch protection and required-check enforcement are not enabled or verified. The GitHub integration cannot read repository-administration settings. No repository settings were changed.
+- The separate Vercel status context has failed due the known daily deployment build-rate limit. This is not a GitHub Actions CI failure. No deployment was performed or authorized.
+
+### 18.3 Contract documentation stack and blockers
+- PR #67 exact head `988288a7d84ad46ed96ef1240b053f191123f0cf` passed Docs Quality #51790215376: 9 Python documentation tests and repository docs validation passed. The audit corrected inventory numbering, response/pagination consistency, endpoint table continuity, stale conflict status and duplicate disclosure wording. This is static documentation evidence only, not OpenAPI schema validation or executable API behavior.
+- PR #56 latest head `dfcd4e59327a878be4c25e15323cc9fcb0c6f52e` has no matching exact-head Documentation Quality run and reports `mergeable=false` against stale PR #53 base SHA `fe249676019f1c79c6d95813b26cb8bff5c15e00`; PR #53 current head is `ca02940ecf06408430737e0f0eec296d139cf290`.
+- PR #66 targets stale PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8` while PR #56 has advanced; PR #66 reports `mergeable=false`. PR #67 is mergeable against its immediate PR #66 base but its ancestor stack is not ready to land. Reconcile PR #56 first, then PR #66, before any merge review.
+- PR #53 and PR #54 currently report mergeable=true against PR #43. PR #43 itself reports mergeable=false against main; do not infer stack mergeability from child PRs.
+
+### 18.4 Owner/client and host gates remain unchanged
+- Issue #42 remains OPEN/BLOCKING. The client/owner decisions in §5 and host-dependent facts in §6 remain unresolved where stated: status transition graph/terminal reopen behavior/Persian labels; preferred-time representation; tracking-reference disclosure; request and attachment retention/deletion/anonymization; upload total-body and host limits; Sanctum origin/session/CSRF/CORS; rate limits/recovery; backup RPO/RTO/log retention/incident responsibilities; final service catalogue/content; host plan and domain.
+- The owner's prior preferences remain in force: preferred contact time is an optional Select, not free text or channel; generate a non-guessable reference internally, but do not expose it or add public lookup without approval.
+- No backend, migrations, auth, request persistence, private uploads, destructive purge, staging or Production implementation is authorized until the relevant decision and acceptance gates close. Do not treat green frontend/docs CI as full product readiness.
+
