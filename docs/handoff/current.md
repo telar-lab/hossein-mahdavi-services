@@ -70,12 +70,12 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - Repository is intentionally public during the current development period to use standard GitHub-hosted Actions runners.
 - All workflows in this project must use GitHub-hosted runners while the repository is public. Do not route trusted same-repository jobs to MSI, Mac, UTM, WSL or any other self-hosted runner.
 - Mac/MSI runner construction and qualification is a separate workstream and is not part of Dama Gostar development.
-- Issue #68 now records this policy. Draft PR #71 (`ci/71-public-github-hosted-runners`) changes the main Documentation Quality workflow to `ubuntu-24.04` and adds static regression tests. The PR is not merged; exact-head Actions evidence is pending.
+- Issue #68 now records this policy. Draft PR #71 (`ci/71-public-github-hosted-runners`) changes the main Documentation Quality workflow to `ubuntu-24.04` and adds static regression tests. Final exact-head Documentation Quality #51704502960 passed on `9e123820df8460398841b4e0f37f470b0e4b7af1`; the PR is not merged.
 - Until PR #71 is integrated, main still contains the old self-hosted workflow configuration. Do not run untrusted public-fork PRs against that base workflow.
 - A future repository visibility change must not automatically switch runner type. Require a separate security review and explicit approval first.
 - No runner host, registration, permissions, secrets, branch protection, DNS, deployment or Production changes were performed.
 
-**Next action:** inspect PR #71's exact-head Documentation Quality run and diff; then continue the project design/API/DB readiness work in dependency order. Do not treat this CI policy change as evidence that application code or backend is implemented.
+**Next action:** complete the independent diff/security review and resolve the main-merge/Vercel Production-target boundary for PR #71; then continue project design/API/DB readiness in dependency order. Do not treat this CI policy change as evidence that application code or backend is implemented.
 
 
 ## Application branch quality snapshot — 2026-12-25
