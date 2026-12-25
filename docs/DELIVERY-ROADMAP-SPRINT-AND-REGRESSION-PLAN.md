@@ -422,3 +422,17 @@ The three workflow jobs associated with PR #48's exact head `92b0a9fe5dc2e72c708
 
 ### Current non-closures
 PR #71 remains Draft/unmerged; main's Docs workflow integration and public-fork exposure remain open. Issue #33 Main protection is not verified. Issue #42 remains open and blocks backend/API/DB/auth/request persistence/private uploads. No Staging or Production action is authorized.
+
+
+## 11. G4 decision-history clarification — 2026-12-25
+
+Issue #35's owner decision history is more specific than a generic screenshot/axe checklist:
+
+- The earlier exploratory visual direction was rejected. The later Art Direction V2 in PR #48 is a proposal, not an accepted handoff or selected direction.
+- The project requires comparison of three materially distinct visual directions, followed by complete responsive compositions and interaction states for the chosen direction.
+- The final handoff must reconcile approved brand source assets and derivatives, palette/token provenance, typography, component states, public and admin journey coverage, and accessibility requirements.
+- Rendered review must cover mobile, tablet, desktop and intermediate widths, with keyboard/focus, reduced motion, screen reader, 200% zoom/reflow, rendered contrast and cross-browser evidence.
+- Automated axe and successful build/test runs are necessary evidence but do not constitute G4 or owner acceptance.
+- Until a complete direction and handoff are accepted, do not add material UI redesign/feature work. Safe non-visual bug fixes, security/content-integrity corrections and test automation may continue when separately evidenced.
+
+This clarification follows Issue #35 comments dated 2026-12-14 and 2026-12-24. It does not record an owner approval or select a direction on the owner's behalf.
