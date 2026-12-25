@@ -73,8 +73,9 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   assert.match(contact, /contact-details-v2/);
   assert.match(portfolio, /portfolio-empty-v2/);
   assert.match(portfolio, /پروژه‌ای برای انتشار تأیید نشده/);
-  assert.match(blog, /journal-empty-v2/);
-  assert.match(blog, /مقاله‌ای برای انتشار عمومی تأیید نشده/);
+  assert.match(blog, /journal-cover-v2/);
+  assert.match(blog, /journal-library/);
+  assert.match(blog, /journal-article-grid/);
   assert.match(request, /request-status-v2/);
   assert.match(request, /هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود/);
 
@@ -83,7 +84,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
     /\.about-confirmation-v2/,
     /\.contact-direct-v2/,
     /\.portfolio-empty-v2/,
-    /\.journal-empty-v2/,
+    /\.journal-library/,\n    /\.journal-article-card/,
     /\.request-status-v2/,
     /@media\(max-width:640px\)/,
   ]) assert.match(css, selector);
@@ -93,11 +94,13 @@ test("public information architecture avoids invented credentials and project pr
   const about = await read("../src/app/about/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
+  const articles = await read("../src/lib/articles.ts");
+  const articleDetail = await read("../src/app/blog/[slug]/page.tsx");
   assert.match(about, /شرح رسمی فعالیت، سوابق و اطلاعات تکمیلی پس از دریافت و تأیید نهایی/);
   assert.match(about, /جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند/);
   assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
-  assert.match(blog, /عنوان، نویسنده یا تاریخ ساختگی/);
+  assert.match(blog, /محتوای آموزشی تدوین شده‌اند/);\n  assert.match(articleDetail, /راهنمای آموزشی/);\n  assert.doesNotMatch(articles, /author:/);
 });
 
 test("unapproved pages remain outside search indexing and sitemap stays allow-listed", async () => {
@@ -110,7 +113,7 @@ test("unapproved pages remain outside search indexing and sitemap stays allow-li
   assert.match(services, /robots: \{ index: false, follow: true \}/);
   assert.match(about, /robots: \{ index: false, follow: true \}/);
   assert.match(portfolio, /robots: \{ index: false, follow: true \}/);
-  assert.match(blog, /robots: \{ index: false, follow: true \}/);
+  assert.match(blog, /robots: \{ index: indexingEnabled, follow: indexingEnabled \}/);
   assert.match(request, /robots: \{ index: false, follow: true \}/);
   assert.match(sitemap, /const routes = \["\/", "\/contact"\]/);
   assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/blog"|"\/request-service"/);

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getPublicSiteOrigin();
   if (!isPublicIndexingEnabled() || !origin) return [];
 
-  const routes = ["/", "/contact"];
+  const routes = ["/", "/contact", "/blog"];
   const staticEntries = routes.map((route) => ({
     url: new URL(route, origin).toString(),
     changeFrequency: route === "/" ? "weekly" as const : "monthly" as const,

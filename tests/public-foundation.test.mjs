@@ -258,7 +258,7 @@ test("unapproved About and service catalog content is excluded from indexing and
   assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.ok(sitemap.includes('const routes = ["/", "/contact"]'));
-  assert.doesNotMatch(sitemap, /services|about|portfolio|blog|request-service/);
+  assert.doesNotMatch(sitemap, /services|about|portfolio|request-service/);\n  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
 });
 
 test("mobile header has compact 360px-safe layout rules", async () => {

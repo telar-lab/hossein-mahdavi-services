@@ -63,6 +63,7 @@ export default function BlogPage() {
               </article>
             ))}
           </div>
+          <p className="journal-editorial-note">این راهنماها برای آشنایی عمومی تدوین شده‌اند؛ شرایط هر ساختمان و هر دستگاه باید با مشخصات سازنده و بررسی تخصصی همان مورد تطبیق داده شود.</p>
         </section>
       </div>
       <section className="journal-footer-band">
