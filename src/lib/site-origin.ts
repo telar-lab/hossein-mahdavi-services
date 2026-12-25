@@ -6,7 +6,7 @@ export function getPublicSiteOrigin(): URL | null {
     const origin = new URL(configuredOrigin);
     const hostname = origin.hostname.toLowerCase();
     const isIpLiteral =
-      /^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(hostname) ||
+      /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) ||
       (hostname.startsWith("[") && hostname.endsWith("]"));
     const isLocalOrReservedHost =
       hostname === "localhost" ||
