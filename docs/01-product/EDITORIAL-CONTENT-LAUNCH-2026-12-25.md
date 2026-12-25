@@ -119,3 +119,21 @@
 - The eight articles are static/code-managed educational content. Technical references and automated checks were source-reviewed, but the content playbook separately requires a named human technical reviewer and recorded publication approval. No such reviewer/approval record has yet been added to the project. Do not imply CI is editorial approval.
 - No Production deployment exists for this candidate. Main's Production-target build is ERROR; the public Vercel alias still maps to an older feature-branch deployment; project-level Production environment lookup returned no variables. AzarOnline plan/runtime, domain/DNS, staging, backup/restore, rollback and operational handoff remain unverified.
 - PR #79 remains Draft/unmerged. Do not enable public indexing until technical/editorial approval and a valid Production HTTPS origin are recorded.
+
+
+## Domain-scope and technical editorial audit — 2026-12-25
+
+The eight articles were checked against the Dama Gostar client content baseline, not against another project. The business domain is building mechanical services with a focus on heating/cooling systems and air-conditioning. Ventilation/indoor-air quality, filtration, airflow/thermal comfort and building energy-use schedules are relevant adjacent educational topics; they are not proof that Dama Gostar sells specialist testing, filtration, energy-audit or automation services.
+
+Elevators and vertical transportation are explicitly outside this project and belong to the separate Sania Elevator project. Industrial/process HVAC, factories and large-scale industrial contracting are not supported by the Dama Gostar baseline. Plumbing/building installations appear in the original introduction but remain unconfirmed for public service claims.
+
+The first article title was narrowed to «سرویس پیشگیرانه تأسیسات مکانیکی ساختمان؛ هزینه‌ای اضافه یا تصمیمی هوشمندانه؟»; its existing slug remains unchanged.
+
+Review records:
+- Governance: `docs/01-product/DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md`.
+- Article-by-article register: `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`.
+- All eight articles are L2 and **Pending Technical Review**. Articles 03 and 07 require heightened scrutiny of safety wording.
+- No qualified reviewer identity, competence evidence or exact-version owner publication approval is recorded. Do not claim expert review or editorial approval.
+- DOE/EPA/GSA sources support general explanations but are not Iranian legal requirements. Local compliance claims require verified Iranian regulations and applicable editions.
+
+This audit does not authorize new service claims or Production publication. PR #79 remains Draft and the separate release/origin/hosting gates remain in force.
