@@ -147,7 +147,7 @@ test("browser metadata uses the configured HTTPS canonical origin and keeps inde
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical, `Canonical URL on ${route}`).toBeTruthy();
     const parsed = new URL(canonical);
-    expect(parsed.origin).toBe("https://example.invalid");
+    expect(parsed.origin).toBe("https://example.com");
     expect(parsed.pathname).toBe(route);
   }
 

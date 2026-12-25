@@ -4,7 +4,11 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
-import { getPublicSiteOrigin, isPublicIndexingEnabled } from "@/lib/site-origin";
+import {
+  getPublicSiteOrigin,
+  getSocialImageUrl,
+  isPublicIndexingEnabled,
+} from "@/lib/site-origin";
 
 const vazirmatn = localFont({
   src: "../../public/fonts/Vazirmatn-Variable.woff2",
@@ -17,6 +21,7 @@ const vazirmatn = localFont({
 
 const publicSiteOrigin = getPublicSiteOrigin();
 const metadataBase = publicSiteOrigin ?? undefined;
+const socialImageUrl = getSocialImageUrl("/brand/dama-gostar-emblem.jpeg");
 const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
@@ -31,13 +36,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: [{ url: "/brand/dama-gostar-emblem.jpeg", alt: site.name }],
+    images: socialImageUrl ? [{ url: socialImageUrl, alt: site.name }] : undefined,
   },
   twitter: {
     card: "summary_large_image",
     title: site.name + " | خدمات تأسیسات ساختمان",
     description: site.description,
-    images: ["/brand/dama-gostar-emblem.jpeg"],
+    images: socialImageUrl ? [socialImageUrl] : undefined,
   },
   robots: { index: indexingEnabled, follow: indexingEnabled },
 };
