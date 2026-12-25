@@ -4,6 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "06-api"
+ARCHITECTURE = ROOT / "docs" / "04-architecture"
 
 
 class ApiContractConsistencyTests(unittest.TestCase):
@@ -13,11 +14,22 @@ class ApiContractConsistencyTests(unittest.TestCase):
         cls.field_contract = (DOCS / "PHASE-1-API-FIELD-CONTRACT-REGISTER.md").read_text(encoding="utf-8")
         cls.api_contract = (DOCS / "API-CONTRACT.md").read_text(encoding="utf-8")
         cls.openapi = (DOCS / "OPENAPI-CONTRACT-COVERAGE.md").read_text(encoding="utf-8")
+        cls.decision_register = (ARCHITECTURE / "PHASE-1-CONTRACT-DECISION-REGISTER.md").read_text(encoding="utf-8")
+        cls.client_decision_pack = (ARCHITECTURE / "PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md").read_text(encoding="utf-8")
+        cls.conflict_reconciliation = (ARCHITECTURE / "CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md").read_text(encoding="utf-8")
 
     def test_admin_notes_are_resolved_as_out_of_scope_not_an_open_conflict(self):
         self.assertIn("Internal admin notes — resolved for the Phase 1 baseline", self.inventory)
         self.assertNotIn("Internal admin notes — unresolved conflict", self.inventory)
         self.assertNotIn("Decision needed: exclude general notes", self.inventory)
+
+    def test_admin_notes_exclusion_is_not_misrepresented_as_a_pending_phase1_decision(self):
+        self.assertIn("RESOLVED for the Phase 1 baseline", self.decision_register)
+        self.assertIn("General mutable admin notes are excluded from Phase 1", self.openapi)
+        self.assertIn("not a pending Phase 1 decision", self.client_decision_pack)
+        self.assertIn("No Phase 1 admin-notes decision remains open", self.conflict_reconciliation)
+        self.assertNotIn("General admin notes |  | Pending", self.client_decision_pack)
+        self.assertNotIn("admin notes remain disabled pending explicit approval", self.decision_register)
 
     def test_inventory_has_no_orphaned_duplicate_contract_gate(self):
         self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests."), 1)
