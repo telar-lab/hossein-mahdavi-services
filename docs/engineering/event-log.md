@@ -140,15 +140,12 @@ The documentation-only contract stack is now ancestry-aligned from the root thro
 - Contract PR stack remains ancestry-aligned: PR #43 Docs #51802766429 PASS; PR #56 Docs #51803095158 PASS; PR #66 Docs #51803685847 PASS; PR #67 current Docs #51804402617 PASS. All remain Draft/open/unmerged. No Production date is fixed; no merge or deployment occurred.
 
 
-## Remaining owner and repository-governance gates — 2026-12-25
+## Current G4 and repository-governance state — 2026-12-25
 
-### G4 visual direction — owner selection required
-The canonical brand palette is already selected from the supplied logo/banner; it must not be re-opened. The complete visual composition is not selected. The three documented alternatives are:
-- **A — Architectural editorial:** large architectural compositions, asymmetric editorial typography, material/space imagery and restrained technical overlays.
-- **B — Precision systems atlas:** diagrammatic building/system visualization, structured navigation and technical information hierarchy, without fake measurements or industrial scale.
-- **C — Human service journal:** warm residential context, practical service storytelling, close-up equipment details and approachable editorial modules.
+### G4 — customer-reviewed homepage baseline accepted; page handoff and QA in progress
+The owner confirms the current homepage/template has already been presented to and liked by the client. It is the accepted public visual baseline. Preserve its composition; do not recompose it to satisfy exploratory A/B/C concepts. The A/B/C owner-selection gate is superseded and is not an outstanding decision.
 
-PR #48 Art Direction v2 is a proposal/blueprint, not accepted design handoff. No further material UI implementation should proceed until the owner selects one complete direction and the responsive compositions, tokens, component states, RTL/accessibility and rendered QA evidence are accepted. Selection is distinct from palette approval.
+G4 now covers source/render inspection of the accepted homepage, extraction and verification of its actual tokens/components, mapping the existing public wireframes 10.1–10.8 to page-specific templates, consistent use of the shared public shell, RTL/mixed-direction behavior, responsive and interaction states, accessibility and rendered visual QA. The source-derived values and route matrix are in docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md. Material UI work may proceed within this accepted baseline and existing page wireframes; any homepage change must be a bounded correction supported by a concrete defect. G4 is IN PROGRESS, not blocked on choosing a new art direction. Final rendered visual acceptance remains open.
 
 ### Main protection — owner/admin configuration required
 - Repository is Public; default branch is `main`; repository rulesets read returned empty array (`[]`).
