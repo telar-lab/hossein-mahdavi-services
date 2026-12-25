@@ -240,3 +240,12 @@ Changes to shared tokens/components must identify affected pages, update documen
 The Design System is ready for implementation when brand/semantic colors are approved; typography tokens and font weights are specified; spacing, radius, shadows, breakpoints, container/grid behavior are recorded; core components and variants are documented; interaction states are specified; RTL/mixed-direction text is tested; accessibility checks are testable; public/admin distinctions are clear; and component usage/change process is understood.
 
 **Current readiness:** structural rules are established. Existing logo/banner artwork is the approved visual source and must remain unchanged. Exact extracted color values, type scale, container widths, and component measurements are to be finalized in the visual design handoff and verified in browser.
+
+
+## 19. Customer-reviewed homepage baseline and source-derived tokens — 2026-12-25
+
+The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition; the former A/B/C visual-direction selection gate is superseded. Extend the actual visual language to the Phase 1 pages with page-specific information architecture. Do not copy the homepage section structure mechanically, and do not redesign the accepted homepage without a concrete defect.
+
+The current implementation's source-derived primitive values are recorded in `docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`: Vazirmatn variable font; ink `#20252b`; secondary ink `#666f79`; navy `#101923`; navy-soft `#182432`; blue `#1768a8`; blue-hover `#125787`; blue tint `#eaf2f8`; orange `#f39a4a`; surface `#ffffff`; soft surface `#f5f7f9`; border `#d7e0e7`; strong border `#aab9c5`; focus `#b85b16`; 22px card radius; 12px control radius; 1240px container. These are source-derived implementation values and must be verified against rendered output and contrast requirements before being treated as final design QA.
+
+Asset clarification: use the standalone approved emblem as the current shared brand mark. The supplied banner contains a different visible wordmark/descriptor and must not be published unchanged until reconciled; preserve the canonical original and use a separately approved derivative if needed. The public header/footer use live text for «دما گستر». The admin shares appropriate brand primitives but has a separate operational shell and layout.
