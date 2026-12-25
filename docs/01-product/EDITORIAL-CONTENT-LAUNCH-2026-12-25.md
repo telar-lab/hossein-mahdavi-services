@@ -137,3 +137,11 @@ Review records:
 - DOE/EPA/GSA sources support general explanations but are not Iranian legal requirements. Local compliance claims require verified Iranian regulations and applicable editions.
 
 This audit does not authorize new service claims or Production publication. PR #79 remains Draft and the separate release/origin/hosting gates remain in force.
+
+
+## Iranian reference-source traceability update — 2026-12-25
+
+- Article 03 now links the official Office of National Building Regulations page for Mبحث ۱۷, fifth edition (1403), for the gas-system/combustion-safety context: https://inbr.ir/?p=6070.
+- Article 08 now links the fifth-edition Mبحث ۱۹ publication (1404) and the notice permitting concurrent use of editions 1399 and 1404 through 29 Esfand 1405: https://static0.irceo.ir/servev2/OGNkNAT8Ewpf/lgax4Op8x6k5CUTWbZszXbbJmCHlw5ISu1nbqwkXWZy6TtQwfVyWBCMwERybPv4CM9_AR0Jt85wcIyAAhsJNNA%2C%2C/file.pdf ; https://irceo.ir/fa/news/36375/تمدید-اجرای-همزمان-ویرایش-چهارم-و-پنجم-مبحث-نوزدهم.
+- Mبحث ۱۴ third edition (1396) is retained as a research reference only; verify current applicability before any compliance claim.
+- These source additions do not amount to technical review or regulatory interpretation. All eight articles remain L2 / Pending Technical Review.
