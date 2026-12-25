@@ -237,3 +237,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Reconciled §5 query candidates with §8 index register in `ADMIN-QUERY-AND-INDEX-PLAN.md`. Added IDX-26–IDX-32 for category lookup, conditional service/portfolio/article category filters, one portfolio list-order alternative, and conditional unique admin email lookup.
 - Current candidate register count is 32 (IDX-01–IDX-32). These are conditional/provisional; no index should be created without exact query/engine/FK/left-prefix/EXPLAIN evidence. No MySQL or performance validation was performed.
 - PR #54 remains Draft/unmerged; exact-head Documentation Quality CI is pending.
+
+
+## PR #54 FK index coverage map — 2026-12-25
+
+- Added §8.2 in `ADMIN-QUERY-AND-INDEX-PLAN.md`, mapping all 15 defined child-side FK columns plus one unresolved business-settings media relation (16 FK-matrix rows) to candidate index coverage or explicit engine-generated-index verification.
+- The unresolved business-settings media relation is not treated as an implemented FK. No index is invented until the settings schema defines the relation.
+- This remains a proposal. Exact MySQL engine/version, FK auto-index behavior, composite left-prefix coverage and write cost are unverified; no DB, migrations, EXPLAIN/ANALYZE or performance tests were run. Exact-head Docs CI pending.
