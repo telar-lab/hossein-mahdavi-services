@@ -55,8 +55,8 @@ test("public indexing remains disabled outside production or without explicit op
 test("invalid or absent public origins fail closed", () => {
   const invalidOrigins = [
     undefined,
-    "http://example.invalid",
-    "https://user:password@example.invalid",
+    "http://example.com",
+    "https://user:password@example.com",
     "https://example.com/path",
     "https://example.com?query=1",
     "https://example.com#fragment",
@@ -69,6 +69,7 @@ test("invalid or absent public origins fail closed", () => {
     "https://app.internal",
     "https://app.local",
     "https://app.test",
+    "https://example.invalid",
     "https://app.invalid",
     "https://app.example",
     "not-a-url",
@@ -111,7 +112,7 @@ test("social image URLs are absolute only when a verified public origin exists",
     assert.equal(getSocialImageUrl("relative-image.jpeg"), undefined);
   });
 
-  for (const origin of [undefined, "http://example.invalid", "not-a-url"]) {
+  for (const origin of [undefined, "http://example.com", "not-a-url"]) {
     withEnvironment({ NEXT_PUBLIC_SITE_URL: origin }, () => {
       assert.equal(getSocialImageUrl("/brand/dama-gostar-emblem.jpeg"), undefined);
     });
