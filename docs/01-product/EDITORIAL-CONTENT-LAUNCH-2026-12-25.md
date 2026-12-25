@@ -1,0 +1,61 @@
+# راه‌اندازی کتابخانه محتوایی دما گستر — 2026-12-25
+
+**Project:** HM-SERVICE-001 — Dama Gostar  
+**Change:** PR #79 — feature/79-original-blog-library  
+**Status:** Eight owner-requested educational articles implemented in the public frontend candidate; exact-head CI and rendered QA pending.
+
+## تصمیم و محدوده
+
+به درخواست صریح مالک پروژه، صفحه خالی دانش و راهنما با هشت مقاله آموزشی اصیل جایگزین شد. این تصمیم فقط مجوز انتشار محتوای آموزشی عمومی است و به معنی تأیید فهرست نهایی خدمات، معرفی‌نامه شرکت، سوابق اجرایی، محدوده پوشش، نمونه‌کار، گواهی، قیمت یا تعهد تجاری جدید نیست.
+
+مقاله‌ها با نام نویسنده انسانی ساختگی، تجربه میدانی ادعایی یا نمونه‌کار ساختگی منتشر نشده‌اند. تاریخ انتشار ثبت‌شده، تاریخ ورود محتوا به این نسخه است. عنوان نویسنده انسانی نمایش داده نمی‌شود؛ فقط برچسب «راهنمای آموزشی» استفاده شده است.
+
+## فهرست مقاله‌ها
+
+| # | Slug | موضوع |
+|---|---|---|
+| 01 | building-systems-preventive-maintenance | نگهداری پیشگیرانه تأسیسات ساختمان |
+| 02 | air-conditioner-running-not-cooling | سرمایش ضعیف کولر و مسیر بررسی اولیه |
+| 03 | heating-system-cold-season-readiness | آماده‌سازی سیستم گرمایش برای فصل سرد |
+| 04 | ventilation-is-not-the-same-as-cooling | تفاوت تهویه و سرمایش |
+| 05 | choosing-hvac-air-filter-correctly | انتخاب فیلتر هوا و سازگاری با دستگاه |
+| 06 | why-one-room-is-always-warmer | اختلاف دمای اتاق‌ها و توزیع هوا |
+| 07 | hvac-noise-vibration-warning-signs | صدا و لرزش غیرعادی تجهیزات |
+| 08 | building-energy-use-operating-schedule | برنامه بهره‌برداری و مصرف انرژی |
+
+## استاندارد محتوایی
+
+- محتوای فارسی، مستقل و مسئله‌محور؛ هر مقاله زاویه و پرسش متمایز دارد.
+- تفکیک مشاهده اولیه از تشخیص قطعی؛ هیچ علامت منفردی به‌عنوان تشخیص خرابی معرفی نشده است.
+- منع توصیه به بازکردن محفظه برقی، دست‌کاری مدار مبرد، تجهیزات احتراقی یا سامانه‌های ایمنی توسط کاربر عادی.
+- عدم وعده درصد صرفه‌جویی، عمر تضمینی، قیمت، زمان پاسخ‌گویی یا نتیجه قطعی.
+- استفاده از منابع عمومی فنی مانند U.S. Department of Energy، U.S. Environmental Protection Agency و U.S. General Services Administration؛ این منابع جایگزین مقررات محلی، دفترچه سازنده یا ارزیابی متخصص نیستند.
+- تصاویر فوتورئال یا عکس پروژه استفاده نشده است؛ هیچ تصویر عمومی به‌عنوان پروژه یا تجهیز واقعی دما گستر جا زده نمی‌شود. به‌جای آن، تصویرسازی برداری اختصاصی و تزئینی در خود رابط ساخته شده است.
+- هر مقاله دارای عنوان، توضیح متا، زمان مطالعه، تاریخ انتشار، خلاصه کاربردی، ساختار تیترها و منابع است.
+
+## پیاده‌سازی
+
+- منبع داده ایستا و تایپ‌شده: src/lib/articles.ts
+- فهرست عمومی: /blog
+- جزئیات ایستا و محدود به slugهای شناخته‌شده: /blog/[slug]
+- تصویرسازی محلی و بدون وابستگی به سرویس تصویر خارجی: src/components/article-artwork.tsx
+- canonical و robots وابسته به گیت عمومی‌سازی سایت.
+- sitemap فقط در صورت فعال بودن indexing و origin معتبر، مسیر مقاله‌های منتشرشده را اضافه می‌کند.
+- slug ناشناخته همچنان 404 است.
+- هیچ backend، CMS، admin publishing یا database جدیدی ایجاد نشده؛ این مقاله‌ها فعلاً در کد نگهداری می‌شوند و برای مدیریت از پنل به قراردادهای Issue #42 وابسته‌اند.
+
+## منابع مرجع
+
+- U.S. DOE — Operations & Maintenance Best Practices Guide: https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf
+- U.S. DOE — Facility Energy Checklist: https://www.energy.gov/cmei/femp/facility-energy-checklist
+- U.S. DOE — HVAC Retrofit: https://www.energy.gov/cmei/buildings/hvac-retrofit
+- U.S. DOE — Screening a Building for Re-tuning Potential: https://www.energy.gov/cmei/femp/screening-building-re-tuning-potential-0
+- U.S. EPA — Improving Indoor Air Quality: https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality
+- U.S. GSA — HVAC / Filters: https://www.gsa.gov/governmentwide-initiatives/federal-highperformance-buildings/highperformance-building-clearinghouse/energy/hvac
+
+## پذیرش و انتشار
+
+- انتشار در candidate branch/PR به معنی Production deployment نیست.
+- indexing فقط وقتی فعال می‌شود که گیت محیط Production (PUBLIC_INDEXING_ENABLED و origin معتبر) فعال باشد.
+- PR #79 باید روی exact head از Web, Browser و Documentation Quality عبور کند.
+- تا پایان QA، PR در حالت Draft باقی می‌ماند؛ merge و Production deployment انجام نمی‌شود.

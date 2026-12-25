@@ -72,3 +72,13 @@
 - No screenshots were captured; this is not visual acceptance. Responsive visual review, screen-reader/keyboard, 200% zoom/reflow, rendered contrast and cross-browser checks remain NOT VERIFIED.
 - Exact-head Actions: Browser #298, Web #384 and Docs #450 failed before executable steps (`steps=null`, `logs_url=null`). No test/build/validator/Playwright/axe PASS is established.
 - No UI source was changed because G4 remains BLOCKED. PR #48 stays Draft/open/unmerged; contract freeze remains blocked by PR #43 and host/client decisions. No backend, migrations, auth, persistence, private upload, Vercel configuration, DNS/domain or Production operation.
+
+
+## Current content increment — 2026-12-25
+
+- PR #79 / branch feature/79-original-blog-library is stacked on PR #78 and introduces eight owner-requested Persian educational articles.
+- Public routes: /blog lists eight articles; /blog/[slug] statically serves only the eight registered slugs. Unknown slugs remain 404.
+- Article content is typed static data, with source references, metadata, reading-time labels, practical takeaways and original local vector artwork. No fabricated author identity, portfolio case, credential, service promise or business claim is introduced.
+- Indexing remains controlled by PUBLIC_INDEXING_ENABLED and the validated canonical origin; sitemap article entries are conditional on that gate.
+- Content is currently code-managed. CMS/admin publication, database persistence and media management are not implemented; Issue #42 remains the gate for those capabilities.
+- Exact-head Web, Browser and Documentation Quality results for PR #79 must be checked before the increment is considered validated. PR remains Draft; no merge or Production deployment.

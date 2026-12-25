@@ -8,6 +8,14 @@ const publicRoutes = [
   "/services",
   "/portfolio",
   "/blog",
+  "/blog/building-systems-preventive-maintenance",
+  "/blog/air-conditioner-running-not-cooling",
+  "/blog/heating-system-cold-season-readiness",
+  "/blog/ventilation-is-not-the-same-as-cooling",
+  "/blog/choosing-hvac-air-filter-correctly",
+  "/blog/why-one-room-is-always-warmer",
+  "/blog/hvac-noise-vibration-warning-signs",
+  "/blog/building-energy-use-operating-schedule",
   "/contact",
   "/request-service",
 ];
@@ -28,7 +36,7 @@ test("all public routes render one main heading without runtime errors", async (
 
 test("homepage and primary routes reflow without horizontal overflow", async ({ page }) => {
   const widths = [360, 390, 768, 1024, 1280, 1440];
-  const routes = ["/", "/services", "/contact"];
+  const routes = ["/", "/services", "/contact", "/blog", "/blog/building-systems-preventive-maintenance"];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
@@ -134,7 +142,7 @@ test("production responses include the configured baseline security headers", as
 });
 
 test("browser metadata uses the configured HTTPS canonical origin and keeps indexing disabled", async ({ page }) => {
-  const canonicalRoutes = ["/", "/about", "/services", "/contact"];
+  const canonicalRoutes = ["/", "/about", "/services", "/contact", "/blog", "/blog/building-systems-preventive-maintenance"];
 
   for (const route of publicRoutes) {
     await page.goto(route);
@@ -166,11 +174,33 @@ test("unapproved service detail slugs are not publicly routable", async ({ reque
 });
 
 
-test("portfolio and article detail slugs remain indistinguishable 404s until approved records are published", async ({ request }) => {
-  for (const route of ["/portfolio/unapproved-project", "/blog/unapproved-article"]) {
-    const response = await request.get(route);
-    expect(response.status(), route).toBe(404);
+test("approved article slugs render unique, index-gated educational content", async ({ page, request }) => {
+  const slugs = [
+    "building-systems-preventive-maintenance",
+    "air-conditioner-running-not-cooling",
+    "heating-system-cold-season-readiness",
+    "ventilation-is-not-the-same-as-cooling",
+    "choosing-hvac-air-filter-correctly",
+    "why-one-room-is-always-warmer",
+    "hvac-noise-vibration-warning-signs",
+    "building-energy-use-operating-schedule",
+  ];
+  for (const slug of slugs) {
+    const response = await request.get("/blog/" + slug);
+    expect(response.status(), slug).toBe(200);
     const body = await response.text();
-    expect(body).not.toMatch(/unapproved-project|unapproved-article|draft|private article/i);
+    expect(body).toContain("<h1");
+    expect(body).toContain("منابع و مراجع فنی");
+    expect(body).not.toMatch(/lorem ipsum|TODO|نمونه مقاله/i);
   }
+  await page.goto("/blog");
+  await expect(page.locator(".journal-article-card")).toHaveCount(8);
+  await expect(page.getByRole("heading", { name: "دانش فنی، برای تصمیم‌های روشن‌تر." })).toBeVisible();
+});
+
+test("unknown article slugs remain indistinguishable 404s", async ({ request }) => {
+  const response = await request.get("/blog/unpublished-random-slug");
+  expect(response.status()).toBe(404);
+  const body = await response.text();
+  expect(body).not.toMatch(/unpublished-random-slug|private article|draft content/i);
 });

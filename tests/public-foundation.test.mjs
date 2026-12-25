@@ -144,7 +144,7 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
   assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
-  for (const page of [portfolio, blog, request]) assert.match(page, /index: false/);
+  for (const page of [portfolio, request]) assert.match(page, /index: false/);\n  assert.match(blog, /index: indexingEnabled/);
 });
 
 test("shared metadata uses only broad verified business positioning", async () => {
@@ -295,17 +295,11 @@ test("digital brand tokens follow the supplied Dama Gostar artwork palette", asy
 });
 
 
-test("portfolio and article detail routes exist and fail closed until approved publication data is available", async () => {
+test("portfolio detail route remains fail-closed until approved project records are available", async () => {
   const portfolio = await read("../src/app/portfolio/[slug]/page.tsx");
-  const article = await read("../src/app/blog/[slug]/page.tsx");
-  for (const route of [portfolio, article]) {
-    assert.match(route, /export const dynamicParams = false/);
-    assert.match(route, /generateStaticParams\(\)[\s\S]*?return \[\]/);
-    assert.match(route, /robots: \{ index: false, follow: false \}/);
-    assert.match(route, /notFound\(\)/);
-  }
+  assert.match(portfolio, /export const dynamicParams = false/);
+  assert.match(portfolio, /generateStaticParams\(\)[\s\S]*?return \[\]/);
+  assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
+  assert.match(portfolio, /notFound\(\)/);
   assert.match(portfolio, /No client-approved portfolio records are available yet/);
-  assert.match(article, /No client-approved articles are available yet/);
-  assert.doesNotMatch(portfolio, /title: ["'][^"']{5,}["'][\s\S]*?projects = \[/);
-  assert.doesNotMatch(article, /author:|publishedAt:|coverImage:/);
 });

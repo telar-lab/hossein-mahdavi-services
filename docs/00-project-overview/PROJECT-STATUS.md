@@ -470,3 +470,13 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Exact-head Actions on `0dca3a9...`: Browser #298, Web #384 and Docs #450 failed before executable steps; jobs returned `steps=null` and `logs_url=null`. No test/build/validator/Playwright/axe execution is evidenced. Vercel success is not a GitHub Actions PASS.
 - Full screenshot-based visual review, responsive viewport acceptance, keyboard/screen-reader/200% zoom and rendered contrast verification remain NOT VERIFIED. Full evidence and limits: `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`.
 - PR #48 remains Draft/open/unmerged; G4 BLOCKED; PR #43 contract freeze BLOCKED. No application, backend, infrastructure or Production changes.
+
+ 
+## Editorial content launch — 2026-12-25
+
+- Owner-requested editorial launch added eight original Persian educational articles across preventive maintenance, weak cooling, heating-season readiness, ventilation, filtration, uneven room temperatures, equipment noise/vibration, and building energy-use schedules.
+- Articles are static, typed content in src/lib/articles.ts; /blog now renders a curated editorial library and /blog/[slug] statically generates only the eight known slugs.
+- Each article includes a distinct lead, practical takeaways, structured sections, reading-time estimate, publication date, and public technical references. No fabricated human author, client testimonial, case study, qualification, price, service coverage or performance promise is used.
+- Bespoke local vector artwork is used instead of stock photography or invented project imagery.
+- Article canonical/robots metadata follows the existing production indexing gate. Sitemap adds article URLs only when public indexing is enabled and a valid canonical origin exists.
+- Article content remains code-managed; admin/CMS publication and database integration remain blocked by Issue #42. PR #79 is a Draft candidate; exact-head CI and browser review pending. No merge or Production deployment.
