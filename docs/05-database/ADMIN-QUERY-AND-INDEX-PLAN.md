@@ -223,8 +223,15 @@ Requirements:
 | IDX-23 | services | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
 | IDX-24 | portfolio_projects | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
 | IDX-25 | articles | `(featured_media_id)` | Reverse reference check / FK support for featured media | Candidate if the nullable media FK is implemented; verify existing FK index coverage before adding |
+| IDX-26 | service_categories | `(is_active, display_order, id)` | Active category lookup ordering | Candidate; verify actual selector query |
+| IDX-27 | services | `(category_id)` | Admin service category filter / FK support | Conditional; only if filter is used and no equivalent FK index exists |
+| IDX-28 | portfolio_projects | `(service_id)` | Optional portfolio service filter / FK support | Conditional; only if filter is used and no equivalent FK index exists |
+| IDX-29 | portfolio_projects | `(status, published_at, id)` OR `(status, display_order, id)` | Public portfolio list ordering | Choose one only after UX ordering is frozen; candidate |
+| IDX-30 | articles | `(category_id, status, published_at, id)` | Optional category-filtered published article list | Conditional; validate category-filter use/selectivity and avoid duplicating IDX-17 unnecessarily |
+| IDX-31 | article_categories | `(is_active, display_order, id)` | Active article-category lookup ordering | Candidate; verify actual selector query |
+| IDX-32 | users | UNIQUE `(email)` | Administrator login lookup | Conditional; only if email is the approved unique login identifier |
 
-This is a candidate register, not a command to create all 25 listed index candidates. The count is a documentation inventory only; it does not imply that every candidate should become a physical index. Redundant/unused candidates must be removed after query-plan review.
+This is a candidate register, not a command to create all 32 listed index candidates. The count is a documentation inventory only; it does not imply that every candidate should become a physical index. Conditional candidates may be omitted when the query is not part of the frozen contract or an equivalent FK/left-prefix index already exists. Redundant/unused candidates must be removed after query-plan review.
 
 
 
