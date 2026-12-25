@@ -15,12 +15,12 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 
 - API base path: `/api/v1`; HTTPS outside local development.
 - JSON for resource operations; multipart/form-data is the current preferred initial upload proposal, subject to host/request-size evidence.
-- Success envelope: `success: true`, optional `message`, `data`, optional `meta`.
+- Body-bearing 200/201 success envelope: `success: true`, optional `message`, required typed `data`, optional `meta`; paginated responses use `meta.pagination`.
 - Error envelope: `success: false`, safe `message`, optional field-level `errors`, stable machine-readable `code`.
 - Admin operations require server-side authorization; frontend route guards are not security controls.
 - Public content endpoints expose active and published records only. Draft/inactive records are not publicly addressable.
 - Private request data and customer attachments must never be exposed through shared/public caching or unauthenticated media URLs.
-- Phase 1 page/per_page pagination uses engineering defaults: default 10, maximum 100, minimum 1; deterministic ordering includes a unique tie-breaker.
+- Phase 1 pagination uses `page=1` and `per_page=10` by default, with `per_page` bounded from 1 to 100; paginated responses use `meta.pagination.{page,per_page,total,last_page}` and deterministic ordering includes a unique tie-breaker.
 - Sort and filter fields must be allowlisted; untrusted query values must not be interpolated into SQL.
 - Public request creation requires an `Idempotency-Key` UUID per logical submission; same key/same payload replays the original response; same key/different payload returns `409 IDEMPOTENCY_CONFLICT`; only a hash is stored with the request.
 - API schemas, implementation and contract tests must share the same source of truth.
@@ -97,7 +97,7 @@ The API contract uses 200/201 for body-bearing success, 204 for explicitly bodyl
 
 Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid values for recognized parameters use `VALIDATION_ERROR` (422). Malformed JSON uses `MALFORMED_REQUEST` (400). Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs.
 
-Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs.
+
 
 ## 6. Decisions that block final schemas
 
