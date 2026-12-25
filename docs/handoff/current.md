@@ -76,3 +76,12 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - No runner host, registration, permissions, secrets, branch protection, DNS, deployment or Production changes were performed.
 
 **Next action:** inspect PR #71's exact-head Documentation Quality run and diff; then continue the project design/API/DB readiness work in dependency order. Do not treat this CI policy change as evidence that application code or backend is implemented.
+
+
+## Application branch quality snapshot — 2026-12-25
+
+- PR #63 current head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c` includes the PR #70 content-integrity/accessibility corrections and all three CI workflows on GitHub-hosted Ubuntu 24.04. Exact-head checks: Web #51703951741 SUCCESS (39/39 source tests, npm audit 0 vulnerabilities, ESLint, TypeScript, Next.js build); Browser #51703951857 SUCCESS (20 passed, 4 intentional skips, Chromium axe WCAG 2.2 AA checks, artifact #17816506143); Docs #51703951715 SUCCESS (documentation validator and hosted-only runner policy regression tests).
+- This is feature-branch evidence, not merged application source. PR #63 remains Draft and stacked on PR #48. G4 visual direction, manual screen-reader/zoom/visual review and owner sign-off remain open.
+- PR #71 changes main's Documentation Quality runner to GitHub-hosted Ubuntu 24.04. Exact-head run #51703782658 passed on `cc08ade59fedcb580dabc76f217b11dcd0000262` (6 Python tests and docs validation). PR #71 remains Draft/unmerged because main integration may trigger the connected Vercel Production-target build.
+- PR #69 was closed without merge as superseded. Main still has the old self-hosted workflow until PR #71 is integrated; no untrusted fork PRs should be run against current main.
+- No Mac/MSI/UTM/WSL runner work, host/permission/secret change, Vercel setting, DNS, Production, billing or branch-protection change was made.
