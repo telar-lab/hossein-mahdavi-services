@@ -68,3 +68,10 @@ The agreed Phase 1 development amount is 30,000,000 toman. Domain, hosting/serve
 - Do not use or depend on local workstation execution, Mac/MSI/UTM/WSL, self-hosted runners, or deferred local-machine steps for this project.
 - If a required check is not yet available on GitHub-hosted infrastructure, add or repair the workflow and keep the gate open; do not silently substitute a local run.
 - This project-specific execution rule does not authorize Production/Staging deployment, repository-setting changes, secrets/access changes or other protected operations without their separate approvals.
+
+
+## 9. Quality-first schedule policy — 2026-12-25
+- The original 18–28 working-day delivery window is an estimate from the initial commercial baseline, dependent on client inputs and approvals; it is not evidence that all scope is implemented or a forced Production date.
+- The owner explicitly withdrew the one-week target on 2026-12-25. Active execution follows the quality-first, evidence-gated milestones in Issue #76; no fixed Production date is set until scope, G4 design, client decisions, implementation, testing, security, operations and acceptance gates are complete.
+- Do not compress or skip design acceptance, contract decisions, accessibility, security, regression tests, backup/restore, rollback, client acceptance or explicit release authorization to meet an arbitrary date.
+- This project planning clarification does not amend the signed client agreement, fee, warranty or any binding commercial term. Any change to a contractual delivery commitment requires a separate written agreement/change record.
