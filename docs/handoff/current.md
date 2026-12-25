@@ -169,9 +169,43 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Any subsequent documentation commit changes the exact head and requires a fresh evidence check; the current branch remains Draft/open/unmerged.
 
 
-## 16. Contract inventory reconciliation — 2026-12-25
+## 16. Media and redirect operation coverage — 2026-12-14
 
-- During the Issue #65 cross-document review, the API operation inventory's §4.1 was found to retain stale wording that described general admin notes as an unresolved conflict, even though the current Database Design, API Contract and field-level register already exclude general mutable admin notes from Phase 1.
-- Updated §4.1 on PR #53's branch to mark the baseline decision resolved: only the optional append-only, event-scoped status-history note remains; the legacy wireframe notes section is stale and must not drive implementation.
-- Change commit: `7d6cd4f145639010808641a8744bb7c1c91c5521`. PR #53 remains Draft/open/unmerged and stacked on PR #43.
-- This is documentation reconciliation only. No API/OpenAPI, application code, database migration, test implementation, client approval, or deployment is claimed. Exact-head Documentation Quality run for this new SHA is pending/being checked; Issue #42 remains open.
+- Issue #55 / PR #56 adds `docs/06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`, stacked on PR #53 field-level contract head `fe249676019f1c79c6d95813b26cb8bff5c15e00`.
+- Found a contract gap: media references for service/article/portfolio/settings content did not have a complete shared upload/create operation in the API inventory.
+- Candidate `adminMediaUpload` uses admin session + CSRF for shared content media only; upload remains private until attached to a compatible resource. The current DB model has no persisted purpose/staging-state field; staged is derived from a private media row with no content relation. Public delivery is publication/relation-aware. Request attachments remain a separate private class and must not use this endpoint.
+- Published slug changes create redirects atomically with the resource update; public resolution remains a Next.js server-layer concern. Detach never means physical file deletion.
+- Added candidate contract-test scenarios MED-014–024 and RED-005–008; these are not executable tests.
+- No endpoints, migrations, tests, OpenAPI, host/storage configuration or deployment were created. Owner upload/retention decisions and host limits remain unresolved. Issue #42 remains open.
+
+
+## 18. Media contract consistency correction — 2026-12-24
+
+- Reconciled `PHASE-1-CONTRACT-TEST-MATRIX.md` against `DATABASE-DESIGN.md`, `FOREIGN-KEY-AND-DELETE-MATRIX.md` and the media/redirect coverage proposal.
+- Corrected MED-015 to test unsupported MIME/signature, and MED-016 to test request-attachment cross-class rejection. The current schema has no persisted purpose/staging-state column.
+- Clarified the relation-derived lifecycle: admin content upload may create a private unreferenced media row (staged); request intake must persist request + `service_request_attachments` atomically, with compensating storage cleanup if persistence fails.
+- No schema, endpoint, migration or executable test was changed/created. PR #56 remains Draft/open/unmerged; exact-head validation is not verified.
+
+
+## PR #56 exact-head Documentation Quality evidence — 2026-12-25
+
+- PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8` was revalidated after its first Documentation Quality attempt failed before executable steps were exposed.
+- Targeted rerun: run #51615449462, attempt 2; job #160075008832 — SUCCESS on GitHub-hosted `ubuntu-24.04`. Checkout, Python setup, validator unit tests and repository documentation validation all passed.
+- This is documentation integrity only, not OpenAPI validation, executable API tests, backend/database/storage/upload security, host verification or deployment. PR #56 remains Draft/open/unmerged; parent Issue #42 remains open.
+
+## Quality-first delivery and exact-head reconciliation — 2026-12-25
+
+Owner decision: the one-week delivery target is withdrawn. Active project delivery now follows the quality-first, evidence-gated milestones in [Issue #76](https://github.com/telar-lab/hossein-mahdavi-services/issues/76); historical [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75) is closed as superseded. There is no fixed Production date.
+
+PR #56 remains a documentation/contract proposal only. Issue #42 is still open and blocks backend, API, database migrations, authentication, request persistence and private-upload implementation until the applicable contracts and owner/host decisions are accepted.
+
+Exact-head reconciliation: commit `4af910700d36022a72233d43097fbc07b8cd658d` changes only `docs/00-project-overview/DOCUMENT-TRANSFER-REGISTER.md`; the Event Log, Current Handoff and Project Status on this branch did not contain that commit's validation addendum. The earlier Documentation Quality PASS #51615449462 attempt 2 / job #160075008832 applies to SHA `575b35cc98611b13f4a1f209fe731178b5458bd8` only. No workflow run was returned for `4af910700d36022a72233d43097fbc07b8cd658d`; it remains NOT VERIFIED.
+
+After this reconciliation, the branch requires fresh exact-head Documentation Quality validation. A passing documentation workflow will not validate OpenAPI, executable API tests, backend, database, storage, upload security, host capabilities or deployment.
+
+All project records must remain consistent with the fixed Modular Monolith architecture and Phase 1 exclusions. GitHub-hosted Actions on `ubuntu-24.04` only; no local/self-hosted runner. No fabricated business facts, merge, deployment, DNS, hosting purchase, secrets/access/billing/visibility change or destructive migration without the applicable approval.
+
+
+## PR #53 contract reconciliation incorporated — 2026-12-25
+
+Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.

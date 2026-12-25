@@ -303,3 +303,17 @@ It does not implement or pre-create speculative CRM, customer accounts, technici
 - OpenAPI validation executed: No.
 - Exact-head CI PASS: No.
 - Backend, migrations, auth, request persistence, private uploads, deployment: Not authorized by this artifact.
+
+
+## 15. Media and redirect operation coverage supplement — 2026-12-14
+
+Issue #55 / PR #56 adds a candidate shared content-media upload operation because `featured_media_id` and settings media references otherwise have no complete acquisition path in the operation inventory.
+
+- Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for shared content media only; returns opaque media id and safe metadata only.
+- Content media remains private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state. The current DB model has no persisted purpose/staging-state column; staged means private with no content-media relation.
+- Request attachments remain separate: public request intake may accept direct multipart only after owner approval and verified host limits; it must not reuse the admin content-media endpoint.
+- Public delivery must be relation/publication-aware; no draft, staged or private request file is exposed. Private request reads require per-request authorization and private/no-store caching.
+- Redirect records are created atomically as a side effect of a published resource slug change; public resolution remains a Next.js server-layer concern unless a later architecture decision requires otherwise.
+- Candidate test additions MED-014–024 and RED-005–008 are in the contract test matrix. They are test-design identifiers, not executable tests.
+
+No media purpose, MIME allowlist, file limit, retention period, cleanup schedule, public URL strategy, or hosting capability is approved by this supplement. The detailed operation/lifecycle proposal is in `PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`.
