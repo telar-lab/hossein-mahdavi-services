@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   getCanonicalUrl,
   getPublicSiteOrigin,
+  getSocialImageUrl,
   isPublicIndexingEnabled,
 } from "../src/lib/site-origin.ts";
 
@@ -85,4 +86,23 @@ test("canonical URLs are absolute, origin-bound, and reject protocol-relative pa
     assert.equal(getCanonicalUrl("//attacker.invalid/path"), undefined);
     assert.equal(getCanonicalUrl("contact"), undefined);
   });
+});
+
+test("social image URLs are absolute only when a verified public origin exists", () => {
+  withEnvironment({
+    NEXT_PUBLIC_SITE_URL: "https://example.invalid",
+  }, () => {
+    assert.equal(
+      getSocialImageUrl("/brand/dama-gostar-emblem.jpeg"),
+      "https://example.invalid/brand/dama-gostar-emblem.jpeg",
+    );
+    assert.equal(getSocialImageUrl("//attacker.invalid/image.jpeg"), undefined);
+    assert.equal(getSocialImageUrl("relative-image.jpeg"), undefined);
+  });
+
+  for (const origin of [undefined, "http://example.invalid", "not-a-url"]) {
+    withEnvironment({ NEXT_PUBLIC_SITE_URL: origin }, () => {
+      assert.equal(getSocialImageUrl("/brand/dama-gostar-emblem.jpeg"), undefined);
+    });
+  }
 });
