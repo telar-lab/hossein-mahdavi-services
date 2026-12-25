@@ -110,3 +110,10 @@ PR #54's `ADMIN-QUERY-AND-INDEX-PLAN.md` now correctly states that the candidate
 - PR #54 branch's copy of the Admin API Operation Inventory now aligns with Database Design and API Contract: general mutable admin notes are excluded from Phase 1; only an optional append-only status-history event note remains. The legacy Requests wireframe wording is stale.
 - Query/index plan contains 25 candidate index rows and seven request-query patterns. These remain proposals only; no MySQL EXPLAIN/ANALYZE, migration, database provisioning or performance validation is claimed.
 - Prior Docs run #51625688527 failed before steps/logs were available; exact-head validation was NOT VERIFIED. New head CI pending.
+
+
+## PR #54 index candidate register completeness — 2026-12-25
+
+- Updated `ADMIN-QUERY-AND-INDEX-PLAN.md` so every query-specific candidate in §5 is represented in the §8 candidate register. Added IDX-26–IDX-32; total candidate rows are now 32.
+- Conditional entries remain proposals only. The portfolio list-order index must choose one ordering strategy after UX confirmation; category/filter/email indexes are conditional on the final query and existing FK/unique index coverage.
+- No migrations, MySQL provisioning, EXPLAIN/ANALYZE or performance tests are claimed. Exact-head Docs CI pending.
