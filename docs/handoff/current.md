@@ -148,3 +148,30 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps each Phase 1 bounded area to later capabilities already named in Database Design and sets concrete safeguards. Important distinctions: request/customer/work order/appointment/invoice remain separate concepts; media file and attachment relation have separate lifecycles; request history is not a generic event bus; public settings/content remain separate from operational truth.
 - This is a design review baseline. Actual source conformance audit remains outstanding; no future feature, schema or application code was implemented.
 - Next: use both future-phase readiness documents as mandatory review criteria during Phase 1 contract closure and later implementation PRs.
+
+
+## 15. API field-level contract workstream — 2026-12-14
+
+- **Issue #53 / PR #53** — https://github.com/telar-lab/hossein-mahdavi-services/pull/53 — Draft/open/unmerged; branch `docs/53-phase1-api-field-contract-register`, based on PR #43 contract branch at `acf63ae91afed299b08b7caea6aed92278a2b8c9`.
+- Added `docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md` to reconcile public/admin field allowlists and resource lifecycle semantics before machine-readable OpenAPI 3.1.
+- The register explicitly resolves the legacy `admin_notes` reference in favor of event-scoped status-history notes only, and the article category model as one optional category under the current DB design.
+- Existing ART-001–008, SET-001–005, RED-001–004 and other test IDs were checked against the current contract matrix; this is test-design traceability, not execution.
+- Remaining Issue #42 gates are unchanged: owner/client status transition and preferred-time decisions; upload approval and host limits; retention/deletion/anonymization; tracking-reference disclosure; verified host/domain/Sanctum topology; rate-limit/recovery details; executable OpenAPI and contract/security validation.
+- No backend, migrations, auth, persistence, private uploads, client communication, hosting/DNS, merge or Production action was performed or authorized.
+- PR #53 exact-head CI/review must be checked before any completion claim. The field register is not frozen OpenAPI and does not close Issue #42.
+
+ 
+### PR #53 exact-head validation checkpoint — 2026-12-14
+
+- Checked head: `0e90fc998fd292e328fd86423c3177aea97398db`; Documentation quality run #49349762549; job #151867468375.
+- Run concluded failure, but the job exposed `steps=null`, the steps endpoint returned no steps, and log download returned BlobNotFound/404.
+- Therefore the documentation validator's execution is **NOT VERIFIED**. This is not a content failure and not a PASS. Do not retry blindly or weaken workflow checks.
+- Any subsequent documentation commit changes the exact head and requires a fresh evidence check; the current branch remains Draft/open/unmerged.
+
+
+## 16. Contract inventory reconciliation — 2026-12-25
+
+- During the Issue #65 cross-document review, the API operation inventory's §4.1 was found to retain stale wording that described general admin notes as an unresolved conflict, even though the current Database Design, API Contract and field-level register already exclude general mutable admin notes from Phase 1.
+- Updated §4.1 on PR #53's branch to mark the baseline decision resolved: only the optional append-only, event-scoped status-history note remains; the legacy wireframe notes section is stale and must not drive implementation.
+- Change commit: `7d6cd4f145639010808641a8744bb7c1c91c5521`. PR #53 remains Draft/open/unmerged and stacked on PR #43.
+- This is documentation reconciliation only. No API/OpenAPI, application code, database migration, test implementation, client approval, or deployment is claimed. Exact-head Documentation Quality run for this new SHA is pending/being checked; Issue #42 remains open.

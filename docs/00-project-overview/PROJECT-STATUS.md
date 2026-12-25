@@ -202,3 +202,25 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
 - Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
 - This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.
+
+
+## API field-level contract update — 2026-12-14 (unmerged PR #53)
+
+- Issue #53 / PR #53 adds a field-level API contract register at `docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md`, stacked on PR #43's contract reconciliation branch.
+- The register separates public DTOs, authenticated admin DTOs, write payloads and private media references for every Phase 1 resource.
+- It resolves two source inconsistencies against the current DB/API baseline: general `admin_notes` remain excluded (only event-scoped history note is retained), and articles have one optional category, not multi-category, until an approved schema change.
+- Contract test IDs are linked as acceptance-design evidence only. No automated tests or OpenAPI validation were created/executed by this work.
+- Issue #42 remains OPEN and contract freeze remains BLOCKED. Backend, migrations, authentication, request persistence and private upload implementation remain gated.
+- PR #53 is Draft/open/unmerged; do not treat its branch-only documentation as merged canonical main.
+
+ 
+### PR #53 exact-head validation checkpoint — 2026-12-14
+
+Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality run #49349762549. Job #151867468375 failed before exposing executable steps; steps endpoint was empty and log download returned BlobNotFound/404. Exact-head validation is NOT VERIFIED, not PASS and not an evidenced content defect. No workflow weakening or blind retry.
+
+
+## Contract inventory consistency correction — 2026-12-25 (PR #53 branch)
+
+- Issue #65 cross-document review found stale unresolved-conflict wording in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` §4.1.
+- PR #53 branch commit `7d6cd4f145639010808641a8744bb7c1c91c5521` now aligns that inventory with Database Design, API Contract and the field-level register: general mutable `admin_notes` are excluded from Phase 1; only an optional append-only status-history event note is in scope. The older Requests wireframe note section is a stale reference until formally revised.
+- This is a documentation-only correction on an unmerged branch. It does not imply client approval to add notes, OpenAPI freeze, implementation, or closure of Issue #42. Exact-head CI is pending verification.

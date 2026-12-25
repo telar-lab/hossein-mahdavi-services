@@ -86,3 +86,24 @@ The branch-level PRD conformance audit and contract reconciliation supersede old
 PR #43 branch docs/42-phase1-contract-decision-register reconciles four product semantics against the PRD: six canonical request states, mandatory service selection, public /blog + admin /admin/blog + API /api/v1/articles, and optional preferred-contact time (not channel). Remaining decisions and host/validation blockers are listed in docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md and docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md. The latter is unsent and is not approval evidence.
 
 Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is intended direction only. Contract freeze is BLOCKED; exact-head Docs validation NOT VERIFIED; no backend/migration/auth/persistence/private-upload implementation, merge or Production action is authorized. This addendum is the current transfer note; historical entries above remain preserved as dated history.
+
+
+## API field-level contract handoff — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md` in Issue #53 / Draft PR #53.
+- It is a reconciliation draft for public/admin DTOs, write payloads, privacy classification, lifecycle semantics and contract-test traceability; it is not OpenAPI and not implementation authorization.
+- It records the current DB baseline of one optional article category and excludes general admin notes pending formal approved scope/data-model change.
+- Remaining owner/client, host, privacy and security decisions stay open under Issue #42. No tests, OpenAPI validation, backend, migration, merge or deployment are claimed.
+- PR #53 is stacked on PR #43's contract branch and remains unmerged; preserve branch provenance.
+
+ 
+### PR #53 validation transfer note — 2026-12-14
+
+At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #49349762549 failed before executable steps/logs were available (job #151867468375; steps=null; BlobNotFound/404). Treat validation as NOT VERIFIED. No validator PASS, content failure, tests, OpenAPI validation, or implementation is claimed.
+
+
+## Contract inventory consistency correction — 2026-12-25
+
+- PR #53 branch updates `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` §4.1 to remove stale “unresolved conflict” language for general admin notes.
+- Current Phase 1 baseline is consistent across Database Design, API Contract and field-level register: no general mutable `admin_notes`; only an optional append-only note attached to a specific status-history event. Legacy Requests wireframe wording is not implementation authority.
+- Evidence: PR #53 branch commit `7d6cd4f145639010808641a8744bb7c1c91c5521`. Draft/open/unmerged; no OpenAPI, implementation, owner/client approval or deployment implied. Exact-head CI pending verification.

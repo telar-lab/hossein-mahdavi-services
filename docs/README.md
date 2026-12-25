@@ -53,3 +53,6 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 - [Architecture Evolution and Future-Phase Readiness](04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md) — mandatory design constraints for Phase 1 and later approved phases; evolutionary architecture, no speculative implementation.
 
 - [Phase 1 Future Capability Compatibility Matrix](04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md) — maps Phase 1 bounded areas to already-documented future capability pressures and required extension safeguards; review baseline only.
+
+
+- [Phase 1 API Field-Level Contract Register](06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md) — Draft field allowlists and privacy boundaries for Phase 1 API resources; reconciliation input for OpenAPI 3.1, not a frozen contract or implementation authorization.
