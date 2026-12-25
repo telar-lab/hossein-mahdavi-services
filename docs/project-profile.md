@@ -118,3 +118,12 @@ Adoption owner: Company Engineering System Owner, with project-specific authorit
 Last assessed: 2026-12-12.
 Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
+
+
+## Mandatory future-phase readiness principle — 2026-12-14
+
+- Added `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md` (commit `bc9d955105d245f88ef69938469ac504d57e024a`).
+- This makes explicit that Phase 1 must be useful independently while preserving a safe additive evolution path for later approved phases already documented in project roadmap/reports. Avoid future core rewrites, destructive data migrations, duplicated business rules and unstable interfaces.
+- It does **not** authorize speculative modules/tables/screens, microservices, queues, integrations or future workflows. It requires modular-monolith boundaries, stable/versioned contracts, data/history preservation, migration compatibility, centralized authorization, provider adapters when needed, and an evolution checklist for every material Phase 1 design.
+- Database Design principles now explicitly require future-phase-safe schema evolution (commit `f8781fa0be98032e1fead8346fd52b29e33906b0`).
+- This is a design standard, not evidence that the current application already conforms. Backend implementation remains blocked by contract, hosting, security/privacy, G4 and CI evidence gates.

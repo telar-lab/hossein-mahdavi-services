@@ -7,6 +7,8 @@
 
 Use a relational schema, normalized entities, foreign keys, explicit indexes, timestamps, publication states, audit history, safe deletion rules, and private/public media separation. Avoid speculative generic tables for future modules. Use migrations and keep development/staging/production data isolated.
 
+**Future-phase readiness is mandatory:** Phase 1 schema decisions must preserve additive paths for the later capabilities documented in the roadmap without implementing those capabilities prematurely. Preserve stable identifiers, historical relationships and lifecycle boundaries; avoid destructive cascades and database designs that bind unrelated domains together. Future entities must be introduced only after their owner, lifecycle, relationships, privacy/retention, invariants, query patterns and migration plan are documented. Review every schema change against `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md`.
+
 Preferred DB direction is MySQL 8-compatible, subject to target-host verification.
 
 ## 2. Core entities
@@ -23,15 +25,15 @@ id, category_id nullable, title, slug, summary, description, featured_media_id n
 Status and activation are independent. Only active + published records are public and selectable in the request form.
 
 ### service_requests
-id, tracking_code, full_name, normalized_phone, service_id nullable, city, area, address nullable, description nullable, preferred_contact_at or preferred_contact_period nullable, status, admin_notes nullable, timestamps, deleted_at.
+id, tracking_code, full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (representation pending), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline pending explicit owner/client approval.
 
-City and area are required. Address and description are nullable. Tracking code must be unique and non-guessable; do not expose sequential primary keys as public references. Service relation may be nullable for a general request, but if supplied it must reference an active/published service at submission time.
+City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. Preferred-time representation (absolute datetime vs time window) remains open and must not be encoded as competing alternatives. The idempotency key hash is unique and is inserted atomically with the request; store no raw key. Tracking code must be unique and non-guessable; do not expose sequential primary keys as public references.
 
 ### service_request_attachments
 id, service_request_id, media_file_id, display_order, created_at. This explicit relation is required for optional customer images. Define FK behavior and ensure deletion/retention policy does not orphan private files.
 
 ### request_status_histories
-id, service_request_id, changed_by_user_id nullable for system events, old_status, new_status, note nullable, created_at. Immutable history. Insert history and update request status in one DB transaction, including initial New event.
+id, service_request_id, changed_by_user_id nullable for system events, old_status, new_status, note nullable, created_at. Immutable history. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert history and update request status in one DB transaction, including the initial `new` event.
 
 ### portfolio_projects
 id, title, slug, summary, description, service_id nullable, featured_media_id nullable, project_date nullable, status, display_order, SEO fields, timestamps, deleted_at.
@@ -68,7 +70,7 @@ Use soft deletion for content where recovery/history matters. Never cascade-dele
 
 ## 4. Data standards
 
-Use unsigned BIGINT or equivalent stable identifiers where supported. Use DECIMAL for future monetary values; do not use floating-point for money. Normalize phone numbers consistently. Store timestamps consistently (UTC recommended) and convert for Persian/Iran display. Use controlled status strings validated by application logic. Use JSON only for bounded, evolving settings that do not need relational querying.
+Use unsigned BIGINT or equivalent stable identifiers where supported. Use DECIMAL for future monetary values; do not use floating-point for money. Normalize phone numbers consistently. Store timestamps consistently (UTC recommended) and convert for Persian/Iran display. Use only the canonical PRD status values: new, reviewing, contact_needed, in_progress, completed, cancelled. Validate values and transitions in application logic; the transition graph and reopen rules remain pending owner/client approval. Use JSON only for bounded, evolving settings that do not need relational querying.
 
 ## 5. Indexes
 

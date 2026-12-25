@@ -1,0 +1,216 @@
+# Phase 1 OpenAPI Contract Coverage Matrix — HM-SERVICE-001
+
+**Version:** 0.1.0  
+**Status:** Engineering coverage draft; not an approved API contract or implementation authorization  
+**Related:** Issue #42; `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`; `docs/06-api/API-CONTRACT.md`; ADR-0001  
+**Reviewed:** 2026-12-13
+
+## 1. Purpose
+
+This matrix converts the existing API baseline into a traceable OpenAPI worklist. It deliberately distinguishes known product scope from unresolved policy and host decisions. It does not silently freeze unresolved behavior.
+
+OpenAPI target: 3.1.x. The machine-readable specification must be added only after the request, status, authentication-origin, upload and privacy decisions below have been resolved sufficiently to define stable schemas. A syntactically valid but materially misleading schema is not an acceptable substitute.
+
+## 2. Contract rules already supported by repository evidence
+
+- API base path: `/api/v1`; HTTPS outside local development.
+- JSON for resource operations; multipart/form-data is the current preferred initial upload proposal, subject to host/request-size evidence.
+- Success envelope: `success: true`, optional `message`, `data`, optional `meta`.
+- Error envelope: `success: false`, safe `message`, optional field-level `errors`, stable machine-readable `code`.
+- Admin operations require server-side authorization; frontend route guards are not security controls.
+- Public content endpoints expose active and published records only. Draft/inactive records are not publicly addressable.
+- Private request data and customer attachments must never be exposed through shared/public caching or unauthenticated media URLs.
+- Phase 1 page/per_page pagination uses engineering defaults: default 10, maximum 100, minimum 1; deterministic ordering includes a unique tie-breaker.
+- Sort and filter fields must be allowlisted; untrusted query values must not be interpolated into SQL.
+- Public request creation requires an `Idempotency-Key` UUID per logical submission; same key/same payload replays the original response; same key/different payload returns `409 IDEMPOTENCY_CONFLICT`; only a hash is stored with the request.
+- API schemas, implementation and contract tests must share the same source of truth.
+
+## 3. Endpoint coverage
+
+| Operation | Audience / auth | Contract inputs known | Response contract known | OpenAPI readiness |
+|---|---|---|---|---|
+| `GET /settings/public` | Public | None | Public settings resource; exact allowlisted fields need reconciliation with content baseline | Partial |
+| `GET /services` | Public | Bounded pagination; allowlisted sort/filter | Published + active service collection; exact pagination envelope pending | Partial |
+| `GET /services/{slug}` | Public | Slug path parameter | Published + active service detail; exact fields pending content/schema reconciliation | Partial |
+| `GET /service-categories` | Public | Bounded pagination if listing is paginated | Public active categories; exact fields pending | Partial |
+| `GET /portfolio` | Public | Bounded pagination; allowlisted filters/sort | Published portfolio collection; actual Phase 1 content may be empty | Partial |
+| `GET /portfolio/{slug}` | Public | Slug path parameter | Published portfolio detail; actual Phase 1 content may be empty | Partial |
+| `GET /articles` | Public | Bounded pagination; allowlisted filters/sort | Published article collection; actual Phase 1 content may be empty | Partial |
+| `GET /articles/{slug}` | Public | Slug path parameter | Published article detail; actual Phase 1 content may be empty | Partial |
+| `GET /article-categories` | Public | Bounded pagination if paginated | Public active categories; exact fields pending | Partial |
+| `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description, images and preferred-contact time; required `Idempotency-Key` UUID | Request, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; tracking reference conditional on explicit approval | Blocked by remaining status/time/upload/retention/host decisions |
+| `GET /auth/csrf-cookie` (or framework-equivalent) | Browser session bootstrap | Origin/session context | Depends on final same-origin or cross-subdomain topology | Blocked by host/domain |
+| `POST /auth/admin/login` | Admin credential exchange | Identifier + password; exact identifier field and throttling response need freezing | Session cookie, rotation, generic failure semantics; exact response pending | Partial / security decisions |
+| `GET /auth/me` | Admin session | Valid session cookie + CSRF/origin policy as applicable | Current single admin identity; exact safe fields pending | Partial |
+| `POST /auth/logout` | Admin session | Valid session; CSRF for state change | Session invalidation; exact 204 vs envelope choice pending | Partial |
+| `GET /admin/dashboard` | Admin session | None or bounded date window only if approved | Aggregates must be defined against agreed statuses and reporting period | Blocked by status definitions |
+| `GET /admin/service-requests` | Admin session | Search, status/service/date filters, stable sort and bounded pagination | Private request list and pagination metadata | Blocked by status/filter contract |
+| `GET /admin/service-requests/{id}` | Admin session | Opaque/typed resource identifier; numeric DB IDs must not be treated as public secrets | Private request detail, attachment metadata and history; exact field allowlist pending | Partial / privacy gate |
+| `PATCH /admin/service-requests/{id}/status` | Admin session | Target status and optional note | Updated request + appended history event in one transaction | Blocked by owner-approved transition matrix |
+| `GET /admin/service-requests/{id}/history` | Admin session | Request identifier; bounded pagination if needed | Append-only history; actor and timestamp semantics must be frozen | Blocked by history semantics |
+| Admin CRUD for services/categories, portfolio, articles/categories, media, business settings and redirects | Admin session | Resource-specific schemas not yet inventoried endpoint-by-endpoint | Resource-specific envelopes and validation not yet defined | Not yet decomposed |
+
+## 4. Shared schema inventory
+
+The following reusable OpenAPI components are required. Their field-level definitions must be derived from approved source documents and not inferred from database column names alone.
+
+| Component | Required content | Current state |
+|---|---|---|
+| `SuccessEnvelope` | Boolean success, optional message, typed data, optional meta | Shape known; nullability and status-specific behavior pending |
+| `ErrorEnvelope` | Boolean success=false, safe message, stable code, optional field errors | Shape known; error catalogue and HTTP mapping pending |
+| `ValidationErrors` | Field-keyed arrays of safe validation messages | Structure pending |
+| `PaginationMeta` | page, per_page, total, last_page; default per_page 10, max 100, stable created_at/id ordering | Engineering default specified; confirm exact response fields in schema |
+| `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
+| `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
+| `ServiceRequestCreate` | Required contact/location fields and optional approved fields | Partial; preferred-contact and upload contracts unresolved |
+| `AdminServiceRequest` | Private request data with explicit field allowlist | Privacy review pending |
+| `StatusHistoryEntry` | Old/new status from the canonical six-value set, actor, optional event-scoped note, server timestamp | Field intent known; allowed transitions, actor representation and exact schema remain pending |
+| `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
+| `AdminSessionIdentity` | Minimal safe identity fields for the one administrator | Pending auth contract |
+| `Idempotency` | UUID `Idempotency-Key`, hash stored uniquely with request, same-payload replay, different-payload `409`; lifetime follows request retention | Engineering proposal specified; include in OpenAPI and contract tests |
+| `RateLimitError` | Stable code, HTTP 429, safe retry guidance where available | Numeric buckets and headers pending |
+
+## 5. Stable HTTP/error mapping worklist
+
+The existing API baseline lists HTTP statuses 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500 and 503. Before OpenAPI is frozen, map each status to stable error codes and endpoint-specific use. At minimum, the catalogue must distinguish:
+
+- malformed request / invalid query parameter;
+- unauthenticated / unauthorized;
+- resource not found without leaking private resource existence;
+- duplicate or idempotency conflict;
+- validation failure;
+- invalid status transition;
+- unsupported, oversized, malformed or unsafe upload;
+- rate limit exceeded;
+- temporary service unavailability;
+- unexpected internal failure.
+
+Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs.
+
+## 6. Decisions that block final schemas
+
+| Decision | Owner needed | Consequence if unresolved |
+|---|---|---|
+| Allowed status transitions, terminal/reopen behavior and Persian labels | Project owner/client | Machine values are fixed by PRD; cannot freeze status PATCH, dashboard aggregates or full history workflow until transition rules are approved |
+| Preferred contact value representation: absolute date/time vs time window | Project owner/client | Meaning is fixed as optional time, not channel; exact field type and timezone/display rules remain open |
+| Customer tracking reference and disclosure | Project owner/client | Cannot define public tracking endpoint/response or expose tracking token |
+| Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
+| Upload count/size/types | PRD/Security provisional JPEG/PNG/WebP, 5 MB each, max 3; host owner + engineering | Cannot freeze total body limit, 413 behavior or production upload configuration until host limits are verified |
+| Sanctum same-origin vs cross-subdomain topology | Domain + host evidence and engineering | Cannot freeze cookies, CORS, CSRF and stateful domains |
+| Admin recovery channel | Verified monitored channel / owner | Cannot specify recovery endpoint or send email/SMS |
+| RPO/RTO, backup retention and incident responsibility | Owner/client + host plan | Cannot claim Production operational readiness |
+
+## 7. Technical decisions that can be specified without changing product policy
+
+These can be completed as engineering contracts once their exact values are reviewed:
+
+1. Use server-generated UTC timestamps for absolute events; render in Asia/Tehran. A time-of-day preference must not be converted to UTC.
+2. Use deterministic pagination ordering with a unique tie-breaker.
+3. Reject unknown sort/filter keys and invalid page-size values.
+4. Insert request status and its history event in one database transaction.
+5. Keep history append-only at the application/API layer; expose no update/delete endpoint.
+6. Keep request, admin, session and private-media responses `Cache-Control: private, no-store`.
+7. Use random storage names and private storage for customer attachments; authorize every read.
+8. Validate image signature and decoded content, not only extension or client-provided MIME.
+9. Never expose sequential database identifiers as public authorization tokens.
+10. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
+11. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
+12. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified.
+13. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General admin notes remain excluded pending approval.
+10. Keep secrets outside Git and browser bundles.
+
+Each decision must be backed by an automated contract/security test before the corresponding endpoint is considered implemented.
+
+## 8. Required OpenAPI validation and contract tests
+
+Once schemas are resolved, CI must:
+- parse and validate the OpenAPI 3.1 document;
+- fail on unresolved local references and duplicate operation IDs;
+- verify every implemented endpoint has an operation, request/response schema, auth classification and documented error responses;
+- test success and error envelopes;
+- test pagination bounds, stable ordering and rejected unknown filters;
+- test admin authentication and server-side authorization, including direct-object access;
+- test request idempotency/replay and atomic initial history creation;
+- test status transition allowlist and append-only history;
+- test upload content, size/count, private storage and authorization;
+- test no-store cache headers for private resources;
+- ensure the generated/documented contract is synchronized with implementation.
+
+No CI result is claimed by this document. The repository's currently observed GitHub Actions runner failures mean exact-head automated validation remains NOT VERIFIED until a run actually executes its steps.
+
+## 9. Exit criteria
+
+- [ ] Owner/client decisions in Section 6 are recorded with approver and date.
+- [ ] Endpoint inventory is reconciled with the approved Phase 1 PRD and admin UX.
+- [ ] Shared schemas in Section 4 are complete and reviewed.
+- [ ] OpenAPI 3.1 file validates locally and in CI.
+- [ ] Contract/security tests cover the cases in Section 8.
+- [ ] Database/API/security documents agree with the OpenAPI file.
+- [ ] Host/domain-dependent auth and upload behavior is evidenced.
+- [ ] Issue #42 remains open until all acceptance criteria and implementation prerequisites are met.
+
+
+## 10. Cross-document conflicts discovered during endpoint reconciliation
+
+The following conflicts must be resolved before a machine-readable schema can be called authoritative:
+
+| ID | Source A | Source B | Conflict | Required action |
+|---|---|---|---|---|
+| CON-01 | PRD §5 defines the canonical machine values `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; DB/API and Admin UX draft now use the same set | Earlier Admin UX labels Contacted/Closed and unconstrained DB status were superseded | Machine vocabulary conflict RESOLVED against PRD. Allowed transition graph, terminal/reopen behavior and final Persian display labels remain open. |
+| CON-02 | PRD §4 requires service; Database Design and API Contract now require non-null `service_id` and reject generic/no-service requests | Earlier nullable/generic alternatives are superseded | Service requiredness RESOLVED against PRD. Only active + published services may be selected at submission; approved service catalogue remains client-dependent. |
+| CON-03 | Public UI routes `/blog`, `/blog/[slug]`; admin UI `/admin/blog` routes; API resource `/api/v1/articles` | Earlier draft references to `/admin/articles` and public `/articles` were incorrect | Route/resource mapping RESOLVED: `/blog` is public presentation, `/admin/blog` is admin presentation, `/api/v1/articles` is the API resource. |
+| CON-04 | PRD defines one optional preferred-contact **time** field; DB/API now use `preferred_contact_time` | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | Meaning RESOLVED: time only, not channel. Exact value shape (absolute datetime vs time window) and timezone handling remain open. |
+| CON-05 | PRD/Security share provisional JPEG/PNG/WebP, 5 MB/image, max 3 images; API now prefers direct multipart subject to host limits | Total request-body limit, retention, failed-upload cleanup and private media authorization details remain incomplete | Shared per-file/count proposal aligned; host feasibility and total-body/retention decisions remain open. Temporary upload is only a fallback if verified host limits require it. |
+| CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | Freeform admin notes remain EXCLUDED pending explicit approval. The optional status-history note is tied to a single status transition and is not an editable notes module. |
+
+### Conflict resolution status
+
+- CON-01 through CON-06 are recorded as unresolved. No conflicting value is silently selected.
+- The API coverage table above remains a planning inventory, not a frozen contract.
+- The OpenAPI document must include only decisions that have an approved source and a stable implementation meaning. Pending alternatives must not be encoded as permissive unions merely to make validation pass.
+
+
+## 11. Superseding PRD-based conflict reconciliation — 2026-12-14
+
+The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](../04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md). This section supersedes the earlier statement in §10 that all six conflicts are wholly unresolved:
+
+- CON-01: canonical status values are the PRD set: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition edges, terminal/reopen rules and Persian labels remain open.
+- CON-02: service is required on request creation; generic requests are excluded. API schema and database relation must be non-null.
+- CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/blog (with /admin/blog/new and /admin/blog/{id}/edit); API resource naming articles is a deliberate mapping.
+- CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
+- CON-05: JPEG/PNG/WebP, 5 MB/image and max 3 images remain provisional. Direct multipart is preferred only if host/request limits support it; retention and total body limit remain open.
+- CON-06: admin notes are disabled pending explicit approval; no request/response field or admin control is authorized.
+
+This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
+
+
+## 12. Source baseline alignment checkpoint — 2026-12-14
+
+
+
+The API Contract and Database Design documents now reflect the PRD-based resolutions for service requiredness, status vocabulary, preferred-contact meaning, and public/admin/API article mapping. The endpoint inventory in this file remains planning coverage only; no machine-readable OpenAPI contract or endpoint tests have been created. Remaining schema blockers are documented above.
+
+## 13. Technical contract proposal — 2026-12-14
+
+The following implementation-neutral defaults are proposed to reduce ambiguity without changing the product's Phase 1 scope. They are not a frozen OpenAPI file; the endpoint/schema inventory and owner/host gates above still apply.
+
+| Area | Proposed Phase 1 contract | Boundary |
+|---|---|---|
+| Idempotency | Required `Idempotency-Key` UUID per logical `POST /service-requests`; persist SHA-256 hash under unique constraint with request; same key + same normalized payload replays original response; same key + different payload returns `409 IDEMPOTENCY_CONFLICT`; no raw key stored | Key lifetime follows request retention; no separate TTL is invented. Add atomicity/replay/conflict tests. |
+| Pagination | `page` and `per_page`; default 10, min 1, max 100; deterministic order by selected sort + unique ID tie-breaker | Confirm response metadata fields while authoring OpenAPI. |
+| Error catalogue | Stable codes: `INVALID_QUERY_PARAMETER`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `UPLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT`, `RATE_LIMITED`, `INTERNAL_ERROR`, `SERVICE_UNAVAILABLE` | Map each code to endpoint-specific HTTP response and test; do not expose framework exception names or internal details. |
+| Rate limiting | Named buckets: public request creation, public reads, admin login, admin reads, admin writes | Numeric thresholds, headers and retry behavior remain open for abuse/load review and host capacity. |
+| Upload | Direct multipart preferred; shared provisional policy JPEG/PNG/WebP, 5 MB/image, max 3 images; private storage and authorization on every read | Total request-body limit and direct-multipart feasibility require actual host/proxy/PHP evidence; temporary upload is a fallback only if necessary. |
+| Status history note | Optional note is scoped to one transition event, actor and timestamp; append-only | Not a general mutable `admin_notes` field. General admin notes remain excluded pending approval. |
+
+## 14. Remaining owner/client and host decisions
+
+1. Approve the allowed transition graph, terminal/reopen behavior and final Persian labels for the six PRD status values.
+2. Select the preferred-contact value shape (absolute date/time or a time window). It is not a channel selector.
+3. Approve request/attachment retention, deletion/anonymization, legal hold and backup-expiry rules.
+4. Confirm whether general admin notes are excluded from Phase 1 (engineering recommendation: exclude; use only event-scoped status-history notes).
+5. Verify the purchased host's request-size, PHP upload/post, storage, private-file delivery and process limits before freezing the total request-body limit or transport.
+6. Confirm same-origin vs cross-subdomain Sanctum topology after domain/host evidence.
+7. Decide whether a public tracking reference is shown to the customer and its disclosure behavior.
+
+Until these decisions and exact-head validation are complete, OpenAPI remains a coverage draft and backend/migrations/auth/request persistence/private uploads remain unauthorized.

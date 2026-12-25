@@ -49,9 +49,11 @@ Proposed resources:
 - GET /service-categories
 - GET /portfolio
 - GET /portfolio/{slug}
-- GET /articles
-- GET /articles/{slug}
+- GET /articles (API resource mapped to public /blog)
+- GET /articles/{slug} (API resource mapped to public /blog/{slug})
 - GET /article-categories
+
+The canonical public presentation routes are /blog and /blog/{slug}; /admin/blog is the admin UI route, consistent with the merged Admin UX Roadmap (PR #25). API resource naming articles does not create a public /articles route.
 
 Only active and published content is returned. Public list endpoints support bounded pagination and allowlisted sort options. Draft/inactive records return 404 publicly and are excluded from sitemap.
 
@@ -60,14 +62,15 @@ Only active and published content is returned. Public list endpoints support bou
 - POST /service-requests
 - Accept request fields defined in PRD.
 - City and area are required.
-- Exact address, description, image attachment, and preferred contact time are optional.
-- Service ID may be omitted for a generic request; if supplied, it must reference a service that is active and published at submission time.
+- Exact address, description, image attachment, and preferred contact time are optional. Preferred contact means time only, not a preferred contact channel; the exact time representation remains open.
+- Service ID is required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. It must reference a service that is active and published at submission time.
 - Backend validates and normalizes all input.
-- Successful persistence creates status New and initial status-history record atomically.
+- Successful persistence creates status `new` and the initial status-history record atomically. Canonical statuses are `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, and `cancelled`; transition edges and reopening rules remain pending owner/client approval.
+- Public request creation uses an `Idempotency-Key` header containing a random UUID per logical submission. The client reuses the same key on network retries. Same key + same normalized payload replays the original success response; same key + different payload returns `409 IDEMPOTENCY_CONFLICT`. Persist only a SHA-256 hash of the key with a unique constraint, atomically with the request and initial history. The key's lifetime follows the request record's approved retention; no separate retention period is invented.
 - Response may return a non-guessable tracking reference only if that feature is approved and implemented.
 
 ### Attachments
-The API may accept multipart attachments directly or use a temporary upload flow. If temporary uploads are used, tokens must be random, short-lived, bound to the intended form flow, single-use, and cleaned up when abandoned. Validate actual file content, not only extension or client MIME. Customer attachments are private.
+**Initial Phase 1 transport proposal:** direct `multipart/form-data` on request creation. Shared PRD/Security provisional image policy: JPEG, PNG or WebP; maximum 5 MB per image; maximum 3 images per request. These limits are provisional until the purchased host/proxy/PHP request-size limits are verified. The total request-body limit must accommodate the permitted files plus multipart overhead; do not freeze a numeric total before host evidence exists. Use a temporary-upload flow only if verified host limits make direct multipart unsuitable; that alternative requires a separate short-lived, random, single-use token contract and orphan cleanup. Validate decoded content, not only extension/client MIME; re-encode accepted images where appropriate; generate random storage names; keep customer attachments private and authorize every read. No public URL for private attachments.
 
 ## 6. Admin endpoints
 
@@ -79,15 +82,15 @@ Protected by server-side admin authorization:
 - GET /admin/service-requests/{id}/history
 - CRUD endpoints for services/categories, portfolio, articles/categories, media, business settings, and redirects as approved.
 
-Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history.
+Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from Phase 1 pending explicit approval.
 
 ## 7. Pagination and query rules
 
-Use page/per_page or documented cursor pagination. Proposed default page size 10, maximum 100. Search and sort fields must be allowlisted. Never interpolate untrusted sort/filter values into SQL.
+Use page/per_page pagination for Phase 1. Engineering default: `per_page=10`, maximum `100`, minimum `1`; invalid values return `422 VALIDATION_ERROR`. Use deterministic ordering with `created_at` plus unique `id` tie-breaker. Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
 
 ## 8. Error codes
 
-Define stable codes for validation, authentication, authorization, not found, duplicate slug, invalid state transition, upload type/size/content errors, rate limit, conflict, and internal errors. Field errors should be actionable and in Persian at the UI layer.
+Use stable machine codes, independent of framework exception names. Initial catalogue proposal: `INVALID_QUERY_PARAMETER` (400), `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` (409), `UPLOAD_TOO_LARGE` (413), `UNSUPPORTED_MEDIA_TYPE` (415), `VALIDATION_ERROR` / `INVALID_UPLOAD_CONTENT` (422), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500), and `SERVICE_UNAVAILABLE` (503). Map endpoint-specific status behavior in OpenAPI. Field errors should be actionable; Persian presentation belongs in the UI layer.
 
 ## 9. Caching and revalidation
 

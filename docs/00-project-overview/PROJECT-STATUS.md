@@ -126,3 +126,79 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 ## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+
+## Contract and delivery reconciliation — 2026-12-14 (PR #43 branch)
+
+- PR #43 (docs/42-phase1-contract-decision-register) contains a documentation-only reconciliation. PRD-based semantics now align across the contract reconciliation, Decision Register, Database Design, API Contract and OpenAPI Coverage: canonical statuses are new, reviewing, contact_needed, in_progress, completed, cancelled; service is mandatory for each submitted request; public /blog maps to admin /admin/blog and API resource /api/v1/articles; preferred contact is optional time, not a channel.
+- Still OPEN: status transition graph/terminal reopening/Persian labels; preferred-time representation; owner approval of provisional image type/count/size; total request-body limit and host feasibility; request/attachment retention and deletion; general admin-note policy; customer tracking-reference disclosure; Sanctum origin topology; OpenAPI schemas and executable contract tests.
+- Clarification: optional request_status_histories.note is event-scoped and append-only; it is not a general mutable admin_notes field. General admin notes remain excluded pending approval.
+- Client decision request docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft, not client approval.
+- Hosting/server/domain were confirmed not purchased as of 2026-12-11. AzarOnline/cPanel is only the intended direction. Node runtime, PHP 8.4, MySQL 8, SSH/Composer, cron/workers, private storage, upload limits, SSL/DNS and backup/restore remain UNVERIFIED.
+- Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence, private uploads, merge or Production action is authorized by this reconciliation.
+- Exact-head documentation validation remains NOT VERIFIED: the latest reported Docs run on PR #43 failed before executable steps/logs (steps=null, logs_url=null). No validator/test PASS is claimed.
+- PR #43 and PR #48 remain Draft/open/unmerged. The current source reconciliation is not client acceptance and does not authorize implementation.
+
+
+## API test-design readiness — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` (v0.1.0) with traceable scenarios for public request intake, idempotency, private uploads/media, status/history, authentication, public content, pagination/errors and operational privacy lifecycle.
+- This is a test-design artifact only. It creates no executable tests, OpenAPI schema, endpoint, migration or application code. It does not imply tests passed.
+- The matrix separates stable invariants from owner/client, host and implementation gates. CMS/admin CRUD endpoint decomposition remains incomplete.
+- PR #43 current head at this check: `1bf65a370dd5ceec3831eadaddf8e1eed692cf08`. Exact-head Documentation Quality run #49310000280 failed; job #151724710095 returned `steps=null`, `logs_url=null`. No validator execution or content failure is evidenced. Validation remains NOT VERIFIED.
+- Issue #42 remains OPEN; contract freeze remains BLOCKED. PR #43 and #48 remain Draft/open/unmerged. Backend, migrations, auth, persistence, private uploads, merge and Production remain unauthorized.
+
+
+## Admin API resource decomposition — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md` (v0.1.0), commit `1550c83eec3c3537f16c64b1e12293498fad35f6`. It decomposes request operations, services/categories, portfolio/images, articles/categories, media, business settings and conditional redirects into candidate resource-level API capabilities.
+- Candidate routes/methods are proposals only. No endpoint paths, field schemas, PUT/PATCH semantics, deletion/archival policy, preview mechanism or upload behavior is frozen by this artifact.
+- Admin UX Roadmap confirms service request, service, portfolio, blog and settings management. Standalone category/media/redirect screen scope still requires reconciliation against detailed UX specifications.
+- The API test matrix contains 54 scenarios across request intake, media, status/history, auth, public content and operations/privacy. This is test design only; no automated tests have been created or executed.
+- Machine-readable OpenAPI remains gated. CMS field allowlists, publication/archive lifecycle, rich-text sanitization, media lifecycle, cache revalidation and host-dependent auth/upload details remain open.
+- PR #43 remains Draft/open/unmerged; Issue #42 remains open. No backend, migrations, auth, persistence, private uploads, merge or Production action was performed or authorized.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API test matrix and Admin API decomposition documentation commits. Documentation Quality run #49311756027 completed with failure; job #151730898310 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head documentation validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflow/tests.
+
+
+## UX-reconciled Admin API operation inventory — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` (commit `f2d44e8b537144b697bdedcba96cc52a253169e1`). It reconciles the Admin UX Roadmap and detailed Requests, Services, Portfolio, Blog and Settings specifications into the Phase 1 operation inventory, with candidate operation IDs, canonical `/api/v1` prefix, auth classification and test/gate links.
+- Scope corrected: standalone CRUD screens for categories, media library and redirects are not present in the Admin UX route inventory. Only embedded category lookups, media upload/attach/detach and supporting redirect behavior are proposed. Do not create standalone management modules without approved scope change.
+- Real cross-document conflict recorded: Requests UX describes general internal admin notes, while current DB Design/API Contract exclude them. They remain excluded from implementation until owner decision. Event-scoped status-history note is not equivalent to general notes.
+- Article UX permits multi-select only if supported by DB; current DB has nullable single `category_id` and no junction table. Current contract therefore one optional category per article. Multi-category requires an explicit change.
+- Portfolio publication requires approved real work and normally a featured image; text-only exception needs owner approval. Settings address visibility defaults private; public settings must be an allowlist.
+- Candidate action routes and operation IDs are not frozen OpenAPI. No endpoint, schema, migration, test or application code created. Contract/host/G4 gates remain.
+
+
+## CMS contract-test coverage extension — 2026-12-14
+
+- Extended `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` in commit `89ee59df52fe634cb2fec81547fe0517578bc827`.
+- Added test-design suites for service draft/activation/publication separation and historical relations; portfolio owner approval, featured image, gallery and redirects; article sanitization, single optional category and publication lifecycle; settings public-field allowlist/address privacy; shared media ownership/retention; redirect atomicity and loop prevention.
+- The extension exposes rather than hides UX/data conflicts: general admin notes remain excluded pending owner decision; current DB supports one optional article category; category/media/redirect standalone admin screens are not in Phase 1 UX.
+- These are written acceptance scenarios, not executable tests. No test suite or OpenAPI validation was executed. Contract freeze remains blocked by owner/host/security/design gates.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
+
+
+## Mandatory future-phase readiness principle — 2026-12-14
+
+- Added `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md` (commit `bc9d955105d245f88ef69938469ac504d57e024a`).
+- This makes explicit that Phase 1 must be useful independently while preserving a safe additive evolution path for later approved phases already documented in project roadmap/reports. Avoid future core rewrites, destructive data migrations, duplicated business rules and unstable interfaces.
+- It does **not** authorize speculative modules/tables/screens, microservices, queues, integrations or future workflows. It requires modular-monolith boundaries, stable/versioned contracts, data/history preservation, migration compatibility, centralized authorization, provider adapters when needed, and an evolution checklist for every material Phase 1 design.
+- Database Design principles now explicitly require future-phase-safe schema evolution (commit `f8781fa0be98032e1fead8346fd52b29e33906b0`).
+- This is a design standard, not evidence that the current application already conforms. Backend implementation remains blocked by contract, hosting, security/privacy, G4 and CI evidence gates.
+
+
+## Phase 1 / future capability compatibility matrix — 2026-12-14
+
+- Added `docs/04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md`, commit `1f317836943e481bcdcb5b1956d2e7ed6c2b85ae`.
+- Maps Phase 1 identity, catalogue, requests, portfolio, articles, media, settings, audit/history and API boundaries to future concepts already named in Database Design (customers, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications and integrations).
+- Explicitly preserves key domain distinctions: request ≠ customer/work order/appointment/invoice; service definition ≠ service execution; media file ≠ attachment; request history ≠ generic event bus; public content/settings ≠ operational truth.
+- This is a review checklist, not proof of source-code conformance. No schema/code/future module changed or implemented.

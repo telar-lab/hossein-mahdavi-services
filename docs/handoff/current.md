@@ -1,63 +1,150 @@
 # Current Engineering Handoff — HM-SERVICE-001
 
-Project: Dama Gostar Service Platform
-Repository: https://github.com/telar-lab/hossein-mahdavi-services
-Default branch: main
-Main SHA at handoff update: 2ef150310348c7b585989d79f9edb0cfd68868ef
-Current working branch: docs/engineering-system-adoption-hm-service-001
-Central approved baseline: v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged)
-Handoff date: 2026-12-12
-Prepared by: Engineering reviewer
+**Project:** Dama Gostar Service Platform  
+**Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
+**Project ID:** HM-SERVICE-001  
+**Handoff date:** 2026-12-14  
+**Canonical brand:** «دما گستر»  
+**Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
+**Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
 
-## Current approved scope and lifecycle gate
+## 1. Current repository work
 
-Phase 1 is the Dama Gostar public service website, single-admin panel, service-request intake and content management. Explicit exclusions are in PROJECT_RULES.md and docs/project-profile.md.
+- **PR #48** — https://github.com/telar-lab/hossein-mahdavi-services/pull/48 — public frontend UX implementation, branch feat/35-premium-public-ux, Draft/open/unmerged. Public frontend source exists on this branch. G4 design handoff remains BLOCKED; no application UI/CSS changes are permitted outside accepted design handoff. Browser visual QA and exact-head CI are NOT VERIFIED.
+- **PR #43** — https://github.com/telar-lab/hossein-mahdavi-services/pull/43 — documentation-only Phase 1 database/API/privacy/security contract reconciliation, branch docs/42-phase1-contract-decision-register, Draft/open/unmerged. Current branch files include the reconciliation, decision request pack, DB/API updates, FK matrix, OpenAPI coverage, Event Log and handoff.
+- **Issue #42** — https://github.com/telar-lab/hossein-mahdavi-services/issues/42 — remains OPEN. Contract freeze and implementation gates are not closed.
+- Do not infer a current exact branch SHA from historical comments; re-fetch PR metadata/workflow evidence before making an exact-head claim. The latest reported Docs run failed before executable steps/logs (steps=null, logs_url=null): validation NOT VERIFIED, not PASS.
 
-Lifecycle: G4 Build has started only for the public frontend foundation on Draft PR #45. Project-local Engineering System adoption records were merged through PR #46; conformance remains PARTIAL. Backend/API/database/auth implementation remains blocked by Issue #42 / PR #43 and the design/UX work in Issue #35 / PR #38. No Staging or Production action is authorized by this handoff.
+## 2. Phase 1 product boundary
 
-## Current Issues / PRs / ADRs and dependency order
+Phase 1 includes a public service website, one protected administrator, website-submitted service requests, request lifecycle operations, and content management for services, portfolio, blog and business settings. It excludes full CRM, customer portal, dispatch/work orders, scheduling, accounting, inventory, ecommerce/payments, automated SMS/WhatsApp capture, mobile apps and AI automation.
 
-| Item | State | Next condition |
-|---|---|---|
-| PR #37 / ADR-0001 | Merged | Architecture and documentation CI baseline available on main |
-| Issue #36 | Open | Documentation CI is now active; assess remaining enforcement/app-layer criteria and keep branch-protection gap in #33 |
-| Issue #33 | Open | Main branch protection remains disabled; manual gate only |
-| PR #32 | Open | Brand asset originals and approved usage recorded; review exact head before merge |
-| PR #34 | Open | Confirmed business hours and asset-use approval; review before merge |
-| PR #41 | Open, stacked on #34 | Primary phone approval; merge only after #34 |
-| Issue #35 / PR #38 | Open | Complete UX/design audit; palette/font/contrast remain provisional |
-| Issue #42 / PR #43 | Open / Draft | Resolve database/API/privacy/security contract decisions; no backend build before completion |
-| Issue #39 / PR #40 | Open | Reconcile implementation backlog and status after dependencies |
-| Issue #44 / PR #45 | Open / Draft | Frontend foundation; exact-head Web Quality run #48950483920 passed; lockfile and browser QA remain outstanding |
+Actual delivery remains PARTIAL:
+- Public Home, About, Services, Contact, Blog, Portfolio and Request-related public routes are represented in the frontend branch with content/activation gates as documented.
+- Service-detail routes remain disabled/noindex pending approved exact service catalogue.
+- Request submission remains inactive; no live request persistence.
+- Backend/API, database migrations, admin authentication, admin dashboard/request workflow and CMS are NOT implemented.
+- Portfolio and Blog are static empty states; no approved case studies/articles or CMS.
+- No Staging or Production release is evidenced.
 
-## Checks actually run
+## 3. Canonical contract decisions reconciled to PRD
 
-| Check | Exact SHA | Environment | Result | Evidence |
-|---|---|---|---|---|
-| Documentation quality | 801d4fe87345cf8c6966e64db3c01c8072e3dd01 | GitHub Actions | PASS | Run #48833900582 |
-| Post-merge documentation quality | 1220bf834439c275330ee4f72526fd88bbd9048a | GitHub Actions | PASS | Run #48964568665 |
-| Web Quality | 4676b33f0aabbeacb82118ca68beee6a45ae6b87 | GitHub Actions / PR #45 | PASS | Run #48950483920 |
-| Browser / responsive / keyboard / screen-reader QA | N/A | Not run | NOT RUN | No evidence supplied |
+1. Request status machine values: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition graph, terminal/reopen behavior and final Persian labels remain open for owner/client approval.
+2. Service is required for every submitted request; generic/no-service requests are excluded. Only active/published approved services may be selected.
+3. Public routes are /blog and /blog/[slug]; admin routes are /admin/blog, /admin/blog/new, /admin/blog/[id]/edit; API resource is /api/v1/articles. No public /articles route is implied.
+4. Preferred contact means optional preferred **time**, not a channel. Exact representation (time window vs absolute datetime vs omission) remains owner/client decision.
+5. Customer image upload proposal (JPEG/PNG/WebP, 5 MB/image, max 3) is provisional, not approved. Direct multipart is preferred only if host request-size constraints support it.
+6. General mutable admin notes are excluded pending approval. Optional request_status_histories.note is event-scoped, actor/time-bound and append-only; it is not a general notes module.
 
-## Risks, blockers and decisions
+## 4. Remaining owner/client decisions
 
-See docs/engineering/dependencies.md and docs/engineering/control-register.md. Key blockers: client approval authority, unresolved DB/API/privacy/security decisions, UX audit, missing deterministic lockfile, hosting plan, branch protection, operations readiness.
+- Status transitions, terminal states/reopening and Persian labels.
+- Preferred contact time representation.
+- Upload policy approval; total request-body limit after host verification.
+- Request/attachment retention, deletion/anonymization, legal hold and backup-expiry policy.
+- General admin-note inclusion and, if included, edit/delete/audit/export policy.
+- Whether a customer-facing tracking reference is shown and its disclosure rules.
+- Final service catalogue and verified public content.
+- Monitored administrator recovery/notification channel, recovery expectations and incident responsibilities.
 
-## Known limitations
+The decision request at docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft. It is not approval evidence.
 
-- Project-local adoption documents are merged through PR #46; conformance remains PARTIAL and controls are not all verified.
-- GitHub main.protected=false; manual PR/review/CI process is not platform enforcement.
-- Documentation CI does not validate application behavior.
-- Web Quality is currently on unmerged PR #45 only; no frontend CI workflow is on main yet.
-- No backend source, migrations, Staging or Production environment is evidenced.
-- No Production release, data migration, DNS change, purchase, access change or external customer communication is authorized.
+## 5. Hosting and architecture
 
-## Next safe action
+ADR-0001 remains the approved architecture baseline: Modular Monolith, Next.js App Router + TypeScript, Laravel 13 + PHP 8.4 target, MySQL 8, REST /api/v1, Laravel Sanctum. Do not change it without a new ADR and explicit approval.
 
-1. Complete the independent baseline audit follow-up and keep the control register current.
-2. PR #45 has an updated CI status; add package-lock.json, switch to npm ci, and rerun exact-head Web Quality before accepting the frontend foundation.
-3. Continue the design audit and contract decisions in #35/#42, with client-dependent choices explicitly pending until authorized.
-4. Reconcile client content PRs #32/#34/#41 in dependency order after exact-head validation.
-5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
+Owner context confirms hosting/server/domain had NOT been purchased as of 2026-12-11. AzarOnline with cPanel is intended direction only. Node/Next.js process support, PHP 8.4, MySQL 8, SSH/Composer, cron/queue workers, private storage, upload/request limits, SSL/DNS and backup/restore remain UNVERIFIED. Do not implement backend or freeze topology/upload transport until evidence exists.
 
-Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+## 6. Required sequence
+
+1. Obtain owner/client decisions and verified service/public-content facts.
+2. Verify actual host plan and runtime capabilities when purchased.
+3. Close Issue #42: DB/API/privacy/security contracts, machine-readable OpenAPI 3.1, error/pagination/upload/idempotency/private-media schemas and contract tests.
+4. Complete accepted G4 design handoff before any further application UI/CSS work.
+5. Implement backend/admin authentication and end-to-end request persistence only after gates close.
+6. Implement admin request lifecycle and CMS, then integrate public content/request UI.
+7. Run exact-head CI, integration/security/E2E/accessibility/SEO QA, Staging, backup/restore and client acceptance.
+8. Production only with explicit owner authorization.
+
+## 7. Governance and validation boundaries
+
+- No merge of PR #43 or #48, no Production deployment, DNS/domain, billing, backend/API/database/auth or infrastructure changes without explicit approval.
+- Do not weaken workflows or tests to obtain a green check.
+- GitHub Actions runner failures before executable steps are infrastructure/runner evidence, not application test failure and not PASS. Current validation status remains NOT VERIFIED until executable steps and exact-head success are visible.
+- Vercel Preview rate-limit errors do not establish application build correctness. Do not buy/upgrade or change billing.
+- G4 remains BLOCKED. No browser visual QA, accessibility, responsive or screen-reader pass is claimed.
+- Keep this handoff, Project Status, Document Transfer Register, Event Log, PR comments and Notion synchronized after material work.
+
+## 8. Canonical working documents
+
+- Product audit: docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md
+- Contract reconciliation: docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md
+- Decision register: docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md
+- Owner/client decision request (unsent): docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md
+- DB design and FK matrix: docs/05-database/DATABASE-DESIGN.md, docs/05-database/FOREIGN-KEY-AND-DELETE-MATRIX.md
+- API contract/coverage: docs/06-api/API-CONTRACT.md, docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
+- UX/G4: docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md, docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md
+- Event Log: docs/engineering/event-log.md
+
+
+## 9. API test-design continuation — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md` (v0.1.0), commit `880d37fa4d18eadd97fb58c3bbb69f5edb21b93a`. It defines test scenarios for public request intake, idempotency, attachments/private media, status/history, auth/session security, public content, pagination/errors and privacy/operations.
+- The matrix is planning only: no automated tests or OpenAPI schema were created/executed. CMS/admin CRUD endpoint-level decomposition is still required.
+- Current PR #43 head observed before this docs commit: `1bf65a370dd5ceec3831eadaddf8e1eed692cf08`; exact-head Docs run #49310000280 failed before executable steps/logs (job #151724710095, `steps=null`, `logs_url=null`). The new matrix commit itself has not yet been validated.
+- Next safe work: decompose CMS/admin CRUD contracts; reconcile API matrix and test IDs; preserve all owner/host blockers; then prepare machine-readable OpenAPI only when schemas are stable. Do not start backend/migrations/auth/request persistence/private uploads until gates close.
+
+
+## 10. Admin API decomposition — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md` (v0.1.0), commit `1550c83eec3c3537f16c64b1e12293498fad35f6`. It decomposes requests, services/categories, portfolio/images, articles/categories, media, business settings and conditional redirects.
+- Candidate routes/methods are not frozen. Detailed UX reconciliation is still needed for category/media/redirect standalone scope, content field allowlists, publication/archive lifecycle, rich-text sanitization, media handling, preview, cache revalidation and delete/restore policy.
+- Contract test matrix currently defines 54 scenarios; it remains a test-design document only, not executable tests.
+- Next: reconcile endpoint inventory to detailed UX specs; add operation IDs and map test IDs; then freeze stable OpenAPI schemas after owner/host decisions. No backend implementation until contract, host, design and security gates close.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 head `43e170f84e19374c0cb8d81f2e6e8aac70c2fd09` was checked after the API test matrix and Admin API decomposition documentation commits. Documentation Quality run #49311756027 completed with failure; job #151730898310 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head documentation validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflow/tests.
+
+
+## 11. UX-reconciled admin API inventory — 2026-12-14
+
+- Added `docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`, commit `f2d44e8b537144b697bdedcba96cc52a253169e1`. Reconciles Admin UX Roadmap and detailed Requests/Services/Portfolio/Blog/Settings specs.
+- Canonical API path prefix is `/api/v1`; browser admin routes remain `/admin/*`. Candidate operation IDs and methods are not frozen OpenAPI.
+- Phase 1 does not establish standalone category CRUD, media-library CRUD or redirect-management UI. Category lookups and embedded media/redirect support only.
+- Open conflict: Requests UX specifies general internal admin notes while DB Design/API Contract exclude them. Keep excluded pending explicit owner decision. Status-history event note is not a substitute.
+- Article category model currently supports one optional category_id; multi-select would require explicit schema change.
+- Portfolio content requires real owner-approved work; settings public address defaults private. No content invention.
+- New document is a design inventory only. No code, API, schema, migration or automated test was created/executed.
+- Next: update test matrix with operation-specific CMS/settings/media/slug lifecycle criteria; then finalize remaining owner/host decisions and OpenAPI schemas. Backend remains gated.
+
+
+## 12. CMS contract test coverage extension — 2026-12-14
+
+- Extended `PHASE-1-CONTRACT-TEST-MATRIX.md` (commit `89ee59df52fe634cb2fec81547fe0517578bc827`) with service lifecycle, portfolio approval/gallery, article sanitization/category/publication, business settings privacy, media ownership and redirect safety scenarios.
+- Current article model remains one optional category; multi-category needs explicit schema change. General admin notes conflict between Requests UX and DB/API; remain excluded pending owner decision. No standalone category/media/redirect admin screens are defined by current Phase 1 UX.
+- The matrix remains design-only. Automated tests created/executed: none. OpenAPI validation: none.
+- Next: consolidate owner/client decision list and host evidence requirements; then produce a decision pack that can be sent without ambiguity. Backend remains gated.
+
+
+## Latest exact-head CI evidence — 2026-12-14
+
+PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documentation Quality run #49312688739, which completed with failure. Job #151734226340 returned `steps=null` and `logs_url=null`. No executable validator step or content failure is evidenced. Exact-head validation remains NOT VERIFIED / BLOCKED. Do not retry blindly or weaken workflows.
+
+
+## 13. Mandatory future-phase readiness principle — 2026-12-14
+
+- New controlling project design constraint: `docs/04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md`, commit `bc9d955105d245f88ef69938469ac504d57e024a`.
+- Phase 1 must be a complete useful release while preserving safe additive evolution for later approved roadmap phases. Avoid core rewrites, destructive data migrations, duplicated rules and breaking contracts.
+- This is not permission to implement speculative features. No future-only tables/screens, microservices, queues or integrations until separately scoped and justified.
+- Database Design updated in commit `f8781fa0be98032e1fead8346fd52b29e33906b0`.
+- Standard is prospective; no claim that current code conforms. Next safe work: map every Phase 1 module/data/API decision against future capability pressure and the new checklist, then resolve contract/host/security/G4/CI gates before implementation.
+
+
+## 14. Phase 1 future capability compatibility review — 2026-12-14
+
+- Added `docs/04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md`, commit `1f317836943e481bcdcb5b1956d2e7ed6c2b85ae`.
+- Maps each Phase 1 bounded area to later capabilities already named in Database Design and sets concrete safeguards. Important distinctions: request/customer/work order/appointment/invoice remain separate concepts; media file and attachment relation have separate lifecycles; request history is not a generic event bus; public settings/content remain separate from operational truth.
+- This is a design review baseline. Actual source conformance audit remains outstanding; no future feature, schema or application code was implemented.
+- Next: use both future-phase readiness documents as mandatory review criteria during Phase 1 contract closure and later implementation PRs.

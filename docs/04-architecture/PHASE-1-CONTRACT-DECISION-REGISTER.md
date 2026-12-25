@@ -1,0 +1,216 @@
+# Phase 1 Contract Decision Register — HM-SERVICE-001
+
+**Version:** 1.2.2  
+**Status:** Audit and decision register; not an implementation authorization  
+**Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
+**Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
+
+## 1. Purpose and scope
+
+This register reconciles the current Phase 1 database, API, privacy, and security baselines. It separates:
+- facts already established by the repository and owner approvals;
+- technical defaults that can be specified and tested without changing product policy;
+- business, privacy, or operational decisions that require explicit owner/client approval;
+- deployment facts that cannot be resolved until the actual AzarOnline plan and domain are known.
+
+This document does not replace the source specifications, approve unconfirmed customer-facing behavior, or authorize Production operations.
+
+## 2. Verified baseline
+
+- Project: HM-SERVICE-001 — دما گستر.
+- Approved architecture: Modular Monolith; Next.js App Router + TypeScript; Laravel 13 + PHP 8.4 target; MySQL 8; REST `/api/v1`; Laravel Sanctum.
+- Target Production host direction: AzarOnline cPanel, exact plan not yet verified.
+- Public phone: `09054945338`.
+- Business hours: 08:00–20:00 Asia/Tehran, working days excluding holidays.
+- Main remains documentation-first and does not yet contain the frontend application source. PR #45 contains the first executable Next.js/TypeScript frontend foundation on its feature branch; its current exact head is `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. Do not describe the application as merged or deployed. Backend source, migrations, application API integration, and Staging remain absent.
+- PR #37 (head `801d4fe87345cf8c6966e64db3c01c8072e3dd01`) is merged. ADR-0001 and the documentation-integrity workflow are now part of main; the exact-head documentation-quality run succeeded. This validates documentation only; it is not application build/test coverage.
+- PR #40 (current head `766e18dc8a8eb8cef75a03b5780c5631f678a50b`) remains open and contains implementation backlog/readiness reconciliation; it is not yet part of main.
+- PR #32 (`302ef305...`), PR #34 (`feea6d9...`), PR #38 (`7c1501f...`), PR #40 (`766e18d...`), PR #41 (`b6cccaa...`), and PR #43 (before this reconciliation, `f3d93e1...`) remain open and unmerged. PR #43 is a documentation-only contract register; its current branch must be synchronized with main and validated before it can be considered review-ready. Absence of a workflow run is not a pass.
+- PR #41 is stacked on PR #34 (base `docs/confirm-dama-gostar-hours`); both remain open. The content/approval changes in those branches are not yet merged into `main`.
+- The current main Project Status (v2.7.0, last reviewed 2026-12-11) and Document Transfer Register (v2.7.0, last reviewed 2026-12-08) are stale relative to later application and content decisions. They still describe the frontend implementation as not started and retain outdated statements about client approvals. PR #45 now contains the frontend foundation on its feature branch, while PRs #32/#34/#41 remain open and unmerged. These distinctions must remain explicit until the relevant PRs merge.
+- The GitHub integration cannot read branch-protection settings because the connected integration lacks repository-administration permission. Do not treat protection as enabled until the owner verifies it.
+- Vercel account context is available, but the inspected account currently reports a Hobby personal team with no linked Git projects. Account setup alone does not establish a GitHub-linked project or a successful Preview deployment.
+- Public UX specifications for stages 10.1–10.8 and the Admin UX screens are present on main, including About, Contact, Shared Shell, and the admin Login/Dashboard/Requests/Services/Portfolio/Blog/Settings specifications. PR #38 remains open and adds a more detailed visual handoff for Portfolio and Blog; it is not a replacement for the existing page specifications.
+- The Design System files are present on `main` under `docs/03-design-system/`. The final brand palette remains provisional pending exact sampling from canonical source assets and rendered contrast verification. PR #38's visual handoff also remains unmerged; its reported contrast findings must be preserved, including the 4.4963:1 neutral text/surface pair as a failure rather than rounded to a pass.
+- The approved brand asset originals are recorded in PR #32. Owner approval permits public use and adaptation; originals must remain unchanged and derivatives must be stored separately with provenance. The promotional banner must not be represented as a completed client project without separate evidence.
+- Owner-confirmed business hours are 08:00–20:00 Asia/Tehran on working days excluding holidays. The corrected public phone number is `09054945338`. These approvals are recorded in the open content PRs and must be reconciled into the canonical main-branch status and content baseline.
+
+## 3. Current contract gaps
+
+### 3.1 Database
+
+| ID | Gap | Current evidence | Required resolution |
+|---|---|---|---|
+| DB-01 | Preferred contact representation | PRD means one optional preferred-contact time; DB/API now use `preferred_contact_time` | Meaning is resolved as time, not channel. Owner/client must select absolute datetime vs time-window representation; no call/channel field. |
+| DB-02 | Request status vocabulary | Database Design now restricts status to the six PRD machine values; transition graph is not yet enumerated | Owner/client approves allowed transitions, terminal/reopen behavior and Persian display labels before status API/migrations. |
+| DB-03 | Initial history event | Initial `New` history row is required but event name/actor/note semantics are not fully frozen | Define initial event as part of DB/API contract; system actor is nullable and timestamp is server-generated. |
+| DB-04 | History immutability | History is described as immutable, but enforcement and correction process are unspecified | Application exposes append-only history; no update/delete endpoint. Corrections use a separately audited compensating event if ever required. |
+| DB-05 | Foreign-key/delete behavior | General preservation rules exist; exact FK actions are not mapped per relation | Produce a relation-by-relation FK matrix before migrations. Historical requests/history must not cascade-delete with content. |
+| DB-06 | Attachment lifecycle | Private attachment relation exists; retention and orphan cleanup are unresolved | Specify transactional attach/detach and orphan cleanup after owner-approved retention policy. |
+| DB-07 | Preferred contact timezone | No timezone contract exists for a future datetime value | If a datetime is approved, store UTC and render in Asia/Tehran; if it is a time-of-day/period preference, store a timezone-independent enumerated value. Owner decision required first. |
+
+### 3.2 API
+
+| ID | Gap | Current evidence | Required resolution |
+|---|---|---|---|
+| API-01 | OpenAPI | OpenAPI 3.x is required but no schema file is present on `main` | Add versioned OpenAPI document and validate it in CI. |
+| API-02 | Exact envelope | Success/error fields are described, but nullability and status-specific payloads are not frozen | Define reusable JSON schemas and contract tests. |
+| API-03 | Error code catalogue | API Contract now proposes stable machine identifiers and initial HTTP mapping | Freeze reusable OpenAPI response schemas and test endpoint-specific code/status mappings; do not expose framework exception names. |
+| API-04 | Pagination | Engineering default is page/per_page, default 10, min 1, max 100, deterministic unique tie-breaker | Proposed technical default; encode in OpenAPI and tests. No cursor pagination needed for Phase 1 unless measured scale justifies it. |
+| API-05 | Sorting/filtering | Allowlisting is required but fields and semantics are not enumerated | Publish per-endpoint allowlists; reject unknown sort/filter keys rather than silently accepting them. |
+| API-06 | Request retries/idempotency | API Contract now proposes UUID Idempotency-Key, stored as SHA-256 hash with unique constraint, same-payload replay and 409 on different-payload reuse | Add request+initial history+key hash atomically; key lifetime follows request-record retention; no separate TTL. Add replay/conflict/atomicity tests. |
+| API-07 | Upload protocol | API Contract prefers direct multipart for initial bounded Phase 1 request form; temporary upload only if host constraints require it | Freeze direct multipart only after host/proxy/PHP request-size evidence; if fallback is needed, document token lifecycle separately. |
+| API-08 | Upload response/private access | API Contract requires private attachment metadata, opaque references and per-record authorization; no public URL | Define field-level OpenAPI schemas and tests for validation, private access, and unauthorized reads. |
+| API-09 | Rate limits | Named buckets proposed for public request creation/reads and admin login/reads/writes | Numeric thresholds, headers and retry guidance remain for abuse/load and host-capacity review; test 429 behavior. |
+| API-10 | Cache/revalidation | Public cache rules and protected revalidation are only conceptual | Public published content may be cached; admin, request, auth, and private media responses must be `private, no-store`. Revalidation endpoint requires authenticated signature, timestamp/replay protection, and allowlisted paths/tags. |
+
+### 3.3 Security and privacy
+
+| ID | Gap | Current evidence | Required resolution |
+|---|---|---|---|
+| SEC-01 | Sanctum topology | Frontend/API origin is not selected | Decide same-origin or cross-subdomain only after domain and host evidence; then freeze stateful domains, CORS, CSRF, cookie and proxy settings. |
+| SEC-02 | Session expiry | Idle and absolute expiry are required but unspecified | Choose explicit durations before Production; document session invalidation and test it. |
+| SEC-03 | Admin recovery | Secure recovery is required but no recovery channel is verified | Do not implement email/SMS recovery until a monitored channel is confirmed; define controlled owner-operated recovery for initial release if no verified channel exists. |
+| SEC-04 | Upload limits | PRD and Security agree on provisional JPEG/PNG/WebP, 5 MB/image, max 3; API Contract now repeats the same proposal | Shared policy is aligned; total request-body limit, host feasibility, retention and orphan cleanup remain open. |
+| SEC-05 | Retention/deletion | Request-data retention and deletion/anonymization are explicitly unresolved | Owner/client must approve retention period, deletion triggers, legal holds, backup expiry and handling of attachments. No duration may be invented. |
+| SEC-06 | Log retention | Log classes are defined; retention periods and access owners are not | Define per-log retention and access roles before Production; never include passwords, tokens, cookies, or unnecessary request PII. |
+| SEC-07 | Backup/RPO/RTO | Requirements listed but values and runbook are absent | Owner sets business recovery expectations; hosting plan determines achievable backup/restore. Verify with a restore rehearsal. |
+| SEC-08 | Incident responsibilities | Response process is conceptual | Assign named operational responsibility and client notification path before Production. |
+
+## 4. Proposed technical defaults for review
+
+These are engineering proposals, not silent product decisions:
+
+1. **Identifiers:** public tracking references must be cryptographically random and independent of database primary keys. Do not expose sequential IDs as public secrets.
+2. **History:** request status and history insertion occur in one database transaction. History rows are append-only at the application/API layer.
+3. **Ordering:** paginated admin lists use deterministic ordering with a unique tie-breaker to prevent duplicate/missing records between pages.
+4. **Validation:** reject unknown sort/filter parameters and invalid state transitions with stable 4xx error codes.
+5. **Caching:** authenticated/admin/request/private attachment responses are never shared-cacheable. Public published content may use bounded cache/revalidation.
+6. **Uploads:** validate file signature and decoded image content, enforce request and per-file byte limits, generate random storage names, re-encode accepted images where practical, and store customer attachments outside the public web root or on a private disk.
+7. **Secrets:** environment-specific secrets remain outside Git and are never exposed to browser bundles or build logs.
+8. **Time:** persist absolute timestamps in UTC; use Asia/Tehran for display. Do not convert a time-of-day preference into a UTC timestamp without an owner-approved meaning.
+9. **Database:** use explicit FK constraints and transactions; avoid cascading deletion of service requests, status history, or audit evidence.
+10. **Testing:** migrations must run against a disposable MySQL-compatible test database; API schema, authorization, privacy, retry, upload, pagination and status-history behavior must have automated tests.
+
+## 5. Owner/client decisions required
+
+The following cannot be safely invented by engineering:
+
+- Exact request status labels and permitted transitions.
+- Whether preferred contact time is represented as an absolute date/time or a defined time window; it is not a call/channel preference.
+- Whether request tracking is exposed to customers and what information it may reveal.
+- Public confirmation of the provisional image upload limits.
+- Request-data retention, deletion, anonymization and attachment retention policy.
+- Whether an email or SMS channel is monitored and approved for administrator recovery or notifications.
+- Business recovery expectations (RPO/RTO) and acceptable downtime.
+- Named operational owner for security incidents and client notification.
+- Final public service catalogue and any customer-facing content still awaiting approval.
+
+These decisions must be recorded with approver and date before the relevant implementation/release gate.
+
+## 6. Host-dependent decisions
+
+Do not lock these until the exact AzarOnline product/plan and domain are available:
+
+- PHP 8.4 and Composer versions.
+- MySQL 8 compatibility/version and connection limits.
+- Persistent Node.js process support for Next.js SSR.
+- SSH, process manager, queue worker, scheduler/cron and rewrite/reverse-proxy support.
+- File storage permissions and upload limits.
+- TLS, subdomains, DNS, trusted proxy behavior and backup/restore capabilities.
+- Same-origin vs cross-subdomain Sanctum configuration.
+
+The host verification is an operational gate; it does not silently authorize changing ADR-0001.
+
+## 7. Implementation gate sequence
+
+1. Obtain owner/client decisions in Section 5.
+2. Resolve host/domain evidence in Section 6 when available.
+3. Freeze database relationship/FK/status matrix and OpenAPI schemas.
+4. Add contract validation to CI.
+5. Scaffold the approved monorepo and environment templates.
+6. Implement auth, request intake, private uploads and status history as the first end-to-end vertical slice.
+7. Add public content and admin CRUD slices.
+8. Run Staging, security, accessibility, backup-restore and client acceptance gates.
+9. Production only after explicit owner authorization.
+
+## 8. Out of scope
+
+This register does not authorize CRM, customer accounts, scheduling, dispatch, work orders, accounting, inventory, ecommerce/payments, SMS automation, WhatsApp integration, mobile applications, AI automation, or multi-admin role management in Phase 1.
+
+## 9. Review checklist
+
+- [ ] Owner/client decisions are captured with approver and date.
+- [ ] Database/API/security specs are reconciled to this register.
+- [ ] OpenAPI validates in CI.
+- [ ] Contract and security tests pass on exact PR head.
+- [ ] Host and domain gates are evidenced.
+- [ ] No privacy/retention policy has been invented.
+- [ ] No architecture change has been made without a new ADR and owner approval.
+- [ ] No Staging/Production deployment is claimed without evidence.
+
+
+## 10. Review evidence and immediate reconciliation
+
+At the 2026-12-12 reconciliation, PR #37 is merged; PRs #32, #34, #38, #40, #41, #43, and #45 remain open and unmerged. PR #45 is a Draft frontend foundation with exact-head Web Quality success on `4676b33f0aabbeacb82118ca68beee6a45ae6b87` (run #48950483920). This run covers source tests, lint, typecheck, and production build for that PR head only; it does not establish browser, accessibility, Staging, or Production readiness.
+
+The next repository work must:
+1. Keep this contract register synchronized with the current main baseline and all relevant open PR heads; do not copy stale main-branch status into a newer branch.
+2. Keep Issue #42 open until the DB/API/privacy/security decisions, OpenAPI schemas, contract tests, and exact-head CI evidence satisfy its acceptance criteria.
+3. Preserve the approved ADR-0001 architecture. The hosting plan/domain remains an operational evidence gate, not permission to change the stack.
+4. Keep PR #45 separate from main until its lockfile, reproducible dependency installation, exact-head CI, design integration, and applicable UX QA are complete.
+5. Do not start migrations, backend request persistence, admin authentication, or private upload implementation until the corresponding contract and host/security gates are closed.
+6. Do not claim Staging or Production readiness without actual environment and acceptance evidence.
+
+## 11. Cross-document contract conflicts — 2026-12-13
+
+Endpoint-level reconciliation against the PRD and Admin UX found material conflicts that were not explicit in the prior gap tables:
+
+| ID | Conflict | Evidence | Required decision |
+|---|---|---|---|
+| CON-01 | Request status vocabulary | PRD §5 defines six canonical values; DB/API/Admin UX drafts now use those values | Machine vocabulary RESOLVED against PRD. Owner/client still approves transition graph, terminal/reopen behavior and final Persian labels. No migrations or status API before that approval. |
+| CON-02 | Service selection requiredness | PRD §4 requires service; DB/API now require non-null service_id and exclude generic requests | Requiredness RESOLVED against PRD. Only active/published services selectable; approved catalogue remains client-dependent. |
+| CON-03 | Blog vs articles API naming | Public `/blog` and `/blog/[slug]`; admin `/admin/blog` routes per merged PR #25; API resource `/api/v1/articles` | Route/resource mapping RESOLVED. No public `/articles` route; keep UI and API presentation/resource names distinct. |
+| CON-04 | Preferred-contact meaning | PRD, DB and API define one optional preferred-contact time; no preferred channel | Meaning RESOLVED as time only. Owner/client selects absolute datetime vs time window; timezone rules follow that choice. |
+| CON-05 | Upload policy and transport | PRD/Security/API align on provisional JPEG/PNG/WebP, 5 MB/image, max 3 and direct multipart preference | Shared proposal aligned; total body limit, host feasibility, retention, orphan cleanup and private download schemas remain open. |
+| CON-06 | Admin notes semantics | PRD permits internal notes only where approved; DB/API exclude freeform `admin_notes`; status-history note remains event-scoped | General admin notes EXCLUDED pending explicit approval. The optional status-history note is not a general notes module. |
+
+The endpoint-level coverage and conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. These conflicts are deliberately not resolved by engineering inference. Issue #42 remains open.
+
+
+## 12. Superseding cross-document reconciliation — 2026-12-14
+
+See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md). This addendum supersedes the earlier blanket “all six unresolved” wording in §11 where the PRD already provides a canonical answer:
+
+- CON-01 status vocabulary is aligned to the PRD six-value set; transition graph, terminal/reopen behavior and Persian labels remain open.
+- CON-02 service is required for every submitted request; generic/no-service requests are excluded from the current baseline. DB/API must be non-null; approved active/published catalogue remains client-dependent.
+- CON-03 public routes remain /blog and /blog/[slug]; /admin/blog (and its existing new/edit routes) is the admin route per merged PR #25; API articles is a resource mapping, not a public route conflict.
+- CON-04 preferred contact means optional preferred contact time, not channel; exact value representation remains owner-dependent.
+- CON-05 upload limits remain provisional; direct multipart is a preferred technical default only if host limits support it. Retention and total request limits remain open.
+- CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
+
+Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence or private-upload implementation is authorized. Exact-head quality evidence remains NOT VERIFIED.
+
+
+## 13. Source-document alignment checkpoint — 2026-12-14
+
+
+
+Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and admin notes are excluded pending approval. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, admin-note policy, host evidence and exact-head validation remain open.
+
+## 14. Technical contract proposals and remaining owner gates — 2026-12-14
+
+API Contract and OpenAPI Coverage now propose: UUID `Idempotency-Key` with SHA-256 hash stored uniquely with request; same-payload replay and 409 conflict on key reuse with a different payload; key lifetime follows request retention; page/per_page pagination default 10/max 100/min 1 with deterministic ordering; stable machine error catalogue; named rate-limit buckets; direct multipart as preferred initial upload transport with shared provisional PRD/Security limits (JPEG/PNG/WebP, 5 MB each, max 3); and status-history notes scoped to one immutable event. These are engineering proposals, not a frozen OpenAPI schema.
+
+Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; approval/exclusion of general admin notes; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
+
+
+
+## 15. Owner/client decision collection pack — 2026-12-14
+
+A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, general admin-note exclusion recommendation, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
+
+
+## 16. Hosting procurement status correction — 2026-12-14
+
+Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact hosting plan was to be supplied later. No plan-specific technical evidence exists yet. All runtime, PHP/MySQL version, SSH/Composer, cron/worker, storage/private-file, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. Do not treat the provider preference as a purchased service or as proof of platform capability. Host-dependent API, upload and Sanctum topology decisions remain blocked until a plan is selected and non-secret evidence is inspected.

@@ -40,3 +40,16 @@ The project was designed in conversation before this repository was created. Som
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
 Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
+
+
+- [Phase 1 Client / Project Owner Decision Request](04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md) — unsent draft for the remaining business/privacy decisions; not an approval record.
+
+- [Phase 1 API Contract Test Matrix](06-api/PHASE-1-CONTRACT-TEST-MATRIX.md) — test-design baseline; no automated tests have been created or executed by this document.
+
+- [Phase 1 Admin API Resource Decomposition](06-api/PHASE-1-ADMIN-API-RESOURCE-DECOMPOSITION.md) — proposed resource-level endpoint capabilities and open contract decisions; not frozen OpenAPI.
+
+- [Phase 1 Admin API Operation Inventory](06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md) — reconciled against Admin UX Roadmap and detailed screen specifications; candidate operations only.
+
+- [Architecture Evolution and Future-Phase Readiness](04-architecture/ARCHITECTURE-EVOLUTION-AND-FUTURE-PHASE-READINESS.md) — mandatory design constraints for Phase 1 and later approved phases; evolutionary architecture, no speculative implementation.
+
+- [Phase 1 Future Capability Compatibility Matrix](04-architecture/PHASE-1-FUTURE-CAPABILITY-COMPATIBILITY-MATRIX.md) — maps Phase 1 bounded areas to already-documented future capability pressures and required extension safeguards; review baseline only.
