@@ -14,19 +14,21 @@
 
 ## 2. Response shape
 
-Success:
-- success: true
-- message: optional human-readable message
-- data: resource or result
-- meta: pagination or other metadata when relevant
+Success responses with a body (200/201):
+- `success: true`
+- `message`: optional human-readable message
+- `data`: typed resource or operation result; required when a success body is returned
+- `meta`: optional metadata; paginated collections use `meta.pagination` with `page`, `per_page`, `total`, and `last_page`
 
-Error:
-- success: false
-- message: safe user-facing message
-- errors: optional field-level validation errors
-- code: stable machine-readable error code
+A 204 response has no body and is used only when the operation contract explicitly declares no representation (for example, a successful logout or detach action if selected by the final operation schema). Do not wrap a 204 response in JSON.
 
-HTTP codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500, 503. Do not expose stack traces or secrets.
+Error responses:
+- `success: false`
+- `message`: safe user-facing message
+- `code`: stable machine-readable error code
+- `errors`: optional field-keyed arrays of safe validation messages; omit when not applicable
+
+Use the stable status/code mapping in Section 8. Do not expose stack traces, SQL details, storage paths, secrets or session values.
 
 ## 3. Authentication
 
@@ -82,15 +84,15 @@ Protected by server-side admin authorization:
 - GET /admin/service-requests/{id}/history
 - The candidate Phase 1 operations and canonical API paths are maintained in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`; use that inventory rather than generic CRUD shorthand. Services, portfolio, articles, requests and settings have scoped resource operations. Category endpoints are lookup-only; media supports scoped content upload/attach/delivery and private request attachment reads; redirects are created as a side effect of published slug changes and resolved publicly. No standalone category/media/redirect CRUD screen or broad management API is implied without an approved scope change.
 
-Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from Phase 1 pending explicit approval.
+Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from the Phase 1 baseline; reintroduction requires formal owner-approved scope/data-model change.
 
 ## 7. Pagination and query rules
 
-Use page/per_page pagination for Phase 1. Engineering default: `per_page=10`, maximum `100`, minimum `1`; invalid values return `422 VALIDATION_ERROR`. Use deterministic ordering with `created_at` plus unique `id` tie-breaker. Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
+Use `page` and `per_page` pagination for Phase 1. Engineering default: `page=1`, `per_page=10`, minimum `1`, maximum `100`. Unknown or unsupported query keys return `422 INVALID_QUERY_PARAMETER`; invalid values for known pagination/filter fields return `422 VALIDATION_ERROR`. Use deterministic ordering with the selected sort field and unique `id` tie-breaker (default newest-first by `created_at`, then `id`). Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
 
 ## 8. Error codes
 
-Use stable machine codes, independent of framework exception names. Initial catalogue proposal: `INVALID_QUERY_PARAMETER` (400), `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` (409), `UPLOAD_TOO_LARGE` (413), `UNSUPPORTED_MEDIA_TYPE` (415), `VALIDATION_ERROR` / `INVALID_UPLOAD_CONTENT` (422), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500), and `SERVICE_UNAVAILABLE` (503). Map endpoint-specific status behavior in OpenAPI. Field errors should be actionable; Persian presentation belongs in the UI layer.
+Use stable machine codes, independent of framework exception names. Initial catalogue: `MALFORMED_REQUEST` (400); `UNAUTHENTICATED` (401); `FORBIDDEN` (403); `NOT_FOUND` (404); `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT` (409); `UPLOAD_TOO_LARGE` (413); `UNSUPPORTED_MEDIA_TYPE` (415); `INVALID_QUERY_PARAMETER`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT` (422); `RATE_LIMITED` (429); `INTERNAL_ERROR` (500); `SERVICE_UNAVAILABLE` (503). `INVALID_QUERY_PARAMETER` is reserved for unknown/unsupported query keys; `VALIDATION_ERROR` covers invalid values for recognized parameters and invalid request fields. `MALFORMED_REQUEST` covers malformed JSON or structurally unreadable request bodies. Upload-specific codes apply only when the relevant upload operation and policy are approved. Map endpoint-specific status behavior in OpenAPI. Field errors should be actionable; Persian presentation belongs in the UI layer.
 
 ## 9. Caching and revalidation
 
@@ -98,7 +100,7 @@ Public content can be cached according to freshness rules. Private requests, adm
 
 ## 10. API acceptance
 
-Every endpoint has request/response schema, auth requirements, validation, status codes, error codes, pagination, rate limits, privacy classification, and tests. OpenAPI is validated in CI. API and frontend contracts are tested together.
+Every endpoint has request/response schema, auth requirements, validation, status codes, error codes, pagination, rate limits, privacy classification, and tests. Shared envelope/error/query acceptance cases are defined as API-001–010 in `PHASE-1-CONTRACT-TEST-MATRIX.md`; endpoint-specific cases remain linked from the operation inventory. OpenAPI must be validated in CI. API and frontend contracts are tested together.
 
 ## 11. Operation inventory authority
 

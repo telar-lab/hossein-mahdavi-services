@@ -20,7 +20,7 @@ This reconciliation does not create new business policy. It adopts explicit PRD 
 | CON-03 | Blog vs articles | Public canonical routes remain `/blog` and `/blog/[slug]` per PRD §3. Admin content-management routes remain `/admin/blog`, `/admin/blog/new`, and `/admin/blog/[id]/edit` per the already-merged Admin UX Roadmap (PR #25). The newer Admin Panel UX draft must follow that canonical route. The API resource may be named `articles`; document this as a deliberate presentation/resource mapping, not a route conflict. No public `/articles` route is implied. | API operation paths and any redirects must be documented consistently in the eventual OpenAPI and SEO route map. |
 | CON-04 | Preferred contact | The PRD defines one optional field: preferred contact **time**. It is not a preferred contact channel. Phone remains required; WhatsApp/calls are external channels and are not automatically captured. Do not add a channel selector or conflate channel and time. | The value shape remains open: exact datetime vs time window. Owner/client must choose before DB/API schema is frozen. If absolute datetime is selected, store UTC and display Asia/Tehran; if a time window is selected, use a timezone-independent enum. |
 | CON-05 | Upload policy and transport | Attachment remains optional. Security proposal is JPEG/PNG/WebP, max 5 MB per image, max 3 images. For the initial bounded form, direct multipart is the preferred engineering default if verified host/request limits support it; temporary upload is a separate alternative only if evidence requires it. Private storage and per-record authorization are mandatory. | The file types/count/size are provisional, not approved. Owner/client confirmation, total request-body limit, retention/deletion, failed-upload cleanup, and host capacity remain open. No upload endpoint or migration may be frozen yet. |
-| CON-06 | Admin notes | If ever included, notes are internal operational data and must never be exposed as customer-visible messaging. Current Admin UX already makes the field conditional on separate approval. | Phase 1 inclusion, append/edit/delete policy, audit history, retention, API exposure and export visibility require explicit owner/client approval. Until then, keep notes disabled and do not implement an endpoint or user-facing control. |
+| CON-06 | Admin notes | If ever included, notes are internal operational data and must never be exposed as customer-visible messaging. Current Admin UX already makes the field conditional on separate approval. | Resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the optional event-scoped append-only status-history note remains. Reintroduction requires a formal owner-approved scope/data-model change. |
 
 ## 3. Required document alignment
 
@@ -30,7 +30,7 @@ The following edits are required before PR #43 can be considered contract-review
 2. Database design: make the service relation mandatory for new requests; retain historical service identity and prevent content deletion from cascading into requests.
 3. API contract/coverage: require service on request creation; keep API `articles` mapped to public `/blog`; represent preferred contact as optional time only, with the value type explicitly unresolved.
 4. Security/API upload sections: retain limits as provisional; do not describe them as approved; document direct multipart as preferred only after host-size feasibility is evidenced.
-5. Admin notes: mark as excluded/disabled pending approval; do not treat an existing conceptual `admin_notes` field as authorization to expose or implement notes.
+5. Admin notes: general mutable notes are excluded from Phase 1; the legacy conceptual `admin_notes` field is not authoritative. Only the optional event-scoped status-history note remains. Reintroduction requires a formal owner-approved scope/data-model change.
 6. Contract register, PRD audit, Project Status, Event Log and Current Handoff: use the same dispositions and open gates.
 
 ## 4. Technical invariants that can be specified now
@@ -51,7 +51,7 @@ The following edits are required before PR #43 can be considered contract-review
 - Preferred contact time shape (absolute date/time or a defined time window).
 - Upload type/count/size limits and total request-body limit.
 - Request, attachment and backup retention/deletion/anonymization policy.
-- Whether admin notes are included in Phase 1 and, if so, their audit/edit/delete/export policy.
+- No Phase 1 admin-notes decision remains open. Any later reintroduction requires a separate owner-approved scope/data-model change and defined audit/edit/delete/export policy.
 - Final service catalogue and verified public content.
 - Host plan/domain capabilities affecting Node, PHP, MySQL, upload size, storage, workers, scheduler and backups.
 
@@ -73,7 +73,7 @@ Record each decision with its approver, date, evidence/source and affected docum
 
 Following the dispositions above, the PR #43 branch source baselines were aligned:
 
-- Database Design: service_id is now non-null for new requests; generic requests are excluded; only PRD status values are allowed; preferred contact is one optional time field with representation still open; admin notes are excluded pending approval.
+- Database Design: service_id is now non-null for new requests; generic requests are excluded; only PRD status values are allowed; preferred contact is one optional time field with representation still open; general mutable admin notes are excluded from the Phase 1 baseline; reintroduction requires formal owner-approved scope/data-model change.
 
 - API Contract: service is required; preferred contact is time rather than channel; canonical six status values are listed; public /blog and admin /admin/blog are mapped to API articles resources.
 
@@ -85,7 +85,7 @@ These are documentation contract updates only. No migration, OpenAPI file, endpo
 
 ## Status-history note clarification — 2026-12-14
 
-The PRD permits an optional note on a status-history event. This is not the same as a general editable `admin_notes` field. The Database Design retains `request_status_histories.note` only as an optional event-scoped reason tied to the actor, old/new status and timestamp; it is append-only. General freeform admin notes remain excluded from Phase 1 pending explicit approval. The API Contract and Admin Panel UX specification now state this distinction.
+The PRD permits an optional note on a status-history event. This is not the same as a general editable `admin_notes` field. The Database Design retains `request_status_histories.note` only as an optional event-scoped reason tied to the actor, old/new status and timestamp; it is append-only. General freeform admin notes are excluded from the Phase 1 baseline; reintroduction requires formal owner-approved scope/data-model change. The API Contract and Admin Panel UX specification now state this distinction.
 
 ## Technical API defaults added — 2026-12-14
 

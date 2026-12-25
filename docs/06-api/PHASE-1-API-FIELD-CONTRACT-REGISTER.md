@@ -27,9 +27,10 @@ A field listed as *candidate* is not a frozen wire contract. Where the source do
 | API root | `/api/v1` | Established |
 | Transport | HTTPS outside local development | Established |
 | Resource representation | JSON; multipart only for operations with uploads | Upload transport still host-gated |
-| Success envelope | `success: true`, optional `message`, typed `data`, optional `meta` | Shape known; exact nullability/status behavior pending OpenAPI |
-| Error envelope | `success: false`, safe `message`, stable machine `code`, optional field-keyed `errors` | Shape known; endpoint mapping pending |
-| Pagination | `page`, `per_page`; default 10, minimum 1, maximum 100; deterministic order with unique tie-breaker | Engineering proposal; exact metadata fields to freeze |
+| Success envelope | Body-bearing 200/201: `success: true`, optional `message`, required typed `data`, optional `meta`; paginated lists use `meta.pagination` | Technical response convention; endpoint schemas remain to be authored |
+| 204 response | No response body; use only for an operation whose contract explicitly has no representation | Technical response convention |
+| Error envelope | `success: false`, safe `message`, stable machine `code`, optional field-keyed `errors` arrays | Technical response convention; endpoint-specific mapping remains to be authored; see API-001–010 |
+| Pagination | `page` default 1; `per_page` default 10, minimum 1, maximum 100; deterministic order with unique tie-breaker; paginated responses use `meta.pagination.{page,per_page,total,last_page}` | Engineering response convention; endpoint schemas remain to be authored |
 | Search/filter/sort | Server-side; per-endpoint allowlists; reject unknown keys | Allowlist values still to be enumerated per operation |
 | Authentication | Laravel Sanctum SPA/session; secure HttpOnly cookie; CSRF for state-changing browser requests | Origin/cookie topology host-gated |
 | Private responses | Admin, request, auth, and private-media responses use `Cache-Control: private, no-store` | Required security invariant |
@@ -41,7 +42,7 @@ A field listed as *candidate* is not a frozen wire contract. Where the source do
 
 | Code | HTTP | Meaning |
 |---|---:|---|
-| `INVALID_QUERY_PARAMETER` | 400 | Malformed or unsupported query parameter |
+| `MALFORMED_REQUEST` | 400 | Malformed JSON or structurally unreadable request body |
 | `UNAUTHENTICATED` | 401 | Valid admin session required |
 | `FORBIDDEN` | 403 | Authenticated actor cannot perform operation |
 | `NOT_FOUND` | 404 | Resource unavailable without leaking private existence |
@@ -51,13 +52,14 @@ A field listed as *candidate* is not a frozen wire contract. Where the source do
 | `IDEMPOTENCY_CONFLICT` | 409 | Idempotency key reused with a different normalized payload |
 | `UPLOAD_TOO_LARGE` | 413 | Request or file exceeds final approved limit |
 | `UNSUPPORTED_MEDIA_TYPE` | 415 | Unsupported request/file media type |
-| `VALIDATION_ERROR` | 422 | Field or business validation failed |
+| `INVALID_QUERY_PARAMETER` | 422 | Unknown or unsupported query key |
+| `VALIDATION_ERROR` | 422 | Invalid value for a recognized field/query parameter or business validation failed |
 | `INVALID_UPLOAD_CONTENT` | 422 | File signature/decoded content invalid |
 | `RATE_LIMITED` | 429 | Named rate-limit bucket exceeded |
 | `INTERNAL_ERROR` | 500 | Safe generic internal failure |
 | `SERVICE_UNAVAILABLE` | 503 | Temporary service unavailability |
 
-The final OpenAPI must map these per operation and define which response codes have an envelope, an empty body, or a retry hint. Framework exception names and internal diagnostics must never be exposed.
+The final OpenAPI must map these per operation and define which response codes have an envelope, an empty body, or a retry hint. `INVALID_QUERY_PARAMETER` is for unknown/unsupported query keys; `VALIDATION_ERROR` is for invalid values of recognized parameters or request fields. `MALFORMED_REQUEST` is reserved for malformed/unreadable request bodies. Framework exception names and internal diagnostics must never be exposed.
 
 ## 3. Public service request
 

@@ -64,14 +64,13 @@ Current shared PRD/Security proposal:
 
 The total HTTP request-body limit cannot be finalized until the actual hosting plan, proxy and PHP limits are verified. No upload endpoint or migration may be frozen before this check. If direct multipart is not supported, a separate temporary-upload token lifecycle must be reviewed.
 
-## 4. General administrator notes
+## 4. General administrator notes — Phase 1 scope boundary, not a pending decision
 
-The PRD mentions internal notes only where approved. The current Database/API proposal excludes a general mutable `admin_notes` field. The optional status-history note is separate: it belongs to one status transition, actor and timestamp, and is append-only.
+General mutable administrator notes are excluded from the Phase 1 baseline. The legacy Requests wireframe section is not implementation authority and must not be used to add a mutable `admin_notes` field, table, UI or API operation.
 
-**Engineering recommendation:** Exclude general admin notes from Phase 1; retain only event-scoped status-history notes.
+The only note-like value in the current contract is the optional `request_status_histories.note`, scoped to one status transition, actor and timestamp, and append-only. It is not a general notes module.
 
-**Decision:** ☐ Exclude general notes ☐ Include general notes with a separate approved audit/edit/delete policy  
-**If included, required visibility, edit/delete, audit and export rules:** ______________________________
+Reintroducing general administrator notes requires a separate, explicit owner-approved scope/data-model change covering visibility, edit/delete, audit, retention, export and tests. This is not a pending Phase 1 decision; no client decision is requested for this excluded capability.
 
 ## 5. Request and attachment retention
 
@@ -123,7 +122,7 @@ Do not share passwords, API keys, session cookies or private credentials in this
 | Status transitions |  | Pending |  |  |
 | Preferred contact time |  | Pending |  |  |
 | Upload policy |  | Pending |  |  |
-| General admin notes |  | Pending |  |  |
+| General admin notes | Not a Phase 1 decision | Excluded from baseline; formal scope/data-model change required for reintroduction | 2026-12-25 | Contract Decision Register §19 |
 | Retention / deletion |  | Pending |  |  |
 | Customer tracking reference |  | Pending |  |  |
 | Hosting evidence |  | Pending |  |  |
@@ -136,3 +135,13 @@ This request pack is not an approval record. No Backend, database migration, aut
 ### Hosting procurement status — owner-context correction (2026-12-14)
 
 The owner previously confirmed (2026-12-11) that the hosting/server/domain had **not yet been purchased**. AzarOnline with cPanel is the intended provider/direction only; the exact plan is to be supplied later. Therefore, no purchased-plan evidence or verified runtime capability is currently available. Do not assume Node.js/Next.js process support, PHP 8.4, MySQL 8, SSH, Composer, cron, queue/worker support, private storage, upload limits, SSL/DNS or backup/restore capability. This is a procurement/evidence gate, not a completed host verification.
+
+
+## Prior owner preferences — clarification, not client approval
+
+A prior project-owner discussion recorded two preferences that should not be re-asked as unknowns:
+
+1. **Preferred contact time:** the UI control should be an optional Select, not a free-text field and not a preferred contact-channel selector. This preference does not define the Select options or settle the persisted representation. The client-facing choices and whether they represent time windows or absolute date/time remain pending; no appointment or guaranteed callback is implied.
+2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
+
+These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.

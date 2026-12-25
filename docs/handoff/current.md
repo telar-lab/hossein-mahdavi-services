@@ -3,7 +3,7 @@
 **Project:** Dama Gostar Service Platform  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Project ID:** HM-SERVICE-001  
-**Handoff date:** 2026-12-14  
+**Handoff date:** 2026-12-24  
 **Canonical brand:** «دما گستر»  
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
 **Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
@@ -193,9 +193,52 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - New test IDs: REQ-015/016, DASH-001, ST-009, SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, PUB-010/011.
 - The API Contract and OpenAPI Coverage Matrix now defer to the UX-reconciled Admin API Operation Inventory: category endpoints are lookup-only; media endpoints are scoped; redirects are supporting slug behavior, not standalone CRUD.
 - Static cross-document audit found 145 unique test ID definitions and no undefined IDs in the operation inventory. This is not executable test or OpenAPI validation.
-- PR #66 is stacked on PR #56, current head `b876749a62de939eeb8eba3489ef2c50e1c143b6`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`.
+- PR #66 is stacked on PR #56, current head `55baa2725782bac614b882a54331fc6babd8c893`, base `575b35cc98611b13f4a1f209fe731178b5458bd8`.
 - Exact-head Documentation Quality run #51616664977 completed with failure; job #159541973036 returned `steps=null` and `logs_url=null`. No validator execution is evidenced. Exact-head validation is **NOT VERIFIED**, not PASS or an evidenced content defect. No blind retry or workflow weakening.
 - Issue #42 remains open; no backend, API endpoint, migration, auth, request persistence or private upload implementation is authorized.
+
+
+## 20. Shared response and query contract reconciliation — 2026-12-24
+
+- Follow-up work on branch `docs/42-contract-traceability-reconciliation`, based on PR #66 head `55baa2725782bac614b882a54331fc6babd8c893`, reconciles stale matrix language with the completed 50-operation traceability inventory.
+- The earlier matrix statement that CMS/admin operation decomposition was still outstanding is superseded. The remaining work is field-level DTO/query allowlists, response/error schemas, owner/host decisions, OpenAPI 3.1 and executable tests.
+- API Contract, Field-Level Contract Register and OpenAPI Coverage now agree on body-bearing 200/201 envelopes, bodyless 204, `meta.pagination`, `MALFORMED_REQUEST`/400, `INVALID_QUERY_PARAMETER`/422, `VALIDATION_ERROR`/422 and endpoint-specific conflict/upload/rate-limit mappings.
+- Added shared acceptance-design cases API-001–010. Static test-ID definitions now total 155, subject to the validation recorded in the PR; these are not executable tests.
+- No backend, endpoint, migration, auth, persistence, upload implementation, client decision, hosting change or deployment was performed. Issue #42 remains open and implementation-blocking.
+
+## 21. Database query/index plan branch reconciliation — 2026-12-24
+
+- PR #54 (`docs/54-phase1-database-query-index-plan`) is a sibling Draft PR based on PR #43 head `acf63ae91afed299b08b7caea6aed92278a2b8c9`; its live head is `a2d6c3cdeb42247a257f9ae855a7d53922109a13`.
+- PR #54 is not an ancestor of PR #56/#66 and `docs/05-database/ADMIN-QUERY-AND-INDEX-PLAN.md` is therefore absent from the PR #66 base tree. Do not describe the query/index plan as merged or assume it is included in the operation-to-test branch.
+- The sibling plan is a useful candidate-only artifact. Its unresolved points include exact/prefix/substring name/phone search semantics, date-filter timezone/boundaries, allowed sort fields, history ordering/pagination, public content ordering, admin login identifier, and actual MySQL/host/index-plan evidence.
+- No DB was provisioned, no migrations or application queries were created, and no EXPLAIN/ANALYZE or performance test was executed. Keep candidate indexes distinct from approved schema.
+- Preserve PR #54's separate lineage. Reconcile its query contract into the main contract sequence only after reviewing its exact current head and resolving the remaining query semantics; do not silently merge or copy sibling branch history.
+
+## 22. Exact-head Documentation Quality evidence — 2026-12-24
+
+- PR #67 head `6b90e3ccce79fe33f9a940fa426d0975ace45f1f`: Documentation Quality run #51639628976 (run 553) completed with failure. Job #159618813881 returned `steps=null` and `logs_url=null`; the steps endpoint returned an empty array and log retrieval returned BlobNotFound/404. No validator step is evidenced. This is **NOT VERIFIED**, not a content failure and not PASS.
+- Sibling PR #54 head `a2d6c3cdeb42247a257f9ae855a7d53922109a13`: Documentation Quality run #51625688527 (run 551) has the same pre-step failure shape; job #159572245255 returned `steps=null`, the steps endpoint was empty and logs returned BlobNotFound/404. Its validation is also **NOT VERIFIED**.
+- Do not retry blindly or weaken workflow/tests. The failures do not establish that the documentation validator ran or that document content failed.
+- The evidence above applies only to the exact SHAs named. Any later documentation commit requires a fresh exact-head check; Issue #42 remains open and no backend implementation is authorized.
+
+## 17. Issue #65 contract consistency correction — 2026-12-25
+
+- Cross-document review found the 50-operation inventory still labelled the legacy general admin-notes reference as an unresolved conflict, despite the current Database Design, API Contract and Field-Level Contract Register already excluding general mutable admin notes from Phase 1.
+- PR #67 branch now aligns §4.1 and the remaining-gates list: the legacy Requests wireframe section is stale; no general notes field/table/UI/API is in scope. Only an optional append-only note on an individual status-history event remains. Reintroduction requires a formal owner-approved scope/data-model change.
+- Change is on Draft PR #67, branch `docs/42-contract-traceability-reconciliation`; exact new head is recorded in GitHub. No OpenAPI freeze, executable API tests, implementation, client approval, merge or deployment is implied. Issue #42 remains open.
+
+## PR #67 cross-document audit and exact-head Docs validation — 2026-12-25
+
+Completed a bounded cross-document consistency pass across the Phase 1 operation inventory, field-level contract register, API Contract, OpenAPI Coverage and contract-test matrix.
+- Removed the orphaned duplicate numbered contract gate from the operation inventory.
+- Aligned OpenAPI coverage with the required typed success data, pagination metadata/defaults and the canonical 400/422 error-code semantics.
+- Repaired the Markdown endpoint table so supplemental media/redirect rows remain part of the same table; removed duplicated private-data disclosure wording.
+- Reconciled the stale claim that all CON-01–06 remain unresolved with the current partial resolutions and still-open owner/host decisions.
+- Added `tests/docs/test_api_contract_consistency.py`; the exact-head workflow executed 9 Python documentation tests, all passed.
+
+PR #67 exact head `c4a4ec15a49abff694775f7a3ee2dee9f99e76e8`; Documentation Quality run #51790052954 completed SUCCESS. The job executed the documentation-validator unit tests and repository documentation validation successfully. This is documentation integrity and static consistency evidence only; it is not OpenAPI schema validation, executable API/backend/database/security tests or implementation authorization.
+
+Issue #42 remains OPEN/BLOCKING until owner/host decisions, final schemas, executable contract/security tests and exact-head evidence satisfy its exit criteria. No backend, migrations, auth, request persistence, private uploads, merge or deployment is authorized by this documentation work.
 
 
 ## PR #56 exact-head Documentation Quality evidence — 2026-12-25

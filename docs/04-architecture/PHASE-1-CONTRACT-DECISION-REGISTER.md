@@ -1,9 +1,9 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.2.2  
+**Version:** 1.3.2  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
-**Reviewed against:** current main and open PR heads fetched on 2026-12-12; implementation evidence rechecked on exact PR #45 head
+**Reviewed against:** current main and open PR heads fetched on 2026-12-25; exact-head evidence recorded in §18
 
 ## 1. Purpose and scope
 
@@ -173,9 +173,9 @@ Endpoint-level reconciliation against the PRD and Admin UX found material confli
 | CON-03 | Blog vs articles API naming | Public `/blog` and `/blog/[slug]`; admin `/admin/blog` routes per merged PR #25; API resource `/api/v1/articles` | Route/resource mapping RESOLVED. No public `/articles` route; keep UI and API presentation/resource names distinct. |
 | CON-04 | Preferred-contact meaning | PRD, DB and API define one optional preferred-contact time; no preferred channel | Meaning RESOLVED as time only. Owner/client selects absolute datetime vs time window; timezone rules follow that choice. |
 | CON-05 | Upload policy and transport | PRD/Security/API align on provisional JPEG/PNG/WebP, 5 MB/image, max 3 and direct multipart preference | Shared proposal aligned; total body limit, host feasibility, retention, orphan cleanup and private download schemas remain open. |
-| CON-06 | Admin notes semantics | PRD permits internal notes only where approved; DB/API exclude freeform `admin_notes`; status-history note remains event-scoped | General admin notes EXCLUDED pending explicit approval. The optional status-history note is not a general notes module. |
+| CON-06 | Admin notes semantics | Current DB/API/field-level baseline excludes general mutable `admin_notes`; the optional status-history note remains event-scoped and append-only | RESOLVED for the Phase 1 baseline: general mutable admin notes are excluded. Reintroduction requires a formal owner-approved scope/data-model change. |
 
-The endpoint-level coverage and conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. These conflicts are deliberately not resolved by engineering inference. Issue #42 remains open.
+The endpoint-level coverage and remaining conflict analysis is maintained in `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`. Business, privacy and host-dependent decisions remain open where they cannot be inferred safely. Issue #42 remains open.
 
 
 ## 12. Superseding cross-document reconciliation — 2026-12-14
@@ -187,7 +187,7 @@ See [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](CONTRACT-CONFLICT-RECONCILI
 - CON-03 public routes remain /blog and /blog/[slug]; /admin/blog (and its existing new/edit routes) is the admin route per merged PR #25; API articles is a resource mapping, not a public route conflict.
 - CON-04 preferred contact means optional preferred contact time, not channel; exact value representation remains owner-dependent.
 - CON-05 upload limits remain provisional; direct multipart is a preferred technical default only if host limits support it. Retention and total request limits remain open.
-- CON-06 admin notes remain disabled pending explicit approval; no endpoint/control is authorized.
+- CON-06 is resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains. Reintroduction requires a formal owner-approved scope/data-model change.
 
 Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence or private-upload implementation is authorized. Exact-head quality evidence remains NOT VERIFIED.
 
@@ -196,21 +196,67 @@ Contract freeze remains BLOCKED. No backend, migrations, auth, request persisten
 
 
 
-Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and admin notes are excluded pending approval. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, admin-note policy, host evidence and exact-head validation remain open.
+Database Design and API Contract have now been updated on this branch to implement the PRD-based semantic reconciliation: service is required, the six PRD status values are canonical, preferred contact is time-only in meaning, article route/resource mapping is explicit, and general mutable admin notes are excluded from the Phase 1 baseline. This is documentation-level alignment, not an OpenAPI freeze or implementation authorization. Status transition graph, preferred-time representation, upload limits/retention, host evidence and exact-head validation remain open.
 
 ## 14. Technical contract proposals and remaining owner gates — 2026-12-14
 
 API Contract and OpenAPI Coverage now propose: UUID `Idempotency-Key` with SHA-256 hash stored uniquely with request; same-payload replay and 409 conflict on key reuse with a different payload; key lifetime follows request retention; page/per_page pagination default 10/max 100/min 1 with deterministic ordering; stable machine error catalogue; named rate-limit buckets; direct multipart as preferred initial upload transport with shared provisional PRD/Security limits (JPEG/PNG/WebP, 5 MB each, max 3); and status-history notes scoped to one immutable event. These are engineering proposals, not a frozen OpenAPI schema.
 
-Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; approval/exclusion of general admin notes; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
+Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. General mutable admin notes are not a pending Phase 1 decision; they are excluded from the baseline, and reintroduction requires formal scope/data-model change. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
 
 
 
 ## 15. Owner/client decision collection pack — 2026-12-14
 
-A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, general admin-note exclusion recommendation, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
+A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, Phase 1 general-admin-notes exclusion boundary and formal change-control condition, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
 
 
 ## 16. Hosting procurement status correction — 2026-12-14
 
 Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet been purchased. AzarOnline with cPanel is the intended provider/direction only; the exact hosting plan was to be supplied later. No plan-specific technical evidence exists yet. All runtime, PHP/MySQL version, SSH/Composer, cron/worker, storage/private-file, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. Do not treat the provider preference as a purchased service or as proof of platform capability. Host-dependent API, upload and Sanctum topology decisions remain blocked until a plan is selected and non-secret evidence is inspected.
+
+
+## Prior owner preferences — clarification, not client approval
+
+A prior project-owner discussion recorded two preferences that should not be re-asked as unknowns:
+
+1. **Preferred contact time:** the UI control should be an optional Select, not a free-text field and not a preferred contact-channel selector. This preference does not define the Select options or settle the persisted representation. The client-facing choices and whether they represent time windows or absolute date/time remain pending; no appointment or guaranteed callback is implied.
+2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
+
+These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
+
+## 18. Current delivery and exact-head evidence — 2026-12-25
+
+### 18.1 Current product and release posture
+- The one-week delivery target has been withdrawn by the owner. Active delivery is governed by Issue #76 (quality-first, evidence-gated milestones); no fixed Production date is set. The earlier 18–28 working-day figure remains a planning estimate only and does not override acceptance gates or authorize a forced release.
+- Main remains documentation-first; frontend source exists on the PR #63/PR #77 feature branches, not on main. PR #77 is the current Draft integration candidate based on PR #63. It does not include backend, DB migrations, API persistence, admin authentication, private upload implementation or Staging.
+- PR #77 exact head `9e73d467d6a3e17cfc905055232e6fab02cc20e2` passed Web #51790754352 (40/40 source tests, 0 dependency vulnerabilities, lint/typecheck/build), Browser #51790754363 (20 passed, 4 expected skips; responsive/navigation and Chromium axe WCAG 2.2 AA), and Docs #51790754398. This validates the frontend/CI candidate only.
+- PR #70 was closed as superseded after its 13 changed files were verified byte-identical to PR #63 head. PR #73 and #74 were closed as superseded after their changes were included in PR #77 and all exact-head checks passed. PR #69 was closed as superseded because it retained self-hosted runners for trusted same-repository events.
+
+### 18.2 Hosted-runner and governance status
+- PR #71 updates the main Documentation Quality workflow to GitHub-hosted `ubuntu-24.04` for all events, adds runner identity and a repository-wide runner-policy regression test. Exact head `28f5a87bfb90f495a76ad03efedfe409e3f70af9`; Docs run #51791574395 passed; runner identity GitHub Actions/Linux/X64; 7 tests passed; docs validation passed. PR #71 remains Draft/unmerged.
+- PR #77 is based on the hosted-only PR #63 branch and also contains the broader workflow runner-policy test. All executable project checks must remain on GitHub-hosted `ubuntu-24.04`; no local/Mac/MSI/UTM/WSL/self-hosted runner dependency is allowed.
+- Issue #33 remains open: main branch protection and required-check enforcement are not enabled or verified. The GitHub integration cannot read repository-administration settings. No repository settings were changed.
+- The separate Vercel status context has failed due the known daily deployment build-rate limit. This is not a GitHub Actions CI failure. No deployment was performed or authorized.
+
+### 18.3 Contract documentation stack and blockers
+- PR #67 exact head `988288a7d84ad46ed96ef1240b053f191123f0cf` passed Docs Quality #51790215376: 9 Python documentation tests and repository docs validation passed. The audit corrected inventory numbering, response/pagination consistency, endpoint table continuity, stale conflict status and duplicate disclosure wording. This is static documentation evidence only, not OpenAPI schema validation or executable API behavior.
+- PR #56 latest head `dfcd4e59327a878be4c25e15323cc9fcb0c6f52e` has no matching exact-head Documentation Quality run and reports `mergeable=false` against stale PR #53 base SHA `fe249676019f1c79c6d95813b26cb8bff5c15e00`; PR #53 current head is `ca02940ecf06408430737e0f0eec296d139cf290`.
+- PR #66 targets stale PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8` while PR #56 has advanced; PR #66 reports `mergeable=false`. PR #67 is mergeable against its immediate PR #66 base but its ancestor stack is not ready to land. Reconcile PR #56 first, then PR #66, before any merge review.
+- PR #53 and PR #54 currently report mergeable=true against PR #43. PR #43 itself reports mergeable=false against main; do not infer stack mergeability from child PRs.
+
+### 18.4 Owner/client and host gates remain unchanged
+- Issue #42 remains OPEN/BLOCKING. The client/owner decisions in §5 and host-dependent facts in §6 remain unresolved where stated: status transition graph/terminal reopen behavior/Persian labels; preferred-time representation; tracking-reference disclosure; request and attachment retention/deletion/anonymization; upload total-body and host limits; Sanctum origin/session/CSRF/CORS; rate limits/recovery; backup RPO/RTO/log retention/incident responsibilities; final service catalogue/content; host plan and domain.
+- The owner's prior preferences remain in force: preferred contact time is an optional Select, not free text or channel; generate a non-guessable reference internally, but do not expose it or add public lookup without approval.
+- No backend, migrations, auth, request persistence, private uploads, destructive purge, staging or Production implementation is authorized until the relevant decision and acceptance gates close. Do not treat green frontend/docs CI as full product readiness.
+
+
+## 19. Latest exact-head refresh — 2026-12-25
+
+- PR #77 latest frontend integration head `921411c01ff51b68df85bf4f9c4698e3dd86e067` adds public-origin rejection for localhost, internal/private/reserved suffixes and all IP literals. Web #51792738167, Browser #51792738162 and Docs #51792738305 all passed. Web: 40/40 source tests, 0 dependency vulnerabilities, lint/type/build; Browser: 20 passed, 4 expected skips, Chromium axe WCAG 2.2 AA; Docs: success.
+- PR #71 latest main hosted-only workflow head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` passed Docs #51792474745; GitHub Actions/Linux/X64 runner identity, 7 tests and docs validation passed. The workflow comment states the permanent hosted-only policy.
+- PR #70, #69, #73 and #74 remain closed as superseded; their changes are preserved in PR #63, PR #77 and PR #71 respectively. No PR was merged.
+- The earlier PR #77 Browser failure on head `68d8d3ad37c231bca0cfc04e42dcd947eb4ef179` was due to the `.invalid` canonical-origin fixture conflicting with the new reserved-host rejection; the fixture was changed to `example.com` and the latest head passed all three workflows.
+- PR #56 and PR #66 remain `mergeable=false` because of stale stacked ancestry; PR #43 remains non-mergeable against main. PR #67's immediate base is mergeable but the ancestor stack must be reconciled before merge review.
+- Vercel remains separately blocked by the daily deployment build limit; no deployment was performed or authorized. Issue #33 branch-protection/required-check enforcement remains open.
+- No fixed Production date; Issue #76 is the active quality-first delivery plan. Issue #42 remains open and blocks backend/API/DB/auth/request persistence/private-upload implementation pending owner/host decisions.
