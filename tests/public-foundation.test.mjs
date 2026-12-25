@@ -169,7 +169,7 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
-  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
+  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/request-service"/);
   for (const page of [portfolio, request]) assert.match(page, /index: false/);
   assert.match(blog, /index: indexingEnabled/);
 });
