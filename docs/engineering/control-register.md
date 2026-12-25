@@ -57,8 +57,8 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | AI-01 | Agent scope, tool permissions and approval boundaries | Not Applicable to Phase 1 | Not Assessed | N/A | AI/agent capabilities are explicitly excluded from Phase 1; reassess only after approved scope change |
 | AI-02 | AI evaluation, cost and latency controls | Not Applicable to Phase 1 | Not Assessed | N/A | No AI provider or AI feature is in the approved Phase 1 scope |
 | AI-03 | Agent autonomy and human approval verification | Not Applicable to Phase 1 | Not Assessed | N/A | No autonomous agent or agent tool use is in the approved Phase 1 scope |
-| DEV-06 | Public-repository CI runner isolation | Applicable | Planned (PR #71) | GitHub Actions / static regression test | Main still uses self-hosted labels until PR #71 is integrated; intended policy is GitHub-hosted Ubuntu for every project workflow while public |
-| SEC-05 | Prevent untrusted repository code from reaching persistent workstation runners | Applicable | Planned (PR #71) | Workflow policy / GitHub-hosted isolation | No Mac/MSI/WSL runner is in this project's current CI scope; exact-head CI evidence is pending |
+| DEV-06 | Public-repository CI runner isolation | Applicable | Planned — PR #71 exact-head PASS; main not integrated | GitHub Actions / static regression test | Main still uses self-hosted labels until PR #71 is integrated; exact-head Docs Quality #51704502960 passed on 9e123820df8460398841b4e0f37f470b0e4b7af1; intended policy is GitHub-hosted Ubuntu for every project workflow while public |
+| SEC-05 | Prevent untrusted repository code from reaching persistent workstation runners | Applicable | Planned — PR #71 exact-head PASS; main not integrated | Workflow policy / GitHub-hosted isolation | No Mac/MSI/WSL runner is in this project's current CI scope; exact-head Docs Quality #51704502960 passed; main remains on old workflow until integration |
 
 ## Summary
 
