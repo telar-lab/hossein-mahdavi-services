@@ -167,3 +167,11 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Run concluded failure, but the job exposed `steps=null`, the steps endpoint returned no steps, and log download returned BlobNotFound/404.
 - Therefore the documentation validator's execution is **NOT VERIFIED**. This is not a content failure and not a PASS. Do not retry blindly or weaken workflow checks.
 - Any subsequent documentation commit changes the exact head and requires a fresh evidence check; the current branch remains Draft/open/unmerged.
+
+
+## 16. Contract inventory reconciliation — 2026-12-25
+
+- During the Issue #65 cross-document review, the API operation inventory's §4.1 was found to retain stale wording that described general admin notes as an unresolved conflict, even though the current Database Design, API Contract and field-level register already exclude general mutable admin notes from Phase 1.
+- Updated §4.1 on PR #53's branch to mark the baseline decision resolved: only the optional append-only, event-scoped status-history note remains; the legacy wireframe notes section is stale and must not drive implementation.
+- Change commit: `7d6cd4f145639010808641a8744bb7c1c91c5521`. PR #53 remains Draft/open/unmerged and stacked on PR #43.
+- This is documentation reconciliation only. No API/OpenAPI, application code, database migration, test implementation, client approval, or deployment is claimed. Exact-head Documentation Quality run for this new SHA is pending/being checked; Issue #42 remains open.
