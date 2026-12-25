@@ -98,7 +98,7 @@ Search and pagination must be server-side, bounded, and preserve filters when mo
 - Attachment preview/download only through authorized private access.
 - Preferred contact time, if supplied.
 - Current status and chronological status history.
-- General freeform admin notes are excluded from Phase 1 pending explicit approval. The optional PRD status-history note is scoped to one status-change event and is never customer-visible; do not add a separate notes module or response field without approval.
+- General mutable request-level admin notes and a separate freeform notes module are excluded from Phase 1. The only permitted note is optional, append-only and attached to one specific status-history event; it is immutable with that event and never customer-visible. Reintroducing general notes requires a formal owner-approved scope and data-model change.
 
 Phone and address are personal data. Do not place them in public URLs, analytics events, or unnecessary logs.
 
@@ -201,3 +201,8 @@ The exploratory green/sage/ivory/copper admin palette previously described in th
 - White / soft neutral `#ffffff` / `#f5f7f9` for readable working surfaces.
 
 Admin density and workflow requirements remain unchanged. Apply semantic tokens, verify actual component-state contrast, and retain WCAG 2.2 AA as the acceptance target. No admin implementation is authorized until the authentication/session/CSRF/origin and API/database contracts in Issue #42 are approved and available on the integration base.
+
+
+## Contract decision alignment — 2026-12-25
+
+General mutable request-level `admin_notes` are excluded from Phase 1 as a resolved contract decision, not a pending approval. Only an optional append-only note attached to one specific status-history event is permitted. It is immutable with the event and never customer-visible. The detailed Requests wireframe was aligned to this rule in the same implementation branch.
