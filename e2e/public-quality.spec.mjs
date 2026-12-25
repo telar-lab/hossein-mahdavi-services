@@ -164,3 +164,13 @@ test("unapproved service detail slugs are not publicly routable", async ({ reque
   const response = await request.get("/services/cooling-systems");
   expect(response.status()).toBe(404);
 });
+
+
+test("portfolio and article detail slugs remain indistinguishable 404s until approved records are published", async ({ request }) => {
+  for (const route of ["/portfolio/unapproved-project", "/blog/unapproved-article"]) {
+    const response = await request.get(route);
+    expect(response.status(), route).toBe(404);
+    const body = await response.text();
+    expect(body).not.toMatch(/unapproved-project|unapproved-article|draft|private article/i);
+  }
+});
