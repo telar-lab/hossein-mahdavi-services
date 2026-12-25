@@ -20,6 +20,8 @@ Overall: Material blockers remain; no Production readiness claim.
 | DEP-011 | Admin authentication, private attachment access and operational security are not implemented | Security / Application | Admin and request workflow | Technical Owner | Blocked by DEP-003 | R2 | Complete contracts, threat review, implementation, tests and Staging evidence | Issue #42 / PR #43 |
 | DEP-012 | Backup, restore, monitoring, incident and support ownership are not established | Operations | Staging/Production operation | System Owner / Client | Open | High before release | Name owners, define RPO/RTO only if agreed, configure monitoring/backups and run a restore exercise before Production | Engineering delivery baseline |
 
+| DEP-013 | Public-repository CI still has a self-hosted runner reference on main | CI / Security | Documentation workflow and all future project CI | Technical Lead | Open / Blocking for untrusted public-fork PRs until PR #71 is integrated | High; untrusted fork code could be scheduled on persistent workstation infrastructure | Merge the reviewed PR #71 only after exact-head checks pass; keep every workflow on GitHub-hosted runners while public; require separate security qualification before any future self-hosted adoption | Issue #68; PR #71; base main SHA a03d92bcb0641ef04a9918cb415603df199d483a |
+
 ## Operating rules
 
 - Acknowledgement is not resolution. Verify the unblock condition and retain evidence.
