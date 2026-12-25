@@ -61,3 +61,58 @@ G4 is complete only when the actual homepage design source is documented, all Ph
 - PR #48 — public experience refinement
 - PR #77 — hosted CI/SEO integration candidate
 - Issue #42 — API/data/privacy/security/hosting contract gate
+
+
+## Source-derived homepage design inventory — PR #77 source head 921411c
+
+The following is an inspection of the current source, not a claim that final rendered visual acceptance is complete.
+
+### Shared visual foundations currently implemented
+
+| Element | Source-derived value/pattern |
+|---|---|
+| Primary Persian font | Vazirmatn variable font (`public/fonts/Vazirmatn-Variable.woff2`) |
+| Ink | `#20252b` |
+| Secondary ink | `#666f79` |
+| Navy | `#101923` |
+| Navy soft | `#182432` |
+| Primary blue | `#1768a8` |
+| Primary blue hover | `#125787` |
+| Blue tint | `#eaf2f8` |
+| Artwork orange | `#f39a4a` |
+| Surface | `#ffffff` |
+| Soft surface | `#f5f7f9` |
+| Border | `#d7e0e7` |
+| Strong border | `#aab9c5` |
+| Focus | `#b85b16` |
+| Card/control radius | `22px` / `12px` |
+| Container max width | `1240px` |
+| Motion preference | `prefers-reduced-motion` rules are present |
+| Responsive CSS thresholds observed | `1020px`, `980px`, `900px`, `760px`, `700px`, `640px`, `420px`, `380px` (component-specific; not one universal breakpoint set) |
+
+These values are extracted from `src/app/globals.css` at the cited PR #77 source SHA. Preserve them as the starting implementation tokens; visual QA must still verify rendered contrast and actual composition. The original emblem is used in the shared header/footer and the banner is not substituted for the live-text brand name.
+
+### Existing homepage composition
+
+1. Dark editorial hero with building-services kicker, primary headline, verified broad-activity description, direct phone CTA, in-page discovery link, activity cues and a conceptual building-systems illustration with restrained orbital decoration.
+2. Four need/category cards for cooling, heating, building installations and maintenance/repair.
+3. Dedicated cooling and heating feature sections with conceptual illustrations and scope-qualified copy.
+4. Building-installations feature section.
+5. Three-step initial contact/process explanation.
+6. Pre-contact preparation checklist.
+7. Equipment symptom explanation with explicit caution against diagnosing from a symptom alone.
+8. Closing direct-contact section with confirmed phone and business hours.
+
+### Shared shell
+
+- Header: emblem + live Persian brand name, public navigation, direct phone action, responsive mobile menu with expanded state, Escape handling and focus restoration.
+- Footer: emblem/brand, approved broad description, phone, confirmed business hours and navigation.
+- Root layout: Persian language, RTL direction, skip link, semantic main landmark, shared header/footer and Vazirmatn font variable.
+
+### Page-extension rule
+
+Use the same tokens, header/footer, CTA treatment, typography and visual hierarchy as the baseline, but design each route for its own task. Services requires service discovery and honest detail gating; About requires approved company narrative; Portfolio requires real permitted projects; Blog requires approved articles; Contact prioritizes confirmed contact details; Request Service must remain visibly unavailable until secure persistence is ready. The admin interface is a distinct operational product surface and must follow its approved admin wireframes while sharing the same brand primitives.
+
+### Verification boundary
+
+The source inspection does not prove that the client-approved rendering is pixel-identical to the current PR #77 source, nor that all responsive breakpoints and interaction states have passed manual review. Capture/review current rendered screenshots at mobile/tablet/desktop and intermediate widths before declaring G4 complete. Any difference between the customer-reviewed screenshot and current source must be reconciled before broad page implementation.
