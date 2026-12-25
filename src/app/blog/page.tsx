@@ -45,7 +45,7 @@ export default function BlogPage() {
           <div className="journal-article-grid">
             {articles.map((article, index) => (
               <article className="journal-article-card" key={article.slug}>
-                <Link className="journal-article-link" href={"/blog/" + article.slug} aria-label={"مطالعه مقاله: " + article.title}>
+                <Link className="journal-article-link" href={"/blog/" + article.slug}>
                   <ArticleArtwork tone={article.artwork} index={String(index + 1).padStart(2, "0")} compact />
                   <div className="journal-article-copy">
                     <div className="journal-article-meta">
