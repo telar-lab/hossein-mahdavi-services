@@ -150,7 +150,6 @@ Completed in the 2026-12-24 operation-to-test traceability increment (Issue #65 
 7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests.
 
 Resolved by current UX/data evidence (not open decisions): one optional article category is the current schema baseline; category/media/redirect standalone management screens are outside the current Admin UX, with lookup/scoped/supporting operations only.
-9. Exact OpenAPI response/error schemas and executable contract tests.
 
 ## 8. Validation
 
