@@ -152,3 +152,8 @@ The latest application-quality evidence is on unmerged PR #63 head `9d053ddd99a6
 - All three ran on GitHub-hosted Ubuntu 24.04 with `contents: read`.
 
 PR #63 remains Draft and stacked on PR #48. This is not a merge, G4 design acceptance, Staging verification or Production readiness. Main remains documentation-first until the frontend PR chain is safely integrated.
+
+
+### Final main-workflow CI fix validation — 2026-12-25
+
+PR #71 final head `2d30f3c138376fd42fa16116865ddba499299c9b` passed Documentation Quality #51704406051 on GitHub-hosted Ubuntu 24.04. Six Python tests passed; documentation validation passed (required files, UTF-8, local links); token permissions were `contents: read`. PR #71 remains Draft/unmerged, so main's current workflow is not yet changed. No application build or Production readiness is implied.
