@@ -245,3 +245,10 @@ Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality 
 - Live PR #66 state: Draft/open/unmerged; current head `b876749a62de939eeb8eba3489ef2c50e1c143b6`, base PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8`.
 - Exact-head Documentation Quality run #51616664977 completed with failure; job #159541973036 returned `steps=null` and `logs_url=null`. No validator step is evidenced; validation is **NOT VERIFIED**, not PASS or an evidenced content failure. No blind retry or workflow weakening.
 - This is documentation/test-design only. No executable tests, OpenAPI validator, endpoint, migration or backend implementation was created or run. Issue #42 remains open.
+
+
+## Issue #65 consistency correction — 2026-12-25 (PR #67 branch)
+
+- Corrected stale wording in the 50-operation Admin API Inventory that described general admin notes as an unresolved conflict.
+- The current Phase 1 baseline consistently excludes general mutable `admin_notes`; only an optional append-only status-history event note is retained. The older Requests wireframe note section is stale and must not drive implementation. Reintroduction requires a formal owner-approved scope/data-model change.
+- Documentation-only correction on Draft PR #67. Issue #42 remains open; no OpenAPI freeze, executable API tests, backend, migration, client approval or deployment is claimed. Exact-head CI is pending.
