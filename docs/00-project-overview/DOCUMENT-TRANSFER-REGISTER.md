@@ -117,3 +117,9 @@ PR #54's `ADMIN-QUERY-AND-INDEX-PLAN.md` now correctly states that the candidate
 - Updated `ADMIN-QUERY-AND-INDEX-PLAN.md` so every query-specific candidate in §5 is represented in the §8 candidate register. Added IDX-26–IDX-32; total candidate rows are now 32.
 - Conditional entries remain proposals only. The portfolio list-order index must choose one ordering strategy after UX confirmation; category/filter/email indexes are conditional on the final query and existing FK/unique index coverage.
 - No migrations, MySQL provisioning, EXPLAIN/ANALYZE or performance tests are claimed. Exact-head Docs CI pending.
+
+
+## PR #54 FK index verification map — 2026-12-25
+
+- Added an explicit FK index verification register in `ADMIN-QUERY-AND-INDEX-PLAN.md` §8.2. It maps 15 defined child-side FK columns plus one unresolved business-settings media relation to candidate coverage or engine-generated-index checks.
+- This avoids treating all candidate indexes as mandatory and prevents inventing an index for an undefined settings relation. Exact engine/version and index coverage remain unverified; no MySQL execution or migration is claimed.
