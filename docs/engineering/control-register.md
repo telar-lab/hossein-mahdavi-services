@@ -57,10 +57,12 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | AI-01 | Agent scope, tool permissions and approval boundaries | Not Applicable to Phase 1 | Not Assessed | N/A | AI/agent capabilities are explicitly excluded from Phase 1; reassess only after approved scope change |
 | AI-02 | AI evaluation, cost and latency controls | Not Applicable to Phase 1 | Not Assessed | N/A | No AI provider or AI feature is in the approved Phase 1 scope |
 | AI-03 | Agent autonomy and human approval verification | Not Applicable to Phase 1 | Not Assessed | N/A | No autonomous agent or agent tool use is in the approved Phase 1 scope |
+| DEV-06 | Public-repository CI runner isolation | Applicable | Planned (PR #71) | GitHub Actions / static regression test | Main still uses self-hosted labels until PR #71 is integrated; intended policy is GitHub-hosted Ubuntu for every project workflow while public |
+| SEC-05 | Prevent untrusted repository code from reaching persistent workstation runners | Applicable | Planned (PR #71) | Workflow policy / GitHub-hosted isolation | No Mac/MSI/WSL runner is in this project's current CI scope; exact-head CI evidence is pending |
 
 ## Summary
 
-- Controls recorded: 46 (43 Applicable; 3 Not Applicable to Phase 1)
+- Controls recorded: 48 (45 Applicable; 3 Not Applicable to Phase 1)
 - Verified: 2 (ARC-01 and DEV-03 within explicitly limited scope)
 - Implemented but not fully verified: governance, UX and delivery controls as listed
 - Planned / Not Assessed: material data, security, operations, design and release controls remain open
@@ -74,4 +76,9 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web Quality exists and passed only on the unmerged PR #45 head.
 3. Branch protection is disabled (main.protected=false). Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
-5. Self-hosted documentation CI routing exists only on the open PR #61 branch at this time; `main` still uses GitHub-hosted `ubuntu-24.04`, and Mac UTM runner parity is not yet evidenced.
+5. Main's current Documentation Quality workflow still uses self-hosted labels at the base SHA. Draft PR #71 proposes GitHub-hosted `ubuntu-24.04` and static regression tests. Until it is merged and exact-head checks pass, the public-fork exposure remains open; do not run untrusted fork PRs against the current main workflow.
+
+
+## Current public-repository runner policy — 2026-12-25
+
+The owner has confirmed that this repository is intentionally public during the current development period to use GitHub-hosted Actions runners. All project workflows must use GitHub-hosted runners while public. Mac, MSI, UTM and WSL runner setup is a separate workstream and is explicitly excluded from this project's current CI scope. No automatic switch to self-hosted runners is permitted if repository visibility later changes; a separate security qualification and explicit decision are required. PR #71 implements the main documentation workflow change and a static regression test. Status remains Planned until exact-head CI evidence is inspected and the PR is integrated.
