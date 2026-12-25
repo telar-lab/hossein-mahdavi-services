@@ -161,7 +161,7 @@ If a public list orders by `display_order` rather than `published_at`, its compo
 ## 6. Foreign-key and uniqueness index review
 
 The existing `FOREIGN-KEY-AND-DELETE-MATRIX.md` defines preservation-oriented FK behavior. Before migrations:
-- Every FK column must have a usable index; verify whether the selected MySQL engine creates one automatically or whether an explicit composite index already has the FK as its leftmost prefix.
+- Every defined FK column in §8.2 must have a usable index; verify whether the selected MySQL engine creates one automatically or whether an explicit composite index already has the FK as its leftmost prefix. The unresolved business-settings media relation is not an implemented FK and remains blocked until its column is defined.
 - A composite index beginning with the FK column may satisfy the FK lookup and the ordered child query. Do not add a duplicate single-column index without evidence.
 - Unique slugs, tracking codes, idempotency hashes and redirect source paths must be enforced by database unique constraints, not only application pre-checks.
 - Avoid duplicate unique/non-unique indexes over the same leading columns.
@@ -242,6 +242,31 @@ The FK/Delete Matrix includes nullable featured-media references from `services`
 These are not automatic migration instructions: confirm whether the exact MySQL engine creates a usable FK index, whether an existing composite index already covers the leftmost column, and whether a reverse-reference query is actually required. Do not create a duplicate index.
 
 The business-settings logo/media relation remains structurally unresolved in the FK matrix. No exact column name or FK index is invented here; add an index candidate only after the settings schema defines the relation.
+
+### 8.2 Foreign-key index verification register
+
+The FK/Delete Matrix contains 15 defined child-side FK columns plus one unresolved business-settings media relation. This register makes the verification obligation explicit without assuming that every FK needs a separate physical index. Before migration approval, inspect the exact engine's generated indexes and left-prefix coverage; add an explicit index only when no usable index exists.
+
+| FK relation | Child-side FK column | Candidate coverage / verification |
+|---|---|---|
+| Service category → services | `services.category_id` | IDX-27 if the category filter is used; otherwise verify engine-generated FK index |
+| Service → service requests | `service_requests.service_id` | IDX-06 begins with the FK column |
+| Service → portfolio projects | `portfolio_projects.service_id` | IDX-28 if the relation is filtered; otherwise verify engine-generated FK index |
+| Service request → request attachments | `service_request_attachments.service_request_id` | IDX-11 begins with the FK column |
+| Media file → request attachments | `service_request_attachments.media_file_id` | IDX-12 |
+| Service request → status histories | `request_status_histories.service_request_id` | IDX-10 begins with the FK column |
+| Administrator → status histories | `request_status_histories.changed_by_user_id` | No query-specific candidate; verify engine-generated FK index or add explicit coverage if absent |
+| Administrator → article author | `articles.author_user_id` | No query-specific candidate; verify engine-generated FK index or add explicit coverage if absent |
+| Administrator → media uploader | `media_files.uploaded_by` | No query-specific candidate; verify engine-generated FK index or add explicit coverage if absent |
+| Article category → articles | `articles.category_id` | IDX-30 begins with the FK column when the category-filter query is retained |
+| Portfolio project → portfolio images | `portfolio_images.portfolio_project_id` | IDX-18 begins with the FK column |
+| Media file → portfolio images | `portfolio_images.media_file_id` | IDX-19 |
+| Media file → service featured image | `services.featured_media_id` | IDX-23, subject to engine/left-prefix check |
+| Media file → portfolio featured image | `portfolio_projects.featured_media_id` | IDX-24, subject to engine/left-prefix check |
+| Media file → article featured image | `articles.featured_media_id` | IDX-25, subject to engine/left-prefix check |
+| Media file → business setting logo/reference | Settings relation not yet defined | BLOCKED: define the exact settings column/relation before proposing an index |
+
+A listed candidate is not proof that the engine requires a separate index. Composite left-prefix coverage, engine-generated FK indexes, uniqueness and write cost must be inspected together. Do not add duplicate indexes.
 
 ## 9. Required validation method
 
