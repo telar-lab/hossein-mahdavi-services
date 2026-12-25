@@ -1,6 +1,6 @@
 # Development Workflow
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Approved baseline
 
 ## 1. Branching
@@ -38,13 +38,13 @@ A PR must:
 - Review changed files and dependency changes before merge.
 - After merge, verify the resulting main branch checks.
 
-## 5. Environments and releases
-1. Local development
-2. Pull Request checks
-3. Staging deployment
-4. Client acceptance / release approval
-5. Production deployment
-6. Post-deployment smoke checks and monitoring
+## 5. Execution environments and releases
+1. All executable engineering checks run through GitHub Actions on GitHub-hosted `ubuntu-24.04` runners. This includes builds, tests, lint, type checks, documentation validation, browser/accessibility automation, security scans and deployment automation.
+2. No local workstation, Mac/MSI/UTM/WSL, self-hosted runner or deferred local-machine dependency is permitted for project execution.
+3. Staging deployment uses an approved GitHub Actions workflow after its environment, secrets, access and rollback gates are verified.
+4. Client acceptance / release approval is recorded against the exact candidate SHA and scope.
+5. Production deployment uses an approved GitHub Actions workflow only after explicit project-owner authorization.
+6. Post-deployment smoke checks and monitoring evidence are recorded against the release SHA.
 
 Production deployment is prohibited without explicit authorization from the project owner. Keep a rollback plan for every production release.
 
