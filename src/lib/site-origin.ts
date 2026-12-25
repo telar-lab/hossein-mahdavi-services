@@ -4,8 +4,25 @@ export function getPublicSiteOrigin(): URL | null {
 
   try {
     const origin = new URL(configuredOrigin);
+    const hostname = origin.hostname.toLowerCase();
+    const isIpLiteral =
+      /^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(hostname) ||
+      (hostname.startsWith("[") && hostname.endsWith("]"));
+    const isLocalOrReservedHost =
+      hostname === "localhost" ||
+      hostname.endsWith(".localhost") ||
+      hostname.endsWith(".local") ||
+      hostname.endsWith(".internal") ||
+      hostname.endsWith(".test") ||
+      hostname.endsWith(".invalid") ||
+      hostname.endsWith(".example");
+    const hasPublicDnsShape = hostname.includes(".") && !hostname.startsWith(".") && !hostname.endsWith(".");
+
     if (
       origin.protocol !== "https:" ||
+      !hasPublicDnsShape ||
+      isIpLiteral ||
+      isLocalOrReservedHost ||
       origin.username ||
       origin.password ||
       origin.pathname !== "/" ||
