@@ -172,3 +172,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - PR #54 index plan contains 25 candidate rows, IDX-01–IDX-25; a stale sentence said 22. The plan now correctly states 25 and clarifies that candidate count does not mean all candidates should become physical indexes.
 - No database or migration work was performed. Engine FK auto-index behavior, composite left-prefix coverage, duplicate indexes and query plans remain unverified until the exact MySQL-compatible host/engine is available.
 - PR #54 remains Draft/open/unmerged; Issue #42 remains open.
+
+
+## Query/index branch consistency correction — 2026-12-25
+
+- Cross-branch review of PR #54 found that its copy of the Admin API Operation Inventory retained stale wording for general admin notes, even though its Database Design and API Contract already exclude general mutable admin notes from Phase 1.
+- Corrected the inventory on PR #54's branch: the legacy Requests wireframe section is stale; no general notes field/table/UI/API is in scope. Only an optional append-only note attached to an individual status-history event remains. Reintroduction requires a formal owner-approved scope/data-model change.
+- PR #54 query/index proposal remains candidate-only: 25 candidate index rows, no migrations or MySQL EXPLAIN/ANALYZE. Its prior Documentation Quality run #51625688527 failed before any executable steps (runner_id=0, empty steps); that is NOT VERIFIED, not a content failure or PASS. New exact-head CI is pending.
