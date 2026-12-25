@@ -231,3 +231,21 @@ An existing Vercel deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` is READY with `
 - Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
 - Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
 - No conclusion about root cause of GitHub runner failures.
+
+## Current business-domain and editorial scope addendum — 2026-12-25
+
+This addendum supersedes any broader or ambiguous interpretation of the service/content scope in earlier profile snapshots.
+
+Dama Gostar's documented core domain is **building mechanical services**, particularly cooling/air-conditioning and heating systems/packages. The original client introduction records installation, commissioning, servicing, maintenance, troubleshooting and repair as activity examples; the exact public service catalogue still requires client confirmation.
+
+Ventilation/indoor-air quality, HVAC filtration, airflow/thermal comfort, preventive maintenance and building energy-use schedules are related educational subjects, not automatically commercial services. Plumbing/building installations are candidate scope only until the client confirms exact services and limits.
+
+Elevators, escalators and vertical transportation are explicitly excluded from Dama Gostar and belong to the separate Sania Elevator project. Industrial/process HVAC, factories and large-scale industrial contracting are not supported by this business baseline.
+
+The received city/service-area list is not yet approved for public display. Do not invent credentials, licences, years of experience, project history, brands, warranties, testimonials, prices, response-time guarantees or quantified savings.
+
+Current editorial records:
+- `docs/01-product/DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md`
+- `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`
+
+All eight current articles are L2 technical education. Articles 03 and 07 require heightened safety-language review. No named qualified technical reviewer or exact-version publication approval is recorded.
