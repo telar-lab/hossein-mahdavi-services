@@ -24,7 +24,7 @@ Principles:
 
 ## 3. Visual direction
 
-Persian RTL. Vazirmatn is the primary font candidate. Final color palette depends on the client's logo and brand assets. Use clear hierarchy, restrained decoration, suitable imagery, consistent spacing, and readable line lengths. Do not fabricate portfolio imagery, testimonials, credentials, or service coverage.
+The current homepage/template has been shown to and liked by the client and is the accepted public-site visual baseline. Preserve its composition; do not require A/B/C selection or recompose the homepage. Extend its source-derived visual language to each Phase 1 page using page-specific information architecture and content hierarchy. The current implementation uses Vazirmatn and a navy/blue/orange/neutral palette; exact source-derived tokens are recorded in `docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`. Verify rendered behavior before final visual acceptance. Do not fabricate portfolio imagery, testimonials, credentials, or service coverage. The admin shares brand primitives but remains a separate operational interface with its own shell and information density.
 
 ## 4. Public page inventory
 
@@ -180,3 +180,8 @@ The Phase 1 admin information architecture and interaction requirements are now 
 ## Binding owner decision — canonical brand palette (2026-12-13)
 
 Any earlier forest/teal/green/sage/ivory/copper palette or exploratory visual direction described above is superseded and must not be used for implementation. The owner selected the colors of the supplied canonical Dama Gostar logo and banner as the only approved brand source for both public and admin interfaces. The current implementation tokens and usage constraints are defined in `BRAND-COLOR-IMPLEMENTATION.md`: navy `#101923`, technical blue `#1768a8`, artwork orange `#f39a4a` (restrained accents only), accessible deep orange `#b85b16` (focus and text on light surfaces), silver `#aab9c5`, and neutral white/soft surfaces. Canonical source files remain unchanged. The palette decision is approved; rendered contrast and complete visual/accessibility verification remain open and must not be inferred from token values alone.
+
+
+## 14. Owner-confirmed visual baseline — 2026-12-25
+
+The earlier exploratory A/B/C selection checkpoint is superseded. The accepted homepage is the visual source; preserve it and extend its visual language to the public pages without mechanically copying its section layout. See [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). The approved page-specific wireframes remain the source for information architecture, states and task flows. Admin UI uses the same brand primitives but follows its own admin wireframes and shell.
