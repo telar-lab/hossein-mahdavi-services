@@ -556,3 +556,8 @@ The first preventive-maintenance article title/category was narrowed to mechanic
 - `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`
 
 No qualified human technical reviewer, competence evidence or exact-version publication approval is recorded. All eight remain Pending Technical Review. CI is implementation evidence, not editorial or engineering approval. PR #79 remains Draft; Production release and indexing remain blocked by the previously recorded release, hosting, origin and governance gates.
+
+
+## Local regulatory-source traceability — 2026-12-25
+
+Article 03 now cites the official Mبحث ۱۷ fifth-edition (1403) publication page for gas-system/combustion context. Article 08 cites Mبحث ۱۹ fifth edition (1404) and the official notice allowing concurrent use of editions 1399 and 1404 through 29 Esfand 1405. Mبحث ۱۴ third edition (1396) is noted as a research source only; current applicability must be verified before compliance claims. Source links are preserved in Editorial Governance v1.0.0 and the Article Review Register. These additions do not close technical review: all eight articles remain L2 / Pending Technical Review, with no named qualified reviewer or exact-version publication approval.
