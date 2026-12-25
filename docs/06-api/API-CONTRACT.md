@@ -84,7 +84,7 @@ Protected by server-side admin authorization:
 - GET /admin/service-requests/{id}/history
 - The candidate Phase 1 operations and canonical API paths are maintained in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`; use that inventory rather than generic CRUD shorthand. Services, portfolio, articles, requests and settings have scoped resource operations. Category endpoints are lookup-only; media supports scoped content upload/attach/delivery and private request attachment reads; redirects are created as a side effect of published slug changes and resolved publicly. No standalone category/media/redirect CRUD screen or broad management API is implied without an approved scope change.
 
-Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from Phase 1 pending explicit approval.
+Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from the Phase 1 baseline; reintroduction requires formal owner-approved scope/data-model change.
 
 ## 7. Pagination and query rules
 
