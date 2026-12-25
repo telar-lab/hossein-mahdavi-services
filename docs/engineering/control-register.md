@@ -66,3 +66,11 @@ PR #77 exact head `9e73d467d6a3e17cfc905055232e6fab02cc20e2` completed all three
 PR #70 was closed as superseded after all 13 files were verified byte-identical to PR #63 head. PR #73 and #74 were closed as superseded after their changes were included in PR #77 and all exact-head checks passed. None of PR #70/#73/#74 was merged. PR #77 remains Draft/unmerged; no deployment occurred.
 
 These results validate the frontend/CI integration candidate only. They do not close G4, Issue #42, backend/API/DB/auth/request persistence/private-upload/security/operations gates or Production authorization.
+
+## Main-branch hosted-only workflow gate — PR #71 — 2026-12-25
+
+PR #71 updates the main branch Documentation Quality workflow to GitHub-hosted `ubuntu-24.04` for all events, adds runner identity logging and strengthens the repository-wide runner-policy test to discover every active workflow and reject self-hosted/custom labels.
+
+Exact PR #71 head `28f5a87bfb90f495a76ad03efedfe409e3f70af9`; Documentation Quality run #51791574395 SUCCESS. Runner identity: GitHub Actions / Linux / X64; 7 Python tests passed; repository documentation validation passed.
+
+PR #69 was closed as superseded because it retained self-hosted runners for trusted same-repository events, contrary to the project-wide hosted-only requirement. PR #71 remains Draft/open/unmerged. Main branch protection and required-check enforcement remain unverified under Issue #33; no merge or release authorization is implied.
