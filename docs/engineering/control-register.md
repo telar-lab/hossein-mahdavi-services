@@ -113,3 +113,13 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - GOV-03 / OPS-01: Production authorization, authorized target, Staging, backup/restore, rollback and operational handoff remain OPEN. No Production action has been performed.
 - SEO/content: technical source review and automated route checks exist; named human technical reviewer and explicit publication approval are NOT RECORDED.
 - DEV-01 integration candidate is mergeable against main, but this does not replace independent review or authorize merge.
+
+
+## Editorial governance controls — 2026-12-25
+
+| Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
+|---|---|---|---|---|---|
+| EDT-01 | Content domain boundary: core Dama Gostar building-mechanical services vs adjacent education vs unconfirmed services | Applicable | Implemented | Manual / document review | Editorial Governance v1.0.0; excludes Sania Elevator/vertical transport and unsupported industrial/process HVAC |
+| EDT-02 | Risk tier and qualified technical review for L2/L3 content | Applicable | Planned | Manual | Eight-article review register classifies all eight as L2; qualified reviewer and competence evidence not recorded |
+| EDT-03 | Exact-version editorial and owner publication approval | Applicable | Planned | Manual | No exact-version approval record exists; do not infer approval from CI or Preview |
+| EDT-04 | Source jurisdiction and applicable Iranian regulatory edition | Applicable | Planned | Manual | DOE/EPA/GSA are explanatory foreign sources; Mبحث ۱۴/۱۷/۱۹ references require qualified local applicability review before compliance claims |
