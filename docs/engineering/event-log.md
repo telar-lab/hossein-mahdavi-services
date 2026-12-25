@@ -50,3 +50,13 @@ Exact-head checkpoint:
 - The Vercel status context is a separate failure caused by the known daily deployment build-rate limit. It is not a GitHub-hosted Docs workflow failure and no deployment is authorized.
 
 PR #67 changes remain documentation/test-design only. PR #56 remains documentation/contract proposal only. Issue #42 remains open and blocks backend/API/database/auth/request persistence/private uploads pending owner and host decisions. Active quality-first delivery remains Issue #76; no fixed Production date.
+
+## Frontend integration candidate — PR #77 — 2026-12-25
+
+PR #70 was closed as superseded after a direct byte-for-byte comparison showed all 13 files in its diff are already present in PR #63 head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c`. PR #63 exact-head Web #51703951741, Browser #51703951857 and Docs #51703951715 all passed.
+
+A clean integration branch `integration/phase1-hosted-quality-and-seo-2026-12-25` was created from PR #63 exact head and PR #77 opened as Draft against that base. It combines only the independently validated PR #73 runner-policy regression test and PR #74 safe public-origin/social metadata changes; four files changed. PR #77 exact head: `9e73d467d6a3e17cfc905055232e6fab02cc20e2`.
+
+PR #77 current exact-head evidence: Web Quality #51790754352 SUCCESS (dependency audit found 0 vulnerabilities; source tests, lint, type check and production build succeeded); Documentation Quality #51790754398 SUCCESS; Browser Quality #51790754363 is still running at the last checkpoint. No merge or deployment is authorized. PR #73 and #74 remain open until the combined candidate completes Browser validation.
+
+This integration candidate remains frontend/CI work only. G4 design acceptance and Issue #42 product/API/DB/privacy/security decisions remain open; the candidate does not make the product Production-ready.
