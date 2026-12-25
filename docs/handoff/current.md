@@ -147,3 +147,23 @@
 - Human technical review/publication approval for the eight educational articles remains unrecorded under the editorial playbook.
 - Production blockers: main's previous Production-target deployment failed `missing_root_layout`; public alias still maps to old feature deployment; Vercel project reports `live=false`; no project Production env variables; AzarOnline plan/runtime and domain/DNS unknown; no Staging/backup/restore/rollback/operational handoff evidence.
 - Keep PR #79 Draft. Do not merge or promote until independent review, required main controls, editorial approval, authorized hosting/origin, Staging and rollback evidence, and explicit Production authorization are closed.
+
+
+## Editorial scope correction and next handoff — 2026-12-25
+
+Dama Gostar's documented business scope is building mechanical services, focused on cooling/air-conditioning and heating systems/packages. The eight articles are aligned as technical education in that domain and its adjacent topics (ventilation/indoor-air quality, filtration, airflow/thermal comfort and building energy-use). Adjacent education must not be presented as a service offer without separate client confirmation.
+
+Do not mix in elevator/vertical-transportation services or content: that belongs to the separate Sania Elevator project. Industrial/process HVAC and large-scale industrial contracting are not supported by Dama Gostar's current baseline. Plumbing/building installations remain candidate scope only until the exact public service catalogue is confirmed.
+
+The first preventive-maintenance article title/category now explicitly says «تأسیسات مکانیکی ساختمان»; its slug remains stable. See `docs/01-product/DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md` and `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`.
+
+**Current editorial gate:** all eight articles are L2 / Pending Technical Review. Articles 03 and 07 need heightened safety-language review. No qualified reviewer or exact-version publication approval is recorded. Automated CI/Preview does not close this gate.
+
+Next sequence:
+1. Obtain a qualified technical reviewer for the actual HVAC/building-mechanical topics (not an elevator specialist by default).
+2. Record an article-by-article review, source applicability and corrections.
+3. Complete editorial/SEO review and exact-version owner approval.
+4. Re-run exact-head CI after documentation/source changes.
+5. Continue the independent PR/governance, Production-origin, hosting, Staging and rollback gates already listed above.
+
+PR #79 remains Draft/open/unmerged. No Production promotion, public indexing, domain/DNS or environment mutation was performed.
