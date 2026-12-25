@@ -104,7 +104,7 @@ test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, tes
 
 test("responsive visual evidence is captured for key public pages", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "Reference screenshots are captured once in Chromium.");
-  const pages = ["/", "/services", "/about", "/contact", "/portfolio", "/blog"];
+  const pages = ["/", "/services", "/about", "/contact", "/portfolio", "/blog", "/blog/building-systems-preventive-maintenance"];
   const viewports = [
     { name: "mobile-360", width: 360, height: 800 },
     { name: "tablet-768", width: 768, height: 1024 },
