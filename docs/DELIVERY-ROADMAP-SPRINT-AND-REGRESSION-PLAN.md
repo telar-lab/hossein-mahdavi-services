@@ -475,3 +475,14 @@ Every slice includes UI, API, database, validation, authorization, automated tes
 
 ### 12.5 Future-phase compatibility acceptance
 For each domain/schema/API PR, record module ownership, historical-reference behavior, authorization, additive migration path, API compatibility and tests for the relevant invariants. Preserve the documented additive path for future customer/account, technician, appointment, work-order, invoice/payment, product/inventory, equipment, expense, notification and integration concepts without creating their tables, screens or workflows in Phase 1. Their existence in the compatibility standard is not authorization to implement them.
+
+
+## 13. Seven-day delivery constraint and production feasibility — 2026-12-25
+
+The user-set delivery window is now seven calendar days: 2026-12-26 through 2027-01-01. The two-week Sprint 1 assumption is superseded for the immediate delivery target by [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75).
+
+**Assessment:** a full operational Phase 1 product is not a credible one-week commitment from the current source state. A limited public website release candidate may be achievable only if G4, verified content, domain/hosting, security, mainline/CI, staging, rollback and explicit Production approval gates close immediately. A green Frontend pipeline is not full product readiness.
+
+Issue #75 now contains the seven-day critical path, daily work sequence, two separate release tracks, non-negotiable blockers and go/no-go criteria. Full Phase 1 remains gated on Issue #42 and the absent backend/database/auth/admin/request/upload work. No deadline pressure overrides privacy, security, truthful content, G4, exact-head CI or release authorization.
+
+The target date is a decision point, not an instruction to force deployment. If gates do not pass, deliver a verified release candidate plus a precise blocker report rather than an unsafe Production release.
