@@ -38,7 +38,7 @@ sections:[
 {heading:"چه زمانی دستگاه را متوقف کنیم؟",paragraphs:["اگر بوی سوختگی، دود، جرقه، صدای ضربه شدید یا نشتی آب در نزدیکی تجهیزات برقی وجود دارد، دستگاه را در صورت امکان ایمن متوقف کنید و از دست‌کاری اجزای داخلی خودداری کنید. در صورت وجود خطر فوری، فاصله بگیرید و از خدمات اضطراری مربوط کمک بگیرید.","اگر فقط سرمایش ضعیف است و نشانه خطر دیده نمی‌شود، اطلاعات عملکرد را ثبت کنید و برای بررسی متناسب با مدل و شرایط نصب هماهنگ شوید."]},
 {heading:"برای تماس فنی چه اطلاعاتی آماده باشد؟",paragraphs:["نوع دستگاه، برند و مدل در صورت دسترسی، زمان شروع مشکل، شرایطی که مشکل در آن شدیدتر می‌شود و هر صدای یا نشانه تازه را یادداشت کنید. عکس از برچسب مشخصات دستگاه را فقط در اختیار سرویس‌کار مجاز قرار دهید."]}
 ],
-sources:[{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"},{label:"Building Energy Asset Score — HVAC Performance Guidance",organization:"U.S. Department of Energy",url:"https://buildingenergyscore.energy.gov/resources/download?key=upgrade_guide%2FUG23_HVAC_Performance.pdf"}]
+sources:[{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"},{label:"HVAC Design and Implementation Guidance",organization:"U.S. Department of Energy",url:"https://www.energy.gov/cmei/buildings/hvac-design-and-implementation-guidance"}]
 },
 {
 slug:"heating-system-cold-season-readiness",
