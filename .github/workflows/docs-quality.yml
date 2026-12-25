@@ -26,11 +26,9 @@ concurrency:
 jobs:
   documentation:
     name: Documentation integrity
-    # Private repository-scoped Linux CI runners (MSI WSL and Mac UTM) carry these shared labels.
-    runs-on:
-      - self-hosted
-      - linux-ci
-      - hossein-mahdavi-services
+    # Temporary public-repository policy: use GitHub-hosted infrastructure only.
+    # Mac/MSI/WSL runners are a separate workstream and are not in this project's CI scope.
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout exact commit
