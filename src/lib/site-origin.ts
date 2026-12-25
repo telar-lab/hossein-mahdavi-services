@@ -26,6 +26,12 @@ export function getCanonicalUrl(path: string): string | undefined {
   return new URL(path, origin).toString();
 }
 
+export function getSocialImageUrl(path: string): string | undefined {
+  const origin = getPublicSiteOrigin();
+  if (!origin || !path.startsWith("/") || path.startsWith("//")) return undefined;
+  return new URL(path, origin).toString();
+}
+
 export function isPublicIndexingEnabled(): boolean {
   return (
     process.env.NODE_ENV === "production" &&
