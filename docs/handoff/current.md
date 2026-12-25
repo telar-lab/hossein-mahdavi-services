@@ -82,3 +82,14 @@
 - Indexing remains controlled by PUBLIC_INDEXING_ENABLED and the validated canonical origin; sitemap article entries are conditional on that gate.
 - Content is currently code-managed. CMS/admin publication, database persistence and media management are not implemented; Issue #42 remains the gate for those capabilities.
 - Exact-head Web, Browser and Documentation Quality results for PR #79 must be checked before the increment is considered validated. PR remains Draft; no merge or Production deployment.
+
+
+## Latest validated editorial increment — 2026-12-25
+
+- PR #79: feature/79-original-blog-library, stacked on PR #78; code-bearing head ba9adc1e833267076116e6524f11699347de9392.
+- Eight unique Persian educational articles are available through the public blog listing and statically generated detail routes. The eight slugs are explicit; unknown slugs remain 404.
+- Web #51816273235 SUCCESS (43/43 source tests, zero dependency vulnerabilities, lint/type/build); Browser #51816273229 SUCCESS (29 passed, 4 expected skips, article routes/404/responsive/Chromium axe WCAG 2.2 AA); Docs #51816273202 SUCCESS (7 validator tests and repository docs validation).
+- Browser evidence artifact: 17860297392.
+- The blog listing and article details use canonical metadata and the production indexing gate. Sitemap adds /blog and article URLs only when indexing is enabled and a valid HTTPS origin exists.
+- Article content is static/code-managed; no CMS, admin publishing, database, upload or media workflow was added. Issue #42 remains the gate for those capabilities.
+- Vercel Preview could not be created for the exact head because the deployment API daily quota was exhausted. No Production deployment or merge occurred; PR #79 remains Draft/open.

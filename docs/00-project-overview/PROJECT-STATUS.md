@@ -480,3 +480,16 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Bespoke local vector artwork is used instead of stock photography or invented project imagery.
 - Article canonical/robots metadata follows the existing production indexing gate. Sitemap adds article URLs only when public indexing is enabled and a valid canonical origin exists.
 - Article content remains code-managed; admin/CMS publication and database integration remain blocked by Issue #42. PR #79 is a Draft candidate; exact-head CI and browser review pending. No merge or Production deployment.
+
+
+## PR #79 — original editorial library validated — 2026-12-25
+
+- Eight unique Persian educational articles are implemented and accessible at /blog and /blog/[slug]. The eight titles, eight excerpts and 36 section headings are distinct; all articles include practical takeaways and technical references.
+- Content scope: preventive maintenance, weak cooling, cold-season heating readiness, ventilation versus cooling, filter selection, uneven room temperatures, equipment noise/vibration, and building energy-use schedules.
+- Exact code-bearing head: ba9adc1e833267076116e6524f11699347de9392.
+- Web Quality #51816273235 SUCCESS: 43/43 source tests, zero dependency vulnerabilities, lint, TypeScript and production build passed.
+- Browser Quality #51816273229 SUCCESS: 29 passed / 4 expected skips; article route coverage, unknown-slug 404, responsive reflow and Chromium axe WCAG 2.2 AA passed. Evidence artifact 17860297392.
+- Documentation Quality #51816273202 SUCCESS: 7 validator tests and repository documentation validation passed.
+- Sitemap includes /blog and the eight article URLs only when public indexing is enabled and a valid canonical origin exists. Preview/non-production indexing remains disabled.
+- Article content is code-managed; CMS/admin publication, database persistence and media management remain outside this increment and subject to Issue #42.
+- Vercel exact-head preview creation was blocked by the Vercel deployment API daily quota. No preview or Production deployment is claimed. PR #79 remains Draft/open/unmerged.

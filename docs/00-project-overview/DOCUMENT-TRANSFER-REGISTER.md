@@ -289,3 +289,12 @@ No production deployment, merge, DNS/domain, API/database/auth, paid tooling or 
 ## Preview and source-to-direction audit handoff — 2026-12-14
 
 The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`. It includes the current READY Preview identity, seven public-route HTTP checks, source-level design/contrast findings, exact-head Actions evidence, positive content-integrity controls and explicit evidence limits. It is not a screenshot-based visual audit. No application source changed. G4 and contract freeze remain BLOCKED; PR #48/#43 remain Draft/open/unmerged.
+
+
+## Editorial content launch — 2026-12-25
+
+- Document: docs/01-product/EDITORIAL-CONTENT-LAUNCH-2026-12-25.md
+- Purpose: records the owner-requested eight-article public editorial increment, article inventory, editorial safety/accuracy rules, technical sources, static route architecture, indexing gate and exact-head CI evidence.
+- Source of truth: PR #79 / branch feature/79-original-blog-library; code-bearing head ba9adc1e833267076116e6524f11699347de9392.
+- Validation: Web #51816273235 PASS; Browser #51816273229 PASS; Docs #51816273202 PASS. Browser evidence artifact 17860297392.
+- Handoff: article content is code-managed; CMS/admin/database/media workflows remain blocked by Issue #42. PR remains Draft/unmerged; no Production deployment.

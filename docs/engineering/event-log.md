@@ -24,3 +24,6 @@
 
 
 | 2026-12-25 | Editorial content / frontend | Owner-requested eight-article launch | PR #79 | Branch feature/79-original-blog-library; src/lib/articles.ts; docs/01-product/EDITORIAL-CONTENT-LAUNCH-2026-12-25.md | Replaced the empty public Blog state with eight original Persian educational articles, static detail routes, structured source references, canonical/robots gating, conditional sitemap entries, custom local vector artwork, and regression coverage. | Content-only public frontend increment; no CMS/backend/admin/database, fabricated portfolio or client claims. Exact-head Web/Browser/Docs and rendered QA pending. PR Draft; no merge or Production deployment. |
+
+
+| 2026-12-25 | Editorial content / exact-head QA | Eight original articles and public blog routes | PR #79 | Code-bearing SHA ba9adc1e833267076116e6524f11699347de9392 | Web #51816273235 PASS (43/43, audit 0 vulnerabilities, lint/type/build); Browser #51816273229 PASS (29 passed, 4 expected skips, WCAG 2.2 AA, responsive, 8 article routes, 404); Docs #51816273202 PASS (7 tests + docs validation). Evidence artifact 17860297392. | No CMS/backend/admin/media implementation. Vercel exact-head Preview unavailable due daily deployment API quota. PR Draft/unmerged; no Production deployment. |

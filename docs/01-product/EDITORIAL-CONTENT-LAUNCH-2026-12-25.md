@@ -2,7 +2,7 @@
 
 **Project:** HM-SERVICE-001 — Dama Gostar  
 **Change:** PR #79 — feature/79-original-blog-library  
-**Status:** Eight owner-requested educational articles implemented in the public frontend candidate; exact-head CI and rendered QA pending.
+**Status:** Code-bearing head ba9adc1e833267076116e6524f11699347de9392 passed exact-head Web, Browser and Documentation Quality checks.
 
 ## تصمیم و محدوده
 
@@ -59,3 +59,12 @@
 - indexing فقط وقتی فعال می‌شود که گیت محیط Production (PUBLIC_INDEXING_ENABLED و origin معتبر) فعال باشد.
 - PR #79 باید روی exact head از Web, Browser و Documentation Quality عبور کند.
 - تا پایان QA، PR در حالت Draft باقی می‌ماند؛ merge و Production deployment انجام نمی‌شود.
+
+
+## Exact-head validation record
+
+- Code-bearing SHA: ba9adc1e833267076116e6524f11699347de9392.
+- Web Quality run 51816273235: SUCCESS; 43 source tests passed, zero failed; dependency audit reported zero vulnerabilities; lint, type-check and production build succeeded.
+- Browser Quality run 51816273229: SUCCESS; 29 passed and 4 expected skips. All eight published article routes returned successfully, unknown article slugs remained 404, responsive checks passed and Chromium axe WCAG 2.2 AA reported no violations. Screenshot/trace evidence artifact: 17860297392.
+- Documentation Quality run 51816273202: SUCCESS; 7 documentation validator tests and repository documentation validation passed.
+- A separate Vercel Preview could not be created because the Vercel deployment API daily quota was exhausted. This does not alter the GitHub-hosted CI results. No Production deployment was made.
