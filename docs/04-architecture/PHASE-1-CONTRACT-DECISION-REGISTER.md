@@ -1,6 +1,6 @@
 # Phase 1 Contract Decision Register — HM-SERVICE-001
 
-**Version:** 1.3.0  
+**Version:** 1.3.1  
 **Status:** Audit and decision register; not an implementation authorization  
 **Related:** Issue #42; ADR-0001; `DATABASE-DESIGN.md`; `API-CONTRACT.md`; `AUTHENTICATION-AND-SECURITY.md`  
 **Reviewed against:** current main and open PR heads fetched on 2026-12-25; exact-head evidence recorded in §18
@@ -250,3 +250,13 @@ These are owner preferences recorded from prior conversation, not evidence that 
 - The owner's prior preferences remain in force: preferred contact time is an optional Select, not free text or channel; generate a non-guessable reference internally, but do not expose it or add public lookup without approval.
 - No backend, migrations, auth, request persistence, private uploads, destructive purge, staging or Production implementation is authorized until the relevant decision and acceptance gates close. Do not treat green frontend/docs CI as full product readiness.
 
+
+## 19. Latest exact-head refresh — 2026-12-25
+
+- PR #77 latest frontend integration head `921411c01ff51b68df85bf4f9c4698e3dd86e067` adds public-origin rejection for localhost, internal/private/reserved suffixes and all IP literals. Web #51792738167, Browser #51792738162 and Docs #51792738305 all passed. Web: 40/40 source tests, 0 dependency vulnerabilities, lint/type/build; Browser: 20 passed, 4 expected skips, Chromium axe WCAG 2.2 AA; Docs: success.
+- PR #71 latest main hosted-only workflow head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` passed Docs #51792474745; GitHub Actions/Linux/X64 runner identity, 7 tests and docs validation passed. The workflow comment states the permanent hosted-only policy.
+- PR #70, #69, #73 and #74 remain closed as superseded; their changes are preserved in PR #63, PR #77 and PR #71 respectively. No PR was merged.
+- The earlier PR #77 Browser failure on head `68d8d3ad37c231bca0cfc04e42dcd947eb4ef179` was due to the `.invalid` canonical-origin fixture conflicting with the new reserved-host rejection; the fixture was changed to `example.com` and the latest head passed all three workflows.
+- PR #56 and PR #66 remain `mergeable=false` because of stale stacked ancestry; PR #43 remains non-mergeable against main. PR #67's immediate base is mergeable but the ancestor stack must be reconciled before merge review.
+- Vercel remains separately blocked by the daily deployment build limit; no deployment was performed or authorized. Issue #33 branch-protection/required-check enforcement remains open.
+- No fixed Production date; Issue #76 is the active quality-first delivery plan. Issue #42 remains open and blocks backend/API/DB/auth/request persistence/private-upload implementation pending owner/host decisions.
