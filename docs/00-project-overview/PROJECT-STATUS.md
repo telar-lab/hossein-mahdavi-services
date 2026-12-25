@@ -230,3 +230,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Corrected stale general admin-notes wording in the PR #54 branch copy of the Admin API Operation Inventory. The Phase 1 baseline excludes general mutable admin notes; only the optional append-only status-history event note remains. Legacy Requests wireframe wording is stale until formally revised. Reintroduction requires a formal owner-approved scope/data-model change.
 - PR #54 still contains a candidate query/index plan with 25 candidate index rows. No MySQL database, migrations, EXPLAIN/ANALYZE or performance validation was run. Candidate indexes are not approved schema.
 - Previous exact-head Documentation Quality run #51625688527 failed before executable steps were exposed (runner_id=0, steps=[]). Treat as NOT VERIFIED, not content failure. A new exact-head run is pending after this correction.
+
+
+## PR #54 index candidate register completeness — 2026-12-25
+
+- Reconciled §5 query candidates with §8 index register in `ADMIN-QUERY-AND-INDEX-PLAN.md`. Added IDX-26–IDX-32 for category lookup, conditional service/portfolio/article category filters, one portfolio list-order alternative, and conditional unique admin email lookup.
+- Current candidate register count is 32 (IDX-01–IDX-32). These are conditional/provisional; no index should be created without exact query/engine/FK/left-prefix/EXPLAIN evidence. No MySQL or performance validation was performed.
+- PR #54 remains Draft/unmerged; exact-head Documentation Quality CI is pending.
