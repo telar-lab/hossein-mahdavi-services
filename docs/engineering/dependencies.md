@@ -193,3 +193,16 @@ PR #71 updates the main branch Documentation Quality workflow to GitHub-hosted `
 Exact PR #71 head `28f5a87bfb90f495a76ad03efedfe409e3f70af9`; Documentation Quality run #51791574395 SUCCESS. Runner identity: GitHub Actions / Linux / X64; 7 Python tests passed; repository documentation validation passed.
 
 PR #69 was closed as superseded because it retained self-hosted runners for trusted same-repository events, contrary to the project-wide hosted-only requirement. PR #71 remains Draft/open/unmerged. Main branch protection and required-check enforcement remain unverified under Issue #33; no merge or release authorization is implied.
+
+## Latest exact-head refresh — PR #77 origin hardening and PR #71 policy — 2026-12-25
+
+PR #77 latest public-origin hardening head `921411c01ff51b68df85bf4f9c4698e3dd86e067` rejects localhost/localhost subdomains, single-label/internal hosts, `.local`/`.internal`/`.test`/`.invalid`/`.example` suffixes and all IP-literal hosts; HTTPS, no credentials and bare-origin validation remain required. Playwright fixture uses `https://example.com`.
+- Web #51792738167 SUCCESS: 40/40 source tests; 0 dependency vulnerabilities; lint, TypeScript and production build passed.
+- Browser #51792738162 SUCCESS: 20 passed / 4 expected skips; responsive/navigation checks and Chromium axe WCAG 2.2 AA passed; evidence uploaded.
+- Docs #51792738305 SUCCESS.
+
+PR #71 latest head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` passed Docs #51792474745; runner identity GitHub Actions/Linux/X64, 7 tests and repository docs validation passed. Its workflow comment now states the permanent hosted-only project policy.
+
+PR #67 latest contract-register head `3676682af064c98063ceec38784881a8433f0208` passed Docs #51791977212 (9 tests + repository docs validator). PR #56 and PR #66 remain non-mergeable due stale stacked ancestry; PR #43 also reports non-mergeable against main.
+
+The earlier PR #77 Browser failure on head `68d8d3ad37c231bca0cfc04e42dcd947eb4ef179` was caused by the stale `.invalid` canonical-origin fixture; the fixture was updated and all three workflows now pass on `921411c01ff51b68df85bf4f9c4698e3dd86e067`. Vercel remains separately blocked by the daily deployment build limit; no deployment is authorized.
