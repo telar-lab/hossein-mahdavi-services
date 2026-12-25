@@ -436,3 +436,42 @@ Issue #35's owner decision history is more specific than a generic screenshot/ax
 - Until a complete direction and handoff are accepted, do not add material UI redesign/feature work. Safe non-visual bug fixes, security/content-integrity corrections and test automation may continue when separately evidenced.
 
 This clarification follows Issue #35 comments dated 2026-12-14 and 2026-12-24. It does not record an owner approval or select a direction on the owner's behalf.
+
+
+## 12. Reconciliation against the approved backlog and source-code audit
+
+The original dependency-ordered backlog in `docs/04-architecture/PHASE-1-IMPLEMENTATION-BACKLOG.md` and the source audit in `docs/04-architecture/PHASE-1-SOURCE-CODE-ARCHITECTURE-AUDIT-2026-12-14.md` add the following explicit acceptance requirements to EPIC A–H.
+
+### 12.1 Foundation and repository structure
+- Establish the approved repository/monorepo structure for the public Next.js application and the Laravel API under ADR-0001; preserve lockfiles, pinned runtimes, safe environment examples, health/readiness endpoints and reproducible GitHub-hosted CI.
+- Implement the Laravel 13 / PHP 8.4 / MySQL 8 Modular Monolith with explicit bounded areas and REST API versioning. Do not introduce microservices, queues, brokers, Redis or a new stack without an evidence-backed ADR.
+- Keep CI coverage layered: docs, frontend source/build, browser/accessibility, PHP/Composer/static analysis, MySQL migrations/integration, OpenAPI/contract, security/dependency and staging smoke. Add backend/database workflows only when those source layers exist and Issue #42 permits implementation.
+
+### 12.2 Operations and observability
+- Add structured logs, correlation/request IDs, safe redaction, health/readiness endpoints and error-reporting/alerting design.
+- Define backup/restore ownership, RPO/RTO only from an approved operational policy, log/audit retention, incident escalation, rollback and support runbooks.
+- Demonstrate a restore rehearsal before Production; no operational readiness is claimed from a written checklist alone.
+
+### 12.3 Required vertical-slice order
+1. Foundation and shared public/admin route boundaries, typography/tokens, navigation, errors/404 and health checks.
+2. Public Home and Services using only approved service catalogue data, publication/activation rules and crawlable metadata.
+3. End-to-end service request: form, server validation, privacy/consent boundary, idempotency, approved tracking-reference policy, persistence, private attachments, initial status/history and admin inbox/detail/status workflow.
+4. Admin Services management and its effect on public/service-request eligibility.
+5. Portfolio with approved real projects, media ownership, publication and redirects.
+6. Blog with approved articles, safe rich text, category cardinality, media and SEO.
+7. About, Contact and General Settings using verified public facts and explicit private/public allowlists.
+8. SEO and release hardening: sitemap, robots, canonical, structured data, redirects, performance, accessibility, security, backups, monitoring and rollback.
+
+Every slice includes UI, API, database, validation, authorization, automated tests, responsive/RTL/accessibility QA, SEO/cache behavior, documentation and acceptance evidence. The order does not authorize implementation before its relevant gates close.
+
+### 12.4 Current source truth — not a complete Phase 1 product
+- The Next.js public application exists on the PR #45 → #48 → #63 branch lineage; it is not integrated into `main`.
+- Public route source exists for Home, About, Services, service-detail placeholder, Portfolio, Blog, Contact, Service Request and not-found.
+- The service catalogue source remains intentionally empty; illustrative service groupings are not an approved catalogue and must not be used as seed data. Service detail routes remain disabled until exact client approval.
+- The service-request page explicitly does not collect or persist submissions. No success state may be claimed until the secure request lifecycle is implemented.
+- Portfolio and Blog remain empty editorial states, not CMS implementations. Static public contact configuration is not the admin-managed settings module.
+- Laravel app/bootstrap, MySQL migrations, API/OpenAPI implementation, Sanctum auth/authorization, admin application, request persistence/status history, upload pipeline and private attachment authorization are absent from the reviewed source branch.
+- Therefore current frontend checks prove a public presentation layer only; they do not prove the operational Phase 1 platform or Modular Monolith conformance.
+
+### 12.5 Future-phase compatibility acceptance
+For each domain/schema/API PR, record module ownership, historical-reference behavior, authorization, additive migration path, API compatibility and tests for the relevant invariants. Preserve the documented additive path for future customer/account, technician, appointment, work-order, invoice/payment, product/inventory, equipment, expense, notification and integration concepts without creating their tables, screens or workflows in Phase 1. Their existence in the compatibility standard is not authorization to implement them.
