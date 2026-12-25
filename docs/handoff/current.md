@@ -85,3 +85,8 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 - PR #71 changes main's Documentation Quality runner to GitHub-hosted Ubuntu 24.04. Exact-head run #51703782658 passed on `cc08ade59fedcb580dabc76f217b11dcd0000262` (6 Python tests and docs validation). PR #71 remains Draft/unmerged because main integration may trigger the connected Vercel Production-target build.
 - PR #69 was closed without merge as superseded. Main still has the old self-hosted workflow until PR #71 is integrated; no untrusted fork PRs should be run against current main.
 - No Mac/MSI/UTM/WSL runner work, host/permission/secret change, Vercel setting, DNS, Production, billing or branch-protection change was made.
+
+
+## Final PR #71 exact-head validation — 2026-12-25
+
+PR #71 final head `2d30f3c138376fd42fa16116865ddba499299c9b` passed Documentation Quality #51704406051 on GitHub-hosted Ubuntu 24.04. Token permissions were `contents: read`; all 6 Python tests passed and the repository documentation validator passed (required files, UTF-8 and local links). The run also emitted a non-blocking Node.js 20 deprecation warning from the pinned checkout/setup-python actions. PR #71 remains Draft/unmerged; no main merge, Vercel/Production, DNS or settings change was performed.
