@@ -1,8 +1,8 @@
 # Project Rules
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Approved baseline  
-**Last reviewed:** 2026-12-07  
+**Last reviewed:** 2026-12-25  
 **Project:** Hossein Mahdavi Services Platform
 
 ## 1. Project principles
@@ -61,3 +61,10 @@ For every material change, record:
 
 ## 7. Delivery and commercial baseline
 The agreed Phase 1 development amount is 30,000,000 toman. Domain, hosting/server, and third-party service charges are separate. The estimated delivery window is 18–28 working days, dependent on timely client inputs and approvals. The technical warranty is 60 days after handover for defects in agreed and delivered functionality. Any ongoing support or later phase must follow its separate agreed terms. Refer to the signed/final client agreement for binding terms.
+
+
+## 8. Execution environment — project-specific requirement
+- All builds, tests, linting, type checks, documentation validation, browser automation, security/dependency scans and CI/CD deployment automation must execute through GitHub Actions on GitHub-hosted `ubuntu-24.04` runners.
+- Do not use or depend on local workstation execution, Mac/MSI/UTM/WSL, self-hosted runners, or deferred local-machine steps for this project.
+- If a required check is not yet available on GitHub-hosted infrastructure, add or repair the workflow and keep the gate open; do not silently substitute a local run.
+- This project-specific execution rule does not authorize Production/Staging deployment, repository-setting changes, secrets/access changes or other protected operations without their separate approvals.
