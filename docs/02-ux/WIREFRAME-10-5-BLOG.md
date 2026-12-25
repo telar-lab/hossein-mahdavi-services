@@ -545,3 +545,16 @@ No placeholder article or invented technical advice may be published as real con
 | Final cover image ratios and typography | Proposed here | Visual design with approved assets |
 
 **Next design stage:** 10.6 — About page, after this Stage 10.5 specification is reviewed and merged.
+
+## Implementation mapping — eight-article editorial increment — 2026-12-25
+
+The current PR #79 implementation maps the approved public Blog/Article Detail route family to:
+
+- `/blog`: curated listing of eight original Persian educational guides.
+- `/blog/[slug]`: static detail rendering for the eight explicit registered slugs only; unknown slugs remain 404.
+- Typed content source: `src/lib/articles.ts`; bespoke local SVG artwork: `src/components/article-artwork.tsx`.
+- Each guide has a distinct lead, 4–5 structured sections, takeaways, reading-time estimate, date, technical references and three distinct related-article links without a self-link.
+- No fabricated human author, client case, portfolio project, credential, service promise, price or performance claim. The UI uses the neutral editorial label «راهنمای آموزشی».
+- Browser evidence: all eight article routes, related links, unknown-slug 404, responsive matrix and Chromium axe WCAG 2.2 AA passed on the exact current docs-synchronized PR head. Manual screenshot review covers article detail at 360px, 768px and 1440px.
+- The implementation is static/code-managed. The wireframe's open CMS, body-storage, authoring, scheduling, media and publication-workflow decisions remain open for the later admin/API/data scope; this increment does not claim those capabilities.
+- Canonical, robots and sitemap inclusion remain gated by Production mode, explicit `PUBLIC_INDEXING_ENABLED=true`, and a validated HTTPS `NEXT_PUBLIC_SITE_URL`. Preview is not indexable.

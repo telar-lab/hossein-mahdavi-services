@@ -5,3 +5,13 @@
 The approved shared baseline remains `telar-lab/engineering-system` v1.0.0 at immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. Central PR #27 remains Draft/open at observed head `d6bad0bc57965a174a58f56970a874a0228d8081`; its expanded 15-Skill catalogue and product-design orchestration additions are proposals, not a released company baseline. The project-local pilot remains pinned to `75b163b47a2a2ab358ecffee4de447a2992a29cb`, not the moving PR head. The local UX/UI and Frontend Skills were read against that pinned source; their content matches. This does not confer central approval or host activation.
 
 The complete source-read gate assessment is recorded in [Central Engineering System Conformance Check — 2026-12-14](CENTRAL-SYSTEM-CONFORMANCE-CHECK-2026-12-14.md). It maps G0–G7, applicable UX-01…UX-10 controls, central standards, project Skills and the current design/CI blockers. No central or project exception is requested. Synchronize local Skills only after a central reviewed merge and immutable release, then through a project PR.
+
+## Skill and policy audit — 2026-12-25
+
+The nine project-local pilot Skills were read in full for this release continuation: product-design-workflow, product-management, ux-ui-engineering, design-system-engineering, frontend-engineering, visual-design-qa, quality-engineering, documentation-engineering and release-management.
+
+- Project-local pilot source remains pinned to `75b163b47a2a2ab358ecffee4de447a2992a29cb`.
+- Approved central Engineering System baseline remains v1.0.0 at immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`.
+- Central PR #27 is still Draft and is not an approved/released Skill source. Do not sync its moving contents into this repository.
+- The local Skills are workflow guidance only. They do not override AGENTS.md, PROJECT_RULES.md, project contracts, POL-19 hosted-runner policy, security boundaries or explicit release authorization.
+- Release-specific application: exact-SHA evidence is required; PASS/FAIL/BLOCKED/NOT RUN must remain distinct; no test weakening; rendered visual/accessibility evidence is separate from build evidence; Production publication requires an authorized target, explicit approval, staging and rollback readiness.

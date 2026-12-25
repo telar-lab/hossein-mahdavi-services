@@ -1,8 +1,8 @@
 # Project Rules
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Approved baseline  
-**Last reviewed:** 2026-12-07  
+**Last reviewed:** 2026-12-25  
 **Project:** Hossein Mahdavi Services Platform
 
 ## 1. Project principles
@@ -61,3 +61,13 @@ For every material change, record:
 
 ## 7. Delivery and commercial baseline
 The agreed Phase 1 development amount is 30,000,000 toman. Domain, hosting/server, and third-party service charges are separate. The estimated delivery window is 18–28 working days, dependent on timely client inputs and approvals. The technical warranty is 60 days after handover for defects in agreed and delivered functionality. Any ongoing support or later phase must follow its separate agreed terms. Refer to the signed/final client agreement for binding terms.
+
+## 8. CI execution policy — effective 2026-12-25
+
+- All engineering workflows for this repository must run on GitHub-hosted standard runners, using `ubuntu-24.04` for the current project workflows.
+- `self-hosted`, custom runner labels, Mac, MSI, UTM, WSL, local databases/services and external CI providers are prohibited for authoritative checks.
+- GitHub Actions exact-head results are authoritative. Local checks are optional convenience only.
+- Preserve workflow permissions, action pins, dependency audits, test assertions, browser matrices and artifacts. Never weaken or skip checks to accommodate runner selection.
+- This policy applies to Docs, Web, Browser, Backend, API, Database, Security and approved deployment automation. Use GitHub Actions service containers for ephemeral DB/service dependencies.
+- Repository visibility must not be changed automatically to alter runner eligibility. Any exception requires a separately approved security decision.
+- The current hosted-only implementation is present in the PR #63 → #77 → #79 integration ancestry and must be validated on the exact final head before merge.
