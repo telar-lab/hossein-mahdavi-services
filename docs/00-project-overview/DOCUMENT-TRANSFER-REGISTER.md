@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.21.0  
+**Version:** 2.22.0  
 **Status:** Public/Admin UX baseline established; frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; Phase 1 contract register on Draft PR #43; manual UX, client-content, contract and independent-review gates remain open  
 **Last reviewed:** 2026-12-25
 
@@ -342,3 +342,9 @@ The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-
 - Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
 - Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
 - Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Final transfer checkpoint — 2026-12-25
+
+Current handoff source: `docs/handoff/current.md`; project state: `docs/00-project-overview/PROJECT-STATUS.md`; exact dependency register: `docs/engineering/dependencies.md`; control evidence: `docs/engineering/control-register.md`; article approval/implementation: `docs/01-product/EDITORIAL-CONTENT-LAUNCH-2026-12-25.md`.
+
+Consolidated PR #79 targets `main` at `b215275c22d69cf217b081a06bad1e0d777dea3d`. Web, Docs and Browser exact-head checks all PASS; Vercel Preview is READY. PR remains Draft/unmerged. Human technical publication approval, independent review, main governance, Production build/alias, Production environment, authorized AzarOnline plan, Staging, backup/restore and rollback remain open. No Production release is claimed.

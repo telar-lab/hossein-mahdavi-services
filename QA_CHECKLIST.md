@@ -68,3 +68,22 @@ Still NOT RUN / open:
 - [ ] Backend/API/database/admin/upload tests after Issue #42 contracts and implementation.
 
 Do not mark the entire project or PR as Done from this limited public-frontend snapshot.
+
+## Current release-candidate validation — 2026-12-25
+
+Candidate: consolidated PR #79 targeting `main`; exact head `b215275c22d69cf217b081a06bad1e0d777dea3d`.
+
+- [x] Web Quality #51839755488: 43/43 source tests passed, 0 dependency vulnerabilities at the configured high threshold, ESLint, TypeScript and Next.js Production build passed; 19 routes generated.
+- [x] Documentation Quality #51839755405: 7 Python validator/policy tests passed and repository documentation validation passed.
+- [x] Browser Quality #51839755431: 29 passed / 4 expected skips. The four skips are Firefox/WebKit axe and screenshot-evidence cases, intentionally Chromium-only; Chromium axe WCAG 2.2 AA passed.
+- [x] Eight article routes, three related links per article, unknown-slug 404, responsive overflow, mobile navigation, security headers, canonical-origin behavior and fail-closed indexing behavior passed.
+- [x] Browser evidence artifact #17869676981 uploaded (21 files, 8.2 MB).
+- [x] Exact-head Vercel Preview `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY for this SHA. Preview only; not Staging or Production.
+- [ ] Named human technical reviewer and recorded article publication approval (the content playbook requires this).
+- [ ] Independent human PR review and main branch protection/required-check enforcement.
+- [ ] Verified AzarOnline plan/runtime, production domain/DNS, Staging, backup/restore, rollback and operational handoff.
+- [ ] Production `NEXT_PUBLIC_SITE_URL` and `PUBLIC_INDEXING_ENABLED=true` configuration, followed by canonical/robots/sitemap verification.
+- [ ] Explicit Production authorization and release acceptance.
+- [ ] Backend/API/database/admin/upload test suites after Issue #42 contracts and implementation.
+
+The historical DEP-015 runner-allocation issue is superseded for the current integration candidate: PR #63 onward and this exact head run on GitHub-hosted `ubuntu-24.04`. Do not reuse the older PR #45/48 failure snapshot as current test status.

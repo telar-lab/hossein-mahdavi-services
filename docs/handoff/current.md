@@ -135,3 +135,15 @@
 - Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
 - Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
 - Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Final exact-head and mainline handoff — 2026-12-25
+
+- Consolidated PR: [#79](https://github.com/telar-lab/hossein-mahdavi-services/pull/79), title `release: integrate Phase 1 public site and eight-article launch`, base `main`, Draft/open, GitHub mergeable=true.
+- Branch: `feature/79-original-blog-library`; exact head `b215275c22d69cf217b081a06bad1e0d777dea3d`. It includes the earlier PR stack #45 → #48 → #63 → #77 → #78 → #79 and current main ancestry.
+- Exact-head Web #51839755488 SUCCESS (43/43 source tests, 0 high-threshold dependency vulnerabilities, lint/type/build; 19 routes); Docs #51839755405 SUCCESS (7 tests + docs validation); Browser #51839755431 SUCCESS (29 passed / 4 expected Chromium-only skips; WCAG 2.2 AA; 21-file artifact #17869676981).
+- Vercel Preview `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY for the exact head; not Staging or Production.
+- PR #45 remains independently non-mergeable against its old base and its current exact-head CI did not expose executable steps/logs. The consolidated PR #79 is now mergeable against main and is the integration candidate; keep the ancestor PRs open until the consolidated PR is accepted/merged, then close as superseded with traceability.
+- No formal independent human review is recorded for PR #79. Main protection endpoint is not accessible to this integration; repository rulesets API returned an empty list. Issue #33 remains the governance source of truth.
+- Human technical review/publication approval for the eight educational articles remains unrecorded under the editorial playbook.
+- Production blockers: main's previous Production-target deployment failed `missing_root_layout`; public alias still maps to old feature deployment; Vercel project reports `live=false`; no project Production env variables; AzarOnline plan/runtime and domain/DNS unknown; no Staging/backup/restore/rollback/operational handoff evidence.
+- Keep PR #79 Draft. Do not merge or promote until independent review, required main controls, editorial approval, authorized hosting/origin, Staging and rollback evidence, and explicit Production authorization are closed.

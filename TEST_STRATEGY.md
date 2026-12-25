@@ -68,3 +68,15 @@ Last validated application-code SHA: 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e.
 The current PR branch has documentation-only changes after that code-bearing SHA. The latest observed docs-only head 4e0f5a7d8878cbc603a37b8d16dcf42b0807427a had Web #143, Docs #167 and Browser #57 jobs fail before runner allocation (runner_id=0, empty runner_name, zero steps, no logs). The application source has not changed since the last green code-bearing SHA, but current exact-head CI is NOT VERIFIED. Rerun all applicable checks on the current exact PR head once GitHub Actions can allocate runners.
 
 These checks do not complete manual screen-reader, 200% zoom, rendered contrast, final visual sign-off, Staging, Production, backend, or client acceptance requirements.
+
+## 8. Current exact-head evidence — consolidated article release candidate — 2026-12-25
+
+- Repository: `telar-lab/hossein-mahdavi-services`; PR #79 targets `main`; exact head `b215275c22d69cf217b081a06bad1e0d777dea3d`.
+- Web Quality #51839755488: 43/43 Node source tests passed; `npm audit --audit-level=high` found 0 vulnerabilities; ESLint, `tsc --noEmit` and Next.js 16.5.1 production build passed. Build generated 19 routes, including all eight static article detail routes.
+- Browser Quality #51839755431: 29 passed / 4 expected skips. All eight approved article slugs, three unique related links per article, unknown article/portfolio 404 behavior, responsive overflow, mobile keyboard navigation, security headers and canonical/indexing behavior passed. Chromium axe WCAG 2.2 AA passed. The four expected skips are Firefox/WebKit axe and screenshot evidence tests; these are intentionally Chromium-only in the current workflow. Evidence artifact: `17869676981` (21 files).
+- Documentation Quality #51839755405: 7 Python validator/policy tests and repository documentation validation passed.
+- Exact Vercel Preview deployment: `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC`, READY for this SHA. This is Preview only.
+
+The application source has not changed after the previously reviewed article-detail code SHA; the current exact-head run validates the consolidated tree and documentation updates. The current exact-head evidence supersedes the stale 2026-12-12 / PR #45 snapshot earlier in this file.
+
+Still not covered: backend/API/database/authentication/upload behavior (not implemented; Issue #42), manual screen-reader testing, 200% zoom, independent client/technical content acceptance, Staging, Production, backup/restore, rollback and operational acceptance. A successful Next.js build or Preview does not close these gates.

@@ -103,3 +103,13 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 - Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
 - Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
 - Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Current exact-head control recheck — 2026-12-25
+
+- DEV-01: material changes are traceable through the consolidated PR chain #45 → #48 → #63 → #77 → #78 → #79; PR #79 targets main and preserves the earlier ancestry.
+- DEV-02: independent human review remains OPEN; no formal review is recorded for the consolidated PR.
+- DEV-03: exact-head CI is VERIFIED for PR #79 SHA `b215275c22d69cf217b081a06bad1e0d777dea3d`: Web #51839755488, Docs #51839755405, Browser #51839755431 all SUCCESS on GitHub-hosted workflows.
+- QA-04: browser evidence is VERIFIED for the recorded matrix and automated Chromium axe WCAG 2.2 AA; manual screen-reader, 200% zoom and client acceptance remain NOT VERIFIED.
+- GOV-03 / OPS-01: Production authorization, authorized target, Staging, backup/restore, rollback and operational handoff remain OPEN. No Production action has been performed.
+- SEO/content: technical source review and automated route checks exist; named human technical reviewer and explicit publication approval are NOT RECORDED.
+- DEV-01 integration candidate is mergeable against main, but this does not replace independent review or authorize merge.

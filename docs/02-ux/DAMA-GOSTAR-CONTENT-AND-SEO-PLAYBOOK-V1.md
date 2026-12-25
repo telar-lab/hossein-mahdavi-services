@@ -453,3 +453,13 @@ The editorial test suite was brought in line with the current page composition. 
 SEO publication remains conservative by design: the sitemap currently includes only `/` and `/contact` when public indexing is enabled. Services, About, Portfolio, Blog/Knowledge and Request Service remain noindex until their content and operational readiness are explicitly approved. This prevents placeholder and unverified content from being promoted into search results.
 
 The new test assertions have not yet been executed by a test runner. The exact commit `c954a0bfe4cecfedec5d62c35ddc8b3882135b94` has a READY Vercel Preview with successful Next.js compilation, TypeScript and static route generation; this is build evidence, not test-suite or browser QA evidence.
+
+## Eight-article implementation and publication gate — 2026-12-25
+
+The public editorial implementation now contains eight original Persian educational guides at `/blog` and `/blog/[slug]`, with eight unique local illustrations, technical source references, structured takeaways and three distinct related links per article. The exact consolidated PR #79 head `b215275c22d69cf217b081a06bad1e0d777dea3d` passed Web, Documentation and Browser Quality; Browser evidence is 29 passed / 4 expected Chromium-only skips, including Chromium axe WCAG 2.2 AA.
+
+**Editorial approval remains distinct from implementation QA.** The playbook's approval queue requires a named technical reviewer for educational articles and safety copy, and the definition of editorial completion requires technical review and publication approval. Technical source checks and passing automated tests are recorded, but a named human technical reviewer and explicit publication approval record have not yet been added. Do not silently mark this gate complete.
+
+The current implementation is static/code-managed. The article entries are present in sitemap output only when `NODE_ENV=production`, `PUBLIC_INDEXING_ENABLED=true`, and a valid HTTPS `NEXT_PUBLIC_SITE_URL` are all present. Otherwise metadata is noindex, robots disallows crawling, and sitemap is empty. The Vercel project currently has no Production environment variables; do not enable indexing until the authorized Production origin and approval gate are verified.
+
+This increment does not implement CMS, admin publishing, database persistence, scheduling, media management or content moderation. Those remain separate architecture/API/data/security scope under Issue #42.

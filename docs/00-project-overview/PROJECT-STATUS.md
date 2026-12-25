@@ -537,3 +537,11 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
 - Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
 - Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Final consolidated article-release status — 2026-12-25
+
+PR #79 is now the single consolidated public-site integration candidate targeting `main`. Exact head: `b215275c22d69cf217b081a06bad1e0d777dea3d`; GitHub reports mergeable=true and Draft=true. The branch preserves the full dependency chain #45 → #48 → #63 → #77 → #78 → #79 and current main ancestry.
+
+Exact-head checks: Web #51839755488 PASS (43/43 source tests, zero high-threshold dependency vulnerabilities, lint/type/build, 19 routes); Docs #51839755405 PASS (7 validator tests + docs validation); Browser #51839755431 PASS (29 passed / 4 expected Chromium-only skips, eight article routes, related links, 404, responsive checks and Chromium axe WCAG 2.2 AA). Evidence artifact #17869676981. Exact Preview deployment `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY.
+
+This is not Phase 1 completion and not Production publication. Main Production deployment currently fails; the Vercel public alias remains on an older feature branch; Production environment variables are absent; AzarOnline plan/runtime, domain/DNS, staging, backup/restore and rollback are unverified. A named human technical reviewer/publication approval for the articles and independent PR review are also not recorded. Issue #42 and Issue #33 remain open for their respective scope/governance gates. PR #79 remains Draft.

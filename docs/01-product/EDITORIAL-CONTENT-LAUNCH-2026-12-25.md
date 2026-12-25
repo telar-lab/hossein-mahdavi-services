@@ -108,3 +108,14 @@
 - The Vercel project's current `main` Production-target build is ERROR (`missing_root_layout`) and the public alias `hossein-mahdavi-services.vercel.app` remains attached to an older feature-branch deployment. No Production deployment of the eight articles exists.
 - No Vercel Production environment variables are currently listed. Indexing must remain disabled until a valid HTTPS canonical origin and explicit Production indexing setting are configured and verified.
 - PR #79 remains Draft/unmerged. The articles are static code-managed content; CMS/admin publication, database persistence and media management are not part of this increment. No Production promotion or alias change was performed.
+
+## Final exact-head validation and editorial approval gate — 2026-12-25
+
+- Consolidated release PR #79 targets `main`; exact head `b215275c22d69cf217b081a06bad1e0d777dea3d`.
+- Web #51839755488 SUCCESS: 43/43 source tests, zero dependency vulnerabilities at high threshold, lint, TypeScript and production build; 19 routes generated.
+- Docs #51839755405 SUCCESS: 7 validator/policy tests and repository documentation validation.
+- Browser #51839755431 SUCCESS: 29 passed / 4 expected skips; all eight article routes, related links, 404, responsive checks and Chromium axe WCAG 2.2 AA passed. The four expected skips are Firefox/WebKit axe and screenshot tests, which are Chromium-only. Artifact #17869676981 (21 files).
+- Exact Preview deployment `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY for this SHA. URL: https://hossein-mahdivi-services-7ufl2xxzx-mohammad-goli-talari.vercel.app. Preview only.
+- The eight articles are static/code-managed educational content. Technical references and automated checks were source-reviewed, but the content playbook separately requires a named human technical reviewer and recorded publication approval. No such reviewer/approval record has yet been added to the project. Do not imply CI is editorial approval.
+- No Production deployment exists for this candidate. Main's Production-target build is ERROR; the public Vercel alias still maps to an older feature-branch deployment; project-level Production environment lookup returned no variables. AzarOnline plan/runtime, domain/DNS, staging, backup/restore, rollback and operational handoff remain unverified.
+- PR #79 remains Draft/unmerged. Do not enable public indexing until technical/editorial approval and a valid Production HTTPS origin are recorded.

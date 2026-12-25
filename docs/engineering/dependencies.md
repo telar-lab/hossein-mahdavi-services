@@ -146,3 +146,18 @@ Overall: Eight-article candidate is technically validated on PR #79; Production 
 - Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
 - Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
 - Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Current release blocker register — 2026-12-25
+
+| ID | Dependency / blocker | Current evidence | Status / exit condition |
+|---|---|---|---|
+| DEP-016 | Consolidated PR ancestry and mainline integration | PR #79 now targets `main`, is GitHub-mergeable, and contains main as an ancestor; 108 files in the consolidated diff | Candidate aligned; keep Draft until independent review and merge authorization |
+| DEP-017 | Exact-head CI | PR #79 SHA `b215275c22d69cf217b081a06bad1e0d777dea3d`: Web #51839755488, Docs #51839755405, Browser #51839755431 all SUCCESS | Resolved for this exact SHA; rerun after any source/docs commit |
+| DEP-018 | Human technical review and publication approval for educational articles | Technical references and automated checks recorded; no named human reviewer or publication-approval record found | OPEN; record reviewer, review outcome and publication approval |
+| DEP-019 | Production build and public alias routing | Main Production deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` ERROR (`missing_root_layout`); alias remains on old feature deployment | BLOCKED; deploy only after authorized mainline integration and successful exact Production build |
+| DEP-020 | Production canonical origin and indexing | Project environment lookup returned no variables; `NEXT_PUBLIC_SITE_URL` and `PUBLIC_INDEXING_ENABLED=true` are absent | OPEN; configure only after authorized origin/domain is verified; then test canonical, robots and sitemap |
+| DEP-021 | Authorized hosting and operations | AzarOnline cPanel is the target direction; purchased plan/runtime, domain/DNS, staging, backup/restore, rollback and handoff are unverified | OPEN; obtain plan/runtime evidence and demonstrate Staging/restore/rollback |
+| DEP-022 | Governance and independent review | PR #79 Draft; no formal independent review; rulesets API empty; branch-protection endpoint unavailable to integration; Issue #33 remains open | OPEN; independent review and owner/admin enforcement evidence required |
+| DEP-023 | Backend/CMS/admin/persistence/media | Issue #42 remains open for client/host/API/data/privacy/security decisions | BLOCKED by Issue #42; not part of the static article increment |
+
+Do not conflate Preview with Staging or Production. The current article candidate is technically validated but not released.
