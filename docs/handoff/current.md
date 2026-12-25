@@ -179,3 +179,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Cross-branch review of PR #54 found that its copy of the Admin API Operation Inventory retained stale wording for general admin notes, even though its Database Design and API Contract already exclude general mutable admin notes from Phase 1.
 - Corrected the inventory on PR #54's branch: the legacy Requests wireframe section is stale; no general notes field/table/UI/API is in scope. Only an optional append-only note attached to an individual status-history event remains. Reintroduction requires a formal owner-approved scope/data-model change.
 - PR #54 query/index proposal remains candidate-only: 25 candidate index rows, no migrations or MySQL EXPLAIN/ANALYZE. Its prior Documentation Quality run #51625688527 failed before any executable steps (runner_id=0, empty steps); that is NOT VERIFIED, not a content failure or PASS. New exact-head CI is pending.
+
+
+## Query/index candidate register completeness — 2026-12-25
+
+- Further review found that §5 of `ADMIN-QUERY-AND-INDEX-PLAN.md` described conditional query indexes not yet represented in the §8 candidate register. Added IDX-26–IDX-32 for active category lookups, conditional service/portfolio/category filters, the single portfolio list-order alternative, and the conditional unique admin email lookup.
+- The candidate register now contains 32 rows (IDX-01–IDX-32). Conditional candidates are not instructions to create indexes: omit when the query is not in the frozen contract or an equivalent FK/left-prefix index already exists. For portfolio ordering, choose only one strategy after UX ordering is frozen.
+- No database, migrations, MySQL EXPLAIN/ANALYZE, or performance tests were run. Exact-head Docs CI is pending for the updated PR #54 branch.
