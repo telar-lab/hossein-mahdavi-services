@@ -186,3 +186,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Further review found that §5 of `ADMIN-QUERY-AND-INDEX-PLAN.md` described conditional query indexes not yet represented in the §8 candidate register. Added IDX-26–IDX-32 for active category lookups, conditional service/portfolio/category filters, the single portfolio list-order alternative, and the conditional unique admin email lookup.
 - The candidate register now contains 32 rows (IDX-01–IDX-32). Conditional candidates are not instructions to create indexes: omit when the query is not in the frozen contract or an equivalent FK/left-prefix index already exists. For portfolio ordering, choose only one strategy after UX ordering is frozen.
 - No database, migrations, MySQL EXPLAIN/ANALYZE, or performance tests were run. Exact-head Docs CI is pending for the updated PR #54 branch.
+
+
+## Foreign-key index verification register — 2026-12-25
+
+- Added §8.2 to `ADMIN-QUERY-AND-INDEX-PLAN.md` to map every FK/Delete Matrix relation to its child-side column and candidate index or engine-generated-index verification requirement.
+- The FK matrix has **15 defined child-side FK columns plus one unresolved business-settings media relation** (16 rows total). The unresolved settings relation is not treated as an implemented FK and cannot receive an index candidate until its column is defined.
+- This is a verification register, not a physical index prescription. Exact MySQL engine/version, auto-created FK indexes, composite left-prefix coverage and write cost must be inspected before migrations. No DB provisioning, migration or EXPLAIN/ANALYZE was run.
