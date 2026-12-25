@@ -140,3 +140,17 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - A limited public-site release candidate additionally depends on G4 acceptance (#35), approved/verified content and brand assets, main protection/hosted-only workflow integration (#33/#71), exact-head CI, domain/hosting/environment, staging/rollback and explicit Production approval.
 - Any unresolved dependency forces a no-go for Production; report BLOCKED or NOT VERIFIED rather than infer a decision or skip a control.
 - All execution remains GitHub Actions on GitHub-hosted runners only.
+
+## Quality-first delivery reset — 2026-12-25
+
+Owner decision: the one-week deadline is withdrawn. Quality, completeness, security, accessibility, maintainability and operational readiness take precedence over a calendar target. There is no fixed Production date. Active execution is governed by [Issue #76](https://github.com/telar-lab/hossein-mahdavi-services/issues/76); historical feasibility evidence remains in closed [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75).
+
+Delivery is organized into evidence-gated milestones: M0 baseline/governance; M1 G4 design acceptance; M2 product/content and DB/API/privacy/security contract freeze; M3 public frontend completion; M4 Laravel/MySQL/API/auth foundation; M5 end-to-end Phase 1 vertical slices; M6 security/operations/release readiness; M7 independent acceptance and explicitly authorized release.
+
+Non-negotiable constraints remain unchanged: approved Modular Monolith architecture; Phase 1 scope exclusions; GitHub Actions on GitHub-hosted ubuntu-24.04 only; no Mac/MSI/UTM/WSL/local/self-hosted runner; no fabricated client content; no implementation beyond Issue #42 gates; no merge, deployment, DNS, hosting purchase, secrets/access/billing/visibility change or destructive migration without applicable approval and evidence.
+
+Evidence checkpoint 2026-12-25: PR #72 documentation head `82c1831c8be9485c0f40120ad34d3c1903f30ed3` passed Documentation Quality run #51788064703. This validates only that exact documentation head. PR #63 hosted Web/Browser/Docs runs #51703951741, #51703951857 and #51703951715 passed on its exact head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c`. PR #56 latest documented head `4af910700d36022a72233d43097fbc07b8cd658d` has no matching workflow run returned by the exact-SHA lookup and remains NOT VERIFIED.
+
+Open gates: G4 / Issue #35 is not accepted; Issue #42 database/API/privacy/security decisions remain open and block backend implementation; Issue #33 main protection remains disabled/unverified; PR #71 main Docs hosted-runner integration remains Draft/unmerged. The main branch and project status headers contain older baseline data and must not be mistaken for the current feature-branch implementation. No merge or release readiness is implied.
+
+Next execution order: refresh current PR/branch/check state; reconcile hosted-only main workflow and exact-head Docs validation; progress non-client-dependent contract and test traceability work without implementing blocked behavior; prepare G4 decision package and request only actual owner/client decisions; keep Notion, Issue #76, roadmap, status, handoff, dependency/control registers and event log synchronized.
