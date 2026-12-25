@@ -161,3 +161,12 @@ Overall: Eight-article candidate is technically validated on PR #79; Production 
 | DEP-023 | Backend/CMS/admin/persistence/media | Issue #42 remains open for client/host/API/data/privacy/security decisions | BLOCKED by Issue #42; not part of the static article increment |
 
 Do not conflate Preview with Staging or Production. The current article candidate is technically validated but not released.
+
+
+## Editorial and scope dependencies — 2026-12-25
+
+| ID | Dependency / control | Current evidence | Status / exit condition |
+|---|---|---|---|
+| DEP-024 | Dama Gostar domain boundary and adjacent-topic classification | Editorial Governance v1.0.0 and eight-article register define core building-mechanical/HVAC scope, adjacent education, unconfirmed plumbing scope, and explicit separation from Sania Elevator and industrial/process HVAC | BASELINED; maintain this boundary in future content/service changes |
+| DEP-025 | Iranian regulatory applicability for technical articles | Research identified Mبحث ۱۴ (accessible 1396 edition), Mبحث ۱۷ (fifth edition 1403), and Mبحث ۱۹ (fourth 1399 / fifth 1404 concurrent-use extension through end of 1405). Current applicable clauses/editions have not been independently reviewed by a qualified local reviewer for each article | OPEN for any local compliance claim; no current article may imply foreign DOE/EPA/GSA guidance is Iranian law |
+| DEP-026 | Per-article technical approval | All eight current articles are L2; Articles 03 and 07 need heightened safety-language review; no named qualified reviewer or exact-version approval record exists | OPEN; complete the review register before marking editorial completion |
