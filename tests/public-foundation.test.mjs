@@ -144,7 +144,8 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
   assert.doesNotMatch(sitemap, /"\/portfolio"|"\/blog"|"\/request-service"/);
-  for (const page of [portfolio, request]) assert.match(page, /index: false/);\n  assert.match(blog, /index: indexingEnabled/);
+  for (const page of [portfolio, request]) assert.match(page, /index: false/);
+  assert.match(blog, /index: indexingEnabled/);
 });
 
 test("shared metadata uses only broad verified business positioning", async () => {
