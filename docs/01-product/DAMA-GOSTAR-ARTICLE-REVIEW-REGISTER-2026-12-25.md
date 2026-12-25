@@ -45,3 +45,13 @@ The current eight articles concern building mechanical systems, heating/cooling,
 ## Current decision
 
 All eight articles remain **Pending Technical Review**. Automated Web/Browser/Documentation CI and Preview validation are implementation evidence only; they do not close this register. No reviewer identity or publication approval has been fabricated.
+
+
+## Local-source additions
+
+- Article 03 now links the Office of National Building Regulations page for Mبحث ۱۷, fifth edition (1403), as a local reference for gas-system and combustion-safety context. This is not a clause interpretation or authorization to perform gas work.
+- Article 08 now links the fifth-edition Mبحث ۱۹ (1404) publication and the official engineering-organization notice permitting concurrent use of editions 1399 and 1404 through 29 Esfand 1405. The article remains general operating-schedule education, not a compliance assessment.
+- Mبحث ۱۴, third edition (1396), is recorded as a relevant research reference only. Confirm current applicability before relying on it in any compliance statement.
+- The DOE/EPA/GSA sources remain supplementary explanatory material and must not be presented as Iranian law.
+
+Sources were added to improve traceability; all eight articles remain L2 / Pending Technical Review.
