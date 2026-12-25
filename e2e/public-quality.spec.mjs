@@ -192,6 +192,12 @@ test("approved article slugs render unique, index-gated educational content", as
     expect(body).toContain("<h1");
     expect(body).toContain("منابع و مراجع فنی");
     expect(body).not.toMatch(/lorem ipsum|TODO|نمونه مقاله/i);
+    await page.goto("/blog/" + slug);
+    const related = page.locator(".article-related-card");
+    await expect(related).toHaveCount(3);
+    const relatedHrefs = await related.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
+    expect(relatedHrefs).not.toContain("/blog/" + slug);
+    expect(new Set(relatedHrefs).size).toBe(3);
   }
   await page.goto("/blog");
   await expect(page.locator(".journal-article-card")).toHaveCount(8);

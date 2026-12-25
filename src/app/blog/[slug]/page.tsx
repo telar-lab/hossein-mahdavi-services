@@ -44,7 +44,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   if (!article) notFound();
 
   const index = articles.findIndex((item) => item.slug === article.slug);
-  const related = articles.filter((item) => item.slug !== article.slug).slice(index > 4 ? 0 : 1, index > 4 ? 3 : 4);
+  const related = [...articles.slice(index + 1), ...articles.slice(0, index)].slice(0, 3);
 
   return (
     <>
