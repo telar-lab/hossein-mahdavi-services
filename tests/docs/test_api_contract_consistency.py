@@ -33,6 +33,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("page default 1", self.field_contract)
         self.assertIn("page=1", self.api_contract)
         self.assertIn("page=1", self.openapi)
+        self.assertNotIn("CON-01 through CON-06 are recorded as unresolved", self.openapi)
+        self.assertIn("canonical machine status values are resolved", self.openapi)
 
     def test_query_and_malformed_request_error_codes_are_consistent(self):
         for document in (self.field_contract, self.api_contract, self.openapi):
