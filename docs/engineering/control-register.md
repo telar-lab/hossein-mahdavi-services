@@ -160,3 +160,12 @@ No PR was merged; no deployment, DNS, purchase, secrets/access or Production act
 ## Design dependency correction — 2026-12-25
 
 The prior A/B/C owner-selection gate is superseded. The owner confirmed the current homepage/template was presented to and liked by the client. The accepted homepage is the visual baseline; implementation should preserve its composition and extend its visual language to the documented Phase 1 public pages with page-specific layouts. G4 is now a baseline extraction, design-system/page-template handoff and rendered QA task—not an unresolved art-direction selection. See Issue #35, PR #48 and docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md. Issue #42 backend and hosting blockers remain unchanged.
+
+
+## Implementation coverage audit — PR #77 source head 921411c — 2026-12-25
+
+Compared the current frontend integration candidate with the approved Phase 1 PRD and sitemap. Present public modules: Home, About, Services listing, Service Detail route (intentionally returns 404 pending client-approved service catalogue), Contact, Portfolio listing, Blog listing and Request Service (intentionally inactive until secure intake exists). Portfolio Detail and Article Detail have no explicit page modules yet; no approved portfolio/article entries exist. The functional single-admin UI routes are absent from this candidate. About remains a safe placeholder pending approved copy; Portfolio and Blog correctly show empty states rather than fabricated records.
+
+This candidate is not the complete Phase 1 product. Remaining public work includes the full page-specific templates/route behavior and final content/SEO/accessibility acceptance. Admin login/shell/dashboard/request management/content management/settings remain Phase 1 deliverables; functional auth/API/data integration is gated by Issue #42. Admin design preparation may proceed from the approved wireframes and customer-reviewed homepage visual language, but must not be represented as functional before secure integration.
+
+PR #77 exact-head checks: Web #51792738167 SUCCESS (40/40 source tests, 0 dependency vulnerabilities, lint/type/build); Browser #51792738162 SUCCESS (20 passed, 4 expected skips; Chromium axe WCAG 2.2 AA and responsive/navigation); Docs #51792738305 SUCCESS. These checks do not cover the missing admin/backend vertical slices or establish full Phase 1 acceptance.
