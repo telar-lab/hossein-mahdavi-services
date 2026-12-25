@@ -493,3 +493,10 @@ The six conflicts identified by PR #43 have been reconciled against the canonica
 - Sitemap includes /blog and the eight article URLs only when public indexing is enabled and a valid canonical origin exists. Preview/non-production indexing remains disabled.
 - Article content is code-managed; CMS/admin publication, database persistence and media management remain outside this increment and subject to Issue #42.
 - Vercel exact-head preview creation was blocked by the Vercel deployment API daily quota. No preview or Production deployment is claimed. PR #79 remains Draft/open/unmerged.
+
+
+## Final PR #79 exact-head CI confirmation — 2026-12-25
+
+- Latest docs-synchronized SHA `965a262c4fb60d0072a8514ad9b52c80242619a6` passed all exact-head workflows: Web #51816628685, Documentation #51816628684, Browser #51816628675. Browser job #160193745312 completed its browser checks and screenshot/trace upload successfully.
+- The code-bearing SHA `ba9adc1e833267076116e6524f11699347de9392` separately passed Web #51816273235, Browser #51816273229 and Docs #51816273202.
+- PR #79 remains Draft/open/unmerged and stacked on PR #78. No Vercel Preview or Production deployment was created; Preview API quota was exhausted.

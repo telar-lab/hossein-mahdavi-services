@@ -93,3 +93,9 @@
 - The blog listing and article details use canonical metadata and the production indexing gate. Sitemap adds /blog and article URLs only when indexing is enabled and a valid HTTPS origin exists.
 - Article content is static/code-managed; no CMS, admin publishing, database, upload or media workflow was added. Issue #42 remains the gate for those capabilities.
 - Vercel Preview could not be created for the exact head because the deployment API daily quota was exhausted. No Production deployment or merge occurred; PR #79 remains Draft/open.
+
+
+## Final PR #79 handoff status — 2026-12-25
+
+- Latest docs-synchronized head `965a262c4fb60d0072a8514ad9b52c80242619a6`: Web #51816628685 PASS, Docs #51816628684 PASS, Browser #51816628675 PASS (job #160193745312, including screenshot/trace upload).
+- PR #79 remains Draft/open/unmerged. It is stacked on PR #78; no Preview or Production deployment was created due Vercel deployment API daily quota exhaustion.

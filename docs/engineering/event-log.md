@@ -27,3 +27,6 @@
 
 
 | 2026-12-25 | Editorial content / exact-head QA | Eight original articles and public blog routes | PR #79 | Code-bearing SHA ba9adc1e833267076116e6524f11699347de9392 | Web #51816273235 PASS (43/43, audit 0 vulnerabilities, lint/type/build); Browser #51816273229 PASS (29 passed, 4 expected skips, WCAG 2.2 AA, responsive, 8 article routes, 404); Docs #51816273202 PASS (7 tests + docs validation). Evidence artifact 17860297392. | No CMS/backend/admin/media implementation. Vercel exact-head Preview unavailable due daily deployment API quota. PR Draft/unmerged; no Production deployment. |
+
+
+| 2026-12-25 | PR #79 final exact-head confirmation | Eight-article Persian editorial library and docs sync | PR #79 | Latest docs SHA 965a262c4fb60d0072a8514ad9b52c80242619a6 | Web #51816628685 PASS; Docs #51816628684 PASS; Browser #51816628675 PASS (job #160193745312; browser checks and evidence upload succeeded). | PR Draft/unmerged; Preview API quota exhausted; no Preview or Production deployment. |
