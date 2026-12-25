@@ -126,3 +126,17 @@ PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tes
 ## 13. Release and truthfulness rules
 
 Every change needs an Issue, testable acceptance criteria, appropriate tests, review, and documentation updates. Never delete, skip, weaken, or bypass tests to make CI green. Failed tests/CI block completion until investigated, fixed, and rerun. Report only tests actually executed and inspected. Production requires explicit project-owner authorization.
+
+
+## 14. Live repository and CI status — 2026-12-25
+
+The repository is intentionally public during the current development period to use GitHub-hosted Actions runners. This is a temporary delivery choice, not a change to the product architecture or a commitment to keep the repository public permanently.
+
+- Current base `main` SHA at this update: `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- The current main tree is documentation-first and contains no confirmed application source tree or runnable application package manifest. Earlier frontend source and quality evidence belongs to unmerged feature branches/PRs and is not canonical on main.
+- Main's Documentation Quality workflow still references self-hosted labels at the base SHA. PR #71 proposes `ubuntu-24.04` and adds a static regression test to prevent self-hosted labels from returning to that workflow. Its exact-head CI result is pending.
+- During public mode, all project workflows (Docs, Web, Browser and future Backend/API/Database/Security checks) must use GitHub-hosted runners. Mac/MSI/UTM/WSL runner work is separate and out of scope for this project.
+- Do not automatically switch to self-hosted runners if repository visibility changes. Require separate runner qualification, security review and explicit approval.
+- This status update does not claim that Frontend, Backend, Database, Admin UI, Staging or Production are ready. See the current feature PRs and their exact-head evidence before treating proposed code as integrated product functionality.
+
+Issue #68 and PR #71 track the runner-policy change. Main branch protection remains a separate unresolved governance control; this PR does not change repository settings.
