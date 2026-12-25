@@ -127,7 +127,7 @@ The following engineering contracts do not change product scope. They are suffic
 12. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
 13. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
 14. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
-15. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General admin notes remain excluded pending explicit owner approval.
+15. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General mutable admin notes are excluded from Phase 1; reintroduction requires formal owner-approved scope/data-model change.
 16. Keep secrets outside Git and browser bundles.
 
 The shared response/error/query behavior is covered by API-001–010 in the contract test matrix. These are acceptance scenarios only; executable tests must be authored and run before the corresponding endpoint is considered implemented. Owner/client decisions and host-dependent values listed in Section 6 are deliberately not inferred by these technical defaults.
@@ -174,7 +174,7 @@ The following conflicts must be resolved before a machine-readable schema can be
 | CON-03 | Public UI routes `/blog`, `/blog/[slug]`; admin UI `/admin/blog` routes; API resource `/api/v1/articles` | Earlier draft references to `/admin/articles` and public `/articles` were incorrect | Route/resource mapping RESOLVED: `/blog` is public presentation, `/admin/blog` is admin presentation, `/api/v1/articles` is the API resource. |
 | CON-04 | PRD defines one optional preferred-contact **time** field; DB/API now use `preferred_contact_time` | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | Meaning RESOLVED: time only, not channel. Exact value shape (absolute datetime vs time window) and timezone handling remain open. |
 | CON-05 | PRD/Security share provisional JPEG/PNG/WebP, 5 MB/image, max 3 images; API now prefers direct multipart subject to host limits | Total request-body limit, retention, failed-upload cleanup and private media authorization details remain incomplete | Shared per-file/count proposal aligned; host feasibility and total-body/retention decisions remain open. Temporary upload is only a fallback if verified host limits require it. |
-| CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | Freeform admin notes remain EXCLUDED pending explicit approval. The optional status-history note is tied to a single status transition and is not an editable notes module. |
+| CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | General mutable admin notes are EXCLUDED from Phase 1. Only the optional append-only status-history event note is in the baseline; reintroduction requires formal owner-approved scope/data-model change. |
 
 ### Conflict resolution status
 
@@ -198,7 +198,7 @@ The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](
 - CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/blog (with /admin/blog/new and /admin/blog/{id}/edit); API resource naming articles is a deliberate mapping.
 - CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
 - CON-05: JPEG/PNG/WebP, 5 MB/image and max 3 images remain provisional. Direct multipart is preferred only if host/request limits support it; retention and total body limit remain open.
-- CON-06: admin notes are disabled pending explicit approval; no request/response field or admin control is authorized.
+- CON-06 is resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the event-scoped status-history note remains.
 
 This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
 
@@ -220,14 +220,14 @@ The following implementation-neutral defaults are proposed to reduce ambiguity w
 | Error catalogue | Stable codes: `INVALID_QUERY_PARAMETER`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `UPLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT`, `RATE_LIMITED`, `INTERNAL_ERROR`, `SERVICE_UNAVAILABLE` | Map each code to endpoint-specific HTTP response and test; do not expose framework exception names or internal details. |
 | Rate limiting | Named buckets: public request creation, public reads, admin login, admin reads, admin writes | Numeric thresholds, headers and retry behavior remain open for abuse/load review and host capacity. |
 | Upload | Direct multipart preferred; shared provisional policy JPEG/PNG/WebP, 5 MB/image, max 3 images; private storage and authorization on every read | Total request-body limit and direct-multipart feasibility require actual host/proxy/PHP evidence; temporary upload is a fallback only if necessary. |
-| Status history note | Optional note is scoped to one transition event, actor and timestamp; append-only | Not a general mutable `admin_notes` field. General admin notes remain excluded pending approval. |
+| Status history note | Optional note is scoped to one transition event, actor and timestamp; append-only | Not a general mutable `admin_notes` field. General mutable admin notes are excluded from Phase 1; reintroduction requires formal scope/data-model change. |
 
 ## 14. Remaining owner/client and host decisions
 
 1. Approve the allowed transition graph, terminal/reopen behavior and final Persian labels for the six PRD status values.
 2. Select the preferred-contact value shape (absolute date/time or a time window). It is not a channel selector.
 3. Approve request/attachment retention, deletion/anonymization, legal hold and backup-expiry rules.
-4. Confirm whether general admin notes are excluded from Phase 1 (engineering recommendation: exclude; use only event-scoped status-history notes).
+4. General admin notes are not a pending Phase 1 decision; they are excluded. Any later reintroduction requires formal owner-approved scope/data-model change.
 5. Verify the purchased host's request-size, PHP upload/post, storage, private-file delivery and process limits before freezing the total request-body limit or transport.
 6. Confirm same-origin vs cross-subdomain Sanctum topology after domain/host evidence.
 7. Decide whether a public tracking reference is shown to the customer and its disclosure behavior.
