@@ -87,3 +87,20 @@ Candidate: consolidated PR #79 targeting `main`; exact head `b215275c22d69cf217b
 - [ ] Backend/API/database/admin/upload test suites after Issue #42 contracts and implementation.
 
 The historical DEP-015 runner-allocation issue is superseded for the current integration candidate: PR #63 onward and this exact head run on GitHub-hosted `ubuntu-24.04`. Do not reuse the older PR #45/48 failure snapshot as current test status.
+
+
+## Editorial and technical content QA — Dama Gostar
+
+- [ ] Every page/article topic is mapped to Dama Gostar's documented building-mechanical-services domain or clearly labelled as adjacent education.
+- [ ] No elevator/vertical-transportation, industrial/process HVAC or unsupported large-scale engineering claims have been imported from another project.
+- [ ] Educational topics are not presented as services unless the exact service is confirmed in the client content baseline.
+- [ ] Each technical article has an assigned risk tier and claim/source inventory.
+- [ ] L2 articles have a named qualified technical reviewer, competence evidence, exact-version review date and outcome.
+- [ ] L3 material has specialist/compliance review and contains no unapproved DIY intervention steps.
+- [ ] Articles 03 (heating readiness) and 07 (noise/vibration) pass heightened safety-language review.
+- [ ] Iranian regulatory references use the verified applicable edition; foreign guidance is not described as Iranian law.
+- [ ] Exact-version editorial/SEO review and content-owner publication approval are recorded.
+- [ ] Public bylines, credentials, testimonials, project photos, warranties, service coverage and performance claims are genuine and approved.
+- [ ] Last-reviewed date, correction history and next review date are recorded.
+
+Current register: `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`. All eight articles are L2 / Pending Technical Review; this checklist is not complete.
