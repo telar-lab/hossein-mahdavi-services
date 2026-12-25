@@ -567,3 +567,17 @@ The earlier PR #77 Browser failure on head `68d8d3ad37c231bca0cfc04e42dcd947eb4e
 - PR #56 and PR #43 remain Draft/open/unmerged. These CI results validate documentation integrity only; they do not validate OpenAPI, executable APIs, backend, database, migrations, auth, private uploads, host capabilities or Production.
 - Next sequence: reconcile PR #66 with the now-current PR #56, preserving the admin-operation test coverage and the newer media/redirect coverage; then re-evaluate PR #67 ancestry. Do not blindly retarget or force-push.
 - G4 / Issue #35, Issue #42 owner/client and host decisions, and Issue #33 main protection remain open. No merge, deployment, DNS, purchase, secret/access change or Production authorization.
+
+
+## Phase 1 contract PR ancestry synchronized — exact-head validation — 2026-12-25
+
+The documentation-only contract stack is now ancestry-aligned from the root through traceability. All four PRs remain Draft/open/unmerged; mergeability is not release or merge authorization.
+
+- PR #43 root contract branch: head `5edc7ec0ebadf8f04b4b7a750d0c284ca65f6581`, 104 ahead / 0 behind `main`, GitHub mergeable. Exact-head Docs run #51802766429 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #56 media/redirect coverage: head `cbfe3cfc8a42c7166de21bf199de8d0c2cadffbe`, 36 ahead / 0 behind PR #53, GitHub mergeable. Exact-head Docs run #51803095158 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #66 admin-operation test coverage: head `7046344ed38f6ea5f8fa2371b8d07f6c0e5403b1`, 17 ahead / 0 behind PR #56, GitHub mergeable. Exact-head Docs run #51803685847 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #67 contract traceability reconciliation: head `d113fcb9c28aff58e66993c24a8d49b610d7b1db`, 40 ahead / 0 behind PR #66, GitHub mergeable. Exact-head Docs run #51803864874 SUCCESS; 9 validator tests and repository docs validation passed.
+- The ancestry updates preserve each PR's unique work through two-parent merge commits; no force-push or base retarget was used. PR #67 retains the operation-to-test correction and current media/redirect supplement.
+- PR #72 continuity docs exact head `4adea29163ba1544a2e94ded5aa1af249b477ccf` passed Docs #51803330913 (6 validator tests + repository docs validation). This next documentation refresh will require its own exact-head validation.
+- PR #77 remains Draft with exact-head Web/Browser/Docs PASS; PR #71 remains Draft with hosted-only Docs PASS. No PR was merged or deployed.
+- Remaining release/product gates: G4 / Issue #35 design acceptance; Issue #42 owner/client and host decisions before backend/API/DB/auth/persistence/private-upload implementation; Issue #33 main protection/required checks; staging, backup/restore, rollback, security and Production acceptance. No fixed Production date.
