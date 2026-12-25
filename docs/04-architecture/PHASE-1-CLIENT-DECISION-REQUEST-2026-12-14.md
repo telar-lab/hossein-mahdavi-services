@@ -70,7 +70,7 @@ General mutable administrator notes are excluded from the Phase 1 baseline. The 
 
 The only note-like value in the current contract is the optional `request_status_histories.note`, scoped to one status transition, actor and timestamp, and append-only. It is not a general notes module.
 
-Reintroducing general administrator notes requires a separate, explicit owner-approved scope/data-model change covering visibility, edit/delete, audit, retention, export and tests. No Phase 1 client decision is requested for this excluded capability.
+Reintroducing general administrator notes requires a separate, explicit owner-approved scope/data-model change covering visibility, edit/delete, audit, retention, export and tests. This is not a pending Phase 1 decision; no client decision is requested for this excluded capability.
 
 ## 5. Request and attachment retention
 
