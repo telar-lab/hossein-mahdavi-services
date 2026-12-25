@@ -7,6 +7,8 @@
 **Route:** `/about`  
 **Dependencies:** Project Charter, PRD, Sitemap and User Flows, UI/UX Specification, Design System, Wireframes 10.1–10.5.
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 > This document is the implementation-ready design handoff for the About page. Separate visual previews in chat or a Figma artifact are not required by the owner. All public business facts, biographies, credentials, history, imagery, and claims must be confirmed and approved before publication.
 
 ## 1. Page purpose
