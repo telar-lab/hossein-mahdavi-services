@@ -2,8 +2,12 @@
 
 **Project:** HM-SERVICE-001  
 **Version:** 1.6.0  
-**Status:** Login/Shell/Dashboard/Requests/Services/Portfolio/Blog/Settings merged; implementation readiness gates in PR #29  
+**Status:** UX specifications and wireframes recorded; the functional admin UI/backend implementation is not present in the current frontend integration candidate and remains gated by Issue #42  
 **Phase:** Phase 1
+
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
+> **Current design-system inheritance (2026-12-25):** The customer-reviewed public homepage is the visual source for shared brand primitives only (approved emblem, typography, semantic palette, spacing, focus and interaction tokens). The admin remains a separate operational workspace with its own density, navigation and task layouts; do not copy the public homepage shell or marketing sections into the admin. Follow the dedicated admin wireframes and share only the relevant design tokens/components. Functional authentication, data access and mutation remain gated by Issue #42.
 
 ## 1. Purpose and scope
 

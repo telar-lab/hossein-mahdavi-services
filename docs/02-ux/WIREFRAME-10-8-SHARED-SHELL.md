@@ -7,6 +7,8 @@
 **Scope:** Shared public-site layout, navigation, global components, and global feedback states  
 **Dependencies:** Project Charter, PRD, Sitemap and User Flows, UI/UX Specification, Design System, Wireframes 10.1–10.7.
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 > This is the authoritative shared-shell specification for all public pages. Separate visual previews in chat or a Figma artifact are not required by the owner. It defines reusable UI behavior and component ownership for direct implementation.
 
 ## 1. Purpose and scope

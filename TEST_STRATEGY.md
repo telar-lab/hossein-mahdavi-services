@@ -1,6 +1,6 @@
 # Test Strategy
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Approved baseline; stack-specific checks are aligned to the approved architecture and become executable as application code is added.
 
 ## 1. Objectives
@@ -32,10 +32,12 @@ Verify agreed user behavior, prevent regressions, protect request and admin data
 - Record any case that cannot be automated and provide a manual test procedure.
 
 ## 5. CI policy
-- Run checks against the exact PR commit.
+- Run checks against the exact PR commit on GitHub Actions GitHub-hosted `ubuntu-24.04` runners.
+- All automated tests, builds, lint/type checks, documentation validation, browser/accessibility automation and security scans must use hosted workflows; local/self-hosted runner execution is not permitted for this project.
+- A missing hosted check remains an open gate until the workflow is implemented; do not replace it with a local run.
 - A failed check blocks merge.
 - Do not skip, delete, mute, or weaken tests merely to obtain a green pipeline.
-- Record exact commands, environment, and results.
+- Record exact commands, environment, exact SHA, run URL and actual results.
 - Re-run after the final code change.
 
 ## 6. Executable frontend commands and toolchain

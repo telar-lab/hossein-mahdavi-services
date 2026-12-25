@@ -7,6 +7,8 @@
 **Routes:** `/portfolio`, `/portfolio/[slug]`  
 **Dependencies:** Project Charter, PRD, Sitemap and User Flows, UI/UX Specification, Design System, Wireframes 10.1–10.3.
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 > This is the authoritative page-level UX and implementation handoff for Stage 10.4. It does not represent a Figma file, deployed page, or real portfolio content. The owner has elected not to require visual previews in chat; design decisions are therefore recorded here in sufficient detail for implementation.
 
 ## 1. Product intent and design principles

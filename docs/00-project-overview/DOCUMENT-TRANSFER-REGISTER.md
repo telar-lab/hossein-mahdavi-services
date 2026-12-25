@@ -289,3 +289,84 @@ No production deployment, merge, DNS/domain, API/database/auth, paid tooling or 
 ## Preview and source-to-direction audit handoff — 2026-12-14
 
 The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md`. It includes the current READY Preview identity, seven public-route HTTP checks, source-level design/contrast findings, exact-head Actions evidence, positive content-integrity controls and explicit evidence limits. It is not a screenshot-based visual audit. No application source changed. G4 and contract freeze remain BLOCKED; PR #48/#43 remain Draft/open/unmerged.
+
+
+## Exact-head retry and dependency-ancestry reconciliation — 2026-12-25
+
+- PR #43 current branch head `acf63ae91afed299b08b7caea6aed92278a2b8c9`: Documentation Quality run #49314067366 succeeded after a targeted rerun. Job #160147889977 completed checkout, Python setup, 4 documentation-validator tests and repository documentation validation. This is documentation-only evidence; it does not resolve the stale base.
+- PR #66 current branch head `55baa2725782bac614b882a54331fc6babd8c893`: Documentation Quality run #51618613678 succeeded after a targeted rerun. Job #160147895732 completed checkout, Python setup, 4 documentation-validator tests and repository documentation validation. This is documentation-only evidence; it does not resolve the stale base.
+- PR #56 current head `dfcd4e59327a878be4c25e15323cc9fcb0c6f52e` still has no exact-head Documentation Quality run and remains NOT VERIFIED. Its earlier PASS applies only to SHA `575b35cc98611b13f4a1f209fe731178b5458bd8`.
+- GitHub compare evidence: PR #43 branch is diverged from current main (103 commits ahead / 4 behind; merge base `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`). PR #56 is diverged from current PR #53 (35 ahead / 5 behind; merge base `fe249676019f1c79c6d95813b26cb8bff5c15e00`). PR #66 is diverged from current PR #56 (16 ahead / 8 behind; merge base `575b35cc98611b13f4a1f209fe731178b5458bd8`). PR #67 is 39 commits ahead of PR #66 with no behind commits, so its immediate ancestry is aligned to the current PR #66 head.
+- PR #67 exact head `da46f48526d1fac8e63eeda35f3a492c0efdfa9f` remains Documentation Quality SUCCESS (#51793191479); PR #72 exact head `9d261c68ebdf3d1a191dee5db6b36f0391b7e0f7` remains Documentation Quality SUCCESS (#51793153343).
+- PR #77 exact head `921411c01ff51b68df85bf4f9c4698e3dd86e067` retains Web #51792738167, Browser #51792738162 and Docs #51792738305 SUCCESS. PR #71 exact head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` retains Docs #51792474745 SUCCESS.
+- Required next engineering action is ancestry reconciliation from the root outward: PR #43 against current main, then PR #56 against current PR #53, then PR #66 against the reconciled PR #56. Do not retarget bases or rewrite branch history blindly; inspect overlapping file changes and preserve each PR's unique work before updating ancestry.
+- G4 / Issue #35, Issue #42 owner/client and host decisions, and Issue #33 main protection remain open. No merge, deployment, DNS, host purchase, secret/access change or Production authorization is implied.
+
+
+## Root and media-contract ancestry reconciliation — 2026-12-25
+
+- PR #43 root contract branch was merged with current `main` through merge commit `5edc7ec0ebadf8f04b4b7a750d0c284ca65f6581`. Its current head is 104 commits ahead / 0 behind `main`; GitHub reports mergeable. Exact-head Documentation Quality run #51802766429 SUCCESS; job #160149569687 completed 4 validator tests and repository documentation validation.
+- PR #56 media/redirect contract branch was merged with current PR #53 through merge commit `cbfe3cfc8a42c7166de21bf199de8d0c2cadffbe`. Its current head is 36 commits ahead / 0 behind PR #53; GitHub reports mergeable. The API operation inventory now records general mutable `admin_notes` as excluded from Phase 1, with only the optional append-only status-history event note retained. Exact-head Documentation Quality run #51803095158 SUCCESS; job #160150615268 completed 4 validator tests and repository documentation validation.
+- PR #66 remains the next stale ancestor: current PR #56 versus PR #66 compares as diverged, 16 commits ahead / 14 behind from merge base `575b35cc98611b13f4a1f209fe731178b5458bd8`; GitHub reports PR #66 `mergeable=false`. PR #67 remains a child of PR #66 and must not be considered independently ready to land.
+- PR #56 and PR #43 remain Draft/open/unmerged. These CI results validate documentation integrity only; they do not validate OpenAPI, executable APIs, backend, database, migrations, auth, private uploads, host capabilities or Production.
+- Next sequence: reconcile PR #66 with the now-current PR #56, preserving the admin-operation test coverage and the newer media/redirect coverage; then re-evaluate PR #67 ancestry. Do not blindly retarget or force-push.
+- G4 / Issue #35, Issue #42 owner/client and host decisions, and Issue #33 main protection remain open. No merge, deployment, DNS, purchase, secret/access change or Production authorization.
+
+
+## Phase 1 contract PR ancestry synchronized — exact-head validation — 2026-12-25
+
+The documentation-only contract stack is now ancestry-aligned from the root through traceability. All four PRs remain Draft/open/unmerged; mergeability is not release or merge authorization.
+
+- PR #43 root contract branch: head `5edc7ec0ebadf8f04b4b7a750d0c284ca65f6581`, 104 ahead / 0 behind `main`, GitHub mergeable. Exact-head Docs run #51802766429 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #56 media/redirect coverage: head `cbfe3cfc8a42c7166de21bf199de8d0c2cadffbe`, 36 ahead / 0 behind PR #53, GitHub mergeable. Exact-head Docs run #51803095158 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #66 admin-operation test coverage: head `7046344ed38f6ea5f8fa2371b8d07f6c0e5403b1`, 17 ahead / 0 behind PR #56, GitHub mergeable. Exact-head Docs run #51803685847 SUCCESS; 4 validator tests and repository docs validation passed.
+- PR #67 contract traceability reconciliation: head `d113fcb9c28aff58e66993c24a8d49b610d7b1db`, 40 ahead / 0 behind PR #66, GitHub mergeable. Exact-head Docs run #51803864874 SUCCESS; 9 validator tests and repository docs validation passed.
+- The ancestry updates preserve each PR's unique work through two-parent merge commits; no force-push or base retarget was used. PR #67 retains the operation-to-test correction and current media/redirect supplement.
+- PR #72 continuity docs exact head `4adea29163ba1544a2e94ded5aa1af249b477ccf` passed Docs #51803330913 (6 validator tests + repository docs validation). This next documentation refresh will require its own exact-head validation.
+- PR #77 remains Draft with exact-head Web/Browser/Docs PASS; PR #71 remains Draft with hosted-only Docs PASS. No PR was merged or deployed.
+- Remaining release/product gates: G4 / Issue #35 design acceptance; Issue #42 owner/client and host decisions before backend/API/DB/auth/persistence/private-upload implementation; Issue #33 main protection/required checks; staging, backup/restore, rollback, security and Production acceptance. No fixed Production date.
+
+
+## Phase 1 admin-notes scope correction — 2026-12-25
+
+- PR #67 Contract Decision Register is now v1.3.2 at exact head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`; Documentation Quality run #51804402617 SUCCESS, job #160154781307: 10 Python validator tests passed and repository documentation validation passed.
+- General mutable `admin_notes` are excluded from the Phase 1 baseline. Only the optional append-only note attached to a specific status-history event remains. The legacy Requests wireframe section is stale and is not implementation authority. Reintroduction requires a separate owner-approved scope/data-model change; it is not a pending Phase 1 client decision.
+- The Client Decision Request, Contract Conflict Reconciliation, OpenAPI Coverage, API Contract and Database Design were aligned. Regression coverage now ensures this resolved boundary is not reintroduced as an unresolved decision.
+- Prior owner preferences are preserved and must not be re-asked as unknowns: preferred contact time uses an optional Select (options and persisted representation remain client-dependent); every accepted request gets a non-guessable reference (customer disclosure/public lookup remains pending privacy/client approval).
+- Remaining Issue #42 gates: status-transition graph/reopen/Persian labels; preferred-time options/representation; upload policy and host body/storage limits; request/attachment retention/deletion; tracking-reference disclosure/lookup; actual hosting-plan evidence; Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities. No backend/API/DB/auth/persistence/private-upload implementation is authorized until required decisions, host evidence, OpenAPI and executable security/contract tests are complete.
+- Contract PR stack remains ancestry-aligned: PR #43 Docs #51802766429 PASS; PR #56 Docs #51803095158 PASS; PR #66 Docs #51803685847 PASS; PR #67 current Docs #51804402617 PASS. All remain Draft/open/unmerged. No Production date is fixed; no merge or deployment occurred.
+
+
+## Current G4 and repository-governance state — 2026-12-25
+
+### G4 — customer-reviewed homepage baseline accepted; page handoff and QA in progress
+The owner confirms the current homepage/template has already been presented to and liked by the client. It is the accepted public visual baseline. Preserve its composition; do not recompose it to satisfy exploratory A/B/C concepts. The A/B/C owner-selection gate is superseded and is not an outstanding decision.
+
+G4 now covers source/render inspection of the accepted homepage, extraction and verification of its actual tokens/components, mapping the existing public wireframes 10.1–10.8 to page-specific templates, consistent use of the shared public shell, RTL/mixed-direction behavior, responsive and interaction states, accessibility and rendered visual QA. The source-derived values and route matrix are in docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md. Material UI work may proceed within this accepted baseline and existing page wireframes; any homepage change must be a bounded correction supported by a concrete defect. G4 is IN PROGRESS, not blocked on choosing a new art direction. Final rendered visual acceptance remains open.
+
+### Main protection — owner/admin configuration required
+- Repository is Public; default branch is `main`; repository rulesets read returned empty array (`[]`).
+- Branch-protection read returned HTTP 403 `Resource not accessible by integration`; the connected GitHub integration cannot configure or verify protection. Last recorded state was `protected=false`, but it could not be independently re-read in this session. No repository setting changed.
+- PR #71 current head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` Docs run #51792474745 PASS; PR #71 remains Draft/unmerged. Hosted-only workflow is not integrated into main and no check is required until owner/admin configuration is completed.
+- Issue #33 remains OPEN for PR-only protection, force-push/deletion restrictions, review policy and exact observed required checks.
+
+### Issue #42 — known owner preferences and open client/host decisions
+Do not re-ask known preferences: preferred-time UI is an optional Select (options/representation remain client-dependent); each accepted request gets a non-guessable reference (disclosure/public lookup remains pending). General mutable admin notes are excluded from Phase 1; only the event-scoped append-only status-history note remains. Open gates are status transitions/reopen/Persian labels, preferred-time options/representation, upload policy and host limits, retention/deletion, tracking disclosure/lookup, purchased hosting evidence, Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities.
+
+No PR was merged; no deployment, DNS, purchase, secrets/access or Production action occurred. Quality-first delivery remains without a fixed Production date.
+
+
+## 2026-12-25 — Customer-reviewed homepage baseline confirmed
+
+Owner confirmed the current homepage/template has already been shown to and liked by the client. Preserve its composition and extend its actual visual language to all agreed Phase 1 pages with page-specific layouts. The A/B/C exploratory visual directions are no longer an owner-selection gate; the previous G4 selection checkpoint is superseded. See [Issue #35](https://github.com/telar-lab/hossein-mahdavi-services/issues/35), [PR #48](https://github.com/telar-lab/hossein-mahdavi-services/pull/48), and the new docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md record.
+
+Phase 1 includes ten public route types and the single-admin Login, Dashboard, Requests/Detail, Services, Portfolio, Blog and General Settings areas. Preserve the existing Phase 1 exclusions. Backend/API/DB/auth/request persistence/private uploads remain blocked by Issue #42 until contract decisions and actual hosting evidence are complete. No content claim, Production publication, merge or release approval is implied.
+
+
+## Implementation coverage audit — PR #77 source head 921411c — 2026-12-25
+
+Compared the current frontend integration candidate with the approved Phase 1 PRD and sitemap. Present public modules: Home, About, Services listing, Service Detail route (intentionally returns 404 pending client-approved service catalogue), Contact, Portfolio listing, Blog listing and Request Service (intentionally inactive until secure intake exists). Portfolio Detail and Article Detail have no explicit page modules yet; no approved portfolio/article entries exist. The functional single-admin UI routes are absent from this candidate. About remains a safe placeholder pending approved copy; Portfolio and Blog correctly show empty states rather than fabricated records.
+
+This candidate is not the complete Phase 1 product. Remaining public work includes the full page-specific templates/route behavior and final content/SEO/accessibility acceptance. Admin login/shell/dashboard/request management/content management/settings remain Phase 1 deliverables; functional auth/API/data integration is gated by Issue #42. Admin design preparation may proceed from the approved wireframes and customer-reviewed homepage visual language, but must not be represented as functional before secure integration.
+
+PR #77 exact-head checks: Web #51792738167 SUCCESS (40/40 source tests, 0 dependency vulnerabilities, lint/type/build); Browser #51792738162 SUCCESS (20 passed, 4 expected skips; Chromium axe WCAG 2.2 AA and responsive/navigation); Docs #51792738305 SUCCESS. These checks do not cover the missing admin/backend vertical slices or establish full Phase 1 acceptance.
