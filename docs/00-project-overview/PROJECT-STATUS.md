@@ -217,3 +217,10 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 ### PR #53 exact-head validation checkpoint — 2026-12-14
 
 Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality run #49349762549. Job #151867468375 failed before exposing executable steps; steps endpoint was empty and log download returned BlobNotFound/404. Exact-head validation is NOT VERIFIED, not PASS and not an evidenced content defect. No workflow weakening or blind retry.
+
+
+## Contract inventory consistency correction — 2026-12-25 (PR #53 branch)
+
+- Issue #65 cross-document review found stale unresolved-conflict wording in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` §4.1.
+- PR #53 branch commit `7d6cd4f145639010808641a8744bb7c1c91c5521` now aligns that inventory with Database Design, API Contract and the field-level register: general mutable `admin_notes` are excluded from Phase 1; only an optional append-only status-history event note is in scope. The older Requests wireframe note section is a stale reference until formally revised.
+- This is a documentation-only correction on an unmerged branch. It does not imply client approval to add notes, OpenAPI freeze, implementation, or closure of Issue #42. Exact-head CI is pending verification.
