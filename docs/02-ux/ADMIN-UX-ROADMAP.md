@@ -5,6 +5,8 @@
 **Status:** Login/Shell/Dashboard/Requests/Services/Portfolio/Blog/Settings merged; implementation readiness gates in PR #29  
 **Phase:** Phase 1
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 ## 1. Purpose and scope
 
 Define the protected administrator experience for the Phase 1 website. The product has one administrator account for Hossein. There is no public registration, customer account, technician account, multi-user role matrix, or full CRM in Phase 1.
