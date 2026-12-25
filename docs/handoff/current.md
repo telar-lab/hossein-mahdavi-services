@@ -109,3 +109,15 @@
 - Eight subject-specific vector illustrations are included.
 - Exact-head Vercel Preview READY: \`dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs\`, https://hossein-mahdavi-services-bdyjff3da-mohammad-goli-talari.vercel.app.
 - PR #79 remains Draft/open/unmerged; no Production deployment. Backend/CMS/admin/database/media workflows remain blocked by Issue #42.
+
+
+## Responsive article-detail visual QA — 2026-12-25
+
+- Extended the browser screenshot evidence matrix to include the first article detail route, \`/blog/building-systems-preventive-maintenance\`, at 360px mobile, 768px tablet and 1440px desktop.
+- Exact test commit: \`f57dcb07acf8f10837e3d9456ea8da4f22ddd189\`.
+- Browser Quality #51830985241 — SUCCESS: 29 passed / 4 expected skips. The route matrix, responsive overflow checks, all eight article routes, related links, 404 handling, and Chromium axe WCAG 2.2 AA checks passed. Screenshot/trace artifact: \`17866531748\`.
+- Manual review of the captured article detail screenshots confirmed the desktop two-column reading layout, tablet/mobile single-column reflow, article illustration, takeaways panel, source list, related links and contact band. No visible clipping or horizontal overflow was observed in the reviewed screenshots.
+- Web Quality #51830985196 — SUCCESS (source tests, dependency audit, lint, TypeScript, production build).
+- Documentation Integrity #51830985176 — SUCCESS.
+- Vercel Preview deployment \`dpl_21i6zyogPZau6Fj8TRdun36nxP1c\` is READY for the exact test commit. URL: https://hossein-mahdavi-services-c5zn07pq1-mohammad-goli-talari.vercel.app. It is Preview only; no Production deployment.
+- No application behavior changed in this increment; only responsive screenshot coverage was expanded. PR #79 remains Draft/open/unmerged and stacked on PR #78.
