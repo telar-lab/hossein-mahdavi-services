@@ -32,15 +32,15 @@ test("public indexing requires production, explicit opt-in, and a valid HTTPS or
   withEnvironment({
     NODE_ENV: "production",
     PUBLIC_INDEXING_ENABLED: "true",
-    NEXT_PUBLIC_SITE_URL: "https://example.invalid",
+    NEXT_PUBLIC_SITE_URL: "https://example.com",
   }, () => {
-    assert.equal(getPublicSiteOrigin()?.origin, "https://example.invalid");
+    assert.equal(getPublicSiteOrigin()?.origin, "https://example.com");
     assert.equal(isPublicIndexingEnabled(), true);
   });
 });
 
 test("public indexing remains disabled outside production or without explicit opt-in", () => {
-  const validOrigin = "https://example.invalid";
+  const validOrigin = "https://example.com";
 
   for (const values of [
     { NODE_ENV: "development", PUBLIC_INDEXING_ENABLED: "true", NEXT_PUBLIC_SITE_URL: validOrigin },
@@ -57,9 +57,20 @@ test("invalid or absent public origins fail closed", () => {
     undefined,
     "http://example.invalid",
     "https://user:password@example.invalid",
-    "https://example.invalid/path",
-    "https://example.invalid?query=1",
-    "https://example.invalid#fragment",
+    "https://example.com/path",
+    "https://example.com?query=1",
+    "https://example.com#fragment",
+    "https://localhost",
+    "https://app.localhost",
+    "https://127.0.0.1",
+    "https://192.168.1.10",
+    "https://[::1]",
+    "https://internal",
+    "https://app.internal",
+    "https://app.local",
+    "https://app.test",
+    "https://app.invalid",
+    "https://app.example",
     "not-a-url",
   ];
 
@@ -80,9 +91,9 @@ test("canonical URLs are absolute, origin-bound, and reject protocol-relative pa
   withEnvironment({
     NODE_ENV: "production",
     PUBLIC_INDEXING_ENABLED: "true",
-    NEXT_PUBLIC_SITE_URL: "https://example.invalid",
+    NEXT_PUBLIC_SITE_URL: "https://example.com",
   }, () => {
-    assert.equal(getCanonicalUrl("/contact"), "https://example.invalid/contact");
+    assert.equal(getCanonicalUrl("/contact"), "https://example.com/contact");
     assert.equal(getCanonicalUrl("//attacker.invalid/path"), undefined);
     assert.equal(getCanonicalUrl("contact"), undefined);
   });
@@ -90,11 +101,11 @@ test("canonical URLs are absolute, origin-bound, and reject protocol-relative pa
 
 test("social image URLs are absolute only when a verified public origin exists", () => {
   withEnvironment({
-    NEXT_PUBLIC_SITE_URL: "https://example.invalid",
+    NEXT_PUBLIC_SITE_URL: "https://example.com",
   }, () => {
     assert.equal(
       getSocialImageUrl("/brand/dama-gostar-emblem.jpeg"),
-      "https://example.invalid/brand/dama-gostar-emblem.jpeg",
+      "https://example.com/brand/dama-gostar-emblem.jpeg",
     );
     assert.equal(getSocialImageUrl("//attacker.invalid/image.jpeg"), undefined);
     assert.equal(getSocialImageUrl("relative-image.jpeg"), undefined);
