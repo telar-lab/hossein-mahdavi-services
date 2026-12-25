@@ -3,6 +3,8 @@
 **Version:** 1.1.0 — reconciled baseline  
 **Status:** Textual specifications retained; reconcile with Design System before implementation.
 
+> **Current visual baseline (2026-12-25):** The owner confirms that the current homepage/template has been shown to and liked by the client. Preserve its composition and use its source-derived visual language as the public-site baseline. The A/B/C exploratory art directions and any conflicting generic palette suggestions in older drafts are superseded. Apply the actual tokens and shared patterns documented in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). Keep this page's own information architecture, content hierarchy, responsive behavior and task-specific layout; do not copy the homepage section structure mechanically. Do not redesign the accepted homepage without a concrete, documented defect. This note does not approve unverified business content or Production publication.
+
 > These are textual layout/behavior specifications, not Figma source files or exported high-fidelity mockups. The retained project record preserves agreed structure and key behavior, not all original prose.
 
 ## 10.1 Home page
