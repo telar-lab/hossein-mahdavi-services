@@ -26,8 +26,8 @@ concurrency:
 jobs:
   documentation:
     name: Documentation integrity
-    # Temporary public-repository policy: use GitHub-hosted infrastructure only.
-    # Mac/MSI/WSL runners are a separate workstream and are not in this project's CI scope.
+    # Project policy: all jobs use GitHub-hosted ubuntu-24.04; self-hosted runners are prohibited.
+    # Mac/MSI/WSL execution is outside this project's CI scope.
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
