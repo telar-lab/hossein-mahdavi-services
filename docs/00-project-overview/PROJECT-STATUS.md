@@ -140,3 +140,15 @@ The repository is intentionally public during the current development period to 
 - This status update does not claim that Frontend, Backend, Database, Admin UI, Staging or Production are ready. See the current feature PRs and their exact-head evidence before treating proposed code as integrated product functionality.
 
 Issue #68 and PR #71 track the runner-policy change. Main branch protection remains a separate unresolved governance control; this PR does not change repository settings.
+
+
+### Exact feature-branch quality evidence — 2026-12-25
+
+The latest application-quality evidence is on unmerged PR #63 head `9d053ddd99a6ffaf4d9735cf9394b6106a18650c`, not on main:
+
+- Web Quality #51703951741: SUCCESS — 39/39 source tests, npm audit 0 vulnerabilities, ESLint, TypeScript and Next.js production build.
+- Browser Quality #51703951857: SUCCESS — 20 passed, 4 intentional skips; Chromium axe WCAG 2.2 AA checks passed; artifact #17816506143 uploaded.
+- Documentation Quality #51703951715: SUCCESS — documentation validation and hosted-only runner policy regression tests.
+- All three ran on GitHub-hosted Ubuntu 24.04 with `contents: read`.
+
+PR #63 remains Draft and stacked on PR #48. This is not a merge, G4 design acceptance, Staging verification or Production readiness. Main remains documentation-first until the frontend PR chain is safely integrated.
