@@ -16,7 +16,8 @@ export function getPublicSiteOrigin(): URL | null {
       hostname.endsWith(".test") ||
       hostname.endsWith(".invalid") ||
       hostname.endsWith(".example");
-    const hasPublicDnsShape = hostname.includes(".") && !hostname.startsWith(".") && !hostname.endsWith(".");
+    const hasPublicDnsShape =
+      hostname.includes(".") && !hostname.startsWith(".") && !hostname.endsWith(".");
 
     if (
       origin.protocol !== "https:" ||
