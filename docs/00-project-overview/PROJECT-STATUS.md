@@ -613,3 +613,10 @@ PR #48 Art Direction v2 is a proposal/blueprint, not accepted design handoff. No
 Do not re-ask known preferences: preferred-time UI is an optional Select (options/representation remain client-dependent); each accepted request gets a non-guessable reference (disclosure/public lookup remains pending). General mutable admin notes are excluded from Phase 1; only the event-scoped append-only status-history note remains. Open gates are status transitions/reopen/Persian labels, preferred-time options/representation, upload policy and host limits, retention/deletion, tracking disclosure/lookup, purchased hosting evidence, Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities.
 
 No PR was merged; no deployment, DNS, purchase, secrets/access or Production action occurred. Quality-first delivery remains without a fixed Production date.
+
+
+## 2026-12-25 — Customer-reviewed homepage baseline confirmed
+
+Owner confirmed the current homepage/template has already been shown to and liked by the client. Preserve its composition and extend its actual visual language to all agreed Phase 1 pages with page-specific layouts. The A/B/C exploratory visual directions are no longer an owner-selection gate; the previous G4 selection checkpoint is superseded. See [Issue #35](https://github.com/telar-lab/hossein-mahdavi-services/issues/35), [PR #48](https://github.com/telar-lab/hossein-mahdavi-services/pull/48), and the new docs/02-ux/OWNER-ACCEPTED-HOMEPAGE-BASELINE.md record.
+
+Phase 1 includes ten public route types and the single-admin Login, Dashboard, Requests/Detail, Services, Portfolio, Blog and General Settings areas. Preserve the existing Phase 1 exclusions. Backend/API/DB/auth/request persistence/private uploads remain blocked by Issue #42 until contract decisions and actual hosting evidence are complete. No content claim, Production publication, merge or release approval is implied.
