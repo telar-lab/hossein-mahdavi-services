@@ -49,9 +49,6 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 | `PATCH /admin/service-requests/{id}/status` | Admin session | Target status and optional note | Updated request + appended history event in one transaction | Blocked by owner-approved transition matrix |
 | `GET /admin/service-requests/{id}/history` | Admin session | Request identifier; bounded pagination if needed | Append-only history; actor and timestamp semantics must be frozen | Blocked by history semantics |
 | Candidate admin operations (see `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`) | Admin session; CSRF for mutations; per-record checks for private resources | Operation IDs, candidate paths and test IDs are inventoried; exact DTOs/query allowlists still require freeze | Resource-specific envelopes, field schemas and error mappings remain pending | Partial — operation/test inventory mapped; schemas pending |
-
-
-
 | POST `/admin/media` (candidate `adminMediaUpload`) | Admin session + CSRF | Multipart shared-content media upload only; request attachments excluded | Opaque media reference + safe metadata; no path/private URL | Partial — MED-014–018; owner media policy and host limits open |
 | Public media delivery (exact route pending) | Public only for eligible published content relations | No client-controlled visibility; no draft/staged/request attachment delivery | Public media response; exact URL/cache/CDN strategy host-gated | Blocked by host/media policy |
 | Redirect resolution (Next.js server/route layer) | Public read | Safe same-site path resolution; no standalone CRUD endpoint | Permanent/approved redirect to canonical published target | Partial — RED-005–008; status/cache policy pending |
