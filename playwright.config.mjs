@@ -34,7 +34,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
     env: {
-      NEXT_PUBLIC_SITE_URL: "https://example.invalid",
+      NEXT_PUBLIC_SITE_URL: "https://example.com",
       PUBLIC_INDEXING_ENABLED: "false",
     },
   },
