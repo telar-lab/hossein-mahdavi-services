@@ -193,3 +193,25 @@ The documentation-only contract stack is now ancestry-aligned from the root thro
 - Prior owner preferences are preserved and must not be re-asked as unknowns: preferred contact time uses an optional Select (options and persisted representation remain client-dependent); every accepted request gets a non-guessable reference (customer disclosure/public lookup remains pending privacy/client approval).
 - Remaining Issue #42 gates: status-transition graph/reopen/Persian labels; preferred-time options/representation; upload policy and host body/storage limits; request/attachment retention/deletion; tracking-reference disclosure/lookup; actual hosting-plan evidence; Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities. No backend/API/DB/auth/persistence/private-upload implementation is authorized until required decisions, host evidence, OpenAPI and executable security/contract tests are complete.
 - Contract PR stack remains ancestry-aligned: PR #43 Docs #51802766429 PASS; PR #56 Docs #51803095158 PASS; PR #66 Docs #51803685847 PASS; PR #67 current Docs #51804402617 PASS. All remain Draft/open/unmerged. No Production date is fixed; no merge or deployment occurred.
+
+
+## Remaining owner and repository-governance gates — 2026-12-25
+
+### G4 visual direction — owner selection required
+The canonical brand palette is already selected from the supplied logo/banner; it must not be re-opened. The complete visual composition is not selected. The three documented alternatives are:
+- **A — Architectural editorial:** large architectural compositions, asymmetric editorial typography, material/space imagery and restrained technical overlays.
+- **B — Precision systems atlas:** diagrammatic building/system visualization, structured navigation and technical information hierarchy, without fake measurements or industrial scale.
+- **C — Human service journal:** warm residential context, practical service storytelling, close-up equipment details and approachable editorial modules.
+
+PR #48 Art Direction v2 is a proposal/blueprint, not accepted design handoff. No further material UI implementation should proceed until the owner selects one complete direction and the responsive compositions, tokens, component states, RTL/accessibility and rendered QA evidence are accepted. Selection is distinct from palette approval.
+
+### Main protection — owner/admin configuration required
+- Repository is Public; default branch is `main`; repository rulesets read returned empty array (`[]`).
+- Branch-protection read returned HTTP 403 `Resource not accessible by integration`; the connected GitHub integration cannot configure or verify protection. Last recorded state was `protected=false`, but it could not be independently re-read in this session. No repository setting changed.
+- PR #71 current head `dcdc077bebd6b7d99b6e5f1ae491d0ada39d41a9` Docs run #51792474745 PASS; PR #71 remains Draft/unmerged. Hosted-only workflow is not integrated into main and no check is required until owner/admin configuration is completed.
+- Issue #33 remains OPEN for PR-only protection, force-push/deletion restrictions, review policy and exact observed required checks.
+
+### Issue #42 — known owner preferences and open client/host decisions
+Do not re-ask known preferences: preferred-time UI is an optional Select (options/representation remain client-dependent); each accepted request gets a non-guessable reference (disclosure/public lookup remains pending). General mutable admin notes are excluded from Phase 1; only the event-scoped append-only status-history note remains. Open gates are status transitions/reopen/Persian labels, preferred-time options/representation, upload policy and host limits, retention/deletion, tracking disclosure/lookup, purchased hosting evidence, Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities.
+
+No PR was merged; no deployment, DNS, purchase, secrets/access or Production action occurred. Quality-first delivery remains without a fixed Production date.
