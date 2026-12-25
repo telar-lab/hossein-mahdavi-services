@@ -463,3 +463,19 @@ The public editorial implementation now contains eight original Persian educatio
 The current implementation is static/code-managed. The article entries are present in sitemap output only when `NODE_ENV=production`, `PUBLIC_INDEXING_ENABLED=true`, and a valid HTTPS `NEXT_PUBLIC_SITE_URL` are all present. Otherwise metadata is noindex, robots disallows crawling, and sitemap is empty. The Vercel project currently has no Production environment variables; do not enable indexing until the authorized Production origin and approval gate are verified.
 
 This increment does not implement CMS, admin publishing, database persistence, scheduling, media management or content moderation. Those remain separate architecture/API/data/security scope under Issue #42.
+
+
+## Dama Gostar domain boundary and adjacent-topic policy — 2026-12-25
+
+The editorial scope is building mechanical services, with a practical focus on cooling/air-conditioning and heating systems/packages. The recorded service examples include installation, commissioning, servicing, maintenance, troubleshooting and repair, subject to client confirmation of the final public service catalogue.
+
+The following are relevant **adjacent educational subjects**, not automatically service offers: ventilation and indoor-air quality, HVAC filters, airflow distribution/thermal comfort, preventive building-mechanical maintenance, and general building energy-use schedules. Do not imply specialist indoor-air testing, filter supply, energy audits, building automation or consulting without separate evidence and client approval.
+
+The original client introduction also mentions plumbing/building installations; retain these as unconfirmed candidate scope until exact services are approved. Do not import elevator/vertical-transportation content from the separate Sania Elevator project. Industrial/process HVAC, factory services and large-scale industrial contracting are outside the current Dama Gostar baseline.
+
+The first article title is narrowed from general building systems to **«سرویس پیشگیرانه تأسیسات مکانیکی ساختمان»**. Its existing slug is retained to avoid an unnecessary URL change.
+
+Editorial governance and risk tiers: `docs/01-product/DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md`.  
+Per-article technical review status: `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`.
+
+All eight current articles are L2 technical educational content. Articles 03 and 07 have heightened safety-language review. No named qualified technical reviewer or exact-version publication approval is currently recorded. CI and Preview evidence do not replace editorial/technical review.
