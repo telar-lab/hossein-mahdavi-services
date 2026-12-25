@@ -72,3 +72,12 @@
 - No screenshots were captured; this is not visual acceptance. Responsive visual review, screen-reader/keyboard, 200% zoom/reflow, rendered contrast and cross-browser checks remain NOT VERIFIED.
 - Exact-head Actions: Browser #298, Web #384 and Docs #450 failed before executable steps (`steps=null`, `logs_url=null`). No test/build/validator/Playwright/axe PASS is established.
 - No UI source was changed because G4 remains BLOCKED. PR #48 stays Draft/open/unmerged; contract freeze remains blocked by PR #43 and host/client decisions. No backend, migrations, auth, persistence, private upload, Vercel configuration, DNS/domain or Production operation.
+
+
+## Handoff — seven-day target and release boundary (2026-12-25)
+
+The immediate delivery target is 2027-01-01; see [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75) for the seven-day day-by-day critical path.
+
+Do not represent this as a full Phase 1 Production commitment. Current branch CI proves the public Frontend quality baseline only. The Laravel/MySQL backend, API/OpenAPI, Sanctum auth, admin application, request persistence/status history and secure private-upload pipeline are not implemented in the reviewed source state and remain gated by Issue #42.
+
+A limited public website release candidate is the only plausible one-week scope, and only after accepted G4, verified client content, safe mainline workflows/protection, exact-head regression, hosting/domain/environment, staging smoke, rollback/backup responsibilities and explicit Production authorization. If any condition is missing, hand off a release candidate with PASS/FAIL/BLOCKED/NOT VERIFIED evidence and exact SHAs/runs. No local machine tasks; GitHub-hosted runners only.
