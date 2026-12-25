@@ -132,3 +132,11 @@ Overall: Material blockers remain; no Production readiness claim. Latest Actions
 - Workflow fix commit: `3c55712bff2cbe016f01189449bf57ebd6c0e2e2`.
 - Current PR #48 remains Draft/open/unmerged. Latest known exact-code CI (before this docs-only workflow wording fix): Web #215, Docs #239, Browser #129 all failed before executable steps; no logs and no tests ran.
 - No conclusion about root cause of GitHub runner failures.
+
+## Seven-day release dependency decision — 2026-12-25
+
+- [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75) is now the seven-day delivery tracker through 2027-01-01.
+- Full Phase 1 Production depends on Issue #42 decisions plus implementation of backend, database, auth, admin, request lifecycle and private media. These are not compressible into a safe one-week promise from the current state.
+- A limited public-site release candidate additionally depends on G4 acceptance (#35), approved/verified content and brand assets, main protection/hosted-only workflow integration (#33/#71), exact-head CI, domain/hosting/environment, staging/rollback and explicit Production approval.
+- Any unresolved dependency forces a no-go for Production; report BLOCKED or NOT VERIFIED rather than infer a decision or skip a control.
+- All execution remains GitHub Actions on GitHub-hosted runners only.
