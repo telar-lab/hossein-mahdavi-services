@@ -327,7 +327,7 @@ Target WCAG 2.2 AA:
 - [ ] Status transition matrix is enforced by backend.
 - [ ] Status and history are persisted atomically.
 - [ ] Opening phone dialer does not mutate status or claim contact success.
-- [ ] Internal notes never appear in public API/page responses.
+- [ ] The event-scoped status-history note never appears in public API/page responses and cannot be edited/deleted independently.
 - [ ] 401/403/404 and attachment errors are safe.
 - [ ] Desktop/tablet/mobile, RTL, keyboard, screen reader, contrast, and zoom/reflow reviewed.
 
