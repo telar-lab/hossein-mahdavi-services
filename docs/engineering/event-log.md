@@ -160,3 +160,8 @@ PR #48 Art Direction v2 is a proposal/blueprint, not accepted design handoff. No
 Do not re-ask known preferences: preferred-time UI is an optional Select (options/representation remain client-dependent); each accepted request gets a non-guessable reference (disclosure/public lookup remains pending). General mutable admin notes are excluded from Phase 1; only the event-scoped append-only status-history note remains. Open gates are status transitions/reopen/Persian labels, preferred-time options/representation, upload policy and host limits, retention/deletion, tracking disclosure/lookup, purchased hosting evidence, Sanctum/session/CSRF/CORS, rate limits/recovery, log/backup retention and incident responsibilities.
 
 No PR was merged; no deployment, DNS, purchase, secrets/access or Production action occurred. Quality-first delivery remains without a fixed Production date.
+
+
+## 2026-12-25 — Owner confirms accepted homepage visual baseline
+
+The owner clarified that the current homepage/template was presented to and liked by the client. Updated Issue #35 and PR #48 to supersede the A/B/C selection checkpoint. G4 now means preserving the reviewed homepage, extracting its real design system, extending it to the full Phase 1 route inventory with page-specific IA, and completing responsive/RTL/accessibility/rendered QA. The new owner-accepted baseline document records the route and admin inventory plus scope boundaries. No homepage redesign, merge, deployment, backend/API/DB/auth implementation or Production action was performed.
