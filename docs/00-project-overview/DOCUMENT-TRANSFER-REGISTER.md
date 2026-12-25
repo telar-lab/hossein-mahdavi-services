@@ -100,3 +100,10 @@ Hosting/server/domain were not purchased as of 2026-12-11; AzarOnline/cPanel is 
 ### PR #53 validation transfer note — 2026-12-14
 
 At head `0e90fc998fd292e328fd86423c3177aea97398db`, Documentation quality run #49349762549 failed before executable steps/logs were available (job #151867468375; steps=null; BlobNotFound/404). Treat validation as NOT VERIFIED. No validator PASS, content failure, tests, OpenAPI validation, or implementation is claimed.
+
+
+## Contract inventory consistency correction — 2026-12-25
+
+- PR #53 branch updates `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` §4.1 to remove stale “unresolved conflict” language for general admin notes.
+- Current Phase 1 baseline is consistent across Database Design, API Contract and field-level register: no general mutable `admin_notes`; only an optional append-only note attached to a specific status-history event. Legacy Requests wireframe wording is not implementation authority.
+- Evidence: PR #53 branch commit `7d6cd4f145639010808641a8744bb7c1c91c5521`. Draft/open/unmerged; no OpenAPI, implementation, owner/client approval or deployment implied. Exact-head CI pending verification.
