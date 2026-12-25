@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-11  
+**Last reviewed:** 2026-12-25  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -245,3 +245,27 @@ Head `0e90fc998fd292e328fd86423c3177aea97398db` triggered Documentation quality 
 - Live PR #66 state: Draft/open/unmerged; current head `b876749a62de939eeb8eba3489ef2c50e1c143b6`, base PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8`.
 - Exact-head Documentation Quality run #51616664977 completed with failure; job #159541973036 returned `steps=null` and `logs_url=null`. No validator step is evidenced; validation is **NOT VERIFIED**, not PASS or an evidenced content failure. No blind retry or workflow weakening.
 - This is documentation/test-design only. No executable tests, OpenAPI validator, endpoint, migration or backend implementation was created or run. Issue #42 remains open.
+
+
+## PR #56 exact-head Docs CI rerun — 2026-12-25
+
+- Current PR #56 head `575b35cc98611b13f4a1f209fe731178b5458bd8`: Documentation Quality run #51615449462 attempt 2 / job #160075008832 SUCCESS on GitHub-hosted Ubuntu 24.04.
+- The first attempt failed before steps/logs were available; targeted retry executed the full documentation validator and repository documentation validation successfully.
+- Scope remains documentation/contract proposal only. No OpenAPI schema validation, application/API tests, backend, database, storage, upload security, hosting or deployment is verified. PR #56 remains Draft/unmerged; Issue #42 remains open.
+
+## Quality-first delivery and exact-head reconciliation — 2026-12-25
+
+Owner decision: the one-week delivery target is withdrawn. Active project delivery now follows the quality-first, evidence-gated milestones in [Issue #76](https://github.com/telar-lab/hossein-mahdavi-services/issues/76); historical [Issue #75](https://github.com/telar-lab/hossein-mahdavi-services/issues/75) is closed as superseded. There is no fixed Production date.
+
+PR #56 remains a documentation/contract proposal only. Issue #42 is still open and blocks backend, API, database migrations, authentication, request persistence and private-upload implementation until the applicable contracts and owner/host decisions are accepted.
+
+Exact-head reconciliation: commit `4af910700d36022a72233d43097fbc07b8cd658d` changes only `docs/00-project-overview/DOCUMENT-TRANSFER-REGISTER.md`; the Event Log, Current Handoff and Project Status on this branch did not contain that commit's validation addendum. The earlier Documentation Quality PASS #51615449462 attempt 2 / job #160075008832 applies to SHA `575b35cc98611b13f4a1f209fe731178b5458bd8` only. No workflow run was returned for `4af910700d36022a72233d43097fbc07b8cd658d`; it remains NOT VERIFIED.
+
+After this reconciliation, the branch requires fresh exact-head Documentation Quality validation. A passing documentation workflow will not validate OpenAPI, executable API tests, backend, database, storage, upload security, host capabilities or deployment.
+
+All project records must remain consistent with the fixed Modular Monolith architecture and Phase 1 exclusions. GitHub-hosted Actions on `ubuntu-24.04` only; no local/self-hosted runner. No fabricated business facts, merge, deployment, DNS, hosting purchase, secrets/access/billing/visibility change or destructive migration without the applicable approval.
+
+
+## PR #53 contract reconciliation incorporated — 2026-12-25
+
+Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
