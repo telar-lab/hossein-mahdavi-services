@@ -220,3 +220,9 @@ PR #43 exact head `87ee3f723676baa47e715d3a9c749c2bb6121d36` triggered Documenta
 - Sibling PR #54 head `a2d6c3cdeb42247a257f9ae855a7d53922109a13`: Documentation Quality run #51625688527 (run 551) has the same pre-step failure shape; job #159572245255 returned `steps=null`, the steps endpoint was empty and logs returned BlobNotFound/404. Its validation is also **NOT VERIFIED**.
 - Do not retry blindly or weaken workflow/tests. The failures do not establish that the documentation validator ran or that document content failed.
 - The evidence above applies only to the exact SHAs named. Any later documentation commit requires a fresh exact-head check; Issue #42 remains open and no backend implementation is authorized.
+
+## 17. Issue #65 contract consistency correction — 2026-12-25
+
+- Cross-document review found the 50-operation inventory still labelled the legacy general admin-notes reference as an unresolved conflict, despite the current Database Design, API Contract and Field-Level Contract Register already excluding general mutable admin notes from Phase 1.
+- PR #67 branch now aligns §4.1 and the remaining-gates list: the legacy Requests wireframe section is stale; no general notes field/table/UI/API is in scope. Only an optional append-only note on an individual status-history event remains. Reintroduction requires a formal owner-approved scope/data-model change.
+- Change is on Draft PR #67, branch `docs/42-contract-traceability-reconciliation`; exact new head is recorded in GitHub. No OpenAPI freeze, executable API tests, implementation, client approval, merge or deployment is implied. Issue #42 remains open.
