@@ -545,3 +545,14 @@ PR #79 is now the single consolidated public-site integration candidate targetin
 Exact-head checks: Web #51839755488 PASS (43/43 source tests, zero high-threshold dependency vulnerabilities, lint/type/build, 19 routes); Docs #51839755405 PASS (7 validator tests + docs validation); Browser #51839755431 PASS (29 passed / 4 expected Chromium-only skips, eight article routes, related links, 404, responsive checks and Chromium axe WCAG 2.2 AA). Evidence artifact #17869676981. Exact Preview deployment `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY.
 
 This is not Phase 1 completion and not Production publication. Main Production deployment currently fails; the Vercel public alias remains on an older feature branch; Production environment variables are absent; AzarOnline plan/runtime, domain/DNS, staging, backup/restore and rollback are unverified. A named human technical reviewer/publication approval for the articles and independent PR review are also not recorded. Issue #42 and Issue #33 remain open for their respective scope/governance gates. PR #79 remains Draft.
+
+
+## Editorial domain-scope and article-review checkpoint — 2026-12-25
+
+Dama Gostar's content scope is grounded in its own client baseline: building mechanical services, with cooling/air-conditioning and heating systems/packages as the core. Ventilation/indoor-air quality, filtration, airflow/thermal comfort and building energy-use are adjacent educational subjects, not automatic service claims. Elevator/vertical-transportation belongs to the separate Sania Elevator project and is explicitly excluded here. Industrial/process HVAC and large-scale industrial contracting are not supported by the Dama Gostar baseline. Plumbing/building installations remain unconfirmed for public service claims.
+
+The first preventive-maintenance article title/category was narrowed to mechanical building systems; its stable URL slug was retained. The eight articles were individually classified L2; Articles 03 and 07 require heightened safety-language review. New source-of-truth documents:
+- `docs/01-product/DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md`
+- `docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`
+
+No qualified human technical reviewer, competence evidence or exact-version publication approval is recorded. All eight remain Pending Technical Review. CI is implementation evidence, not editorial or engineering approval. PR #79 remains Draft; Production release and indexing remain blocked by the previously recorded release, hosting, origin and governance gates.
