@@ -359,3 +359,8 @@ Use `docs/handoff/current.md`, `docs/00-project-overview/PROJECT-STATUS.md`, `do
 - Browser artifact #17907287290: 21 screenshots, 360/768/1440; contact-sheet review and full-resolution Home/Services desktop sampling completed.
 - G4 remains IN PROGRESS; manual screen-reader, 200% zoom/reflow, interaction/focus, original customer screenshot comparison and explicit visual acceptance remain open.
 - Issue #42 and #33 remain open. No merge, deployment, Production, alias/DNS or hosting mutation. Article technical review and exact-version publication approval remain pending.
+
+
+## Final exact-head evidence transfer — 2026-12-27
+
+The exact-head CI evidence for `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a` is complete: Web #52011375856 SUCCESS; Browser #52011375913 SUCCESS (29 passed / 4 expected skips; axe WCAG 2.2 AA and responsive reflow checks); Docs #52011375984 SUCCESS. Artifact #17937295095 contains browser screenshots/evidence. See `docs/handoff/current.md` for the authoritative gates. G4 remains IN PROGRESS; Issue #42 and #33 remain open; PR #79 remains Draft/unmerged. No merge, backend, deployment or hosting mutation occurred.
