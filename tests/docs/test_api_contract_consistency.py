@@ -13,6 +13,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         cls.inventory = (DOCS / "PHASE-1-ADMIN-API-OPERATION-INVENTORY.md").read_text(encoding="utf-8")
         cls.field_contract = (DOCS / "PHASE-1-API-FIELD-CONTRACT-REGISTER.md").read_text(encoding="utf-8")
         cls.api_contract = (DOCS / "API-CONTRACT.md").read_text(encoding="utf-8")
+        cls.database = (ROOT / "docs" / "05-database" / "DATABASE-DESIGN.md").read_text(encoding="utf-8")
         cls.openapi = (DOCS / "OPENAPI-CONTRACT-COVERAGE.md").read_text(encoding="utf-8")
         cls.decision_register = (ARCHITECTURE / "PHASE-1-CONTRACT-DECISION-REGISTER.md").read_text(encoding="utf-8")
         cls.client_decision_pack = (ARCHITECTURE / "PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md").read_text(encoding="utf-8")
@@ -68,6 +69,22 @@ class ApiContractConsistencyTests(unittest.TestCase):
             self.openapi.count("Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs."),
             1,
         )
+
+
+    def test_customer_request_attachments_remain_conditional_across_contracts(self):
+        self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
+        self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
+        self.assertIn("unless owner-approved", self.openapi)
+        self.assertIn("excluded unless separately owner-approved", self.field_contract)
+        self.assertIn("no request-image upload is in the Phase 1 baseline without explicit owner approval", self.openapi)
+
+    def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
+        self.assertIn("actor identity/type (exact representation unresolved)", self.database)
+        self.assertIn("system vs administrator", self.database)
+        self.assertIn("stale updates cannot overwrite newer status", self.database)
+        self.assertIn("history-write failure rolls back the status change", self.api_contract)
+        self.assertIn("ST-010", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
 
 - Base path: /api/v1
 - Transport: HTTPS in all non-local environments.
-- Content: JSON; multipart/form-data for uploads.
+- Content: JSON by default. Multipart/form-data exists only for explicitly approved upload operations; customer request images are not part of the Phase 1 contract unless separately approved.
 - Methods: GET, POST, PUT, PATCH, DELETE according to resource semantics.
 - Use stable resource identifiers; never expose database primary keys as security tokens.
 - Publish an OpenAPI 3.x document and keep it synchronized with implementation/tests.
@@ -64,17 +64,19 @@ Only active and published content is returned. Public list endpoints support bou
 - POST /service-requests
 - Accept request fields defined in PRD.
 - City and area are required.
-- Exact address, description, image attachment, and preferred contact time are optional. Preferred contact means time only, not a preferred contact channel; the exact time representation remains open.
+- Exact address, description and preferred contact time are optional. Preferred contact is an optional Select and means time only, not a channel; its choices and persisted representation remain open. Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them after host/private-storage verification.
 - Service ID is required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. It must reference a service that is active and published at submission time.
 - Backend validates and normalizes all input.
-- Successful persistence creates status `new` and the initial status-history record atomically. Canonical statuses are `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, and `cancelled`; transition edges and reopening rules remain pending owner/client approval.
+- Successful persistence creates status `new` and exactly one initial status-history record in the same database transaction; no success response is returned before commit, and failure to write history rolls back request creation. Every approved status transition and exactly one immutable history event must also commit atomically; history-write failure rolls back the status change. Stale concurrent updates must not overwrite newer state (use a version/conditional-update or row-lock strategy selected during implementation). Canonical statuses are `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, and `cancelled`; transition edges and reopening rules remain pending owner/client approval.
 - Public request creation uses an `Idempotency-Key` header containing a random UUID per logical submission. The client reuses the same key on network retries. Same key + same normalized payload replays the original success response; same key + different payload returns `409 IDEMPOTENCY_CONFLICT`. Persist only a SHA-256 hash of the key with a unique constraint, atomically with the request and initial history. The key's lifetime follows the request record's approved retention; no separate retention period is invented.
 - Response may return a non-guessable tracking reference only if that feature is approved and implemented.
 
-### Attachments
-**Initial Phase 1 transport proposal:** direct `multipart/form-data` on request creation. Shared PRD/Security provisional image policy: JPEG, PNG or WebP; maximum 5 MB per image; maximum 3 images per request. These limits are provisional until the purchased host/proxy/PHP request-size limits are verified. The total request-body limit must accommodate the permitted files plus multipart overhead; do not freeze a numeric total before host evidence exists. Use a temporary-upload flow only if verified host limits make direct multipart unsuitable; that alternative requires a separate short-lived, random, single-use token contract and orphan cleanup. Validate decoded content, not only extension/client MIME; re-encode accepted images where appropriate; generate random storage names; keep customer attachments private and authorize every read. No public URL for private attachments.
+### Attachments — conditional scope
+Customer image uploads are **not included in the Phase 1 baseline unless explicitly approved by the owner**. Until that decision and host/private-storage evidence exist, the public request endpoint accepts no attachment fields and no request-attachment table, endpoint, media object or migration is authorized. If approved, JPEG/PNG/WebP, 5 MB per image and max 3 images are provisional proposals only; verify proxy/PHP/body limits and private storage/delivery first. Freeze total body limits only from host evidence. Direct multipart may be selected only if verified limits support it; otherwise a separate short-lived, random, single-use temporary-upload contract and orphan cleanup require approval. Validate decoded content, use random storage names, authorize every private read and never return public URLs for private attachments.
 
 ## 6. Admin endpoints
+
+All paths below are relative to the `/api/v1` base path; therefore the canonical request routes are `/api/v1/admin/service-requests`, `/api/v1/admin/service-requests/{id}`, `/api/v1/admin/service-requests/{id}/status`, and `/api/v1/admin/service-requests/{id}/history`. Public creation is the candidate `/api/v1/service-requests` and remains blocked until contract freeze.
 
 Protected by server-side admin authorization:
 - GET /admin/dashboard

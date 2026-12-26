@@ -130,3 +130,21 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+| 2026-12-26 | Cross-layer contract consistency correction | Issue #42 / PR #67 follow-up; branch `docs/42-contract-conditional-attachments-atomicity` | Started from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`; commits: `638bd7f`, `7ad8784`, `e47de84`, `49682e3`, `d924c5f`, `ac9f201`, `2ac9dbc`, `8f84c75` | GitHub repository docs + tests | Aligned Database Design, API Contract, OpenAPI Coverage, Field Contract Register, Contract Test Matrix and Decision Register. Request-image uploads are conditional, not baseline; optional preferred-time Select retained; proposed `request_reference` term distinguished from internal ID; request/history and status/history atomicity plus stale-write protection specified; history actor attribution remains unresolved. Added regression tests. | Documentation-only work; no application code, schema migration, upload implementation, client approval or host capability inferred. Exact-head GitHub Actions validation is pending. Issue #42 remains OPEN/BLOCKING. |
+
+
+| 2026-12-26 | PR #82 Documentation Quality CI | PR #82 / Issue #42 | PR head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf`; run #52001034051; job #160781078877; merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` | GitHub Actions | Documentation quality workflow SUCCESS on GitHub-hosted Ubuntu 24.04. All 12 Python unit tests passed, including new conditional-attachment and history/atomic-concurrency tests; repository documentation validation passed. | Pull-request workflow validated the merge ref (PR head + base). Documentation integrity only; no OpenAPI, executable API, backend, database, security or host behavior is proven. PR #82 open/unmerged; Issue #42 remains OPEN/BLOCKING. |
+
+
+| 2026-12-26 | PR #82 follow-up Documentation Quality CI | PR #82 / Issue #42 | Head `368c961ff5210623a1a151e9dff11862d2427d4a`; run #52001161268; job #160781520677 | GitHub Actions | SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python tests passed and repository documentation validation passed. | Documentation integrity only; no API/OpenAPI/runtime/database/security/host behavior is proven. |
+
+
+| 2026-12-26 | Post-validation contract review correction | PR #82 / Issue #42 | After previously validated head `368c961ff5210623a1a151e9dff11862d2427d4a` | GitHub repository docs | Fixed ST-010 table formatting; removed remaining false initial-system-actor assertion and obsolete `tracking_code` naming; completed OpenAPI status mutation atomicity/rollback/stale-write wording. | Prior CI does not cover these later edits; fresh PR CI required. |
+
+
+| 2026-12-26 | Request attachment test-suite boundary clarification | PR #82 / Issue #42 | After head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b`; prior run #52001375540 / job #160782202973 | GitHub repository docs | Marked MED-001–009 explicitly conditional on owner approval and verified host/private-storage gates; MED-010 onward remains admin/content-media scope. The prior head passed all 12 Python tests and documentation validation on Ubuntu 24.04. | Latest suite-boundary commit needs a fresh PR workflow run. |
+
+
+| 2026-12-26 | PR #82 final contract-scope CI | PR #82 / Issue #42 | Head `5f027f9f1a83a906568fe2f1bc3471f301880449`; run #52001484127; job #160782543429 | GitHub Actions | SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python tests passed, including conditional upload and actor/atomicity regressions; documentation validation passed. | Documentation integrity only; the following evidence-record commit must receive its own final PR check. |

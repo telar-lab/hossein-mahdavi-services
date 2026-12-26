@@ -263,3 +263,47 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Current handoff — contract consistency branch — 2026-12-26
+
+Active documentation work is on `docs/42-contract-conditional-attachments-atomicity`, created from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`.
+
+Completed in this branch:
+- Database Design: customer request attachments are conditional and not part of Phase 1 without explicit owner approval; proposed `request_reference` naming separated from internal ID; actor identity/type left unresolved; request/status history atomicity and stale-write protection stated.
+- API Contract: multipart is not a default request transport; request-image upload scope is conditional; optional preferred contact is a Select; atomic create/status-history invariants and canonical `/api/v1` request paths clarified.
+- OpenAPI Coverage and Field Contract Register: request attachment fields/metadata conditional; upload proposal no longer treated as approval; request reference terminology aligned.
+- Contract Test Matrix: attachment tests are gated; initial actor is not asserted as system; added ST-010 for stale concurrent status updates.
+- Decision Register: updated DB-03, DB-06, API-06–08 and SEC-04; recorded unresolved actor, client and host decisions.
+- Added documentation regression tests for attachment gating and history/atomicity semantics.
+
+Latest branch commit after these edits: `8f84c75c3667335876c5407d3ee550ea40203df8`. GitHub Actions has not yet been checked on this exact final head. Next: inspect all changed docs and tests, run the exact-head Documentation Quality workflow on GitHub-hosted `ubuntu-24.04`, inspect job steps/logs, then open/update the Draft PR and record evidence. Do not merge or deploy. Issue #42 remains OPEN/BLOCKING; no backend, migrations, auth, persistence or private-upload implementation until all gates close.
+
+
+## PR #82 validation evidence — 2026-12-26
+
+- PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf`.
+- Documentation quality run #52001034051 / job #160781078877: SUCCESS on GitHub-hosted `ubuntu-24.04`.
+- Workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed; repository documentation validation passed.
+- New regression tests for conditional customer request attachments and history actor/atomic concurrency semantics passed.
+- Scope remains documentation only. No OpenAPI schema validation, API/backend/DB/security test, host verification, migration, merge or deployment. PR #82 is open/unmerged; Issue #42 remains OPEN/BLOCKING.
+
+
+## Latest PR #82 validation — 2026-12-26
+
+PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`. All 12 Python tests passed and repository documentation validation passed. This is documentation integrity only; no API/OpenAPI schema, backend, database, upload security or host behavior is validated. Issue #42 remains OPEN/BLOCKING.
+
+
+## Post-validation correction and next checkpoint — 2026-12-26
+
+A final consistency pass after the previously validated head corrected ST-010 Markdown table formatting, removed the last system-actor assumption and stale `tracking_code` naming, and completed the OpenAPI status-mutation atomicity/rollback/stale-write description. The earlier run #52001161268 is evidence for its prior head only. Re-run/inspect Documentation Quality on the new exact PR head before declaring the branch validation current.
+
+
+## Request-upload test suite boundary — 2026-12-26
+
+MED-001–009 now explicitly apply only if customer request-image uploads receive owner approval and host/private-storage gates close; otherwise these cases remain out of Phase 1. MED-010 onward covers separate admin/content media. Prior head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed run #52001375540 / job #160782202973 (12 tests + docs validation, Ubuntu 24.04); the latest boundary clarification was committed afterward and awaits final CI.
+
+
+## PR #82 final contract-scope CI — 2026-12-26
+
+Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted `ubuntu-24.04`; 12 Python tests and repository documentation validation passed. No OpenAPI schema/runtime API/backend/DB/security/host behavior is validated. The evidence-record update itself will be covered by the final PR workflow run.

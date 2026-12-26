@@ -25,15 +25,15 @@ id, category_id nullable, title, slug, summary, description, featured_media_id n
 Status and activation are independent. Only active + published records are public and selectable in the request form.
 
 ### service_requests
-id, tracking_code, full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (representation pending), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline; reintroduction requires formal owner-approved scope/data-model change.
+id, request_reference (proposed canonical domain term; physical column name pending contract freeze), full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (optional Select; stored representation pending), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline; reintroduction requires formal owner-approved scope/data-model change.
 
-City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. Preferred-time representation (absolute datetime vs time window) remains open and must not be encoded as competing alternatives. The idempotency key hash is unique and is inserted atomically with the request; store no raw key. Tracking code must be unique and non-guessable; do not expose sequential primary keys as public references.
+City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. The UI preference is an optional Select; its choices and persisted representation (absolute datetime vs time window) remain open and must not be guessed. The request reference must be unique and non-guessable, but customer-facing disclosure and lookup are not approved; never expose sequential primary keys. `request_reference` is the proposed canonical domain term, distinct from internal primary key; the physical column name remains subject to contract freeze. The idempotency key hash is unique and inserted atomically with the request; store no raw key.
 
-### service_request_attachments
-id, service_request_id, media_file_id, display_order, created_at. This explicit relation is required for optional customer images. Define FK behavior and ensure deletion/retention policy does not orphan private files.
+### service_request_attachments — conditional, not in the approved baseline
+This relation and table exist only if the owner explicitly approves customer image uploads for Phase 1. Until then, do not create the table, attachment columns, upload endpoint, storage objects or migrations. If approved, the candidate relation is id, service_request_id, media_file_id, display_order, created_at; FK behavior, private delivery, retention and orphan cleanup must be frozen from verified host capabilities before implementation.
 
 ### request_status_histories
-id, service_request_id, changed_by_user_id nullable for system events, old_status, new_status, note nullable, created_at. Immutable history. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert history and update request status in one DB transaction, including the initial `new` event.
+id, service_request_id, actor identity/type (exact representation unresolved), old_status, new_status, note nullable, created_at. Immutable history. Do not treat nullable `changed_by_user_id` alone as a complete actor model. Initial `new` event actor (system vs administrator) remains unresolved; define how actor attribution survives administrator deactivation before freezing schema. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert request + initial `new` event atomically. Each approved status transition and exactly one immutable history event must commit in one transaction; history-write failure rolls back the status change. Use concurrency control so stale updates cannot overwrite newer status.
 
 ### portfolio_projects
 id, title, slug, summary, description, service_id nullable, featured_media_id nullable, project_date nullable, status, display_order, SEO fields, timestamps, deleted_at.
@@ -60,13 +60,13 @@ id, source_path, destination_path, status_code (301/302), is_active, timestamps.
 
 - Service category → services.
 - Service → service requests and portfolio projects.
-- Service request → attachments and status history.
+- Service request → status history; attachments only if image-upload scope is explicitly approved.
 - Portfolio project → portfolio images.
 - Article category → articles.
 - Media → content and attachment relations.
 - User → content author/uploader and request status history.
 
-Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status and attachment operations.
+Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations; attachment transactions apply only if uploads are approved. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
 
 ## 4. Data standards
 
@@ -74,7 +74,7 @@ Use unsigned BIGINT or equivalent stable identifiers where supported. Use DECIMA
 
 ## 5. Indexes
 
-At minimum review indexes for unique slugs, tracking_code, normalized phone, status, created_at, published_at, foreign keys, and redirects source_path. Add composite indexes based on actual list/filter query patterns and EXPLAIN review.
+At minimum review indexes for unique slugs, the eventual unique non-guessable request-reference field (proposed domain term: `request_reference`), normalized phone, status, created_at, published_at, foreign keys, and redirects source_path. Final index definitions depend on approved query patterns and host MySQL evidence. Add composite indexes based on actual list/filter query patterns and EXPLAIN review.
 
 ## 6. Privacy and retention
 

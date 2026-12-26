@@ -289,3 +289,46 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Contract consistency correction — 2026-12-26
+
+A dedicated documentation branch, `docs/42-contract-conditional-attachments-atomicity`, was created from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`. It reconciles the cross-layer contract rather than implementing product behavior:
+
+- Customer request-image uploads are conditional and excluded from the Phase 1 baseline unless explicitly owner-approved. No request-attachment table, request field, upload endpoint, storage object or migration is authorized before approval and verified host/private-storage evidence.
+- Preferred contact is an optional Select; its options and persisted representation remain unresolved.
+- `request_reference` is the proposed canonical domain/API term for a non-guessable reference, distinct from internal `id`; physical column naming, customer disclosure and lookup remain open.
+- Request creation plus exactly one initial `new` history event is atomic. Every approved status transition plus exactly one immutable event is atomic; history-write failure rolls back the state change; stale concurrent updates cannot overwrite newer state.
+- History actor type/identity, initial system-vs-admin attribution and historical readability after admin deactivation remain explicit contract requirements/decisions; no nullable-user-ID-only schema is frozen.
+- Canonical request paths are defined relative to `/api/v1` and explicitly listed in API Contract.
+
+Added regression coverage in `tests/docs/test_api_contract_consistency.py` for conditional attachment scope and history/atomicity invariants. This branch has not yet been validated by GitHub Actions at its final head. Issue #42 remains OPEN/BLOCKING; no backend, migration, merge, deployment, DNS/hosting change or client communication was performed.
+
+
+## PR #82 Documentation Quality validation — 2026-12-26
+
+- PR #82 head: `2075dafdb9cadc3a2eb3ed9d74925816c84458bf`.
+- GitHub Actions Documentation quality run #52001034051: SUCCESS; job #160781078877, GitHub-hosted `ubuntu-24.04`.
+- The PR merge-ref checkout was `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head merged with base for pull-request validation).
+- All 12 Python unit tests passed, including the new conditional-attachment and history/atomic-concurrency regression tests. Repository documentation validation passed (required files, UTF-8 and local links).
+- This is documentation/test-design validation only. It is not OpenAPI schema validation, application/API/backend/database/security testing or host evidence. PR #82 is open and no merge was performed; Issue #42 remains OPEN/BLOCKING.
+
+
+## PR #82 follow-up validation — 2026-12-26
+
+After the status/handoff evidence update, PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`. All 12 Python unit tests passed (including the new contract regressions) and repository documentation validation passed. The pull-request workflow validates its merge ref; this run is tied to the stated PR head. No application/API/OpenAPI/DB/security behavior is tested.
+
+
+## Final cross-layer review correction — 2026-12-26
+
+A post-validation source review found and corrected three remaining documentation defects: ST-010 is now a valid table row under the status-history suite; the Field Contract Register no longer asserts a system actor for the initial event and no longer retains the obsolete `tracking_code` name; OpenAPI status mutation now explicitly includes atomicity, exactly-one-event, rollback and stale-write invariants. These corrections were made after the previously recorded PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a`; therefore that run does not validate these latest edits. Fresh PR CI is pending.
+
+
+## PR #82 consistency-suite boundary and validation — 2026-12-26
+
+The request-upload test matrix now explicitly marks MED-001–009 as conditional: these customer-request attachment cases are applicable only if owner approval and host/private-storage gates close. MED-010 onward remains the separate admin/content-media suite. Before this addition, PR #82 head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed Documentation quality run #52001375540 / job #160782202973 on GitHub-hosted Ubuntu 24.04; all 12 Python tests and repository documentation validation passed. The conditional-suite clarification was committed afterward, so final validation is pending on the new head.
+
+
+## PR #82 final contract-scope validation — 2026-12-26
+
+The final contract/test-scope head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted `ubuntu-24.04`. All 12 Python unit tests passed, including conditional attachment, history actor and atomic/concurrency regression coverage; repository documentation validation passed. This remains documentation-integrity evidence only. The following evidence-record commit will be checked by a subsequent PR run.

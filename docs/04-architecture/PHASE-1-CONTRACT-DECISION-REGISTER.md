@@ -43,10 +43,10 @@ This document does not replace the source specifications, approve unconfirmed cu
 |---|---|---|---|
 | DB-01 | Preferred contact representation | PRD means one optional preferred-contact time; DB/API now use `preferred_contact_time` | Meaning is resolved as time, not channel. Owner/client must select absolute datetime vs time-window representation; no call/channel field. |
 | DB-02 | Request status vocabulary | Database Design now restricts status to the six PRD machine values; transition graph is not yet enumerated | Owner/client approves allowed transitions, terminal/reopen behavior and Persian display labels before status API/migrations. |
-| DB-03 | Initial history event | Initial `New` history row is required but event name/actor/note semantics are not fully frozen | Define initial event as part of DB/API contract; system actor is nullable and timestamp is server-generated. |
+| DB-03 | Initial history event and actor model | Initial `new` history row is required but actor representation is not frozen | Define explicit actor type/identity. System-vs-admin attribution for the initial event remains open; preserve historical readability after administrator deactivation. Do not infer that nullable `changed_by_user_id` alone is sufficient. Timestamp is server-generated. |
 | DB-04 | History immutability | History is described as immutable, but enforcement and correction process are unspecified | Application exposes append-only history; no update/delete endpoint. Corrections use a separately audited compensating event if ever required. |
 | DB-05 | Foreign-key/delete behavior | General preservation rules exist; exact FK actions are not mapped per relation | Produce a relation-by-relation FK matrix before migrations. Historical requests/history must not cascade-delete with content. |
-| DB-06 | Attachment lifecycle | Private attachment relation exists; retention and orphan cleanup are unresolved | Specify transactional attach/detach and orphan cleanup after owner-approved retention policy. |
+| DB-06 | Conditional request-attachment scope | Customer request-image relation/table/endpoint is not part of the Phase 1 baseline without explicit owner approval | If approved, define private storage, per-request authorization, transactional attach/detach, host limits, retention and orphan cleanup before implementation; otherwise omit the relation, endpoint, fields and migrations. |
 | DB-07 | Preferred contact timezone | No timezone contract exists for a future datetime value | If a datetime is approved, store UTC and render in Asia/Tehran; if it is a time-of-day/period preference, store a timezone-independent enumerated value. Owner decision required first. |
 
 ### 3.2 API
@@ -58,9 +58,9 @@ This document does not replace the source specifications, approve unconfirmed cu
 | API-03 | Error code catalogue | API Contract now proposes stable machine identifiers and initial HTTP mapping | Freeze reusable OpenAPI response schemas and test endpoint-specific code/status mappings; do not expose framework exception names. |
 | API-04 | Pagination | Engineering default is page/per_page, default 10, min 1, max 100, deterministic unique tie-breaker | Proposed technical default; encode in OpenAPI and tests. No cursor pagination needed for Phase 1 unless measured scale justifies it. |
 | API-05 | Sorting/filtering | Allowlisting is required but fields and semantics are not enumerated | Publish per-endpoint allowlists; reject unknown sort/filter keys rather than silently accepting them. |
-| API-06 | Request retries/idempotency | API Contract now proposes UUID Idempotency-Key, stored as SHA-256 hash with unique constraint, same-payload replay and 409 on different-payload reuse | Add request+initial history+key hash atomically; key lifetime follows request-record retention; no separate TTL. Add replay/conflict/atomicity tests. |
-| API-07 | Upload protocol | API Contract prefers direct multipart for initial bounded Phase 1 request form; temporary upload only if host constraints require it | Freeze direct multipart only after host/proxy/PHP request-size evidence; if fallback is needed, document token lifecycle separately. |
-| API-08 | Upload response/private access | API Contract requires private attachment metadata, opaque references and per-record authorization; no public URL | Define field-level OpenAPI schemas and tests for validation, private access, and unauthorized reads. |
+| API-06 | Request retries/idempotency | API Contract proposes UUID Idempotency-Key, SHA-256 hash with unique constraint, same-payload replay and 409 on different-payload reuse | Insert request, key hash and exactly one initial history event atomically; every approved status transition and its single history event are atomic; history-write failure rolls back. Stale concurrent status writes cannot overwrite newer state. Key lifetime follows request retention; no separate TTL. |
+| API-07 | Conditional request-image upload protocol | No customer request-image upload is in the Phase 1 baseline without explicit owner approval | Only after approval, verify host/proxy/PHP request-size and private-storage capability; then choose direct multipart or separately specified temporary upload. Until then omit request attachment fields, endpoints, tables and migrations. |
+| API-08 | Conditional upload response/private access | If request-image uploads are owner-approved, metadata must use opaque references and per-request authorization; no public URL | Define field-level schemas and private-access tests only after upload scope and host capabilities are approved; otherwise no request-attachment response schema or endpoint. |
 | API-09 | Rate limits | Named buckets proposed for public request creation/reads and admin login/reads/writes | Numeric thresholds, headers and retry guidance remain for abuse/load and host-capacity review; test 429 behavior. |
 | API-10 | Cache/revalidation | Public cache rules and protected revalidation are only conceptual | Public published content may be cached; admin, request, auth, and private media responses must be `private, no-store`. Revalidation endpoint requires authenticated signature, timestamp/replay protection, and allowlisted paths/tags. |
 
@@ -71,13 +71,23 @@ This document does not replace the source specifications, approve unconfirmed cu
 | SEC-01 | Sanctum topology | Frontend/API origin is not selected | Decide same-origin or cross-subdomain only after domain and host evidence; then freeze stateful domains, CORS, CSRF, cookie and proxy settings. |
 | SEC-02 | Session expiry | Idle and absolute expiry are required but unspecified | Choose explicit durations before Production; document session invalidation and test it. |
 | SEC-03 | Admin recovery | Secure recovery is required but no recovery channel is verified | Do not implement email/SMS recovery until a monitored channel is confirmed; define controlled owner-operated recovery for initial release if no verified channel exists. |
-| SEC-04 | Upload limits | PRD and Security agree on provisional JPEG/PNG/WebP, 5 MB/image, max 3; API Contract now repeats the same proposal | Shared policy is aligned; total request-body limit, host feasibility, retention and orphan cleanup remain open. |
+| SEC-04 | Conditional upload limits | JPEG/PNG/WebP, 5 MB/image and max 3 are historical proposals, not approval to implement customer request images | Request-image uploads require explicit owner approval first; only then verify host/proxy/PHP and private storage. All limits, total body size, retention and cleanup remain provisional until evidence/decisions exist. |
 | SEC-05 | Retention/deletion | Request-data retention and deletion/anonymization are explicitly unresolved | Owner/client must approve retention period, deletion triggers, legal holds, backup expiry and handling of attachments. No duration may be invented. |
 | SEC-06 | Log retention | Log classes are defined; retention periods and access owners are not | Define per-log retention and access roles before Production; never include passwords, tokens, cookies, or unnecessary request PII. |
 | SEC-07 | Backup/RPO/RTO | Requirements listed but values and runbook are absent | Owner sets business recovery expectations; hosting plan determines achievable backup/restore. Verify with a restore rehearsal. |
 | SEC-08 | Incident responsibilities | Response process is conceptual | Assign named operational responsibility and client notification path before Production. |
 
 ## 4. Proposed technical defaults for review
+
+### Contract consistency correction — 2026-12-26
+
+- Customer request-image uploads are conditional, not an approved Phase 1 capability. The relation/table, request fields, upload endpoint, storage objects and migrations must be omitted unless the owner explicitly approves the scope and host/private-storage evidence is verified.
+- The preferred-contact control is an optional Select; its choices and persisted representation remain open.
+- Use `request_reference` as the proposed canonical domain/API term for the non-guessable reference, distinct from internal `id`; physical column naming, customer disclosure and lookup remain unresolved.
+- Request creation plus exactly one initial `new` history event is atomic. Each approved status transition plus exactly one immutable event is atomic; failure to write history rolls back the state change. Stale concurrent updates must not overwrite newer state.
+- History actor type/identity and initial system-vs-admin attribution remain unresolved; historical readability after administrator deactivation is required. Do not freeze a nullable-user-ID-only schema as a substitute for this decision.
+- Admin request paths are relative to `/api/v1`; the canonical full paths are `/api/v1/admin/service-requests`, `/api/v1/admin/service-requests/{id}`, `/api/v1/admin/service-requests/{id}/status`, `/api/v1/admin/service-requests/{id}/history`. Public create remains candidate `/api/v1/service-requests` pending freeze.
+
 
 These are engineering proposals, not silent product decisions:
 

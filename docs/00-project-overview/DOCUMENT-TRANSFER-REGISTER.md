@@ -169,3 +169,33 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Contract consistency correction — 2026-12-26
+
+Branch `docs/42-contract-conditional-attachments-atomicity` carries a cross-layer correction across Database Design, API Contract, OpenAPI Coverage, Field Contract Register, Contract Test Matrix and Decision Register. Customer request-image uploads are excluded unless explicitly owner-approved and host/private-storage evidence is verified; the preferred-contact field is an optional Select with unresolved choices/representation; `request_reference` is the proposed canonical term but physical naming/disclosure remain open. Request creation and initial history, and each approved status transition and its immutable history event, must be atomic; stale writes cannot overwrite newer state. History actor type/identity and initial system-vs-admin attribution remain unresolved. Regression tests were added, but exact-head GitHub Actions validation is pending. No implementation or release authorization is implied.
+
+
+## PR #82 Documentation Quality evidence — 2026-12-26
+
+PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf` passed Documentation quality run #52001034051, job #160781078877, on GitHub-hosted `ubuntu-24.04`. The pull-request workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed, including new contract-consistency regressions; repository documentation validation passed. Evidence is documentation-only, not OpenAPI schema, runtime/API, database, security or host validation. PR #82 remains open/unmerged; Issue #42 remains open.
+
+
+## PR #82 follow-up validation — 2026-12-26
+
+PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`; all 12 Python unit tests and repository documentation validation passed. This remains documentation-integrity evidence only, not OpenAPI schema or runtime validation.
+
+
+## Post-validation contract review correction — 2026-12-26
+
+After the recorded PR #82 validation, a final review corrected the ST-010 table formatting, removed the remaining initial-system-actor assumption and obsolete `tracking_code` reference, and aligned OpenAPI status mutation with atomicity/rollback/stale-write requirements. The earlier run #52001161268 applies to the prior head only; the new head requires fresh GitHub-hosted CI.
+
+
+## PR #82 conditional test-suite scope — 2026-12-26
+
+MED-001–009 are now explicitly conditional on owner approval and verified host/private-storage gates; MED-010 onward remains admin/content-media scope. Prior head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed Documentation quality run #52001375540 / job #160782202973 on Ubuntu 24.04 with all 12 tests and docs validation passing. The latest conditional-suite boundary addition requires fresh validation.
+
+
+## PR #82 final contract-scope validation — 2026-12-26
+
+Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted Ubuntu 24.04: 12 Python tests passed and repository documentation validation passed. This is documentation-only evidence; subsequent evidence-record updates require the final PR check.
