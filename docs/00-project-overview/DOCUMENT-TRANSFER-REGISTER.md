@@ -174,3 +174,8 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 ## Contract consistency correction — 2026-12-26
 
 Branch `docs/42-contract-conditional-attachments-atomicity` carries a cross-layer correction across Database Design, API Contract, OpenAPI Coverage, Field Contract Register, Contract Test Matrix and Decision Register. Customer request-image uploads are excluded unless explicitly owner-approved and host/private-storage evidence is verified; the preferred-contact field is an optional Select with unresolved choices/representation; `request_reference` is the proposed canonical term but physical naming/disclosure remain open. Request creation and initial history, and each approved status transition and its immutable history event, must be atomic; stale writes cannot overwrite newer state. History actor type/identity and initial system-vs-admin attribution remain unresolved. Regression tests were added, but exact-head GitHub Actions validation is pending. No implementation or release authorization is implied.
+
+
+## PR #82 Documentation Quality evidence — 2026-12-26
+
+PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf` passed Documentation quality run #52001034051, job #160781078877, on GitHub-hosted `ubuntu-24.04`. The pull-request workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed, including new contract-consistency regressions; repository documentation validation passed. Evidence is documentation-only, not OpenAPI schema, runtime/API, database, security or host validation. PR #82 remains open/unmerged; Issue #42 remains open.
