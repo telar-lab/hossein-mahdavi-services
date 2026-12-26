@@ -34,7 +34,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label={site.name + "، صفحه اصلی"}>
+        <Link className="brand" href="/" aria-label={site.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}>
           <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={48} height={48} priority />
           <span className="brand-copy">
             <strong>{site.name}</strong>

@@ -341,6 +341,7 @@ test("shared brand and social metadata use the approved cooling/heating scope", 
   const services = await read("../src/app/services/page.tsx");
 
   assert.match(header, /سیستم‌های سرمایش و گرمایش ساختمان/);
+  assert.ok(header.includes('aria-label={site.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}'));
   assert.doesNotMatch(header, /خدمات تأسیسات ساختمانی/);
   assert.ok(layout.includes("twitter: {"));
   assert.ok(layout.includes('title: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
