@@ -155,3 +155,24 @@ No deployment was created as part of this control change. This addendum does not
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
 - Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Current control evidence reconciliation — 2026-12-27
+
+This checkpoint supersedes older control statuses and runner descriptions above where they conflict with the current project state. The earlier assessment remains historical baseline evidence, not the current control state.
+
+| Control | Current status | Evidence / remaining gap |
+|---|---|---|
+| DEV-01 — requirement/PR/SHA/check traceability | Implemented; current candidate identified | PR #79 head `72d18c3696c89d3d89ba1743a7f401f577ed1827`; current exact-head Web #51936153061, Browser #51936153012, Docs #51936153069 all SUCCESS. |
+| DEV-02 — independent human review | OPEN | No formal independent review recorded for PR #79. |
+| DEV-03 — hosted CI | Verified for current candidate | All three exact-head workflows passed on GitHub-hosted `ubuntu-24.04`; no self-hosted runner. |
+| GOV-03 — explicit release authorization | Implemented as process; no release authorized | No merge/Production action performed. |
+| GOV-branch — main protection | OPEN / owner-admin action | Issue #33 remains open; protection enabled/read-back not verified. |
+| UX-05 — responsive verification | Automated evidence current; manual completion partial | Artifact #17907287290: 21 screenshots at 360/768/1440; manual 200% zoom/reflow remains open. |
+| UX-06 — accessibility | Partial / IN PROGRESS | Automated Browser/axe checks pass; manual screen-reader and remaining keyboard/focus review open. |
+| UX-08/UX-09 — design-to-code and critical UX review | Partial / IN PROGRESS | Home and Services desktop screenshots sampled; original customer screenshot unavailable; remaining route/state review and explicit visual acceptance open. |
+| EDT-02/EDT-03 — technical/editorial approval | OPEN | Eight articles remain L2 / Pending Technical Review; no qualified reviewer or exact-version publication approval recorded. |
+| API/DB/Privacy/Security — Issue #42 | OPEN / BLOCKING | No backend, migrations, authentication, request persistence or private uploads authorized. |
+| OPS/Release — hosting, staging, backup/restore, rollback | OPEN | No verified hosting capability, Staging, backup/restore or Production release evidence. |
+
+Current overall result remains PARTIAL. Passing automated CI is not equivalent to manual UX/accessibility acceptance, independent review, editorial approval, branch protection, hosting readiness or Production authorization.
