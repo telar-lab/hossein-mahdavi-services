@@ -608,3 +608,14 @@ This dated checkpoint supersedes older PR #79 head and CI summaries above. Curre
 - Issue #42 remains OPEN/BLOCKING; no backend, migrations, auth, request persistence or private-upload implementation is authorized. Issue #33 remains OPEN; main branch protection remains an owner/admin action and has not been verified enabled.
 - The eight educational articles remain L2 / Pending Technical Review; no qualified technical reviewer or exact-version publication approval is recorded.
 - No merge, Vercel deployment, Production promotion, alias/DNS change or hosting mutation occurred. All CI runs are GitHub-hosted `ubuntu-24.04`.
+
+
+## Final exact-head CI checkpoint — 2026-12-27
+
+Exact-head automated evidence for candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a` is now complete:
+- Web Quality #52011375856 — SUCCESS.
+- Browser Quality #52011375913 — SUCCESS (29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Chromium/Firefox/WebKit responsive reflow).
+- Documentation Quality #52011375984 — SUCCESS.
+- Browser artifact #17937295095 is available until 2027-01-09.
+
+The above confirms automated CI only. G4 remains IN PROGRESS: manual screen-reader, 200% zoom/reflow, remaining interaction/focus, unavailable original client screenshot comparison and explicit client/owner visual acceptance remain outstanding. PR #79 remains Draft/open/unmerged. Issue #42 and #33 remain open. Eight articles remain L2 / Pending Technical Review. No backend, merge, deployment, Production, alias/DNS or hosting mutation occurred.
