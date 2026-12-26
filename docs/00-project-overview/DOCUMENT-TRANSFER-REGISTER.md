@@ -189,3 +189,8 @@ PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation qual
 ## Post-validation contract review correction — 2026-12-26
 
 After the recorded PR #82 validation, a final review corrected the ST-010 table formatting, removed the remaining initial-system-actor assumption and obsolete `tracking_code` reference, and aligned OpenAPI status mutation with atomicity/rollback/stale-write requirements. The earlier run #52001161268 applies to the prior head only; the new head requires fresh GitHub-hosted CI.
+
+
+## PR #82 conditional test-suite scope — 2026-12-26
+
+MED-001–009 are now explicitly conditional on owner approval and verified host/private-storage gates; MED-010 onward remains admin/content-media scope. Prior head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed Documentation quality run #52001375540 / job #160782202973 on Ubuntu 24.04 with all 12 tests and docs validation passing. The latest conditional-suite boundary addition requires fresh validation.
