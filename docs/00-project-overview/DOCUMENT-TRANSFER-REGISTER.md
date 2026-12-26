@@ -169,3 +169,8 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Contract consistency correction — 2026-12-26
+
+Branch `docs/42-contract-conditional-attachments-atomicity` carries a cross-layer correction across Database Design, API Contract, OpenAPI Coverage, Field Contract Register, Contract Test Matrix and Decision Register. Customer request-image uploads are excluded unless explicitly owner-approved and host/private-storage evidence is verified; the preferred-contact field is an optional Select with unresolved choices/representation; `request_reference` is the proposed canonical term but physical naming/disclosure remain open. Request creation and initial history, and each approved status transition and its immutable history event, must be atomic; stale writes cannot overwrite newer state. History actor type/identity and initial system-vs-admin attribution remain unresolved. Regression tests were added, but exact-head GitHub Actions validation is pending. No implementation or release authorization is implied.
