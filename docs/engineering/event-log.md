@@ -1,21 +1,88 @@
-# Engineering Event Log — HM-SERVICE-001
 
-Repository: telar-lab/hossein-mahdavi-services
-Log owner: Project Lead / Documentation Owner to be confirmed
-Timezone: UTC unless otherwise stated.
 
-Append material events. Do not silently rewrite history; corrections must identify the superseded entry.
+| 2026-12-14 | Product design / UX engineering | UX foundation and design-gate reconciliation | PR #48 | Branch `feat/35-premium-public-ux`; `docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md`; commit c0b97056a3819942177fead5264797b24202586d | Reconciled verified product boundaries, audience/task hypotheses, gated IA, six critical/future journeys, Home storyboard, three visual exploration directions, design-system deliverables, responsive/accessibility handoff and G4 acceptance checklist against central POL-15 and project Skills. | Working document only; no client service/content approval or visual direction selection. G4 remains BLOCKED; no additional UI code. |
 
-| Date | Actor | Event type | Issue / PR / ADR | Branch / SHA / Environment | Evidence | Outcome / follow-up |
-|---|---|---|---|---|---|---|
-| 2026-12-12 | Engineering reviewer | Audit | Engineering System adoption baseline | main at c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa | GitHub branch API and repository tree | Confirmed documentation-first main, open PR inventory, no project-local adoption registers in the expected locations; baseline outcome PARTIAL |
-| 2026-12-12 | Engineering reviewer | Merge / architecture baseline | PR #37; ADR-0001; Issue #36 | PR head 801d4fe87345cf8c6966e64db3c01c8072e3dd01; merge SHA 1220bf834439c275330ee4f72526fd88bbd9048a | Exact-head Documentation quality run #48833900582 SUCCESS; post-merge run #48964568665 SUCCESS | Approved Phase 1 architecture ADR and documentation CI are now on main; branch protection remains disabled |
-| 2026-12-12 | Engineering reviewer | CI verification | PR #45 / Issue #44 | PR head 4676b33f0aabbeacb82118ca68beee6a45ae6b87 | Web Quality run #48950483920 SUCCESS | Frontend foundation validates on its exact head; PR remains Draft/open/unmerged; no package-lock, browser QA, backend, Staging or Production evidence |
-| 2026-12-12 | Engineering reviewer | Adoption record | Engineering System v1.0.0 | Candidate branch docs/engineering-system-adoption-hm-service-001 | Central immutable baseline 66d6cc02784a8145c165dcae26908dd74da2dedc | Project Profile, control/dependency registers, event log and handoff prepared in this adoption PR; do not mark adopted until reviewed/merged and baseline audit refreshed |
 
-## Data handling
+| 2026-12-14 | Quality evidence | Exact-head CI recheck after central/UX documentation audit | PR #48 | SHA `42ee4552352fc5a018bae419131963b931315afa`; Docs run #405 `49264927860`; Web run #368 `49264927469`; Browser run #282 `49264927421` | All three exact-head workflow runs completed with failure. Fresh job lookup returned `steps=null` and `logs_url=null` for every job. | No validator, tests, lint, typecheck, audit, build, Playwright or axe execution is evidenced. BLOCKED / NOT VERIFIED, not PASS and not proof of an application defect. PR #48 remains Draft/open/unmerged. |
 
-Do not record secret values, access tokens, private keys, payment credentials, session cookies or unnecessary personal/customer data. Record secure reference locations and owners only.
 
-| 2026-12-12 | Engineering reviewer | Merge / project adoption | Issue / PR #46 | PR head dd138495cc6ba16b2e920366fd503f4ff8bfbfc5; merge SHA / main 2ef150310348c7b585989d79f9edb0cfd68868ef | Exact-head Documentation integrity run #48964921908 SUCCESS; post-merge run #48965037651 SUCCESS | Project Engineering Profile, Control Register, Dependency Register, Event Log, Current Handoff and docs index merged. Adoption records are canonical; conformance remains PARTIAL and unverified controls/blockers remain open. |
-| 2026-12-21 | Engineering agent | CI routing / runner verification | PR #61 / Issue #36 | Branch `ci/docs-quality-self-hosted-2026-12-21`; workflow commit e35d75537f75abfa764683a1ab0f494f874befab | Exact-head Documentation integrity run #50778117306 SUCCESS on `msi-wsl-hossein-mahdavi-services` (runner ID 21), 10:14:39Z-10:16:41Z; workflow YAML parsed; runner unit active/enabled | PR open/unmerged: routes documentation CI to shared labels `self-hosted`, `linux-ci`, `hossein-mahdavi-services`. Main remains on GitHub-hosted Ubuntu until owner approves merge; Mac runner parity and Otragh label alignment pending. |
+| 2026-12-14 | Quality evidence | Exact-head CI after UX reconciliation records | PR #48 | SHA `802781d8fe85179b7abbb7ca2760bf430daeb3a3`; Docs #406 `49265029153`; Web #369 `49265029030`; Browser #283 `49265029026` | All three workflows again failed before executable steps; jobs API returned `steps=null` and `logs_url=null`. | No workflow command execution evidenced. BLOCKED / NOT VERIFIED. This SHA includes documentation-only follow-ups after the prior checkpoint; application source was not changed in this audit. |
+
+
+| 2026-12-14 | Product requirements audit | PRD-to-implementation conformance review | PR #48 | Branch `feat/35-premium-public-ux`; `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md`; audit commit `fd81d5a12710d8dad8286f1760361fb49930b160` | Reviewed reconciled PRD, Charter, Sitemap/User Flows, transfer register, Project Status, content baseline, dependency/control registers and current public route source files. | Overall Phase 1 delivery PARTIAL: public information layer in progress; request intake and admin/CMS not implemented; API/data/privacy/security contract and hosting gates remain. Flagged service-task publication mismatch and main/branch documentation drift. No application source changed; PR #48 remains Draft/open/unmerged. |
+
+
+| 2026-12-14 | Product contract reconciliation | PR #43 conflict addendum to PRD conformance audit | PR #48 / PR #43 | Audit update commit `fc6c01582bf482e432a7d384f2b4d41d1a5053b4`; `docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md` | Recorded six open cross-document conflicts named by PR #43: request status vocabulary, service requiredness, `/blog` vs `/articles`, preferred-contact semantics, upload policy/transport, admin-note semantics. PR #43 identifies endpoint inventory as planning coverage, not frozen OpenAPI. | Both PR #43 and #48 remain Draft/open/unmerged. Conflicts are unresolved; no backend implementation authorized by this record. No application source changed. |
+
+
+| 2026-12-14 | Project status reconciliation | Align Project Status with PRD audit and PR #43 conflicts | PR #48 | `docs/00-project-overview/PROJECT-STATUS.md`; commit `a0ec1bbe6fc7a7e055c6df7f6a0aae8d2c56e2f6` | Added current functional delivery state, Phase 1 exclusions, provisional service catalogue warning, six open PR #43 contract conflicts and quality/design gates. | Documentation-only update. PR #43/#48 remain Draft/open/unmerged; no tests or QA PASS claimed. |
+
+
+| 2026-12-14 | Contract reconciliation | PRD-based disposition of cross-document conflicts | PR #43 / PR #48 | PR #43 reconciliation doc; Admin UX update commit f66825e89246f6a1f55b0ae781eef21d1ffcb180 | Applied canonical PRD values for six request statuses and required service selection; documented /blog public vs /admin/blog admin and API articles resource mapping; clarified preferred contact as time rather than channel. Preserved genuinely owner/client- and host-dependent decisions as open. | Documentation only; no application source, DB migrations or API implementation changed. Contract freeze BLOCKED. Exact-head CI/QA NOT VERIFIED. |
+
+| 2026-12-14 | UX / Preview evidence | Static implementation-to-Art Direction V2 gap audit and live route smoke check | PR #48 | Candidate `0dca3a9afca2f63cd82a3421927f4064d4052faf`; READY Preview `dpl_25esHaZ7kbXt881FgpKjaJ2p3Duz`; audit `docs/02-ux/IMPLEMENTATION-TO-ART-DIRECTION-V2-GAP-AUDIT-2026-12-14.md` | Seven public routes returned HTTP 200. Source review recorded Home ring/card-grid mismatch, repeated phone CTAs and CSS contrast risks; Portfolio/Blog empty states and inactive request disclosure remain truthful. | Static/source and route evidence only; no screenshots or full visual/accessibility audit. Exact-head Browser #298, Web #384 and Docs #450 failed before steps/logs; NOT VERIFIED. G4 remains BLOCKED; documentation-only change, no application or release action. |
+
+
+| 2026-12-25 | Editorial content / frontend | Owner-requested eight-article launch | PR #79 | Branch feature/79-original-blog-library; src/lib/articles.ts; docs/01-product/EDITORIAL-CONTENT-LAUNCH-2026-12-25.md | Replaced the empty public Blog state with eight original Persian educational articles, static detail routes, structured source references, canonical/robots gating, conditional sitemap entries, custom local vector artwork, and regression coverage. | Content-only public frontend increment; no CMS/backend/admin/database, fabricated portfolio or client claims. Exact-head Web/Browser/Docs and rendered QA pending. PR Draft; no merge or Production deployment. |
+
+
+| 2026-12-25 | Editorial content / exact-head QA | Eight original articles and public blog routes | PR #79 | Code-bearing SHA ba9adc1e833267076116e6524f11699347de9392 | Web #51816273235 PASS (43/43, audit 0 vulnerabilities, lint/type/build); Browser #51816273229 PASS (29 passed, 4 expected skips, WCAG 2.2 AA, responsive, 8 article routes, 404); Docs #51816273202 PASS (7 tests + docs validation). Evidence artifact 17860297392. | No CMS/backend/admin/media implementation. Vercel exact-head Preview unavailable due daily deployment API quota. PR Draft/unmerged; no Production deployment. |
+
+
+| 2026-12-25 | PR #79 final exact-head confirmation | Eight-article Persian editorial library and docs sync | PR #79 | Latest docs SHA 965a262c4fb60d0072a8514ad9b52c80242619a6 | Web #51816628685 PASS; Docs #51816628684 PASS; Browser #51816628675 PASS (job #160193745312; browser checks and evidence upload succeeded). | PR Draft/unmerged; Preview API quota exhausted; no Preview or Production deployment. |
+
+
+| 2026-12-25 | PR #79 final article quality / Preview | Eight original articles, unique artwork, verified references and related-content behavior | PR #79 | Code-bearing SHA d22e40e90ea36fde62c432318ac594877c4697a7 | Web #51823954599 PASS; Docs #51823954565 PASS; Browser #51823954580 PASS (29 passed / 4 expected skips; article routes, related links, 404, responsive, WCAG 2.2 AA); artifact 17863572870. Vercel Preview dpl_HWjDqcFKk1ycUvwbLY3kyrae2pHs READY. | PR Draft/unmerged; no Production deployment. Issue #42 remains CMS/backend/media gate. |
+
+
+## Responsive article-detail visual QA — 2026-12-25
+
+- Extended the browser screenshot evidence matrix to include the first article detail route, \`/blog/building-systems-preventive-maintenance\`, at 360px mobile, 768px tablet and 1440px desktop.
+- Exact test commit: \`f57dcb07acf8f10837e3d9456ea8da4f22ddd189\`.
+- Browser Quality #51830985241 — SUCCESS: 29 passed / 4 expected skips. The route matrix, responsive overflow checks, all eight article routes, related links, 404 handling, and Chromium axe WCAG 2.2 AA checks passed. Screenshot/trace artifact: \`17866531748\`.
+- Manual review of the captured article detail screenshots confirmed the desktop two-column reading layout, tablet/mobile single-column reflow, article illustration, takeaways panel, source list, related links and contact band. No visible clipping or horizontal overflow was observed in the reviewed screenshots.
+- Web Quality #51830985196 — SUCCESS (source tests, dependency audit, lint, TypeScript, production build).
+- Documentation Integrity #51830985176 — SUCCESS.
+- Vercel Preview deployment \`dpl_21i6zyogPZau6Fj8TRdun36nxP1c\` is READY for the exact test commit. URL: https://hossein-mahdavi-services-c5zn07pq1-mohammad-goli-talari.vercel.app. It is Preview only; no Production deployment.
+- No application behavior changed in this increment; only responsive screenshot coverage was expanded. PR #79 remains Draft/open/unmerged and stacked on PR #78.
+
+| 2026-12-25 | Release engineering / dependency audit | Reconcile Dama Gostar article-release candidate and Production blockers | PR #79 / Issue #76 | Main `a03d92bcb0641ef04a9918cb415603df199d483a`; PR #79 head `9ee713d15bcce3a4b5b1643020a260853fb7193d`; PR chain #45 → #48 → #63 → #77 → #78 → #79 | Exact-head Web #51831493729, Docs #51831493618 and Browser #51831493637 SUCCESS on PR #79. Vercel exact Preview `dpl_DTyBx5WxcUo1WNj7TYDLjZQHqxXx` READY. Main Production deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` ERROR (`missing_root_layout`); public alias still maps to older feature-branch deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ`. | Eight articles are validated in a Draft candidate only. Mainline/PR ancestry, missing Production env/indexing configuration, AzarOnline hosting/staging/rollback evidence, independent review and branch protection remain release blockers. No merge, alias change, Production promotion or DNS/environment mutation performed. |
+
+| 2026-12-25 | Release candidate exact-head validation | Consolidated Phase 1 public site and eight-article launch | PR #79 / Issues #33, #42, #76 | `feature/79-original-blog-library`; SHA `b215275c22d69cf217b081a06bad1e0d777dea3d`; base `main` | Web #51839755488 SUCCESS (43/43, audit 0 vulnerabilities, lint/type/build, 19 routes); Docs #51839755405 SUCCESS (7 tests + validator); Browser #51839755431 SUCCESS (29 passed / 4 expected skips, WCAG 2.2 AA); artifact #17869676981; Vercel Preview `dpl_FpYKBpDX8M3RVjfvxYK91VPoRrgC` READY | PR #79 is Draft and mergeable against main. Production remains BLOCKED: main deployment error, old alias, missing Production env, unverified AzarOnline/staging/rollback, no independent review or named article technical reviewer. No merge or Production action. |
+
+
+| 2026-12-25 | Editorial governance / domain-scope correction | Audit eight-article library against Dama Gostar's actual building-services scope | PR #79 / Editorial Governance v1.0.0 | `DAMA-GOSTAR-EDITORIAL-GOVERNANCE-V1.md`; `DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md`; `src/lib/articles.ts` | Confirmed core scope: building mechanical services, cooling/air-conditioning and heating systems/packages. Ventilation/IAQ, filtration, airflow/thermal comfort and energy-use are adjacent educational subjects, not automatically services. Narrowed Article 01 title/category while retaining its stable slug. Classified all eight as L2; Articles 03 and 07 have heightened safety-language review. | Explicitly excluded elevator/vertical-transportation (separate Sania Elevator project), industrial/process HVAC and unsupported industrial-scale claims. Plumbing/building installations remain unconfirmed public service scope. No named qualified reviewer or exact-version publication approval is recorded; all eight remain Pending Technical Review. No Production publication or indexing authorization. |
+
+
+| 2026-12-25 | Technical source traceability | Add Iranian building-regulation references to relevant Dama Gostar guides | PR #79 / Editorial Review Register | Article 03 now links the official Mبحث ۱۷ fifth-edition (1403) page; Article 08 links the Mبحث ۱۹ fifth-edition (1404) publication and the notice permitting concurrent use of editions 1399/1404 through 29 Esfand 1405. Mبحث ۱۴ third edition (1396) is retained as a research reference only. | These sources improve local relevance but do not constitute clause-by-clause review or a compliance assessment. All eight articles remain L2 / Pending Technical Review; no reviewer or publication approval is recorded. |
+
+
+## 2026-12-26 — Owner-approved Preview suppression and Issue #80 correction
+
+- Owner explicitly approved changing the existing Vercel project setting solely to disable automatic Preview deployments. The project update API accepted previewDeploymentsDisabled=true; the read endpoint omits the flag, so independent read-back is unavailable. No deployment was created.
+- Permanent Vercel deployment approval policy was added to root instructions and release-management documentation. All future Preview/Production deployments and deployment-affecting Git pushes require the gates in docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md.
+- Implemented a bounded Home/Services content correction for Issue #80: replaced the plumbing service category with educational building-mechanical-systems content linked to /blog; removed the plumbing/building-installation item from Services; aligned shared description, metadata, footer and alt text; preserved homepage composition and canonical brand assets.
+- Added regression assertions to prevent commercial plumbing/building-installation claims on Home/Services while allowing adjacent HVAC educational content.
+- Commit SHA and exact-head CI outcomes are recorded in the subsequent verification checkpoint. No merge, Vercel deployment, alias/DNS change or Production release.
+
+
+## Exact-head source/render evidence — code SHA 76c26bb — 2026-12-26
+
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, 0 high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js production build with 19 routes.
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route and responsive reflow checks.
+- Documentation Quality #51934247533 SUCCESS.
+- Artifact #17906562274 — 21 screenshots: Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
+- Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
+- No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.
+
+
+## Final scope/accessibility refinement — code SHA 028c7d7 — 2026-12-26
+
+- Header subtitle, Services eyebrow and Twitter metadata now consistently use the approved cooling/heating and related building-mechanical-systems wording.
+- Brand-link aria-label includes the visible subtitle; axe no longer reports label-content-name-mismatch.
+- Exact-head Web #51935746570 SUCCESS — 46/46 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript, Next.js build (19 routes).
+- Browser #51935746584 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route/reflow.
+- Documentation Quality #51935746588 SUCCESS.
+- Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
+- Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.

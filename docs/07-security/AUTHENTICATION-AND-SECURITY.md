@@ -71,6 +71,22 @@ Do not log passwords, tokens, full session cookies, or unnecessary personal data
 
 HTTPS is mandatory in Production. Configure appropriate HSTS, Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and frame-embedding protection after testing compatibility. Hide server/runtime details where practical.
 
+## 11.1 Content Security Policy decision for the current Next.js frontend
+
+The initial frontend currently uses statically generated public pages and does not yet have approved third-party script, analytics, payment, chat, or embedded-media origins.
+
+Do not add a nonce-based CSP by default at this stage. In Next.js 16, request-specific nonces are extracted during server rendering and require dynamic rendering; applying them indiscriminately would sacrifice static rendering and related caching benefits. Preserve static generation unless a concrete security or product requirement justifies that trade-off.
+
+Current implementation decision:
+- Keep the existing baseline response security headers.
+- Do not use broad `'unsafe-inline'` or `'unsafe-eval'` allowances to force CSP compatibility.
+- Before enforcing CSP, inventory the production build's script/style behavior, inline framework payloads, image/font/media origins, and any approved third-party dependencies.
+- Evaluate a static-compatible policy using explicit same-origin directives and build-verified hashes where feasible. If that cannot safely support the app, compare a narrowly scoped nonce/dynamic-rendering design against the SEO, caching, hosting, and performance cost.
+- Start with Content-Security-Policy-Report-Only in a verified staging/preview environment, inspect real violation reports and browser behavior, then enforce only after all routes and interactions pass.
+- Revisit the decision when analytics, external embeds, admin, or backend/API integrations are introduced.
+
+This is an architectural decision and rollout plan, not a claim that CSP is currently implemented or that the application has passed a CSP audit.
+
 ## 12. Secrets and dependencies
 
 No credentials, API keys, production exports, or private customer data in Git. Use environment variables and protected deployment secrets. Keep dependency versions reviewed and patched. CI should scan dependencies and block unresolved critical vulnerabilities unless a documented exception is approved.

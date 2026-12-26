@@ -1,5 +1,7 @@
 # Wireframe 10.5 — Blog Listing and Article Detail
 
+> **Owner-confirmed visual baseline update — 2026-12-25:** The current homepage/template has been shown to and liked by the client. Preserve its composition and extend its actual source-derived visual language to this page without copying the homepage's section structure. Use the tokens, shared components and constraints in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). The earlier exploratory visual-direction selection is superseded. This page's information architecture, content hierarchy, responsive behavior and interaction requirements remain authoritative.
+
 **Project:** HM-SERVICE-001  
 **Stage:** 10.5  
 **Version:** 2.0.0  
@@ -37,7 +39,7 @@ Use the same contemporary, premium technical-services aesthetic defined in Stage
 - Warm/neutral page surfaces, strong text contrast, restrained borders, and generous whitespace.
 - Clear editorial hierarchy: a strong article title, readable summary/metadata, and a calm long-form reading surface.
 - Avoid clutter, excessive shadows, decorative gradients, glass effects, autoplay, and intrusive conversion banners.
-- Use semantic Design System tokens. Final brand colors must come from the client's approved logo/brand assets; this specification does not invent a final palette.
+- Use the source-derived semantic tokens recorded in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md` (including navy, blue, orange and neutral surfaces). The canonical approved logo/emblem remains unchanged. Do not invent a new palette; verify rendered contrast and focus visibility.
 - Keep article cards visually consistent with Portfolio/Service cards while using a reading-oriented content hierarchy.
 - Use real approved cover/inline images only. No placeholder content or unlicensed stock images may be published as client content.
 
@@ -543,3 +545,16 @@ No placeholder article or invented technical advice may be published as real con
 | Final cover image ratios and typography | Proposed here | Visual design with approved assets |
 
 **Next design stage:** 10.6 — About page, after this Stage 10.5 specification is reviewed and merged.
+
+## Implementation mapping — eight-article editorial increment — 2026-12-25
+
+The current PR #79 implementation maps the approved public Blog/Article Detail route family to:
+
+- `/blog`: curated listing of eight original Persian educational guides.
+- `/blog/[slug]`: static detail rendering for the eight explicit registered slugs only; unknown slugs remain 404.
+- Typed content source: `src/lib/articles.ts`; bespoke local SVG artwork: `src/components/article-artwork.tsx`.
+- Each guide has a distinct lead, 4–5 structured sections, takeaways, reading-time estimate, date, technical references and three distinct related-article links without a self-link.
+- No fabricated human author, client case, portfolio project, credential, service promise, price or performance claim. The UI uses the neutral editorial label «راهنمای آموزشی».
+- Browser evidence: all eight article routes, related links, unknown-slug 404, responsive matrix and Chromium axe WCAG 2.2 AA passed on the exact current docs-synchronized PR head. Manual screenshot review covers article detail at 360px, 768px and 1440px.
+- The implementation is static/code-managed. The wireframe's open CMS, body-storage, authoring, scheduling, media and publication-workflow decisions remain open for the later admin/API/data scope; this increment does not claim those capabilities.
+- Canonical, robots and sitemap inclusion remain gated by Production mode, explicit `PUBLIC_INDEXING_ENABLED=true`, and a validated HTTPS `NEXT_PUBLIC_SITE_URL`. Preview is not indexable.

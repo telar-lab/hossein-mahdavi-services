@@ -75,3 +75,83 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 3. Branch protection is disabled (main.protected=false). Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
 5. Self-hosted documentation CI routing exists only on the open PR #61 branch at this time; `main` still uses GitHub-hosted `ubuntu-24.04`, and Mac UTM runner parity is not yet evidenced.
+
+## Central System and UX design-gate recheck — 2026-12-14
+
+- Central approved baseline pinned in Project Profile: v1.0.0 SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. Central PR #27 remains Draft; local design Skills are a provisional project pilot, not a released central Skill set.
+- UX-01/UX-02: working audience/task matrix, IA and critical/future journeys reconciled in `docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md`; hypotheses and unknowns remain explicitly gated.
+- UX-03: request/admin workflows remain future/design-only until API, privacy, auth, data and security contracts are approved.
+- UX-04: brand-aligned token direction exists, but final token/system handoff and rendered contrast evidence remain open.
+- UX-05/UX-06: responsive, keyboard, screen-reader, zoom/reflow and accessibility evidence for current exact head NOT VERIFIED.
+- UX-07: required UI states are specified in the UX foundation and existing UX specs; rendered implementation/state verification NOT RUN.
+- UX-08: design-to-code review against an accepted final design source NOT COMPARABLE / BLOCKED while G4 is open.
+- UX-09: no Critical/High defect exception requested; final owner/independent review remains pending.
+- UX-10: design sources and versions are inventoried, but accepted visual direction and final handoff ownership/approval remain open.
+- G4 remains BLOCKED. No further material UI implementation is authorized until accepted design handoff. Exact-head CI failures before steps remain BLOCKED/NOT VERIFIED, not PASS.
+
+
+## Production publication and dependency reconciliation — 2026-12-25
+
+- Current article candidate: PR #79, branch `feature/79-original-blog-library`, exact docs-synchronized head before this reconciliation `9ee713d15bcce3a4b5b1643020a260853fb7193d`.
+- Direct PR ancestry: #45 (frontend foundation) → #48 (public UX) → #63 (hosted-only CI) → #77 (SEO/origin integration) → #78 (fail-closed detail routes) → #79 (eight original Persian articles).
+- Exact-head GitHub Actions on PR #79 head: Web #51831493729 SUCCESS; Documentation #51831493618 SUCCESS; Browser #51831493637 SUCCESS (29 passed / 4 expected skips). Exact Preview deployment `dpl_DTyBx5WxcUo1WNj7TYDLjZQHqxXx` READY for SHA `9ee713d15bcce3a4b5b1643020a260853fb7193d`.
+- PR #63, #77, #78 and #79 latest observed exact heads pass all three project workflows. PR #45 and #48 current observed heads have failed workflows with `steps=null` and unavailable job logs; no test execution is evidenced on those heads. The precise underlying failure cause is not established. Do not report these as application-test failures or PASS.
+- Main is `a03d92bcb0641ef04a9918cb415603df199d483a`; it is four commits ahead of the common base `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`. The five changed paths were reviewed: retain the PR #79 branch's hosted-only Docs workflow, truthful About placeholder, expanded editorial regression tests and later event log; restore this register from the complete main version and retain the UX addendum below.
+- PR #79 is still Draft/open/unmerged. No default-branch merge or Production promotion is claimed. No independent formal review is recorded for PR #45, #63, #77, #78 or #79; PR #48 has comments but no formal review. Main branch protection was last observed disabled (`protected=false`).
+- Vercel project `hossein-mahdavi-services` currently reports `live=false`. The exact PR #79 Preview is READY and SSO-protected. The latest main Production-target deployment `dpl_GS5X7H3jAUSEMJqSJYDDiknURnzw` failed at SHA `a03d92bcb0641ef04a9918cb415603df199d483a` with `missing_root_layout` and unresolved imports in `src/app/about/page.tsx`. The public Vercel alias `hossein-mahdavi-services.vercel.app` still maps to the older READY deployment `dpl_3E1ja1uV2516F1wFMTCe7rZzwjCJ` from feature branch `feat/44-phase1-application-foundation`, SHA `69a95392e4fd07682d9f1ea4fb06a7ff6999724a`.
+- Vercel project environment lookup returned no environment variables and no hidden Production variables. Article indexing requires `PUBLIC_INDEXING_ENABLED=true` in Production and a valid HTTPS `NEXT_PUBLIC_SITE_URL`; neither is currently configured in the project.
+- Target hosting remains AzarOnline cPanel. The purchased plan/runtime, domain ownership/DNS, staging, backup/restore, rollback and operational handoff evidence are not verified. Do not treat the Vercel Preview as Staging or Production.
+- Article content is static, typed and code-managed. CMS/admin publication, database persistence and media management remain outside this increment and gated by Issue #42. This does not block the eight static educational articles themselves, but it does block claiming CMS capability or full Phase 1 completion.
+- Release remains BLOCKED until mainline integration is reconciled, exact-head checks and independent review are complete, the authorized Production target and origin/indexing configuration are verified, and the required staging/rollback/release evidence and explicit Production authorization are recorded.
+
+## Current exact-head control recheck — 2026-12-25
+
+- DEV-01: material changes are traceable through the consolidated PR chain #45 → #48 → #63 → #77 → #78 → #79; PR #79 targets main and preserves the earlier ancestry.
+- DEV-02: independent human review remains OPEN; no formal review is recorded for the consolidated PR.
+- DEV-03: exact-head CI is VERIFIED for PR #79 SHA `b215275c22d69cf217b081a06bad1e0d777dea3d`: Web #51839755488, Docs #51839755405, Browser #51839755431 all SUCCESS on GitHub-hosted workflows.
+- QA-04: browser evidence is VERIFIED for the recorded matrix and automated Chromium axe WCAG 2.2 AA; manual screen-reader, 200% zoom and client acceptance remain NOT VERIFIED.
+- GOV-03 / OPS-01: Production authorization, authorized target, Staging, backup/restore, rollback and operational handoff remain OPEN. No Production action has been performed.
+- SEO/content: technical source review and automated route checks exist; named human technical reviewer and explicit publication approval are NOT RECORDED.
+- DEV-01 integration candidate is mergeable against main, but this does not replace independent review or authorize merge.
+
+
+## Editorial governance controls — 2026-12-25
+
+| Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
+|---|---|---|---|---|---|
+| EDT-01 | Content domain boundary: core Dama Gostar building-mechanical services vs adjacent education vs unconfirmed services | Applicable | Implemented | Manual / document review | Editorial Governance v1.0.0; excludes Sania Elevator/vertical transport and unsupported industrial/process HVAC |
+| EDT-02 | Risk tier and qualified technical review for L2/L3 content | Applicable | Planned | Manual | Eight-article review register classifies all eight as L2; qualified reviewer and competence evidence not recorded |
+| EDT-03 | Exact-version editorial and owner publication approval | Applicable | Planned | Manual | No exact-version approval record exists; do not infer approval from CI or Preview |
+| EDT-04 | Source jurisdiction and applicable Iranian regulatory edition | Applicable | Planned | Manual | DOE/EPA/GSA are explanatory foreign sources; Mبحث ۱۴/۱۷/۱۹ references require qualified local applicability review before compliance claims |
+
+
+## Vercel deployment approval control — 2026-12-26
+
+| Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
+|---|---|---|---|---|---|
+| GOV-09 | Explicit owner approval for every new Vercel Preview/Production deployment and deployment-affecting Git push | Applicable | Implemented (manual policy) | Root instructions + release policy | Effective 2026-12-26; read-only inspection is allowed; pushes to connected branches require verified suppression or separate approval |
+| OPS-06 | Automatic Preview deployment suppression on the connected Dama Gostar Vercel project | Applicable | Implemented — platform read-back unavailable | Vercel project setting / manual | Owner authorized the setting change; update API accepted previewDeploymentsDisabled=true; read endpoint omits the field, so independent verification remains OPEN |
+
+No deployment was created as part of this control change. This addendum does not authorize a future deployment, alias/DNS change, merge or Production release. Overall project control outcome remains PARTIAL.
+
+
+## Exact-head source/render evidence — code SHA 76c26bb — 2026-12-26
+
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, 0 high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js production build with 19 routes.
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route and responsive reflow checks.
+- Documentation Quality #51934247533 SUCCESS.
+- Artifact #17906562274 — 21 screenshots: Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
+- Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
+- No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.
+
+
+## Final scope/accessibility refinement — code SHA 028c7d7 — 2026-12-26
+
+- Header subtitle, Services eyebrow and Twitter metadata now consistently use the approved cooling/heating and related building-mechanical-systems wording.
+- Brand-link aria-label includes the visible subtitle; axe no longer reports label-content-name-mismatch.
+- Exact-head Web #51935746570 SUCCESS — 46/46 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript, Next.js build (19 routes).
+- Browser #51935746584 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route/reflow.
+- Documentation Quality #51935746588 SUCCESS.
+- Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
+- Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.
