@@ -47,6 +47,8 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 ### 3.2 Uploads and private media
 
+**Conditional suite boundary:** MED-001–009 cover customer request attachments only. They are applicable/executable only if request-image uploads are explicitly approved for Phase 1 and host/private-storage gates close. If uploads are not approved, these cases remain out of Phase 1 and must not be interpreted as a commitment to implement request uploads. MED-010 onward covers separate admin/content-media behavior.
+
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
 | MED-001 | Valid customer request image within final limits | Applicable only if request-image upload is explicitly owner-approved; accept only after type/count/size and host limits are approved | Owner decision + Host |
