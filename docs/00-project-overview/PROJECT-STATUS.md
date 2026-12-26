@@ -289,3 +289,17 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Contract consistency correction — 2026-12-26
+
+A dedicated documentation branch, `docs/42-contract-conditional-attachments-atomicity`, was created from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`. It reconciles the cross-layer contract rather than implementing product behavior:
+
+- Customer request-image uploads are conditional and excluded from the Phase 1 baseline unless explicitly owner-approved. No request-attachment table, request field, upload endpoint, storage object or migration is authorized before approval and verified host/private-storage evidence.
+- Preferred contact is an optional Select; its options and persisted representation remain unresolved.
+- `request_reference` is the proposed canonical domain/API term for a non-guessable reference, distinct from internal `id`; physical column naming, customer disclosure and lookup remain open.
+- Request creation plus exactly one initial `new` history event is atomic. Every approved status transition plus exactly one immutable event is atomic; history-write failure rolls back the state change; stale concurrent updates cannot overwrite newer state.
+- History actor type/identity, initial system-vs-admin attribution and historical readability after admin deactivation remain explicit contract requirements/decisions; no nullable-user-ID-only schema is frozen.
+- Canonical request paths are defined relative to `/api/v1` and explicitly listed in API Contract.
+
+Added regression coverage in `tests/docs/test_api_contract_consistency.py` for conditional attachment scope and history/atomicity invariants. This branch has not yet been validated by GitHub Actions at its final head. Issue #42 remains OPEN/BLOCKING; no backend, migration, merge, deployment, DNS/hosting change or client communication was performed.
