@@ -348,3 +348,14 @@ The static implementation-to-Art Direction V2 gap audit is recorded at `docs/02-
 Current handoff source: `docs/handoff/current.md`; project state: `docs/00-project-overview/PROJECT-STATUS.md`; exact dependency register: `docs/engineering/dependencies.md`; control evidence: `docs/engineering/control-register.md`; article approval/implementation: `docs/01-product/EDITORIAL-CONTENT-LAUNCH-2026-12-25.md`.
 
 Consolidated PR #79 targets `main` at `b215275c22d69cf217b081a06bad1e0d777dea3d`. Web, Docs and Browser exact-head checks all PASS; Vercel Preview is READY. PR remains Draft/unmerged. Human technical publication approval, independent review, main governance, Production build/alias, Production environment, authorized AzarOnline plan, Staging, backup/restore and rollback remain open. No Production release is claimed.
+
+
+## Authoritative handoff pointer and exact-head checkpoint — 2026-12-27
+
+Use `docs/handoff/current.md`, `docs/00-project-overview/PROJECT-STATUS.md`, `docs/engineering/event-log.md` and `docs/engineering/control-register.md` as the current status sources; older dated summaries above are historical.
+
+- PR #79 current head `72d18c3696c89d3d89ba1743a7f401f577ed1827`, Draft/open/unmerged, base `main`.
+- Exact-head Web #51936153061, Browser #51936153012 and Docs #51936153069 all SUCCESS on GitHub-hosted `ubuntu-24.04`.
+- Browser artifact #17907287290: 21 screenshots, 360/768/1440; contact-sheet review and full-resolution Home/Services desktop sampling completed.
+- G4 remains IN PROGRESS; manual screen-reader, 200% zoom/reflow, interaction/focus, original customer screenshot comparison and explicit visual acceptance remain open.
+- Issue #42 and #33 remain open. No merge, deployment, Production, alias/DNS or hosting mutation. Article technical review and exact-version publication approval remain pending.
