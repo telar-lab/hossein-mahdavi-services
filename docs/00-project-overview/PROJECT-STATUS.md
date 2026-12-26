@@ -312,3 +312,8 @@ Added regression coverage in `tests/docs/test_api_contract_consistency.py` for c
 - The PR merge-ref checkout was `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head merged with base for pull-request validation).
 - All 12 Python unit tests passed, including the new conditional-attachment and history/atomic-concurrency regression tests. Repository documentation validation passed (required files, UTF-8 and local links).
 - This is documentation/test-design validation only. It is not OpenAPI schema validation, application/API/backend/database/security testing or host evidence. PR #82 is open and no merge was performed; Issue #42 remains OPEN/BLOCKING.
+
+
+## PR #82 follow-up validation — 2026-12-26
+
+After the status/handoff evidence update, PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`. All 12 Python unit tests passed (including the new contract regressions) and repository documentation validation passed. The pull-request workflow validates its merge ref; this run is tied to the stated PR head. No application/API/OpenAPI/DB/security behavior is tested.
