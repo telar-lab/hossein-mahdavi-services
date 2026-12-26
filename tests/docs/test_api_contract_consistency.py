@@ -72,12 +72,11 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
 
     def test_customer_request_attachments_remain_conditional_across_contracts(self):
-        for document in (self.database, self.api_contract, self.openapi, self.field_contract):
-            self.assertIn("owner", document.lower())
-            self.assertRegex(document.lower(), r"request[- ]image uploads?.{0,100}(conditional|excluded)|request attachments?.{0,100}(excluded|owner-approved)")
-        self.assertIn("not included in the Phase 1 baseline unless explicitly approved", self.api_contract)
+        self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
+        self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
+        self.assertIn("unless owner-approved", self.openapi)
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
-        self.assertIn("attachments only if image-upload scope is explicitly approved", self.database)
+        self.assertIn("no request-image upload is in the Phase 1 baseline without explicit owner approval", self.openapi)
 
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
         self.assertIn("actor identity/type (exact representation unresolved)", self.database)
