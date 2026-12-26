@@ -74,8 +74,8 @@ The final OpenAPI must map these per operation and define which response codes h
 | `area` | string; required | Private request data | Exact max length and accepted-value policy not yet specified |
 | `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
 | `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
-| `preferred_contact_time` | optional; representation unresolved | Private customer data | Means time only, not channel. Do not select datetime, time range, or enumerated window without owner decision |
-| `attachments[]` | optional; proposed images only | Private media | Current shared proposal: JPEG/PNG/WebP, 5 MB each, max 3. Owner approval and host limits remain open |
+| `preferred_contact_time` | optional Select; choices and representation unresolved | Private customer data | Means time only, not channel. Owner/client must approve Select options and persisted representation; do not invent datetime, time range, or enum |
+| `attachments[]` | excluded unless separately owner-approved | Private media | No request-attachment field/table/endpoint/storage in Phase 1 baseline without explicit approval and verified host/private-storage capability. If approved, all file limits remain provisional |
 | `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
 
 No customer account, customer email, payment, appointment, technician, invoice, device, campaign-source, or customer-entered status field is part of this payload.
@@ -84,7 +84,7 @@ No customer account, customer email, payment, appointment, technician, invoice, 
 
 Candidate fields only:
 - `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `reference`: human-readable request reference. Customer-facing disclosure is a separate unresolved decision.
+- `request_reference`: proposed canonical domain/API term for the non-guessable reference, distinct from internal `id`; customer-facing disclosure and lookup remain separate unresolved decisions. Physical DB column naming is not frozen.
 - `full_name`, `phone`.
 - `service`: safe historical display label and stable relation identifier where needed.
 - `city`, `area`.
@@ -98,7 +98,7 @@ List responses must not include exact address, description, attachment content/U
 Candidate fields:
 - All authorized list fields.
 - `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable, only after representation decision).
-- `attachments[]`: opaque attachment/media reference plus safe metadata only; no storage path or public URL.
+- `attachments[]`: omitted from the Phase 1 DTO unless customer image uploads are explicitly approved; if approved later, expose only opaque references and safe metadata, never storage paths or public URLs.
 - `status_history[]`: ordered event records.
 - Current `status`.
 
@@ -230,8 +230,9 @@ The media record and its attachment relation are distinct entities.
 Never expose disk, filesystem path, stored filename, server location, internal uploader identifiers, or a private URL. Private delivery must authorize the administrator against the owning request on every read and use private/no-store caching.
 
 ### 8.2 Lifecycle and transport gates
-- Phase 1 request images are proposed JPEG/PNG/WebP, max 5 MB each, max 3; these values remain provisional pending owner approval and host capacity.
-- Direct multipart request submission is preferred only if PHP/proxy/request-body limits support it.
+- Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly approved by the owner; do not create request attachment fields, relation/table, endpoint or storage path before approval.
+- If approved, JPEG/PNG/WebP, max 5 MB each, max 3 remain provisional pending verified host capacity and private-storage/delivery evidence.
+- Direct multipart request submission is considered only after host/proxy/request-body limits are verified; a temporary-upload alternative requires a separately approved token and cleanup contract.
 - Temporary upload is not assumed; if required by verified host constraints, define a separate short-lived, random, single-use token contract and cleanup behavior.
 - Public content media can be served publicly only after approval/publication; customer attachments remain private.
 - Detach is not physical delete. Physical purge requires approved retention, zero remaining references, backup-expiry/legal-hold checks, and auditable cleanup.
@@ -313,7 +314,7 @@ Issue #55 / PR #56 adds a candidate shared content-media upload operation becaus
 
 - Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for shared content media only; returns opaque media id and safe metadata only.
 - Content media remains private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state. The current DB model has no persisted purpose/staging-state column; staged means private with no content-media relation.
-- Request attachments remain separate: public request intake may accept direct multipart only after owner approval and verified host limits; it must not reuse the admin content-media endpoint.
+- Request attachments remain excluded unless explicitly owner-approved after verified host/private-storage evidence; if later approved, they remain separate from admin content media and may not reuse the admin content-media endpoint.
 - Public delivery must be relation/publication-aware; no draft, staged or private request file is exposed. Private request reads require per-request authorization and private/no-store caching.
 - Redirect records are created atomically as a side effect of a published resource slug change; public resolution remains a Next.js server-layer concern unless a later architecture decision requires otherwise.
 - Candidate test additions MED-014–024 and RED-005–008 are in the contract test matrix. They are test-design identifiers, not executable tests.
