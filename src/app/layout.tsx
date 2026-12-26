@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: site.name + " | خدمات تأسیسات ساختمان",
+    title: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان",
     description: site.description,
     images: socialImageUrl ? [socialImageUrl] : undefined,
   },

@@ -56,7 +56,7 @@ export default function ServicesPage() {
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات" }]} />
 
       <header className="dg-services-intro">
-        <p className="eyebrow">دما گستر / خدمات ساختمانی</p>
+        <p className="eyebrow">دما گستر / سیستم‌های مکانیکی ساختمان</p>
         <h1>برای آسایش ساختمان، از کجا شروع کنیم؟</h1>
         <p>حوزه فعالیت دما گستر بر سیستم‌های سرمایش و گرمایش ساختمان و تجهیزات مکانیکی مرتبط متمرکز است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
         <div className="dg-services-intro-actions">

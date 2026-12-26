@@ -333,3 +333,18 @@ test("portfolio detail route remains fail-closed until approved project records 
   assert.match(portfolio, /notFound\(\)/);
   assert.match(portfolio, /No client-approved portfolio records are available yet/);
 });
+
+
+test("shared brand and social metadata use the approved cooling/heating scope", async () => {
+  const header = await read("../src/components/site-header.tsx");
+  const layout = await read("../src/app/layout.tsx");
+  const services = await read("../src/app/services/page.tsx");
+
+  assert.match(header, /سیستم‌های سرمایش و گرمایش ساختمان/);
+  assert.doesNotMatch(header, /خدمات تأسیسات ساختمانی/);
+  assert.ok(layout.includes("twitter: {"));
+  assert.ok(layout.includes('title: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
+  assert.doesNotMatch(layout, /خدمات تأسیسات ساختمان/);
+  assert.ok(services.includes("دما گستر / سیستم‌های مکانیکی ساختمان"));
+  assert.ok(!services.includes("دما گستر / خدمات ساختمانی"));
+});
