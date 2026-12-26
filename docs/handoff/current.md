@@ -297,3 +297,8 @@ PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation qual
 ## Post-validation correction and next checkpoint — 2026-12-26
 
 A final consistency pass after the previously validated head corrected ST-010 Markdown table formatting, removed the last system-actor assumption and stale `tracking_code` naming, and completed the OpenAPI status-mutation atomicity/rollback/stale-write description. The earlier run #52001161268 is evidence for its prior head only. Re-run/inspect Documentation Quality on the new exact PR head before declaring the branch validation current.
+
+
+## Request-upload test suite boundary — 2026-12-26
+
+MED-001–009 now explicitly apply only if customer request-image uploads receive owner approval and host/private-storage gates close; otherwise these cases remain out of Phase 1. MED-010 onward covers separate admin/content media. Prior head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed run #52001375540 / job #160782202973 (12 tests + docs validation, Ubuntu 24.04); the latest boundary clarification was committed afterward and awaits final CI.
