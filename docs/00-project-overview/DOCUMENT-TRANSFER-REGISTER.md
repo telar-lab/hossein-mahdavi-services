@@ -184,3 +184,8 @@ PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf` passed Documentation qual
 ## PR #82 follow-up validation — 2026-12-26
 
 PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`; all 12 Python unit tests and repository documentation validation passed. This remains documentation-integrity evidence only, not OpenAPI schema or runtime validation.
+
+
+## Post-validation contract review correction — 2026-12-26
+
+After the recorded PR #82 validation, a final review corrected the ST-010 table formatting, removed the remaining initial-system-actor assumption and obsolete `tracking_code` reference, and aligned OpenAPI status mutation with atomicity/rollback/stale-write requirements. The earlier run #52001161268 applies to the prior head only; the new head requires fresh GitHub-hosted CI.
