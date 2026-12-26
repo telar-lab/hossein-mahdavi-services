@@ -292,3 +292,8 @@ Latest branch commit after these edits: `8f84c75c3667335876c5407d3ee550ea40203df
 ## Latest PR #82 validation — 2026-12-26
 
 PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`. All 12 Python tests passed and repository documentation validation passed. This is documentation integrity only; no API/OpenAPI schema, backend, database, upload security or host behavior is validated. Issue #42 remains OPEN/BLOCKING.
+
+
+## Post-validation correction and next checkpoint — 2026-12-26
+
+A final consistency pass after the previously validated head corrected ST-010 Markdown table formatting, removed the last system-actor assumption and stale `tracking_code` naming, and completed the OpenAPI status-mutation atomicity/rollback/stale-write description. The earlier run #52001161268 is evidence for its prior head only. Re-run/inspect Documentation Quality on the new exact PR head before declaring the branch validation current.
