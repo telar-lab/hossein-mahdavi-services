@@ -139,3 +139,6 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 
 
 | 2026-12-26 | PR #82 follow-up Documentation Quality CI | PR #82 / Issue #42 | Head `368c961ff5210623a1a151e9dff11862d2427d4a`; run #52001161268; job #160781520677 | GitHub Actions | SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python tests passed and repository documentation validation passed. | Documentation integrity only; no API/OpenAPI/runtime/database/security/host behavior is proven. |
+
+
+| 2026-12-26 | Post-validation contract review correction | PR #82 / Issue #42 | After previously validated head `368c961ff5210623a1a151e9dff11862d2427d4a` | GitHub repository docs | Fixed ST-010 table formatting; removed remaining false initial-system-actor assertion and obsolete `tracking_code` naming; completed OpenAPI status mutation atomicity/rollback/stale-write wording. | Prior CI does not cover these later edits; fresh PR CI required. |
