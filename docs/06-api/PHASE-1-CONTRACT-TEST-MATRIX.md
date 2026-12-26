@@ -74,9 +74,9 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | ST-007 | Add event note | Note bound to that event, actor and timestamp; no general notes resource | Implementation |
 | ST-008 | Reopen completed/cancelled request | Follow approved terminal/reopen policy; currently blocked | Decision |
 
-#| ST-010 | Stale concurrent status update | A stale writer cannot overwrite a newer committed status; use conditional update/version or row locking and return a stable conflict | Implementation + DB |
+| ST-010 | Stale concurrent status update | A stale writer cannot overwrite a newer committed status; use conditional update/version or row locking and return a stable conflict | Implementation + DB |
 
-## 3.4 Authentication and authorization
+### 3.4 Authentication and authorization
 
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
