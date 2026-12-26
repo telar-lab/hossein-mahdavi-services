@@ -86,3 +86,14 @@
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
 - Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Exact-head G4 and rendered-evidence checkpoint — 2026-12-27
+
+- PR #79 current head: `72d18c3696c89d3d89ba1743a7f401f577ed1827` (Draft/open/unmerged; base `main`).
+- Web Quality #51936153061 — SUCCESS; Browser Quality #51936153012 — SUCCESS; Documentation Quality #51936153069 — SUCCESS.
+- Browser job #160576036129 completed setup, Chromium/Firefox/WebKit installation, browser/responsive/accessibility checks and screenshot/trace upload.
+- Artifact #17907287290 contains 21 screenshots for seven public route/page types across 360/768/1440. Contact-sheet review and full-resolution sampling of Home desktop and Services desktop completed. No manual screen-reader or 200% zoom/reflow audit is claimed.
+- G4 remains IN PROGRESS: screen-reader, 200% zoom/reflow, remaining keyboard/focus and interaction-state review, unavailable original client screenshot comparison, and explicit client/owner visual acceptance are open.
+- Issue #42 remains OPEN/BLOCKING; Issue #33 remains OPEN. Eight articles remain L2 / Pending Technical Review without a named qualified reviewer or exact-version publication approval.
+- No merge, Vercel deployment, Production release, alias/DNS or hosting mutation. GitHub-hosted `ubuntu-24.04` only.
