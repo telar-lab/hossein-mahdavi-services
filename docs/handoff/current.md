@@ -235,3 +235,20 @@ Current code/documentation candidate SHA before this evidence-only documentation
 These are automated exact-head checks. Manual screen-reader, manual 200% zoom/reflow, remaining interaction/focus review, original customer screenshot comparison (source unavailable), and explicit client/owner visual acceptance remain open. G4 remains IN PROGRESS.
 
 PR #79 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING; Issue #33 remains OPEN pending owner/admin action and read-back of main branch protection. Eight educational articles remain L2 / Pending Technical Review. No backend, merge, Vercel deployment, Production release, alias/DNS or hosting mutation occurred. All CI is GitHub-hosted only.
+
+
+
+## Exact-head CI confirmation after documentation synchronization — 2026-12-27
+
+PR #79 current head: `39c827443e77463352efddd629ccf44103158544`. The three pull-request workflow runs associated with this head have now completed successfully on GitHub-hosted `ubuntu-24.04`:
+
+- Web Quality #52011805523 — SUCCESS; job #160815703103. Dependency audit, source tests, ESLint, TypeScript and production build all completed successfully.
+- Browser Quality #52011805561 — SUCCESS; job #160815713572. 33 tests executed: 29 passed and 4 expected skips. Chromium executed the full automated axe WCAG 2.2 AA scan and responsive screenshot capture; Firefox and WebKit executed route rendering, keyboard navigation and responsive reflow checks. The four skips are the browser-specific axe and screenshot-evidence cases intentionally restricted to Chromium.
+- Documentation Quality #52011805587 — SUCCESS; job #160815703852. Documentation validator tests and repository documentation validation completed.
+- Browser evidence artifact #17937365961 (`dama-gostar-browser-evidence`) contains 21 files, 8,200,872 bytes; expires 2027-01-09. SHA-256: `f8fb31cb13a3dafd2b39dded3cb23df8cad634274ff558169bdebdb32259f0f8`.
+
+Browser automation also verified public route rendering, no horizontal overflow at tested widths, keyboard-operated mobile navigation, baseline security headers, canonical/noindex metadata, and fail-closed behavior for unapproved service/portfolio/article routes. The Browser workflow checks out GitHub's PR merge ref, which includes this head; the run is associated with the stated PR head.
+
+This remains automated evidence, not manual G4 acceptance. Manual screen-reader testing, manual 200% zoom/reflow, remaining interaction/focus review, comparison with the unavailable original client-review screenshot, and explicit client/owner visual acceptance remain outstanding. G4 remains IN PROGRESS.
+
+PR #79 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING for backend/API/database/auth/privacy/security and request persistence. Issue #33 remains OPEN pending owner/admin branch-protection configuration and read-back. The eight articles remain L2 / Pending Technical Review. No backend implementation, merge, Vercel deployment, Production release, alias/DNS change or hosting mutation occurred. CI remains GitHub-hosted only.
