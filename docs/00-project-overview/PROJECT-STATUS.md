@@ -322,3 +322,8 @@ After the status/handoff evidence update, PR #82 head `368c961ff5210623a1a151e9d
 ## Final cross-layer review correction — 2026-12-26
 
 A post-validation source review found and corrected three remaining documentation defects: ST-010 is now a valid table row under the status-history suite; the Field Contract Register no longer asserts a system actor for the initial event and no longer retains the obsolete `tracking_code` name; OpenAPI status mutation now explicitly includes atomicity, exactly-one-event, rollback and stale-write invariants. These corrections were made after the previously recorded PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a`; therefore that run does not validate these latest edits. Fresh PR CI is pending.
+
+
+## PR #82 consistency-suite boundary and validation — 2026-12-26
+
+The request-upload test matrix now explicitly marks MED-001–009 as conditional: these customer-request attachment cases are applicable only if owner approval and host/private-storage gates close. MED-010 onward remains the separate admin/content-media suite. Before this addition, PR #82 head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed Documentation quality run #52001375540 / job #160782202973 on GitHub-hosted Ubuntu 24.04; all 12 Python tests and repository documentation validation passed. The conditional-suite clarification was committed afterward, so final validation is pending on the new head.
