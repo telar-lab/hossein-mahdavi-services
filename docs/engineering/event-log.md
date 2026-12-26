@@ -145,3 +145,6 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 
 
 | 2026-12-26 | Request attachment test-suite boundary clarification | PR #82 / Issue #42 | After head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b`; prior run #52001375540 / job #160782202973 | GitHub repository docs | Marked MED-001–009 explicitly conditional on owner approval and verified host/private-storage gates; MED-010 onward remains admin/content-media scope. The prior head passed all 12 Python tests and documentation validation on Ubuntu 24.04. | Latest suite-boundary commit needs a fresh PR workflow run. |
+
+
+| 2026-12-26 | PR #82 final contract-scope CI | PR #82 / Issue #42 | Head `5f027f9f1a83a906568fe2f1bc3471f301880449`; run #52001484127; job #160782543429 | GitHub Actions | SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python tests passed, including conditional upload and actor/atomicity regressions; documentation validation passed. | Documentation integrity only; the following evidence-record commit must receive its own final PR check. |
