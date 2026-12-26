@@ -278,3 +278,12 @@ Completed in this branch:
 - Added documentation regression tests for attachment gating and history/atomicity semantics.
 
 Latest branch commit after these edits: `8f84c75c3667335876c5407d3ee550ea40203df8`. GitHub Actions has not yet been checked on this exact final head. Next: inspect all changed docs and tests, run the exact-head Documentation Quality workflow on GitHub-hosted `ubuntu-24.04`, inspect job steps/logs, then open/update the Draft PR and record evidence. Do not merge or deploy. Issue #42 remains OPEN/BLOCKING; no backend, migrations, auth, persistence or private-upload implementation until all gates close.
+
+
+## PR #82 validation evidence — 2026-12-26
+
+- PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf`.
+- Documentation quality run #52001034051 / job #160781078877: SUCCESS on GitHub-hosted `ubuntu-24.04`.
+- Workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed; repository documentation validation passed.
+- New regression tests for conditional customer request attachments and history actor/atomic concurrency semantics passed.
+- Scope remains documentation only. No OpenAPI schema validation, API/backend/DB/security test, host verification, migration, merge or deployment. PR #82 is open/unmerged; Issue #42 remains OPEN/BLOCKING.
