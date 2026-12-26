@@ -179,3 +179,8 @@ Branch `docs/42-contract-conditional-attachments-atomicity` carries a cross-laye
 ## PR #82 Documentation Quality evidence — 2026-12-26
 
 PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf` passed Documentation quality run #52001034051, job #160781078877, on GitHub-hosted `ubuntu-24.04`. The pull-request workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed, including new contract-consistency regressions; repository documentation validation passed. Evidence is documentation-only, not OpenAPI schema, runtime/API, database, security or host validation. PR #82 remains open/unmerged; Issue #42 remains open.
+
+
+## PR #82 follow-up validation — 2026-12-26
+
+PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`; all 12 Python unit tests and repository documentation validation passed. This remains documentation-integrity evidence only, not OpenAPI schema or runtime validation.
