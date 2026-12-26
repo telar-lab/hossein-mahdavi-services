@@ -116,11 +116,11 @@ History event candidate fields:
 - `id`
 - `old_status`: nullable for the initial event.
 - `new_status`
-- `actor`: system for initial creation or the authenticated administrator for manual changes; exact public schema shape pending.
+- `actor`: explicit actor type/identity is required; exact representation is unresolved. Initial event attribution (system vs administrator) remains TBD. Historical events must remain readable after an administrator is deactivated; do not assume a nullable user FK alone is sufficient.
 - `note`: nullable, event-scoped, append-only, never customer-visible.
 - `created_at`: server-generated timestamp.
 
-Request mutation and history insertion are one database transaction. No update/delete history endpoint. Any correction, if ever required, is a separately audited compensating event, not an edit to prior history.
+Request creation plus exactly one initial `new` history event is one transaction. Each approved status transition plus exactly one immutable history event is one transaction; history-write failure rolls back the state change. Stale concurrent status writes must not overwrite newer state. No update/delete history endpoint. Any correction, if ever required, is a separately audited compensating event, not an edit to prior history.
 
 ## 4. Services
 
@@ -253,7 +253,7 @@ Candidate fields: `source_path`, `destination_path`, `status_code` (301/302), `i
 | Article categories | Blog UX allows multi-select only if DB supports it; current DB has nullable single `category_id` and no junction table | One optional category per article; no multi-select/junction table in Phase 1 |
 | Categories/media/redirects | UX navigation has no standalone CRUD routes | Embedded category lookup and media attach/detach only; redirects are supporting slug behavior |
 | Request vs later operations | Future capability matrix names CRM/customer/work-order/appointment concepts | Request remains distinct; do not add customer, technician, scheduling, work-order, invoice/payment, inventory or expense fields |
-| Request tracking | Database includes non-guessable tracking_code; customer disclosure is not approved | Admin may receive a reference; no public lookup endpoint or expanded customer disclosure without owner approval |
+| Request reference | `request_reference` is the proposed canonical domain/API term for a non-guessable reference, distinct from internal ID; physical DB column name remains open | Customer disclosure and public lookup are not approved; never use sequential database ID as a public secret |
 
 ## 11. Contract-test traceability
 
