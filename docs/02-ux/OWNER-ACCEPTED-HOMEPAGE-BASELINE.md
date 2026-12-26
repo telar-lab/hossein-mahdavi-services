@@ -146,3 +146,18 @@ The UI/UX wireframes for public Stages 10.1–10.8 and the admin modules already
 ## Implementation increment — explicit public detail-route safety — 2026-12-25
 
 On feature branch `feature/76-public-detail-routes-fail-closed`, explicit App Router entrypoints were added for `/portfolio/[slug]` and `/blog/[slug]`. Since no client-approved portfolio records or articles exist and the API/content model is not yet available, both routes currently return the shared 404 through `notFound()`, disable dynamic unknown paths, and declare `noindex,nofollow`. No sample projects, article titles, authors, dates, images, categories, or publication claims were introduced. This is a fail-closed route-coverage increment, not a completed content-detail experience. Replacing the empty static-param policy with published-record lookup requires the approved content model, publication lifecycle, API and safe media/rich-text contracts under Issue #42.
+
+
+## Current rendered evidence and source-derived handoff — 2026-12-26
+
+The source-derived design handoff is documented in SOURCE-DERIVED-DESIGN-HANDOFF-2026-12-26.md, based on the implementation at code SHA 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe. It records actual CSS tokens, responsive thresholds, shared shell/components, route-specific page templates and remaining G4 gaps.
+
+Exact-head GitHub Actions on code SHA 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe:
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js build (19 routes).
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA passed; Firefox and WebKit route/reflow checks passed.
+- Documentation Quality #51934247533 SUCCESS.
+- Browser evidence artifact #17906562274 contains 21 full-page screenshots for Home, Services, About, Portfolio, Blog, Contact and the preventive-maintenance article at 360px, 768px and 1440px.
+
+The new Home and Services screenshots were visually inspected at desktop and mobile, and the Home tablet screenshot was also reviewed. The accepted homepage composition and section rhythm remain intact after the bounded Issue #80 correction. The initial contrast failure on code SHA 042840eb4333dc1c18dad9ff617c899c78ff1929 (2.91:1 on the new dark-section educational link) was corrected by using #dbe8f0; the corrected exact-head Browser run passed.
+
+G4 remains IN PROGRESS: the original client-review screenshot is not stored for pixel-exact comparison; manual screen-reader review, manual 200% zoom/reflow, remaining interaction states and explicit client/owner visual acceptance are still outstanding. Automated browser/axe evidence does not close these manual gates.

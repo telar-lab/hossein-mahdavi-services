@@ -185,3 +185,14 @@ These are source-traceability improvements, not a clause-level legal/technical r
 - Vercel approval policy is persisted in root instructions and the release-management policy. Owner authorized only disabling automatic Preview deployments; the project-update API accepted previewDeploymentsDisabled=true, but the read endpoint does not expose the flag for independent verification. No deployment, alias/DNS change, merge or Production release was initiated.
 - Exact-head Web, Browser and Documentation CI for the new commit must be observed before marking Issue #80 complete. GitHub Actions CI is not a Vercel deployment.
 - G4 remains IN PROGRESS: manual screen-reader, 200% zoom/reflow, remaining interaction-state review and client/owner visual acceptance are not newly verified. Issue #42 remains the backend/API/DB/auth/privacy/security contract gate.
+
+
+## Exact-head source/render evidence — code SHA 76c26bb — 2026-12-26
+
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, 0 high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js production build with 19 routes.
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route and responsive reflow checks.
+- Documentation Quality #51934247533 SUCCESS.
+- Artifact #17906562274 — 21 screenshots: Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
+- Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
+- No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.

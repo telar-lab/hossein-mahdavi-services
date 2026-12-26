@@ -256,3 +256,14 @@ All eight current articles are L2 technical education. Articles 03 and 07 requir
 The consolidated integration candidate is PR #79 on feature/79-original-blog-library, Draft/open/unmerged. Exact-head GitHub Actions on parent SHA b106ce17cdfc3dd1efa5667162b09297898eaf85 passed Web, Browser and Documentation Quality (runs #51842872806, #51842872948 and #51842872894). Browser artifact #17870438485 revealed unapproved plumbing/building-installation service claims on Home and Services; Issue #80 tracks the bounded correction. Re-run all exact-head workflows after the correction before claiming completion.
 
 The permanent Vercel approval gate is documented in AGENTS.md, PROJECT_RULES.md and docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md. On 2026-12-26 the owner authorized only disabling automatic Preview deployments for project hossein-mahdavi-services; the project-update API accepted previewDeploymentsDisabled=true. The available project read endpoint omits this field, so independent read-back is unavailable. No deployment was initiated. Future pushes remain gated until suppression is verified; no Preview/Production deployment, alias/DNS change, merge or Production release is authorized.
+
+
+## Exact-head source/render evidence — code SHA 76c26bb — 2026-12-26
+
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, 0 high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js production build with 19 routes.
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route and responsive reflow checks.
+- Documentation Quality #51934247533 SUCCESS.
+- Artifact #17906562274 — 21 screenshots: Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
+- Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
+- No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.

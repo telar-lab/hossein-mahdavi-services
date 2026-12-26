@@ -199,3 +199,8 @@ Until this checklist is accepted, G4 remains BLOCKED and no further material UI 
 ## 11. Change log
 
 - 2026-12-14: Initial reconciliation of central Engineering System, project instructions, local Skills, product boundaries, audience/task hypotheses, IA, critical journeys, Home storyboard, visual direction options and G4 handoff requirements.
+
+
+## Supersession notice — customer-accepted homepage baseline — 2026-12-26
+
+The earlier exploratory A/B/C selection gate in this working document is superseded by OWNER-ACCEPTED-HOMEPAGE-BASELINE.md. The customer has already reviewed and liked the current homepage/template; preserve its composition and extend its visual language through route-specific page templates. Do not block G4 on choosing A/B/C. G4 is IN PROGRESS, not BLOCKED: source-derived handoff and automated screenshot/axe evidence exist, while manual screen-reader, 200% zoom/reflow, remaining interaction states, original client screenshot comparison and client/owner visual acceptance remain open.

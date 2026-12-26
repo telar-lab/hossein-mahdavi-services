@@ -152,3 +152,10 @@ The two approved assets were visually inspected again after the owner clarified 
 This conflicts with the current public-facing name «دما گستر» and the owner's clarification that the business is a young, hands-on residential/building-services provider, not an industrial-scale engineering company.
 
 The owner's previous permission for public use of the asset remains recorded, but do not publish the banner unchanged until its wording and claims are reconciled. Preserve the canonical original; a corrected derivative must be a separate file and must use the approved name and truthful building-services copy. This does not affect use of the standalone emblem.
+
+
+## Public service-scope clarification — Issue #80 — 2026-12-26
+
+The earlier owner-provided background summary mentioned plumbing and building installations among possible practical work. That historical statement is not approval of a public-facing service category or a commitment to accept every such job. Until the client explicitly confirms the exact service, eligibility, geographic coverage and wording, plumbing and general building-installation work must not be marketed as an independently offered service on Home, Services, navigation, metadata, service CTAs or public catalogue entries.
+
+Related building-system concepts may still appear in technically relevant educational articles. This is a distinction between editorial subject matter and a commercial service promise; do not globally ban the vocabulary from educational content. The public Home/Services correction and regression tests are tracked by Issue #80.

@@ -64,3 +64,14 @@
 - Implemented a bounded Home/Services content correction for Issue #80: replaced the plumbing service category with educational building-mechanical-systems content linked to /blog; removed the plumbing/building-installation item from Services; aligned shared description, metadata, footer and alt text; preserved homepage composition and canonical brand assets.
 - Added regression assertions to prevent commercial plumbing/building-installation claims on Home/Services while allowing adjacent HVAC educational content.
 - Commit SHA and exact-head CI outcomes are recorded in the subsequent verification checkpoint. No merge, Vercel deployment, alias/DNS change or Production release.
+
+
+## Exact-head source/render evidence — code SHA 76c26bb — 2026-12-26
+
+- Web Quality #51934247522 SUCCESS — 45/45 source tests, 0 high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js production build with 19 routes.
+- Browser Quality #51934247526 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route and responsive reflow checks.
+- Documentation Quality #51934247533 SUCCESS.
+- Artifact #17906562274 — 21 screenshots: Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
+- Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
+- No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.
