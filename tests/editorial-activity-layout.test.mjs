@@ -25,6 +25,7 @@ test("homepage presents building-services needs with original illustrative image
   assert.match(home, /ارتباط مستقیم <span>\/ 07<\/span>/);
   assert.match(home, /<ScrollReveal>/);
   assert.match(css, /\.dg-art-image img/);
+  assert.match(css, /\.dg-building-copy \.dg-text-link\{color:#dbe8f0\}/);
   assert.match(css, /\.dg-feature-visual img/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.doesNotMatch(home, /services\.map/);
