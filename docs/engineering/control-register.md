@@ -176,3 +176,15 @@ This checkpoint supersedes older control statuses and runner descriptions above 
 | OPS/Release — hosting, staging, backup/restore, rollback | OPEN | No verified hosting capability, Staging, backup/restore or Production release evidence. |
 
 Current overall result remains PARTIAL. Passing automated CI is not equivalent to manual UX/accessibility acceptance, independent review, editorial approval, branch protection, hosting readiness or Production authorization.
+
+
+## Automated exact-head evidence refresh — 2026-12-27
+
+| Control | Current status | Evidence / remaining gap |
+|---|---|---|
+| DEV-03 — hosted CI | Verified for candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a` | Web #52011375856, Browser #52011375913 and Docs #52011375984 all SUCCESS on GitHub-hosted `ubuntu-24.04`. Browser: 29 passed / 4 expected skips; axe WCAG 2.2 AA Chromium and responsive reflow Chromium/Firefox/WebKit. |
+| UX-05 — responsive verification | Automated evidence current; manual incomplete | Artifact #17937295095; manual 200% zoom/reflow remains open. |
+| UX-06 — accessibility | Partial / IN PROGRESS | Automated axe passes; manual screen-reader and remaining keyboard/focus review remain open. |
+| UX-08/UX-09 — design-to-code and critical UX | Partial / IN PROGRESS | Original client screenshot unavailable; remaining route/state review and explicit visual acceptance open. |
+
+Overall remains PARTIAL. Passing exact-head automation is not manual G4 acceptance, independent review, editorial approval, branch protection, hosting readiness or Production authorization.
