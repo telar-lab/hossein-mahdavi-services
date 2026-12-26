@@ -561,3 +561,13 @@ No qualified human technical reviewer, competence evidence or exact-version publ
 ## Local regulatory-source traceability — 2026-12-25
 
 Article 03 now cites the official Mبحث ۱۷ fifth-edition (1403) publication page for gas-system/combustion context. Article 08 cites Mبحث ۱۹ fifth edition (1404) and the official notice allowing concurrent use of editions 1399 and 1404 through 29 Esfand 1405. Mبحث ۱۴ third edition (1396) is noted as a research source only; current applicability must be verified before compliance claims. Source links are preserved in Editorial Governance v1.0.0 and the Article Review Register. These additions do not close technical review: all eight articles remain L2 / Pending Technical Review, with no named qualified reviewer or exact-version publication approval.
+
+
+## Sprint / delivery checkpoint — 2026-12-26
+
+- Consolidated delivery candidate remains PR #79, Draft/open/unmerged; no merge or Production release is authorized.
+- Current quality evidence before the Issue #80 correction: Web #51842872806 SUCCESS, Browser #51842872948 SUCCESS (29 passed / 4 expected skips), Documentation #51842872894 SUCCESS, all on SHA b106ce17cdfc3dd1efa5667162b09297898eaf85.
+- Browser artifact #17870438485 exposed an unapproved plumbing/building-installation service category on Home and Services. The bounded correction is tracked by Issue #80; implementation is pending exact-head CI after this change.
+- G4 remains IN PROGRESS. Automated axe/browser evidence does not replace manual screen-reader, 200% zoom/reflow, remaining interaction-state review or client/owner visual acceptance.
+- Issue #42 remains open and blocks backend/API/database/authentication/privacy/security implementation and request persistence.
+- Vercel deployment approval policy is now persisted. Owner authorized only disabling automatic Preview deployments; no deployment, merge, alias/DNS change or Production release was initiated. The project-update API accepted previewDeploymentsDisabled=true, but independent read-back of the flag is unavailable.

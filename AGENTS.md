@@ -87,3 +87,13 @@ Ventilation/indoor-air quality, HVAC filters, airflow/thermal comfort and buildi
 Do not publish unapproved service areas, credentials, licenses, experience duration, project history, authorized-brand status, warranties, testimonials, prices or performance guarantees. The received service-city list is not yet approved for public coverage claims.
 
 All eight current articles are L2 technical educational content; Articles 03 and 07 require heightened safety-language review. Do not claim expert review or publication approval unless the named qualified reviewer and exact-version approval are recorded in the review register.
+
+
+## 9. Vercel deployment approval gate — effective 2026-12-26
+
+- No new Vercel Preview or Production deployment may be initiated without explicit owner approval for the specific action, project, commit and target environment.
+- This includes Vercel API/CLI actions and Git pushes or PR updates on Vercel-connected branches whenever they may trigger an automatic deployment. Before such a push, verify that deployment creation is safely disabled. If this cannot be established, stop and obtain explicit owner approval before pushing.
+- Read-only inspection of existing deployments, logs and project state is allowed; inspection is not release authorization.
+- Alias, domain, DNS, project-setting, Production-branch and deployment-policy changes each require separate explicit owner approval. Do not infer permission from a general request to continue development.
+- GitHub Actions checks are CI evidence only. They are not Vercel deployments, Staging, Production, publication or release evidence.
+- Narrow owner authorization on 2026-12-26: the owner explicitly approved changing the existing Vercel project setting solely to disable automatic Preview deployments. The project-update API accepted the previewDeploymentsDisabled=true request; the project read endpoint does not expose this property, so independent read-back of that specific flag is unavailable through the current integration. This authorization does not permit any deployment, alias/DNS change, Production release or further Vercel settings change.

@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 const needs = [
   { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services#cooling", tone: "cool" },
   { number: "02", title: "پکیج و گرمایش", text: "حوزه گرمایش ساختمان و تجهیزات مرتبط.", href: "/services#heating", tone: "warm" },
-  { number: "03", title: "لوله‌کشی و تأسیسات", text: "موضوعات مرتبط با لوله‌کشی و تأسیسات داخلی ساختمان.", href: "/services#building-installations", tone: "systems" },
+  { number: "03", title: "شناخت سیستم‌های ساختمان", text: "آشنایی با ارتباط سیستم‌های سرمایش و گرمایش و شرایط کلی ساختمان.", href: "/blog", tone: "systems" },
   { number: "04", title: "سرویس و تعمیرات", text: "بررسی مشکل دستگاه و هماهنگی برای سرویس یا تعمیر.", href: "/services#maintenance-repair", tone: "service" },
 ];
 
@@ -23,7 +23,7 @@ export default function HomePage() {
         <div className="dg-cover-glow" aria-hidden="true" />
         <div className="container dg-cover-grid">
           <div className="dg-cover-copy">
-            <p className="dg-kicker"><span /> خدمات تأسیسات ساختمانی</p>
+            <p className="dg-kicker"><span /> سیستم‌های مکانیکی ساختمان</p>
             <h1 id="home-hero-title">آسایش خانه، از عملکرد درست سیستم‌های آن آغاز می‌شود.</h1>
             <p className="dg-cover-description">{site.description}</p>
             <div className="dg-cover-actions">
@@ -33,7 +33,7 @@ export default function HomePage() {
             <div className="dg-cover-proof">
               <span>سرمایش و تهویه</span><i />
               <span>گرمایش و پکیج</span><i />
-              <span>تأسیسات ساختمان</span>
+              <span>تأسیسات مکانیکی ساختمان</span>
             </div>
           </div>
           <div className="dg-cover-art">
@@ -89,7 +89,7 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="dg-feature dg-feature-heating" aria-labelledby="heating-title">
           <div className="dg-feature-visual dg-visual-heating">
-            <Image src="/images/dg-heating-home.svg" alt="تصویر مفهومی از پکیج گرمایشی و لوله‌کشی مرتبط در ساختمان" fill sizes="(max-width: 700px) 100vw, 54vw" />
+            <Image src="/images/dg-heating-home.svg" alt="تصویر مفهومی از پکیج گرمایشی و اجزای مرتبط سیستم گرمایش ساختمان" fill sizes="(max-width: 700px) 100vw, 54vw" />
           </div>
           <div className="dg-feature-copy">
             <p className="dg-feature-index">02 / HEATING</p>
@@ -106,14 +106,14 @@ export default function HomePage() {
         <section className="dg-building-section" aria-labelledby="building-title">
           <div className="container dg-building-grid">
             <div className="dg-building-visual">
-              <Image src="/images/dg-plumbing-building.svg" alt="تصویر مفهومی از مسیرهای لوله‌کشی و تأسیسات داخل ساختمان" fill sizes="(max-width: 700px) 100vw, 50vw" />
-              <div className="dg-building-label">لوله‌کشی و تأسیسات ساختمان</div>
+              <Image src="/images/dg-home-systems.svg" alt="تصویر مفهومی از ارتباط سیستم‌های سرمایش و گرمایش در یک ساختمان" fill sizes="(max-width: 700px) 100vw, 50vw" />
+              <div className="dg-building-label">سیستم‌های مکانیکی ساختمان</div>
             </div>
             <div className="dg-building-copy">
-              <p className="eyebrow">تأسیسات و لوله‌کشی ساختمان <span>/ 03</span></p>
-              <h2 id="building-title">جزئیات فنی ساختمان، در آسایش روزمره آن نقش دارند.</h2>
-              <p>لوله‌کشی و تأسیسات ساختمانی باید با شرایط بنا و نیاز استفاده‌کنندگان هماهنگ باشند. شرح دقیق موضوع کمک می‌کند دامنه کار و امکان ارائه خدمت مشخص شود.</p>
-              <Link className="dg-text-link" href="/services#building-installations">آشنایی با خدمات تأسیسات <span aria-hidden="true">←</span></Link>
+              <p className="eyebrow">شناخت سیستم‌های مکانیکی ساختمان <span>/ 03</span></p>
+              <h2 id="building-title">شناخت درست سیستم‌ها، گفت‌وگو را دقیق‌تر می‌کند.</h2>
+              <p>سیستم‌های سرمایش و گرمایش در کنار دیگر اجزای ساختمان کار می‌کنند. شناخت شرایط بنا و نشانه‌های عملکرد، به روشن‌تر شدن نیاز کمک می‌کند.</p>
+              <Link className="dg-text-link" href="/blog">مطالعه راهنماهای فنی <span aria-hidden="true">←</span></Link>
             </div>
           </div>
         </section>
@@ -164,7 +164,7 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="dg-contact-close" aria-labelledby="contact-close-title">
           <div className="container dg-contact-close-inner">
-            <div><p className="eyebrow">ارتباط مستقیم <span>/ 07</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا تأسیسات ساختمان، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
+            <div><p className="eyebrow">ارتباط مستقیم <span>/ 07</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا بررسی تجهیزات، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
             <div className="dg-contact-close-action"><a className="button button-light" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a><strong dir="ltr">{site.phone}</strong><small>{site.hours}</small></div>
           </div>
         </section>

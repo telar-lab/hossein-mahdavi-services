@@ -123,3 +123,13 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 | EDT-02 | Risk tier and qualified technical review for L2/L3 content | Applicable | Planned | Manual | Eight-article review register classifies all eight as L2; qualified reviewer and competence evidence not recorded |
 | EDT-03 | Exact-version editorial and owner publication approval | Applicable | Planned | Manual | No exact-version approval record exists; do not infer approval from CI or Preview |
 | EDT-04 | Source jurisdiction and applicable Iranian regulatory edition | Applicable | Planned | Manual | DOE/EPA/GSA are explanatory foreign sources; Mبحث ۱۴/۱۷/۱۹ references require qualified local applicability review before compliance claims |
+
+
+## Vercel deployment approval control — 2026-12-26
+
+| Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
+|---|---|---|---|---|---|
+| GOV-09 | Explicit owner approval for every new Vercel Preview/Production deployment and deployment-affecting Git push | Applicable | Implemented (manual policy) | Root instructions + release policy | Effective 2026-12-26; read-only inspection is allowed; pushes to connected branches require verified suppression or separate approval |
+| OPS-06 | Automatic Preview deployment suppression on the connected Dama Gostar Vercel project | Applicable | Implemented — platform read-back unavailable | Vercel project setting / manual | Owner authorized the setting change; update API accepted previewDeploymentsDisabled=true; read endpoint omits the field, so independent verification remains OPEN |
+
+No deployment was created as part of this control change. This addendum does not authorize a future deployment, alias/DNS change, merge or Production release. Overall project control outcome remains PARTIAL.

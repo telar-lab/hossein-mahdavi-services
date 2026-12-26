@@ -55,3 +55,12 @@
 
 
 | 2026-12-25 | Technical source traceability | Add Iranian building-regulation references to relevant Dama Gostar guides | PR #79 / Editorial Review Register | Article 03 now links the official Mبحث ۱۷ fifth-edition (1403) page; Article 08 links the Mبحث ۱۹ fifth-edition (1404) publication and the notice permitting concurrent use of editions 1399/1404 through 29 Esfand 1405. Mبحث ۱۴ third edition (1396) is retained as a research reference only. | These sources improve local relevance but do not constitute clause-by-clause review or a compliance assessment. All eight articles remain L2 / Pending Technical Review; no reviewer or publication approval is recorded. |
+
+
+## 2026-12-26 — Owner-approved Preview suppression and Issue #80 correction
+
+- Owner explicitly approved changing the existing Vercel project setting solely to disable automatic Preview deployments. The project update API accepted previewDeploymentsDisabled=true; the read endpoint omits the flag, so independent read-back is unavailable. No deployment was created.
+- Permanent Vercel deployment approval policy was added to root instructions and release-management documentation. All future Preview/Production deployments and deployment-affecting Git pushes require the gates in docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md.
+- Implemented a bounded Home/Services content correction for Issue #80: replaced the plumbing service category with educational building-mechanical-systems content linked to /blog; removed the plumbing/building-installation item from Services; aligned shared description, metadata, footer and alt text; preserved homepage composition and canonical brand assets.
+- Added regression assertions to prevent commercial plumbing/building-installation claims on Home/Services while allowing adjacent HVAC educational content.
+- Commit SHA and exact-head CI outcomes are recorded in the subsequent verification checkpoint. No merge, Vercel deployment, alias/DNS change or Production release.

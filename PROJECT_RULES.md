@@ -85,3 +85,10 @@ The public identity and content scope must follow the Dama Gostar client content
 For any content/service/SEO change, read the current Content Baseline, Editorial Governance v1.0.0, Article Review Register and Content & SEO Playbook. All eight current educational articles are L2 / Pending Technical Review; Articles 03 and 07 require heightened safety-language review. CI does not equal technical or publication approval.
 
 The received service-area list is not yet approved for public display. Do not invent coverage, exact radius, dispatch time, licenses, credentials, years of experience, case studies, authorized brands, warranties, prices or performance outcomes.
+
+
+## 10. Vercel deployment approval gate — effective 2026-12-26
+
+No new Vercel Preview or Production deployment may be initiated without explicit owner approval for the exact project, commit SHA, target environment and action. Treat Git pushes/PR updates to Vercel-connected branches as deployment-affecting if they may trigger automatic builds; verify suppression before pushing or stop and request approval. Read-only inspection is allowed and does not authorize deployment. Alias, DNS, domain, project-setting and Production-branch changes require separate approval. GitHub Actions CI is not a Vercel deployment or release.
+
+The owner narrowly authorized disabling automatic Preview deployments on the existing hossein-mahdavi-services project on 2026-12-26. The API accepted previewDeploymentsDisabled=true; the available project read endpoint does not expose this field, so independent read-back is unavailable. No deployment, alias/DNS change, Production release or additional Vercel setting change is authorized by that narrow permission. See docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md.

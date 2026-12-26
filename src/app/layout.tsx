@@ -26,7 +26,7 @@ const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
   metadataBase,
-  title: { default: site.name + " | خدمات تأسیسات ساختمانی، کولر گازی و پکیج", template: "%s | " + site.name },
+  title: { default: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان، کولر گازی و پکیج", template: "%s | " + site.name },
   description: site.description,
   applicationName: site.name,
   alternates: metadataBase ? { canonical: "/" } : undefined,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     siteName: site.name,
-    title: site.name + " | خدمات تأسیسات ساختمان",
+    title: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان",
     description: site.description,
     images: socialImageUrl ? [{ url: socialImageUrl, alt: site.name }] : undefined,
   },

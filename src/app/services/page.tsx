@@ -5,8 +5,8 @@ import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
-  title: "خدمات سرمایش، گرمایش و تأسیسات ساختمانی | دما گستر",
-  description: "آشنایی با حوزه‌های خدمات دما گستر در زمینه کولر گازی، تجهیزات گرمایشی، لوله‌کشی و تأسیسات ساختمان.",
+  title: "حوزه‌های سرمایش و گرمایش ساختمان | دما گستر",
+  description: "آشنایی با حوزه‌های مرتبط با کولر گازی، سیستم‌های سرمایشی، پکیج و تجهیزات گرمایشی و بررسی تجهیزات ساختمان.",
   alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined,
   robots: { index: false, follow: true },
 };
@@ -33,18 +33,8 @@ const services = [
     tone: "warm",
   },
   {
-    id: "building-installations",
-    number: "03",
-    label: "تأسیسات ساختمان",
-    title: "لوله‌کشی و تأسیسات ساختمانی",
-    description: "حوزه تأسیسات ساختمانی در اطلاعات اولیه مجموعه ثبت شده است. شرح دقیق کارها و شرایط پذیرش پس از تأیید نهایی منتشر می‌شود.",
-    image: "/images/dg-plumbing-building.svg",
-    alt: "تصویر مفهومی از مسیر لوله‌کشی و تأسیسات داخلی ساختمان",
-    tone: "systems",
-  },
-  {
     id: "maintenance-repair",
-    number: "04",
+    number: "03",
     label: "سرویس و تعمیر",
     title: "رسیدگی به عملکرد تجهیزات",
     description: "حوزه سرویس و تعمیر تجهیزات در اطلاعات اولیه مجموعه ثبت شده است. دامنه دقیق خدمات پس از تأیید فهرست نهایی مشخص و منتشر می‌شود.",
@@ -68,7 +58,7 @@ export default function ServicesPage() {
       <header className="dg-services-intro">
         <p className="eyebrow">دما گستر / خدمات ساختمانی</p>
         <h1>برای آسایش ساختمان، از کجا شروع کنیم؟</h1>
-        <p>حوزه فعالیت دما گستر شامل خدمات مرتبط با سرمایش، گرمایش و تأسیسات ساختمانی است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
+        <p>حوزه فعالیت دما گستر بر سیستم‌های سرمایش و گرمایش ساختمان و تجهیزات مکانیکی مرتبط متمرکز است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
         <div className="dg-services-intro-actions">
           <a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>
           <a className="dg-services-text-link" href="#service-paths">مشاهده حوزه‌های خدمات <span aria-hidden="true">↓</span></a>

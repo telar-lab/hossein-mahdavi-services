@@ -11,11 +11,13 @@ test("homepage presents building-services needs with original illustrative image
   assert.match(home, /dg-need-grid/);
   assert.match(home, /کولر گازی و سرمایش/);
   assert.match(home, /پکیج و گرمایش/);
-  assert.match(home, /لوله‌کشی و تأسیسات/);
+  assert.match(home, /شناخت سیستم‌های ساختمان/);
+  assert.match(home, /مطالعه راهنماهای فنی/);
+  assert.doesNotMatch(home, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
   assert.match(home, /dg-home-systems\.svg/);
   assert.match(home, /dg-cooling-home\.svg/);
   assert.match(home, /dg-heating-home\.svg/);
-  assert.match(home, /dg-plumbing-building\.svg/);
+    assert.doesNotMatch(home, /dg-plumbing-building/);
   assert.match(home, /dg-symptom-section/);
   assert.match(home, /کاهش سرمایش یا گرمایش/);
   assert.match(home, /صدای متفاوت دستگاه/);
@@ -36,7 +38,8 @@ test("services overview uses the current editorial feature structure and honest 
   assert.match(services, /dg-services-index/);
   assert.match(services, /حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است/);
   assert.match(services, /پکیج و تجهیزات گرمایشی/);
-  assert.match(services, /لوله‌کشی و تأسیسات ساختمانی/);
+  assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
+  assert.match(services, /id: "maintenance-repair"/);
   assert.match(services, /تماس برای هماهنگی/);
   assert.match(services, /لازم نیست از قبل علت مشکل را بدانید/);
   assert.match(services, /فهرست دقیق خدمات، شرایط پذیرش، محدوده پوشش و جزئیات اجرایی تا زمان تأیید نهایی مجموعه منتشر نمی‌شوند/);
@@ -150,4 +153,18 @@ test("mobile navigation stays hidden until explicitly opened and exposes a worki
   assert.match(header, /className="mobile-menu-close"/);
   assert.match(header, /setMenuOpen\(false\)/);
   assert.match(css, /\.mobile-menu-panel\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
+});
+
+
+test("unconfirmed plumbing/building installation work is not marketed as a service while educational content remains available", async () => {
+  const home = await read("../src/app/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const articles = await read("../src/lib/articles.ts");
+
+  assert.doesNotMatch(home, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
+  assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
+  assert.match(home, /href="\/blog"/);
+  // Educational HVAC topics remain allowed; this test deliberately does not scan or ban article vocabulary.
+  assert.match(articles, /تهویه/);
+  assert.match(articles, /فیلتر/);
 });
