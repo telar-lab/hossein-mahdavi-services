@@ -177,7 +177,8 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
 test("shared metadata uses only broad verified business positioning", async () => {
   const site = await read("../src/lib/site.ts");
   assert.doesNotMatch(site, /tagline:/);
-  assert.match(site, /دما گستر در حوزه سرمایش، گرمایش و تأسیسات ساختمانی فعالیت می‌کند/);
+  assert.match(site, /دما گستر بر سیستم‌های سرمایش و گرمایش ساختمان و تجهیزات مکانیکی مرتبط تمرکز دارد/);
+  assert.doesNotMatch(site, /لوله‌کشی|نصب تأسیسات ساختمانی/);
   assert.doesNotMatch(site, /نصب، سرویس و تعمیر کولر گازی|نصب و راه‌اندازی پکیج|تعمیرات مرتبط/);
 });
 
