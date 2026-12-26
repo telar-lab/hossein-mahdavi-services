@@ -1,7 +1,7 @@
 # Source-Derived Design Handoff — 2026-12-26
 
 **Project:** Dama Gostar  
-**Code source SHA:** 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe  
+**Code source SHA:** 028c7d7bc67ac83e605a575e0494032f5e4133c3  
 **PR:** #79 — Draft / open / unmerged  
 **Gate:** M1 / G4 — IN PROGRESS
 
@@ -87,12 +87,12 @@ Admin wireframes exist as design artifacts, but no working admin implementation 
 
 ## 7. Exact code-SHA evidence
 
-For code SHA 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe:
+For code SHA 028c7d7bc67ac83e605a575e0494032f5e4133c3:
 
-- Web Quality #51934247522: SUCCESS — 45/45 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js build; 19 routes generated.
-- Browser Quality #51934247526: SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA passed; Firefox and WebKit route/reflow checks passed.
-- Documentation Quality #51934247533: SUCCESS.
-- Artifact #17906562274: 21 full-page screenshots for Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
+- Web Quality #51935746570: SUCCESS — 46/46 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript and Next.js build; 19 routes generated.
+- Browser Quality #51935746584: SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA passed; Firefox and WebKit route/reflow checks passed.
+- Documentation Quality #51935746588: SUCCESS.
+- Artifact #17907196884: 21 full-page screenshots for Home, Services, About, Portfolio, Blog, Contact and preventive-maintenance article at 360px, 768px and 1440px.
 - Screenshots for Home desktop/tablet/mobile and Services desktop/mobile were visually inspected; all 21 were reviewed in a contact-sheet pass for gross layout consistency. This is not a pixel comparison against the missing original customer-review screenshot.
 
 ## 8. G4 completion gaps — do not mark PASS
@@ -105,3 +105,8 @@ For code SHA 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe:
 - Any future service-catalogue expansion requires explicit client confirmation and an update to the content baseline before public copy changes.
 
 **Current decision:** M1/G4 remains IN PROGRESS. The code/source handoff and automated screenshot evidence are materially advanced, but manual accessibility and owner/client acceptance gates remain open.
+
+
+## Final shared-label/accessibility refinement — 2026-12-26
+
+The final code-bearing source is 028c7d7bc67ac83e605a575e0494032f5e4133c3. Header subtitle, Services eyebrow and Twitter metadata now consistently describe cooling/heating and related building mechanical systems. The brand-link accessible name includes the visible subtitle, avoiding a label-content-name-mismatch. Exact-head Web #51935746570 (46/46), Browser #51935746584 (29 passed / 4 expected skips, Chromium axe WCAG 2.2 AA) and Docs #51935746588 all passed.

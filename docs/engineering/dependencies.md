@@ -189,3 +189,14 @@ Do not conflate Preview with Staging or Production. The current article candidat
 - The previous exact-head contrast failure at SHA 042840eb was 2.91:1 for the new educational CTA on a dark section; corrected at 76c26bb to #dbe8f0, and the corrected browser run passed.
 - Issue #80 implementation acceptance is met on this code SHA; public service-scope correction and regression tests are included. Keep PR #79 Draft/unmerged.
 - No Vercel deployment exists for the new code SHA in the read-only deployment history. PR #79 remains Draft/unmerged. G4 manual acceptance remains open.
+
+
+## Final scope/accessibility refinement — code SHA 028c7d7 — 2026-12-26
+
+- Header subtitle, Services eyebrow and Twitter metadata now consistently use the approved cooling/heating and related building-mechanical-systems wording.
+- Brand-link aria-label includes the visible subtitle; axe no longer reports label-content-name-mismatch.
+- Exact-head Web #51935746570 SUCCESS — 46/46 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript, Next.js build (19 routes).
+- Browser #51935746584 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route/reflow.
+- Documentation Quality #51935746588 SUCCESS.
+- Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
+- Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.

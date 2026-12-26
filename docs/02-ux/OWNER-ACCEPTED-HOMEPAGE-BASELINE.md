@@ -161,3 +161,15 @@ Exact-head GitHub Actions on code SHA 76c26bb39147aaa88d616fbc54b0c29bbf54dcbe:
 The new Home and Services screenshots were visually inspected at desktop and mobile, and the Home tablet screenshot was also reviewed. The accepted homepage composition and section rhythm remain intact after the bounded Issue #80 correction. The initial contrast failure on code SHA 042840eb4333dc1c18dad9ff617c899c78ff1929 (2.91:1 on the new dark-section educational link) was corrected by using #dbe8f0; the corrected exact-head Browser run passed.
 
 G4 remains IN PROGRESS: the original client-review screenshot is not stored for pixel-exact comparison; manual screen-reader review, manual 200% zoom/reflow, remaining interaction states and explicit client/owner visual acceptance are still outstanding. Automated browser/axe evidence does not close these manual gates.
+
+
+## Final scope/accessibility refinement — code SHA 028c7d7 — 2026-12-26
+
+The header subtitle, Services eyebrow and Twitter metadata now use the approved cooling/heating and related building-mechanical-systems wording. The brand-link aria-label includes the visible subtitle; axe no longer reports label-content-name-mismatch.
+
+Exact-head evidence:
+- Web #51935746570 SUCCESS — 46/46 source tests, zero high-threshold dependency vulnerabilities, ESLint, TypeScript, Next.js build (19 routes).
+- Browser #51935746584 SUCCESS — 29 passed / 4 expected skips; Chromium axe WCAG 2.2 AA; Firefox/WebKit route/reflow.
+- Documentation Quality #51935746588 SUCCESS.
+- Screenshot artifact #17907196884 — 21 screenshots across 360/768/1440.
+- PR #79 remains Draft/unmerged. Issue #80 is closed after acceptance. No Vercel deployment, merge, alias/DNS change or Production release occurred.
