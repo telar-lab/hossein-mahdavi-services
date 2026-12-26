@@ -142,3 +142,6 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 
 
 | 2026-12-26 | Post-validation contract review correction | PR #82 / Issue #42 | After previously validated head `368c961ff5210623a1a151e9dff11862d2427d4a` | GitHub repository docs | Fixed ST-010 table formatting; removed remaining false initial-system-actor assertion and obsolete `tracking_code` naming; completed OpenAPI status mutation atomicity/rollback/stale-write wording. | Prior CI does not cover these later edits; fresh PR CI required. |
+
+
+| 2026-12-26 | Request attachment test-suite boundary clarification | PR #82 / Issue #42 | After head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b`; prior run #52001375540 / job #160782202973 | GitHub repository docs | Marked MED-001–009 explicitly conditional on owner approval and verified host/private-storage gates; MED-010 onward remains admin/content-media scope. The prior head passed all 12 Python tests and documentation validation on Ubuntu 24.04. | Latest suite-boundary commit needs a fresh PR workflow run. |
