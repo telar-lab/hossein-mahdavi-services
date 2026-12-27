@@ -15,9 +15,9 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 - API base path `/api/v1`; HTTPS outside local development.
 - Request creation requires full name, phone, service, city and area. Service must be active/published.
-- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select and means time, not channel; options and persisted representation remain undecided. Customer attachments are excluded unless explicitly owner-approved.
+- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select of fixed callback windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist an enum, not a booking datetime. Null means no preference. Customer attachments are excluded unless explicitly owner-approved.
 - Initial status is `new`; request and initial history insertion are atomic.
-- Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; transition edges and reopening remain unapproved.
+- Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; owner-authorized Phase 1 transitions are new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled are terminal and cannot be reopened.
 - `Idempotency-Key` UUID per logical submission; persist SHA-256 key hash plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload using server-side secret. Same key/same fingerprint replays; different fingerprint returns `409 IDEMPOTENCY_CONFLICT`; concurrent requests converge on one request/history event. Never log key, secret, fingerprint or payload. Key lifetime follows request retention unless a separate tombstone policy is approved.
 - Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private and every read requires authorization. No file type/count/size limit or transport is selected until separate owner approval and verified host/private-storage evidence.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
@@ -45,7 +45,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-013 | Concurrent same-key submissions | Exactly one logical request; retries resolve to same result | DB + implementation |
 | REQ-014 | Key reuse after retention/deletion boundary | Follow approved request/key lifecycle; no independent TTL inferred | Decision |
 | REQ-015 | Accepted request reference generation | Every committed request has a unique CSPRNG-generated opaque reference with at least 128 bits of entropy, independent of internal primary key | DB + implementation |
-| REQ-016 | Customer reference disclosure | Reference is not returned publicly and no lookup endpoint exists until owner/client approves disclosure and data/access policy | Owner/client decision |
+| REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Owner/client decision |
 
 ### 3.2 Uploads and private media
 
