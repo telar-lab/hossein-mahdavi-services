@@ -94,3 +94,8 @@ The security specification alignment commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56
 ## Evidence addendum — upload transport wording — 2026-12-27
 
 The OpenAPI coverage wording that implied generic multipart upload preference has been corrected. Multipart is scoped to explicitly approved upload operations; customer request attachments remain excluded unless owner-approved and supported by verified host/private-storage evidence. A regression test protects this boundary. Documentation Quality run #52121471150 / job #161167105120 passed on commit `8a219cd914ceea5ae8cdad93f8d981737cc525be`. This is documentation-only evidence and does not verify upload security, OpenAPI schema, backend or hosting. Issue #42 remains OPEN/BLOCKING; no security or implementation control is marked Verified by this change.
+
+
+## Evidence addendum — upload assumptions in decision register and DB acceptance — 2026-12-27
+
+CON-05 stale direct-multipart preference and historical upload summaries were corrected; Database Design private-attachment acceptance is conditional on separate owner approval. Regression test added to reject stale wording and unconditional attachment acceptance. Final continuity-head CI evidence pending. No security control is newly marked Verified; Issue #42 remains OPEN/BLOCKING.
