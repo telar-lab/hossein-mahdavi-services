@@ -114,7 +114,7 @@ This section is aligned with Issue #42 and PR #82 head `acc8d86247dea02b8686b294
 - This document is a security baseline, not a frozen security configuration, runtime proof, implementation authorization or Production approval. Issue #42 remains OPEN/BLOCKING.
 
 
-## 12. Transactional SMS and notification security
+## 17. Transactional SMS and notification security
 
 The provider-neutral notification architecture is defined in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
 
@@ -128,3 +128,8 @@ The provider-neutral notification architecture is defined in docs/04-architectur
 - Rate-limit admin test/retry/resend actions and provider webhook processing. Use an outbox, unique logical notification keys, bounded retries and safe reconciliation to prevent duplicate sends and SMS cost abuse.
 - SMS failure must not block request acceptance or mutate the service-request lifecycle. Show notification state separately in the admin UI.
 - Provide a global provider pause switch and alert on queue backlog, repeated failure, abnormal volume and low balance. Do not send provider-failure alerts through the same failing channel by default.
+
+
+## 18. Owner-delegated Phase 1 security/product decisions — 2026-12-27
+
+The owner delegated product/technical decisions. The following product defaults are resolved: request-reference disclosure to the submitting customer in the accepted response/success screen/receipt SMS (no public lookup); fixed callback-time enum windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; approved status transition graph with terminal completed/cancelled and no reopen; transactional SMS notices as specified in the notification architecture. These do not resolve jurisdiction-specific legal basis/telecom rules, data retention, provider account/line, host/worker capability, auth origin topology, numeric rate limits, backup/RPO/RTO or incident ownership. Those remain evidence gates before Production, not routine client preference questions.
