@@ -356,3 +356,29 @@ The exact DTOs, lengths, pagination, status mappings and provider callback/polli
 The project owner explicitly delegated product and technical decisions to the delivery team. Therefore, status transitions/terminal behavior, history actor model, callback-time enum, request-reference disclosure, exclusion of customer request-image uploads, and transactional SMS scope are resolved Phase 1 baselines, not open client questions.
 
 The scoped OpenAPI file currently covers public request creation and notification administration. It is not complete Phase 1 API coverage. The remaining endpoint families in the operation inventory (public content, dashboard, full request administration/status/history, admin content CRUD, content media and redirects) still need complete DTO/query/auth/error schemas. Runtime backend, migrations, queue/worker and admin UI do not yet exist.
+
+
+## 18. Admin dashboard read model — 2026-12-27
+
+`GET /api/v1/admin/dashboard` is a private operational read model, not an analytics or financial endpoint.
+
+### 18.1 Summary DTO
+
+Required non-negative integer fields:
+- `total_requests`: all non-deleted requests across all canonical statuses, including cancelled and contact_needed.
+- `new_requests`: status = `new`.
+- `reviewing_requests`: status = `reviewing`.
+- `in_progress_requests`: status = `in_progress`.
+- `completed_requests`: status = `completed`.
+
+Cancelled and contact_needed are intentionally not separate KPI cards. Do not substitute estimates, sample values, percentages, trends or time-window comparisons. Zero is a valid value.
+
+### 18.2 Recent request list and freshness
+
+- `recent_requests`: zero to ten newest requests, using the exact `AdminServiceRequestListItem` allowlist. No caller-controlled limit or pagination.
+- `generated_at`: required server-generated UTC timestamp identifying the response snapshot.
+- The summary and recent rows should be read from one consistent database snapshot where supported.
+- Response is authenticated and `Cache-Control: private, no-store`.
+- No auto-refresh in Phase 1; refresh on navigation or explicit user refresh. The UI may show a subtle localized last-updated time in Asia/Tehran.
+
+No address, description, attachment content, status-history notes, customer-facing private lookup, charts, revenue, forecasts or out-of-scope analytics are included. This read-model contract does not imply a runtime query or admin UI exists.
