@@ -45,7 +45,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-013 | Concurrent same-key submissions | Exactly one logical request; retries resolve to same result | DB + implementation |
 | REQ-014 | Key reuse after retention/deletion boundary | Follow approved request/key lifecycle; no independent TTL inferred | Decision |
 | REQ-015 | Accepted request reference generation | Every committed request has a unique CSPRNG-generated opaque reference with at least 128 bits of entropy, independent of internal primary key | DB + implementation |
-| REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Owner/client decision |
+| REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Implementation |
 
 ### 3.2 Uploads and private media
 
@@ -119,7 +119,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | OPS-003 | Admin recovery | Verified monitored channel; no assumed email/SMS | Owner |
 | OPS-004 | Rate limit | Named buckets and safe 429; numeric thresholds after abuse/load review | Security |
 | OPS-005 | Logs | No passwords, session values, tokens, private content or unnecessary customer data | Implementation |
-| OPS-006 | Public tracking reference | No reference/lookup until disclosure decision; never sequential DB ID as token | Decision |
+| OPS-006 | Public tracking reference | Reference is disclosed only to submitting customer; no public lookup, and reference is never an authorization token | Implementation |
 | OPS-007 | Public request-create abuse bucket | Exceeding approved bucket returns safe 429 and creates no second/partial request; numeric threshold remains open | Security + implementation |
 | OPS-008 | Admin login abuse bucket | Safe 429 without account enumeration or attacker-triggered permanent account lockout | Security + implementation |
 | OPS-009 | Sensitive idempotency diagnostics | Raw key, HMAC secret, payload fingerprint and request body are absent from application/security logs | Security + implementation |
@@ -135,7 +135,7 @@ Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must ref
 2. Preferred-time representation or explicit omission.
 3. Upload approval/exclusion and verified host body-size/storage capabilities.
 4. Approved request/attachment retention, deletion/anonymization and backup-expiry policy.
-5. Customer tracking-reference disclosure decision.
+5. Implement accepted-response/success-screen/SMS reference disclosure with no public lookup.
 6. Verified hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS and runtime.
 7. Complete the remaining request/response DTOs, field allowlists, stable error/status mapping and machine-readable OpenAPI 3.1 schemas. The 50-row operation inventory is now mapped to test IDs or explicit decision gates; do not repeat that decomposition as unfinished work.
 8. Executable contract/security tests and exact-head CI evidence.
