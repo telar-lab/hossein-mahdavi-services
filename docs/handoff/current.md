@@ -17,7 +17,7 @@
 
 ## 2. Phase 1 product boundary
 
-Phase 1 includes a public service website, one protected administrator, website-submitted service requests, request lifecycle operations, and content management for services, portfolio, blog and business settings. It excludes full CRM, customer portal, dispatch/work orders, scheduling, accounting, inventory, ecommerce/payments, automated SMS/WhatsApp capture, mobile apps and AI automation.
+Phase 1 includes a public service website, one protected administrator, website-submitted service requests, request lifecycle operations, content management for services/portfolio/blog/business settings, and provider-neutral transactional notifications with SMS as the first channel. It excludes full CRM, customer portal, dispatch/work orders, scheduling, accounting, inventory, ecommerce/payments, marketing/bulk SMS, inbound SMS/WhatsApp capture, mobile apps and AI automation.
 
 Actual delivery remains PARTIAL:
 - Public Home, About, Services, Contact, Blog, Portfolio and Request-related public routes are represented in the frontend branch with content/activation gates as documented.
@@ -29,24 +29,20 @@ Actual delivery remains PARTIAL:
 
 ## 3. Canonical contract decisions reconciled to PRD
 
-1. Request status machine values: new, reviewing, contact_needed, in_progress, completed, cancelled. Transition graph, terminal/reopen behavior and final Persian labels remain open for owner/client approval.
+1. Request status machine values: new, reviewing, contact_needed, in_progress, completed, cancelled. The owner-authorized graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled. completed/cancelled are terminal; no Phase 1 reopen. Persian labels are presentation copy.
 2. Service is required for every submitted request; generic/no-service requests are excluded. Only active/published approved services may be selected.
 3. Public routes are /blog and /blog/[slug]; admin routes are /admin/blog, /admin/blog/new, /admin/blog/[id]/edit; API resource is /api/v1/articles. No public /articles route is implied.
-4. Preferred contact means optional preferred **time**, not a channel. Exact representation (time window vs absolute datetime vs omission) remains owner/client decision.
-5. Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved. No file type, count, size or transport is selected; any later scope change requires verified host/private-storage evidence and a separate contract.
+4. Preferred contact means optional preferred **time**, not a channel: stable enum morning/midday/afternoon for Asia/Tehran windows 08:00–12:00, 12:00–16:00, 16:00–20:00; null means no preference and is not an appointment.
+5. Customer request-image uploads are excluded from Phase 1. No request attachment field, endpoint, relation, storage object, UI control or migration exists. Any future reintroduction requires a formal phase/scope change, verified host/private-storage evidence and a separate security contract.
 6. General mutable admin notes are resolved as excluded from Phase 1. Only the optional append-only note attached to a specific status-history event remains in scope; reintroduction requires a formal owner-approved scope/data-model change.
 
-## 4. Remaining owner/client decisions
+## 4. Remaining evidence and operational gates
 
-- Status transitions, terminal states/reopening and Persian labels.
-- Preferred contact time representation.
-- Whether the owner wants to request a formal scope change for customer request-image uploads; absent approval, uploads remain excluded. Any later limits/transport require verified host/private-storage evidence.
-- Request/attachment retention, deletion/anonymization, legal hold and backup-expiry policy.
-- Whether a customer-facing tracking reference is shown and its disclosure rules.
-- Final service catalogue and verified public content.
-- Monitored administrator recovery/notification channel, recovery expectations and incident responsibilities.
+The project owner has delegated product and technical decisions. No customer workshop is required for status transitions, terminal states, history actor model, callback-time options, request-reference disclosure, request-image exclusion or transactional SMS scope.
 
-The decision request at docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft. It is not approval evidence.
+Remaining gates are evidence/legal/operational: request/notification/audit retention and lawful basis; client-owned SMS.ir account, approved sender line, plan, API key and live template approval; actual host/domain/runtime and queue/worker/cron support; concrete Sanctum origin/session/CSRF/CORS configuration; numeric rate limits and recovery path; backup/restore, RPO/RTO, log retention and incident ownership; final verified service catalogue, brand assets and approved public content.
+
+The historical client decision request is superseded and marked DO NOT SEND. It is not approval evidence and no customer response is required for the delegated product decisions.
 
 ## 5. Hosting and architecture
 
@@ -58,7 +54,7 @@ Owner context confirms hosting/server/domain had NOT been purchased as of 2026-1
 
 1. Obtain owner/client decisions and verified service/public-content facts.
 2. Verify actual host plan and runtime capabilities when purchased.
-3. Close Issue #42: DB/API/privacy/security contracts, machine-readable OpenAPI 3.1, error/pagination/upload/idempotency/private-media schemas and contract tests.
+3. Close Issue #42: complete the remaining OpenAPI 3.1 resource schemas (the request/notification slice already exists), runtime contract tests, privacy/retention, host/worker, auth/session, rate-limit and backup/restore evidence.
 4. Complete accepted G4 design handoff before any further application UI/CSS work.
 5. Implement backend/admin authentication and end-to-end request persistence only after gates close.
 6. Implement admin request lifecycle and CMS, then integrate public content/request UI.
@@ -81,7 +77,7 @@ Owner context confirms hosting/server/domain had NOT been purchased as of 2026-1
 - Decision register: docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md
 - Owner/client decision request (unsent): docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md
 - DB design and FK matrix: docs/05-database/DATABASE-DESIGN.md, docs/05-database/FOREIGN-KEY-AND-DELETE-MATRIX.md
-- API contract/coverage: docs/06-api/API-CONTRACT.md, docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
+- API contract/coverage: docs/06-api/API-CONTRACT.md, docs/06-api/openapi.yaml (scoped OpenAPI 3.1), docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
 - UX/G4: docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md, docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md
 - Event Log: docs/engineering/event-log.md
 
@@ -497,3 +493,15 @@ PR #85 is the documentation-only continuation for this addition. Issue #42 remai
 After syncing the OpenAPI 3.1 slice, operation inventory, owner-decision register and current handoff, the exact latest PR #85 head `9eb3ce6a94ad90c96e58a439365371223ea9234a` passed Documentation Quality run #52145035152 / #842, job #161242556501. All 36 Python tests passed; `openapi-spec-validator==0.7.2` returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
 
 This is the latest exact-head evidence for the current branch checkpoint. It validates documentation and the represented OpenAPI subset only, not the complete Phase 1 API, runtime endpoints, backend, migrations, queues/workers, SMS provider account/line, carrier delivery, host or Production. PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No implementation, provider activation, live SMS, merge or deployment occurred.
+
+
+## Latest owner-delegated request/SMS/OpenAPI handoff — 2026-12-27
+
+- Customer request-image uploads are excluded from Phase 1; do not create request attachment fields, relation/table, endpoint, storage object, UI control or migration. Any future reintroduction is a formal phase/scope change, not a pending customer decision.
+- General mutable admin notes are resolved as excluded from Phase 1. Only the optional append-only status-history event note remains.
+- Request reference: every accepted request receives a 22-character Base58 CSPRNG reference encoding at least 128 bits; return it to the submitting customer in accepted response/success screen/receipt SMS; no public lookup endpoint; reference alone is never authorization.
+- Preferred callback time: optional Select with stable enum morning/midday/afternoon for fixed Asia/Tehran windows.
+- Transactional SMS is part of Phase 1. SMS.ir is the preferred first target, pending the client's own account/sender-line/plan/API-key/template approval. No Telar/Otragh credentials may be reused. Initial delivery state is polled from message/pack reports; no webhook is assumed.
+- OpenAPI 3.1 scoped artifact: docs/06-api/openapi.yaml. It covers request creation and notification admin only; full Phase 1 API coverage remains incomplete.
+- PR #85 exact tested head 2e3854f893ce6c5a24e1323f263ee1669fb99e5a passed run #845/job #161242977841: 36 Python tests, OpenAPI validator OK and repository docs validation. The latest continuity synchronization head is separately tracked in the final checkpoint below.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No backend, migrations, queues/workers, admin UI, provider activation, credentials, live SMS, merge or deployment.
