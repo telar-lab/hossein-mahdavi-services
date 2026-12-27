@@ -73,7 +73,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
     def test_customer_request_attachments_remain_conditional_across_contracts(self):
         self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
-        self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
+        self.assertIn("Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them", self.api_contract)
         self.assertIn("unless owner-approved", self.openapi)
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
         self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
