@@ -332,3 +332,15 @@ The request-upload test matrix now explicitly marks MED-001–009 as conditional
 ## PR #82 final contract-scope validation — 2026-12-26
 
 The final contract/test-scope head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted `ubuntu-24.04`. All 12 Python unit tests passed, including conditional attachment, history actor and atomic/concurrency regression coverage; repository documentation validation passed. This remains documentation-integrity evidence only. The following evidence-record commit will be checked by a subsequent PR run.
+
+
+## Security baseline alignment and current product gate snapshot — 2026-12-27
+
+- Updated docs/07-security/AUTHENTICATION-AND-SECURITY.md to align the security baseline with PR #82: customer request attachments are excluded unless explicitly owner-approved; admin content media is a separate capability; provisional file limits are not approved; numeric rate limits, recovery, retention, backup/RPO/RTO and incident ownership remain open.
+- Contract source: PR #82 head acc8d86247dea02b8686b294ab2dcf28d0fec18e, exact Documentation Quality run #52001574645 SUCCESS (12 Python tests + repository docs validation). The security alignment commit is d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede; its own exact-head validation is pending.
+- Public app source remains on PR #79 branch feature/79-original-blog-library, head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62; Web #52116953007, Browser #52116952995 and Docs #52116952994 all SUCCESS. Browser workflow evidence is artifact #17979271661. This is public frontend/source validation only; it does not prove admin, backend, OpenAPI, database, authentication or Production readiness.
+- Issue #80 is closed after scope correction and accessibility regression fixes. The Home composition remains preserved; unsupported plumbing/building-installation commercial claims are removed.
+- Admin implementation remains gated by Issue #42: no frozen OpenAPI/runtime API, backend, database, Sanctum/session/CSRF/origin policy, admin bootstrap, persistence or Staging evidence. Admin UX is a specification, not an implemented panel.
+- G4 remains IN PROGRESS: original customer comparison image unavailable; manual screen-reader, 200% zoom/reflow, remaining interaction-state review and explicit visual acceptance remain outstanding.
+- Issue #33 remains OPEN; branch-protection/required-check enforcement is not independently verified by the connected integration.
+- No merge, Vercel deployment, alias/DNS, hosting mutation or Production release occurred. PR #79 and PR #82 remain unmerged; the Vercel deployment approval policy remains in force.
