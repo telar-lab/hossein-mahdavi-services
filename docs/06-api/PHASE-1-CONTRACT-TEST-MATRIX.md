@@ -406,3 +406,14 @@ See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the
 | OAS-005 | Scope boundary | Partial OpenAPI document does not claim unrepresented content/admin operations are implemented or fully covered | CI + review |
 | OAS-006 | Public request contract | Required fields, optional enum, idempotency header, response reference and errors match API/PRD | CI + review |
 | OAS-007 | Notification contract | Admin auth, masked PII, event allowlists, safe retry/resend and no secret-bearing configuration fields | CI + review |
+
+
+## 14. Admin session OpenAPI contract linkage — 2026-12-27
+
+The machine-readable browser-session operations are linked to the existing auth acceptance cases:
+- `AUTH-005`: `GET /api/v1/auth/csrf-cookie` initializes framework-managed CSRF/session context; host/origin cookie behavior remains unverified.
+- `AUTH-003/004`: `POST /api/v1/auth/admin/login` accepts email-or-phone `identifier` + password, requires CSRF, returns generic invalid-credential failure and rotates the server session on success. Numeric throttling is not frozen.
+- `AUTH-001/007`: `GET /api/v1/auth/me` requires session auth and returns a minimal private/no-store identity.
+- `AUTH-005/006`: `POST /api/v1/auth/logout` requires session + CSRF and invalidates the server-side session (204).
+
+The OpenAPI/static tests validate operation presence, CSRF/session declarations, response semantics, generic failure and minimal identity fields. They do not execute Laravel Sanctum, browser cookie exchange, CSRF enforcement, CORS/origin policy, login throttling, session expiry/revocation or account recovery. Those require runtime tests and verified host/domain evidence.
