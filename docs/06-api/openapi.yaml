@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
   title: Dama Gostar Service Platform API
-  version: 0.1.0
-  summary: Scoped Phase 1 contract for public request intake and transactional notifications.
+  version: 0.2.0
+  summary: Phase 1 public, administrator, request and notification API contract.
   description: |
-    This is a deliberately scoped working contract, not the complete Phase 1 API.
-    It covers public service-request intake and the transactional notification/SMS
-    administration surface. Public content, dashboard, admin content CRUD,
-    shared media, and redirect operations remain in the
-    operation inventory and coverage matrix and are not represented here yet.
-    No implementation or production-readiness claim is implied.
+    This document represents the Phase 1 HTTP API inventory: public service requests,
+    public content/settings reads, admin session/authentication, dashboard, request
+    administration, service/portfolio/article/settings administration, portfolio
+    gallery relations, content-media upload and transactional notification controls.
+    Redirect resolution is a Next.js server-layer behavior and provider status polling
+    is an internal worker, not a public API operation. Customer request-image uploads,
+    request attachment delivery, public reference lookup, media-library CRUD and manual
+    redirect CRUD are excluded. OpenAPI completeness does not imply runtime implementation
+    or Production readiness; host, legal/privacy, account and operational evidence gates remain.
   contact:
     name: Telar Otragh Lab — delivery team
 servers:
@@ -1155,7 +1158,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AdminServiceWrite' }
+            schema: { $ref: '#/components/schemas/AdminServiceWriteRequest' }
       responses:
         '201':
           description: Server-confirmed resource mutation.
@@ -1508,7 +1511,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AdminPortfolioWrite' }
+            schema: { $ref: '#/components/schemas/AdminPortfolioWriteRequest' }
       responses:
         '201':
           description: Server-confirmed resource mutation.
@@ -1807,7 +1810,7 @@ paths:
           $ref: '#/components/responses/ServiceUnavailable'
 
 
-  /api/v1/admin/portfolio/{id}/images/{imageId}:
+
     delete:
       tags: [Admin Content]
       operationId: detachAdminPortfolioImage
@@ -1897,7 +1900,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AdminArticleWrite' }
+            schema: { $ref: '#/components/schemas/AdminArticleWriteRequest' }
       responses:
         '201':
           description: Server-confirmed resource mutation.
@@ -10285,7 +10288,6 @@ components:
         is_active: { type: boolean }
     AdminServiceWrite:
       type: object
-      unevaluatedProperties: false
       required: [title, slug, description]
       properties:
         title: { type: string, minLength: 1 }
@@ -15463,6 +15465,10 @@ components:
         display_order: { type: integer, minimum: 0 }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
+    AdminServiceWriteRequest:
+      allOf:
+        - $ref: '#/components/schemas/AdminServiceWrite'
+      unevaluatedProperties: false
     AdminService:
       allOf:
         - $ref: '#/components/schemas/AdminServiceWrite'
@@ -18059,6 +18065,7 @@ components:
             updated_at: { type: string, format: date-time }
             category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
             featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+      unevaluatedProperties: false
     PublicService:
       type: object
       additionalProperties: false
@@ -18075,7 +18082,6 @@ components:
         seo_description: { type: [string, 'null'] }
     AdminPortfolioWrite:
       type: object
-      unevaluatedProperties: false
       required: [title, slug]
       properties:
         title: { type: string, minLength: 1 }
@@ -31035,6 +31041,10 @@ components:
         alt_text: { type: string, minLength: 1 }
         caption: { type: [string, 'null'] }
         display_order: { type: integer, minimum: 0 }
+    AdminPortfolioWriteRequest:
+      allOf:
+        - $ref: '#/components/schemas/AdminPortfolioWrite'
+      unevaluatedProperties: false
     AdminPortfolio:
       allOf:
         - $ref: '#/components/schemas/AdminPortfolioWrite'
@@ -33632,6 +33642,7 @@ components:
               type: array
               items: { $ref: '#/components/schemas/PortfolioImage' }
             featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+      unevaluatedProperties: false
     PublicPortfolio:
       type: object
       additionalProperties: false
@@ -33651,7 +33662,6 @@ components:
         seo_description: { type: [string, 'null'] }
     AdminArticleWrite:
       type: object
-      unevaluatedProperties: false
       required: [title, slug]
       properties:
         title: { type: string, minLength: 1 }
@@ -38826,6 +38836,10 @@ components:
  }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
+    AdminArticleWriteRequest:
+      allOf:
+        - $ref: '#/components/schemas/AdminArticleWrite'
+      unevaluatedProperties: false
     AdminArticle:
       allOf:
         - $ref: '#/components/schemas/AdminArticleWrite'
@@ -41421,6 +41435,7 @@ components:
             updated_at: { type: string, format: date-time }
             category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
             featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+      unevaluatedProperties: false
     PublicArticle:
       type: object
       additionalProperties: false
