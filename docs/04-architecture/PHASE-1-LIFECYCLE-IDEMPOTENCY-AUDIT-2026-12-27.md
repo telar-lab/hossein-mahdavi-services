@@ -204,3 +204,15 @@ If the business requires duplicate protection after request PII is deleted, engi
 8. Business RPO/RTO expectations and named incident/notification responsibility.
 
 Issue #42 remains OPEN/BLOCKING until these decisions/evidence and the remaining OpenAPI/contract gates are resolved. No backend, migrations, authentication, request persistence, private uploads, merge or deployment is authorized by this audit.
+
+
+## 9. Owner delegation superseding earlier pending decisions — 2026-12-27
+
+After this audit was prepared, the project owner explicitly delegated product and technical decisions to the delivery team and instructed us to select the best standard behavior without requesting routine customer decisions. This dated addendum supersedes the earlier “owner/client decision” status for the following product choices:
+
+- **Status transitions:** adopt the candidate graph in §2.2 as the Phase 1 allowlist: new → reviewing/cancelled; reviewing → contact_needed/in_progress/cancelled; contact_needed → reviewing/in_progress/cancelled; in_progress → contact_needed/completed/cancelled; completed and cancelled are terminal. No reopen operation in Phase 1. Persian labels: جدید، در حال بررسی، نیازمند هماهنگی، در حال انجام، تکمیل‌شده، لغوشده.
+- **Preferred callback time:** optional Select with fixed Asia/Tehran windows 08:00–12:00, 12:00–16:00 and 16:00–20:00; persist an enum. Null means no preference. It is not an appointment or guaranteed callback.
+- **Request reference disclosure:** include the opaque reference in the accepted public response/success screen and customer acceptance SMS. Do not add a public lookup endpoint; reference alone never authorizes access.
+- **Notifications:** include the provider-neutral transactional notification subsystem and SMS-first channel as defined in the companion notification architecture.
+
+These choices are authorized product/engineering defaults. They do not settle local legal compliance, retention duration, provider account/line procurement, actual host/worker/webhook capability, authentication-origin topology or Production security evidence. Those remain technical/legal evidence gates, not routine customer questions.
