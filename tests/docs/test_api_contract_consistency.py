@@ -185,15 +185,44 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("all active sessions must be revoked", security)
 
 
-    def test_non_guessable_request_reference_generation_is_required_but_disclosure_is_gated(self):
+    def test_non_guessable_request_reference_generation_and_disclosure_are_consistent(self):
         self.assertIn("request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference", self.database)
         self.assertIn("for every accepted request", self.api_contract)
         self.assertIn("at least 128 bits of entropy", self.api_contract)
-        self.assertIn("Do not include it in the public success response", self.api_contract)
-        self.assertIn("Resolved engineering requirement", self.openapi)
+        self.assertIn("Include the opaque reference in the accepted public response", self.api_contract)
+        self.assertIn("no public lookup endpoint", self.api_contract)
         self.assertIn("Generate and persist a unique, cryptographically random non-guessable reference", self.openapi)
-        self.assertIn("REQ-015", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
-        self.assertIn("Generation is resolved; customer disclosure", self.decision_register)
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("REQ-015", matrix)
+        self.assertIn("accepted response/success screen and acceptance SMS", matrix)
+        self.assertIn("Request reference disclosure", self.decision_register)
+
+    def test_transactional_sms_architecture_is_reconciled_across_product_api_security_and_ux(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        ux = (ROOT / "docs" / "02-ux" / "ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md").read_text(encoding="utf-8")
+        prd = (ROOT / "docs" / "01-product" / "PRD-BASELINE.md").read_text(encoding="utf-8")
+        security = (ROOT / "docs" / "07-security" / "AUTHENTICATION-AND-SECURITY.md").read_text(encoding="utf-8")
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("request.accepted.customer", architecture)
+        self.assertIn("notification_outbox", architecture)
+        self.assertIn("SMS.ir", architecture)
+        self.assertIn("scheduled report polling", architecture)
+        self.assertIn("DG-SMS-001", architecture)
+        self.assertIn("marketing", architecture.lower())
+        self.assertIn("transactional notification subsystem", prd)
+        self.assertIn("Notifications & SMS", ux)
+        self.assertIn("provider credentials", security.lower())
+        self.assertIn("SMS-027", matrix)
+        self.assertIn("adminNotificationRetry", self.inventory)
+        self.assertIn("notification_outbox", self.database)
+        self.assertIn("SMS-020", self.openapi)
+
+    def test_sms_ir_is_a_preferred_target_not_a_claim_of_live_account_or_webhook(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        self.assertIn("Preferred first integration target: SMS.ir", architecture)
+        self.assertIn("not proof of a client account", architecture)
+        self.assertIn("does not establish a delivery webhook", architecture)
+        self.assertIn("no client account, sender line, plan or credentials are verified", (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
