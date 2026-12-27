@@ -165,8 +165,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
     def test_history_actor_foreign_key_preserves_events_after_account_deactivation(self):
         fk = (ROOT / "docs" / "05-database" / "FOREIGN-KEY-AND-DELETE-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("request_status_histories.actor_user_id", fk)
-        self.assertIn("SET NULL with a minimal immutable actor-label snapshot", fk)
-        self.assertIn("history remains readable after deactivation", fk)
+        self.assertIn("SET NULL; preserve a non-PII actor_type and immutable role-label snapshot", fk)
+        self.assertIn("Deactivation revokes sessions but preserves the user row/history", fk)
 
 
     def test_field_contract_and_test_matrix_keep_hmac_and_upload_boundary_aligned(self):
