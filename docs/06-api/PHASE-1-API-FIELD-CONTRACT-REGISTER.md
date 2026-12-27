@@ -1,6 +1,6 @@
 # Phase 1 API Field-Level Contract Register
 
-**Version:** 0.2.0  
+**Version:** 0.2.1 — idempotency and upload-boundary alignment  
 **Status:** Engineering reconciliation draft — not frozen OpenAPI and not implementation authorization  
 **Date:** 2026-12-24  
 **Project:** HM-SERVICE-001 — Dama Gostar  
@@ -35,7 +35,7 @@ A field listed as *candidate* is not a frozen wire contract. Where the source do
 | Authentication | Laravel Sanctum SPA/session; secure HttpOnly cookie; CSRF for state-changing browser requests | Origin/cookie topology host-gated |
 | Private responses | Admin, request, auth, and private-media responses use `Cache-Control: private, no-store` | Required security invariant |
 | Public responses | Only active/published content and explicitly public settings/media | Established |
-| Idempotency | Public request creation requires UUID `Idempotency-Key`; store only SHA-256 hash with unique constraint; same key/same normalized payload replays; different payload returns 409 | Technical proposal; exact replay payload/retention follows approved request retention |
+| Idempotency | Public request creation requires UUID `Idempotency-Key`; store SHA-256 hash of random key plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload using server-side secret; same key/same fingerprint replays; different payload returns 409 | Technical proposal; never store/log raw key, HMAC secret, fingerprint or request body; retain matching verification key for record lifetime; post-purge protection requires separately approved tombstone policy |
 | Versioning | Breaking changes require an API version strategy; Phase 1 root remains `/api/v1` | ADR/API policy |
 
 ### 2.1 Common error catalogue (candidate)
@@ -84,7 +84,7 @@ No customer account, customer email, payment, appointment, technician, invoice, 
 
 Candidate fields only:
 - `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `request_reference`: proposed canonical domain/API term for the non-guessable reference, distinct from internal `id`; customer-facing disclosure and lookup remain separate unresolved decisions. Physical DB column naming is not frozen.
+- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request; independent of internal `id`. Its generation is required; customer-facing disclosure and public lookup remain separate unresolved decisions.
 - `full_name`, `phone`.
 - `service`: safe historical display label and stable relation identifier where needed.
 - `city`, `area`.
@@ -231,9 +231,9 @@ Never expose disk, filesystem path, stored filename, server location, internal u
 
 ### 8.2 Lifecycle and transport gates
 - Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly approved by the owner; do not create request attachment fields, relation/table, endpoint or storage path before approval.
-- If approved, JPEG/PNG/WebP, max 5 MB each, max 3 remain provisional pending verified host capacity and private-storage/delivery evidence.
-- Direct multipart request submission is considered only after host/proxy/request-body limits are verified; a temporary-upload alternative requires a separately approved token and cleanup contract.
-- Temporary upload is not assumed; if required by verified host constraints, define a separate short-lived, random, single-use token contract and cleanup behavior.
+- Historical JPEG/PNG/WebP, 5 MB per file and maximum 3 files are unapproved proposals only; they are not defaults, validation rules or client-facing commitments.
+- No request-image transport is preferred or selected. After an explicit owner-approved scope change and verified host/proxy/PHP/total-body/private-storage evidence, define a separate reviewed transport, validation, authorization and cleanup contract.
+- A temporary-upload token is not assumed; if later selected, define a separate short-lived, random, single-use token contract and cleanup behavior.
 - Public content media can be served publicly only after approval/publication; customer attachments remain private.
 - Detach is not physical delete. Physical purge requires approved retention, zero remaining references, backup-expiry/legal-hold checks, and auditable cleanup.
 

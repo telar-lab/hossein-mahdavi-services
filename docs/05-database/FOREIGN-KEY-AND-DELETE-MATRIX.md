@@ -1,6 +1,6 @@
 # Phase 1 Foreign-Key and Delete-Behavior Matrix — HM-SERVICE-001
 
-**Version:** 0.1.0  
+**Version:** 0.1.1 — history actor FK preservation proposal  
 **Status:** Engineering proposal for review; not a migration specification  
 **Related:** Issue #42; `DATABASE-DESIGN.md`; `PHASE-1-CONTRACT-DECISION-REGISTER.md`; ADR-0001  
 **Reviewed:** 2026-12-13
@@ -28,7 +28,7 @@ This matrix translates the existing logical relationships and preservation requi
 | Service request → request attachments | `service_request_attachments.service_request_id` | RESTRICT | Prevent ordinary request deletion from silently removing attachment relations. A dedicated approved purge workflow must coordinate request, attachment metadata and private file lifecycle transactionally. |
 | Media file → request attachments | `service_request_attachments.media_file_id` | RESTRICT | A referenced private file cannot be deleted from the media registry. Detach/purge must follow the approved attachment lifecycle. |
 | Service request → status histories | `request_status_histories.service_request_id` | RESTRICT | Status history is preservation evidence and must not cascade-delete. Request deletion/anonymization requires an explicit retention design. |
-| Administrator user → status histories | `request_status_histories.changed_by_user_id` | RESTRICT | Disable the administrator account rather than deleting it; preserve attribution. If legal erasure later requires identity removal, use a separately audited anonymization design, not an ordinary FK cascade. |
+| Administrator user → status histories | Proposed `request_status_histories.actor_user_id` | SET NULL with a minimal immutable actor-label snapshot, subject to approved audit/retention policy | Disable administrators rather than hard-delete them; history remains readable after deactivation. If controlled legal erasure requires removing the account row, the event survives and its actor FK is nulled; any retained snapshot is governed by the approved anonymization policy. Exact actor schema remains a contract decision. |
 | Administrator user → article author | `articles.author_user_id` | SET NULL | Article content may remain published/draft without a current author account; preserve the content and avoid blocking account deactivation. If author attribution must be retained, store an approved immutable display snapshot separately. |
 | Administrator user → media uploader | `media_files.uploaded_by` | SET NULL | Media may remain referenced after an uploader account is disabled/decommissioned; uploader identity is optional metadata, not media authorization. |
 | Article category → articles | `articles.category_id` | SET NULL | Article remains valid without a category; preserve the article. |

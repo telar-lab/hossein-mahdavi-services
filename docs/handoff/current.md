@@ -33,16 +33,15 @@ Actual delivery remains PARTIAL:
 2. Service is required for every submitted request; generic/no-service requests are excluded. Only active/published approved services may be selected.
 3. Public routes are /blog and /blog/[slug]; admin routes are /admin/blog, /admin/blog/new, /admin/blog/[id]/edit; API resource is /api/v1/articles. No public /articles route is implied.
 4. Preferred contact means optional preferred **time**, not a channel. Exact representation (time window vs absolute datetime vs omission) remains owner/client decision.
-5. Customer image upload proposal (JPEG/PNG/WebP, 5 MB/image, max 3) is provisional, not approved. Direct multipart is preferred only if host request-size constraints support it.
-6. General mutable admin notes are excluded pending approval. Optional request_status_histories.note is event-scoped, actor/time-bound and append-only; it is not a general notes module.
+5. Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved. No file type, count, size or transport is selected; any later scope change requires verified host/private-storage evidence and a separate contract.
+6. General mutable admin notes are resolved as excluded from Phase 1. Only the optional append-only note attached to a specific status-history event remains in scope; reintroduction requires a formal owner-approved scope/data-model change.
 
 ## 4. Remaining owner/client decisions
 
 - Status transitions, terminal states/reopening and Persian labels.
 - Preferred contact time representation.
-- Upload policy approval; total request-body limit after host verification.
+- Whether the owner wants to request a formal scope change for customer request-image uploads; absent approval, uploads remain excluded. Any later limits/transport require verified host/private-storage evidence.
 - Request/attachment retention, deletion/anonymization, legal hold and backup-expiry policy.
-- General admin-note inclusion and, if included, edit/delete/audit/export policy.
 - Whether a customer-facing tracking reference is shown and its disclosure rules.
 - Final service catalogue and verified public content.
 - Monitored administrator recovery/notification channel, recovery expectations and incident responsibilities.
@@ -416,3 +415,40 @@ Corrections on `docs/42-upload-conditional-boundary-audit`:
 - Added regression tests `test_decision_register_does_not_reintroduce_request_upload_defaults` and `test_openapi_upload_tests_are_conditional_on_approved_enabled_operations`.
 
 This is documentation/test-scope correction only. It does not approve uploads, select transport/limits, validate OpenAPI or runtime security, close Issue #42, or authorize backend, migrations, auth, persistence, merge or deployment. PR #82 remains the parent stack and Issue #42 remains OPEN/BLOCKING; the new follow-up requires exact-head CI before any integration decision.
+
+## 2026-12-27 — lifecycle, history and idempotency audit continuation
+
+Created docs/04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md on branch docs/42-lifecycle-idempotency-audit. The audit records a proposed (unapproved) transition graph for the six PRD statuses; explicit actor-type and administrator-deactivation preservation recommendations; concurrent idempotency behavior using a normalized-payload fingerprint; and the consequence that idempotency protection ends when its linked request record is purged unless an owner-approved minimal tombstone policy is adopted. It also separates engineering defaults from owner/host gates for rate limits, recovery, log/backup retention, RPO/RTO and incident ownership.
+
+The API Contract was corrected to remove unapproved customer-request upload limits/transport from its contract text and to specify payload-fingerprint and concurrent same-key handling. Regression tests were added. PR #83 remains the parent documentation PR; this follow-up is not merged and requires exact-head CI. Issue #42 remains OPEN/BLOCKING. No client decision, backend, migration, authentication, persistence, upload, merge or deployment occurred.
+
+## PR #84 lifecycle/idempotency contract alignment — exact-head Documentation Quality SUCCESS — 2026-12-27
+
+- PR #84 latest head: f0d6a3e53c73eba261c29228d7766240f276d3ee; base: PR #83 head b542a2f827049c6cee31b90188caa8ff9e9372a6.
+- Documentation Quality run #52126481487 / job #161183137276 completed SUCCESS on GitHub-hosted Ubuntu 24.04. All 23 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps completed successfully.
+- Cross-layer updates: Database Design now models a versioned HMAC-SHA-256 payload fingerprint (server-side secret) alongside the SHA-256 hash of the random idempotency key; API Contract/OpenAPI/Decision Register specify same-key replay, conflicting payload behavior, concurrent same-key convergence and the request-retention boundary. The HMAC secret is never stored/logged; matching verification keys must remain available for the idempotency-record lifetime. FK Matrix proposes SET NULL plus a minimal actor-label snapshot for controlled account deletion, while administrator deactivation preserves history. Current Handoff upload/admin-notes baseline was corrected.
+- The transition graph and actor schema remain recommendations, not owner approvals. Numeric rate limits, recovery channel, data/log/backup retention, RPO/RTO, incident responsibility, tracking disclosure, preferred-time semantics and host/domain evidence remain open.
+- Documentation CI is not OpenAPI syntax/runtime, Laravel/API, MySQL/migration, authentication/session, host, upload-security or Production validation. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No implementation, merge or deployment occurred.
+
+## Security and operations reconciliation continuation — 2026-12-27
+
+Extended the lifecycle/idempotency audit with Section 8 covering administrator authentication/deactivation, session invalidation/expiry, recovery, CSRF/CORS/trusted proxies, named rate-limit buckets, sensitive logging, backup/RPO/RTO and incident ownership. The 12-character password minimum and five-failures-per-fifteen-minutes login threshold remain proposals, not approved production settings. No email/SMS recovery channel is assumed; idle/absolute session expiry, numeric rate limits, log/backup retention and recovery targets remain open.
+
+Cross-layer corrections in this continuation:
+- API Field Contract Register now aligns with Database Design/API/OpenAPI/Decision Register on SHA-256 hash of the random idempotency key plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload. HMAC secret and fingerprint are never stored/logged; matching verification keys must remain available for the idempotency-record lifetime.
+- Field Contract Register and Contract Test Matrix no longer present historical JPEG/PNG/WebP, 5 MB/image or max-three values as provisional defaults. No request-upload transport or limits are selected without a separate approved scope change and verified host/private-storage evidence.
+- Test Matrix adds AUTH-009–011 for administrator deactivation/session revocation, password-reset invalidation and session expiry; OPS-007–010 for request/admin abuse buckets, sensitive idempotency diagnostics and audit-log access/retention.
+
+This continuation is documentation and test-design only. No runtime security, authentication, rate limiting, logging, backup/restore or incident response is validated. Issue #42 remains OPEN/BLOCKING. Exact-head CI for the new continuation commits is pending. No implementation, merge or deployment occurred.
+
+## Request-reference decision reconciliation — 2026-12-27
+
+A previously resolved requirement is now made explicit across Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix: **every accepted request must receive a server-generated, unique, cryptographically random non-guessable request_reference with at least 128 bits of entropy, independent of the internal database primary key, persisted atomically with the request and initial history.** This is not a new client decision. The owner/client decision remains limited to whether the reference is disclosed in the public success response and whether any public lookup exists, including its data/access policy. Until approval, omit the reference from public responses and provide no public lookup; the reference alone is never authorization. Added REQ-015/016 test-design coverage and a documentation regression test. Exact-head CI for the latest continuation is pending.
+
+## Request-reference cross-layer audit — exact-head Documentation Quality SUCCESS — 2026-12-27
+
+- Every accepted request now has a resolved engineering requirement: generate and persist a unique CSPRNG non-guessable request_reference with at least 128 bits of entropy, independent of the internal primary key, atomically with the request and initial history.
+- Customer-facing disclosure and any public lookup/data-access policy remain owner/client decisions. Until approval, the reference is omitted from public success responses and no lookup endpoint exists; the reference alone is never authorization.
+- Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
+- Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
+- This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.

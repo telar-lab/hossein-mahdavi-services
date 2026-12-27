@@ -73,7 +73,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
     def test_customer_request_attachments_remain_conditional_across_contracts(self):
         self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
-        self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
+        self.assertIn("Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them", self.api_contract)
         self.assertIn("unless owner-approved", self.openapi)
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
         self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
@@ -128,6 +128,72 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("history-write failure rolls back the status change", self.api_contract)
         self.assertIn("ST-010", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
         self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+
+
+    def test_api_contract_does_not_publish_unapproved_customer_upload_limits_or_transport(self):
+        attachments = self.api_contract.split("### Attachments — conditional scope", 1)[1].split("\n## 6.", 1)[0]
+        self.assertIn("excluded from the Phase 1 baseline unless explicitly approved by the owner", attachments)
+        self.assertIn("No customer-request file type, count, per-file limit, total-body limit or transport is selected", attachments)
+        self.assertIn("unapproved proposals only", attachments)
+        self.assertNotIn("Direct multipart may be selected", attachments)
+        self.assertNotIn("are provisional proposals only; verify", attachments)
+
+    def test_idempotency_contract_covers_payload_fingerprint_concurrency_and_retention_boundary(self):
+        self.assertIn("HMAC-SHA-256 fingerprint of the canonical normalized, allowlisted payload using a server-side secret", self.api_contract)
+        self.assertIn("concurrent same-key submissions", self.api_contract)
+        self.assertIn("re-read the committed record and compare fingerprints", self.api_contract)
+        self.assertIn("after an approved purge, no replay/duplicate-prevention guarantee is claimed", self.api_contract)
+        self.assertIn("minimal non-PII tombstone", self.api_contract)
+
+
+    def test_idempotency_fingerprint_is_represented_across_database_and_openapi_contracts(self):
+        self.assertIn("idempotency_payload_fingerprint", self.database)
+        self.assertIn("idempotency_fingerprint_version", self.database)
+        self.assertIn("versioned HMAC-SHA-256 fingerprint of the canonical normalized allowlisted payload using a server-side secret", self.openapi)
+        self.assertIn("Concurrent same-key submissions must converge on one request", self.openapi)
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", self.decision_register)
+
+    def test_handoff_does_not_keep_superseded_upload_or_admin_notes_decisions(self):
+        current = (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8")
+        self.assertIn("Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved", current)
+        self.assertIn("General mutable admin notes are resolved as excluded from Phase 1", current)
+        self.assertNotIn("Direct multipart is preferred only if host request-size constraints support it.", current)
+        self.assertNotIn("General admin-note inclusion and, if included", current)
+
+    def test_history_actor_foreign_key_preserves_events_after_account_deactivation(self):
+        fk = (ROOT / "docs" / "05-database" / "FOREIGN-KEY-AND-DELETE-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("request_status_histories.actor_user_id", fk)
+        self.assertIn("SET NULL with a minimal immutable actor-label snapshot", fk)
+        self.assertIn("history remains readable after deactivation", fk)
+
+
+    def test_field_contract_and_test_matrix_keep_hmac_and_upload_boundary_aligned(self):
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", self.field_contract)
+        self.assertIn("never store/log raw key, HMAC secret, fingerprint or request body", self.field_contract)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB per file and maximum 3 files are unapproved proposals only", self.field_contract)
+        self.assertNotIn("max 5 MB each, max 3 remain provisional", self.field_contract)
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", matrix)
+        self.assertIn("No file type/count/size limit or transport is selected", matrix)
+
+    def test_security_and_operations_matrix_cover_deactivation_recovery_and_sensitive_idempotency_logs(self):
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        security = (ROOT / "docs" / "07-security" / "AUTHENTICATION-AND-SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("AUTH-009", matrix)
+        self.assertIn("OPS-009", matrix)
+        self.assertIn("idempotency payload fingerprints", security)
+        self.assertIn("all active sessions must be revoked", security)
+
+
+    def test_non_guessable_request_reference_generation_is_required_but_disclosure_is_gated(self):
+        self.assertIn("request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference", self.database)
+        self.assertIn("for every accepted request", self.api_contract)
+        self.assertIn("at least 128 bits of entropy", self.api_contract)
+        self.assertIn("Do not include it in the public success response", self.api_contract)
+        self.assertIn("Resolved engineering requirement", self.openapi)
+        self.assertIn("Generate and persist a unique, cryptographically random non-guessable reference", self.openapi)
+        self.assertIn("REQ-015", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        self.assertIn("Generation is resolved; customer disclosure", self.decision_register)
 
 
 if __name__ == "__main__":
