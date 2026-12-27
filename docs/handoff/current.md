@@ -33,16 +33,15 @@ Actual delivery remains PARTIAL:
 2. Service is required for every submitted request; generic/no-service requests are excluded. Only active/published approved services may be selected.
 3. Public routes are /blog and /blog/[slug]; admin routes are /admin/blog, /admin/blog/new, /admin/blog/[id]/edit; API resource is /api/v1/articles. No public /articles route is implied.
 4. Preferred contact means optional preferred **time**, not a channel. Exact representation (time window vs absolute datetime vs omission) remains owner/client decision.
-5. Customer image upload proposal (JPEG/PNG/WebP, 5 MB/image, max 3) is provisional, not approved. Direct multipart is preferred only if host request-size constraints support it.
-6. General mutable admin notes are excluded pending approval. Optional request_status_histories.note is event-scoped, actor/time-bound and append-only; it is not a general notes module.
+5. Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved. No file type, count, size or transport is selected; any later scope change requires verified host/private-storage evidence and a separate contract.
+6. General mutable admin notes are resolved as excluded from Phase 1. Only the optional append-only note attached to a specific status-history event remains in scope; reintroduction requires a formal owner-approved scope/data-model change.
 
 ## 4. Remaining owner/client decisions
 
 - Status transitions, terminal states/reopening and Persian labels.
 - Preferred contact time representation.
-- Upload policy approval; total request-body limit after host verification.
+- Whether the owner wants to request a formal scope change for customer request-image uploads; absent approval, uploads remain excluded. Any later limits/transport require verified host/private-storage evidence.
 - Request/attachment retention, deletion/anonymization, legal hold and backup-expiry policy.
-- General admin-note inclusion and, if included, edit/delete/audit/export policy.
 - Whether a customer-facing tracking reference is shown and its disclosure rules.
 - Final service catalogue and verified public content.
 - Monitored administrator recovery/notification channel, recovery expectations and incident responsibilities.
