@@ -294,3 +294,22 @@ Cross-layer corrections in this continuation:
 - Test Matrix adds AUTH-009–011 for administrator deactivation/session revocation, password-reset invalidation and session expiry; OPS-007–010 for request/admin abuse buckets, sensitive idempotency diagnostics and audit-log access/retention.
 
 This continuation is documentation and test-design only. No runtime security, authentication, rate limiting, logging, backup/restore or incident response is validated. Issue #42 remains OPEN/BLOCKING. Exact-head CI for the new continuation commits is pending. No implementation, merge or deployment occurred.
+
+## 19. Owner-authorized transactional notifications and SMS — 2026-12-27
+
+The project owner has explicitly delegated product/technical decisions and instructed that transactional customer/operational notifications be included, with an SMS panel integration designed as a first-class capability. This is a scope decision for the Phase 1 design, not a claim that a provider account, sender line, credentials or live templates are already available.
+
+**Resolved product/engineering baseline:**
+- Provider-neutral notification subsystem; SMS is the first channel.
+- Customer receipt after accepted request; customer notices for contact-needed, in-progress, completed and cancelled transitions; internal new-request alert only to verified configured staff recipients.
+- No customer SMS for internal reviewing state, no-op, invalid/rejected operations or uncommitted transactions.
+- Transactional outbox is written atomically with the business event; asynchronous delivery failure never rolls back request acceptance/status.
+- Provider acknowledgement is submitted, not delivered; authenticated/deduplicated delivery receipts determine delivered state.
+- Bounded retry, unique logical notification key, safe timeout reconciliation, global pause switch and audited manual retry/resend.
+- Request reference is included in the customer acceptance message and success screen, but never authorizes access; no public lookup API in Phase 1.
+- Marketing, promotional campaigns and bulk sending are excluded. Marketing consent must be separate, affirmative and revocable in a future separately scoped feature.
+- Persian provider-panel copy and variable definitions are in PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
+
+**Still gated by evidence, not by a customer workshop:** provider comparison/selection, account and billing ownership, legal entity/brand and sender-line approval, API scopes and credentials, local telecom/privacy review, actual provider template approval, hosting worker/queue/webhook feasibility, and final retention/deletion rules. Do not use Telar Otragh Lab's SMS credentials/account for this client by default. Do not create or activate live templates until a client-owned provider account and sender line are verified.
+
+This decision adds Phase 1 notification design and eventual admin controls/API/database/test coverage. It does not authorize migrations, backend implementation, provider purchase, credentials, live sends, merge or deployment. Issue #42 remains OPEN/BLOCKING until the complete executable contract and host/security gates close.
