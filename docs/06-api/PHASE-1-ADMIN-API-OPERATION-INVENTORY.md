@@ -26,7 +26,7 @@ Keep these distinct:
 
 ## 3. Operation inventory and traceability
 
-Operation IDs below are proposed stable identifiers, not yet committed OpenAPI operationIds. HTTP method/path are candidate contracts. Exact body/response schemas and error mappings must be frozen before implementation.
+Inventory aliases remain stable traceability labels. OpenAPI operationIds and paths are now machine-readable for all authorized Phase 1 HTTP operations; see Section 3.1d. This is contract completion only, not implementation authorization or runtime evidence.
 
 | Operation ID (proposed) | Method + API path | Capability | Auth | Matrix tests / gate |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
 | adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; owner-authorized graph; OpenAPI `changeAdminServiceRequestStatus` |
 | adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007/009; OpenAPI `listAdminServiceRequestHistory` |
-| adminRequestAttachmentRead | GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Authenticated private attachment delivery | Admin session + per-record authorization | MED-006–009/023; per-request authorization |
+| ~~adminRequestAttachmentRead~~ | Excluded — no Phase 1 request attachment endpoint | Customer request-image uploads and attachment delivery are excluded; historical proposals are superseded | No request-attachment schema, relation, storage, route or UI | No operationId; do not implement |
 | adminServiceList | GET `/api/v1/admin/services` | Search/filter/sort/paginate services | Admin session | SVC-009; AUTH-001 |
 | adminServiceCreate | POST `/api/v1/admin/services` | Create Draft/Inactive service | Admin session + CSRF | SVC-010 |
 | adminServiceRead | GET `/api/v1/admin/services/{id}` | Read draft/published/archived service | Admin session | SVC-011 |
@@ -261,3 +261,22 @@ No arbitrary-message composer, bulk-recipient upload, public notification histor
 ## 12. Scoped OpenAPI 3.1 status — 2026-12-27
 
 The initial machine-readable contract exists at `docs/06-api/openapi.yaml` and covers public request intake plus transactional notification administration. It is validated in CI by `openapi-spec-validator` and structural Python tests. It does not represent the complete Phase 1 inventory. Public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain to be added after DTO/query/auth reconciliation. No runtime endpoint, database migration, worker or admin UI has been implemented.
+
+
+### 3.1d Full machine-readable operation mapping — 2026-12-27
+
+Inventory aliases remain for traceability; the operationId is the canonical generated/API contract identifier.
+
+| Capability | Canonical OpenAPI operationIds | Canonical API path(s) |
+|---|---|---|
+| Public services | listPublicServices, getPublicService, listPublicServiceCategories | GET /api/v1/services; /services/{slug}; /service-categories |
+| Public portfolio | listPublicPortfolio, getPublicPortfolioProject | GET /api/v1/portfolio; /portfolio/{slug} |
+| Public blog | listPublicArticles, getPublicArticle, listPublicArticleCategories | GET /api/v1/articles; /articles/{slug}; /article-categories |
+| Public settings | getPublicSettings | GET /api/v1/settings/public |
+| Admin services | listAdminServices, createAdminService, getAdminService, updateAdminService, publishAdminService, unpublishAdminService, archiveAdminService, changeAdminServiceActivation, listAdminServiceCategories | GET/POST /api/v1/admin/services; GET/PATCH /services/{id}; explicit lifecycle/activation actions; GET /service-categories |
+| Admin portfolio | listAdminPortfolio, createAdminPortfolioProject, getAdminPortfolioProject, updateAdminPortfolioProject, publishAdminPortfolioProject, unpublishAdminPortfolioProject, archiveAdminPortfolioProject, attachAdminPortfolioImage, updateAdminPortfolioImage, detachAdminPortfolioImage | GET/POST /api/v1/admin/portfolio; GET/PATCH /portfolio/{id}; lifecycle and /images relation actions |
+| Admin blog | listAdminArticles, createAdminArticle, getAdminArticle, updateAdminArticle, publishAdminArticle, unpublishAdminArticle, archiveAdminArticle, listAdminArticleCategories | GET/POST /api/v1/admin/articles; GET/PATCH /articles/{id}; lifecycle actions; GET /article-categories |
+| Admin settings | getAdminSettings, updateAdminSettings | GET/PATCH /api/v1/admin/settings |
+| Shared content media | uploadAdminContentMedia | POST /api/v1/admin/media |
+
+All admin mutations require authenticated cookie session + CSRF. Content lists use bounded pagination and allowlisted filters/sort. Public DTOs omit internal database IDs and administrator/storage metadata. Service activation is independent from publication. Gallery detach never purges shared media. Published slug redirect persistence is atomic with the content mutation; resolution belongs to Next.js. Public media URL/cache policy remains host-gated.
