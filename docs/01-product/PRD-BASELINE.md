@@ -2,7 +2,7 @@
 
 **Product:** Hussein Mahdavi Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Version:** 1.0.0 — reconciled baseline  
+**Version:** 1.1.0 — reconciled baseline  
 **Status:** Baseline for design and technical refinement  
 **Source:** User-supplied PRD v1.0; reconciled against Project Charter and API/DB notes.
 
@@ -66,7 +66,7 @@ Flow:
 
 Customer request-image uploads are excluded from the Phase 1 contract. Do not render an attachment control or accept attachment fields. Validation includes normalized phone validation, valid active/published service selection, required city/area, safe text handling, anti-spam controls and idempotent retry behavior.
 
-Allowed image types and limits must be consistent across UI, API, and security specification. Initial security proposal: JPEG/PNG/WebP, max 5 MB per image, max 3 images; confirm these limits during implementation planning.
+The historical JPEG/PNG/WebP, 5 MB/file and max-three request-image proposal is superseded and unapproved. Customer request-image uploads and all request-attachment delivery are excluded from Phase 1. Separately, admin shared content-media upload is in Phase 1; its decoded MIME allowlist, byte/dimension/body limits, processing and cleanup policy remain gated by verified host/proxy/PHP evidence and a separate approved content-media policy.
 
 Calls and WhatsApp conversations are external contact channels and are not automatically captured in Phase 1.
 
@@ -185,3 +185,19 @@ Scope exclusions:
 - Provider account, sender line, credentials, commercial plan and local legal/telecom compliance must be verified before live sends.
 
 Authoritative design and Persian template pack: docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. Admin UX: docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md. This product-scope addition does not authorize implementation, procurement or Production sends before contract/host/security gates close.
+
+
+## 13. Phase 1 content API contract reconciliation — 2026-12-27
+
+The authorized Phase 1 HTTP operation inventory is represented in OpenAPI 3.1 at docs/06-api/openapi.yaml with 62 unique operationIds across 52 paths. It covers public service/portfolio/article/settings reads; admin service/portfolio/article/settings CRUD and lifecycle; category lookups; portfolio gallery relation operations; shared content-media upload; request intake/admin lifecycle; dashboard; browser session/authentication; and transactional notification administration.
+
+Content lifecycle baseline:
+- Services use draft/published/archived plus independent is_active. Only published + active is public and selectable. Historical requests preserve service references.
+- Portfolio contains only real owner-approved projects; gallery entries are shared media relations with alt text/caption/order. Detach never purges the shared file. Public list may be empty.
+- Articles have one optional category_id under the current model; multi-category requires a formal schema/phase change. No author profiles, tags, comments or auto-posting.
+- Business settings are typed, not a generic blob. Public output contains verified enabled contact methods, explicit public address only, confirmed areas/hours, official social links and approved logo/SEO defaults; secrets and private fields are excluded.
+- Rich text is server-sanitized against a strict semantic allowlist; no scripts, inline event handlers, unsafe protocols, arbitrary iframes/embeds or raw untrusted HTML.
+- Shared content-media is private by default; only approved published content relations may expose public delivery. No customer request-image or request-attachment API, schema, table, UI, storage or migration exists.
+- Published slug changes persist redirect records atomically with the content mutation; Next.js resolves the redirect after commit. No manual redirect CRUD is in Phase 1.
+
+The API contract is complete for the currently authorized HTTP operation inventory, but not implementation-complete. Runtime authorization, persistence, transactions, sanitizer, media decoder/storage, redirect resolution, admin UI, real content approvals and browser tests remain outstanding. Host/legal/provider/backup evidence gates remain release blockers.
