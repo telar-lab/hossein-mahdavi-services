@@ -417,3 +417,19 @@ The machine-readable browser-session operations are linked to the existing auth 
 - `AUTH-005/006`: `POST /api/v1/auth/logout` requires session + CSRF and invalidates the server-side session (204).
 
 The OpenAPI/static tests validate operation presence, CSRF/session declarations, response semantics, generic failure and minimal identity fields. They do not execute Laravel Sanctum, browser cookie exchange, CSRF enforcement, CORS/origin policy, login throttling, session expiry/revocation or account recovery. Those require runtime tests and verified host/domain evidence.
+
+
+## 15. Admin dashboard contract linkage — 2026-12-27
+
+`DASH-001` is represented by `GET /api/v1/admin/dashboard` (`getAdminDashboard`). Static OpenAPI tests verify the session-protected route, private/no-store response, exact five count fields, at-most-ten recent rows, shared minimized request DTO and UTC `generated_at`.
+
+Runtime acceptance remains:
+- [ ] Counts match independent DB queries over non-deleted requests; total includes all statuses.
+- [ ] Each status count matches its canonical status; cancelled/contact_needed are not extra KPI cards.
+- [ ] Recent requests are the ten newest at most, with stable deterministic ordering and no address/description/attachments/history notes.
+- [ ] Counts and recent rows are read from a consistent snapshot where supported.
+- [ ] Zero requests produce zero counts and an empty array, never sample data.
+- [ ] 401/403, database failure and partial failure render safe states.
+- [ ] Response is private/no-store and inaccessible without an admin session.
+
+The current OpenAPI/static tests do not execute SQL, authorization middleware, query plans, database snapshot isolation or dashboard UI. These require application implementation and runtime/browser tests.
