@@ -340,6 +340,30 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertEqual(len(operation_ids), 62)
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
+    def test_content_lists_use_resource_specific_sort_allowlists_and_lookup_categories_are_unpaged(self):
+        paths = self.spec["paths"]
+        expected = {
+            "/api/v1/services": "ServiceSortBy",
+            "/api/v1/admin/services": "ServiceSortBy",
+            "/api/v1/portfolio": "PortfolioSortBy",
+            "/api/v1/admin/portfolio": "PortfolioSortBy",
+            "/api/v1/articles": "ArticleSortBy",
+            "/api/v1/admin/articles": "ArticleSortBy",
+        }
+        for path, parameter in expected.items():
+            with self.subTest(path=path):
+                refs = [p.get("$ref", "") for p in paths[path]["get"].get("parameters", [])]
+                self.assertIn(f"#/components/parameters/{parameter}", refs)
+                self.assertNotIn("#/components/parameters/ContentSortBy", refs)
+        for path in (
+            "/api/v1/service-categories",
+            "/api/v1/admin/service-categories",
+            "/api/v1/article-categories",
+            "/api/v1/admin/article-categories",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(paths[path]["get"].get("parameters", []), [])
+
     def test_admin_content_mutations_require_session_and_csrf(self):
         for path, path_item in self.spec["paths"].items():
             if not path.startswith("/api/v1/admin/"):
