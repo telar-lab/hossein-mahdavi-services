@@ -198,7 +198,7 @@ The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](
 - CON-02: service is required on request creation; generic requests are excluded. API schema and database relation must be non-null.
 - CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/blog (with /admin/blog/new and /admin/blog/{id}/edit); API resource naming articles is a deliberate mapping.
 - CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
-- CON-05: customer request-image uploads are excluded unless explicitly owner-approved. No transport or file limits are selected before approval and verified host/private-storage evidence; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only. Total body, retention, cleanup and private delivery remain open.
+- CON-05: customer request-image uploads are excluded from Phase 1. No request-upload transport, fields or file limits exist in this phase. Historical JPEG/PNG/WebP, 5 MB/image and max-three values are unapproved proposals only. Admin/content-media total body, retention, cleanup and private delivery remain host/policy gated.
 - CON-06 is resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the event-scoped status-history note remains.
 
 This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
