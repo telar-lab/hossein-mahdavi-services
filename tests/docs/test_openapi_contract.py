@@ -199,6 +199,41 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertTrue(any("adminSessionCookie" in scheme for scheme in logout.get("security", [])))
         self.assertIn({"$ref": "#/components/parameters/CsrfToken"}, logout["parameters"])
 
+    def test_admin_dashboard_contract_is_bounded_private_and_minimized(self):
+        path = self.spec["paths"]["/api/v1/admin/dashboard"]["get"]
+        self.assertEqual(path["parameters"], [])
+        self.assertTrue(any("adminSessionCookie" in scheme for scheme in path.get("security", [])))
+        self.assertEqual(
+            path["responses"]["200"]["headers"]["Cache-Control"]["schema"]["const"],
+            "private, no-store",
+        )
+        dashboard = self.spec["components"]["schemas"]["AdminDashboard"]
+        self.assertEqual(
+            set(self.spec["components"]["schemas"]["AdminDashboardSummary"]["properties"]),
+            {"total_requests", "new_requests", "reviewing_requests", "in_progress_requests", "completed_requests"},
+        )
+        self.assertEqual(dashboard["properties"]["recent_requests"]["maxItems"], 10)
+        self.assertEqual(
+            dashboard["properties"]["recent_requests"]["items"]["$ref"],
+            "#/components/schemas/AdminServiceRequestListItem",
+        )
+        self.assertEqual(dashboard["properties"]["generated_at"]["format"], "date-time")
+        description = " ".join(path["description"].split())
+        self.assertIn("cancelled and contact_needed remain", description)
+        self.assertIn("Zero counts and an empty array", description)
+
+    def test_admin_dashboard_traceability_is_synchronized(self):
+        inventory = INVENTORY_PATH.read_text(encoding="utf-8")
+        coverage = COVERAGE_PATH.read_text(encoding="utf-8")
+        api_contract = API_CONTRACT_PATH.read_text(encoding="utf-8")
+        field_register = FIELD_REGISTER_PATH.read_text(encoding="utf-8")
+        dashboard_ux = (ROOT / "docs" / "02-ux" / "WIREFRAME-ADMIN-DASHBOARD.md").read_text(encoding="utf-8")
+        self.assertIn("getAdminDashboard", inventory)
+        self.assertIn("GET /admin/dashboard", coverage)
+        self.assertIn("total_requests", api_contract)
+        self.assertIn("generated_at", field_register)
+        self.assertIn("Fixed server-side maximum of 10", dashboard_ux)
+
     def test_admin_session_operation_traceability_is_synchronized(self):
         inventory = INVENTORY_PATH.read_text(encoding="utf-8")
         coverage = COVERAGE_PATH.read_text(encoding="utf-8")
