@@ -348,3 +348,9 @@ The final contract/test-scope head `5f027f9f1a83a906568fe2f1bc3471f301880449` pa
 ## Security alignment exact-head validation — 2026-12-27
 
 Security baseline alignment and five continuity-record updates are present on PR #82 branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0. GitHub Actions run #52118383044 / job #161157253637 completed SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python documentation/contract consistency tests passed and repository documentation validation passed. The job explicitly states that this is documentation-only validation and does not establish application/API/backend/database/security runtime behavior. The final evidence-record update below requires a fresh PR workflow check.
+
+## OpenAPI upload-transport ambiguity correction — 2026-12-27
+
+A final contract review found that the OpenAPI coverage matrix still described multipart/form-data as the generic preferred initial upload path, despite the separate admin/content-media scope and the explicit exclusion of customer request-image uploads unless owner-approved. Corrected the matrix to scope multipart only to explicitly approved upload operations; customer request-image transport is not selected before owner approval and verified host/private-storage evidence. Historical JPEG/PNG/WebP, 5 MB/image and three-image values are explicitly proposals, not approved limits. Added a documentation regression test to prevent this ambiguity from returning.
+
+Exact commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation quality run #52121471150 / job #161167105120 on GitHub Actions. Exact checkout, Python setup, documentation/contract tests and repository documentation validation all succeeded. This remains documentation-integrity evidence only; it does not validate OpenAPI syntax, runtime API, backend, database, upload security or host capability. Issue #42 remains OPEN/BLOCKING.
