@@ -53,6 +53,18 @@ id, original_name, stored_name, disk, path, MIME type, extension, size_bytes, vi
 ### business_settings
 Singleton configuration for business/display name, owner name, introduction, description, phone numbers, WhatsApp, email, address, city, service areas, hours, coordinates where verified, logo/media references, social links, timestamps. Use structured validated fields; JSON only where it provides clear value.
 
+### notification_templates
+id, event_key, channel, locale, version, canonical template body, nullable provider_template_id, approval/status metadata, timestamps. Unique event_key + channel + locale + version. Provider template IDs are adapter configuration; template changes create a new version and require provider approval where applicable.
+
+### notification_outbox
+id, stable event_key, aggregate_type/id, unique notification_key_hash, recipient_type, protected recipient reference, template_version_id, minimized/encrypted payload snapshot where necessary, delivery status, available_at, lease_expires_at, timestamps. Insert notification intents in the same transaction as the business event; workers deliver asynchronously. Never store provider credentials or unnecessary request PII.
+
+### notification_attempts
+id, notification_id, attempt_number, provider_key, nullable provider_message_id, sanitized provider status/result class, submitted/completed/next_retry timestamps. Unique notification_id + attempt_number. Provider attempts are children of one logical notification; no blind duplicate send after ambiguous provider timeout.
+
+### notification_preferences / suppression
+Phase 1 stores only the suppression/configuration state required for transactional notices. Marketing consent is excluded and must remain a separate future opt-in with purpose, channel, source, timestamp, policy version and revocation history.
+
 ### redirects
 id, source_path, destination_path, status_code (301/302), is_active, timestamps. Unique source path, loop prevention, and safe redirect validation.
 
@@ -82,8 +94,13 @@ Request data and attachments are private. Define retention period, deletion/anon
 
 ## 7. Future entities — not Phase 1
 
-Customers/accounts, technicians, appointments, work orders, invoices, payments, products, inventory, equipment, expenses, and notifications are future concepts only. Do not create speculative production tables until separately scoped.
+Customers/accounts, technicians, appointments, work orders, invoices, payments, products, inventory, equipment and expenses remain future concepts only. Transactional notifications are now a Phase 1 product capability with a provider-neutral logical model defined in PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md; implement only after the broader contract/host gates and exact schema/API/test design are complete. Do not create speculative CRM, marketing-campaign or customer-preference tables beyond that bounded notification scope.
 
 ## 8. Acceptance criteria for implementation
 
 Schema supports all agreed Phase 1 journeys; required/optional fields match PRD; FK and delete behavior are explicit; if private request attachments are separately owner-approved, their authorization and lifecycle are protected; status history is immutable and transactional; indexes match queries; migrations run and rollback in tests; no unconfirmed client data is seeded into Production.
+
+
+## 9. Notification data safeguards
+
+The Phase 1 transactional notification model is specified in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. Keep outbox intent atomic with the originating request/status transaction; provider delivery remains asynchronous and must never roll back the business transaction. Encrypt/minimize recipient and payload snapshots, avoid storing rendered SMS bodies by default, protect provider credentials outside the database, and define retention/deletion across notification metadata, receipts and backups before Production. This logical addition is a design baseline, not a migration or schema freeze.
