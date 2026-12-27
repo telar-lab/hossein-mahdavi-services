@@ -82,11 +82,11 @@ This document does not replace the source specifications, approve unconfirmed cu
 ### Contract consistency correction — 2026-12-26
 
 - Customer request-image uploads are conditional, not an approved Phase 1 capability. The relation/table, request fields, upload endpoint, storage objects and migrations must be omitted unless the owner explicitly approves the scope and host/private-storage evidence is verified.
-- The preferred-contact control is an optional Select; its choices and persisted representation remain open.
+- Preferred contact is now resolved by owner delegation: optional Select with stable enum values `morning`, `midday`, `afternoon` for fixed Asia/Tehran windows; null means no preference.
 - Generate and persist `request_reference` for every accepted request as a unique CSPRNG-generated 22-character Base58 opaque value encoding at least 128 bits of entropy, independent of internal `id`. Generation and customer disclosure are resolved: return the reference to the submitting customer in the accepted response/success screen/receipt SMS; no public lookup endpoint, and the reference alone is not authorization.
 - Request creation plus exactly one initial `new` history event is atomic. Each approved status transition plus exactly one immutable event is atomic; failure to write history rolls back the state change. Stale concurrent updates must not overwrite newer state.
-- History actor type/identity and initial system-vs-admin attribution remain unresolved; historical readability after administrator deactivation is required. Do not freeze a nullable-user-ID-only schema as a substitute for this decision.
-- Admin request paths are relative to `/api/v1`; the canonical full paths are `/api/v1/admin/service-requests`, `/api/v1/admin/service-requests/{id}`, `/api/v1/admin/service-requests/{id}/status`, `/api/v1/admin/service-requests/{id}/history`. Public create remains candidate `/api/v1/service-requests` pending freeze.
+- History actor semantics are now resolved by owner delegation: `actor_type` system/admin, initial event system, nullable admin FK with SET NULL and immutable non-PII role-label snapshot; deactivation revokes sessions but preserves the user row/history.
+- Admin request paths are relative to `/api/v1`; the canonical full paths are `/api/v1/admin/service-requests`, `/api/v1/admin/service-requests/{id}`, `/api/v1/admin/service-requests/{id}/status`, `/api/v1/admin/service-requests/{id}/history`. Public create is represented in the scoped OpenAPI 3.1 file; full request administration remains to be added.
 
 
 These are engineering proposals, not silent product decisions:
@@ -281,7 +281,7 @@ The follow-up engineering audit is recorded in [Phase 1 Lifecycle, History, Idem
 - PR #84 latest head: f0d6a3e53c73eba261c29228d7766240f276d3ee; base: PR #83 head b542a2f827049c6cee31b90188caa8ff9e9372a6.
 - Documentation Quality run #52126481487 / job #161183137276 completed SUCCESS on GitHub-hosted Ubuntu 24.04. All 23 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps completed successfully.
 - Cross-layer updates: Database Design now models a versioned HMAC-SHA-256 payload fingerprint (server-side secret) alongside the SHA-256 hash of the random idempotency key; API Contract/OpenAPI/Decision Register specify same-key replay, conflicting payload behavior, concurrent same-key convergence and the request-retention boundary. The HMAC secret is never stored/logged; matching verification keys must remain available for the idempotency-record lifetime. FK Matrix proposes SET NULL plus a minimal actor-label snapshot for controlled account deletion, while administrator deactivation preserves history. Current Handoff upload/admin-notes baseline was corrected.
-- The transition graph and actor schema are now owner-authorized engineering baselines. Numeric rate limits, recovery channel, data/log/backup retention, RPO/RTO, incident responsibility, tracking disclosure, preferred-time semantics and host/domain evidence remain open.
+- The transition graph and actor schema are now owner-authorized engineering baselines. Numeric rate limits, recovery channel, data/log/backup retention, RPO/RTO, incident responsibility and host/domain evidence remain open. Tracking-reference disclosure and preferred-time semantics are resolved.
 - Documentation CI is not OpenAPI syntax/runtime, Laravel/API, MySQL/migration, authentication/session, host, upload-security or Production validation. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No implementation, merge or deployment occurred.
 
 ## Security and operations reconciliation continuation — 2026-12-27
@@ -338,3 +338,8 @@ A machine-readable OpenAPI 3.1.0 working contract now exists at `docs/06-api/ope
 The project owner has delegated product and technical decisions. The following are no longer customer decision gates: the status transition graph and terminal policy, history actor model, callback-time enum values, request-reference generation/disclosure behavior, exclusion of customer request-image uploads from Phase 1, and transactional SMS as Phase 1 scope. Remaining blockers are evidence/legal/host/operations: retention and lawful basis, client-owned SMS.ir account/sender line/credentials/template approval, queue/worker/cron feasibility, concrete auth/session origin configuration, numeric rate limits, recovery, backups/restore, RPO/RTO and incident ownership.
 
 PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No backend, migrations, queues/workers, admin UI, provider purchase/activation, credentials, live SMS, merge or deployment occurred.
+
+
+## 22. Superseding the 2026-12-26 contract consistency note — 2026-12-27
+
+The 2026-12-26 bullets in Section 4 are retained as historical audit context only. The project owner subsequently delegated product/technical decisions. The following items are no longer unresolved: preferred-contact values, status transition graph, history actor model, request-reference disclosure and Phase 1 transactional SMS. Current authoritative values are in PRD-BASELINE.md, API-CONTRACT.md, DATABASE-DESIGN.md and the notification architecture. Customer request-image uploads remain excluded from Phase 1. The scoped OpenAPI 3.1 artifact exists and validates; complete Phase 1 API coverage remains open.
