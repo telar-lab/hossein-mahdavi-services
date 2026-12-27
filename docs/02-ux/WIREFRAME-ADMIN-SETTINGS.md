@@ -346,3 +346,14 @@ Do not treat the brand as a registered legal entity without evidence. The intern
 Phone, WhatsApp, email, public address, operating days, social profiles, exact nearby-area boundaries, public map location, logo colors, or asset metadata are still missing. Leave these fields empty/disabled until verified. The exact public address remains private by default.
 
 The General Settings UI may show received values in an internal draft/preview state, but must not publish them until the relevant approval is recorded. Do not render placeholder logo/banner art as a real brand asset.
+
+
+## 21. OpenAPI contract reconciliation — 2026-12-27
+
+The settings screen is represented by GET/PATCH /api/v1/admin/settings; the public site consumes GET /api/v1/settings/public. Admin settings are a typed allowlist, not a generic key/value blob: business identity, optional factual description, phone and additional phones, explicit WhatsApp enablement/number, monitored email, address and explicit public-visibility switch, confirmed service areas, structured weekly hours, official social links and site-wide SEO defaults, plus approved logo/Open Graph media references.
+
+The write contract does not allow credentials, API keys, password/session fields, provider secrets or client-controlled verification flags. Public settings contain only verified and explicitly approved contact methods, address only when visibility is public, confirmed coverage/hours, official social links and approved identity/SEO media. Private address and unverified/disabled contact methods are omitted. No placeholder data is invented.
+
+Opening hours are modeled per weekday with closed/open state and optional HH:MM bounds, displayed in Asia/Tehran. Split shifts, seasonal exceptions, live open-now status and inferred coverage are not assumed. Logo/Open Graph files use the shared private content-media upload and are not directly made public by upload; public eligibility derives from approved settings/publication relations.
+
+The OpenAPI contract is documentation only; settings persistence, verification workflow, public cache invalidation and real content approval require runtime implementation/evidence.
