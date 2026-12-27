@@ -283,3 +283,13 @@ The following are copy-ready initial drafts. They use stable variable names; ada
 ### Current implementation boundary
 
 This PR is documentation-only. It does not create database migrations, Laravel services, queues, provider accounts, sender lines, templates in a live panel, API credentials, frontend controls, production sends, hosting changes or deployment. Issue #42 remains OPEN/BLOCKING until the broader Phase 1 contract, host and security gates are completed. The notification design is now part of the planned Phase 1 product scope and must be included in the eventual executable OpenAPI and test coverage.
+
+
+## 13. Research references
+
+- European Commission, GDPR principles: https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
+- Regulation (EU) 2016/679, Articles 5–6 (purpose limitation, data minimisation, storage limitation, lawful basis): https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
+- OWASP Session Management Cheat Sheet (session lifecycle logging and secret-safe session correlation): https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- Arianet SMS documentation (provider example only; templates, API scopes, delivery reports and webhooks): https://docs.ariaservice.net/en/sms/api and https://docs.ariaservice.net/en/panel/sms
+
+These references support general privacy/security and provider-integration design. They do not establish which privacy/telecom law applies to the client's actual operation, select a provider, verify provider availability or pricing, or replace local legal review.
