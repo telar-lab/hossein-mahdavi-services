@@ -1145,6 +1145,7 @@ paths:
       security:
         - adminSessionCookie: []
       parameters:
+        - $ref: '#/components/parameters/ContentId'
         - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
@@ -1456,6 +1457,7 @@ paths:
       security:
         - adminSessionCookie: []
       parameters:
+        - $ref: '#/components/parameters/ContentId'
         - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
@@ -1798,6 +1800,7 @@ paths:
       security:
         - adminSessionCookie: []
       parameters:
+        - $ref: '#/components/parameters/ContentId'
         - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
