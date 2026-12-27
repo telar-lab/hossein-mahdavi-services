@@ -333,3 +333,21 @@ These tests make the technical response conventions explicit. They are acceptanc
 - `UPLOAD_TOO_LARGE` (413) and `UNSUPPORTED_MEDIA_TYPE` (415) apply only to upload/request media types actually enabled by the approved operation contract; final upload limits remain host/policy-gated.
 - `RATE_LIMITED` (429) is tested against named buckets; numeric thresholds and retry behavior remain security/load-review decisions.
 - The error envelope is not assumed for 204; 204 is bodyless by definition.
+
+
+## 7. Additional lifecycle and idempotency contract cases — 2026-12-27
+
+The following scenarios extend the design matrix; they are test requirements, not evidence that executable API/database tests exist.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| IDEM-006 | Concurrent same key + same normalized payload | Exactly one request and one initial history event; all callers receive the same accepted result after the winner commits | Contract + implementation |
+| IDEM-007 | Concurrent same key + different normalized payload | One winner; losing request receives 409 IDEMPOTENCY_CONFLICT; no second request/history | Contract + implementation |
+| IDEM-008 | Request purge under approved retention | Idempotency guarantee ends with the linked record unless a separately approved minimal tombstone policy exists | Owner/privacy decision |
+| IDEM-009 | Canonicalization version changes | Existing key fingerprints remain comparable or a versioned compatibility strategy is applied | Engineering + implementation |
+| ST-011 | Same-state status mutation | No duplicate history event; response behavior is defined in OpenAPI | Contract + implementation |
+| ST-012 | Missing/stale expected status or version | Stable conflict; neither status nor history changes | Contract + implementation |
+| HIST-011 | History read after actor account deactivation | Historical event remains readable to currently authorized admins; actor identity is not rewritten | DB + implementation |
+| HIST-012 | Initial event actor attribution | Explicit actor type is recorded; proposed system actor remains pending contract/schema freeze | Owner review + DB |
+
+See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the recommended transition graph, actor model, idempotency lifecycle and open decisions. These cases are planning requirements only.
