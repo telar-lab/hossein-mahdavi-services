@@ -80,45 +80,47 @@ The final OpenAPI must map these per operation and define which response codes h
 
 No customer account, customer email, payment, appointment, technician, invoice, device, campaign-source, or customer-entered status field is part of this payload.
 
-### 3.2 Admin request list DTO
+### 3.2 Admin request list DTO — frozen OpenAPI slice
 
-Candidate fields only:
-- `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request (22-character Base58 encoding of 128 CSPRNG bits); independent of internal `id`. Its generation is required; the reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS. No public lookup endpoint exists in Phase 1.
-- `full_name`, `phone`.
-- `service`: safe historical display label and stable relation identifier where needed.
-- `city`, `area`.
-- `created_at`.
-- `status`.
+The first machine-readable admin-request slice uses this explicit allowlist:
+- `id`: internal unsigned BIGINT serialized as a decimal string to preserve JavaScript integer precision; never a public reference or authorization credential.
+- `request_reference`: unique 22-character Base58 CSPRNG reference encoding at least 128 bits; independent of `id`; shown only to the submitting customer and authorized admin. No public lookup endpoint exists.
+- `full_name`, `phone`: normalized phone is private and admin-only.
+- `service_id`, `service_title`: stable relation identifier and safe historical display label.
+- `city`, `area`, `created_at`, `status`.
 
-List responses must not include exact address, description, attachment content/URLs, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in the full OpenAPI coverage increment.
+List responses exclude exact address, description, status-history notes and all attachment data. Search is limited to name and normalized phone. The query contract is now fixed as:
+- `page` (default 1) and `per_page` (default 10, range 1–100).
+- `search` (name or normalized phone only).
+- `status` (one canonical request status) and `service_id` (internal decimal-string identifier).
+- `created_from` (inclusive UTC RFC 3339 timestamp) and `created_to` (exclusive UTC RFC 3339 timestamp).
+- `sort_by` allowlist: `created_at`, `full_name`, `status`; `sort_direction`: `asc` or `desc`.
+- Default ordering: `created_at desc, id desc`; the unique `id` tie-breaker is always appended to keep pagination deterministic.
 
-### 3.3 Admin request detail DTO
+Unknown query keys or unsupported sort/filter values return `422 INVALID_QUERY_PARAMETER`; invalid values for recognized parameters return `422 VALIDATION_ERROR`. Numeric thresholds for rate limiting remain a separate security/abuse gate.
 
-Candidate fields:
-- All authorized list fields.
-- `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable enum: `morning`, `midday`, `afternoon`).
-- Customer request attachments are excluded from Phase 1; no `attachments[]` field exists in the Phase 1 request-detail DTO.
-- `status_history[]`: ordered event records.
-- Current `status`.
+### 3.3 Admin request detail DTO — frozen OpenAPI slice
 
-Access requires authenticated admin session and per-request authorization. Responses are private/no-store.
+The detail response contains the authorized list fields plus nullable `address`, nullable `description`, and nullable `preferred_contact_time` (`morning`, `midday`, `afternoon`). It contains no `attachments[]` or `status_history[]`: history is separately paginated so detail responses remain bounded. Customer request attachments are excluded from Phase 1.
+
+Access requires an authenticated admin session and per-request authorization. List, detail, status mutation and history responses use `Cache-Control: private, no-store`.
 
 ### 3.4 Status change and history
 
-Candidate status mutation:
+The status mutation is `PATCH /api/v1/admin/service-requests/{id}/status`:
 - `status`: one of `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`.
-- `note`: optional note scoped to this one status-change event only.
+- `note`: optional nullable note scoped to this one status-change event only.
+- The server serializes transitions using a row lock or conditional state update, validates against the owner-authorized graph, and inserts exactly one immutable history event in the same transaction. A history-write failure rolls back the state change. A stale concurrent operation cannot overwrite a newer state; it receives HTTP 409 with `INVALID_STATUS_TRANSITION` or `CONFLICT` as applicable.
 
 The owner-authorized Phase 1 graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled. completed/cancelled are terminal; no reopen in Phase 1. The server rejects all other transitions.
 
-History event candidate fields:
-- `id`
+History is exposed through `GET /api/v1/admin/service-requests/{id}/history`, paginated newest-first with deterministic `created_at desc, id desc` ordering. History event fields:
+- `id`: internal unsigned BIGINT serialized as a decimal string.
 - `old_status`: nullable for the initial event.
-- `new_status`
-- `actor_type`: `system` or `admin`; initial event uses `system`. `actor_user_id`: nullable admin FK with `SET NULL`; `actor_label_snapshot`: immutable non-PII role label. Historical events remain readable after account deactivation; deactivation revokes sessions but preserves the user row/history.
+- `new_status`.
+- `actor_type`: `system` or `admin`; initial event uses `system`. `actor_user_id`: nullable admin FK with `SET NULL`; `actor_label_snapshot`: immutable non-PII role label.
 - `note`: nullable, event-scoped, append-only, never customer-visible.
-- `created_at`: server-generated timestamp.
+- `created_at`: server-generated UTC timestamp.
 
 Request creation plus exactly one initial `new` history event is one transaction. Each approved status transition plus exactly one immutable history event is one transaction; history-write failure rolls back the state change. Stale concurrent status writes must not overwrite newer state. No update/delete history endpoint. Any correction, if ever required, is a separately audited compensating event, not an edit to prior history.
 
