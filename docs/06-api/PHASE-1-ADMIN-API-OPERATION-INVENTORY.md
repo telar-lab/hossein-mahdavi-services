@@ -200,3 +200,20 @@ The Section 3 operation rows now reference stable candidate test IDs. The supple
 | `publicRedirectResolve` | RED-005–008 |
 
 IDs are acceptance design, not executable tests. Before OpenAPI authoring, verify that each operation has a request/response DTO, exact auth/CSRF/rate-limit policy, privacy/cache classification, success/error mapping and query allowlist. No operation is considered implementation-ready solely because it appears in this inventory.
+
+
+## 4. Transactional notification administration — Phase 1 design addition
+
+The owner-authorized Phase 1 notification subsystem adds these candidate operations to the existing Settings/Requests admin surface. They remain candidate API contracts until OpenAPI 3.1 schemas and executable tests are frozen.
+
+| Operation ID (proposed) | Method + API path | Capability | Auth | Matrix tests / gate |
+|---|---|---|---|---|
+| adminNotificationList | GET /api/v1/admin/notifications | Paginated delivery history; masked destination and safe attempt summary | Admin session | SMS-001–026 |
+| adminNotificationSettingsRead | GET /api/v1/admin/notification-settings | Provider status, sender line, global/event switches and template mapping metadata | Admin session | SMS-019/024/026 |
+| adminNotificationSettingsUpdate | PATCH /api/v1/admin/notification-settings | Update allowlisted non-secret settings/event switches | Admin session + CSRF | SMS-019/025 |
+| adminNotificationTemplatesRead | GET /api/v1/admin/notification-templates | Read canonical template versions and provider approval state | Admin session | SMS-022 |
+| adminNotificationRetry | POST /api/v1/admin/notifications/{id}/retry | Retry eligible failed/uncertain notification | Admin session + CSRF | SMS-011–016 |
+| adminNotificationTestSend | POST /api/v1/admin/notifications/test | Send approved template to verified admin-controlled destination | Admin session + CSRF | SMS-024 |
+| providerDeliveryWebhook | POST provider-specific callback path | Authenticate, deduplicate and record provider delivery receipt | Provider signature/authentication; no browser session | SMS-008–010 |
+
+No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. Provider webhook path and signature contract are selected only after provider selection.
