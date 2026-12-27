@@ -14,7 +14,7 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 ## 2. Contract rules already supported by repository evidence
 
 - API base path: `/api/v1`; HTTPS outside local development.
-- JSON for resource operations; multipart/form-data is the current preferred initial upload proposal, subject to host/request-size evidence.
+- JSON is the default for resource operations. Multipart/form-data is scoped to explicitly approved upload operations; the separate admin/content-media candidate is not customer request-image intake. Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved, and no transport is selected for them before host/private-storage evidence.
 - Body-bearing 200/201 success envelope: `success: true`, optional `message`, required typed `data`, optional `meta`; paginated responses use `meta.pagination`.
 - Error envelope: `success: false`, safe `message`, optional field-level `errors`, stable machine-readable `code`.
 - Admin operations require server-side authorization; frontend route guards are not security controls.
@@ -38,16 +38,16 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 | `GET /articles` | Public | Bounded pagination; allowlisted filters/sort | Published article collection; actual Phase 1 content may be empty | Partial |
 | `GET /articles/{slug}` | Public | Slug path parameter | Published article detail; actual Phase 1 content may be empty | Partial |
 | `GET /article-categories` | Public | Bounded pagination if paginated | Public active categories; exact fields pending | Partial |
-| `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description, images and preferred-contact time; required `Idempotency-Key` UUID | Request, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; tracking reference conditional on explicit approval | Blocked by remaining status/time/upload/retention/host decisions |
+| `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description and preferred-contact time; required `Idempotency-Key` UUID. No attachment field unless owner-approved upload scope is added. | Request, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; non-guessable request reference is generated internally but disclosure remains conditional | Blocked by remaining status/time/retention/host decisions |
 | `GET /auth/csrf-cookie` (or framework-equivalent) | Browser session bootstrap | Origin/session context | Depends on final same-origin or cross-subdomain topology | Blocked by host/domain |
 | `POST /auth/admin/login` | Admin credential exchange | Identifier + password; exact identifier field and throttling response need freezing | Session cookie, rotation, generic failure semantics; exact response pending | Partial / security decisions |
 | `GET /auth/me` | Admin session | Valid session cookie + CSRF/origin policy as applicable | Current single admin identity; exact safe fields pending | Partial |
 | `POST /auth/logout` | Admin session | Valid session; CSRF for state change | Session invalidation; exact 204 vs envelope choice pending | Partial |
 | `GET /admin/dashboard` | Admin session | None or bounded date window only if approved | Aggregates must be defined against agreed statuses and reporting period | Blocked by status definitions |
 | `GET /admin/service-requests` | Admin session | Search, status/service/date filters, stable sort and bounded pagination | Private request list and pagination metadata | Blocked by status/filter contract |
-| `GET /admin/service-requests/{id}` | Admin session | Opaque/typed resource identifier; numeric DB IDs must not be treated as public secrets | Private request detail, attachment metadata and history; exact field allowlist pending | Partial / privacy gate |
-| `PATCH /admin/service-requests/{id}/status` | Admin session | Target status and optional note | Updated request + appended history event in one transaction | Blocked by owner-approved transition matrix |
-| `GET /admin/service-requests/{id}/history` | Admin session | Request identifier; bounded pagination if needed | Append-only history; actor and timestamp semantics must be frozen | Blocked by history semantics |
+| `GET /admin/service-requests/{id}` | Admin session | Opaque/typed resource identifier; numeric DB IDs must not be treated as public secrets | Private request detail and history; attachment metadata only if upload scope is explicitly approved; exact field allowlist pending | Partial / privacy gate |
+| `PATCH /admin/service-requests/{id}/status` | Admin session | Target status and optional note | Concurrency-safe state update + exactly one immutable history event in one transaction; history-write failure rolls back; stale updates cannot overwrite newer state | Blocked by owner-approved transition matrix and actor semantics |
+| `GET /admin/service-requests/{id}/history` | Admin session | Request identifier; bounded pagination if needed | Append-only history; actor type/identity, initial system-vs-admin attribution and historical readability after admin deactivation must be frozen | Blocked by history semantics |
 | Candidate admin operations (see `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`) | Admin session; CSRF for mutations; per-record checks for private resources | Operation IDs, candidate paths and test IDs are inventoried; exact DTOs/query allowlists still require freeze | Resource-specific envelopes, field schemas and error mappings remain pending | Partial — operation/test inventory mapped; schemas pending |
 | POST `/admin/media` (candidate `adminMediaUpload`) | Admin session + CSRF | Multipart shared-content media upload only; request attachments excluded | Opaque media reference + safe metadata; no path/private URL | Partial — MED-014–018; owner media policy and host limits open |
 | Public media delivery (exact route pending) | Public only for eligible published content relations | No client-controlled visibility; no draft/staged/request attachment delivery | Public media response; exact URL/cache/CDN strategy host-gated | Blocked by host/media policy |
@@ -66,7 +66,7 @@ The following reusable OpenAPI components are required. Their field-level defini
 | `NoContent` | HTTP 204 with no body | Use only for operations explicitly defined as having no response representation |
 | `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
 | `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
-| `ServiceRequestCreate` | Required contact/location fields and optional approved fields | Partial; preferred-contact and upload contracts unresolved |
+| `ServiceRequestCreate` | Required contact/location fields, optional address/description/preferred-contact Select; attachment fields excluded unless owner-approved | Partial; preferred-time choices/representation unresolved |
 | `AdminServiceRequest` | Private request data with explicit field allowlist | Privacy review pending |
 | `StatusHistoryEntry` | Old/new status from the canonical six-value set, actor, optional event-scoped note, server timestamp | Field intent known; allowed transitions, actor representation and exact schema remain pending |
 | `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
@@ -104,7 +104,7 @@ Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid valu
 | Preferred contact value representation: absolute date/time vs time window | Project owner/client | Meaning is fixed as optional time, not channel; exact field type and timezone/display rules remain open |
 | Customer tracking reference and disclosure | Project owner/client | Cannot define public tracking endpoint/response or expose tracking token |
 | Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
-| Upload count/size/types | PRD/Security provisional JPEG/PNG/WebP, 5 MB each, max 3; host owner + engineering | Cannot freeze total body limit, 413 behavior or production upload configuration until host limits are verified |
+| Customer request-image upload scope/limits | Excluded from Phase 1 unless explicitly owner-approved; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only | No request upload schema, transport, 413 behavior or limits may be frozen before explicit approval and verified host/private-storage evidence; admin content-media remains a separate capability |
 | Sanctum same-origin vs cross-subdomain topology | Domain + host evidence and engineering | Cannot freeze cookies, CORS, CSRF and stateful domains |
 | Admin recovery channel | Verified monitored channel / owner | Cannot specify recovery endpoint or send email/SMS |
 | RPO/RTO, backup retention and incident responsibility | Owner/client + host plan | Cannot claim Production operational readiness |
@@ -126,7 +126,7 @@ The following engineering contracts do not change product scope. They are suffic
 11. Never expose sequential database identifiers as public authorization tokens or customer tracking secrets.
 12. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
 13. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
-14. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
+14. For the separate admin/content-media candidate, multipart transport and file constraints remain subject to owner media policy and verified host limits. Customer request-image uploads are not a Phase 1 capability by default: only after explicit owner approval may a transport be selected; JPEG/PNG/WebP, 5 MB/image and max 3 are historical proposals, not approved limits. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
 15. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General mutable admin notes are excluded from Phase 1; reintroduction requires formal owner-approved scope/data-model change.
 16. Keep secrets outside Git and browser bundles.
 
@@ -173,7 +173,7 @@ The following conflicts must be resolved before a machine-readable schema can be
 | CON-02 | PRD §4 requires service; Database Design and API Contract now require non-null `service_id` and reject generic/no-service requests | Earlier nullable/generic alternatives are superseded | Service requiredness RESOLVED against PRD. Only active + published services may be selected at submission; approved service catalogue remains client-dependent. |
 | CON-03 | Public UI routes `/blog`, `/blog/[slug]`; admin UI `/admin/blog` routes; API resource `/api/v1/articles` | Earlier draft references to `/admin/articles` and public `/articles` were incorrect | Route/resource mapping RESOLVED: `/blog` is public presentation, `/admin/blog` is admin presentation, `/api/v1/articles` is the API resource. |
 | CON-04 | PRD defines one optional preferred-contact **time** field; DB/API now use `preferred_contact_time` | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | Meaning RESOLVED: time only, not channel. Exact value shape (absolute datetime vs time window) and timezone handling remain open. |
-| CON-05 | PRD/Security share provisional JPEG/PNG/WebP, 5 MB/image, max 3 images; API now prefers direct multipart subject to host limits | Total request-body limit, retention, failed-upload cleanup and private media authorization details remain incomplete | Shared per-file/count proposal aligned; host feasibility and total-body/retention decisions remain open. Temporary upload is only a fallback if verified host limits require it. |
+| CON-05 | Customer request-image uploads are excluded unless explicitly owner-approved; admin/content-media is separate | No request-image transport or file limits are selected before owner approval and verified host/private-storage evidence; historical type/count/size values are proposals only | Request upload fields, endpoint, relation, storage and migrations remain out of baseline unless approved; total body, retention, cleanup and private delivery remain open. |
 | CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | General mutable admin notes are excluded from Phase 1. Only the optional append-only status-history event note is in the baseline; reintroduction requires formal owner-approved scope/data-model change. |
 
 ### Conflict resolution status
@@ -182,7 +182,7 @@ The following conflicts must be resolved before a machine-readable schema can be
 - CON-02: service requiredness and exclusion of generic requests are resolved; the approved service catalogue remains owner-dependent.
 - CON-03: public `/blog`, admin `/admin/blog` and API `/api/v1/articles` route/resource mapping is resolved.
 - CON-04: preferred contact means time, not channel; absolute datetime vs time-window representation and timezone handling remain open.
-- CON-05: provisional JPEG/PNG/WebP and per-file/count limits are aligned; total request-body size, host feasibility, retention and cleanup remain open.
+- CON-05: earlier shared upload proposal is not an approval to implement customer request images. Request attachments/table/endpoint are excluded unless owner-approved; if approved, MIME/count/size remain provisional pending host evidence, total-body size, retention and cleanup.
 - CON-06: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains in the baseline.
 - These reconciliations do not freeze OpenAPI or authorize implementation. No conflicting owner/host-dependent value is silently selected.
 - The API coverage table above remains a planning inventory, not a frozen contract.
@@ -197,7 +197,7 @@ The detailed disposition is in [CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md](
 - CON-02: service is required on request creation; generic requests are excluded. API schema and database relation must be non-null.
 - CON-03: public presentation routes are /blog and /blog/{slug}; admin route is /admin/blog (with /admin/blog/new and /admin/blog/{id}/edit); API resource naming articles is a deliberate mapping.
 - CON-04: only optional preferred-contact time is in scope; no preferred-contact-channel field. Datetime vs time-window representation remains open.
-- CON-05: JPEG/PNG/WebP, 5 MB/image and max 3 images remain provisional. Direct multipart is preferred only if host/request limits support it; retention and total body limit remain open.
+- CON-05: customer request-image uploads are excluded unless explicitly owner-approved. No transport or file limits are selected before approval and verified host/private-storage evidence; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only. Total body, retention, cleanup and private delivery remain open.
 - CON-06 is resolved for the Phase 1 baseline: general mutable admin notes are excluded; only the event-scoped status-history note remains.
 
 This is not a frozen OpenAPI specification. The contract remains blocked by remaining owner/client and host-dependent decisions. No backend implementation or migration is authorized. Exact-head CI validation remains NOT VERIFIED.
@@ -219,16 +219,16 @@ The following implementation-neutral defaults are proposed to reduce ambiguity w
 | Pagination | `page` and `per_page`; default 10, min 1, max 100; deterministic order by selected sort + unique ID tie-breaker | Confirm response metadata fields while authoring OpenAPI. |
 | Error catalogue | Stable codes: `INVALID_QUERY_PARAMETER`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `DUPLICATE_SLUG`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `UPLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `VALIDATION_ERROR`, `INVALID_UPLOAD_CONTENT`, `RATE_LIMITED`, `INTERNAL_ERROR`, `SERVICE_UNAVAILABLE` | Map each code to endpoint-specific HTTP response and test; do not expose framework exception names or internal details. |
 | Rate limiting | Named buckets: public request creation, public reads, admin login, admin reads, admin writes | Numeric thresholds, headers and retry behavior remain open for abuse/load review and host capacity. |
-| Upload | Direct multipart preferred; shared provisional policy JPEG/PNG/WebP, 5 MB/image, max 3 images; private storage and authorization on every read | Total request-body limit and direct-multipart feasibility require actual host/proxy/PHP evidence; temporary upload is a fallback only if necessary. |
+| Upload | Admin shared-content media upload is a separate candidate operation. Customer request attachments are excluded unless owner-approved; if approved, private storage and authorization on every read are mandatory. | Request-image transport, file limits, total body and direct-multipart feasibility require explicit owner approval plus actual host/proxy/PHP evidence. |
 | Status history note | Optional note is scoped to one transition event, actor and timestamp; append-only | Not a general mutable `admin_notes` field. General mutable admin notes are excluded from Phase 1; reintroduction requires formal scope/data-model change. |
 
 ## 14. Remaining owner/client and host decisions
 
 1. Approve the allowed transition graph, terminal/reopen behavior and final Persian labels for the six PRD status values.
-2. Select the preferred-contact value shape (absolute date/time or a time window). It is not a channel selector.
+2. Confirm the optional preferred-contact Select choices and persisted value shape (absolute date/time or time window). It is not a channel selector.
 3. Approve request/attachment retention, deletion/anonymization, legal hold and backup-expiry rules.
 4. General admin notes are not a pending Phase 1 decision; they are excluded. Any later reintroduction requires formal owner-approved scope/data-model change.
-5. Verify the purchased host's request-size, PHP upload/post, storage, private-file delivery and process limits before freezing the total request-body limit or transport.
+5. Verify purchased-host request-size, PHP upload/post, storage and private-file delivery capabilities only if customer request-image uploads are approved; otherwise do not build that capability in Phase 1.
 6. Confirm same-origin vs cross-subdomain Sanctum topology after domain/host evidence.
 7. Decide whether a public tracking reference is shown to the customer and its disclosure behavior.
 

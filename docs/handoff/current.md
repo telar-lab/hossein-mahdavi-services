@@ -263,3 +263,144 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Current handoff — contract consistency branch — 2026-12-26
+
+Active documentation work is on `docs/42-contract-conditional-attachments-atomicity`, created from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`.
+
+Completed in this branch:
+- Database Design: customer request attachments are conditional and not part of Phase 1 without explicit owner approval; proposed `request_reference` naming separated from internal ID; actor identity/type left unresolved; request/status history atomicity and stale-write protection stated.
+- API Contract: multipart is not a default request transport; request-image upload scope is conditional; optional preferred contact is a Select; atomic create/status-history invariants and canonical `/api/v1` request paths clarified.
+- OpenAPI Coverage and Field Contract Register: request attachment fields/metadata conditional; upload proposal no longer treated as approval; request reference terminology aligned.
+- Contract Test Matrix: attachment tests are gated; initial actor is not asserted as system; added ST-010 for stale concurrent status updates.
+- Decision Register: updated DB-03, DB-06, API-06–08 and SEC-04; recorded unresolved actor, client and host decisions.
+- Added documentation regression tests for attachment gating and history/atomicity semantics.
+
+Latest branch commit after these edits: `8f84c75c3667335876c5407d3ee550ea40203df8`. GitHub Actions has not yet been checked on this exact final head. Next: inspect all changed docs and tests, run the exact-head Documentation Quality workflow on GitHub-hosted `ubuntu-24.04`, inspect job steps/logs, then open/update the Draft PR and record evidence. Do not merge or deploy. Issue #42 remains OPEN/BLOCKING; no backend, migrations, auth, persistence or private-upload implementation until all gates close.
+
+
+## PR #82 validation evidence — 2026-12-26
+
+- PR #82 head `2075dafdb9cadc3a2eb3ed9d74925816c84458bf`.
+- Documentation quality run #52001034051 / job #160781078877: SUCCESS on GitHub-hosted `ubuntu-24.04`.
+- Workflow checked out merge ref `4b0b94a5d62c2829d086400ba7f581078bda2e87` (PR head + base). All 12 Python tests passed; repository documentation validation passed.
+- New regression tests for conditional customer request attachments and history actor/atomic concurrency semantics passed.
+- Scope remains documentation only. No OpenAPI schema validation, API/backend/DB/security test, host verification, migration, merge or deployment. PR #82 is open/unmerged; Issue #42 remains OPEN/BLOCKING.
+
+
+## Latest PR #82 validation — 2026-12-26
+
+PR #82 head `368c961ff5210623a1a151e9dff11862d2427d4a` passed Documentation quality run #52001161268 / job #160781520677 on GitHub-hosted `ubuntu-24.04`. All 12 Python tests passed and repository documentation validation passed. This is documentation integrity only; no API/OpenAPI schema, backend, database, upload security or host behavior is validated. Issue #42 remains OPEN/BLOCKING.
+
+
+## Post-validation correction and next checkpoint — 2026-12-26
+
+A final consistency pass after the previously validated head corrected ST-010 Markdown table formatting, removed the last system-actor assumption and stale `tracking_code` naming, and completed the OpenAPI status-mutation atomicity/rollback/stale-write description. The earlier run #52001161268 is evidence for its prior head only. Re-run/inspect Documentation Quality on the new exact PR head before declaring the branch validation current.
+
+
+## Request-upload test suite boundary — 2026-12-26
+
+MED-001–009 now explicitly apply only if customer request-image uploads receive owner approval and host/private-storage gates close; otherwise these cases remain out of Phase 1. MED-010 onward covers separate admin/content media. Prior head `ed4ccfc437341b63ceaf70a241e2a1af5fd6d06b` passed run #52001375540 / job #160782202973 (12 tests + docs validation, Ubuntu 24.04); the latest boundary clarification was committed afterward and awaits final CI.
+
+
+## PR #82 final contract-scope CI — 2026-12-26
+
+Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted `ubuntu-24.04`; 12 Python tests and repository documentation validation passed. No OpenAPI schema/runtime API/backend/DB/security/host behavior is validated. The evidence-record update itself will be covered by the final PR workflow run.
+
+
+## Current execution checkpoint — 2026-12-27
+
+### Public source / CI
+- PR #79 branch head: b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62.
+- Exact-head Web #52116953007 SUCCESS, Browser #52116952995 SUCCESS, Documentation #52116952994 SUCCESS.
+- Browser evidence artifact #17979271661. The three workflows validate the public frontend candidate only; they do not establish admin/backend/API/database/security or Production readiness.
+- Issue #80 is closed after the bounded Home/Services scope correction and shared-label/accessibility fixes. No unapproved plumbing/building-installation service claim remains in the approved commercial catalogue boundary.
+
+### Contract and security documentation
+- PR #82 head: acc8d86247dea02b8686b294ab2dcf28d0fec18e; Documentation Quality #52001574645 SUCCESS (12 Python tests + repository docs validation). PR #82 remains unmerged and stacked.
+- Security baseline alignment commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede separates excluded customer request attachments from admin content media and removes provisional upload/rate/retention values as implied approvals. Exact-head validation for this new commit is pending.
+
+### Product gates
+- M1/G4 remains IN PROGRESS: manual screen-reader, 200% zoom/reflow, remaining keyboard/interaction states, original client screenshot comparison (source unavailable), and owner/client rendered acceptance remain open.
+- M2 / Issue #42 remains OPEN/BLOCKING. Do not start backend, migrations, auth, persistence, uploads or functional admin integration until the owner/client/host decisions, canonical OpenAPI and executable contract/security test gates close.
+- Admin UX roadmap and detailed wireframes exist, but no operational admin routes/auth/API are present in PR #79. No mock success, fake records or localStorage-based auth is acceptable.
+- Issue #33 remains OPEN; main branch protection and required-check enforcement are not independently verified.
+- No merge, deployment, DNS/alias/environment change or Production release. No Vercel action was taken; explicit deployment approval remains required.
+
+### Next safe sequence
+1. Validate the security-baseline alignment commit on PR #82 and reconcile any genuine documentation/test defects.
+2. Reconcile all remaining Issue #42 contracts and list each unresolved owner/client/host decision with evidence/owner.
+3. Complete the remaining G4 evidence that can be obtained without claiming unavailable human/client checks.
+4. Keep public implementation work on a non-Vercel-triggering branch until preview suppression/readback is confirmed; then complete only content/UX work supported by approved sources.
+5. Begin functional admin/backend vertical slices only after M2 closes; keep future phases out of Phase 1.
+
+## PR #82 security-baseline alignment validation — 2026-12-27
+
+Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integrity run #52118383044 / job #161157253637 on GitHub-hosted Ubuntu 24.04. Steps verified: exact commit checkout, Python setup, 12 documentation/contract tests, and repository documentation validation. All succeeded. The run checked PR merge ref 4c1fcc5c8c27659eeff63e2de13ac191abd92f45 (PR head plus base). This is documentation-only evidence; it does not validate OpenAPI schema, runtime API, Laravel, MySQL, Sanctum, media handling, or hosting. The following handoff/evidence commit needs a new exact-head PR run.
+
+## 2026-12-27 — upload transport wording correction and exact-head validation
+
+- Reconciled `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`: removed generic wording that made multipart/form-data appear to be the default preferred upload transport. Multipart is now scoped to explicitly approved upload operations; admin/content-media is separate from customer request attachments.
+- Customer request-image transport is not selected unless owner approval and verified host/private-storage evidence exist. Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only, not approved production limits.
+- Added regression coverage in `tests/docs/test_api_contract_consistency.py` to reject the former ambiguous wording and assert the distinct admin-media scope.
+- Exact commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation quality run #52121471150 / job #161167105120. All workflow steps succeeded, including documentation/contract tests and repository documentation validation.
+- This is documentation-only validation, not OpenAPI schema/runtime API/backend/DB/upload-security/host evidence. PR #82 remains open/unmerged; Issue #42 remains OPEN/BLOCKING. No implementation, merge, deployment, DNS or hosting mutation occurred.
+
+
+## 2026-12-27 — stale upload assumptions removed from decision register and DB acceptance
+
+- Updated `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`: CON-05 and historical summaries no longer imply direct multipart as a preferred/default request-image transport. Customer request-image uploads remain excluded absent explicit owner approval; no transport or file limits are selected before verified host/private-storage evidence. Historical file type/count/size values are proposals only.
+- Updated `docs/05-database/DATABASE-DESIGN.md`: private-attachment protection is now a conditional acceptance criterion only if private request attachments are separately owner-approved.
+- Added `test_upload_decision_register_and_database_acceptance_do_not_assume_uploads` in `tests/docs/test_api_contract_consistency.py` to guard both boundaries and reject stale preference wording.
+- Test-change commit: `eca1680e93091f2fe578ea3b8c22d3aba3e6f7ad`. Documentation Quality run for the final continuity head must be checked before claiming validation.
+- Documentation-only correction. No schema, API, backend, migration, authentication, persistence, upload implementation, merge, deployment, DNS or hosting mutation occurred. Issue #42 remains OPEN/BLOCKING.
+
+
+## 2026-12-27 — second-pass API/OpenAPI upload-boundary correction
+
+- A second cross-document audit found stale assumptions in OpenAPI Coverage: an old CON-05 table row still said the API preferred direct multipart and a legacy conflict row still implied shared JPEG/PNG/WebP, 5 MB/image and max-three values. Replaced these with the current rule: customer request-image uploads are excluded unless explicitly owner-approved; no transport or limits are selected before approval and verified host/private-storage evidence. Historical values remain proposals only.
+- Updated API Contract's operation-boundary summary to state that private request-attachment operations are excluded unless separately owner-approved and host/private-storage gates close. Scoped content-media upload/delivery remains a separate capability.
+- Added regression test `test_openapi_and_api_contract_have_no_stale_request_upload_defaults` to prevent those old assumptions from returning.
+- Relevant commits: OpenAPI Coverage `a1566f964edb41dfbc2416f52effb61df4471ef0`; API Contract `8a6ba1249c0f3300d3b9a87d9f520186e34817ab`; regression test `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`.
+- Latest PR #82 head is `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`; exact-head Documentation Quality run has not yet appeared. Validation is pending, not PASS.
+- PR #82 remains open/unmerged and Issue #42 remains OPEN/BLOCKING. Documentation-only; no backend, schema, migration, authentication, persistence, uploads, merge or deployment was performed.
+
+
+## 2026-12-27 — documentation CI failure analysis and regression-test correction
+
+- Exact PR #82 head `0cb65611ec2e0847214407b4ed87f99e8284a6a0` triggered Documentation Quality run #52123893107. The job checked out PR merge ref `d55c4e56abf5aaaf43f64cbc89c498fb9de8a4b1`; 13 of 15 Python tests passed and two upload-boundary assertions failed because the regression tests expected wording that had intentionally been normalized in the contract docs. No documentation-validator or repository-content defect was evidenced by those two failures.
+- Corrected the assertions to test the canonical wording rather than the retired phrase. Test correction commit: `8b44350147d59deb47571a49e185ef67bd365e62`.
+- Latest PR head after the correction: `8b44350147d59deb47571a49e185ef67bd365e62`. Fresh exact-head Documentation Quality run is pending; do not report PASS until its job steps and logs are checked.
+- PR #82 remains open/unmerged and mergeable. Issue #42 remains OPEN/BLOCKING. Documentation-only; no backend, schema, migration, authentication, persistence, uploads, merge or deployment.
+
+
+## PR #82 second-pass upload-boundary correction — exact-head Documentation Quality evidence
+
+- Latest PR #82 head: `359395b0c589709d4d08b8222e08b7f5d1fe7a0d`.
+- Documentation Quality run #52124066204 / job #161175397033: SUCCESS on GitHub-hosted Ubuntu 24.04. Workflow checked out PR merge ref `f71a035` (merge of the stated head into base `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2)); all 15 Python tests passed, including the two new upload-boundary assertions, and repository documentation validation passed (required files, UTF-8 and local links).
+- This is documentation-integrity/static-consistency evidence only; it does not validate OpenAPI syntax, Laravel/API behavior, database, authentication, upload security, host capabilities or Production readiness.
+- PR #82 remains open/unmerged and currently mergeable against stacked PR #67. Issue #42 remains OPEN/BLOCKING. No implementation, merge or deployment occurred.
+
+
+## Latest continuity head after successful upload-boundary validation
+
+- The successful Documentation Quality evidence above applies to PR #82 head `359395b0c589709d4d08b8222e08b7f5d1fe7a0d` and merge ref `f71a035` only.
+- Five continuity records have since been refreshed with that evidence. Latest PR #82 head is now `48d9e5b1d844885f372e379a324b839360fec1ed`; GitHub Actions Documentation Quality run #52124193843 is QUEUED. Do not extend the earlier PASS to this newer head until the exact-head run completes and its job steps/logs are inspected.
+- PR #82 remains open/unmerged and currently mergeable against stacked PR #67. Issue #42 remains OPEN/BLOCKING.
+
+
+## 2026-12-27 — client decision pack upload-scope correction
+
+- A deeper review found the unsent client decision request still contained a stale §3 upload proposal (JPEG/PNG/WebP, 5 MB/image, max 3, private storage, and direct multipart as preferred transport), contradicting the current API/OpenAPI/Security baseline.
+- Rewrote §3 to state customer request-image uploads are excluded by default in Phase 1; admin/content-media remains separate. The client can retain the baseline, request a formal scope change, or defer the capability. Historical type/count/size values are explicitly unapproved proposals; no transport is preferred. Host/proxy/PHP/private-storage evidence and a separate approved executable contract are prerequisites after any scope change.
+- Approval table now records request-image uploads as excluded by default; the request pack remains DRAFT / NOT SENT and no client approval is implied.
+- Added regression test `test_client_decision_pack_does_not_present_stale_upload_proposal`.
+- Commits: decision pack `2168b2877c9deb987907273e5229d6c06d2b2586`; regression test `64c04eb0971f1320a60fbddeecbe320ba2cbc8cb`.
+- PR #82 is open/unmerged. Issue #42 remains OPEN/BLOCKING. Exact-head validation for subsequent continuity commits is pending. No client communication was sent; no backend, schema, migration, authentication, persistence, uploads, merge or deployment occurred.
+
+
+## Exact-head validation of client decision pack correction
+
+- PR #82 head `5750349092f35056454a4291a7df8df49f50c758` passed Documentation Quality run #52124642495 / job #161177282332 on GitHub-hosted Ubuntu 24.04. The workflow checked out merge ref `a843427` (PR head merged into stacked base `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`); all 16 Python tests passed, including the new client decision-pack upload wording regression, and repository documentation validation passed (required files, UTF-8, local links).
+- This validates documentation integrity/static consistency only, not OpenAPI schema/runtime, Laravel/API, DB, auth, upload security or host capability.

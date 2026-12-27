@@ -49,20 +49,21 @@ Choose one representation:
 **Decision:** ☐ A ☐ B ☐ C  
 **Required options / timezone / constraints:** ______________________________
 
-## 3. Customer image uploads
+## 3. Customer image uploads — excluded by default
 
-Current shared PRD/Security proposal:
+**Current Phase 1 baseline:** customer request-image uploads are excluded. The public request form/API has no attachment fields, and no request-attachment table, endpoint, storage object or migration is authorized.
 
-- JPEG, PNG, WebP
-- Maximum 5 MB per image
-- Maximum 3 images per request
-- Private storage; every read requires authorization
-- Direct multipart is the preferred initial transport
+This is separate from admin/content-media operations for approved published website content. Do not reuse the content-media contract for private request attachments.
 
-**Decision:** ☐ Approve proposal ☐ Approve with changes ☐ No uploads in Phase 1  
-**Changes:** ______________________________
+**Decision if the client wants to change the scope:**
+- ☐ Keep the current Phase 1 baseline: no customer request-image uploads.
+- ☐ Request a formal Phase 1 scope change for customer request-image uploads (approval does not itself freeze technical implementation).
+- ☐ Defer uploads to a later phase.
 
-The total HTTP request-body limit cannot be finalized until the actual hosting plan, proxy and PHP limits are verified. No upload endpoint or migration may be frozen before this check. If direct multipart is not supported, a separate temporary-upload token lifecycle must be reviewed.
+Historical values discussed in earlier drafts — JPEG/PNG/WebP, 5 MB per image and maximum 3 images — are unapproved proposals only. No transport is preferred or selected. Only after explicit owner approval must engineering verify the purchased host, reverse-proxy/PHP/total-body limits and private-storage/private-delivery capability, then propose a separate executable contract for approval. Direct multipart versus temporary upload, limits, retention, cleanup and authorization must not be inferred.
+
+**Decision / scope-change reference:** ______________________________  
+**Conditions / required evidence:** ______________________________
 
 ## 4. General administrator notes — Phase 1 scope boundary, not a pending decision
 
@@ -121,7 +122,7 @@ Do not share passwords, API keys, session cookies or private credentials in this
 |---|---|---|---|---|
 | Status transitions |  | Pending |  |  |
 | Preferred contact time |  | Pending |  |  |
-| Upload policy |  | Pending |  |  |
+| Customer request-image uploads | No uploads in current Phase 1 baseline; any inclusion requires explicit scope change and verified host/private-storage evidence | Excluded by default; change request pending only if client wants the capability |  |  |
 | General admin notes | Not a Phase 1 decision | Excluded from baseline; formal scope/data-model change required for reintroduction | 2026-12-25 | Contract Decision Register §19 |
 | Retention / deletion |  | Pending |  |  |
 | Customer tracking reference |  | Pending |  |  |

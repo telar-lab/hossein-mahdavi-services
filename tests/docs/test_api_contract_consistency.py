@@ -13,6 +13,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         cls.inventory = (DOCS / "PHASE-1-ADMIN-API-OPERATION-INVENTORY.md").read_text(encoding="utf-8")
         cls.field_contract = (DOCS / "PHASE-1-API-FIELD-CONTRACT-REGISTER.md").read_text(encoding="utf-8")
         cls.api_contract = (DOCS / "API-CONTRACT.md").read_text(encoding="utf-8")
+        cls.database = (ROOT / "docs" / "05-database" / "DATABASE-DESIGN.md").read_text(encoding="utf-8")
         cls.openapi = (DOCS / "OPENAPI-CONTRACT-COVERAGE.md").read_text(encoding="utf-8")
         cls.decision_register = (ARCHITECTURE / "PHASE-1-CONTRACT-DECISION-REGISTER.md").read_text(encoding="utf-8")
         cls.client_decision_pack = (ARCHITECTURE / "PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md").read_text(encoding="utf-8")
@@ -68,6 +69,55 @@ class ApiContractConsistencyTests(unittest.TestCase):
             self.openapi.count("Do not expose stack traces, SQL details, storage paths, secrets, session values or private attachment URLs."),
             1,
         )
+
+
+    def test_customer_request_attachments_remain_conditional_across_contracts(self):
+        self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
+        self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
+        self.assertIn("unless owner-approved", self.openapi)
+        self.assertIn("excluded unless separately owner-approved", self.field_contract)
+        self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
+
+    def test_multipart_transport_is_not_implied_for_customer_request_images(self):
+        self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
+        self.assertIn("no transport is selected for them before host/private-storage evidence", self.openapi)
+        self.assertNotIn("multipart/form-data is the current preferred initial upload proposal", self.openapi)
+        self.assertNotIn("direct multipart as the initial preferred path", self.openapi)
+        self.assertIn("POST `/admin/media`", self.openapi)
+        self.assertIn("request attachments excluded", self.openapi)
+
+    def test_upload_decision_register_and_database_acceptance_do_not_assume_uploads(self):
+        self.assertIn("No request-image transport or file limits are selected before owner approval", self.decision_register)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only", self.decision_register)
+        self.assertNotIn("direct multipart preference", self.decision_register)
+        self.assertNotIn("direct multipart as preferred initial upload transport", self.decision_register)
+        self.assertIn("if private request attachments are separately owner-approved", self.database)
+        self.assertNotIn("private attachments are protected;", self.database)
+
+    def test_openapi_and_api_contract_have_no_stale_request_upload_defaults(self):
+        self.assertNotIn("API now prefers direct multipart", self.openapi)
+        self.assertNotIn("shared provisional JPEG/PNG/WebP", self.openapi)
+        self.assertIn("Customer request-image upload scope/limits", self.openapi)
+        self.assertIn("Excluded from Phase 1 unless explicitly owner-approved", self.openapi)
+        self.assertIn("No request-image transport or file limits are selected before owner approval", self.openapi)
+        self.assertIn("private request-attachment operations are excluded unless separately owner-approved", self.api_contract)
+        self.assertNotIn("media supports scoped content upload/attach/delivery and private request attachment reads", self.api_contract)
+
+    def test_client_decision_pack_does_not_present_stale_upload_proposal(self):
+        self.assertIn("Customer image uploads — excluded by default", self.client_decision_pack)
+        self.assertIn("no customer request-image uploads", self.client_decision_pack)
+        self.assertIn("No transport is preferred or selected", self.client_decision_pack)
+        self.assertIn("Historical values discussed in earlier drafts", self.client_decision_pack)
+        self.assertNotIn("Direct multipart is the preferred initial transport", self.client_decision_pack)
+        self.assertNotIn("Current shared PRD/Security proposal", self.client_decision_pack)
+
+    def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
+        self.assertIn("actor identity/type (exact representation unresolved)", self.database)
+        self.assertIn("system vs administrator", self.database)
+        self.assertIn("stale updates cannot overwrite newer status", self.database)
+        self.assertIn("history-write failure rolls back the status change", self.api_contract)
+        self.assertIn("ST-010", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

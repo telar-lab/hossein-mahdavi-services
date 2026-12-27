@@ -15,11 +15,11 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 - API base path `/api/v1`; HTTPS outside local development.
 - Request creation requires full name, phone, service, city and area. Service must be active/published.
-- Optional fields: exact address, description, attachment(s), preferred-contact time. Preferred contact means time, not channel; exact representation remains undecided.
+- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select and means time, not channel; options and persisted representation remain undecided. Customer attachments are excluded unless explicitly owner-approved.
 - Initial status is `new`; request and initial history insertion are atomic.
 - Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; transition edges and reopening remain unapproved.
 - `Idempotency-Key` UUID per logical submission; same key/same normalized payload replays original success; different payload returns `409 IDEMPOTENCY_CONFLICT`; persist only a hash with a unique constraint. Key lifetime follows request retention.
-- Attachments, if enabled, are private and every read requires authorization. Proposed type/count/size limits are provisional pending approval and host evidence.
+- Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private, every read requires authorization, and type/count/size limits remain provisional pending host evidence.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
 - Pagination proposal: page default 1; per_page default 10, min 1, max 100; deterministic order includes unique tie-breaker. Unknown sort/filter keys rejected.
 - No success response before transaction commit. Never expose stack traces, SQL details, secrets, storage paths, session values or private attachment URLs.
@@ -47,9 +47,11 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 ### 3.2 Uploads and private media
 
+**Conditional suite boundary:** MED-001–009 cover customer request attachments only. They are applicable/executable only if request-image uploads are explicitly approved for Phase 1 and host/private-storage gates close. If uploads are not approved, these cases remain out of Phase 1 and must not be interpreted as a commitment to implement request uploads. MED-010 onward covers separate admin/content-media behavior.
+
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
-| MED-001 | Valid image within final limits | Accept only after types/count/size and host limits approved | Decision + Host |
+| MED-001 | Valid customer request image within final limits | Applicable only if request-image upload is explicitly owner-approved; accept only after type/count/size and host limits are approved | Owner decision + Host |
 | MED-002 | Spoofed MIME/extension | Validate signature and decoded content; reject mismatch | Implementation |
 | MED-003 | Malformed or non-image payload | Reject safely; no public exposure | Implementation |
 | MED-004 | File/count/body limit exceeded | Stable 413/422; no partial request or orphan files | Decision + Host |
@@ -61,6 +63,8 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 ### 3.3 Status lifecycle and history
 
+**Atomicity invariant:** request creation and its single initial `new` history event commit in one transaction. Each approved status transition and exactly one immutable history event commit in one transaction; history-write failure rolls back the state change. Concurrent stale updates must be rejected or safely retried and must never overwrite a newer state. Actor type/identity, initial system-vs-admin attribution and history readability after admin deactivation remain schema/contract decisions.
+
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
 | ST-001 | Create request | Initial state exactly `new`; one initial history event | Implementation |
@@ -71,6 +75,8 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | ST-006 | Update/delete existing history event | No mutation endpoint; history append-only | Implementation |
 | ST-007 | Add event note | Note bound to that event, actor and timestamp; no general notes resource | Implementation |
 | ST-008 | Reopen completed/cancelled request | Follow approved terminal/reopen policy; currently blocked | Decision |
+
+| ST-010 | Stale concurrent status update | A stale writer cannot overwrite a newer committed status; use conditional update/version or row locking and return a stable conflict | Implementation + DB |
 
 ### 3.4 Authentication and authorization
 
@@ -256,7 +262,7 @@ The following cases close operation-level gaps between the candidate inventory a
 | REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
 | REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
 | DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
-| ST-009 | Status history ordering and server attribution | History is returned in deterministic chronological order; actor and timestamp are server-derived; initial event has null old_status and system actor; existing events cannot be edited/deleted. | Implementation |
+| ST-009 | Status history ordering and server attribution | History is returned in deterministic chronological order; timestamp is server-derived; initial event has null old_status; actor type/identity and system-vs-admin attribution remain unresolved; existing events cannot be edited/deleted. | Contract + implementation |
 | SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
 | SVC-010 | Create service defaults and required fields | New service is draft and inactive; required title/slug/description validated; invalid/unknown fields rejected; no public exposure. | Implementation |
 | SVC-011 | Read service in any admin lifecycle state | Authorized admin can read draft/published/archived service; unknown ID returns safe 404; public routes still hide non-published/inactive records. | Implementation |

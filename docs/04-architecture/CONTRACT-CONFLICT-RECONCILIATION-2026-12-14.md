@@ -90,3 +90,17 @@ The PRD permits an optional note on a status-history event. This is not the same
 ## Technical API defaults added — 2026-12-14
 
 The API Contract and OpenAPI coverage now propose an idempotency key (UUID per logical submission, SHA-256 hash stored uniquely with the request, same-payload replay, 409 on different-payload reuse, lifetime follows request retention), deterministic page/per_page pagination (default 10, max 100), stable error codes, named rate-limit buckets, and direct multipart as preferred initial upload transport with the shared provisional PRD/Security image limits. These are engineering proposals, not a frozen OpenAPI file. Host-dependent body limits and numeric rate thresholds remain open.
+
+
+## Cross-layer contract correction — 2026-12-26
+
+The later Issue #42 audit supersedes any earlier implication that customer request-image uploads are already an approved Phase 1 capability. They are conditional and excluded from the baseline unless explicitly approved by the owner; if approved, host/proxy/PHP limits and private-storage/delivery must be evidenced before contract freeze. Until then, omit request attachment fields, relation/table, endpoint, storage objects and migrations. Historical JPEG/PNG/WebP and 5 MB × 3 values are proposals only.
+
+Additional aligned rules:
+- Preferred contact remains an optional Select; options and persisted representation are unresolved.
+- `request_reference` is the proposed canonical domain/API term for the non-guessable reference, distinct from internal ID; physical column naming and customer disclosure/lookup remain unresolved.
+- Request creation plus exactly one initial `new` history event is atomic. Each approved status transition plus exactly one immutable event is atomic; history-write failure rolls back; stale concurrent updates cannot overwrite newer state.
+- History actor type/identity, initial system-vs-admin attribution and historical readability after administrator deactivation must be explicitly resolved; a nullable user ID alone is not a complete actor contract.
+- Admin request paths are relative to `/api/v1`; canonical full paths are recorded in API Contract.
+
+These corrections are documentation-only. Issue #42 remains OPEN/BLOCKING. No backend, migrations, upload implementation or deployment is authorized.

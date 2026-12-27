@@ -45,22 +45,28 @@ Cookie-authenticated state-changing requests require CSRF protection. CORS must 
 
 Validate all input server-side. Use parameterized ORM/query operations. Escape output by default. If rich text is allowed, sanitize against a strict HTML allowlist. Prevent SQL injection, XSS, mass assignment, unsafe redirects, and path traversal.
 
-## 8. File upload security
+## 8. File and media security
 
-Initial proposal:
-- JPEG, PNG, WebP only.
-- Maximum 5 MB per image.
-- Maximum 3 images per request.
+### 8.1 Customer request attachments — excluded unless explicitly approved
 
-Final limits must match product/API and hosting capacity. Validate file signature/content and actual MIME, re-encode images where appropriate, generate random stored names, enforce request-size limits, and reject executable or malformed files. Store customer attachments privately and authorize every read. Temporary upload references must be unguessable, expire, be bound to the intended workflow, and be single-use. Clean orphaned temporary files.
+Customer image uploads are **not included in the Phase 1 baseline** unless the owner explicitly approves a scope change. Until that approval and verified host/private-storage evidence are recorded:
+- Do not accept attachment fields in public request submission.
+- Do not create request-attachment tables, migrations, upload endpoints, storage objects or UI upload controls.
+- Do not expose provisional file formats, per-file limits or image counts as product promises.
+
+If request attachments are later approved, define a separate request-scoped private-media contract. Verify reverse-proxy, PHP and total-body limits and private storage first. Every read must enforce authorization for the owning request; private objects must never receive public URLs. Define MIME/signature validation, size/count limits, random names, retention, deletion, orphan cleanup and backup expiry before implementation.
+
+### 8.2 Administrator content media — separate capability
+
+Content media for approved services, portfolio entries, articles and settings is a distinct admin operation, not a request attachment. It remains subject to the approved media-operation inventory and the unresolved MIME, size, storage, staging, publication-association, retention and host-capability decisions. A media visibility flag alone is not authorization. Public delivery must be relation/publication-aware; draft or unattached staged media must not be exposed. Do not reuse a content-media endpoint for private request attachments.
 
 ## 9. Abuse controls
 
-Apply rate limits, honeypot or equivalent low-friction anti-bot controls, duplicate/retry protection, field length limits, and monitoring. CAPTCHA may be introduced only if abuse warrants it and must remain accessible.
+Apply rate limits, honeypot or equivalent low-friction anti-bot controls, duplicate/retry protection, field length limits, and monitoring. CAPTCHA may be introduced only if abuse warrants it and must remain accessible. Numeric thresholds and retry behavior must be frozen in the security/API contract; the previously suggested five-failures-per-fifteen-minutes login threshold is a proposal, not an approved production value.
 
 ## 10. Privacy and logging
 
-Collect only data required for service follow-up. Define request retention/deletion/anonymization before Production. Separate:
+Collect only data required for service follow-up. Define request retention/deletion/anonymization, legal-hold behavior, backup expiry and audit-log retention before Production. Separate:
 - Application logs
 - Security event logs
 - Administrative audit logs
@@ -77,7 +83,7 @@ No credentials, API keys, production exports, or private customer data in Git. U
 
 ## 13. Backup and recovery
 
-Backups must be access-controlled and encrypted where supported. Define backup frequency, retention, recovery point objective (RPO), recovery time objective (RTO), offsite copy where feasible, and a restore runbook. Test restore before Production acceptance.
+Backups must be access-controlled and encrypted where supported. Define backup frequency, retention, recovery point objective (RPO), recovery time objective (RTO), offsite copy where feasible, and a restore runbook. Test restore before Production acceptance. RPO/RTO, backup expiry and incident ownership require owner/host evidence; do not invent targets.
 
 ## 14. Incident response
 
@@ -87,11 +93,22 @@ Define severity levels, containment steps, credential/session revocation, eviden
 
 - HTTPS and security headers verified.
 - No public registration or default credentials.
-- Login/session/CSRF/CORS behavior tested.
+- Login/session/CSRF/CORS behavior tested against the actual origin topology.
 - All admin API actions enforce server authorization.
-- IDOR/BOLA tests cover private request data and attachments.
-- Upload validation and private delivery tested.
-- Rate limits and abuse controls verified.
+- IDOR/BOLA tests cover private request data and any approved private attachments.
+- Content-media publication/delivery boundaries and any approved private-media delivery are tested.
+- Rate limits and abuse controls verified against approved numeric policy.
 - Secrets absent from repository/build/logs.
 - Backup restore procedure tested.
+- Retention, deletion/anonymization and incident responsibilities approved and implemented.
 - Critical dependency/security findings resolved or formally accepted.
+
+## 16. Contract alignment checkpoint — 2026-12-27
+
+This section is aligned with Issue #42 and PR #82 head `acc8d86247dea02b8686b294ab2dcf28d0fec18e`:
+- Customer request-image attachments are excluded from the Phase 1 baseline unless explicitly owner-approved; their provisional formats/limits are not approved.
+- Admin content media remains a separate capability with its own operation, visibility and publication rules; it is not a request attachment.
+- Preferred contact remains an optional Select, with option values and persisted representation unresolved.
+- Sanctum origin/session/CSRF/CORS/cookie/trusted-proxy settings remain dependent on verified domain and host topology.
+- Numeric rate limits, recovery channel, retention/deletion/anonymization, backup/log retention, RPO/RTO and incident ownership remain open decisions/evidence.
+- This document is a security baseline, not a frozen security configuration, runtime proof, implementation authorization or Production approval. Issue #42 remains OPEN/BLOCKING.
