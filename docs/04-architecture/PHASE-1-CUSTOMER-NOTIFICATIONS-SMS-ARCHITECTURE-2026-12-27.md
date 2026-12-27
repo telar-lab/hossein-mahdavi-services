@@ -97,7 +97,7 @@ Only transitions permitted by the owner-approved status matrix may emit their co
 - `pending`: outbox item waiting for worker.
 - `processing`: leased by a worker.
 - `submitted`: provider accepted the send request; delivery not yet confirmed.
-- `delivered`: provider receipt confirms delivery.
+- `delivered`: authenticated provider delivery report/callback confirms delivery to the handset.
 - `failed_retryable`: transient failure eligible for bounded retry.
 - `failed_permanent`: permanent failure or retry budget exhausted.
 - `cancelled`: deliberately suppressed before provider submission.
@@ -117,7 +117,7 @@ Provider-specific statuses must map into this stable internal vocabulary. Unknow
 
 ## 6. Customer reference and privacy
 
-Every accepted request already receives a unique, server-generated `request_reference` with at least 128 bits of entropy. This architecture now recommends disclosing that reference in the customer acceptance SMS and on the post-submit success screen so the customer can quote it when contacting the business.
+Every accepted request already receives a unique, server-generated `request_reference` with at least 128 bits of entropy. The owner-authorized behavior is to disclose that reference in the accepted response, customer acceptance SMS and post-submit success screen so the customer can quote it when contacting the business.
 
 The reference is not an access token. Phase 1 does not provide a public request lookup page/API, does not return private request details from a reference-only query, and does not allow reference possession to authorize changes. If a later customer self-service tracking feature is required, it must use a separate authentication/verification design (for example a verified one-time challenge) and a reviewed data-minimizing response contract.
 
@@ -160,7 +160,7 @@ Add the following logical entities to the Phase 1 schema. Exact SQL types, index
 
 ## 8. Provider adapter and operational readiness
 
-The first provider must be selected through a short technical/commercial comparison, not by hard-coding the provider mentioned in an example. Evaluate:
+SMS.ir is the preferred first integration target because Otragh already has a documented SMS.ir integration. Keep the application provider-neutral and validate the client's own account/plan/line before implementation. Evaluate:
 
 - Iranian mobile-network delivery coverage and delivery receipt quality.
 - Transactional/template-based sending and the template approval workflow.
@@ -294,3 +294,17 @@ This PR is documentation-only. It does not create database migrations, Laravel s
 - Arianet SMS documentation (alternative provider reference only; templates, API scopes and delivery reports): https://docs.ariaservice.net/en/sms/api and https://docs.ariaservice.net/en/panel/sms
 
 These references support general privacy/security and provider-integration design. They do not establish which privacy/telecom law applies to the client's actual operation, select a provider, verify provider availability or pricing, or replace local legal review.
+
+
+### SMS.ir adapter contract (preferred first target)
+
+- Authentication: send the provider API key only in the X-API-KEY HTTP header over HTTPS. Never place it in a query string, client bundle, browser storage, source control or logs.
+- Transactional send: use the provider's service-line template/pattern operation POST /v1/send/verify with the client's approved templateId and allowlisted parameters. The SMS.ir documentation describes this route for service notifications and says it supports delivery to numbers that have blocked promotional messages. Do not substitute generic bulk/marketing send for transactional templates.
+- Delivery status: persist the returned provider messageId. Poll GET /v1/send/{messageId} or GET /v1/send/pack/{packId} on a bounded schedule. The report includes provider deliveryState and deliveryDateTime; do not persist or log the full returned messageText/mobile fields.
+- Initial deliveryState mapping: 1 = delivered to handset; 2 = not delivered to handset (failed); 3 = processing in telecom (submitted/processing); 4 = not delivered to telecom (failed); 5 = reached telecom (not proof of handset delivery; keep submitted/processing); 6 = provider error (failed); 7 = provider blacklist (suppressed/permanent failure). Preserve unknown raw numeric codes in sanitized metadata and map conservatively.
+- Sender line and balance: use GET /v1/line and the provider credit endpoint only for health/status display; never infer that a line is service-enabled solely because it appears in the account.
+- Sandbox: create a dedicated Sandbox API key in the provider developer panel and use the same API paths with that key. The provider documents simulated responses without real SMS or credit deduction and notes that Sandbox reports are not persisted. Therefore Sandbox validates request shape and adapter handling only; it does not prove carrier delivery. Before enabling customer sends, perform one explicitly approved low-cost smoke test to a verified administrator-controlled number on the client's production service line.
+- Error mapping: classify authentication, inactive key/account, IP restriction, rate limit, invalid line, insufficient balance, invalid destination, missing/unapproved template and line activation errors as permanent/configuration failures; do not retry them automatically. Treat transient server/network errors as retryable only within the configured budget.
+- Provider version drift: pin the tested API contract and record date/version evidence. Re-check the official documentation before implementation and whenever provider behavior changes.
+
+Official source: https://sms.ir/rest-api/ (service-line Verify, X-API-KEY, report endpoints, Sandbox, and provider/delivery status codes).
