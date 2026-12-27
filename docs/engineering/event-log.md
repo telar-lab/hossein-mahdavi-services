@@ -262,3 +262,12 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## 2026-12-27 — Owner-authorized transactional notifications and SMS architecture
+
+- Owner explicitly delegated product/technical decisions and directed that all appropriate customer notifications be designed and included, with an SMS panel integration and provider-side templates prepared.
+- Added docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md, including event catalogue, transactional outbox, provider adapter, retries, delivery polling/callback fallback, security, admin controls and Persian templates DG-SMS-001–007.
+- Added docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md and reconciled PRD, Database Design, API Contract, OpenAPI coverage, field register, operation inventory, security and contract test matrix.
+- SMS.ir selected as preferred first integration target (not yet a live client account); its official REST guide documents service template send, message/pack reports and a Sandbox. Since a webhook is not evidenced in its published REST guide, the design supports scheduled report polling. No provider account/line/API key or template was created.
+- Owner-authorized product defaults: status transition graph, terminal states, callback-time windows and request-reference disclosure. No public lookup API.
+- PR #85 branch docs/phase-1-customer-notification-sms-architecture; latest SHA to be verified after all continuity/test changes. Issue #42 remains OPEN/BLOCKING. Documentation only; no backend, migration, queue, provider activation, live send, merge or deployment.
