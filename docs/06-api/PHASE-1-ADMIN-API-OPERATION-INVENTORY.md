@@ -11,7 +11,7 @@ The Admin UX Roadmap defines the actual Phase 1 admin navigation as Login, Dashb
 
 Therefore:
 - Core admin resources: requests, services, portfolio projects, articles, business settings.
-- Related embedded resources: service category lookup, article category lookup, portfolio image/gallery operations, media upload/attach/detach, private request attachments.
+- Related embedded resources: service/article category lookup, portfolio gallery relations and shared content-media upload/attach/detach. Request attachment resources are excluded.
 - Redirect persistence/creation is a supporting capability triggered by published slug changes; no standalone redirect-management screen is established in the current Admin UX scope.
 - Do not create separate category/media/redirect admin screens or broad CRUD APIs without an approved scope change.
 
@@ -192,7 +192,7 @@ The field-level contract uses featured-media references across services, portfol
 | Candidate operation ID | Method / path or layer | Auth / protection | Coverage |
 |---|---|---|---|
 | `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads shared content media only; stores it private and returns opaque id plus safe metadata. Resource attachment validates relation compatibility. Request attachments are excluded. No media-library CRUD/purge screen. |
-| `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers public content media only; never staged files or private request attachments. |
+| `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers approved public content media only; never staged/private files. Not a public API operation in OpenAPI. |
 | Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media class/eligibility and attach the media reference transactionally with the resource mutation. |
 | `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
 | `publicRedirectResolve` | Next.js server/route layer | Public read | RED-005–008 |
@@ -220,7 +220,7 @@ The Section 3 operation rows now reference stable candidate test IDs. The supple
 | `adminMediaUpload` | MED-014–018; upload policy/host gates |
 | `publicMediaRead` | MED-019/020; publication eligibility and private-class isolation |
 | Resource create/update media attachment | MED-016/017/024; media-class and relation compatibility |
-| Request multipart attachment handling | REQ-001–014; MED-001–009; owner/host gates |
+| ~~Request multipart attachment handling~~ | Excluded from Phase 1 by owner-authorized scope; no field/table/relation/endpoint/storage/UI/migration |
 | `publicRedirectResolve` | RED-005–008 |
 
 IDs are acceptance design, not executable tests. Before OpenAPI authoring, verify that each operation has a request/response DTO, exact auth/CSRF/rate-limit policy, privacy/cache classification, success/error mapping and query allowlist. No operation is considered implementation-ready solely because it appears in this inventory.
