@@ -146,5 +146,26 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("minimal non-PII tombstone", self.api_contract)
 
 
+    def test_idempotency_fingerprint_is_represented_across_database_and_openapi_contracts(self):
+        self.assertIn("idempotency_payload_hash", self.database)
+        self.assertIn("idempotency_payload_version", self.database)
+        self.assertIn("versioned fingerprint of the canonical normalized allowlisted payload", self.openapi)
+        self.assertIn("Concurrent same-key submissions must converge on one request", self.openapi)
+        self.assertIn("versioned SHA-256 fingerprint", self.decision_register)
+
+    def test_handoff_does_not_keep_superseded_upload_or_admin_notes_decisions(self):
+        current = (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8")
+        self.assertIn("Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved", current)
+        self.assertIn("General mutable admin notes are resolved as excluded from Phase 1", current)
+        self.assertNotIn("Direct multipart is preferred only if host request-size constraints support it.", current)
+        self.assertNotIn("General admin-note inclusion and, if included", current)
+
+    def test_history_actor_foreign_key_preserves_events_after_account_deactivation(self):
+        fk = (ROOT / "docs" / "05-database" / "FOREIGN-KEY-AND-DELETE-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("request_status_histories.actor_user_id", fk)
+        self.assertIn("SET NULL with a minimal immutable actor-label snapshot", fk)
+        self.assertIn("history remains readable after deactivation", fk)
+
+
 if __name__ == "__main__":
     unittest.main()
