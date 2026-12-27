@@ -1,15 +1,13 @@
 # Phase 1 OpenAPI Contract Coverage Matrix — HM-SERVICE-001
 
 **Version:** 0.2.0  
-**Status:** Engineering coverage draft; not an approved API contract or implementation authorization  
+**Status:** Engineering coverage matrix; a scoped OpenAPI 3.1 request/notification contract exists, but this matrix is not complete Phase 1 API coverage or implementation authorization  
 **Related:** Issue #42; `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`; `docs/06-api/API-CONTRACT.md`; ADR-0001  
 **Reviewed:** 2026-12-24
 
 ## 1. Purpose
 
-This matrix converts the existing API baseline into a traceable OpenAPI worklist. It deliberately distinguishes known product scope from unresolved policy and host decisions. It does not silently freeze unresolved behavior.
-
-OpenAPI target: 3.1.x. The machine-readable specification must be added only after the request, status, authentication-origin, upload and privacy decisions below have been resolved sufficiently to define stable schemas. A syntactically valid but materially misleading schema is not an acceptable substitute.
+This matrix converts the existing API baseline into a traceable OpenAPI worklist. It distinguishes owner-authorized product scope from remaining legal, privacy, host and DTO evidence gates. A scoped OpenAPI 3.1.0 file already exists for request intake and notifications; this matrix tracks the remaining resource families. A syntactically valid but materially misleading or falsely complete schema is not acceptable.
 
 ## 2. Contract rules already supported by repository evidence
 
@@ -19,7 +17,7 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 - Error envelope: `success: false`, safe `message`, optional field-level `errors`, stable machine-readable `code`.
 - Admin operations require server-side authorization; frontend route guards are not security controls.
 - Public content endpoints expose active and published records only. Draft/inactive records are not publicly addressable.
-- Private request data and customer attachments must never be exposed through shared/public caching or unauthenticated media URLs.
+- Private request data must never be exposed through shared/public caching or unauthenticated media URLs. Customer request attachments are excluded from Phase 1; any future private media capability requires its own authorization and retention contract.
 - Phase 1 pagination uses `page=1` and `per_page=10` by default, with `per_page` bounded from 1 to 100; paginated responses use `meta.pagination.{page,per_page,total,last_page}` and deterministic ordering includes a unique tie-breaker.
 - Sort and filter fields must be allowlisted; untrusted query values must not be interpolated into SQL.
 - Public request creation requires an `Idempotency-Key` UUID per logical submission; store a hash of the key plus a versioned HMAC-SHA-256 fingerprint of the canonical normalized allowlisted payload using a server-side secret; same key/same fingerprint replays the accepted result; same key/different fingerprint returns `409 IDEMPOTENCY_CONFLICT`. Concurrent same-key submissions must converge on one request and one initial history event; the unique-key loser re-reads the committed winner and compares fingerprints. The idempotency guarantee follows request retention unless a separate minimal tombstone policy is explicitly approved.
