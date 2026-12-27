@@ -212,7 +212,7 @@ Database Design and API Contract have now been updated on this branch to impleme
 
 API Contract and OpenAPI Coverage propose: UUID `Idempotency-Key` with SHA-256 hash stored uniquely with request; same-payload replay and 409 conflict on key reuse with a different payload; key lifetime follows request retention; page/per_page pagination default 10/max 100/min 1 with deterministic ordering; stable machine error catalogue; named rate-limit buckets; and status-history notes scoped to one immutable event. Customer request-image uploads remain excluded unless owner-approved; no transport is selected before verified host/private-storage evidence. Historical file type/count/size values remain proposals only. These are engineering proposals, not a frozen OpenAPI schema.
 
-Still owner/client/host-dependent: status transition graph and reopening; Persian labels; preferred-time representation; request/attachment retention and deletion/anonymization; total upload request-body limit and host transport feasibility; Sanctum origin topology; public tracking-reference disclosure. General mutable admin notes are not a pending Phase 1 decision; they are excluded from the baseline, and reintroduction requires formal scope/data-model change. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
+Still owner/client/legal/host-dependent: request/attachment retention and deletion/anonymization; total upload request-body limit and host transport feasibility; Sanctum origin topology; jurisdiction-specific privacy/telecom review; numeric rate limits; backup/restore, RPO/RTO and incident ownership. General mutable admin notes are not a pending Phase 1 decision; they are excluded from the baseline, and reintroduction requires formal scope/data-model change. No backend, migrations, auth, request persistence or private-upload implementation is authorized until these gates and executable exact-head contract tests pass.
 
 
 
@@ -281,7 +281,7 @@ The follow-up engineering audit is recorded in [Phase 1 Lifecycle, History, Idem
 - PR #84 latest head: f0d6a3e53c73eba261c29228d7766240f276d3ee; base: PR #83 head b542a2f827049c6cee31b90188caa8ff9e9372a6.
 - Documentation Quality run #52126481487 / job #161183137276 completed SUCCESS on GitHub-hosted Ubuntu 24.04. All 23 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps completed successfully.
 - Cross-layer updates: Database Design now models a versioned HMAC-SHA-256 payload fingerprint (server-side secret) alongside the SHA-256 hash of the random idempotency key; API Contract/OpenAPI/Decision Register specify same-key replay, conflicting payload behavior, concurrent same-key convergence and the request-retention boundary. The HMAC secret is never stored/logged; matching verification keys must remain available for the idempotency-record lifetime. FK Matrix proposes SET NULL plus a minimal actor-label snapshot for controlled account deletion, while administrator deactivation preserves history. Current Handoff upload/admin-notes baseline was corrected.
-- The transition graph and actor schema remain recommendations, not owner approvals. Numeric rate limits, recovery channel, data/log/backup retention, RPO/RTO, incident responsibility, tracking disclosure, preferred-time semantics and host/domain evidence remain open.
+- The transition graph and actor schema are now owner-authorized engineering baselines. Numeric rate limits, recovery channel, data/log/backup retention, RPO/RTO, incident responsibility, tracking disclosure, preferred-time semantics and host/domain evidence remain open.
 - Documentation CI is not OpenAPI syntax/runtime, Laravel/API, MySQL/migration, authentication/session, host, upload-security or Production validation. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No implementation, merge or deployment occurred.
 
 ## Security and operations reconciliation continuation — 2026-12-27
@@ -313,3 +313,14 @@ The project owner has explicitly delegated product/technical decisions and instr
 **Still gated by evidence, not by a customer workshop:** provider comparison/selection, account and billing ownership, legal entity/brand and sender-line approval, API scopes and credentials, local telecom/privacy review, actual provider template approval, hosting worker/queue/webhook feasibility, and final retention/deletion rules. Do not use Telar Otragh Lab's SMS credentials/account for this client by default. Do not create or activate live templates until a client-owned provider account and sender line are verified.
 
 This decision adds Phase 1 notification design and eventual admin controls/API/database/test coverage. It does not authorize migrations, backend implementation, provider purchase, credentials, live sends, merge or deployment. Issue #42 remains OPEN/BLOCKING until the complete executable contract and host/security gates close.
+
+
+## 20. Status-history actor model — owner-authorized engineering default — 2026-12-27
+
+- request_status_histories.actor_type is required enum system/admin.
+- Initial request creation event is actor_type=system with a non-PII role label «سامانه».
+- Admin-driven transitions use actor_type=admin, nullable actor_user_id FK with ON DELETE SET NULL, and non-PII actor_label_snapshot «مدیر».
+- Administrator deactivation revokes all active sessions but does not delete the account or history. If a separately authorized legal erasure removes the account row, SET NULL preserves history and the non-PII role label.
+- History remains append-only; corrections use a compensating event, never mutation/deletion of an existing event.
+
+This resolves actor type and initial system-vs-admin attribution as engineering decisions. Exact SQL type/index and migration implementation remain part of schema freeze and CI.
