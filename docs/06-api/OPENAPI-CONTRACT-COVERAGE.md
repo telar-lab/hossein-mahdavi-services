@@ -14,7 +14,7 @@ OpenAPI target: 3.1.x. The machine-readable specification must be added only aft
 ## 2. Contract rules already supported by repository evidence
 
 - API base path: `/api/v1`; HTTPS outside local development.
-- JSON for resource operations; multipart/form-data is the current preferred initial upload proposal, subject to host/request-size evidence.
+- JSON is the default for resource operations. Multipart/form-data is scoped to explicitly approved upload operations; the separate admin/content-media candidate is not customer request-image intake. Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved, and no transport is selected for them before host/private-storage evidence.
 - Body-bearing 200/201 success envelope: `success: true`, optional `message`, required typed `data`, optional `meta`; paginated responses use `meta.pagination`.
 - Error envelope: `success: false`, safe `message`, optional field-level `errors`, stable machine-readable `code`.
 - Admin operations require server-side authorization; frontend route guards are not security controls.
@@ -126,7 +126,7 @@ The following engineering contracts do not change product scope. They are suffic
 11. Never expose sequential database identifiers as public authorization tokens or customer tracking secrets.
 12. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
 13. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
-14. Use the shared provisional image policy from PRD/Security (JPEG/PNG/WebP, 5 MB/image, max 3) and direct multipart as the initial preferred path. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
+14. For the separate admin/content-media candidate, multipart transport and file constraints remain subject to owner media policy and verified host limits. Customer request-image uploads are not a Phase 1 capability by default: only after explicit owner approval may a transport be selected; JPEG/PNG/WebP, 5 MB/image and max 3 are historical proposals, not approved limits. Freeze total body size only after host/proxy/PHP limits are verified. `413 UPLOAD_TOO_LARGE` and `415 UNSUPPORTED_MEDIA_TYPE` apply only to enabled upload operations and finalized media constraints.
 15. Status-history `note` is an optional event-scoped reason attached to a specific status transition; it is not a freeform `admin_notes` field. General mutable admin notes are excluded from Phase 1; reintroduction requires formal owner-approved scope/data-model change.
 16. Keep secrets outside Git and browser bundles.
 
