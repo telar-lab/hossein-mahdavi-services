@@ -215,7 +215,7 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertIn("GET /auth/csrf-cookie", coverage)
         self.assertIn("POST /auth/admin/login", coverage)
         self.assertIn("identifier", api_contract)
-        self.assertIn("Generic invalid-credentials", security)
+        self.assertIn("generic 401", security)
         self.assertNotIn("/api/v1/auth/register", self.spec["paths"])
 
     def test_admin_login_and_session_contract_avoid_bearer_tokens_and_account_enumeration(self):
