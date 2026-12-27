@@ -30,10 +30,10 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 
 | Operation ID (proposed) | Method + API path | Capability | Auth | Matrix tests / gate |
 |---|---|---|---|---|
-| authCsrfBootstrap | GET `/api/v1/auth/csrf-cookie` | Browser CSRF/session bootstrap | Browser origin policy | AUTH-005 |
-| adminLogin | POST `/api/v1/auth/admin/login` | Single-admin login | Public + rate limit | AUTH-003/004 |
-| adminSessionRead | GET `/api/v1/auth/me` | Current admin identity | Admin session | AUTH-001/007 |
-| adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006 |
+| authCsrfBootstrap | GET `/api/v1/auth/csrf-cookie` | Browser CSRF/session bootstrap | Browser origin policy | AUTH-005; OpenAPI `bootstrapAdminCsrfCookie` |
+| adminLogin | POST `/api/v1/auth/admin/login` | Single-admin login using email-or-phone identifier | Public + CSRF + named login rate limit | AUTH-003/004; OpenAPI `loginAdmin` |
+| adminSessionRead | GET `/api/v1/auth/me` | Minimal current admin identity | Admin session | AUTH-001/007; OpenAPI `getAdminSession` |
+| adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006; OpenAPI `logoutAdmin` |
 | adminDashboardRead | GET `/api/v1/admin/dashboard` | Dashboard summary/recent requests | Admin session | DASH-001; AUTH-001/007 |
 | adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001; OpenAPI `listAdminServiceRequests` |
 | adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
@@ -80,6 +80,16 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | publicArticleCategoryList | GET `/api/v1/article-categories` | Active public article categories | Public | PUB-011 |
 | publicServiceRequestCreate | POST `/api/v1/service-requests` | Public request submission | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
 | publicRedirectResolve | GET path resolution at Next.js edge/server | Resolve approved old slug to canonical destination | Public read | RED-005–008 |
+
+### 3.1b Machine-readable authentication-operation status — 2026-12-27
+
+All four Phase 1 browser-session operations now have OpenAPI 3.1 paths and stable operationIds:
+- `authCsrfBootstrap` → `bootstrapAdminCsrfCookie`
+- `adminLogin` → `loginAdmin`
+- `adminSessionRead` → `getAdminSession`
+- `adminLogout` → `logoutAdmin`
+
+Login uses the generic `identifier` field (configured email or phone) plus password and a CSRF header. Invalid credentials produce a generic 401 without account enumeration. The current-session DTO is limited to internal decimal-string id, name, email and the single Phase 1 admin role. Logout invalidates the server-side session and returns 204. Cookie names/attributes, origin topology, CORS/stateful domains and trusted proxies remain host-gated; numeric thresholds, session expiry and recovery remain security gates.
 
 ### 3.1a Machine-readable request-operation status — 2026-12-27
 
