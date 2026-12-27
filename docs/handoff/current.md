@@ -354,8 +354,8 @@ Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integr
 
 ## 2026-12-27 — second-pass API/OpenAPI upload-boundary correction
 
-- A second cross-document audit found stale assumptions in OpenAPI Coverage: an old CON-05 table row still said the API preferred direct multipart and a legacy conflict row still implied shared JPEG/PNG/WebP, 5 MB/image and max-three values. Replaced these with the current rule: customer request-image uploads are excluded unless explicitly owner-approved; no transport or limits are selected before approval and verified host/private-storage evidence. Historical values remain proposals only.
-- Updated API Contract's operation-boundary summary to state that private request-attachment operations are excluded unless separately owner-approved and host/private-storage gates close. Scoped content-media upload/delivery remains a separate capability.
+- A second cross-document audit found stale assumptions in OpenAPI Coverage: an old CON-05 table row still said the API preferred direct multipart and a legacy conflict row still implied shared JPEG/PNG/WebP, 5 MB/image and max-three values. Replaced these with the current rule: customer request-image uploads are excluded from Phase 1; any future reintroduction requires a formal phase/scope change and verified host/private-storage evidence. Historical values remain unapproved proposals only.
+- Updated API Contract's operation-boundary summary to state that private request-attachment operations are excluded from Phase 1; future reintroduction requires a formal phase/scope change and host/private-storage evidence. Scoped content-media upload/delivery remains a separate capability.
 - Added regression test `test_openapi_and_api_contract_have_no_stale_request_upload_defaults` to prevent those old assumptions from returning.
 - Relevant commits: OpenAPI Coverage `a1566f964edb41dfbc2416f52effb61df4471ef0`; API Contract `8a6ba1249c0f3300d3b9a87d9f520186e34817ab`; regression test `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`.
 - Latest PR #82 head is `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`; exact-head Documentation Quality run has not yet appeared. Validation is pending, not PASS.
@@ -406,7 +406,7 @@ Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integr
 A follow-up audit of the latest PR #82 contract branch found two stale documentation implications after the request-upload exclusion had already been adopted: the Contract Decision Register still described a shared provisional customer-upload policy and listed confirmation of provisional upload limits as a client decision; OpenAPI Coverage listed upload-content/private-storage tests without restating the approval/enablement gate.
 
 Corrections on `docs/42-upload-conditional-boundary-audit`:
-- Decision Register now states customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved; any later scope change requires verified host/private-storage evidence and a separate contract. Admin content-media remains separate.
+- Decision Register now states customer request-image uploads are excluded from Phase 1; any future reintroduction is a formal phase/scope change requiring verified host/private-storage evidence and a separate contract. Admin content-media remains separate.
 - Upload security/validation tests are conditional on separately approved and enabled upload operations. The stale “shared provisional upload policy” and provisional-limit confirmation wording were removed.
 - Added regression tests `test_decision_register_does_not_reintroduce_request_upload_defaults` and `test_openapi_upload_tests_are_conditional_on_approved_enabled_operations`.
 
