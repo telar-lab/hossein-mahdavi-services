@@ -195,3 +195,13 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Transactional SMS control additions — 2026-12-27
+
+| Control ID | Requirement / application | Applicability | Status | Enforcement | Evidence / finding |
+|---|---|---|---|---|---|
+| NOTIF-01 | Transactional outbox is atomic with request/status events; delivery is asynchronous | Applicable | Planned | Application + database | Architecture and test matrix defined; no runtime implementation |
+| NOTIF-02 | Provider credentials and callback secrets remain server-side and least-privilege | Applicable | Planned | Secrets manager / environment + review | SMS.ir preferred target; no client key/line provisioned |
+| NOTIF-03 | Provider status is verified by authenticated callback or scheduled report polling; submitted is not delivered | Applicable | Planned | Adapter + scheduled worker | SMS.ir official docs show message/pack reports; webhook not assumed |
+| NOTIF-04 | Customer SMS contains only approved event copy and opaque reference; marketing is separate/excluded | Applicable | Planned | Template registry + tests | Persian template pack DG-SMS-001–007 drafted; not provider-approved |
+| NOTIF-05 | Retry/resend/test-send and global pause are authorized, bounded and audited | Applicable | Planned | Admin API + audit | UX and contract acceptance criteria documented; no admin UI yet |
