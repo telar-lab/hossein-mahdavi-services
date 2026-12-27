@@ -1,6 +1,6 @@
 # Phase 1 API Field-Level Contract Register
 
-**Version:** 0.3.0 — owner-delegated request and notification contract alignment  
+**Version:** 0.3.1 — scoped OpenAPI and owner-delegated request/notification alignment  
 **Status:** Engineering field-contract baseline; scoped OpenAPI 3.1 covers request intake and notifications; remaining Phase 1 resource schemas and runtime implementation gates remain open  
 **Date:** 2026-12-24  
 **Project:** HM-SERVICE-001 — Dama Gostar  
@@ -98,7 +98,7 @@ List responses must not include exact address, description, attachment content/U
 Candidate fields:
 - All authorized list fields.
 - `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable enum: `morning`, `midday`, `afternoon`).
-- `attachments[]`: omitted from the Phase 1 DTO unless customer image uploads are explicitly approved; if approved later, expose only opaque references and safe metadata, never storage paths or public URLs.
+- Customer request attachments are excluded from Phase 1; no `attachments[]` field exists in the Phase 1 request-detail DTO.
 - `status_history[]`: ordered event records.
 - Current `status`.
 
@@ -116,7 +116,7 @@ History event candidate fields:
 - `id`
 - `old_status`: nullable for the initial event.
 - `new_status`
-- ``actor_type`: `system` or `admin`; initial event uses `system`. `actor_user_id`: nullable admin FK with `SET NULL`; `actor_label_snapshot`: immutable non-PII role label. Historical events remain readable after account deactivation; deactivation revokes sessions but preserves the user row/history.
+- `actor_type`: `system` or `admin`; initial event uses `system`. `actor_user_id`: nullable admin FK with `SET NULL`; `actor_label_snapshot`: immutable non-PII role label. Historical events remain readable after account deactivation; deactivation revokes sessions but preserves the user row/history.
 - `note`: nullable, event-scoped, append-only, never customer-visible.
 - `created_at`: server-generated timestamp.
 
@@ -253,7 +253,7 @@ Candidate fields: `source_path`, `destination_path`, `status_code` (301/302), `i
 | Article categories | Blog UX allows multi-select only if DB supports it; current DB has nullable single `category_id` and no junction table | One optional category per article; no multi-select/junction table in Phase 1 |
 | Categories/media/redirects | UX navigation has no standalone CRUD routes | Embedded category lookup and media attach/detach only; redirects are supporting slug behavior |
 | Request vs later operations | Future capability matrix names CRM/customer/work-order/appointment concepts | Request remains distinct; do not add customer, technician, scheduling, work-order, invoice/payment, inventory or expense fields |
-| Request reference | `request_reference` is the proposed canonical domain/API term for a non-guessable reference, distinct from internal ID; physical DB column name remains open | Customer disclosure and public lookup are not approved; never use sequential database ID as a public secret |
+| Request reference | `request_reference` is the canonical domain/API term for a non-guessable reference, distinct from internal ID; physical DB column name remains subject to schema freeze | Return the 22-character Base58 reference to the submitting customer in accepted response/success screen/receipt SMS; no public lookup endpoint; reference alone is never authorization |
 
 ## 11. Contract-test traceability
 
@@ -278,12 +278,12 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 
 | Gate | Owner / evidence | Impact |
 |---|---|---|
-| Status transition graph, terminal/reopen policy, Persian labels | Owner-authorized Phase 1 baseline | Implement the allowlisted transition graph; completed/cancelled terminal; no reopen |
-| Preferred contact time | Owner-authorized fixed Select windows 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; nullable enum | Request DTO, DB enum, form/API validation |
-| Request image policy and whether uploads remain in Phase 1 | Project owner/client approval | Multipart schema and UX behavior |
+| Status transition graph, terminal/reopen policy | Owner delegation — resolved | Implement the allowlisted graph; completed/cancelled terminal; no reopen. Persian labels are presentation copy. |
+| Preferred contact time | Owner delegation — resolved stable enum: `morning`, `midday`, `afternoon` for 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran | Request DTO, DB enum, form/API validation; null means no preference and is not an appointment |
+| Customer request-image uploads | Owner delegation — resolved exclusion from Phase 1 | No request attachment field, endpoint, relation, storage object, UI control or migration. Admin/content-media remains separate and host-gated. |
 | Total body limit and direct multipart feasibility | Purchased host/proxy/PHP evidence | Upload request schema and implementation |
 | Request/attachment retention, deletion/anonymization, backup expiry/legal hold | Project owner/client approval | DB lifecycle, cleanup, privacy and idempotency lifetime |
-| Tracking-reference customer disclosure | Resolved: accepted response/success screen and receipt SMS; no public lookup endpoint | Public create response; reference alone is not authorization |
+| Tracking-reference customer disclosure | Owner delegation — resolved: accepted response/success screen/receipt SMS; no public lookup endpoint | Public create response; reference alone is not authorization |
 | Sanctum origin, CSRF, CORS, cookies, trusted proxy, session expiry | Exact domain/host evidence plus security decision | Auth OpenAPI and runtime configuration |
 | Numeric rate limits and recovery channel | Security review and verified monitored channel | 429 contract and admin recovery |
 | Public settings field representation and approval state | Reconcile settings wireframe/DB fields | Public/admin settings schemas |
@@ -295,17 +295,15 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 
 This contract intentionally keeps Phase 1 bounded. It preserves additive evolution through stable identifiers, immutable request history, historical service references, separation of media file and attachment, centralized authorization, typed public settings, and versioned API DTOs.
 
-It does not implement or pre-create speculative CRM, customer accounts, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications, integrations, mobile app, AI automation, multi-tenancy, or event-bus infrastructure. Future capabilities must be introduced only through an approved phase/change record and their own lifecycle, privacy, ownership, migration, API and test contracts.
+It does not implement or pre-create speculative CRM, customer accounts, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, marketing campaigns, arbitrary third-party integrations, mobile app, AI automation, multi-tenancy, or a general event-bus platform. The bounded transactional outbox/SMS capability is in Phase 1. Future capabilities must be introduced only through an approved phase/change record and their own lifecycle, privacy, ownership, migration, API and test contracts.
 
 ## 14. Validation record
 
 - Source documents reviewed: PRD baseline, Database Design, FK/Delete Matrix, API Contract, Authentication/Security, Admin UX Specification, Admin UX Roadmap, Requests/Services/Portfolio/Blog/Settings/Dashboard wireframes, Admin API Operation Inventory, Contract Test Matrix, Future Capability Compatibility Matrix.
 - Field-level reconciliation authored: 2026-12-14.
-- OpenAPI 3.1 file created: No.
-- Automated tests created or executed: No.
-- OpenAPI validation executed: No.
-- Exact-head CI PASS: No.
-- Backend, migrations, auth, request persistence, private uploads, deployment: Not authorized by this artifact.
+- Historical status as of 2026-12-14: OpenAPI file and executable tests had not been created or validated.
+- Superseding status as of 2026-12-27: scoped OpenAPI 3.1 request/notification contract exists at `openapi.yaml`; 36 Python tests and OpenAPI structural validation passed on PR #85 exact head 2e3854f893ce6c5a24e1323f263ee1669fb99e5a (run #845). See current handoff for latest continuity head evidence.
+- Runtime endpoint tests, backend, migrations, auth, request persistence, queues/workers, private media and deployment remain unimplemented.
 
 
 ## 15. Media and redirect operation coverage supplement — 2026-12-14
@@ -332,7 +330,7 @@ The candidate API operation set and its stable operation IDs are maintained in `
 - Public category listings: PUB-010/011.
 - Media and redirects: MED-014–024, RED-005–008.
 
-The mapping is test-design traceability, not executable test evidence. DTO field types/lengths, query parameter names, endpoint-specific success/error mappings, rate-limit numbers, upload limits, privacy retention and host topology remain open where identified above. Do not generate a final OpenAPI 3.1 file from these candidate records until the corresponding gates close.
+The mapping is test-design traceability, not executable endpoint evidence. The scoped OpenAPI 3.1 request/notification subset is now present and validated. Remaining DTO field types/lengths, query parameter names, endpoint-specific success/error mappings, rate-limit numbers, admin/content-media limits, privacy retention and host topology remain open where identified above; complete the full API schema only after those specific gates close.
 
 
 ## 8. Transactional notification contract fields
@@ -349,3 +347,10 @@ Notification history is admin-only and uses a separate logical notification reso
 - Customer accepted response: include opaque request_reference for display on the success screen and in the receipt SMS. It is not authorization; no public lookup operation exists in Phase 1.
 
 The exact DTOs, lengths, pagination, status mappings and provider callback/polling details remain to be frozen in OpenAPI 3.1. The source architecture is docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
+
+
+## 17. Owner-delegated decisions and current schema boundary — 2026-12-27
+
+The project owner explicitly delegated product and technical decisions to the delivery team. Therefore, status transitions/terminal behavior, history actor model, callback-time enum, request-reference disclosure, exclusion of customer request-image uploads, and transactional SMS scope are resolved Phase 1 baselines, not open client questions.
+
+The scoped OpenAPI file currently covers public request creation and notification administration. It is not complete Phase 1 API coverage. The remaining endpoint families in the operation inventory (public content, dashboard, full request administration/status/history, admin content CRUD, content media and redirects) still need complete DTO/query/auth/error schemas. Runtime backend, migrations, queue/worker and admin UI do not yet exist.
