@@ -6,6 +6,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "docs" / "06-api" / "openapi.yaml"
+COVERAGE_PATH = ROOT / "docs" / "06-api" / "OPENAPI-CONTRACT-COVERAGE.md"
+INVENTORY_PATH = ROOT / "docs" / "06-api" / "PHASE-1-ADMIN-API-OPERATION-INVENTORY.md"
+API_CONTRACT_PATH = ROOT / "docs" / "06-api" / "API-CONTRACT.md"
+FIELD_REGISTER_PATH = ROOT / "docs" / "06-api" / "PHASE-1-API-FIELD-CONTRACT-REGISTER.md"
 
 
 def local_refs(node):
@@ -133,6 +137,26 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertEqual(parameters["RequestSortDirection"]["schema"]["enum"], ["asc", "desc"])
         self.assertIn("Inclusive UTC", parameters["RequestCreatedFrom"]["description"])
         self.assertIn("Exclusive UTC", parameters["RequestCreatedTo"]["description"])
+
+    def test_admin_request_lifecycle_traceability_is_synchronized(self):
+        coverage = COVERAGE_PATH.read_text(encoding="utf-8")
+        inventory = INVENTORY_PATH.read_text(encoding="utf-8")
+        api_contract = API_CONTRACT_PATH.read_text(encoding="utf-8")
+        field_register = FIELD_REGISTER_PATH.read_text(encoding="utf-8")
+        for operation_id in (
+            "listAdminServiceRequests",
+            "getAdminServiceRequest",
+            "changeAdminServiceRequestStatus",
+            "listAdminServiceRequestHistory",
+        ):
+            with self.subTest(operation_id=operation_id):
+                self.assertIn(operation_id, inventory)
+        self.assertIn("GET /admin/service-requests", coverage)
+        self.assertIn("PATCH /admin/service-requests/{id}/status", coverage)
+        self.assertIn("GET /admin/service-requests/{id}/history", coverage)
+        self.assertIn("created_from", api_contract)
+        self.assertIn("created_to", field_register)
+        self.assertIn("decimal string", field_register)
 
     def test_admin_request_history_is_read_only(self):
         path_item = self.spec["paths"]["/api/v1/admin/service-requests/{id}/history"]
