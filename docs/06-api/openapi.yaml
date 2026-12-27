@@ -19,6 +19,7 @@ tags:
   - name: Public Requests
   - name: Admin Notifications
   - name: Admin Requests
+  - name: Authentication
   - name: Admin Notification Recipients
 paths:
   /api/v1/service-requests:
@@ -670,6 +671,125 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /api/v1/auth/csrf-cookie:
+    get:
+      tags: [Authentication]
+      operationId: bootstrapAdminCsrfCookie
+      summary: Initialize browser CSRF protection
+      description: |
+        Initializes the framework-managed CSRF cookie/session context for the
+        configured browser origin. Cookie names and Secure, SameSite, Domain,
+        stateful-origin and trusted-proxy attributes remain deployment-specific
+        and must be verified against the actual host topology. This endpoint
+        does not authenticate an administrator.
+      security: []
+      responses:
+        '204':
+          description: CSRF/session bootstrap cookies initialized; no response body.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/auth/admin/login:
+    post:
+      tags: [Authentication]
+      operationId: loginAdmin
+      summary: Authenticate the single administrator using a browser session
+      description: |
+        Accepts an email address or phone number in identifier, plus password.
+        The server returns a generic authentication failure without revealing
+        whether the identifier exists. Successful authentication rotates the
+        server-side session and establishes the HttpOnly cookie session. No
+        bearer token or session secret is returned in JSON or stored in
+        localStorage. CSRF protection is required for this cookie-session
+        mutation. Numeric login thresholds remain a security gate.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminLoginRequest'
+      responses:
+        '200':
+          description: Authenticated administrator session established.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSessionEnvelope'
+        '400':
+          $ref: '#/components/responses/MalformedRequest'
+        '401':
+          description: Generic invalid-credentials response; does not reveal account existence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                invalidCredentials:
+                  value:
+                    success: false
+                    message: The supplied credentials are invalid.
+                    code: UNAUTHENTICATED
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/auth/me:
+    get:
+      tags: [Authentication]
+      operationId: getAdminSession
+      summary: Read the current administrator session identity
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Minimal current administrator identity.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSessionEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Authentication]
+      operationId: logoutAdmin
+      summary: Invalidate the current administrator session
+      description: Server-side session invalidation; subsequent admin requests must be unauthenticated.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204':
+          description: Session invalidated; no response body.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 components:
   securitySchemes:
     adminSessionCookie:
@@ -817,6 +937,34 @@ components:
         per_page: { type: integer, minimum: 1, maximum: 100 }
         total: { type: integer, minimum: 0 }
         last_page: { type: integer, minimum: 0 }
+    AdminLoginRequest:
+      type: object
+      additionalProperties: false
+      required: [identifier, password]
+      properties:
+        identifier:
+          type: string
+          minLength: 1
+          description: Administrator email address or phone number; normalized server-side.
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    AdminSessionIdentity:
+      type: object
+      additionalProperties: false
+      required: [id, name, email, role]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, const: admin }
+    AdminSessionEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminSessionIdentity' }
     AdminRequestId:
       type: string
       pattern: '^[1-9][0-9]{0,19}$'
