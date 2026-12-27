@@ -1,6 +1,6 @@
 # API Contract and Communication Standards — HM-SERVICE-001
 
-**Version:** 1.0.1 — operation scope reconciliation  
+**Version:** 1.0.2 — idempotency lifecycle and upload-boundary reconciliation  
 **Status:** Contract baseline; endpoint schemas and OpenAPI must be completed before implementation.
 
 ## 1. Conventions
