@@ -167,5 +167,23 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("history remains readable after deactivation", fk)
 
 
+    def test_field_contract_and_test_matrix_keep_hmac_and_upload_boundary_aligned(self):
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", self.field_contract)
+        self.assertIn("never store/log raw key, HMAC secret, fingerprint or request body", self.field_contract)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB per file and maximum 3 files are unapproved proposals only", self.field_contract)
+        self.assertNotIn("max 5 MB each, max 3 remain provisional", self.field_contract)
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", matrix)
+        self.assertIn("No file type/count/size limit or transport is selected", matrix)
+
+    def test_security_and_operations_matrix_cover_deactivation_recovery_and_sensitive_idempotency_logs(self):
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        security = (ROOT / "docs" / "07-security" / "AUTHENTICATION-AND-SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("AUTH-009", matrix)
+        self.assertIn("OPS-009", matrix)
+        self.assertIn("idempotency payload fingerprints", security)
+        self.assertIn("all active sessions must be revoked", security)
+
+
 if __name__ == "__main__":
     unittest.main()
