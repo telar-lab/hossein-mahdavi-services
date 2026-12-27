@@ -270,3 +270,8 @@ These are owner preferences recorded from prior conversation, not evidence that 
 - PR #56 and PR #66 remain `mergeable=false` because of stale stacked ancestry; PR #43 remains non-mergeable against main. PR #67's immediate base is mergeable but the ancestor stack must be reconciled before merge review.
 - Vercel remains separately blocked by the daily deployment build limit; no deployment was performed or authorized. Issue #33 branch-protection/required-check enforcement remains open.
 - No fixed Production date; Issue #76 is the active quality-first delivery plan. Issue #42 remains open and blocks backend/API/DB/auth/request persistence/private-upload implementation pending owner/host decisions.
+
+
+## 20. Request lifecycle, actor and idempotency audit — 2026-12-27
+
+The follow-up engineering audit is recorded in [Phase 1 Lifecycle, History, Idempotency and Operations Audit](PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md). It proposes (not approves) a transition graph for the six existing PRD statuses, recommends explicit system/admin history actor semantics and preserved history after administrator deactivation, and identifies the idempotency payload-fingerprint/concurrency and post-retention boundary. Numeric rate limits, recovery channel, retention, log retention, backup/RPO/RTO, incident ownership and hosting topology remain owner/host gates. No implementation authorization is implied.
