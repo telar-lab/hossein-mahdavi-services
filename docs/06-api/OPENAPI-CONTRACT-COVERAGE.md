@@ -1,13 +1,13 @@
 # Phase 1 OpenAPI Contract Coverage Matrix — HM-SERVICE-001
 
 **Version:** 0.2.0  
-**Status:** Engineering coverage matrix; a scoped OpenAPI 3.1 request/notification contract exists, but this matrix is not complete Phase 1 API coverage or implementation authorization  
+**Status:** Full authorized Phase 1 HTTP operation inventory represented in OpenAPI 3.1; runtime implementation and legal/host/Production evidence gates remain open  
 **Related:** Issue #42; `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`; `docs/06-api/API-CONTRACT.md`; ADR-0001  
 **Reviewed:** 2026-12-24
 
 ## 1. Purpose
 
-This matrix converts the existing API baseline into a traceable OpenAPI worklist. It distinguishes owner-authorized product scope from remaining legal, privacy, host and DTO evidence gates. A scoped OpenAPI 3.1.0 file already exists for request intake and notifications; this matrix tracks the remaining resource families. A syntactically valid but materially misleading or falsely complete schema is not acceptable.
+This matrix traces the authorized Phase 1 HTTP API inventory to OpenAPI 3.1 operationIds, DTOs, queries, auth/CSRF and response semantics. The full authorized HTTP inventory is now represented; it does not imply runtime implementation or Production readiness. A syntactically valid but materially misleading schema is not acceptable.
 
 ## 2. Contract rules already supported by repository evidence
 
@@ -148,15 +148,15 @@ CI must:
 - test no-store cache headers for private resources;
 - ensure the generated/documented contract is synchronized with implementation.
 
-The scoped OpenAPI validator and structural consistency tests are now part of Documentation Quality CI. A successful validator run proves the syntax/structure of the represented subset only; it does not prove complete Phase 1 API coverage, executable endpoint tests, API behavior or implementation.
+The OpenAPI validator and structural consistency tests are part of Documentation Quality CI. A successful run proves syntax/structure and documented inventory coverage only; it does not prove executable endpoint tests, API behavior or implementation.
 
 ## 9. Exit criteria
 
 - [ ] Remaining legal/privacy and host-dependent decisions in Section 6 are recorded with approver/evidence.
-- [ ] Endpoint inventory is reconciled with the approved Phase 1 PRD and admin UX.
+- [x] Authorized HTTP endpoint inventory is reconciled with the Phase 1 PRD and admin UX; non-HTTP Next.js redirect/public-media delivery and internal worker responsibilities are explicitly separated.
 - [ ] Shared schemas in Section 4 are complete and reviewed.
-- [x] Scoped OpenAPI 3.1 file exists and is validated in CI; full Phase 1 endpoint coverage remains incomplete.
-- [ ] Contract/security tests cover the cases in Section 8.
+- [x] OpenAPI 3.1 represents all 62 authorized HTTP operationIds across 52 paths and is validated in CI; runtime behavior remains untested.
+- [ ] Runtime contract/security tests cover the cases in Section 8; current tests are documentation/schema structural tests only.
 - [ ] Database/API/security documents agree with the OpenAPI file.
 - [ ] Host/domain-dependent auth and upload behavior is evidenced.
 - [ ] Issue #42 remains open until all acceptance criteria and implementation prerequisites are met.
@@ -365,3 +365,8 @@ The 23 earlier operations remain: public service-request intake (1), notificatio
 
 ### 18.2 Remaining gates are not missing API operations
 OpenAPI path/schema coverage is complete for the currently authorized HTTP operation inventory. It does not close actual content verification, rich-text sanitizer implementation/tests, slug normalization/reserved-word policy, media MIME/size/body/cleanup policy, host origin/cookie/CORS/CSRF configuration, legal/privacy retention, backup/recovery, SMS.ir customer-owned account/template approval, or runtime/backend/browser tests. These remain explicit implementation/Production gates.
+
+
+### Superseding coverage status — 2026-12-27
+
+Section 18 supersedes earlier historical statements in Sections 1–17 that described public content/admin CRUD/media as absent from OpenAPI. The current authorized HTTP API operation inventory is represented by 62 unique operationIds across 52 paths. The old rows remain as historical worklist evidence; current status is the machine-readable operation mapping in Section 18 and the corresponding tests. Legal/privacy, host, provider account, storage, worker, runtime and Production gates remain open.
