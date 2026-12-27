@@ -338,3 +338,11 @@ Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run
 ## PR #82 security-baseline alignment validation — 2026-12-27
 
 Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integrity run #52118383044 / job #161157253637 on GitHub-hosted Ubuntu 24.04. Steps verified: exact commit checkout, Python setup, 12 documentation/contract tests, and repository documentation validation. All succeeded. The run checked PR merge ref 4c1fcc5c8c27659eeff63e2de13ac191abd92f45 (PR head plus base). This is documentation-only evidence; it does not validate OpenAPI schema, runtime API, Laravel, MySQL, Sanctum, media handling, or hosting. The following handoff/evidence commit needs a new exact-head PR run.
+
+## 2026-12-27 — upload transport wording correction and exact-head validation
+
+- Reconciled `docs/06-api/OPENAPI-CONTRACT-COVERAGE.md`: removed generic wording that made multipart/form-data appear to be the default preferred upload transport. Multipart is now scoped to explicitly approved upload operations; admin/content-media is separate from customer request attachments.
+- Customer request-image transport is not selected unless owner approval and verified host/private-storage evidence exist. Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only, not approved production limits.
+- Added regression coverage in `tests/docs/test_api_contract_consistency.py` to reject the former ambiguous wording and assert the distinct admin-media scope.
+- Exact commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation quality run #52121471150 / job #161167105120. All workflow steps succeeded, including documentation/contract tests and repository documentation validation.
+- This is documentation-only validation, not OpenAPI schema/runtime API/backend/DB/upload-security/host evidence. PR #82 remains open/unmerged; Issue #42 remains OPEN/BLOCKING. No implementation, merge, deployment, DNS or hosting mutation occurred.
