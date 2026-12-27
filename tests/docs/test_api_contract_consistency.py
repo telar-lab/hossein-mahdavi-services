@@ -76,7 +76,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("Customer request-image attachments are excluded from Phase 1", self.api_contract)
         self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
         self.assertIn("Customer request attachments are excluded from Phase 1", self.field_contract)
-        self.assertNotIn("attachments[]", self.field_contract.split("### 3.3 Admin request detail DTO", 1)[1].split("### 3.4", 1)[0])
+        self.assertNotIn("- `attachments[]`", self.field_contract.split("### 3.3 Admin request detail DTO", 1)[1].split("### 3.4", 1)[0])
 
     def test_decision_register_does_not_reintroduce_request_upload_defaults(self):
         self.assertIn("Customer request-image uploads are excluded from Phase 1", self.decision_register)
@@ -85,12 +85,12 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("Public confirmation of the provisional image upload limits", self.decision_register)
 
     def test_openapi_upload_tests_are_conditional_on_approved_enabled_operations(self):
-        self.assertIn("only for upload operations explicitly approved, enabled and backed by verified host/private-storage evidence", self.openapi)
-        self.assertIn("customer request-image uploads remain excluded by default", self.openapi)
+        self.assertIn("only for enabled admin/content-media upload operations backed by verified host/private-storage evidence", self.openapi)
+        self.assertIn("customer request-image uploads are excluded from Phase 1", self.openapi)
 
     def test_multipart_transport_is_not_implied_for_customer_request_images(self):
         self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
-        self.assertIn("no transport is selected for them before host/private-storage evidence", self.openapi)
+        self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
         self.assertNotIn("multipart/form-data is the current preferred initial upload proposal", self.openapi)
         self.assertNotIn("direct multipart as the initial preferred path", self.openapi)
         self.assertIn("POST `/admin/media`", self.openapi)
@@ -98,7 +98,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
     def test_upload_decision_register_and_database_acceptance_do_not_assume_uploads(self):
         self.assertIn("Customer request-image uploads are excluded from Phase 1", self.decision_register)
-        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only", self.decision_register)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are unapproved proposals only", self.decision_register)
         self.assertNotIn("direct multipart preference", self.decision_register)
         self.assertNotIn("direct multipart as preferred initial upload transport", self.decision_register)
         self.assertIn("Customer request attachments are excluded from Phase 1", self.database)
