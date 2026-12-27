@@ -1,0 +1,868 @@
+openapi: 3.1.0
+info:
+  title: Dama Gostar Service Platform API
+  version: 0.1.0
+  summary: Scoped Phase 1 contract for public request intake and transactional notifications.
+  description: |
+    This is a deliberately scoped working contract, not the complete Phase 1 API.
+    It covers public service-request intake and the transactional notification/SMS
+    administration surface. Public content, admin content CRUD, dashboard, full
+    request administration, media, and redirect operations remain in the
+    operation inventory and coverage matrix and are not represented here yet.
+    No implementation or production-readiness claim is implied.
+  contact:
+    name: Telar Otragh Lab — delivery team
+servers:
+  - url: /
+    description: Relative to the configured deployment origin; HTTPS is required outside local development.
+tags:
+  - name: Public Requests
+  - name: Admin Notifications
+  - name: Admin Notification Recipients
+paths:
+  /api/v1/service-requests:
+    post:
+      tags: [Public Requests]
+      operationId: createServiceRequest
+      summary: Submit a service request
+      description: |
+        Public, unauthenticated intake. Request, request reference, idempotency
+        metadata, initial status-history event and the customer-receipt outbox
+        intent are committed atomically. Provider delivery is asynchronous and
+        never blocks acceptance. Customer request-image fields are not accepted.
+        The reference is returned to the submitting customer but is not an
+        authorization token; there is no public lookup endpoint.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceRequestCreate'
+      responses:
+        '201':
+          description: Request committed for the first time.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequestAcceptedEnvelope'
+        '200':
+          description: Idempotent replay of the original accepted result.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequestAcceptedEnvelope'
+        '400':
+          $ref: '#/components/responses/MalformedRequest'
+        '409':
+          description: Idempotency key was reused with a different normalized payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                idempotencyConflict:
+                  value:
+                    success: false
+                    message: The submission key was already used for different request data.
+                    code: IDEMPOTENCY_CONFLICT
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/admin/notification-settings:
+    get:
+      tags: [Admin Notifications]
+      operationId: getAdminNotificationSettings
+      summary: Read notification configuration and provider health
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Safe, non-secret notification settings.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettingsEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [Admin Notifications]
+      operationId: updateAdminNotificationSettings
+      summary: Update global pause and allowlisted event/template settings
+      description: Provider credentials and sender-line secrets are never writable through this API.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationSettingsUpdate'
+      responses:
+        '200':
+          description: Updated safe settings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettingsEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/notification-settings/test-connection:
+    post:
+      tags: [Admin Notifications]
+      operationId: testAdminNotificationProviderConnection
+      summary: Test provider connectivity without sending an SMS
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Sanitized provider connectivity result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderConnectionTestEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/admin/notification-templates:
+    get:
+      tags: [Admin Notifications]
+      operationId: listAdminNotificationTemplates
+      summary: List canonical transactional templates and provider mapping state
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Source-controlled Persian templates and safe mapping metadata.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationTemplatesEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/v1/admin/notification-recipients:
+    get:
+      tags: [Admin Notification Recipients]
+      operationId: listAdminNotificationRecipients
+      summary: List masked internal alert recipients
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Masked recipients and verification state.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRecipientsEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Admin Notification Recipients]
+      operationId: createAdminNotificationRecipient
+      summary: Add a pending internal recipient and start verification
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRecipientCreate'
+      responses:
+        '201':
+          description: Recipient created in pending-verification state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRecipientEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /api/v1/admin/notification-recipients/{id}/verify:
+    post:
+      tags: [Admin Notification Recipients]
+      operationId: verifyAdminNotificationRecipient
+      summary: Verify an internal recipient challenge
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/RecipientId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRecipientVerify'
+      responses:
+        '200':
+          description: Recipient verification result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRecipientEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /api/v1/admin/notification-recipients/{id}:
+    patch:
+      tags: [Admin Notification Recipients]
+      operationId: updateAdminNotificationRecipient
+      summary: Enable or disable a verified internal recipient and alert types
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/RecipientId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRecipientUpdate'
+      responses:
+        '200':
+          description: Updated recipient state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRecipientEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /api/v1/admin/notifications:
+    get:
+      tags: [Admin Notifications]
+      operationId: listAdminNotifications
+      summary: List notification delivery history
+      description: Destinations are masked; message bodies and raw provider responses are never returned.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - name: event_key
+          in: query
+          schema:
+            $ref: '#/components/schemas/NotificationEvent'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/NotificationStatus'
+        - name: request_reference
+          in: query
+          schema:
+            $ref: '#/components/schemas/RequestReference'
+        - name: created_from
+          in: query
+          description: Inclusive UTC timestamp.
+          schema: { type: string, format: date-time }
+        - name: created_to
+          in: query
+          description: Exclusive UTC timestamp.
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Paginated safe delivery summaries.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationListEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/InvalidQuery'
+  /api/v1/admin/notifications/{id}:
+    get:
+      tags: [Admin Notifications]
+      operationId: getAdminNotification
+      summary: Read a sanitized notification and attempt timeline
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+      responses:
+        '200':
+          description: Safe notification detail without message body or raw provider response.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationDetailEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/admin/notifications/{id}/retry:
+    post:
+      tags: [Admin Notifications]
+      operationId: retryAdminNotification
+      summary: Retry an eligible failed or uncertain notification
+      description: Retry is not available for delivered messages; the same logical notification key is retained and the action is audited.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationAction'
+      responses:
+        '202':
+          description: Retry intent accepted for asynchronous processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationActionEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Notification is not eligible for retry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /api/v1/admin/notifications/{id}/resend:
+    post:
+      tags: [Admin Notifications]
+      operationId: resendAdminNotification
+      summary: Explicitly resend a notification as a new audited action
+      description: Separate from retry. May be used for a previously delivered message only after explicit confirmation and a required reason.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/NotificationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationAction'
+      responses:
+        '202':
+          description: New resend intent accepted for asynchronous processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationActionEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /api/v1/admin/notifications/test:
+    post:
+      tags: [Admin Notifications]
+      operationId: sendAdminNotificationTest
+      summary: Send one approved template to a verified administrator-controlled recipient
+      description: No arbitrary text or customer destination is accepted. This action may incur provider cost and is audited.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationTestSend'
+      responses:
+        '202':
+          description: Test notification accepted for asynchronous processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationActionEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+components:
+  securitySchemes:
+    adminSessionCookie:
+      type: apiKey
+      in: header
+      name: Cookie
+      description: |
+        Browser session cookie transport. The concrete cookie name/domain/SameSite
+        attributes are deployment configuration and remain gated by verified host
+        and frontend/API origin topology. Browser clients must send credentials.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: UUID v4 per logical submission; reuse the same value only for retries of that submission.
+      schema: { type: string, format: uuid }
+    CsrfToken:
+      name: X-XSRF-TOKEN
+      in: header
+      required: true
+      description: CSRF token for cookie-authenticated state-changing browser requests.
+      schema: { type: string, minLength: 1 }
+    RecipientId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+    NotificationId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 10 }
+  schemas:
+    ServiceRequestCreate:
+      type: object
+      additionalProperties: false
+      required: [full_name, phone, service_id, city, area]
+      properties:
+        full_name: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 1, description: Normalized and validated by the server; no unsupported format is assumed here. }
+        service_id: { type: integer, minimum: 1, description: Must identify an active and published service at submission time. }
+        city: { type: string, minLength: 1 }
+        area: { type: string, minLength: 1 }
+        address: { type: [string, 'null'] }
+        description: { type: [string, 'null'] }
+        preferred_contact_time:
+          type: [string, 'null']
+          enum: [morning, midday, afternoon, null]
+          description: Asia/Tehran windows; morning 08:00–12:00, midday 12:00–16:00, afternoon 16:00–20:00. Null means no preference and is not an appointment.
+    RequestReference:
+      type: string
+      minLength: 22
+      maxLength: 22
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
+      description: Fixed 22-character Base58 CSPRNG reference encoding at least 128 bits of entropy; not an authorization token.
+    RequestStatus:
+      type: string
+      enum: [new, reviewing, contact_needed, in_progress, completed, cancelled]
+    ServiceRequestAccepted:
+      type: object
+      additionalProperties: false
+      required: [request_reference, status, created_at]
+      properties:
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        created_at: { type: string, format: date-time, description: Server-generated UTC timestamp. }
+    ServiceRequestAcceptedEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success: { const: true }
+        message: { type: string }
+        data: { $ref: '#/components/schemas/ServiceRequestAccepted' }
+    SuccessEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success: { const: true }
+        message: { type: string }
+        data: {}
+        meta: { type: object, additionalProperties: true }
+    ErrorEnvelope:
+      type: object
+      required: [success, message, code]
+      properties:
+        success: { const: false }
+        message: { type: string }
+        code: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+    PaginationMeta:
+      type: object
+      required: [page, per_page, total, last_page]
+      properties:
+        page: { type: integer, minimum: 1 }
+        per_page: { type: integer, minimum: 1, maximum: 100 }
+        total: { type: integer, minimum: 0 }
+        last_page: { type: integer, minimum: 0 }
+    NotificationEvent:
+      type: string
+      enum: [customer_request_accepted, customer_contact_needed, customer_in_progress, customer_completed, customer_cancelled, internal_new_request]
+    NotificationStatus:
+      type: string
+      enum: [pending, processing, submitted, delivered, retryable_failure, permanent_failure, suppressed, cancelled]
+    TemplateApprovalState:
+      type: string
+      enum: [not_configured, pending, approved, rejected]
+    NotificationTemplate:
+      type: object
+      required: [template_key, event_key, version, text_fa, variables, approval_state]
+      properties:
+        template_key: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        version: { type: integer, minimum: 1 }
+        text_fa: { type: string }
+        variables:
+          type: array
+          items: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationEventRule:
+      type: object
+      required: [event_key, enabled, template_key]
+      properties:
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        enabled: { type: boolean }
+        template_key: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationSettings:
+      type: object
+      required: [provider, connection_state, global_enabled, event_rules]
+      properties:
+        provider: { type: string, const: sms_ir }
+        connection_state:
+          type: string
+          enum: [not_configured, sandbox_connected, production_connected, error, paused]
+        sender_line_masked: { type: [string, 'null'] }
+        balance: { type: [number, 'null'], minimum: 0 }
+        balance_checked_at: { type: [string, 'null'], format: date-time }
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items: { $ref: '#/components/schemas/NotificationEventRule' }
+        last_successful_test_at: { type: [string, 'null'], format: date-time }
+        environment: { type: string, enum: [sandbox, production, unavailable] }
+    NotificationSettingsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationSettings' }
+    NotificationSettingsUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [event_key, enabled, template_key]
+            properties:
+              event_key: { $ref: '#/components/schemas/NotificationEvent' }
+              enabled: { type: boolean }
+              template_key: { type: string }
+              provider_template_id: { type: [string, 'null'] }
+    ProviderConnectionTest:
+      type: object
+      required: [connected, connection_state, checked_at]
+      properties:
+        connected: { type: boolean }
+        connection_state: { type: string, enum: [not_configured, sandbox_connected, production_connected, error] }
+        sender_line_masked: { type: [string, 'null'] }
+        checked_at: { type: string, format: date-time }
+        safe_error_code: { type: [string, 'null'] }
+    ProviderConnectionTestEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/ProviderConnectionTest' }
+    NotificationRecipient:
+      type: object
+      required: [id, label, masked_phone, verified, enabled, event_keys]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        masked_phone: { type: string }
+        verified: { type: boolean }
+        verified_at: { type: [string, 'null'], format: date-time }
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientCreate:
+      type: object
+      additionalProperties: false
+      required: [label, phone]
+      properties:
+        label: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 1 }
+    NotificationRecipientVerify:
+      type: object
+      additionalProperties: false
+      required: [verification_code]
+      properties:
+        verification_code: { type: string, minLength: 1 }
+    NotificationRecipientUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          uniqueItems: true
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationRecipientsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationSummary:
+      type: object
+      required: [id, event_key, request_reference, recipient_masked, template_key, status, attempt_count, created_at, updated_at]
+      properties:
+        id: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        recipient_masked: { type: string }
+        template_key: { type: string }
+        template_version: { type: integer, minimum: 1 }
+        provider: { type: string, const: sms_ir }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        attempt_count: { type: integer, minimum: 0 }
+        segment_count: { type: [integer, 'null'], minimum: 0 }
+        cost: { type: [number, 'null'], minimum: 0 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    NotificationAttempt:
+      type: object
+      required: [attempt_number, status, created_at]
+      properties:
+        attempt_number: { type: integer, minimum: 1 }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        provider_message_id: { type: [string, 'null'] }
+        safe_result_code: { type: [string, 'null'] }
+        next_retry_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+    NotificationDetail:
+      allOf:
+        - $ref: '#/components/schemas/NotificationSummary'
+        - type: object
+          required: [attempts]
+          properties:
+            attempts:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationAttempt' }
+    NotificationListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationSummary' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    NotificationDetailEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationDetail' }
+    NotificationAction:
+      type: object
+      additionalProperties: false
+      required: [reason, confirm]
+      properties:
+        reason: { type: string, minLength: 1 }
+        confirm: { type: boolean, const: true }
+    NotificationTestSend:
+      type: object
+      additionalProperties: false
+      required: [template_key, recipient_id, confirm]
+      properties:
+        template_key: { type: string }
+        recipient_id: { type: string }
+        confirm: { type: boolean, const: true }
+    NotificationActionResult:
+      type: object
+      required: [notification_id, status]
+      properties:
+        notification_id: { type: string }
+        status: { type: string, enum: [pending, processing] }
+    NotificationActionEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationActionResult' }
+  responses:
+    MalformedRequest:
+      description: Malformed or unreadable JSON request body.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthenticated:
+      description: An administrator session is required.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: The authenticated actor is not authorized.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Resource not found or not visible to this actor.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: Resource or notification state conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InvalidQuery:
+      description: Unknown or invalid query parameter.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: A named rate-limit bucket was exceeded.
+      headers:
+        Retry-After:
+          schema: { type: integer, minimum: 1 }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InternalError:
+      description: Unexpected error; internal details are never exposed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ServiceUnavailable:
+      description: Temporary service or dependency unavailability.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
