@@ -84,7 +84,7 @@ No customer account, customer email, payment, appointment, technician, invoice, 
 
 Candidate fields only:
 - `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request; independent of internal `id`. Its generation is required; customer-facing disclosure and public lookup remain separate unresolved decisions.
+- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request; independent of internal `id`. Its generation is required; the reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS. No public lookup endpoint exists in Phase 1.
 - `full_name`, `phone`.
 - `service`: safe historical display label and stable relation identifier where needed.
 - `city`, `area`.
@@ -110,7 +110,7 @@ Candidate status mutation:
 - `status`: one of `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`.
 - `note`: optional note scoped to this one status-change event only.
 
-The allowed transition graph, terminal/reopen behavior, final Persian labels, and whether a reason is mandatory for any transition require owner/client approval. The server must reject transitions outside the approved graph.
+The owner-authorized Phase 1 graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled. completed/cancelled are terminal; no reopen in Phase 1. The server rejects all other transitions.
 
 History event candidate fields:
 - `id`
@@ -279,11 +279,11 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 | Gate | Owner / evidence | Impact |
 |---|---|---|
 | Status transition graph, terminal/reopen policy, Persian labels | Project owner/client approval | Status mutation schemas and dashboard status aggregation |
-| Preferred contact time representation or explicit omission | Project owner/client approval | Request DTO, DB column type, form/API validation |
+| Preferred contact time | Owner-authorized fixed Select windows 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; nullable enum | Request DTO, DB enum, form/API validation |
 | Request image policy and whether uploads remain in Phase 1 | Project owner/client approval | Multipart schema and UX behavior |
 | Total body limit and direct multipart feasibility | Purchased host/proxy/PHP evidence | Upload request schema and implementation |
 | Request/attachment retention, deletion/anonymization, backup expiry/legal hold | Project owner/client approval | DB lifecycle, cleanup, privacy and idempotency lifetime |
-| Tracking-reference customer disclosure | Project owner/client approval | Public create response and any lookup endpoint |
+| Tracking-reference customer disclosure | Resolved: accepted response/success screen and receipt SMS; no public lookup endpoint | Public create response; reference alone is not authorization |
 | Sanctum origin, CSRF, CORS, cookies, trusted proxy, session expiry | Exact domain/host evidence plus security decision | Auth OpenAPI and runtime configuration |
 | Numeric rate limits and recovery channel | Security review and verified monitored channel | 429 contract and admin recovery |
 | Public settings field representation and approval state | Reconcile settings wireframe/DB fields | Public/admin settings schemas |
