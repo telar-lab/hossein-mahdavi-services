@@ -167,12 +167,15 @@ class OpenApiContractTests(unittest.TestCase):
             self.spec["components"]["schemas"]["RequestStatus"]["enum"],
             ["new", "reviewing", "contact_needed", "in_progress", "completed", "cancelled"],
         )
-        description = self.spec["paths"]["/api/v1/admin/service-requests/{id}/status"]["patch"]["description"]
+        description = " ".join(
+            self.spec["paths"]["/api/v1/admin/service-requests/{id}/status"]["patch"]["description"].split()
+        )
         self.assertIn("same transaction", description)
-        self.assertIn("new to reviewing or", description)
+        self.assertIn("new to reviewing or cancelled", description)
+        self.assertIn("reviewing to contact_needed, in_progress or cancelled", description)
         self.assertIn("contact_needed to reviewing, in_progress or cancelled", description)
         self.assertIn("in_progress to contact_needed, completed or cancelled", description)
-        self.assertIn("completed and cancelled are", description)
+        self.assertIn("completed and cancelled are terminal", description)
 
     def test_notification_contract_has_no_secrets_or_arbitrary_message_composer(self):
         schemas = self.spec["components"]["schemas"]
