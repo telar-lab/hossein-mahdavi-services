@@ -290,6 +290,7 @@ This PR is documentation-only. It does not create database migrations, Laravel s
 - European Commission, GDPR principles: https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
 - Regulation (EU) 2016/679, Articles 5–6 (purpose limitation, data minimisation, storage limitation, lawful basis): https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
 - OWASP Session Management Cheat Sheet (session lifecycle logging and secret-safe session correlation): https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- Arianet SMS documentation (provider example only; templates, API scopes, delivery reports and webhooks): https://docs.ariaservice.net/en/sms/api and https://docs.ariaservice.net/en/panel/sms
+- SMS.ir official REST API (preferred first integration target; service templates, send/report endpoints, Sandbox and status codes): https://sms.ir/rest-api/
+- Arianet SMS documentation (alternative provider reference only; templates, API scopes and delivery reports): https://docs.ariaservice.net/en/sms/api and https://docs.ariaservice.net/en/panel/sms
 
 These references support general privacy/security and provider-integration design. They do not establish which privacy/telecom law applies to the client's actual operation, select a provider, verify provider availability or pricing, or replace local legal review.
