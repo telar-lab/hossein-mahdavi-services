@@ -144,3 +144,58 @@ If the business requires duplicate protection after request PII is deleted, engi
 - Only after these gates close: author and validate machine-readable OpenAPI 3.1, then executable contract/security tests against the approved architecture.
 
 **No client decision, privacy approval, host capability, implementation authorization, merge or deployment is implied by this audit.**
+
+
+## 8. Security, authentication and operational policy reconciliation
+
+### 8.1 Authentication and account lifecycle
+
+- Keep the single-admin model; do not introduce public registration or a default credential.
+- Use Argon2id or a supported secure password hash. The 12-character minimum in the security document is a proposal, not a frozen policy; compromised-password checks should be used where feasible.
+- Login failure responses must be generic and must not reveal whether an account exists.
+- The suggested five failures per fifteen minutes is not an approved production threshold. Rate-limit by both identifier and source network, avoid permanent attacker-triggered account lockout, and select numeric windows/bursts only after abuse/load review and host capacity evidence.
+- Rotate the session identifier after login. Use HttpOnly cookies and Secure in Production. Select SameSite/domain/path only after the actual frontend/API origin topology is known.
+- Logout, password reset/change and administrator deactivation must invalidate the applicable active sessions. A disabled administrator cannot authenticate or continue using an existing session.
+- Define and test idle and absolute session expiry; the durations remain open until an owner/security decision is recorded.
+
+### 8.2 Recovery, CSRF, CORS and trusted proxies
+
+- Do not assume email or SMS recovery. A recovery endpoint/channel cannot be specified until a monitored channel is verified; an explicitly approved owner-operated recovery process may be the initial fallback.
+- Recovery responses must not enumerate accounts. Successful recovery/reset revokes other active sessions.
+- Cookie-authenticated state-changing requests require CSRF protection. CORS uses explicit origin allowlists and never combines wildcard origins with credentials.
+- Sanctum stateful domains, cookie domain, SameSite, CSRF origins and trusted proxy/IP handling remain blocked on actual domain and hosting evidence. Never trust spoofable forwarded IP headers.
+
+### 8.3 Abuse controls and logs
+
+- Maintain distinct named buckets for public request creation, public reads, admin login, admin reads and admin writes. A 429 response must be safe and stable; numeric thresholds and Retry-After semantics remain a security/load/host decision.
+- CAPTCHA is not a default requirement; introduce it only if observed abuse warrants it and retain an accessible alternative.
+- Separate application logs, security event logs and administrative audit logs. Use correlation IDs without logging secrets or request content.
+- Never log passwords, tokens, cookies, raw Idempotency-Key values, HMAC secrets, idempotency payload fingerprints, full request bodies or unnecessary PII. Treat HMAC fingerprints as sensitive pseudonymous data.
+- Define per-log retention, access roles, tamper-evident handling and incident review before Production. No retention duration is invented.
+
+### 8.4 Backup, recovery objectives and incident ownership
+
+- Backups require access controls, encryption where supported, a restore runbook and a successful restore rehearsal before Production acceptance.
+- Backup frequency/retention, offsite capability, RPO, RTO, backup expiry and legal hold depend on the purchased hosting plan and business recovery expectations.
+- Define incident severity, containment, credential/session revocation, evidence preservation, recovery and client notification responsibilities. A named operational owner is required before go-live.
+- No RPO/RTO target or incident response time is inferred from the hosting provider name alone.
+
+### 8.5 Cross-layer reconciliation completed in this continuation
+
+- The API Field Contract Register now uses the same HMAC-SHA-256 payload fingerprint and key-version model as Database Design, API Contract, OpenAPI Coverage and the Decision Register.
+- The field register no longer publishes historical JPEG/PNG/WebP, 5 MB/image or maximum-three values as provisional defaults. They remain unapproved historical proposals only; no request-image transport or limit is selected.
+- The Contract Test Matrix now covers administrator deactivation/session revocation, password-reset session invalidation, session expiry, public/admin abuse buckets, sensitive idempotency logging and audit-log access/retention.
+- These are contract/test-design requirements. They are not evidence of runtime authentication, rate limiting, log handling, backup/restore or incident response.
+
+### 8.6 Remaining owner, security and host gates
+
+1. Owner/client approval of the request transition graph, terminal/reopen behavior and Persian labels.
+2. Owner/client choice of preferred-time representation or omission.
+3. Customer tracking-reference disclosure and any public lookup data/access policy.
+4. Request, audit-log and backup retention/deletion/anonymization/legal-hold policy.
+5. Verified monitored recovery channel or approved owner-operated recovery process.
+6. Idle/absolute session expiry and numeric rate-limit/Retry-After policy after security/load review.
+7. Actual domain/host evidence for Sanctum, CSRF, CORS, cookies, trusted proxies, backups and restore capability.
+8. Business RPO/RTO expectations and named incident/notification responsibility.
+
+Issue #42 remains OPEN/BLOCKING until these decisions/evidence and the remaining OpenAPI/contract gates are resolved. No backend, migrations, authentication, request persistence, private uploads, merge or deployment is authorized by this audit.
