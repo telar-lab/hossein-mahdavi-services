@@ -93,7 +93,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
         self.assertNotIn("multipart/form-data is the current preferred initial upload proposal", self.openapi)
         self.assertNotIn("direct multipart as the initial preferred path", self.openapi)
-        self.assertIn("POST `/admin/media`", self.openapi)
+        self.assertIn("POST `/api/v1/admin/media`", self.openapi)
         self.assertIn("request attachments excluded", self.openapi)
 
     def test_upload_decision_register_and_database_acceptance_do_not_assume_uploads(self):
