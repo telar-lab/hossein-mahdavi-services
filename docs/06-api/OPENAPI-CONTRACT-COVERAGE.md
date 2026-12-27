@@ -100,11 +100,11 @@ Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid valu
 
 | Decision | Owner needed | Consequence if unresolved |
 |---|---|---|
-| Allowed status transitions, terminal/reopen behavior and Persian labels | Project owner/client | Machine values are fixed by PRD; cannot freeze status PATCH, dashboard aggregates or full history workflow until transition rules are approved |
-| Preferred contact value representation | Owner-authorized default | Optional enum: 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment |
+| Allowed status transitions, terminal/reopen behavior | Owner delegation — resolved | Canonical graph and terminal policy are fixed in PRD/API/DB contracts; Persian labels remain presentation copy, not wire values |
+| Preferred contact value representation | Owner delegation — resolved | Optional stable enum: `morning`, `midday`, `afternoon`, representing 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment |
 | Request-reference generation | Resolved engineering requirement | Generate and persist a unique, cryptographically random non-guessable reference for every accepted request, independent of the database primary key |
 | Customer reference disclosure and lookup | Resolved product decision | Return opaque reference to submitting customer in accepted response/success screen/receipt SMS; no public lookup; reference alone is not authorization |
-| Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
+| Retention, deletion, anonymization and notification/audit lifecycle | Legal/operational evidence gate | Do not invent retention periods or legal basis; document data classes, lawful basis and approved schedule before Production |
 | Customer request-image upload scope/limits | Excluded from Phase 1 unless explicitly owner-approved; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only | No request upload schema, transport, 413 behavior or limits may be frozen before explicit approval and verified host/private-storage evidence; admin content-media remains a separate capability |
 | Sanctum same-origin vs cross-subdomain topology | Domain + host evidence and engineering | Cannot freeze cookies, CORS, CSRF and stateful domains |
 | Admin recovery channel | Verified monitored channel / owner | Cannot specify recovery endpoint or send email/SMS |
@@ -273,3 +273,21 @@ The canonical machine status values are resolved, and the Phase 1 transition gra
 Preferred contact is an optional fixed-window enum in Asia/Tehran (08:00–12:00, 12:00–16:00, 16:00–20:00); null means no preference and is not an appointment. The opaque request reference is returned to the submitting customer in the accepted response/success screen and receipt SMS. No public lookup endpoint exists and the reference alone is never authorization.
 
 These are product decisions delegated to the delivery team. OpenAPI schemas must encode them; they are no longer customer decision gates. Remaining OpenAPI blockers are schema authoring/validation and legal, privacy, host and operational evidence.
+
+
+## 12. Owner-delegated notification and request contract reconciliation — 2026-12-27
+
+The owner explicitly delegated product and technical decisions to the delivery team. The following are resolved product/engineering baselines and must not remain listed as customer decision blockers:
+
+- Phase 1 request creation excludes customer image attachments. The form/API/DTO/database do not accept request-image fields. Admin content-media is a separate capability and remains host-policy gated.
+- Preferred callback-time wire values are `morning`, `midday`, `afternoon`, mapped to Asia/Tehran windows 08:00–12:00, 12:00–16:00 and 16:00–20:00. Null means no preference; this is not an appointment.
+- Request lifecycle graph and terminal states are owner-authorized and recorded in PRD/API contract. `completed` and `cancelled` are terminal; Phase 1 has no reopen.
+- History actor wire model is `actor_type` (`system` or `admin`), nullable `actor_user_id`, immutable non-PII `actor_label_snapshot`; initial event actor is `system`. Admin deactivation revokes sessions but preserves the user row/history; FK deletion uses SET NULL.
+- Every accepted request gets a unique 22-character Base58 CSPRNG reference encoding at least 128 bits; return it in accepted response/success screen/receipt SMS; no public lookup endpoint and reference is not authorization.
+- Phase 1 includes transactional SMS and notification administration per the notification architecture and UX specification.
+
+The remaining Section 6 blockers are legal/privacy retention and lawful-basis evidence, host/domain/worker feasibility, client-owned provider account/line/credentials, numeric rate limits, auth/recovery/session topology, backups/restore, RPO/RTO and incident ownership.
+
+## 13. Machine-readable OpenAPI progress boundary — 2026-12-27
+
+`openapi.yaml` is being introduced as a scoped OpenAPI 3.1 working contract for the request-intake and notification surfaces first. It is not the complete Phase 1 API: public content, admin content CRUD, shared media, redirects, dashboard, and full request administration remain tracked in the endpoint inventory and will be added after their DTO/query allowlists are reconciled. A valid partial specification must not be described as complete API coverage.
