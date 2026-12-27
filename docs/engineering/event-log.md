@@ -271,3 +271,11 @@ A previously resolved requirement is now made explicit across Database Design, A
 - SMS.ir selected as preferred first integration target (not yet a live client account); its official REST guide documents service template send, message/pack reports and a Sandbox. Since a webhook is not evidenced in its published REST guide, the design supports scheduled report polling. No provider account/line/API key or template was created.
 - Owner-authorized product defaults: status transition graph, terminal states, callback-time windows and request-reference disclosure. No public lookup API.
 - PR #85 branch docs/phase-1-customer-notification-sms-architecture; latest SHA to be verified after all continuity/test changes. Issue #42 remains OPEN/BLOCKING. Documentation only; no backend, migration, queue, provider activation, live send, merge or deployment.
+
+## PR #85 documentation validation checkpoint — 2026-12-27
+
+- Exact tested head at this checkpoint: e74fec2bde68ec5457576984c3eea4488bf633ef.
+- GitHub Actions Documentation Quality run #52143041223 (run #821), job #161236203490: SUCCESS.
+- All 30 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- Scope of evidence: documentation integrity and static contract consistency only. It does not validate OpenAPI syntax/runtime, Laravel/API behavior, MySQL migrations, queues/workers, SMS.ir account/line, carrier delivery, admin UI, hosting or Production readiness.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84. A subsequent handoff synchronization commit may change the head and must receive its own exact-head CI check before review/merge.
