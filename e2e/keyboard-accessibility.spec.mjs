@@ -12,11 +12,10 @@ test("keyboard users can reveal and activate the skip-to-content link", async ({
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeVisible();
 
-  const focusedStyle = await skipLink.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return { transform: style.transform, outlineStyle: style.outlineStyle };
-  });
-  expect(focusedStyle.transform).toBe("none");
+  await expect(skipLink).toHaveCSS("transform", "none");
+  const focusedStyle = await skipLink.evaluate((element) => ({
+    outlineStyle: getComputedStyle(element).outlineStyle,
+  }));
 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main-content$/);
