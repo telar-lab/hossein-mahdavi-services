@@ -53,7 +53,7 @@ This document does not replace the source specifications, approve unconfirmed cu
 
 | ID | Gap | Current evidence | Required resolution |
 |---|---|---|---|
-| API-01 | OpenAPI | OpenAPI 3.x is required but no schema file is present on `main` | Add versioned OpenAPI document and validate it in CI. |
+| API-01 | OpenAPI | OpenAPI 3.1 scoped working contract added at `docs/06-api/openapi.yaml` for public request intake and notification administration; remaining Phase 1 resources are not yet represented | Expand the specification to all inventoried operations after DTO/query/auth reconciliation; validate OpenAPI 3.1 in CI. |
 | API-02 | Exact envelope | Success/error fields are described, but nullability and status-specific payloads are not frozen | Define reusable JSON schemas and contract tests. |
 | API-03 | Error code catalogue | API Contract now proposes stable machine identifiers and initial HTTP mapping | Freeze reusable OpenAPI response schemas and test endpoint-specific code/status mappings; do not expose framework exception names. |
 | API-04 | Pagination | Engineering default is page/per_page, default 10, min 1, max 100, deterministic unique tie-breaker | Proposed technical default; encode in OpenAPI and tests. No cursor pagination needed for Phase 1 unless measured scale justifies it. |
@@ -230,7 +230,7 @@ Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet bee
 
 A prior project-owner discussion recorded two preferences that should not be re-asked as unknowns:
 
-1. **Preferred contact time:** the UI control should be an optional Select, not a free-text field and not a preferred contact-channel selector. This preference does not define the Select options or settle the persisted representation. The client-facing choices and whether they represent time windows or absolute date/time remain pending; no appointment or guaranteed callback is implied.
+1. **Preferred contact time — superseded/resolved:** optional Select with stable values `morning`, `midday`, `afternoon`, representing fixed Asia/Tehran windows; null means no preference and is not an appointment.
 2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
 
 These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
