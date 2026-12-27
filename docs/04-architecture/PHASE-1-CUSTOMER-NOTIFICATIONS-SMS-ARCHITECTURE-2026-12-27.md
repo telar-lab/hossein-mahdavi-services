@@ -117,7 +117,7 @@ Provider-specific statuses must map into this stable internal vocabulary. Unknow
 
 ## 6. Customer reference and privacy
 
-Every accepted request already receives a unique, server-generated `request_reference` with at least 128 bits of entropy. The owner-authorized behavior is to disclose that reference in the accepted response, customer acceptance SMS and post-submit success screen so the customer can quote it when contacting the business.
+Every accepted request receives a unique, server-generated `request_reference` with at least 128 bits of entropy. Use a fixed 22-character Base58 encoding of a CSPRNG-generated 128-bit value; this fits the SMS.ir Verify parameter maximum of 25 characters while remaining non-guessable. The owner-authorized behavior is to disclose that reference in the accepted response, customer acceptance SMS and post-submit success screen so the customer can quote it when contacting the business.
 
 The reference is not an access token. Phase 1 does not provide a public request lookup page/API, does not return private request details from a reference-only query, and does not allow reference possession to authorize changes. If a later customer self-service tracking feature is required, it must use a separate authentication/verification design (for example a verified one-time challenge) and a reviewed data-minimizing response contract.
 
@@ -208,11 +208,11 @@ No public customer notification-management endpoint is needed in Phase 1. No gen
 
 ## 10. Persian provider-panel template pack
 
-The following are copy-ready initial drafts. They use stable variable names; adapt the placeholder syntax to the selected provider's template editor. Do not create/activate them until the provider is selected, the sender line is approved and test sends pass. Never insert an unverified phone number or URL.
+The following are copy-ready initial drafts. They use stable variable names; adapt the placeholder syntax to the selected provider's template editor. Do not create/activate them until the provider is selected, the sender line is approved and test sends pass. Never insert an unverified phone number or URL. Keep every provider template parameter at or below 25 characters for SMS.ir; the request reference is 22 Base58 characters and is the only variable used in the initial pack.
 
 ### DG-SMS-001 — customer request accepted
 - Event: `request.accepted.customer`
-- Variables: `{reference}`
+- Variables: `{reference}` (22-character Base58 request reference)
 - Text: «درخواست شما در دماگستر ثبت شد. کد پیگیری: {reference} . برای پیگیری تلفنی، کد را اعلام کنید.»
 
 ### DG-SMS-002 — customer contact required
@@ -305,6 +305,6 @@ These references support general privacy/security and provider-integration desig
 - Sender line and balance: use GET /v1/line and the provider credit endpoint only for health/status display; never infer that a line is service-enabled solely because it appears in the account.
 - Sandbox: create a dedicated Sandbox API key in the provider developer panel and use the same API paths with that key. The provider documents simulated responses without real SMS or credit deduction and notes that Sandbox reports are not persisted. Therefore Sandbox validates request shape and adapter handling only; it does not prove carrier delivery. Before enabling customer sends, perform one explicitly approved low-cost smoke test to a verified administrator-controlled number on the client's production service line.
 - Error mapping: classify authentication, inactive key/account, IP restriction, rate limit, invalid line, insufficient balance, invalid destination, missing/unapproved template and line activation errors as permanent/configuration failures; do not retry them automatically. Treat transient server/network errors as retryable only within the configured budget.
-- Provider version drift: pin the tested API contract and record date/version evidence. Re-check the official documentation before implementation and whenever provider behavior changes.
+- Provider version drift: pin the tested API contract and record date/version evidence. Re-check the official documentation before implementation and whenever provider behavior changes. SMS.ir's documented parameter-value limit is 25 characters; this is why request_reference is encoded as 22 Base58 characters and free-form service labels are not template variables.
 
 Official source: https://sms.ir/rest-api/ (service-line Verify, X-API-KEY, report endpoints, Sandbox, and provider/delivery status codes).
