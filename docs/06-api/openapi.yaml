@@ -790,6 +790,40 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  /api/v1/admin/dashboard:
+    get:
+      tags: [Admin Requests]
+      operationId: getAdminDashboard
+      summary: Read real request counts and the ten most recent requests
+      description: |
+        This is an operational overview, not an analytics or financial product.
+        Counts include non-deleted requests across all statuses for total_requests;
+        the four status cards count new, reviewing, in_progress and completed.
+        cancelled and contact_needed remain available in the Requests module but
+        are not dashboard KPI cards. The recent list is fixed at at most ten
+        records, newest first, and uses the same minimized private fields as the
+        admin request list. The summary and recent list are read from one
+        consistent database snapshot where supported. No auto-refresh or
+        caller-controlled limit is provided. Zero counts and an empty array are
+        valid real values.
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Real operational counts and bounded recent requests.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDashboardEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
 components:
   securitySchemes:
     adminSessionCookie:
@@ -937,6 +971,33 @@ components:
         per_page: { type: integer, minimum: 1, maximum: 100 }
         total: { type: integer, minimum: 0 }
         last_page: { type: integer, minimum: 0 }
+    AdminDashboardSummary:
+      type: object
+      additionalProperties: false
+      required: [total_requests, new_requests, reviewing_requests, in_progress_requests, completed_requests]
+      properties:
+        total_requests: { type: integer, minimum: 0 }
+        new_requests: { type: integer, minimum: 0 }
+        reviewing_requests: { type: integer, minimum: 0 }
+        in_progress_requests: { type: integer, minimum: 0 }
+        completed_requests: { type: integer, minimum: 0 }
+    AdminDashboard:
+      type: object
+      additionalProperties: false
+      required: [summary, recent_requests, generated_at]
+      properties:
+        summary: { $ref: '#/components/schemas/AdminDashboardSummary' }
+        recent_requests:
+          type: array
+          maxItems: 10
+          items: { $ref: '#/components/schemas/AdminServiceRequestListItem' }
+        generated_at: { type: string, format: date-time, description: Server-generated UTC snapshot timestamp. }
+    AdminDashboardEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminDashboard' }
     AdminLoginRequest:
       type: object
       additionalProperties: false
