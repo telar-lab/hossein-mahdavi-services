@@ -18,8 +18,8 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 - Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select and means time, not channel; options and persisted representation remain undecided. Customer attachments are excluded unless explicitly owner-approved.
 - Initial status is `new`; request and initial history insertion are atomic.
 - Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; transition edges and reopening remain unapproved.
-- `Idempotency-Key` UUID per logical submission; same key/same normalized payload replays original success; different payload returns `409 IDEMPOTENCY_CONFLICT`; persist only a hash with a unique constraint. Key lifetime follows request retention.
-- Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private, every read requires authorization, and type/count/size limits remain provisional pending host evidence.
+- `Idempotency-Key` UUID per logical submission; persist SHA-256 key hash plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload using server-side secret. Same key/same fingerprint replays; different fingerprint returns `409 IDEMPOTENCY_CONFLICT`; concurrent requests converge on one request/history event. Never log key, secret, fingerprint or payload. Key lifetime follows request retention unless a separate tombstone policy is approved.
+- Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private and every read requires authorization. No file type/count/size limit or transport is selected until separate owner approval and verified host/private-storage evidence.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
 - Pagination proposal: page default 1; per_page default 10, min 1, max 100; deterministic order includes unique tie-breaker. Unknown sort/filter keys rejected.
 - No success response before transaction commit. Never expose stack traces, SQL details, secrets, storage paths, session values or private attachment URLs.
@@ -90,6 +90,9 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | AUTH-006 | Logout | Server-side invalidation; subsequent admin request unauthenticated | Implementation |
 | AUTH-007 | Admin/session response headers | `private, no-store` | Implementation |
 | AUTH-008 | Build output inspection | No server secrets/private configuration in browser bundle | CI + implementation |
+| AUTH-009 | Administrator deactivation | Disabled account cannot authenticate; active sessions are revoked; historical request events remain readable to authorized admins | Implementation |
+| AUTH-010 | Password reset/change | Revoke other active sessions and require fresh authentication | Implementation |
+| AUTH-011 | Idle/absolute session expiry | Expired session is rejected; configured durations are approved and documented before Production | Owner/security + implementation |
 
 ### 3.5 Public content, pagination and errors
 
@@ -115,6 +118,10 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | OPS-004 | Rate limit | Named buckets and safe 429; numeric thresholds after abuse/load review | Security |
 | OPS-005 | Logs | No passwords, session values, tokens, private content or unnecessary customer data | Implementation |
 | OPS-006 | Public tracking reference | No reference/lookup until disclosure decision; never sequential DB ID as token | Decision |
+| OPS-007 | Public request-create abuse bucket | Exceeding approved bucket returns safe 429 and creates no second/partial request; numeric threshold remains open | Security + implementation |
+| OPS-008 | Admin login abuse bucket | Safe 429 without account enumeration or attacker-triggered permanent account lockout | Security + implementation |
+| OPS-009 | Sensitive idempotency diagnostics | Raw key, HMAC secret, payload fingerprint and request body are absent from application/security logs | Security + implementation |
+| OPS-010 | Audit-log access/retention | Restricted read access, tamper-evident handling and approved retention; no invented duration | Owner/security |
 
 ## 4. OpenAPI coverage linkage
 
