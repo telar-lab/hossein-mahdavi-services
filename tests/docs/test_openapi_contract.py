@@ -337,6 +337,7 @@ class OpenApiContractTests(unittest.TestCase):
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
         operation_ids = [operation["operationId"] for operation in operations]
+        self.assertEqual(len(paths), 52)
         self.assertEqual(len(operation_ids), 62)
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
@@ -388,6 +389,14 @@ class OpenApiContractTests(unittest.TestCase):
                 self.assertNotIn("address_is_public", props)
         self.assertNotIn("api_key", schemas["AdminSettings"]["properties"])
         self.assertNotIn("password", schemas["AdminSettings"]["properties"])
+
+    def test_service_activation_returns_the_updated_service_representation(self):
+        operation = self.spec["paths"]["/api/v1/admin/services/{id}/activation"]["patch"]
+        self.assertEqual(
+            operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"],
+            "#/components/schemas/AdminServiceEnvelope",
+        )
+        self.assertIn("#/components/parameters/ContentId", [p.get("$ref") for p in operation["parameters"]])
 
     def test_settings_and_media_visibility_contracts_are_typed(self):
         schemas = self.spec["components"]["schemas"]
