@@ -9,7 +9,7 @@
 
 This matrix converts documented requirements into testable acceptance criteria. It creates no API, migration, test suite, OpenAPI file or test execution. A row is complete only when an automated test exists, runs on the exact PR head, and its result is inspected. A written expected result is not a PASS.
 
-Gate labels: **Implementation** = requires application code; **Decision** = requires owner/client approval; **Host** = requires purchased-plan evidence; **Contract** = requires schema/error mapping to be frozen.
+Gate labels: **Implementation** = requires application code; **Decision** = requires a legal/privacy/owner approval not delegated to engineering; **Host** = requires purchased-plan evidence; **Contract** = requires schema/error mapping to be frozen.
 
 ## 2. Shared invariants
 
@@ -271,7 +271,7 @@ The following cases close operation-level gaps between the candidate inventory a
 | REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
 | REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
 | DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
-| ST-009 | Status history ordering and server attribution | History is returned in deterministic chronological order; timestamp is server-derived; initial event has null old_status; actor type/identity and system-vs-admin attribution remain unresolved; existing events cannot be edited/deleted. | Contract + implementation |
+| ST-009 | Status history ordering and server attribution | History is chronological and immutable; server timestamp; initial new event actor_type=system; admin transitions actor_type=admin with nullable actor_user_id FK SET NULL and non-PII actor_label_snapshot; no hard-delete on deactivation. | Implementation |
 | SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
 | SVC-010 | Create service defaults and required fields | New service is draft and inactive; required title/slug/description validated; invalid/unknown fields rejected; no public exposure. | Implementation |
 | SVC-011 | Read service in any admin lifecycle state | Authorized admin can read draft/published/archived service; unknown ID returns safe 404; public routes still hide non-published/inactive records. | Implementation |
