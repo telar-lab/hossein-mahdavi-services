@@ -82,7 +82,7 @@ class OpenApiContractTests(unittest.TestCase):
                 continue
             for method, operation in path_item.items():
                 if method.lower() in {"get", "post", "put", "patch", "delete"}:
-                    self.assertIn("adminSessionCookie", operation.get("security", []))
+                    self.assertTrue(any("adminSessionCookie" in scheme for scheme in operation.get("security", [])))
 
 
 if __name__ == "__main__":
