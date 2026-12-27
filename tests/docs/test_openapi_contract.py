@@ -10,6 +10,7 @@ COVERAGE_PATH = ROOT / "docs" / "06-api" / "OPENAPI-CONTRACT-COVERAGE.md"
 INVENTORY_PATH = ROOT / "docs" / "06-api" / "PHASE-1-ADMIN-API-OPERATION-INVENTORY.md"
 API_CONTRACT_PATH = ROOT / "docs" / "06-api" / "API-CONTRACT.md"
 FIELD_REGISTER_PATH = ROOT / "docs" / "06-api" / "PHASE-1-API-FIELD-CONTRACT-REGISTER.md"
+SECURITY_PATH = ROOT / "docs" / "07-security" / "AUTHENTICATION-AND-SECURITY.md"
 
 
 def local_refs(node):
@@ -197,6 +198,25 @@ class OpenApiContractTests(unittest.TestCase):
         logout = paths["/api/v1/auth/logout"]["post"]
         self.assertTrue(any("adminSessionCookie" in scheme for scheme in logout.get("security", [])))
         self.assertIn({"$ref": "#/components/parameters/CsrfToken"}, logout["parameters"])
+
+    def test_admin_session_operation_traceability_is_synchronized(self):
+        inventory = INVENTORY_PATH.read_text(encoding="utf-8")
+        coverage = COVERAGE_PATH.read_text(encoding="utf-8")
+        api_contract = API_CONTRACT_PATH.read_text(encoding="utf-8")
+        security = SECURITY_PATH.read_text(encoding="utf-8")
+        for operation_id in (
+            "bootstrapAdminCsrfCookie",
+            "loginAdmin",
+            "getAdminSession",
+            "logoutAdmin",
+        ):
+            with self.subTest(operation_id=operation_id):
+                self.assertIn(operation_id, inventory)
+        self.assertIn("GET /auth/csrf-cookie", coverage)
+        self.assertIn("POST /auth/admin/login", coverage)
+        self.assertIn("identifier", api_contract)
+        self.assertIn("Generic invalid-credentials", security)
+        self.assertNotIn("/api/v1/auth/register", self.spec["paths"])
 
     def test_admin_login_and_session_contract_avoid_bearer_tokens_and_account_enumeration(self):
         schemas = self.spec["components"]["schemas"]
