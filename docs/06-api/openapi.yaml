@@ -4524,8 +4524,23 @@ components:
       name: sort_by
       in: query
       required: false
-      schema: { type: string, enum: [display_order, updated_at, title, published_at, project_date] }
-      description: Allowlist is resource-specific; unsupported fields return INVALID_QUERY_PARAMETER.
+      schema: { type: string, enum: [display_order, updated_at, title] }
+      description: Shared conservative allowlist; each operation may narrow it further.
+    ServiceSortBy:
+      name: sort_by
+      in: query
+      required: false
+      schema: { type: string, enum: [display_order, updated_at, title] }
+    PortfolioSortBy:
+      name: sort_by
+      in: query
+      required: false
+      schema: { type: string, enum: [display_order, updated_at, title, project_date] }
+    ArticleSortBy:
+      name: sort_by
+      in: query
+      required: false
+      schema: { type: string, enum: [updated_at, published_at, title] }
     ContentSortDirection:
       name: sort_direction
       in: query
@@ -5058,6 +5073,13 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorEnvelope' }
  }
+        name: { type: string }
+        slug: { type: string }
+    PublicCategory:
+      type: object
+      additionalProperties: false
+      required: [name, slug]
+      properties:
         name: { type: string }
         slug: { type: string }
     PublicMedia:
@@ -10263,7 +10285,7 @@ components:
         is_active: { type: boolean }
     AdminServiceWrite:
       type: object
-      additionalProperties: false
+      unevaluatedProperties: false
       required: [title, slug, description]
       properties:
         title: { type: string, minLength: 1 }
@@ -18046,14 +18068,14 @@ components:
         title: { type: string }
         summary: { type: string }
         description: { type: string, description: Sanitized safe rich-text representation. }
-        category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
+        category: { oneOf: [{ $ref: '#/components/schemas/PublicCategory' }, { type: 'null' }] }
         featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
         display_order: { type: integer, minimum: 0 }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
     AdminPortfolioWrite:
       type: object
-      additionalProperties: false
+      unevaluatedProperties: false
       required: [title, slug]
       properties:
         title: { type: string, minLength: 1 }
@@ -23230,6 +23252,15 @@ components:
         display_order: { type: integer, minimum: 0 }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
+    PublicPortfolioImage:
+      type: object
+      additionalProperties: false
+      required: [alt_text, display_order, media]
+      properties:
+        alt_text: { type: string }
+        caption: { type: [string, 'null'] }
+        display_order: { type: integer, minimum: 0 }
+        media: { $ref: '#/components/schemas/PublicMedia' }
     PortfolioImage:
       type: object
       additionalProperties: false
@@ -33615,12 +33646,12 @@ components:
         featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
         images:
           type: array
-          items: { $ref: '#/components/schemas/PortfolioImage' }
+          items: { $ref: '#/components/schemas/PublicPortfolioImage' }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
     AdminArticleWrite:
       type: object
-      additionalProperties: false
+      unevaluatedProperties: false
       required: [title, slug]
       properties:
         title: { type: string, minLength: 1 }
@@ -41399,7 +41430,7 @@ components:
         title: { type: string }
         summary: { type: string }
         content: { type: string, description: Sanitized semantic rich-text representation. }
-        category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
+        category: { oneOf: [{ $ref: '#/components/schemas/PublicCategory' }, { type: 'null' }] }
         featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
@@ -59624,7 +59655,7 @@ components:
         - $ref: '#/components/schemas/SuccessEnvelope'
         - type: object
           properties:
-            data: { type: array, items: { $ref: '#/components/schemas/ContentCategory' } }
+            data: { type: array, items: { $ref: '#/components/schemas/PublicCategory' } }
     AdminCategoryListEnvelope:
       allOf:
         - $ref: '#/components/schemas/SuccessEnvelope'
