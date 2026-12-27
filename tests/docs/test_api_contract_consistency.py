@@ -131,7 +131,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
 
     def test_api_contract_does_not_publish_unapproved_customer_upload_limits_or_transport(self):
-        attachments = self.api_contract.split("### Attachments — conditional scope", 1)[1].split("\\n## 6.", 1)[0]
+        attachments = self.api_contract.split("### Attachments — conditional scope", 1)[1].split("\n## 6.", 1)[0]
         self.assertIn("excluded from the Phase 1 baseline unless explicitly approved by the owner", attachments)
         self.assertIn("No customer-request file type, count, per-file limit, total-body limit or transport is selected", attachments)
         self.assertIn("unapproved proposals only", attachments)
