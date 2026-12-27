@@ -237,13 +237,13 @@ The following are copy-ready initial drafts. They use stable variable names; ada
 
 ### DG-SMS-006 — new request internal alert
 - Event: `request.created.internal`
-- Variables: `{reference}`, `{service}`
-- Text: «درخواست جدید دماگستر ثبت شد. خدمت: {service} | کد پیگیری: {reference} . لطفاً پنل مدیریت را بررسی کنید.»
+- Variables: `{reference}` (22-character Base58 request reference)
+- Text: «درخواست جدید دماگستر ثبت شد. کد پیگیری: {reference} . لطفاً پنل مدیریت را بررسی کنید.»
 
 ### DG-SMS-007 — delivery operations alert
 - Event: `notification.delivery_failed.internal`
-- Variables: `{event}`, `{reference}`
-- Text: «ارسال پیامک سامانه ناموفق بود. رویداد: {event} | کد: {reference} . لطفاً گزارش اعلان‌ها را بررسی کنید.»
+- Variables: `{reference}` (22-character Base58 request reference)
+- Text: «خطای ارسال پیامک سامانه رخ داده است. کد پیگیری: {reference} . لطفاً گزارش اعلان‌ها را بررسی کنید.»
 
 **Template notes:** Provider templates may restrict links, punctuation, placeholder count or variable placement. Keep each placeholder short and validated; never pass a full customer-entered description as a variable. Persian SMS may be segmented at a lower character count than Latin SMS; inspect provider segment calculation and cost before approval. Test every approved template on the actual sender line and at least one supported carrier before enabling production events.
 
