@@ -395,7 +395,7 @@ class OpenApiContractTests(unittest.TestCase):
             with self.subTest(operation_id=operation_id):
                 self.assertIn(operation_id, self.spec["paths"].__str__())
         self.assertIn("Customer request-image uploads are excluded from Phase 1", field_register)
-        self.assertIn("manual redirect CRUD are excluded", self.spec["info"]["description"])
+        self.assertIn("manual redirect CRUD are excluded", " ".join(self.spec["info"]["description"].split()))
         self.assertIn("one optional category per article", field_register)
         self.assertIn("Redirect resolution is a Next.js server-layer behavior", self.spec["info"]["description"])
         self.assertIn("OPENAPI", coverage.upper())
