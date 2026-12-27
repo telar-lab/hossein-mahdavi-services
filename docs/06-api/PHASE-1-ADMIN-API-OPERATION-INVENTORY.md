@@ -145,20 +145,20 @@ Completed in the 2026-12-24 operation-to-test traceability increment (Issue #65 
 2. Final public/admin/write DTO field allowlists and the permitted rich-text format/sanitization policy, reconciled with the actual UX and content approval rules.
 3. Exact slug normalization, reserved-slug rules, redirect transaction/chain policy and cache-revalidation behavior.
 4. Article publication timestamp semantics on first publish, unpublish and republish.
-5. Media visibility and upload/processing/retention policy, including host-verified request and storage limits.
+5. Admin/content-media visibility and upload/processing/retention policy, including host-verified limits. Customer request-image attachments are excluded from Phase 1.
 6. Hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS, trusted proxies and session behavior.
-7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests.
+7. Remaining Phase 1 OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable runtime contract tests. The request-intake/notification subset is already represented in `docs/06-api/openapi.yaml`.
 
 Resolved by current UX/data evidence (not open decisions): one optional article category is the current schema baseline; category/media/redirect standalone management screens are outside the current Admin UX, with lookup/scoped/supporting operations only.
 
 ## 8. Validation
 
 - UX specifications reconciled: Admin UX Roadmap, Requests, Services, Portfolio, Blog, Settings v1.0.0.
-- OpenAPI file created: No.
+- Historical status as of 2026-12-14: OpenAPI file had not yet been created.
+- Superseding status as of 2026-12-27: scoped OpenAPI 3.1 request/notification slice exists at `docs/06-api/openapi.yaml` and validates in CI; complete API coverage remains incomplete.
 - Endpoint implementation: No.
-- Automated tests created/executed: No.
-- Owner approvals implied: None.
-- Implementation authorization: No.
+- Documentation/schema tests are now created and CI-validated; runtime endpoint tests remain uncreated.
+- No implementation authorization is implied.
 
 
 ## 9. Media and redirect operation coverage supplement — 2026-12-14
@@ -183,7 +183,7 @@ Redirect creation is a side effect of a published service/portfolio/article slug
 - Shared admin content-media upload operation identified: candidate only.
 - Public media delivery and private request attachment boundaries clarified: proposal only.
 - Redirect mutation atomicity clarified: proposal only.
-- OpenAPI, endpoints, migrations, tests and host validation: not created or executed.
+- At this 2026-12-14 historical checkpoint, OpenAPI/endpoints/migrations/tests/host validation were not created or executed. Current superseding OpenAPI status is recorded in Section 12.
 - Owner/host approval: none implied.
 - Implementation authorization: none.
 
@@ -232,3 +232,8 @@ The owner-authorized Phase 1 notification subsystem adds these candidate operati
 | providerDeliveryStatusSync | Internal scheduled worker; no public route | Poll SMS.ir message/pack reports and reconcile provider states | Server-side provider credential; no browser session | SMS-008–010/027 |
 
 No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. The initial SMS.ir adapter uses authenticated scheduled report polling; no public delivery callback route is included. A future provider callback is a separate adapter-specific change only after its official support and signature contract are verified. The current scoped OpenAPI artifact is `docs/06-api/openapi.yaml`; it covers request intake and notifications only, not the complete inventory.
+
+
+## 12. Scoped OpenAPI 3.1 status — 2026-12-27
+
+The initial machine-readable contract exists at `docs/06-api/openapi.yaml` and covers public request intake plus transactional notification administration. It is validated in CI by `openapi-spec-validator` and structural Python tests. It does not represent the complete Phase 1 inventory. Public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain to be added after DTO/query/auth reconciliation. No runtime endpoint, database migration, worker or admin UI has been implemented.
