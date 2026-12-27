@@ -139,7 +139,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("are provisional proposals only; verify", attachments)
 
     def test_idempotency_contract_covers_payload_fingerprint_concurrency_and_retention_boundary(self):
-        self.assertIn("HMAC-SHA-256 fingerprint of the normalized, allowlisted payload using a server-side secret", self.api_contract)
+        self.assertIn("HMAC-SHA-256 fingerprint of the canonical normalized, allowlisted payload using a server-side secret", self.api_contract)
         self.assertIn("concurrent same-key submissions", self.api_contract)
         self.assertIn("re-read the committed record and compare fingerprints", self.api_contract)
         self.assertIn("after an approved purge, no replay/duplicate-prevention guarantee is claimed", self.api_contract)
