@@ -189,7 +189,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference", self.database)
         self.assertIn("for every accepted request", self.api_contract)
         self.assertIn("at least 128 bits of entropy", self.api_contract)
-        self.assertIn("do not include it in the public success response", self.api_contract)
+        self.assertIn("Do not include it in the public success response", self.api_contract)
         self.assertIn("Resolved engineering requirement", self.openapi)
         self.assertIn("Generate and persist a unique, cryptographically random non-guessable reference", self.openapi)
         self.assertIn("REQ-015", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
