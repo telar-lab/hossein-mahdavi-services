@@ -90,3 +90,7 @@ This addendum updates evidence status without rewriting the historical baseline 
 - Governance: Issue #33 remains OPEN; connected integration cannot independently verify branch-protection/required-check enforcement. Do not assert the current setting beyond last-known evidence.
 
 The security specification alignment commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede is documentation-only and awaits exact-head CI. No control is marked Verified by this addendum unless a current artifact explicitly proves it.
+
+## Evidence addendum — upload transport wording — 2026-12-27
+
+The OpenAPI coverage wording that implied generic multipart upload preference has been corrected. Multipart is scoped to explicitly approved upload operations; customer request attachments remain excluded unless owner-approved and supported by verified host/private-storage evidence. A regression test protects this boundary. Documentation Quality run #52121471150 / job #161167105120 passed on commit `8a219cd914ceea5ae8cdad93f8d981737cc525be`. This is documentation-only evidence and does not verify upload security, OpenAPI schema, backend or hosting. Issue #42 remains OPEN/BLOCKING; no security or implementation control is marked Verified by this change.
