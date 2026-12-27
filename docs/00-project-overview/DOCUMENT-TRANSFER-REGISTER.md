@@ -199,3 +199,8 @@ MED-001–009 are now explicitly conditional on owner approval and verified host
 ## PR #82 final contract-scope validation — 2026-12-26
 
 Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted Ubuntu 24.04: 12 Python tests passed and repository documentation validation passed. This is documentation-only evidence; subsequent evidence-record updates require the final PR check.
+
+
+## 2026-12-27 — lifecycle/idempotency audit controls
+
+Track the following as blocking controls until resolved: owner-approved request transition graph and terminal/reopen behavior; history actor schema and deactivation preservation; idempotency payload fingerprint and post-retention guarantee; numeric rate-limit policy; verified recovery channel; request/log/backup retention; RPO/RTO and incident ownership; and actual hosting/domain evidence for Sanctum topology. Reference the lifecycle/idempotency audit and test matrix. Do not mark implementation-ready or Production-ready while these gates remain open.
