@@ -120,9 +120,9 @@ The Phase 1 notification subsystem is provider-neutral; SMS is the first channel
 - GET /admin/notification-templates: read canonical event/template versions and provider approval/mapping metadata.
 - POST /admin/notifications/{id}/retry: retry only eligible failures/uncertain states after authorization and confirmation; record actor/reason.
 - POST /admin/notifications/test: send a test template only to a verified administrator-controlled recipient.
-- Provider delivery webhook: provider-specific server endpoint; verify signature/authentication, timestamp/replay window and event deduplication before updating delivery state.
+- Provider delivery callback, only if supported: provider-specific server endpoint with signature/authentication, timestamp/replay window and event deduplication. If callbacks are unavailable, use scheduled authenticated polling of provider message/pack reports. SMS.ir's currently documented REST flow provides message/pack reports; do not assume a webhook.
 
-These are candidate routes; exact OpenAPI schemas, permission checks, pagination and provider-specific callback paths must be frozen before implementation. There is no public notification-history or reference-only lookup endpoint in Phase 1.
+These are candidate routes; exact OpenAPI schemas, permission checks, pagination and any provider-specific callback path must be frozen before implementation. The preferred first integration target is SMS.ir because Otragh already has a documented SMS.ir integration; validate the client's own account, sender line, plan and sandbox before enabling it. There is no public notification-history or reference-only lookup endpoint in Phase 1.
 
 ### Notification invariants
 
