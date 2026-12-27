@@ -357,7 +357,7 @@ The following scenarios extend the design matrix; they are test requirements, no
 | ST-011 | Same-state status mutation | No duplicate history event; response behavior is defined in OpenAPI | Contract + implementation |
 | ST-012 | Missing/stale expected status or version | Stable conflict; neither status nor history changes | Contract + implementation |
 | HIST-011 | History read after actor account deactivation | Historical event remains readable to currently authorized admins; actor identity is not rewritten | DB + implementation |
-| HIST-012 | Initial event actor attribution | Explicit actor type is recorded; proposed system actor remains pending contract/schema freeze | Owner review + DB |
+| HIST-012 | Initial event actor attribution | Initial event has actor_type=system; admin transitions use actor_type=admin; actor_user_id may be null after FK SET NULL and immutable non-PII actor_label_snapshot preserves the historical role label | DB + implementation |
 
 See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the recommended transition graph, actor model, idempotency lifecycle and open decisions. These cases are planning requirements only.
 
@@ -393,3 +393,16 @@ See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the
 | SMS-026 | Queue backlog or balance threshold | Admin alert/health state is visible; no recursive SMS failure alert storm | Operations |
 
 | SMS-027 | Provider has no delivery webhook (SMS.ir documented baseline) | Scheduled authenticated message/pack report polling updates delivery state without assuming callbacks | Provider integration |
+
+
+### 3.10 OpenAPI 3.1 machine-readable contract
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| OAS-001 | OpenAPI document parse | YAML parses without duplicate mapping keys | CI |
+| OAS-002 | OpenAPI 3.1 structural validation | Validator accepts the document as OpenAPI 3.1 | CI |
+| OAS-003 | Local schema references | Every local `$ref` resolves; no dangling component references | CI |
+| OAS-004 | Operation identifiers | Every operationId is unique and stable | CI |
+| OAS-005 | Scope boundary | Partial OpenAPI document does not claim unrepresented content/admin operations are implemented or fully covered | CI + review |
+| OAS-006 | Public request contract | Required fields, optional enum, idempotency header, response reference and errors match API/PRD | CI + review |
+| OAS-007 | Notification contract | Admin auth, masked PII, event allowlists, safe retry/resend and no secret-bearing configuration fields | CI + review |
