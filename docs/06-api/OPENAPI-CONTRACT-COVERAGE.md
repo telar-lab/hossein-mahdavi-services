@@ -154,7 +154,7 @@ No CI result is claimed by this document. Exact-head Documentation Quality evide
 
 ## 9. Exit criteria
 
-- [ ] Owner/client decisions in Section 6 are recorded with approver and date.
+- [ ] Remaining legal/privacy and host-dependent decisions in Section 6 are recorded with approver/evidence.
 - [ ] Endpoint inventory is reconciled with the approved Phase 1 PRD and admin UX.
 - [ ] Shared schemas in Section 4 are complete and reviewed.
 - [ ] OpenAPI 3.1 file validates locally and in CI.
@@ -170,19 +170,19 @@ The following conflicts must be resolved before a machine-readable schema can be
 
 | ID | Source A | Source B | Conflict | Required action |
 |---|---|---|---|---|
-| CON-01 | PRD §5 defines the canonical machine values `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; DB/API and Admin UX draft now use the same set | Earlier Admin UX labels Contacted/Closed and unconstrained DB status were superseded | Machine vocabulary conflict RESOLVED against PRD. Allowed transition graph, terminal/reopen behavior and final Persian display labels remain open. |
+| CON-01 | PRD §5 defines the canonical machine values `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; owner has delegated transition policy | Earlier Admin UX labels Contacted/Closed and unconstrained DB status were superseded | RESOLVED: allowlist new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled terminal; no reopen. |
 | CON-02 | PRD §4 requires service; Database Design and API Contract now require non-null `service_id` and reject generic/no-service requests | Earlier nullable/generic alternatives are superseded | Service requiredness RESOLVED against PRD. Only active + published services may be selected at submission; approved service catalogue remains client-dependent. |
 | CON-03 | Public UI routes `/blog`, `/blog/[slug]`; admin UI `/admin/blog` routes; API resource `/api/v1/articles` | Earlier draft references to `/admin/articles` and public `/articles` were incorrect | Route/resource mapping RESOLVED: `/blog` is public presentation, `/admin/blog` is admin presentation, `/api/v1/articles` is the API resource. |
-| CON-04 | PRD defines one optional preferred-contact **time** field; DB/API now use `preferred_contact_time` | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | Meaning RESOLVED: time only, not channel. Exact value shape (absolute datetime vs time window) and timezone handling remain open. |
+| CON-04 | PRD defines one optional preferred-contact **time** field; owner has authorized fixed callback windows | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | RESOLVED: optional enum 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment. |
 | CON-05 | Customer request-image uploads are excluded unless explicitly owner-approved; admin/content-media is separate | No request-image transport or file limits are selected before owner approval and verified host/private-storage evidence; historical type/count/size values are proposals only | Request upload fields, endpoint, relation, storage and migrations remain out of baseline unless approved; total body, retention, cleanup and private delivery remain open. |
 | CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | General mutable admin notes are excluded from Phase 1. Only the optional append-only status-history event note is in the baseline; reintroduction requires formal owner-approved scope/data-model change. |
 
 ### Conflict resolution status
 
-- CON-01: canonical machine status values are resolved to the PRD set; transition edges, terminal/reopen behavior and Persian labels remain open.
+- CON-01: canonical statuses and owner-authorized transition graph are resolved; completed/cancelled are terminal; no reopen.
 - CON-02: service requiredness and exclusion of generic requests are resolved; the approved service catalogue remains owner-dependent.
 - CON-03: public `/blog`, admin `/admin/blog` and API `/api/v1/articles` route/resource mapping is resolved.
-- CON-04: preferred contact means time, not channel; absolute datetime vs time-window representation and timezone handling remain open.
+- CON-04: preferred contact is an optional fixed-window enum in Asia/Tehran; it is not an appointment.
 - CON-05: earlier shared upload proposal is not an approval to implement customer request images. Request attachments/table/endpoint are excluded unless owner-approved; if approved, MIME/count/size remain provisional pending host evidence, total-body size, retention and cleanup.
 - CON-06: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains in the baseline.
 - These reconciliations do not freeze OpenAPI or authorize implementation. No conflicting owner/host-dependent value is silently selected.
