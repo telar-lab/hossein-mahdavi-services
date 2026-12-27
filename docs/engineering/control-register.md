@@ -160,3 +160,7 @@ Corrections on `docs/42-upload-conditional-boundary-audit`:
 - Added regression tests `test_decision_register_does_not_reintroduce_request_upload_defaults` and `test_openapi_upload_tests_are_conditional_on_approved_enabled_operations`.
 
 This is documentation/test-scope correction only. It does not approve uploads, select transport/limits, validate OpenAPI or runtime security, close Issue #42, or authorize backend, migrations, auth, persistence, merge or deployment. PR #82 remains the parent stack and Issue #42 remains OPEN/BLOCKING; the new follow-up requires exact-head CI before any integration decision.
+
+## 2026-12-27 — lifecycle/idempotency audit
+
+The continuation branch adds docs/04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md, updates the API contract and test-design matrix, and refreshes handoff/status/event records. It is a documentation-only proposal. PR #83 is the parent stack; exact-head CI for this branch is pending. No implementation, merge or deployment is authorized.
