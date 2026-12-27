@@ -225,6 +225,24 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("does not establish a delivery webhook", architecture)
         self.assertIn("No client account, sender line, plan or credentials are verified", (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8"))
 
+    def test_sms_templates_fit_provider_parameter_limit_and_avoid_unbounded_variables(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        template_pack = architecture.split("## 10. Persian provider-panel template pack", 1)[1].split("## 11.", 1)[0]
+        for template_id in ("DG-SMS-001", "DG-SMS-002", "DG-SMS-003", "DG-SMS-004", "DG-SMS-005", "DG-SMS-006", "DG-SMS-007"):
+            self.assertIn(template_id, template_pack)
+        self.assertIn("22-character Base58 request reference", template_pack)
+        self.assertIn("at or below 25 characters for SMS.ir", template_pack)
+        self.assertNotIn("{service}", template_pack)
+        self.assertNotIn("{event}", template_pack)
+
+    def test_sms_ir_delivery_is_polled_and_not_misrepresented_as_webhook_supported(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        self.assertIn("GET /v1/send/{messageId}", architecture)
+        self.assertIn("GET /v1/send/pack/{packId}", architecture)
+        self.assertIn("Sandbox API key", architecture)
+        self.assertIn("does not establish a delivery webhook", architecture)
+        self.assertIn("deliveryState", architecture)
+
 
 if __name__ == "__main__":
     unittest.main()
