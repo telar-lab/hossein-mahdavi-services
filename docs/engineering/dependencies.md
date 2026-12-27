@@ -146,3 +146,16 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Owner-delegated product decisions and SMS dependency update — 2026-12-27
+
+Resolved by explicit owner delegation (not pending customer questions):
+- Adopt the recommended Phase 1 request status transition graph; completed/cancelled are terminal and reopening is excluded.
+- Preferred callback time is an optional fixed Asia/Tehran window Select (08:00–12:00, 12:00–16:00, 16:00–20:00); null means no preference, not a booking.
+- Request reference is disclosed in accepted response/success screen/customer receipt SMS; no public lookup endpoint.
+- Phase 1 includes transactional SMS and admin notification controls; marketing/bulk/inbound SMS/WhatsApp remain excluded.
+
+New dependency:
+- DEP-021 — Client-owned SMS provider account, sender line, plan and credentials are not yet verified. Preferred first target is SMS.ir due to the documented Otragh integration and current official service-template/report/Sandbox API. Before live send: verify client account ownership, approved sender line/service route, current pricing/segments, API key scopes, sandbox behavior, provider delivery report semantics, local telecom/privacy requirements and secure secret provisioning. Keep provider adapter replaceable; do not reuse Otragh/Telar credentials. Status: Open / blocks live SMS only; does not block documentation design.
+
+Issue #42 remains OPEN/BLOCKING for host/worker/queue capability, OpenAPI schemas, retention/legal review, auth/session topology, numeric rate limits, backup/restore, RPO/RTO and incident ownership. PR #85 is documentation-only; no runtime or provider activation evidence.
