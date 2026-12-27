@@ -74,7 +74,7 @@ The final OpenAPI must map these per operation and define which response codes h
 | `area` | string; required | Private request data | Exact max length and accepted-value policy not yet specified |
 | `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
 | `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
-| `preferred_contact_time` | nullable enum for fixed callback window | Private customer data | Owner-authorized options: 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference; not an appointment |
+| `preferred_contact_time` | nullable enum for fixed callback window | Private customer data | Owner-authorized stable wire enum: `morning` (08:00–12:00), `midday` (12:00–16:00), `afternoon` (16:00–20:00) Asia/Tehran; null means no preference; not an appointment |
 | `attachments[]` | excluded unless separately owner-approved | Private media | No request-attachment field/table/endpoint/storage in Phase 1 baseline without explicit approval and verified host/private-storage capability. If approved, all file limits remain provisional |
 | `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
 
@@ -97,7 +97,7 @@ List responses must not include exact address, description, attachment content/U
 
 Candidate fields:
 - All authorized list fields.
-- `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable, only after representation decision).
+- `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable enum: `morning`, `midday`, `afternoon`).
 - `attachments[]`: omitted from the Phase 1 DTO unless customer image uploads are explicitly approved; if approved later, expose only opaque references and safe metadata, never storage paths or public URLs.
 - `status_history[]`: ordered event records.
 - Current `status`.
@@ -116,7 +116,7 @@ History event candidate fields:
 - `id`
 - `old_status`: nullable for the initial event.
 - `new_status`
-- `actor`: explicit actor type/identity is required; exact representation is unresolved. Initial event attribution (system vs administrator) remains TBD. Historical events must remain readable after an administrator is deactivated; do not assume a nullable user FK alone is sufficient.
+- ``actor_type`: `system` or `admin`; initial event uses `system`. `actor_user_id`: nullable admin FK with `SET NULL`; `actor_label_snapshot`: immutable non-PII role label. Historical events remain readable after account deactivation; deactivation revokes sessions but preserves the user row/history.
 - `note`: nullable, event-scoped, append-only, never customer-visible.
 - `created_at`: server-generated timestamp.
 
