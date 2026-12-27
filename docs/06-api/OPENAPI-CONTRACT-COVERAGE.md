@@ -66,12 +66,12 @@ The following reusable OpenAPI components are required. Their field-level defini
 | `NoContent` | HTTP 204 with no body | Use only for operations explicitly defined as having no response representation |
 | `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
 | `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
-| `ServiceRequestCreate` | Required contact/location fields, optional address/description/preferred-contact Select; attachment fields excluded unless owner-approved | Partial; fixed callback-time enum defined, OpenAPI schema pending |
+| `ServiceRequestCreate` | Required contact/location fields, optional address/description and nullable `preferred_contact_time` enum (`morning`, `midday`, `afternoon`); no attachment fields | Represented in scoped OpenAPI 3.1 file; exact length/normalization policies remain gated |
 | `AdminServiceRequest` | Private request data with explicit field allowlist | Privacy review pending |
-| `StatusHistoryEntry` | Old/new status from the canonical six-value set, actor, optional event-scoped note, server timestamp | Field intent known; allowed transitions, actor representation and exact schema remain pending |
+| `StatusHistoryEntry` | Old/new status from the canonical six-value set, `actor_type` (`system`/`admin`), nullable `actor_user_id`, immutable non-PII `actor_label_snapshot`, optional event-scoped note, server timestamp | Product/actor model resolved; complete admin request-history DTO remains to be added to OpenAPI |
 | `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
 | `AdminSessionIdentity` | Minimal safe identity fields for the one administrator | Pending auth contract |
-| `Idempotency` | UUID `Idempotency-Key`, hash stored uniquely with request, same-payload replay, different-payload `409`; lifetime follows request retention | Engineering proposal specified; include in OpenAPI and contract tests |
+| `Idempotency` | UUID `Idempotency-Key`, SHA-256 key hash and versioned HMAC payload fingerprint stored atomically with request/history; same-payload replay, different-payload `409`; lifetime follows request retention | Engineering baseline; request-intake header/response represented in scoped OpenAPI; persistence behavior still requires runtime tests |
 | `RateLimitError` | Stable code, HTTP 429, safe retry guidance where available | Numeric buckets and headers pending |
 
 ## 5. Stable HTTP/error mapping worklist
@@ -166,14 +166,14 @@ The scoped OpenAPI validator and structural consistency tests are now part of Do
 
 ## 10. Cross-document conflicts discovered during endpoint reconciliation
 
-The following conflicts must be resolved before a machine-readable schema can be called authoritative:
+The following historical conflicts are retained for traceability; rows marked RESOLVED are closed. Remaining host/privacy/DTO gaps are tracked separately and do not reopen owner-authorized decisions:
 
 | ID | Source A | Source B | Conflict | Required action |
 |---|---|---|---|---|
 | CON-01 | PRD §5 defines the canonical machine values `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; owner has delegated transition policy | Earlier Admin UX labels Contacted/Closed and unconstrained DB status were superseded | RESOLVED: allowlist new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled terminal; no reopen. |
 | CON-02 | PRD §4 requires service; Database Design and API Contract now require non-null `service_id` and reject generic/no-service requests | Earlier nullable/generic alternatives are superseded | Service requiredness RESOLVED against PRD. Only active + published services may be selected at submission; approved service catalogue remains client-dependent. |
 | CON-03 | Public UI routes `/blog`, `/blog/[slug]`; admin UI `/admin/blog` routes; API resource `/api/v1/articles` | Earlier draft references to `/admin/articles` and public `/articles` were incorrect | Route/resource mapping RESOLVED: `/blog` is public presentation, `/admin/blog` is admin presentation, `/api/v1/articles` is the API resource. |
-| CON-04 | PRD defines one optional preferred-contact **time** field; owner has authorized fixed callback windows | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | RESOLVED: optional enum 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment. |
+| CON-04 | PRD defines one optional preferred-contact **time** field; owner has authorized fixed callback windows | Earlier `preferred_contact_at OR preferred_contact_period` alternatives and channel/call-preference interpretations are superseded | RESOLVED: stable enum `morning`, `midday`, `afternoon` maps to 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment. |
 | CON-05 | Customer request-image uploads are excluded unless explicitly owner-approved; admin/content-media is separate | No request-image transport or file limits are selected before owner approval and verified host/private-storage evidence; historical type/count/size values are proposals only | Request upload fields, endpoint, relation, storage and migrations remain out of baseline unless approved; total body, retention, cleanup and private delivery remain open. |
 | CON-06 | PRD allows internal notes only where approved; Database Design/API exclude freeform `admin_notes`; status-history `note` is a separate event-scoped field | Earlier general notes field is not authorized by the PRD | General mutable admin notes are excluded from Phase 1. Only the optional append-only status-history event note is in the baseline; reintroduction requires formal owner-approved scope/data-model change. |
 
