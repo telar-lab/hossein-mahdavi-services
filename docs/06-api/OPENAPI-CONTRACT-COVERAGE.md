@@ -181,7 +181,7 @@ The following historical conflicts are retained for traceability; rows marked RE
 - CON-02: service requiredness and exclusion of generic requests are resolved; the approved service catalogue remains owner-dependent.
 - CON-03: public `/blog`, admin `/admin/blog` and API `/api/v1/articles` route/resource mapping is resolved.
 - CON-04: preferred contact is an optional fixed-window enum in Asia/Tehran; it is not an appointment.
-- CON-05: earlier shared upload proposal is not an approval to implement customer request images. Request attachments/table/endpoint are excluded unless owner-approved; if approved, MIME/count/size remain provisional pending host evidence, total-body size, retention and cleanup.
+- CON-05: customer request-image uploads are excluded from Phase 1. No request attachment/table/endpoint exists in this phase; future reintroduction requires formal phase/scope change and separate security/host contract. Admin/content-media MIME/count/size remain subject to host evidence, total-body size, retention and cleanup.
 - CON-06: general mutable admin notes are excluded; only the optional append-only event-scoped status-history note remains in the baseline.
 - These reconciliations do not freeze OpenAPI or authorize implementation. No conflicting owner/host-dependent value is silently selected.
 - The API coverage table above remains a planning inventory, not a frozen contract.
