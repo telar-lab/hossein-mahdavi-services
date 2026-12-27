@@ -212,9 +212,16 @@ The owner-authorized Phase 1 notification subsystem adds these candidate operati
 | adminNotificationSettingsRead | GET /api/v1/admin/notification-settings | Provider status, sender line, global/event switches and template mapping metadata | Admin session | SMS-019/024/026 |
 | adminNotificationSettingsUpdate | PATCH /api/v1/admin/notification-settings | Update allowlisted non-secret settings/event switches | Admin session + CSRF | SMS-019/025 |
 | adminNotificationTemplatesRead | GET /api/v1/admin/notification-templates | Read canonical template versions and provider approval state | Admin session | SMS-022 |
-| adminNotificationRetry | POST /api/v1/admin/notifications/{id}/retry | Retry eligible failed/uncertain notification | Admin session + CSRF | SMS-011–016 |
+| adminNotificationRecipientsRead | GET /api/v1/admin/notification-recipients | List masked internal recipients and verification state | Admin session | SMS-002/024 |
+| adminNotificationRecipientCreate | POST /api/v1/admin/notification-recipients | Create pending recipient and initiate verification challenge | Admin session + CSRF | SMS-002/024 |
+| adminNotificationRecipientVerify | POST /api/v1/admin/notification-recipients/{id}/verify | Verify a recipient challenge before enabling internal alerts | Admin session + CSRF | SMS-002/024 |
+| adminNotificationRecipientUpdate | PATCH /api/v1/admin/notification-recipients/{id} | Enable/disable recipient and allowlisted internal event types | Admin session + CSRF | SMS-002/019 |
+| adminNotificationConnectionTest | POST /api/v1/admin/notification-settings/test-connection | Server-side read-only provider connectivity/line check; no message sent | Admin session + CSRF | SMS-019/024/025 |
+| adminNotificationRead | GET /api/v1/admin/notifications/{id} | Read sanitized notification and attempt detail | Admin session | SMS-008–017 |
+| adminNotificationRetry | POST /api/v1/admin/notifications/{id}/retry | Retry eligible failed/uncertain notification; audited | Admin session + CSRF | SMS-011–016 |
+| adminNotificationResend | POST /api/v1/admin/notifications/{id}/resend | Explicit separately audited resend, including previously delivered message | Admin session + CSRF | SMS-016 |
 | adminNotificationTestSend | POST /api/v1/admin/notifications/test | Send approved template to verified admin-controlled destination | Admin session + CSRF | SMS-024 |
-| providerDeliveryCallback | POST provider-specific callback path, only if provider supports it | Authenticate, deduplicate and record delivery receipt | Provider signature/authentication; no browser session | SMS-008–010 |
-| providerDeliveryStatusSync | Internal scheduled worker; no public route | Poll message/pack report APIs where callbacks are unavailable | Server-side provider credential; no browser session | SMS-008–010/027 |
+| providerDeliveryCallback | Not included for SMS.ir initial adapter; only add a provider-specific route if a later provider demonstrably supports authenticated callbacks | No callback assumption | N/A | SMS-009/010 |
+| providerDeliveryStatusSync | Internal scheduled worker; no public route | Poll SMS.ir message/pack reports and reconcile provider states | Server-side provider credential; no browser session | SMS-008–010/027 |
 
-No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. Provider webhook path and signature contract are selected only after provider selection.
+No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. The initial SMS.ir adapter uses authenticated scheduled report polling; no public delivery callback route is included. A future provider callback is a separate adapter-specific change only after its official support and signature contract are verified.
