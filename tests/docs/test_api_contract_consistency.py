@@ -130,5 +130,21 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
 
 
+    def test_api_contract_does_not_publish_unapproved_customer_upload_limits_or_transport(self):
+        attachments = self.api_contract.split("### Attachments — conditional scope", 1)[1].split("\\n## 6.", 1)[0]
+        self.assertIn("excluded from the Phase 1 baseline unless explicitly approved by the owner", attachments)
+        self.assertIn("No customer-request file type, count, per-file limit, total-body limit or transport is selected", attachments)
+        self.assertIn("unapproved proposals only", attachments)
+        self.assertNotIn("Direct multipart may be selected", attachments)
+        self.assertNotIn("are provisional proposals only; verify", attachments)
+
+    def test_idempotency_contract_covers_payload_fingerprint_concurrency_and_retention_boundary(self):
+        self.assertIn("SHA-256 fingerprint of the normalized, allowlisted payload", self.api_contract)
+        self.assertIn("concurrent same-key submissions", self.api_contract)
+        self.assertIn("re-read the committed record and compare fingerprints", self.api_contract)
+        self.assertIn("after an approved purge, no replay/duplicate-prevention guarantee is claimed", self.api_contract)
+        self.assertIn("minimal non-PII tombstone", self.api_contract)
+
+
 if __name__ == "__main__":
     unittest.main()
