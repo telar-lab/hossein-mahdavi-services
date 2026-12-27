@@ -467,3 +467,11 @@ This addendum supersedes older handoff statements that treated all SMS notificat
 - Admin UX controls are specified in docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md.
 
 PR #85 is the documentation-only continuation for this addition. Issue #42 remains OPEN/BLOCKING. Backend, migrations, queues/workers, provider purchase/activation, API credentials, frontend admin controls, live SMS, merge and deployment remain unperformed.
+
+## PR #85 documentation validation checkpoint — 2026-12-27
+
+- Exact tested head at this checkpoint: e74fec2bde68ec5457576984c3eea4488bf633ef.
+- GitHub Actions Documentation Quality run #52143041223 (run #821), job #161236203490: SUCCESS.
+- All 30 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- Scope of evidence: documentation integrity and static contract consistency only. It does not validate OpenAPI syntax/runtime, Laravel/API behavior, MySQL migrations, queues/workers, SMS.ir account/line, carrier delivery, admin UI, hosting or Production readiness.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84. A subsequent handoff synchronization commit may change the head and must receive its own exact-head CI check before review/merge.
