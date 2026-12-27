@@ -36,7 +36,7 @@ This matrix traces the authorized Phase 1 HTTP API inventory to OpenAPI 3.1 oper
 | `GET /api/v1/articles` | Public | Bounded pagination, category and published-date filters | Published articles; one optional category per article; empty list valid | Represented in OpenAPI 3.1; runtime publication tests pending |
 | `GET /api/v1/articles/{slug}` | Public | Canonical slug | Published article and sanitized content only; author/account internals excluded | Represented in OpenAPI 3.1; sanitizer and runtime visibility tests pending |
 | `GET /api/v1/article-categories` | Public | Bounded list | Active category name/slug only; no internal IDs | Represented in OpenAPI 3.1; source-data verification pending |
-| `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description and preferred-contact time; required `Idempotency-Key` UUID. No customer request-attachment field in Phase 1. | Request, non-guessable reference, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; reference is included in the accepted response for customer confirmation; no public lookup endpoint exists | Partial; retention and host/security gates remain |
+| `POST /api/v1/service-requests` | Public, unauthenticated | Name, phone, required service, city/area; optional address, description, preferred-contact enum; required UUID Idempotency-Key; no request attachment | Accepted request/reference/idempotency and initial history are one atomic operation; same-payload replay, 409 payload conflict; no public lookup | Represented in OpenAPI 3.1; runtime persistence, lawful retention and host/security tests pending |
 | `GET /auth/csrf-cookie` | Browser session bootstrap | Browser origin context; no authentication | 204; framework-managed CSRF/session cookies; cookie attributes remain host-gated | Represented in OpenAPI 3.1; host-origin verification pending |
 | `POST /auth/admin/login` | Public + CSRF | `identifier` (email or phone) + password; named login rate-limit bucket | Generic 401 without account enumeration; successful session rotation and minimal admin identity | Represented in OpenAPI 3.1; numeric rate-limit/session tests pending |
 | `GET /auth/me` | Admin session | Valid session cookie | Minimal `id`, `name`, `email`, `role=admin`; private/no-store | Represented in OpenAPI 3.1; runtime auth tests pending |
@@ -49,7 +49,7 @@ This matrix traces the authorized Phase 1 HTTP API inventory to OpenAPI 3.1 oper
 | Admin service, portfolio, article, gallery and settings operations (see Section 18) | Admin session + CSRF on mutations | Typed allowlisted DTOs, pagination, status/category/service filters, slug/id path params | Resource-specific envelopes; lifecycle actions; private/no-store; gallery detach never purges shared media | Represented in OpenAPI 3.1; runtime auth, transaction and content-safety tests pending |
 | POST `/api/v1/admin/media` (`uploadAdminContentMedia`) | Admin session + CSRF | Multipart shared content media only; request attachments excluded; no numeric upload limit is assumed | Private staging; opaque internal media ID and safe metadata; no URL/storage key | Represented in OpenAPI 3.1; MIME/size/body/cleanup remain policy + host gates |
 | Public media delivery (exact route pending) | Public only for eligible published content relations | No client-controlled visibility; no draft/staged/request attachment delivery | Public media response; exact URL/cache/CDN strategy host-gated | Blocked by host/media policy |
-| Redirect resolution (Next.js server/route layer) | Public read | Safe same-site path resolution; no standalone CRUD endpoint | Permanent/approved redirect to canonical published target | Partial — RED-005–008; status/cache policy pending |
+| Redirect resolution (Next.js server/route layer) | Public read | Safe same-site path resolution; no standalone CRUD endpoint | Published slug change writes redirect atomically with resource update; collision/self-loop/prohibited cycles rejected; revalidation after commit | Non-HTTP API behavior specified; Next.js runtime/cache and transaction tests pending |
 
 ## 4. Shared schema inventory
 
@@ -62,14 +62,14 @@ The following reusable OpenAPI components are required. Their field-level defini
 | `ValidationErrors` | Object keyed by field/query name; each value is an array of safe messages | Technical structure; exact schema to be authored |
 | `PaginationMeta` | `meta.pagination` object with `page`, `per_page`, `total`, `last_page`; defaults page 1/per_page 10, bounds per_page 1–100 | Shared component represented in OpenAPI 3.1; endpoint runtime tests pending |
 | `NoContent` | HTTP 204 with no body | Use only for operations explicitly defined as having no response representation |
-| `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
-| `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
-| `ServiceRequestCreate` | Required contact/location fields, optional address/description and nullable `preferred_contact_time` enum (`morning`, `midday`, `afternoon`); no attachment fields | Represented in scoped OpenAPI 3.1 file; exact length/normalization policies remain gated |
+| `PublicService` / `PublicCategory` | Only fields approved for public publication | Represented in OpenAPI 3.1; content verification/runtime visibility tests pending |
+| `PublicPortfolio` / `PublicArticle` | Only approved public content and media metadata | Represented in OpenAPI 3.1; content verification and sanitizer tests pending |
+| `ServiceRequestCreate` | Required contact/location fields, optional address/description and nullable preferred_contact_time enum; no attachment fields | Represented in OpenAPI 3.1; runtime length/normalization and persistence tests pending |
 | `AdminServiceRequestListItem` / `AdminServiceRequestDetail` | Explicit allowlist; decimal-string internal IDs; list omits address/description; detail is private/no-store | Represented in OpenAPI 3.1; lawful basis/retention remains a Production gate |
 | `AdminServiceRequestHistoryEntry` | Canonical old/new status; `actor_type` (`system`/`admin`), nullable decimal-string `actor_user_id`, immutable non-PII `actor_label_snapshot`, nullable event-scoped note and UTC timestamp | Represented in OpenAPI 3.1; runtime immutability and deletion tests pending |
 | `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
-| `AdminSessionIdentity` | Minimal safe identity fields for the one administrator | Pending auth contract |
-| `Idempotency` | UUID `Idempotency-Key`, SHA-256 key hash and versioned HMAC payload fingerprint stored atomically with request/history; same-payload replay, different-payload `409`; lifetime follows request retention | Engineering baseline; request-intake header/response represented in scoped OpenAPI; persistence behavior still requires runtime tests |
+| `AdminSessionIdentity` | Minimal safe identity fields for the one administrator | Represented in OpenAPI 3.1; runtime Sanctum/session tests pending |
+| `Idempotency` | UUID Idempotency-Key, SHA-256 key hash and versioned HMAC payload fingerprint stored atomically with request/history; same-payload replay, different-payload 409; lifetime follows request retention | Header, accepted response and conflict contract represented in OpenAPI 3.1; persistence/concurrency behavior requires runtime tests |
 | `RateLimitError` | Stable code, HTTP 429, safe retry guidance where available | Numeric buckets and headers pending |
 
 ## 5. Stable HTTP/error mapping worklist
@@ -246,12 +246,12 @@ The notification subsystem is a Phase 1 product capability. These rows are candi
 
 | Operation | Audience / auth | Contract inputs known | Response contract known | OpenAPI readiness |
 |---|---|---|---|---|
-| GET /admin/notifications | Admin session | Bounded pagination; filters by event/status/date; destination masked | Paginated notification metadata and attempt summaries; no rendered body or secret | Partial |
-| GET /admin/notification-settings | Admin session | None | Provider status, sender-line state, global/event switches and template mapping metadata; secrets excluded | Partial |
-| PATCH /admin/notification-settings | Admin session + CSRF | Allowlisted non-secret configuration and event switches | Updated safe settings; audited actor/time | Partial |
-| GET /admin/notification-templates | Admin session | Event/channel/locale filters | Canonical template version and provider approval/mapping status | Partial |
-| POST /admin/notifications/{id}/retry | Admin session + CSRF | Eligible notification ID; explicit confirmation/reason | New attempt linked to same logical notification; stable result | Partial |
-| POST /admin/notifications/test | Admin session + CSRF | Approved template and verified admin recipient only | Test attempt metadata; no arbitrary recipient | Partial |
+| GET /api/v1/admin/notifications | Admin session | Bounded pagination and allowlisted event/status/date filters | Masked destination, safe metadata and attempt summaries; no rendered body or secret | Represented in OpenAPI 3.1; runtime authorization/delivery tests pending |
+| GET /api/v1/admin/notification-settings | Admin session | None | Safe provider status, sender-line state, global/event switches and template mapping; secrets excluded | Represented in OpenAPI 3.1; live provider evidence pending |
+| PATCH /api/v1/admin/notification-settings | Admin session + CSRF | Allowlisted non-secret configuration and event switches | Updated safe settings; audited actor/time | Represented in OpenAPI 3.1; runtime authorization/audit tests pending |
+| GET /api/v1/admin/notification-templates | Admin session | Event/channel/locale filters | Canonical template version and provider approval/mapping status | Represented in OpenAPI 3.1; live template approval pending |
+| POST /api/v1/admin/notifications/{id}/retry | Admin session + CSRF | Eligible notification ID; explicit confirmation/reason | New attempt linked to same logical notification; stable result | Represented in OpenAPI 3.1; runtime idempotency/retry tests pending |
+| POST /api/v1/admin/notifications/test | Admin session + CSRF | Approved template and verified admin recipient only | Test attempt metadata; no arbitrary recipient | Represented in OpenAPI 3.1; live provider/account evidence pending |
 | Provider delivery status sync | Provider-authenticated callback where supported, otherwise scheduled polling | Callback signature/replay protection or authenticated report API; provider message/pack ID | Update only after authenticated, deduplicated evidence | Provider integration |
 
 ### Notification event contracts
@@ -288,14 +288,14 @@ The remaining Section 6 blockers are legal/privacy retention and lawful-basis ev
 
 ## 13. Machine-readable OpenAPI progress boundary — 2026-12-27
 
-`openapi.yaml` is being introduced as a scoped OpenAPI 3.1 working contract for the request-intake and notification surfaces first. It is not the complete Phase 1 API: public content, admin content CRUD, shared media and redirects remain tracked in the endpoint inventory and will be added after their DTO/query allowlists are reconciled. The dashboard, admin request lifecycle and browser-session operations now have scoped OpenAPI paths. A valid partial specification must not be described as complete API coverage.
+Historical status note: this statement is superseded by Section 18. The authorized Phase 1 HTTP operation inventory is now represented by 62 unique OpenAPI operationIds across 52 paths. The current file is complete for the authorized HTTP API contract, not implementation or Production readiness.
 
 
 ## 14. Scoped OpenAPI 3.1 artifact — 2026-12-27
 
 `openapi.yaml` currently specifies public request creation plus the transactional notification administration surface: safe settings, connection test, templates, verified internal recipients, paginated history/detail, test-send, retry and resend. It declares cookie-session transport and CSRF header requirements without freezing deployment cookie attributes. The SMS.ir first adapter uses internal scheduled message/pack report polling; no public provider callback route is specified.
 
-This is intentionally partial. Public content, admin content CRUD, media upload/delivery and redirects remain in the operation inventory/coverage matrix. Dashboard, request administration/status/history and browser-session operations now have scoped OpenAPI coverage. The file must not be called the complete Phase 1 API until those operations and DTOs are represented and validated.
+Historical status note: this statement is superseded by Section 18. All authorized HTTP operation families and DTOs are represented. Redirect resolution, public media delivery and provider polling are server/worker behaviors, not missing public HTTP API operations.
 
 
 ## 16. Admin session and CSRF OpenAPI slice — 2026-12-27
@@ -370,3 +370,8 @@ OpenAPI path/schema coverage is complete for the currently authorized HTTP opera
 ### Superseding coverage status — 2026-12-27
 
 Section 18 supersedes earlier historical statements in Sections 1–17 that described public content/admin CRUD/media as absent from OpenAPI. The current authorized HTTP API operation inventory is represented by 62 unique operationIds across 52 paths. The old rows remain as historical worklist evidence; current status is the machine-readable operation mapping in Section 18 and the corresponding tests. Legal/privacy, host, provider account, storage, worker, runtime and Production gates remain open.
+
+
+### 18.3 Current content list query refinement — 2026-12-27
+
+Service lists use ServiceSortBy (display_order/title/updated_at); portfolio lists use PortfolioSortBy (display_order/project_date/title/updated_at); article lists use ArticleSortBy (published_at/title/updated_at). Category lookup endpoints are bounded unpaginated lookups and accept no query parameters. This avoids applying an overly broad generic sort/filter schema to resource families that do not support it. Unknown query keys remain 422 INVALID_QUERY_PARAMETER.
