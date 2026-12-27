@@ -1291,7 +1291,7 @@ paths:
           description: Server-confirmed lifecycle transition.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/ContentLifecycleEnvelope' }
+              schema: { $ref: '#/components/schemas/AdminServiceEnvelope' }
         '401':
           $ref: '#/components/responses/Unauthenticated'
         '403':
