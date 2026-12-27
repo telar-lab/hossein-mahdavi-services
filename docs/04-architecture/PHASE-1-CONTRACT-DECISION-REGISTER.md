@@ -310,7 +310,7 @@ The project owner has explicitly delegated product/technical decisions and instr
 - Marketing, promotional campaigns and bulk sending are excluded. Marketing consent must be separate, affirmative and revocable in a future separately scoped feature.
 - Persian provider-panel copy and variable definitions are in PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
 
-**Still gated by evidence, not by a customer workshop:** provider comparison/selection, account and billing ownership, legal entity/brand and sender-line approval, API scopes and credentials, local telecom/privacy review, actual provider template approval, hosting worker/queue/webhook feasibility, and final retention/deletion rules. Do not use Telar Otragh Lab's SMS credentials/account for this client by default. Do not create or activate live templates until a client-owned provider account and sender line are verified.
+**Preferred provider target selected; operational evidence remains gated:** SMS.ir is the preferred first integration target based on Otragh's documented integration and current official REST API. Verify the client's own account, billing owner, legal entity/brand, approved service sender line, API key scopes and credentials, actual template approval, and local telecom/privacy obligations before live use. SMS.ir's documented initial delivery-report path is scheduled authenticated message/pack polling; no webhook is assumed. Do not use Telar Otragh Lab's SMS credentials/account for this client. Do not create or activate live templates until a client-owned provider account and sender line are verified.
 
 This decision adds Phase 1 notification design and eventual admin controls/API/database/test coverage. It does not authorize migrations, backend implementation, provider purchase, credentials, live sends, merge or deployment. Issue #42 remains OPEN/BLOCKING until the complete executable contract and host/security gates close.
 
@@ -324,3 +324,17 @@ This decision adds Phase 1 notification design and eventual admin controls/API/d
 - History remains append-only; corrections use a compensating event, never mutation/deletion of an existing event.
 
 This resolves actor type and initial system-vs-admin attribution as engineering decisions. Exact SQL type/index and migration implementation remain part of schema freeze and CI.
+
+
+## 21. Scoped OpenAPI 3.1 contract — 2026-12-27
+
+A machine-readable OpenAPI 3.1.0 working contract now exists at `docs/06-api/openapi.yaml`. The first slice covers public service-request intake and the transactional notification administration surface: safe notification settings, provider connection test, canonical templates, verified internal recipients, paginated history/detail, test-send, retry and resend.
+
+- `openapi-spec-validator==0.7.2` is pinned in `requirements-docs.txt` and runs in Documentation Quality CI.
+- Structural tests verify OpenAPI 3.1 declaration, unique operation IDs, all local references, required request fields, the callback-time enum, absence of request-upload fields and secret-bearing provider configuration, and admin session security.
+- Exact-head PR #85 commit `17d3fb28998d03f353f209c54cbca8319a4349c2` passed Documentation Quality run #52144620431 / #835, job #161241212760: 36 Python tests passed, OpenAPI validator returned OK, repository documentation validation passed.
+- This is a validated partial contract, not the complete Phase 1 API. Public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain to be added after DTO/query/auth reconciliation.
+
+The project owner has delegated product and technical decisions. The following are no longer customer decision gates: the status transition graph and terminal policy, history actor model, callback-time enum values, request-reference generation/disclosure behavior, exclusion of customer request-image uploads from Phase 1, and transactional SMS as Phase 1 scope. Remaining blockers are evidence/legal/host/operations: retention and lawful basis, client-owned SMS.ir account/sender line/credentials/template approval, queue/worker/cron feasibility, concrete auth/session origin configuration, numeric rate limits, recovery, backups/restore, RPO/RTO and incident ownership.
+
+PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No backend, migrations, queues/workers, admin UI, provider purchase/activation, credentials, live SMS, merge or deployment occurred.
