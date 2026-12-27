@@ -457,3 +457,15 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Owner-authorized transactional SMS scope addition — 2026-12-27
+
+Phase 1 product scope now includes provider-neutral transactional notifications with SMS as the first channel. The design covers customer request receipt/reference, customer-relevant status notices, verified internal new-request alerts, notification outbox/delivery tracking, provider adapter, template mapping, admin controls, test-send, retry/resend and global pause. Marketing, promotional/bulk sends, inbound SMS capture and WhatsApp automation remain excluded.
+
+Preferred first provider integration target: SMS.ir, because the Otragh project context records an existing SMS.ir integration and SMS.ir's official REST documentation describes service templates, delivery reports and a sandbox. This is a preferred target only; the client's own account, sender line, current plan, API credentials, costs and legal eligibility are not yet verified. No client credentials/account are to be shared with Otragh or Telar Otragh Lab.
+
+Design artifacts:
+- docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md
+- docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md
+
+Product decisions now resolved under owner delegation: status transition graph and terminal states, preferred callback-time Select windows, and request-reference disclosure in accepted response/success screen/SMS. No public reference lookup is included. Issue #42 remains OPEN/BLOCKING for OpenAPI freeze, privacy/retention, host/worker/webhook feasibility, auth/session topology, rate limits, backup/restore and Production security evidence. This PR remains documentation-only; no provider account, API credential, migration, backend, admin UI, live SMS or deployment has been created.
