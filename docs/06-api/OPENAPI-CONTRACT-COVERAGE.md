@@ -264,3 +264,12 @@ The notification subsystem is a Phase 1 product capability. These rows are candi
 - SMS delivery is asynchronous through a transactional outbox. Provider failure does not change request/status success. Provider acknowledgement is submitted; only authenticated provider receipt confirms delivered.
 - No public notification history, public request lookup or reference-only access endpoint is in Phase 1. Marketing/bulk campaigns are excluded.
 - Provider credentials, rendered bodies and full phone numbers are never returned or logged. Exact retention and callback authentication depend on provider/legal/host evidence. SMS.ir is the preferred first integration target; its current official REST guide documents message/pack delivery reports and Sandbox, not a webhook, so polling is the baseline unless the selected account/API version proves otherwise.
+
+
+## 5. Owner-authorized product semantics — 2026-12-27
+
+The canonical machine status values are resolved, and the Phase 1 transition graph is now owner-authorized. The graph and terminal policy are listed in the Decision Register and API Contract; completed/cancelled are terminal and reopening is excluded.
+
+Preferred contact is an optional fixed-window enum in Asia/Tehran (08:00–12:00, 12:00–16:00, 16:00–20:00); null means no preference and is not an appointment. The opaque request reference is returned to the submitting customer in the accepted response/success screen and receipt SMS. No public lookup endpoint exists and the reference alone is never authorization.
+
+These are product decisions delegated to the delivery team. OpenAPI schemas must encode them; they are no longer customer decision gates. Remaining OpenAPI blockers are schema authoring/validation and legal, privacy, host and operational evidence.
