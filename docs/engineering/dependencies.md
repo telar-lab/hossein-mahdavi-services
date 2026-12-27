@@ -43,3 +43,10 @@ Overall: Material blockers remain; no Production readiness claim.
 
 - DEP-003 / Issue #42 remain OPEN/BLOCKING. The OpenAPI coverage matrix no longer describes multipart as a generic default: it is scoped to explicitly approved upload operations, with admin/content-media separated from customer request attachments.
 - Customer request-image uploads remain excluded absent explicit owner approval and verified host/private-storage evidence. Historical file type/count/size values remain proposals only. Exact documentation commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation Quality #52121471150 / job #161167105120; this does not validate OpenAPI syntax, runtime/API behavior, storage security or host limits.
+
+
+## Upload decision-register alignment — 2026-12-27
+
+- CON-05 now matches API/OpenAPI: customer request-image uploads excluded absent explicit owner approval; no transport/file limits selected before verified host/private-storage evidence. Historical type/count/size values are proposals only.
+- Database Design acceptance criteria condition private attachment protection on separate owner approval. Regression test added; exact final continuity-head Documentation Quality evidence pending.
+- Issue #42 remains OPEN/BLOCKING; no implementation authorization follows from this documentation correction.
