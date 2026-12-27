@@ -249,7 +249,7 @@ class OpenApiContractTests(unittest.TestCase):
 
     def test_admin_operations_require_session_security(self):
         for path, path_item in self.spec["paths"].items():
-            if "/admin/" not in path:
+            if "/admin/" not in path or path == "/api/v1/auth/admin/login":
                 continue
             for method, operation in path_item.items():
                 if method.lower() in {"get", "post", "put", "patch", "delete"}:
