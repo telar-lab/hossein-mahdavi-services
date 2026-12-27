@@ -25,7 +25,7 @@ Cookies:
 - Server-side session invalidation on logout
 - Session ID rotation after authentication to prevent fixation
 
-Define idle and absolute session expiry. Disabled accounts must lose access. Password changes should revoke other sessions. Never store privileged session tokens in localStorage.
+Define idle and absolute session expiry. Disabled accounts must lose access and all active sessions must be revoked. Password changes should revoke other sessions. Never store privileged session tokens in localStorage.
 
 ## 4. Passwords and login protection
 
@@ -71,7 +71,7 @@ Collect only data required for service follow-up. Define request retention/delet
 - Security event logs
 - Administrative audit logs
 
-Do not log passwords, tokens, full session cookies, or unnecessary personal data. Restrict log access and define retention. Protect audit history against casual alteration.
+Do not log passwords, tokens, full session cookies, raw Idempotency-Key values, HMAC secrets, idempotency payload fingerprints, full request bodies or unnecessary personal data. Treat the HMAC fingerprint as sensitive pseudonymous data. Restrict log access and define retention. Protect audit history against casual alteration.
 
 ## 11. Transport and headers
 
