@@ -103,6 +103,14 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("private request-attachment operations are excluded unless separately owner-approved", self.api_contract)
         self.assertNotIn("media supports scoped content upload/attach/delivery and private request attachment reads", self.api_contract)
 
+    def test_client_decision_pack_does_not_present_stale_upload_proposal(self):
+        self.assertIn("Customer image uploads — excluded by default", self.client_decision_pack)
+        self.assertIn("no customer request-image uploads", self.client_decision_pack)
+        self.assertIn("No transport is preferred or selected", self.client_decision_pack)
+        self.assertIn("Historical values discussed in earlier drafts", self.client_decision_pack)
+        self.assertNotIn("Direct multipart is the preferred initial transport", self.client_decision_pack)
+        self.assertNotIn("Current shared PRD/Security proposal", self.client_decision_pack)
+
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
         self.assertIn("actor identity/type (exact representation unresolved)", self.database)
         self.assertIn("system vs administrator", self.database)
