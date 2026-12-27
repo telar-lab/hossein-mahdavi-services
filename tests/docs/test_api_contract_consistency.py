@@ -78,6 +78,14 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
         self.assertIn("no request-image upload is in the Phase 1 baseline without explicit owner approval", self.openapi)
 
+    def test_multipart_transport_is_not_implied_for_customer_request_images(self):
+        self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
+        self.assertIn("no transport is selected for them before host/private-storage evidence", self.openapi)
+        self.assertNotIn("multipart/form-data is the current preferred initial upload proposal", self.openapi)
+        self.assertNotIn("direct multipart as the initial preferred path", self.openapi)
+        self.assertIn("POST `/admin/media`", self.openapi)
+        self.assertIn("request attachments excluded", self.openapi)
+
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
         self.assertIn("actor identity/type (exact representation unresolved)", self.database)
         self.assertIn("system vs administrator", self.database)
