@@ -425,3 +425,14 @@ Public settings contain only approved public business name/description, verified
 Published slug mutation for service, portfolio or article reserves the previous path and creates/updates its redirect record in the same DB transaction. A collision, self-loop or prohibited cycle/chain rejects the whole mutation. Draft-only slug edits do not create public redirects. Revalidation occurs after commit. Resolution is performed by Next.js; no public Laravel redirect CRUD endpoint or manual admin console exists.
 
 The corresponding OpenAPI 3.1 file contains 62 unique operationIds across 52 paths. This register is complete for authorized Phase 1 HTTP field families; actual data verification, runtime validators, sanitization, media storage, DB migrations and browser/API tests remain outstanding.
+
+
+## 20. Typed settings and resource-specific list query refinement — 2026-12-27
+
+- AdminSettings and PublicSettings expose opening_hours_timezone as the fixed constant Asia/Tehran. Public opening_hours items use PublicOpeningHour (weekday, is_closed, optional HH:MM bounds); social_links items use PublicSocialLink (platform and URI). They are not arbitrary JSON objects.
+- Content list sort allowlists are resource-specific: service (display_order/title/updated_at), portfolio (display_order/project_date/title/updated_at), article (published_at/title/updated_at). Category lookup operations are unpaginated and have no query parameters.
+- Public category DTOs remain name/slug only. Admin category DTOs may include decimal-string ID for admin selection.
+- AdminMedia may report effective private/public visibility. Upload response is StagedAdminMedia with visibility fixed to private. No client-controlled visibility switch or storage URL/path is accepted.
+- Service activation mutation returns the updated AdminService DTO, including is_active; it is not represented as a generic publication-only lifecycle response.
+
+These refinements are included in the OpenAPI 3.1 operation contract and structural tests. Runtime query validation, DB ordering, settings persistence and media publication behavior remain implementation gates.
