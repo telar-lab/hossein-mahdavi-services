@@ -6,8 +6,8 @@ info:
   description: |
     This is a deliberately scoped working contract, not the complete Phase 1 API.
     It covers public service-request intake and the transactional notification/SMS
-    administration surface. Public content, admin content CRUD, dashboard, full
-    dashboard, content CRUD, media, and redirect operations remain in the
+    administration surface. Public content, dashboard, admin content CRUD,
+    shared media, and redirect operations remain in the
     operation inventory and coverage matrix and are not represented here yet.
     No implementation or production-readiness claim is implied.
   contact:
@@ -1112,18 +1112,26 @@ components:
         created_at: { type: string, format: date-time }
         status: { $ref: '#/components/schemas/RequestStatus' }
     AdminServiceRequestDetail:
-      allOf:
-        - $ref: '#/components/schemas/AdminServiceRequestListItem'
-        - type: object
-          additionalProperties: false
-          required: [address, description, preferred_contact_time]
-          properties:
-            address: { type: [string, 'null'] }
-            description: { type: [string, 'null'] }
-            preferred_contact_time:
-              type: [string, 'null']
-              enum: [morning, midday, afternoon, null]
-              description: Asia/Tehran windows; not an appointment.
+      type: object
+      additionalProperties: false
+      required: [id, request_reference, full_name, phone, service_id, service_title, city, area, created_at, status, address, description, preferred_contact_time]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        full_name: { type: string }
+        phone: { type: string, description: Normalized phone value; never included in public responses. }
+        service_id: { $ref: '#/components/schemas/AdminRequestId' }
+        service_title: { type: string, description: Safe historical service display label. }
+        city: { type: string }
+        area: { type: string }
+        created_at: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        address: { type: [string, 'null'] }
+        description: { type: [string, 'null'] }
+        preferred_contact_time:
+          type: [string, 'null']
+          enum: [morning, midday, afternoon, null]
+          description: Asia/Tehran windows; not an appointment.
     AdminServiceRequestHistoryEntry:
       type: object
       additionalProperties: false
