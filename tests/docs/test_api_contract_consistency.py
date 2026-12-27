@@ -33,7 +33,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("admin notes remain disabled pending explicit approval", self.decision_register)
 
     def test_inventory_has_no_orphaned_duplicate_contract_gate(self):
-        self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests."), 1)
+        self.assertEqual(self.inventory.count("7. Remaining Phase 1 OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable runtime contract tests."), 1)
         self.assertNotIn("\n9. Exact OpenAPI response/error schemas and executable contract tests.", self.inventory)
 
     def test_success_and_pagination_conventions_match_across_contract_documents(self):
