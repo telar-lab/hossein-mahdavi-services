@@ -88,14 +88,14 @@ The current API proposal uses a random UUID in `Idempotency-Key`. The client mus
 The implementation contract should include:
 1. operation-scoped uniqueness for public request creation;
 2. a hash of the key (never the raw key);
-3. a fingerprint of the normalized, allowlisted request payload;
+3. an HMAC-SHA-256 fingerprint of the normalized, allowlisted request payload using a server-side secret, with a canonicalization/key version;
 4. atomic creation of request + key hash + payload fingerprint + initial history event;
 5. same key/same fingerprint returns the same accepted result and does not create another request/history event;
 6. same key/different fingerprint returns `409 IDEMPOTENCY_CONFLICT`;
 7. concurrent same-key submissions converge on one committed request: the unique-key loser re-reads the winner and compares fingerprints;
 8. no full request body, raw key, or sensitive response is written to application/security logs.
 
-The normalized-payload fingerprint must be based on a stable canonical representation. The implementation must define normalization/versioning before executable tests; otherwise a future normalization change could cause false conflicts for old keys.
+The payload fingerprint must be an HMAC-SHA-256 over a stable canonical representation, using a server-side secret that is never stored in the database. Store a fingerprint-key/canonicalization version and retain the corresponding verification key for at least the lifetime of records that reference it. Treat the fingerprint as sensitive pseudonymous data: restrict access and never log it or the request payload. Define normalization/versioning before executable tests; otherwise a future normalization or key-rotation change could cause false conflicts for old keys.
 
 ### 4.2 Retention boundary — explicitly unresolved
 
