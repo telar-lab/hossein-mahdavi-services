@@ -27,6 +27,16 @@ Cookies:
 
 Define idle and absolute session expiry. Disabled accounts must lose access and all active sessions must be revoked. Password changes should revoke other sessions. Never store privileged session tokens in localStorage.
 
+### 3.1 Machine-readable browser-session contract — 2026-12-27
+
+The Phase 1 OpenAPI contract specifies:
+- CSRF bootstrap at `GET /api/v1/auth/csrf-cookie` (204, no body); this initializes the framework-managed browser CSRF/session context but does not authenticate.
+- Login at `POST /api/v1/auth/admin/login` with `identifier` (configured email or phone) and password, plus CSRF header. Invalid credentials return a generic 401 and never reveal whether the identifier exists. Successful login rotates the server-side session and establishes the HttpOnly cookie session.
+- Current identity at `GET /api/v1/auth/me`, returning only internal decimal-string id, name, email and the single Phase 1 admin role; response is private/no-store.
+- Logout at `POST /api/v1/auth/logout`, requiring session + CSRF and invalidating the server-side session with 204/no body.
+
+No bearer token, session secret or password hash is returned. Cookie names and attributes, Secure/SameSite/domain settings, stateful domains, CORS allowlist and trusted-proxy configuration are not frozen until the actual deployment origins and host are verified. Numeric login thresholds, idle/absolute session expiry and recovery channel remain unresolved security gates; proposed historical numeric values are not production defaults. OpenAPI coverage does not validate runtime Sanctum, browser cookie, CSRF, CORS or session behavior.
+
 ## 4. Passwords and login protection
 
 Use Argon2id or a supported secure password hash. Enforce a strong minimum length (proposed 12 characters) and reject common/compromised passwords where feasible. Rate-limit login by identifier and IP. A proposed initial threshold is 5 failures per 15 minutes, tuned to reduce brute force without enabling easy denial of service through account lockout.
