@@ -2195,6 +2195,11 @@ components:
       name: published_to
       in: query
       schema: { type: string, format: date }
+    ContentSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, updated_at, title, published_at, project_date] }
+      description: Each endpoint narrows the allowed sort fields; unsupported values return INVALID_QUERY_PARAMETER.
     ContentSortDirection:
       name: sort_direction
       in: query
