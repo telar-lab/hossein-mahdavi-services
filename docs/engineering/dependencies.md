@@ -28,3 +28,13 @@ Overall: Material blockers remain; no Production readiness claim.
 - Do not put credentials, tokens, customer records or restricted data in this register.
 - A dependency may be resolved only when its stated condition is evidenced.
 - Reassess affected risk classes when any blocker changes.
+
+
+## Live dependency reconciliation — 2026-12-27
+
+- DEP-003 / DEP-011 remain OPEN / BLOCKING. PR #82 (acc8d86247dea02b8686b294ab2dcf28d0fec18e) aligns conditional request attachments, request_reference, history actor uncertainty, canonical request paths and atomicity/concurrency invariants. Exact Documentation Quality run #52001574645 passed 12 tests and docs validation. It does not freeze OpenAPI, settle owner/client/host decisions, or authorize backend/auth/persistence/admin implementation.
+- DEP-007 / DEP-008 remain OPEN / BLOCKING for release and auth topology. Purchased AzarOnline plan/runtime evidence, Node/PHP/MySQL versions/extensions, process model, SSH/Composer, storage, cron, backup, domain ownership, DNS and TLS controls have not been verified. No plan purchase or DNS action is authorized.
+- DEP-006 remains OPEN. Issue #33 still lacks independently verified main protection, PR-only enforcement, review requirement and exact required checks. Last known API read was empty rulesets and a branch-protection 403; do not claim a current verified setting.
+- DEP-012 remains OPEN / BLOCKING for Production. Backup/restore, RPO/RTO, log retention, monitoring, incident response and named operational support ownership lack evidence.
+- Public frontend evidence: PR #79 head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62 passed Web #52116953007, Browser #52116952995 and Docs #52116952994; artifact #17979271661. This does not resolve any backend or release dependency.
+- Admin status: UX documents exist; functional admin source/auth/API/persistence are absent. Do not downgrade DEP-011 based on wireframes or visual concepts.
