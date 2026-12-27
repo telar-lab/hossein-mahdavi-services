@@ -84,7 +84,7 @@ No customer account, customer email, payment, appointment, technician, invoice, 
 
 Candidate fields only:
 - `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request; independent of internal `id`. Its generation is required; the reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS. No public lookup endpoint exists in Phase 1.
+- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request (22-character Base58 encoding of 128 CSPRNG bits); independent of internal `id`. Its generation is required; the reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS. No public lookup endpoint exists in Phase 1.
 - `full_name`, `phone`.
 - `service`: safe historical display label and stable relation identifier where needed.
 - `city`, `area`.
