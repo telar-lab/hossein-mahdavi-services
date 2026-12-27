@@ -64,7 +64,7 @@ Only active and published content is returned. Public list endpoints support bou
 - POST /service-requests
 - Accept request fields defined in PRD.
 - City and area are required.
-- Exact address, description and preferred contact time are optional. Preferred contact is an optional Select and means time only, not a channel; its fixed choices are 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist an enum, not a booking datetime. Null means no preference and the choice is not a guaranteed appointment. Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them after host/private-storage verification.
+- Exact address, description and preferred contact time are optional. Preferred contact is an optional Select and means time only, not a channel; its stable wire values are `morning`, `midday`, `afternoon`, respectively representing 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist the enum, not a booking datetime. Null means no preference and the choice is not a guaranteed appointment. Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them after host/private-storage verification.
 - Service ID is required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. It must reference a service that is active and published at submission time.
 - Backend validates and normalizes all input.
 - Successful persistence creates status `new` and exactly one initial status-history record in the same database transaction; no success response is returned before commit, and failure to write history rolls back request creation. Every owner-approved status transition and exactly one immutable history event must also commit atomically; history-write failure rolls back the status change. Stale concurrent updates must not overwrite newer state: use a conditional update/version check or row lock and return a stable conflict when the expected current state/version no longer matches. Canonical statuses are `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, and `cancelled`; the owner-authorized Phase 1 transition graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled are terminal. Reopening is not allowed in Phase 1.
@@ -114,15 +114,18 @@ The Phase 1 notification subsystem is provider-neutral; SMS is the first channel
 
 ### Admin notification operations (candidate contracts)
 
-- GET /admin/notifications: bounded, filtered notification history; destination masked by default.
-- GET /admin/notification-settings: provider connection metadata, sender-line state, global/event switches and template mapping status; never returns secrets.
-- PATCH /admin/notification-settings: update allowed non-secret configuration and event switches; CSRF protected and audited.
-- GET /admin/notification-templates: read canonical event/template versions and provider approval/mapping metadata.
-- POST /admin/notifications/{id}/retry: retry only eligible failures/uncertain states after authorization and confirmation; record actor/reason.
-- POST /admin/notifications/test: send a test template only to a verified administrator-controlled recipient.
-- Provider delivery callback, only if supported: provider-specific server endpoint with signature/authentication, timestamp/replay window and event deduplication. If callbacks are unavailable, use scheduled authenticated polling of provider message/pack reports. SMS.ir's currently documented REST flow provides message/pack reports; do not assume a webhook.
+Canonical paths are under `/api/v1`:
+- GET `/admin/notifications` and GET `/admin/notifications/{id}`: bounded, filtered delivery history and sanitized attempt detail; destinations masked by default.
+- GET/PATCH `/admin/notification-settings`: read provider health and safe settings; update only allowlisted non-secret event/template configuration. Provider credentials remain server-side secrets and are never accepted or returned by this API.
+- POST `/admin/notification-settings/test-connection`: read-only provider connectivity/line check; sends no message.
+- GET `/admin/notification-templates`: read canonical event/template versions and provider approval/mapping metadata.
+- GET/POST `/admin/notification-recipients`, POST `/admin/notification-recipients/{id}/verify`, PATCH `/admin/notification-recipients/{id}`: list masked internal recipients, create pending verification, verify, enable/disable and allowlist internal alerts.
+- POST `/admin/notifications/test`: send one approved template only to a verified administrator-controlled recipient.
+- POST `/admin/notifications/{id}/retry`: retry only eligible failures/uncertain states after authorization and confirmation; record actor/reason.
+- POST `/admin/notifications/{id}/resend`: distinct new audited send action, including a previously delivered message only after explicit confirmation and reason.
+- SMS.ir initial adapter: no public provider callback route. Use scheduled authenticated polling of provider message/pack reports; internal worker only, not a public API endpoint.
 
-These are candidate routes; exact OpenAPI schemas, permission checks, pagination and any provider-specific callback path must be frozen before implementation. The preferred first integration target is SMS.ir because Otragh already has a documented SMS.ir integration; validate the client's own account, sender line, plan and sandbox before enabling it. There is no public notification-history or reference-only lookup endpoint in Phase 1.
+These routes are specified in the scoped `openapi.yaml`; the remaining Phase 1 API operations are still tracked in the operation inventory and coverage matrix and are not represented as complete. The preferred first integration target is SMS.ir because Otragh already has a documented SMS.ir integration; validate the client's own account, sender line, plan and sandbox before enabling it. There is no public notification-history or reference-only lookup endpoint in Phase 1.
 
 ### Notification invariants
 
@@ -130,7 +133,7 @@ These are candidate routes; exact OpenAPI schemas, permission checks, pagination
 - Internal new-request alerts are disabled until provider activation and staff-recipient verification.
 - Marketing, bulk campaigns and promotional messages are excluded. Marketing permission must never be inferred from a service-request phone number.
 - Store only minimized notification metadata and protected recipient/payload references; never log message bodies, full phone numbers, provider tokens, raw webhook secrets or customer request payloads.
-- Provider acknowledgement maps to submitted, not delivered; delivery receipts are separately authenticated and deduplicated.
+- Provider acknowledgement maps to submitted, not delivered; delivery reports are authenticated, polled and deduplicated.
 - Use bounded retries, a global pause switch and safe reconciliation after ambiguous provider timeouts. Manual resend of a delivered message is a distinct audited action.
 - The opaque request reference may be included in the acceptance SMS and success screen, but is not authorization and cannot retrieve request details by itself.
 - SMS is an alerting channel. The admin inbox and committed database state remain authoritative; SMS outage must not block request submission.
