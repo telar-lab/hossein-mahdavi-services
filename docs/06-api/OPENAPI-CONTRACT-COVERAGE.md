@@ -122,8 +122,8 @@ The following engineering contracts do not change product scope. They are suffic
 6. Insert request status and its initial history event in one database transaction; return success only after commit.
 7. Keep request status history append-only at the application/API layer; expose no update/delete endpoint.
 8. Keep request, admin, session and private-media responses `Cache-Control: private, no-store`.
-9. Use random storage names and private storage for customer attachments; authorize every read. Storage identifiers/paths are never returned.
-10. Validate image signature and decoded content, not only extension or client-provided MIME.
+9. For separately approved admin/content-media operations only, use random storage names and private staging; publish media only through eligible published-content relations. Customer request-image attachments are excluded from Phase 1. Storage identifiers/paths are never returned.
+10. For enabled admin/content-media uploads, validate image signature and decoded content, not only extension or client-provided MIME.
 11. Never expose sequential database identifiers as public authorization tokens or customer tracking secrets.
 12. Use `Idempotency-Key` as a random UUID per logical public request submission; persist only its SHA-256 hash under a unique constraint with the request. Replay only when the normalized payload hash matches; reject key reuse with a different payload as `409 IDEMPOTENCY_CONFLICT`. The key lifetime follows request-record retention; do not invent a separate TTL.
 13. Use named rate-limit buckets for public request creation, public reads, admin login, admin reads and admin writes. Numeric thresholds and `Retry-After` behavior remain subject to abuse/load review before Production.
@@ -135,8 +135,8 @@ The shared response/error/query behavior is covered by API-001–010 in the cont
 
 ## 8. Required OpenAPI validation and contract tests
 
-Once schemas are resolved, CI must:
-- parse and validate the OpenAPI 3.1 document;
+CI must:
+- parse and validate `docs/06-api/openapi.yaml` as OpenAPI 3.1 using the pinned `openapi-spec-validator` dependency;
 - fail on unresolved local references and duplicate operation IDs;
 - verify every implemented endpoint has an operation, request/response schema, auth classification and documented error responses;
 - test success/error envelopes and bodyless 204 semantics (API-001–003);
@@ -150,14 +150,14 @@ Once schemas are resolved, CI must:
 - test no-store cache headers for private resources;
 - ensure the generated/documented contract is synchronized with implementation.
 
-No CI result is claimed by this document. Exact-head Documentation Quality evidence is tracked in PR #67 and Issue #65; even a successful documentation workflow validates document integrity only, not OpenAPI schema validity, executable contract tests, API behavior or implementation.
+The scoped OpenAPI validator and structural consistency tests are now part of Documentation Quality CI. A successful validator run proves the syntax/structure of the represented subset only; it does not prove complete Phase 1 API coverage, executable endpoint tests, API behavior or implementation.
 
 ## 9. Exit criteria
 
 - [ ] Remaining legal/privacy and host-dependent decisions in Section 6 are recorded with approver/evidence.
 - [ ] Endpoint inventory is reconciled with the approved Phase 1 PRD and admin UX.
 - [ ] Shared schemas in Section 4 are complete and reviewed.
-- [ ] OpenAPI 3.1 file validates locally and in CI.
+- [x] Scoped OpenAPI 3.1 file exists and is validated in CI; full Phase 1 endpoint coverage remains incomplete.
 - [ ] Contract/security tests cover the cases in Section 8.
 - [ ] Database/API/security documents agree with the OpenAPI file.
 - [ ] Host/domain-dependent auth and upload behavior is evidenced.
@@ -291,3 +291,10 @@ The remaining Section 6 blockers are legal/privacy retention and lawful-basis ev
 ## 13. Machine-readable OpenAPI progress boundary — 2026-12-27
 
 `openapi.yaml` is being introduced as a scoped OpenAPI 3.1 working contract for the request-intake and notification surfaces first. It is not the complete Phase 1 API: public content, admin content CRUD, shared media, redirects, dashboard, and full request administration remain tracked in the endpoint inventory and will be added after their DTO/query allowlists are reconciled. A valid partial specification must not be described as complete API coverage.
+
+
+## 14. Scoped OpenAPI 3.1 artifact — 2026-12-27
+
+`openapi.yaml` currently specifies public request creation plus the transactional notification administration surface: safe settings, connection test, templates, verified internal recipients, paginated history/detail, test-send, retry and resend. It declares cookie-session transport and CSRF header requirements without freezing deployment cookie attributes. The SMS.ir first adapter uses internal scheduled message/pack report polling; no public provider callback route is specified.
+
+This is intentionally partial. Public content, dashboard, request administration/status/history, admin content CRUD, media upload/delivery, and redirects remain in the operation inventory/coverage matrix. The file must not be called the complete Phase 1 API until those operations and DTOs are represented and validated.
