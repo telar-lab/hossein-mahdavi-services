@@ -66,6 +66,87 @@ class OpenApiContractTests(unittest.TestCase):
             ["full_name", "phone", "service_id", "city", "area"],
         )
 
+    def test_admin_request_lifecycle_operations_are_declared(self):
+        expected = {
+            ("/api/v1/admin/service-requests", "get", "listAdminServiceRequests"),
+            ("/api/v1/admin/service-requests/{id}", "get", "getAdminServiceRequest"),
+            ("/api/v1/admin/service-requests/{id}/status", "patch", "changeAdminServiceRequestStatus"),
+            ("/api/v1/admin/service-requests/{id}/history", "get", "listAdminServiceRequestHistory"),
+        }
+        actual = set()
+        for path, path_item in self.spec["paths"].items():
+            for method, operation in path_item.items():
+                if method.lower() in {"get", "post", "put", "patch", "delete"}:
+                    actual.add((path, method.lower(), operation.get("operationId")))
+        self.assertTrue(expected.issubset(actual))
+
+        for path in (
+            "/api/v1/admin/service-requests",
+            "/api/v1/admin/service-requests/{id}",
+            "/api/v1/admin/service-requests/{id}/history",
+        ):
+            operation = self.spec["paths"][path]["get"]
+            self.assertTrue(any("adminSessionCookie" in scheme for scheme in operation.get("security", [])))
+            self.assertEqual(
+                operation["responses"]["200"]["headers"]["Cache-Control"]["schema"]["const"],
+                "private, no-store",
+            )
+
+        status_operation = self.spec["paths"]["/api/v1/admin/service-requests/{id}/status"]["patch"]
+        self.assertTrue(any("adminSessionCookie" in scheme for scheme in status_operation.get("security", [])))
+        self.assertIn(
+            {"$ref": "#/components/parameters/CsrfToken"},
+            status_operation["parameters"],
+        )
+        self.assertIn("409", status_operation["responses"])
+
+    def test_admin_request_dtos_keep_private_fields_out_of_list_and_history_bounded(self):
+        schemas = self.spec["components"]["schemas"]
+        list_item = schemas["AdminServiceRequestListItem"]["properties"]
+        detail = schemas["AdminServiceRequestDetail"]["properties"]
+        self.assertNotIn("address", list_item)
+        self.assertNotIn("description", list_item)
+        self.assertNotIn("attachments", list_item)
+        self.assertNotIn("attachments", detail)
+        self.assertNotIn("status_history", detail)
+        self.assertEqual(schemas["AdminRequestId"]["type"], "string")
+        self.assertEqual(schemas["AdminRequestId"]["pattern"], "^[1-9][0-9]{0,19}$")
+        history = schemas["AdminServiceRequestHistoryEntry"]["properties"]
+        self.assertEqual(history["actor_type"]["enum"], ["system", "admin"])
+        self.assertIn("actor_label_snapshot", history)
+        self.assertIn("note", history)
+
+    def test_admin_request_query_parameters_are_explicit_and_allowlisted(self):
+        parameters = self.spec["components"]["parameters"]
+        expected_names = {
+            "page", "per_page", "search", "status", "service_id",
+            "created_from", "created_to", "sort_by", "sort_direction",
+        }
+        operation = self.spec["paths"]["/api/v1/admin/service-requests"]["get"]
+        actual = set()
+        for item in operation["parameters"]:
+            ref = item.get("$ref")
+            if ref:
+                actual.add(parameters[ref.rsplit("/", 1)[-1]]["name"])
+        self.assertEqual(actual, expected_names)
+        self.assertEqual(parameters["RequestSortBy"]["schema"]["enum"], ["created_at", "full_name", "status"])
+        self.assertEqual(parameters["RequestSortDirection"]["schema"]["enum"], ["asc", "desc"])
+        self.assertIn("Inclusive UTC", parameters["RequestCreatedFrom"]["description"])
+        self.assertIn("Exclusive UTC", parameters["RequestCreatedTo"]["description"])
+
+    def test_admin_request_history_is_read_only(self):
+        path_item = self.spec["paths"]["/api/v1/admin/service-requests/{id}/history"]
+        self.assertEqual(set(path_item), {"get"})
+
+    def test_admin_request_status_schema_uses_canonical_values_and_atomic_history(self):
+        self.assertEqual(
+            self.spec["components"]["schemas"]["RequestStatus"]["enum"],
+            ["new", "reviewing", "contact_needed", "in_progress", "completed", "cancelled"],
+        )
+        description = self.spec["paths"]["/api/v1/admin/service-requests/{id}/status"]["patch"]["description"]
+        self.assertIn("same transaction", description)
+        self.assertIn("completed and cancelled are terminal", description)
+
     def test_notification_contract_has_no_secrets_or_arbitrary_message_composer(self):
         schemas = self.spec["components"]["schemas"]
         settings = schemas["NotificationSettings"]
