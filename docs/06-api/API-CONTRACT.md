@@ -87,6 +87,20 @@ Protected by server-side admin authorization:
 
 Request list supports search by name/phone, filters by service/status/date, stable sorting, and bounded pagination. Mutations validate allowed state transitions and record actor/time/history. The optional `note` belongs only to a specific status-history event; it is not a general mutable `admin_notes` field. Freeform admin notes are excluded from the Phase 1 baseline; reintroduction requires formal owner-approved scope/data-model change.
 
+### 6.1 Machine-readable admin request lifecycle slice — 2026-12-27
+
+The following operations are now represented in `docs/06-api/openapi.yaml`:
+- `GET /admin/service-requests`: private minimized list; search by name or normalized phone; filters `status`, `service_id`, `created_from` and `created_to`; allowlisted `sort_by` and `sort_direction`.
+- `GET /admin/service-requests/{id}`: private request detail; excludes attachments and embedded history.
+- `PATCH /admin/service-requests/{id}/status`: target `status` plus optional event-scoped `note`; requires CSRF and admin session.
+- `GET /admin/service-requests/{id}/history`: separately paginated immutable history.
+
+Internal unsigned BIGINT identifiers are serialized as decimal strings to avoid JavaScript precision loss. They are never public references or authorization credentials. List pagination defaults to page 1/per_page 10, with per_page bounded 1–100. Date filtering uses inclusive `created_from` and exclusive `created_to` UTC timestamps. Default ordering is `created_at desc, id desc`; supported primary sort fields are `created_at`, `full_name`, and `status`. Search never includes address or description.
+
+The status graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled are terminal. The server validates and serializes each change, inserts exactly one immutable history event in the same transaction, and returns 409 when a transition is invalid or a concurrent state change makes the command stale. The history event stores `actor_type`, nullable `actor_user_id`, immutable non-PII `actor_label_snapshot`, optional event note and UTC timestamp.
+
+Request list/detail/history responses are `Cache-Control: private, no-store`. This specification increment does not mean the Laravel endpoints, database transactions, policies, pagination or executable contract tests exist yet.
+
 ## 7. Pagination and query rules
 
 Use `page` and `per_page` pagination for Phase 1. Engineering default: `page=1`, `per_page=10`, minimum `1`, maximum `100`. Unknown or unsupported query keys return `422 INVALID_QUERY_PARAMETER`; invalid values for known pagination/filter fields return `422 VALIDATION_ERROR`. Use deterministic ordering with the selected sort field and unique `id` tie-breaker (default newest-first by `created_at`, then `id`). Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
