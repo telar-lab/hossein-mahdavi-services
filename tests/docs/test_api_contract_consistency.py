@@ -195,7 +195,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("REQ-015", matrix)
         self.assertIn("accepted response/success screen and acceptance SMS", matrix)
-        self.assertIn("Request reference disclosure", self.decision_register)
+        self.assertIn("Generation and customer disclosure are resolved", self.decision_register)
 
     def test_transactional_sms_architecture_is_reconciled_across_product_api_security_and_ux(self):
         architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
