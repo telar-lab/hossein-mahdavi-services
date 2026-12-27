@@ -360,3 +360,34 @@ The following scenarios extend the design matrix; they are test requirements, no
 | HIST-012 | Initial event actor attribution | Explicit actor type is recorded; proposed system actor remains pending contract/schema freeze | Owner review + DB |
 
 See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the recommended transition graph, actor model, idempotency lifecycle and open decisions. These cases are planning requirements only.
+
+### 3.9 Transactional notifications and SMS
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| SMS-001 | Request accepted with SMS enabled | One customer receipt outbox item is committed atomically with request and initial history | Implementation |
+| SMS-002 | Internal alert configured with verified staff recipient | Exactly one internal alert intent; no customer PII in content | Implementation + configuration |
+| SMS-003 | Request transaction rolls back | No notification intent or provider send | Implementation |
+| SMS-004 | Duplicate request idempotency replay | No duplicate notification intent | Implementation |
+| SMS-005 | Duplicate domain event/worker delivery | Unique notification key prevents duplicate logical notification | Implementation |
+| SMS-006 | Two workers claim the same item | Lease/locking prevents concurrent duplicate send | Implementation |
+| SMS-007 | Provider accepts send | State becomes submitted, not delivered | Provider integration |
+| SMS-008 | Authenticated delivery receipt | State becomes delivered with provider reference and timestamp | Provider integration |
+| SMS-009 | Invalid signature or replayed webhook | Reject/ignore safely; no delivery-state mutation | Provider integration |
+| SMS-010 | Provider callback arrives out of order | State cannot be downgraded or incorrectly overwritten | Provider integration |
+| SMS-011 | Transient provider/network error | Bounded backoff retry with jitter; request remains successful | Implementation |
+| SMS-012 | Permanent rejection (invalid destination/template/balance/line) | No automatic retry; actionable admin failure | Provider integration |
+| SMS-013 | Provider timeout after possible acceptance | Reconcile by provider idempotency/reference; do not blindly resend | Provider capability |
+| SMS-014 | Global SMS pause | No new provider submissions; outbox remains safely queued | Implementation |
+| SMS-015 | Manual retry of eligible failure | Authorized, confirmed, actor/reason audited; same logical notification | Implementation |
+| SMS-016 | Manual resend of delivered message | Separate explicit audited action with duplicate warning | Implementation |
+| SMS-017 | Customer notification body inspection | Only opaque request reference and approved event copy; no name, phone, address, description or admin note | Security/privacy |
+| SMS-018 | Customer status transition | Only approved customer-relevant transitions send; reviewing/no-op/invalid transitions do not | Decision + implementation |
+| SMS-019 | Provider secret inspection | Secret absent from DB plaintext, API responses, logs, traces and source control | Security |
+| SMS-020 | SMS outage during request submission | Request commits and success is returned; failure is visible separately in admin | Implementation |
+| SMS-021 | Marketing/bulk-send attempt | No Phase 1 operation or permission exists; service phone is not marketing consent | Scope/security |
+| SMS-022 | Persian template rendering and segmentation | Approved variables render correctly; provider segment count/cost is verified on test line | Provider integration |
+| SMS-023 | Retention/deletion/anonymization | Notification metadata, protected snapshots, provider receipts and backups follow the approved lifecycle | Privacy/host |
+| SMS-024 | Test-send action | Only verified admin recipient and approved template can be used; event is audited | Implementation |
+| SMS-025 | Provider credential rotation/revocation | Old credential stops working; new secret is never exposed in UI/logs | Operations |
+| SMS-026 | Queue backlog or balance threshold | Admin alert/health state is visible; no recursive SMS failure alert storm | Operations |
