@@ -1,7 +1,7 @@
 # Phase 1 Admin API Operation Inventory — UX-Reconciled
 
 **Version:** 0.2.0  
-**Status:** Reconciled candidate inventory; not frozen OpenAPI and not implementation authorization  
+**Status:** UX-reconciled inventory; all authorized Phase 1 HTTP operations are represented in OpenAPI 3.1; not implementation authorization  
 **Date:** 2026-12-14  
 **Sources:** Admin UX Roadmap v1.6.0; WIREFRAME-ADMIN-REQUESTS/SERVICES/PORTFOLIO/BLOG/SETTINGS v1.0.0; Database Design v1.0.0; API Contract v1.0.0; Contract Test Matrix v0.1.0; Admin API Resource Decomposition v0.1.0.
 
@@ -260,7 +260,7 @@ No arbitrary-message composer, bulk-recipient upload, public notification histor
 
 ## 12. Scoped OpenAPI 3.1 status — 2026-12-27
 
-The initial machine-readable contract exists at `docs/06-api/openapi.yaml` and covers public request intake plus transactional notification administration. It is validated in CI by `openapi-spec-validator` and structural Python tests. It does not represent the complete Phase 1 inventory. Public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain to be added after DTO/query/auth reconciliation. No runtime endpoint, database migration, worker or admin UI has been implemented.
+The machine-readable contract at `docs/06-api/openapi.yaml` now represents the authorized Phase 1 HTTP operation inventory (62 unique operationIds across 52 paths), including public content/settings, dashboard, request lifecycle, browser auth/session, admin content CRUD/lifecycle, gallery relations, shared content-media upload and notifications. Redirect resolution and public media delivery are server-layer behaviors; SMS.ir status polling is an internal worker. Customer request attachments and manual redirect/media-library CRUD are excluded. CI validates documentation/schema only; no runtime endpoint, database migration, worker or admin UI has been implemented.
 
 
 ### 3.1d Full machine-readable operation mapping — 2026-12-27
