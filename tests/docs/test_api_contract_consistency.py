@@ -76,7 +76,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("not included in the Phase 1 baseline unless explicitly approved by the owner", self.api_contract)
         self.assertIn("unless owner-approved", self.openapi)
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
-        self.assertIn("no request-image upload is in the Phase 1 baseline without explicit owner approval", self.openapi)
+        self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
 
     def test_multipart_transport_is_not_implied_for_customer_request_images(self):
         self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
@@ -97,7 +97,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
     def test_openapi_and_api_contract_have_no_stale_request_upload_defaults(self):
         self.assertNotIn("API now prefers direct multipart", self.openapi)
         self.assertNotIn("shared provisional JPEG/PNG/WebP", self.openapi)
-        self.assertIn("Customer request-image uploads are excluded from Phase 1 unless explicitly owner-approved", self.openapi)
+        self.assertIn("Customer request-image upload scope/limits", self.openapi)
+        self.assertIn("Excluded from Phase 1 unless explicitly owner-approved", self.openapi)
         self.assertIn("No request-image transport or file limits are selected before owner approval", self.openapi)
         self.assertIn("private request-attachment operations are excluded unless separately owner-approved", self.api_contract)
         self.assertNotIn("media supports scoped content upload/attach/delivery and private request attachment reads", self.api_contract)
