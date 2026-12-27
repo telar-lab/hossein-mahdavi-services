@@ -37,10 +37,10 @@ This matrix converts the existing API baseline into a traceable OpenAPI worklist
 | `GET /articles/{slug}` | Public | Slug path parameter | Published article detail; actual Phase 1 content may be empty | Partial |
 | `GET /article-categories` | Public | Bounded pagination if paginated | Public active categories; exact fields pending | Partial |
 | `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description and preferred-contact time; required `Idempotency-Key` UUID. No customer request-attachment field in Phase 1. | Request, non-guessable reference, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; reference is included in the accepted response for customer confirmation; no public lookup endpoint exists | Partial; retention and host/security gates remain |
-| `GET /auth/csrf-cookie` (or framework-equivalent) | Browser session bootstrap | Origin/session context | Depends on final same-origin or cross-subdomain topology | Blocked by host/domain |
-| `POST /auth/admin/login` | Admin credential exchange | Identifier + password; exact identifier field and throttling response need freezing | Session cookie, rotation, generic failure semantics; exact response pending | Partial / security decisions |
-| `GET /auth/me` | Admin session | Valid session cookie + CSRF/origin policy as applicable | Current single admin identity; exact safe fields pending | Partial |
-| `POST /auth/logout` | Admin session | Valid session; CSRF for state change | Session invalidation; exact 204 vs envelope choice pending | Partial |
+| `GET /auth/csrf-cookie` | Browser session bootstrap | Browser origin context; no authentication | 204; framework-managed CSRF/session cookies; cookie attributes remain host-gated | Represented in OpenAPI 3.1; host-origin verification pending |
+| `POST /auth/admin/login` | Public + CSRF | `identifier` (email or phone) + password; named login rate-limit bucket | Generic 401 without account enumeration; successful session rotation and minimal admin identity | Represented in OpenAPI 3.1; numeric rate-limit/session tests pending |
+| `GET /auth/me` | Admin session | Valid session cookie | Minimal `id`, `name`, `email`, `role=admin`; private/no-store | Represented in OpenAPI 3.1; runtime auth tests pending |
+| `POST /auth/logout` | Admin session + CSRF | Valid current session and CSRF token | Server-side invalidation; HTTP 204 with no body | Represented in OpenAPI 3.1; runtime revocation tests pending |
 | `GET /admin/dashboard` | Admin session | None or bounded date window only if approved | Aggregates must be defined against agreed statuses and reporting period | Blocked by status definitions |
 | `GET /admin/service-requests` | Admin session | `page`, `per_page`, `search`, `status`, `service_id`, `created_from`, `created_to`, `sort_by`, `sort_direction`; name/normalized-phone search only | Typed private request list and `meta.pagination`; address/description/history notes excluded | Represented in OpenAPI 3.1; runtime tests pending |
 | `GET /admin/service-requests/{id}` | Admin session | Internal unsigned BIGINT ID serialized as decimal string; per-record authorization | Typed private detail; nullable address/description/preferred-time; no attachments or embedded unbounded history | Represented in OpenAPI 3.1; runtime privacy tests pending |
@@ -297,6 +297,18 @@ The remaining Section 6 blockers are legal/privacy retention and lawful-basis ev
 
 This is intentionally partial. Public content, dashboard, request administration/status/history, admin content CRUD, media upload/delivery, and redirects remain in the operation inventory/coverage matrix. The file must not be called the complete Phase 1 API until those operations and DTOs are represented and validated.
 
+
+## 16. Admin session and CSRF OpenAPI slice — 2026-12-27
+
+The machine-readable contract now represents the four browser-session operations:
+- `GET /api/v1/auth/csrf-cookie` (`bootstrapAdminCsrfCookie`) — framework-managed CSRF/session bootstrap, 204/no body; does not authenticate.
+- `POST /api/v1/auth/admin/login` (`loginAdmin`) — `identifier` (email or phone) + password, CSRF header, generic 401 and session rotation.
+- `GET /api/v1/auth/me` (`getAdminSession`) — minimal authenticated identity, private/no-store.
+- `POST /api/v1/auth/logout` (`logoutAdmin`) — CSRF-protected server-side invalidation, 204/no body.
+
+No bearer token or session secret is returned. The identity contains only internal decimal-string id, name, email and the single Phase 1 admin role. Cookie name/attributes, Secure/SameSite/domain/stateful-origin settings, CORS allowlist and trusted proxies remain deployment-topology gates. Numeric login thresholds, idle/absolute expiry and recovery channel remain Production security gates; proposed historical values are not frozen.
+
+This is OpenAPI and documentation/test-design coverage only. It does not validate Laravel Sanctum runtime behavior, browser cookie delivery, actual CORS/CSRF/origin behavior, rate limiting, session revocation or Production configuration.
 
 ## 15. Admin request lifecycle OpenAPI slice — 2026-12-27
 
