@@ -74,7 +74,7 @@ The final OpenAPI must map these per operation and define which response codes h
 | `area` | string; required | Private request data | Exact max length and accepted-value policy not yet specified |
 | `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
 | `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
-| `preferred_contact_time` | optional Select; choices and representation unresolved | Private customer data | Means time only, not channel. Owner/client must approve Select options and persisted representation; do not invent datetime, time range, or enum |
+| `preferred_contact_time` | nullable enum for fixed callback window | Private customer data | Owner-authorized options: 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference; not an appointment |
 | `attachments[]` | excluded unless separately owner-approved | Private media | No request-attachment field/table/endpoint/storage in Phase 1 baseline without explicit approval and verified host/private-storage capability. If approved, all file limits remain provisional |
 | `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
 
@@ -278,7 +278,7 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 
 | Gate | Owner / evidence | Impact |
 |---|---|---|
-| Status transition graph, terminal/reopen policy, Persian labels | Project owner/client approval | Status mutation schemas and dashboard status aggregation |
+| Status transition graph, terminal/reopen policy, Persian labels | Owner-authorized Phase 1 baseline | Implement the allowlisted transition graph; completed/cancelled terminal; no reopen |
 | Preferred contact time | Owner-authorized fixed Select windows 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; nullable enum | Request DTO, DB enum, form/API validation |
 | Request image policy and whether uploads remain in Phase 1 | Project owner/client approval | Multipart schema and UX behavior |
 | Total body limit and direct multipart feasibility | Purchased host/proxy/PHP evidence | Upload request schema and implementation |
