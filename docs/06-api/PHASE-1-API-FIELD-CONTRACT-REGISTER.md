@@ -230,7 +230,7 @@ The media record and its attachment relation are distinct entities.
 Never expose disk, filesystem path, stored filename, server location, internal uploader identifiers, or a private URL. Private delivery must authorize the administrator against the owning request on every read and use private/no-store caching.
 
 ### 8.2 Lifecycle and transport gates
-- Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly approved by the owner; do not create request attachment fields, relation/table, endpoint or storage path before approval.
+- Customer request-image uploads are excluded from Phase 1; do not create request attachment fields, relation/table, endpoint or storage path. Any future reintroduction requires a formal phase/scope change and verified host/private-storage evidence.
 - Historical JPEG/PNG/WebP, 5 MB per file and maximum 3 files are unapproved proposals only; they are not defaults, validation rules or client-facing commitments.
 - No request-image transport is preferred or selected. After an explicit owner-approved scope change and verified host/proxy/PHP/total-body/private-storage evidence, define a separate reviewed transport, validation, authorization and cleanup contract.
 - A temporary-upload token is not assumed; if later selected, define a separate short-lived, random, single-use token contract and cleanup behavior.
@@ -312,7 +312,7 @@ Issue #55 / PR #56 adds a candidate shared content-media upload operation becaus
 
 - Candidate `adminMediaUpload`: POST `/api/v1/admin/media`, authenticated admin session + CSRF; multipart upload for shared content media only; returns opaque media id and safe metadata only.
 - Content media remains private until attached to a compatible service, portfolio, article or settings field and made eligible through approved publication state. The current DB model has no persisted purpose/staging-state column; staged means private with no content-media relation.
-- Request attachments remain excluded unless explicitly owner-approved after verified host/private-storage evidence; if later approved, they remain separate from admin content media and may not reuse the admin content-media endpoint.
+- Request attachments are excluded from Phase 1 and must remain separate from admin content media. Any future reintroduction is a formal phase/scope change with a separate contract; it may not reuse the admin content-media endpoint.
 - Public delivery must be relation/publication-aware; no draft, staged or private request file is exposed. Private request reads require per-request authorization and private/no-store caching.
 - Redirect records are created atomically as a side effect of a published resource slug change; public resolution remains a Next.js server-layer concern unless a later architecture decision requires otherwise.
 - Candidate test additions MED-014–024 and RED-005–008 are in the contract test matrix. They are test-design identifiers, not executable tests.
