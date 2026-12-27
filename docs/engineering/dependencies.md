@@ -38,3 +38,8 @@ Overall: Material blockers remain; no Production readiness claim.
 - DEP-012 remains OPEN / BLOCKING for Production. Backup/restore, RPO/RTO, log retention, monitoring, incident response and named operational support ownership lack evidence.
 - Public frontend evidence: PR #79 head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62 passed Web #52116953007, Browser #52116952995 and Docs #52116952994; artifact #17979271661. This does not resolve any backend or release dependency.
 - Admin status: UX documents exist; functional admin source/auth/API/persistence are absent. Do not downgrade DEP-011 based on wireframes or visual concepts.
+
+## Upload transport contract update — 2026-12-27
+
+- DEP-003 / Issue #42 remain OPEN/BLOCKING. The OpenAPI coverage matrix no longer describes multipart as a generic default: it is scoped to explicitly approved upload operations, with admin/content-media separated from customer request attachments.
+- Customer request-image uploads remain excluded absent explicit owner approval and verified host/private-storage evidence. Historical file type/count/size values remain proposals only. Exact documentation commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation Quality #52121471150 / job #161167105120; this does not validate OpenAPI syntax, runtime/API behavior, storage security or host limits.
