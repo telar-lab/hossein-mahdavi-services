@@ -146,3 +146,14 @@ A prior project-owner discussion recorded two preferences that should not be re-
 2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
 
 These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
+
+
+## Superseded decision requests — 2026-12-27
+
+This is an unsent historical decision-request draft. Do not send it as-is. The project owner has since explicitly delegated product/technical decisions to the delivery team. The following requests are superseded and are no longer questions for the client:
+- Status transition graph, terminal states, no-reopen policy and Persian labels.
+- Preferred callback-time Select options and persistence representation.
+- Request-reference disclosure in the accepted response/success screen and receipt SMS; no public lookup endpoint.
+- Phase 1 transactional SMS notification scope and provider-neutral architecture.
+
+These defaults are recorded in the Decision Register and PRD. Remaining non-delegable gates are evidence/legal matters: applicable privacy/telecom obligations, retention/deletion policy, provider account/line/commercial terms, actual hosting/worker/webhook capabilities, authentication-origin topology, backup/restore/RPO/RTO and incident responsibilities. Do not turn these into routine preference questions; gather evidence and escalate only if an actual legal/contractual approval is required.
