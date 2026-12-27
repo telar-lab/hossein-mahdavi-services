@@ -7,7 +7,7 @@ info:
     This is a deliberately scoped working contract, not the complete Phase 1 API.
     It covers public service-request intake and the transactional notification/SMS
     administration surface. Public content, admin content CRUD, dashboard, full
-    request administration, media, and redirect operations remain in the
+    dashboard, content CRUD, media, and redirect operations remain in the
     operation inventory and coverage matrix and are not represented here yet.
     No implementation or production-readiness claim is implied.
   contact:
@@ -18,6 +18,7 @@ servers:
 tags:
   - name: Public Requests
   - name: Admin Notifications
+  - name: Admin Requests
   - name: Admin Notification Recipients
 paths:
   /api/v1/service-requests:
@@ -484,6 +485,187 @@ paths:
         '429':
           $ref: '#/components/responses/RateLimited'
 
+  /api/v1/admin/service-requests:
+    get:
+      tags: [Admin Requests]
+      operationId: listAdminServiceRequests
+      summary: Search and paginate private service requests
+      description: |
+        Returns a minimized request list. Address, description, status-history
+        notes and attachment data are excluded. Search is limited to full_name
+        and normalized phone. The default order is created_at descending, then
+        id descending as a stable unique tie-breaker. Date filters use an
+        inclusive created_from and exclusive created_to boundary.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+        - $ref: '#/components/parameters/RequestSearch'
+        - $ref: '#/components/parameters/RequestStatusFilter'
+        - $ref: '#/components/parameters/RequestServiceIdFilter'
+        - $ref: '#/components/parameters/RequestCreatedFrom'
+        - $ref: '#/components/parameters/RequestCreatedTo'
+        - $ref: '#/components/parameters/RequestSortBy'
+        - $ref: '#/components/parameters/RequestSortDirection'
+      responses:
+        '200':
+          description: Private request list with bounded pagination.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminServiceRequestListEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/InvalidQuery'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/service-requests/{id}:
+    get:
+      tags: [Admin Requests]
+      operationId: getAdminServiceRequest
+      summary: Read one private service request
+      description: |
+        Requires an authenticated administrator session and per-record
+        authorization. The opaque request reference is not an authorization
+        credential. History is read through the separately paginated history
+        endpoint so the detail response remains bounded.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Private request detail.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminServiceRequestEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/service-requests/{id}/status:
+    patch:
+      tags: [Admin Requests]
+      operationId: changeAdminServiceRequestStatus
+      summary: Apply one allowed request status transition
+      description: |
+        The server locks or conditionally updates the current request state,
+        validates the owner-authorized transition graph, and inserts exactly
+        one immutable history event in the same transaction. A history-write
+        failure rolls back the status change. Concurrent stale writes cannot
+        overwrite a newer state. completed and cancelled are terminal.
+        The optional note belongs only to this transition event.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminServiceRequestStatusChange'
+      responses:
+        '200':
+          description: Status and immutable event committed atomically.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminServiceRequestStatusChangeEnvelope'
+        '400':
+          $ref: '#/components/responses/MalformedRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Transition is not allowed from the current state, or a concurrent state change invalidated the operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                invalidTransition:
+                  value:
+                    success: false
+                    message: The requested status transition is not allowed.
+                    code: INVALID_STATUS_TRANSITION
+                concurrentChange:
+                  value:
+                    success: false
+                    message: The request state changed; reload before trying again.
+                    code: CONFLICT
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/admin/service-requests/{id}/history:
+    get:
+      tags: [Admin Requests]
+      operationId: listAdminServiceRequestHistory
+      summary: Read paginated immutable request status history
+      description: |
+        Returns append-only history newest-first with id as a deterministic
+        tie-breaker. actor_label_snapshot is a non-PII role label. actor_user_id
+        may be null after controlled administrator erasure. Notes are private
+        event-scoped data and are never exposed to customers.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Private paginated history.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminServiceRequestHistoryEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/InvalidQuery'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
 components:
   securitySchemes:
     adminSessionCookie:
@@ -517,6 +699,43 @@ components:
       in: path
       required: true
       schema: { type: string, minLength: 1 }
+    RequestId:
+      name: id
+      in: path
+      required: true
+      description: Internal unsigned BIGINT resource identifier serialized as a decimal string to avoid JavaScript integer precision loss. It is not a public reference or authorization token.
+      schema: { $ref: '#/components/schemas/AdminRequestId' }
+    RequestSearch:
+      name: search
+      in: query
+      description: Case-insensitive name or normalized-phone search only.
+      schema: { type: string, minLength: 1 }
+    RequestStatusFilter:
+      name: status
+      in: query
+      schema: { $ref: '#/components/schemas/RequestStatus' }
+    RequestServiceIdFilter:
+      name: service_id
+      in: query
+      schema: { $ref: '#/components/schemas/AdminRequestId' }
+    RequestCreatedFrom:
+      name: created_from
+      in: query
+      description: Inclusive UTC timestamp lower bound.
+      schema: { type: string, format: date-time }
+    RequestCreatedTo:
+      name: created_to
+      in: query
+      description: Exclusive UTC timestamp upper bound.
+      schema: { type: string, format: date-time }
+    RequestSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [created_at, full_name, status], default: created_at }
+    RequestSortDirection:
+      name: sort_direction
+      in: query
+      schema: { type: string, enum: [asc, desc], default: desc }
     Page:
       name: page
       in: query
@@ -594,6 +813,391 @@ components:
         per_page: { type: integer, minimum: 1, maximum: 100 }
         total: { type: integer, minimum: 0 }
         last_page: { type: integer, minimum: 0 }
+    AdminRequestId:
+      type: string
+      pattern: '^[1-9][0-9]{0,19}      type: string
+      enum: [customer_request_accepted, customer_contact_needed, customer_in_progress, customer_completed, customer_cancelled, internal_new_request]
+    NotificationStatus:
+      type: string
+      enum: [pending, processing, submitted, delivered, retryable_failure, permanent_failure, suppressed, cancelled]
+    TemplateApprovalState:
+      type: string
+      enum: [not_configured, pending, approved, rejected]
+    NotificationTemplate:
+      type: object
+      required: [template_key, event_key, version, text_fa, variables, approval_state]
+      properties:
+        template_key: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        version: { type: integer, minimum: 1 }
+        text_fa: { type: string }
+        variables:
+          type: array
+          items: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationTemplatesEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationTemplate' }
+    NotificationEventRule:
+      type: object
+      required: [event_key, enabled, template_key]
+      properties:
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        enabled: { type: boolean }
+        template_key: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationSettings:
+      type: object
+      required: [provider, connection_state, global_enabled, event_rules]
+      properties:
+        provider: { type: string, const: sms_ir }
+        connection_state:
+          type: string
+          enum: [not_configured, sandbox_connected, production_connected, error, paused]
+        sender_line_masked: { type: [string, 'null'] }
+        balance: { type: [number, 'null'], minimum: 0 }
+        balance_checked_at: { type: [string, 'null'], format: date-time }
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items: { $ref: '#/components/schemas/NotificationEventRule' }
+        last_successful_test_at: { type: [string, 'null'], format: date-time }
+        environment: { type: string, enum: [sandbox, production, unavailable] }
+    NotificationSettingsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationSettings' }
+    NotificationSettingsUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [event_key, enabled, template_key]
+            properties:
+              event_key: { $ref: '#/components/schemas/NotificationEvent' }
+              enabled: { type: boolean }
+              template_key: { type: string }
+              provider_template_id: { type: [string, 'null'] }
+    ProviderConnectionTest:
+      type: object
+      required: [connected, connection_state, checked_at]
+      properties:
+        connected: { type: boolean }
+        connection_state: { type: string, enum: [not_configured, sandbox_connected, production_connected, error] }
+        sender_line_masked: { type: [string, 'null'] }
+        checked_at: { type: string, format: date-time }
+        safe_error_code: { type: [string, 'null'] }
+    ProviderConnectionTestEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/ProviderConnectionTest' }
+    NotificationRecipient:
+      type: object
+      required: [id, label, masked_phone, verified, enabled, event_keys]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        masked_phone: { type: string }
+        verified: { type: boolean }
+        verified_at: { type: [string, 'null'], format: date-time }
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientCreate:
+      type: object
+      additionalProperties: false
+      required: [label, phone]
+      properties:
+        label: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 1 }
+    NotificationRecipientVerify:
+      type: object
+      additionalProperties: false
+      required: [verification_code]
+      properties:
+        verification_code: { type: string, minLength: 1 }
+    NotificationRecipientUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          uniqueItems: true
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationRecipientsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationSummary:
+      type: object
+      required: [id, event_key, request_reference, recipient_masked, template_key, status, attempt_count, created_at, updated_at]
+      properties:
+        id: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        recipient_masked: { type: string }
+        template_key: { type: string }
+        template_version: { type: integer, minimum: 1 }
+        provider: { type: string, const: sms_ir }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        attempt_count: { type: integer, minimum: 0 }
+        segment_count: { type: [integer, 'null'], minimum: 0 }
+        cost: { type: [number, 'null'], minimum: 0 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    NotificationAttempt:
+      type: object
+      required: [attempt_number, status, created_at]
+      properties:
+        attempt_number: { type: integer, minimum: 1 }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        provider_message_id: { type: [string, 'null'] }
+        safe_result_code: { type: [string, 'null'] }
+        next_retry_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+    NotificationDetail:
+      allOf:
+        - $ref: '#/components/schemas/NotificationSummary'
+        - type: object
+          required: [attempts]
+          properties:
+            attempts:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationAttempt' }
+    NotificationListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationSummary' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    NotificationDetailEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationDetail' }
+    NotificationAction:
+      type: object
+      additionalProperties: false
+      required: [reason, confirm]
+      properties:
+        reason: { type: string, minLength: 1 }
+        confirm: { type: boolean, const: true }
+    NotificationTestSend:
+      type: object
+      additionalProperties: false
+      required: [template_key, recipient_id, confirm]
+      properties:
+        template_key: { type: string }
+        recipient_id: { type: string }
+        confirm: { type: boolean, const: true }
+    NotificationActionResult:
+      type: object
+      required: [notification_id, status]
+      properties:
+        notification_id: { type: string }
+        status: { type: string, enum: [pending, processing] }
+    NotificationActionEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationActionResult' }
+  responses:
+    MalformedRequest:
+      description: Malformed or unreadable JSON request body.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthenticated:
+      description: An administrator session is required.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: The authenticated actor is not authorized.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Resource not found or not visible to this actor.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: Resource or notification state conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InvalidQuery:
+      description: Unknown or invalid query parameter.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: A named rate-limit bucket was exceeded.
+      headers:
+        Retry-After:
+          schema: { type: integer, minimum: 1 }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InternalError:
+      description: Unexpected error; internal details are never exposed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ServiceUnavailable:
+      description: Temporary service or dependency unavailability.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+      description: Internal unsigned BIGINT identifier serialized as a decimal string. Never use as a public tracking reference or authorization credential.
+    AdminServiceRequestListItem:
+      type: object
+      additionalProperties: false
+      required: [id, request_reference, full_name, phone, service_id, service_title, city, area, created_at, status]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        full_name: { type: string }
+        phone: { type: string, description: Normalized phone value; never included in public responses. }
+        service_id: { $ref: '#/components/schemas/AdminRequestId' }
+        service_title: { type: string, description: Safe historical service display label. }
+        city: { type: string }
+        area: { type: string }
+        created_at: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+    AdminServiceRequestDetail:
+      allOf:
+        - $ref: '#/components/schemas/AdminServiceRequestListItem'
+        - type: object
+          additionalProperties: false
+          required: [address, description, preferred_contact_time]
+          properties:
+            address: { type: [string, 'null'] }
+            description: { type: [string, 'null'] }
+            preferred_contact_time:
+              type: [string, 'null']
+              enum: [morning, midday, afternoon, null]
+              description: Asia/Tehran windows; not an appointment.
+    AdminServiceRequestHistoryEntry:
+      type: object
+      additionalProperties: false
+      required: [id, old_status, new_status, actor_type, actor_user_id, actor_label_snapshot, note, created_at]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        old_status:
+          oneOf:
+            - $ref: '#/components/schemas/RequestStatus'
+            - type: 'null'
+        new_status: { $ref: '#/components/schemas/RequestStatus' }
+        actor_type: { type: string, enum: [system, admin] }
+        actor_user_id:
+          oneOf:
+            - $ref: '#/components/schemas/AdminRequestId'
+            - type: 'null'
+        actor_label_snapshot:
+          type: string
+          description: Immutable non-PII role label, for example «سامانه» or «مدیر».
+        note: { type: [string, 'null'], description: Private note scoped to this event only. }
+        created_at: { type: string, format: date-time }
+    AdminServiceRequestStatusChange:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        note: { type: [string, 'null'], description: Optional append-only note for this transition only. }
+    AdminServiceRequestStatusChangeResult:
+      type: object
+      additionalProperties: false
+      required: [id, status, history_event]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        history_event: { $ref: '#/components/schemas/AdminServiceRequestHistoryEntry' }
+    AdminServiceRequestEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminServiceRequestDetail' }
+    AdminServiceRequestListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/AdminServiceRequestListItem' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminServiceRequestHistoryEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/AdminServiceRequestHistoryEntry' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminServiceRequestStatusChangeEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminServiceRequestStatusChangeResult' }
     NotificationEvent:
       type: string
       enum: [customer_request_accepted, customer_contact_needed, customer_in_progress, customer_completed, customer_cancelled, internal_new_request]
