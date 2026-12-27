@@ -41,7 +41,7 @@ This matrix converts the existing API baseline into a traceable OpenAPI worklist
 | `POST /auth/admin/login` | Public + CSRF | `identifier` (email or phone) + password; named login rate-limit bucket | Generic 401 without account enumeration; successful session rotation and minimal admin identity | Represented in OpenAPI 3.1; numeric rate-limit/session tests pending |
 | `GET /auth/me` | Admin session | Valid session cookie | Minimal `id`, `name`, `email`, `role=admin`; private/no-store | Represented in OpenAPI 3.1; runtime auth tests pending |
 | `POST /auth/logout` | Admin session + CSRF | Valid current session and CSRF token | Server-side invalidation; HTTP 204 with no body | Represented in OpenAPI 3.1; runtime revocation tests pending |
-| `GET /admin/dashboard` | Admin session | None or bounded date window only if approved | Aggregates must be defined against agreed statuses and reporting period | Blocked by status definitions |
+| `GET /admin/dashboard` | Admin session | No query parameters; fixed server-side recent limit of 10 | Real total/new/reviewing/in_progress/completed counts, latest ten minimized requests and generated_at UTC timestamp | Represented in OpenAPI 3.1; runtime snapshot/query tests pending |
 | `GET /admin/service-requests` | Admin session | `page`, `per_page`, `search`, `status`, `service_id`, `created_from`, `created_to`, `sort_by`, `sort_direction`; name/normalized-phone search only | Typed private request list and `meta.pagination`; address/description/history notes excluded | Represented in OpenAPI 3.1; runtime tests pending |
 | `GET /admin/service-requests/{id}` | Admin session | Internal unsigned BIGINT ID serialized as decimal string; per-record authorization | Typed private detail; nullable address/description/preferred-time; no attachments or embedded unbounded history | Represented in OpenAPI 3.1; runtime privacy tests pending |
 | `PATCH /admin/service-requests/{id}/status` | Admin session + CSRF | Canonical target status and optional event-scoped note | Row-locked/conditional transition validation + exactly one immutable history event in one transaction; 409 for invalid/stale state | Represented in OpenAPI 3.1; runtime transaction/concurrency tests pending |
@@ -288,14 +288,14 @@ The remaining Section 6 blockers are legal/privacy retention and lawful-basis ev
 
 ## 13. Machine-readable OpenAPI progress boundary — 2026-12-27
 
-`openapi.yaml` is being introduced as a scoped OpenAPI 3.1 working contract for the request-intake and notification surfaces first. It is not the complete Phase 1 API: public content, admin content CRUD, shared media, redirects, dashboard, and full request administration remain tracked in the endpoint inventory and will be added after their DTO/query allowlists are reconciled. A valid partial specification must not be described as complete API coverage.
+`openapi.yaml` is being introduced as a scoped OpenAPI 3.1 working contract for the request-intake and notification surfaces first. It is not the complete Phase 1 API: public content, admin content CRUD, shared media and redirects remain tracked in the endpoint inventory and will be added after their DTO/query allowlists are reconciled. The dashboard, admin request lifecycle and browser-session operations now have scoped OpenAPI paths. A valid partial specification must not be described as complete API coverage.
 
 
 ## 14. Scoped OpenAPI 3.1 artifact — 2026-12-27
 
 `openapi.yaml` currently specifies public request creation plus the transactional notification administration surface: safe settings, connection test, templates, verified internal recipients, paginated history/detail, test-send, retry and resend. It declares cookie-session transport and CSRF header requirements without freezing deployment cookie attributes. The SMS.ir first adapter uses internal scheduled message/pack report polling; no public provider callback route is specified.
 
-This is intentionally partial. Public content, dashboard, request administration/status/history, admin content CRUD, media upload/delivery, and redirects remain in the operation inventory/coverage matrix. The file must not be called the complete Phase 1 API until those operations and DTOs are represented and validated.
+This is intentionally partial. Public content, admin content CRUD, media upload/delivery and redirects remain in the operation inventory/coverage matrix. Dashboard, request administration/status/history and browser-session operations now have scoped OpenAPI coverage. The file must not be called the complete Phase 1 API until those operations and DTOs are represented and validated.
 
 
 ## 16. Admin session and CSRF OpenAPI slice — 2026-12-27
@@ -322,4 +322,17 @@ The admin API serializes internal unsigned BIGINT identifiers as decimal strings
 
 The status transition graph, terminal behavior and actor model were already owner-delegated baselines; this increment encodes them and does not reopen those decisions. History is private/no-store and actor snapshots are non-PII. Customer request-image uploads and general mutable admin notes remain excluded.
 
-This is OpenAPI/schema and documentation coverage only. No Laravel endpoint, authorization policy, MySQL transaction, migration, runtime pagination, rate limiter or browser admin UI has been implemented or tested. Remaining full-coverage families include public content, dashboard, auth/bootstrap, admin content CRUD, content-media, and redirect resolution. Legal/privacy, host/origin, provider-account and operational evidence gates remain open.
+This is OpenAPI/schema and documentation coverage only. No Laravel endpoint, authorization policy, MySQL transaction, migration, runtime pagination, rate limiter or browser admin UI has been implemented or tested. Remaining full-coverage families include public content, admin content CRUD, content-media, and redirect resolution. Legal/privacy, host/origin, provider-account and operational evidence gates remain open.
+
+
+## 17. Admin dashboard OpenAPI slice — 2026-12-27
+
+`GET /api/v1/admin/dashboard` (`getAdminDashboard`) is now represented with a typed, bounded response:
+- `summary.total_requests`: all non-deleted requests across all statuses.
+- `summary.new_requests`, `reviewing_requests`, `in_progress_requests`, `completed_requests`: exact canonical status counts.
+- `recent_requests`: at most ten newest requests, reusing the minimized admin request-list DTO; no address, description, attachment or history note.
+- `generated_at`: server-generated UTC snapshot timestamp.
+
+Cancelled and contact-needed are intentionally not additional KPI cards; their records remain accessible through the Requests module. Zero values and an empty recent list are valid. No charts, financial metrics, forecasts, percentage trends, caller-controlled limits or auto-refresh are included. The endpoint is session-protected and private/no-store. Summary and recent rows should be read from one consistent database snapshot where supported.
+
+This is OpenAPI and documentation coverage only; no dashboard query, database snapshot, server authorization or admin UI has been implemented or runtime-tested.
