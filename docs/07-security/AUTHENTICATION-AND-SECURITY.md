@@ -143,3 +143,18 @@ The provider-neutral notification architecture is defined in docs/04-architectur
 ## 18. Owner-delegated Phase 1 security/product decisions — 2026-12-27
 
 The owner delegated product/technical decisions. The following product defaults are resolved: request-reference disclosure to the submitting customer in the accepted response/success screen/receipt SMS (no public lookup); fixed callback-time enum windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; approved status transition graph with terminal completed/cancelled and no reopen; transactional SMS notices as specified in the notification architecture. These do not resolve jurisdiction-specific legal basis/telecom rules, data retention, provider account/line, host/worker capability, auth origin topology, numeric rate limits, backup/RPO/RTO or incident ownership. Those remain evidence gates before Production, not routine client preference questions.
+
+
+## 12. Content API and shared-media security reconciliation — 2026-12-27
+
+All administrator content mutations are protected by the cookie session and CSRF header; object reads and writes must still enforce server-side resource authorization. Public endpoints return only published/eligible resources. Draft, inactive, archived, staged or unapproved media/content must not be publicly retrievable. Public DTOs omit internal database IDs, uploader identities, storage paths, private URLs, verification metadata and secret fields.
+
+Rich-text service descriptions and article content require strict server-side sanitization: semantic headings/paragraphs/lists/links/blockquote and supported tables/media only; reject scripts, inline event handlers, unsafe protocols, arbitrary iframes/embeds and raw untrusted HTML. Runtime tests must include stored and reflected XSS payloads, malformed nesting, URL protocol bypasses, SVG/script payloads, pasted HTML and sanitizer round-trip behavior.
+
+Shared content-media upload at POST /api/v1/admin/media is authenticated + CSRF-protected and private by default. Server must inspect actual decoded content, generate random storage names and return safe metadata only. Client cannot set visibility. Media relation writes validate content-media class, compatibility and authorization transactionally. Public eligibility is derived from an approved published content relation. Gallery detach never deletes a shared file.
+
+No customer request-image uploads, request attachment table/route/storage/UI or private attachment read operation exists in Phase 1. MIME allowlist, byte/dimension/body limits, storage provider, cleanup/retention, CDN/public URL policy and malware/decoder processing require approved media policy and verified host/proxy/PHP evidence. No numeric upload limit is assumed.
+
+Published slug changes persist redirect records in the same DB transaction as content changes. Reject collisions, self-loops and prohibited cycles/chains. Next.js resolves same-site paths; no external destination or manual redirect CRUD is permitted. Cache revalidation happens after commit.
+
+These are security contract requirements, not implemented middleware, sanitizer, storage, redirect runtime or browser evidence.
