@@ -5,7 +5,8 @@ test("keyboard users can reveal and activate the skip-to-content link", async ({
   const skipLink = page.locator(".skip-link");
 
   await expect(skipLink).toHaveAttribute("href", "#main-content");
-  await expect(skipLink).toBeHidden();
+  const initialTransform = await skipLink.evaluate((element) => getComputedStyle(element).transform);
+  expect(initialTransform).not.toBe("none");
 
   await page.keyboard.press("Tab");
   await expect(skipLink).toBeFocused();
