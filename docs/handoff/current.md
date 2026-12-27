@@ -307,3 +307,30 @@ MED-001–009 now explicitly apply only if customer request-image uploads receiv
 ## PR #82 final contract-scope CI — 2026-12-26
 
 Head `5f027f9f1a83a906568fe2f1bc3471f301880449` passed Documentation quality run #52001484127 / job #160782543429 on GitHub-hosted `ubuntu-24.04`; 12 Python tests and repository documentation validation passed. No OpenAPI schema/runtime API/backend/DB/security/host behavior is validated. The evidence-record update itself will be covered by the final PR workflow run.
+
+
+## Current execution checkpoint — 2026-12-27
+
+### Public source / CI
+- PR #79 branch head: b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62.
+- Exact-head Web #52116953007 SUCCESS, Browser #52116952995 SUCCESS, Documentation #52116952994 SUCCESS.
+- Browser evidence artifact #17979271661. The three workflows validate the public frontend candidate only; they do not establish admin/backend/API/database/security or Production readiness.
+- Issue #80 is closed after the bounded Home/Services scope correction and shared-label/accessibility fixes. No unapproved plumbing/building-installation service claim remains in the approved commercial catalogue boundary.
+
+### Contract and security documentation
+- PR #82 head: acc8d86247dea02b8686b294ab2dcf28d0fec18e; Documentation Quality #52001574645 SUCCESS (12 Python tests + repository docs validation). PR #82 remains unmerged and stacked.
+- Security baseline alignment commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede separates excluded customer request attachments from admin content media and removes provisional upload/rate/retention values as implied approvals. Exact-head validation for this new commit is pending.
+
+### Product gates
+- M1/G4 remains IN PROGRESS: manual screen-reader, 200% zoom/reflow, remaining keyboard/interaction states, original client screenshot comparison (source unavailable), and owner/client rendered acceptance remain open.
+- M2 / Issue #42 remains OPEN/BLOCKING. Do not start backend, migrations, auth, persistence, uploads or functional admin integration until the owner/client/host decisions, canonical OpenAPI and executable contract/security test gates close.
+- Admin UX roadmap and detailed wireframes exist, but no operational admin routes/auth/API are present in PR #79. No mock success, fake records or localStorage-based auth is acceptable.
+- Issue #33 remains OPEN; main branch protection and required-check enforcement are not independently verified.
+- No merge, deployment, DNS/alias/environment change or Production release. No Vercel action was taken; explicit deployment approval remains required.
+
+### Next safe sequence
+1. Validate the security-baseline alignment commit on PR #82 and reconcile any genuine documentation/test defects.
+2. Reconcile all remaining Issue #42 contracts and list each unresolved owner/client/host decision with evidence/owner.
+3. Complete the remaining G4 evidence that can be obtained without claiming unavailable human/client checks.
+4. Keep public implementation work on a non-Vercel-triggering branch until preview suppression/readback is confirmed; then complete only content/UX work supported by approved sources.
+5. Begin functional admin/backend vertical slices only after M2 closes; keep future phases out of Phase 1.
