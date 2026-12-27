@@ -389,6 +389,27 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertNotIn("api_key", schemas["AdminSettings"]["properties"])
         self.assertNotIn("password", schemas["AdminSettings"]["properties"])
 
+    def test_settings_and_media_visibility_contracts_are_typed(self):
+        schemas = self.spec["components"]["schemas"]
+        public_settings = schemas["PublicSettings"]["properties"]
+        admin_settings = schemas["AdminSettings"]["properties"]
+        self.assertEqual(public_settings["opening_hours_timezone"]["const"], "Asia/Tehran")
+        self.assertEqual(admin_settings["opening_hours_timezone"]["const"], "Asia/Tehran")
+        self.assertEqual(
+            public_settings["opening_hours"]["items"]["$ref"],
+            "#/components/schemas/PublicOpeningHour",
+        )
+        self.assertEqual(
+            public_settings["social_links"]["items"]["$ref"],
+            "#/components/schemas/PublicSocialLink",
+        )
+        self.assertEqual(schemas["AdminMedia"]["properties"]["visibility"]["enum"], ["private", "public"])
+        self.assertEqual(schemas["StagedAdminMedia"]["properties"]["visibility"]["const"], "private")
+        self.assertEqual(
+            schemas["MediaUploadEnvelope"]["allOf"][1]["properties"]["data"]["$ref"],
+            "#/components/schemas/StagedAdminMedia",
+        )
+
     def test_content_media_and_gallery_contract_preserve_private_staging_and_relation_boundary(self):
         paths = self.spec["paths"]
         upload = paths["/api/v1/admin/media"]["post"]
