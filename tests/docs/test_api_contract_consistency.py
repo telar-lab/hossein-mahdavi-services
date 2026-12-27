@@ -78,6 +78,16 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("excluded unless separately owner-approved", self.field_contract)
         self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
 
+    def test_decision_register_does_not_reintroduce_request_upload_defaults(self):
+        self.assertIn("customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved", self.decision_register)
+        self.assertIn("Upload tests apply only to separately approved and enabled upload operations", self.decision_register)
+        self.assertNotIn("shared provisional upload policy", self.decision_register)
+        self.assertNotIn("Public confirmation of the provisional image upload limits", self.decision_register)
+
+    def test_openapi_upload_tests_are_conditional_on_approved_enabled_operations(self):
+        self.assertIn("only for upload operations explicitly approved, enabled and backed by verified host/private-storage evidence", self.openapi)
+        self.assertIn("customer request-image uploads remain excluded by default", self.openapi)
+
     def test_multipart_transport_is_not_implied_for_customer_request_images(self):
         self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
         self.assertIn("no transport is selected for them before host/private-storage evidence", self.openapi)
