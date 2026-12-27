@@ -148,3 +148,8 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 
 
 | 2026-12-26 | PR #82 final contract-scope CI | PR #82 / Issue #42 | Head `5f027f9f1a83a906568fe2f1bc3471f301880449`; run #52001484127; job #160782543429 | GitHub Actions | SUCCESS on GitHub-hosted Ubuntu 24.04; all 12 Python tests passed, including conditional upload and actor/atomicity regressions; documentation validation passed. | Documentation integrity only; the following evidence-record commit must receive its own final PR check. |
+
+
+| 2026-12-27 | Security baseline contract alignment | Issue #42 / PR #82 branch docs/42-contract-conditional-attachments-atomicity | Commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede | GitHub repository docs | Updated Authentication and Security specification: customer request attachments excluded unless explicitly approved; admin content media treated separately; provisional upload limits and login thresholds not treated as approved; retention, host, rate-limit, recovery and operations gates explicit. | Documentation-only; no auth/runtime/media behavior or policy approval inferred. Exact-head Docs validation pending; Issue #42 remains OPEN/BLOCKING. |
+
+| 2026-12-27 | Exact-head public frontend CI readback | PR #79 / branch feature/79-original-blog-library | SHA b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62; Web #52116953007; Browser #52116952995; Docs #52116952994; artifact #17979271661 | GitHub Actions | All three workflows completed SUCCESS on GitHub-hosted runners. | Validates public source only; not admin/backend/API/database/authentication, G4 manual acceptance, Vercel deployment or Production. No deployment or merge. |
