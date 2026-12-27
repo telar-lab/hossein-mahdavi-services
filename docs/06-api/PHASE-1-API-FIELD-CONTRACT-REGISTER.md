@@ -355,7 +355,7 @@ The exact DTOs, lengths, pagination, status mappings and provider callback/polli
 
 The project owner explicitly delegated product and technical decisions to the delivery team. Therefore, status transitions/terminal behavior, history actor model, callback-time enum, request-reference disclosure, exclusion of customer request-image uploads, and transactional SMS scope are resolved Phase 1 baselines, not open client questions.
 
-The scoped OpenAPI file currently covers public request creation and notification administration. It is not complete Phase 1 API coverage. The remaining endpoint families in the operation inventory (public content, dashboard, full request administration/status/history, admin content CRUD, content media and redirects) still need complete DTO/query/auth/error schemas. Runtime backend, migrations, queue/worker and admin UI do not yet exist.
+This Section 17 statement is superseded by Section 19: all authorized Phase 1 HTTP resource DTO families are now represented in OpenAPI 3.1 (62 unique operationIds across 52 paths). Runtime backend, migrations, queue/worker, sanitizer, media storage and admin UI do not yet exist.
 
 
 ## 18. Admin dashboard read model — 2026-12-27
