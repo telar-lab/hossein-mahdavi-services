@@ -102,7 +102,8 @@ Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid valu
 |---|---|---|
 | Allowed status transitions, terminal/reopen behavior and Persian labels | Project owner/client | Machine values are fixed by PRD; cannot freeze status PATCH, dashboard aggregates or full history workflow until transition rules are approved |
 | Preferred contact value representation: absolute date/time vs time window | Project owner/client | Meaning is fixed as optional time, not channel; exact field type and timezone/display rules remain open |
-| Customer tracking reference and disclosure | Project owner/client | Cannot define public tracking endpoint/response or expose tracking token |
+| Request-reference generation | Resolved engineering requirement | Generate and persist a unique, cryptographically random non-guessable reference for every accepted request, independent of the database primary key |
+| Customer reference disclosure and lookup | Project owner/client | Do not expose the reference or define public lookup/data disclosure until approved |
 | Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
 | Customer request-image upload scope/limits | Excluded from Phase 1 unless explicitly owner-approved; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only | No request upload schema, transport, 413 behavior or limits may be frozen before explicit approval and verified host/private-storage evidence; admin content-media remains a separate capability |
 | Sanctum same-origin vs cross-subdomain topology | Domain + host evidence and engineering | Cannot freeze cookies, CORS, CSRF and stateful domains |
