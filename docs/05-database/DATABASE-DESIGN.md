@@ -86,4 +86,4 @@ Customers/accounts, technicians, appointments, work orders, invoices, payments, 
 
 ## 8. Acceptance criteria for implementation
 
-Schema supports all agreed Phase 1 journeys; required/optional fields match PRD; FK and delete behavior are explicit; private attachments are protected; status history is immutable and transactional; indexes match queries; migrations run and rollback in tests; no unconfirmed client data is seeded into Production.
+Schema supports all agreed Phase 1 journeys; required/optional fields match PRD; FK and delete behavior are explicit; if private request attachments are separately owner-approved, their authorization and lifecycle are protected; status history is immutable and transactional; indexes match queries; migrations run and rollback in tests; no unconfirmed client data is seeded into Production.
