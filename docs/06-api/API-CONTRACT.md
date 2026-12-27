@@ -101,6 +101,16 @@ The status graph is new→reviewing/cancelled; reviewing→contact_needed/in_pro
 
 Request list/detail/history responses are `Cache-Control: private, no-store`. This specification increment does not mean the Laravel endpoints, database transactions, policies, pagination or executable contract tests exist yet.
 
+### 6.2 Admin dashboard
+
+`GET /api/v1/admin/dashboard` (`getAdminDashboard`) returns a private/no-store operational snapshot with no query parameters:
+- `summary.total_requests`: count of all non-deleted requests, regardless of status.
+- `summary.new_requests`, `reviewing_requests`, `in_progress_requests`, `completed_requests`: counts for those exact canonical statuses.
+- `recent_requests`: fixed maximum of ten newest request rows, using the minimized admin request-list DTO.
+- `generated_at`: server-generated UTC timestamp for the snapshot.
+
+Cancelled and contact-needed are not extra dashboard KPI cards; those requests remain visible through the Requests module. Zero counts and an empty recent list are valid. The dashboard must not expose address, description, attachment data or status-history notes. No charts, revenue, forecasts, percentage trends, caller-controlled recent limit or auto-refresh are in Phase 1. Counts and recent rows should use one consistent database snapshot where supported. This is a contract only; no dashboard query or UI is implemented.
+
 ## 7. Pagination and query rules
 
 Use `page` and `per_page` pagination for Phase 1. Engineering default: `page=1`, `per_page=10`, minimum `1`, maximum `100`. Unknown or unsupported query keys return `422 INVALID_QUERY_PARAMETER`; invalid values for known pagination/filter fields return `422 VALIDATION_ERROR`. Use deterministic ordering with the selected sort field and unique `id` tie-breaker (default newest-first by `created_at`, then `id`). Search/filter/sort fields are allowlisted; never interpolate untrusted sort/filter values into SQL. Cursor pagination is not required for Phase 1 unless measured data volume justifies a later change.
