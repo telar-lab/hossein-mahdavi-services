@@ -94,6 +94,14 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("if private request attachments are separately owner-approved", self.database)
         self.assertNotIn("private attachments are protected;", self.database)
 
+    def test_openapi_and_api_contract_have_no_stale_request_upload_defaults(self):
+        self.assertNotIn("API now prefers direct multipart", self.openapi)
+        self.assertNotIn("shared provisional JPEG/PNG/WebP", self.openapi)
+        self.assertIn("Customer request-image uploads are excluded from Phase 1 unless explicitly owner-approved", self.openapi)
+        self.assertIn("No request-image transport or file limits are selected before owner approval", self.openapi)
+        self.assertIn("private request-attachment operations are excluded unless separately owner-approved", self.api_contract)
+        self.assertNotIn("media supports scoped content upload/attach/delivery and private request attachment reads", self.api_contract)
+
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
         self.assertIn("actor identity/type (exact representation unresolved)", self.database)
         self.assertIn("system vs administrator", self.database)
