@@ -343,3 +343,31 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN
 ## 22. Superseding the 2026-12-26 contract consistency note — 2026-12-27
 
 The 2026-12-26 bullets in Section 4 are retained as historical audit context only. The project owner subsequently delegated product/technical decisions. The following items are no longer unresolved: preferred-contact values, status transition graph, history actor model, request-reference disclosure and Phase 1 transactional SMS. Current authoritative values are in PRD-BASELINE.md, API-CONTRACT.md, DATABASE-DESIGN.md and the notification architecture. Customer request-image uploads remain excluded from Phase 1. The scoped OpenAPI 3.1 artifact exists and validates; complete Phase 1 API coverage remains open.
+
+
+## 23. Full Phase 1 content API and media/redirect decisions — 2026-12-27
+
+The owner delegated product and technical decisions to the delivery team. The authorized Phase 1 HTTP API inventory is now represented in OpenAPI 3.1 with 62 unique operationIds across 52 paths. Public content, admin service/portfolio/article/settings CRUD and lifecycle, category lookups, portfolio gallery relation operations, and shared content-media upload are no longer missing OpenAPI families.
+
+Resolved engineering baseline:
+- Services: draft/published/archived plus independent is_active; only published+active is public/selectable.
+- Portfolio: real owner-approved projects only; gallery relation metadata is distinct from shared media; detach never purges a file.
+- Articles: one optional category_id; multi-category, tags, comments, author accounts and auto-posting excluded.
+- Settings: typed allowlist; secrets and client-writable verification flags excluded; public fields only when verified/approved, address only with explicit public visibility.
+- Rich text: strict semantic allowlist; no scripts, inline event handlers, unsafe protocols, arbitrary embeds/iframes or raw HTML.
+- Shared media: admin-only multipart upload, private by default, decoded-content inspection, safe metadata only; no request attachment upload or delivery.
+- Redirects: published slug changes persist redirects atomically; Next.js resolves; no manual redirect CRUD.
+- Lists: bounded page/per_page, title/slug-only search, allowlisted sort/filter; unknown query keys 422; public DTOs omit internal IDs/storage metadata.
+
+Still-open evidence/implementation gates (not customer product questions):
+1. Actual service catalogue, brand assets, portfolio permissions, final public copy and verified contact/settings values.
+2. Rich-text sanitizer implementation, allowlist parser choice and adversarial security tests.
+3. Slug normalization/reserved-word policy and DB uniqueness/collision tests.
+4. Content-media MIME/decoder allowlist, byte/dimension/body limits, storage provider, cleanup/retention, CDN/public URL policy after host evidence.
+5. Actual AzarOnline plan/runtime capabilities, domain/origin topology, Node/PHP/MySQL, SSH/Composer, cron/worker, private storage, proxy/PHP request limits and SSL/DNS.
+6. Legal basis, privacy notice, request/notification/audit retention, deletion/anonymization, legal hold and log retention.
+7. Client-owned SMS.ir account, approved sender line, plan/API key and live templates; no Telar/Otragh credentials.
+8. Sanctum cookies/session expiry/recovery, CORS/CSRF/trusted proxy, numeric rate limits, backup/restore, RPO/RTO and incident ownership.
+9. Runtime backend/DB/browser/accessibility/SEO/security tests and staging/client acceptance.
+
+This completes the authorized Phase 1 HTTP API contract documentation, not the application implementation or Production gates. Issue #42 remains OPEN/BLOCKING until the evidence/implementation gates are closed and separately validated.
