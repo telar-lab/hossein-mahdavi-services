@@ -201,7 +201,7 @@ class OpenApiContractTests(unittest.TestCase):
 
     def test_admin_dashboard_contract_is_bounded_private_and_minimized(self):
         path = self.spec["paths"]["/api/v1/admin/dashboard"]["get"]
-        self.assertEqual(path["parameters"], [])
+        self.assertEqual(path.get("parameters", []), [])
         self.assertTrue(any("adminSessionCookie" in scheme for scheme in path.get("security", [])))
         self.assertEqual(
             path["responses"]["200"]["headers"]["Cache-Control"]["schema"]["const"],
