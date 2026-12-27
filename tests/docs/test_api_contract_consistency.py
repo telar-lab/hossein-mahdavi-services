@@ -185,5 +185,15 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("all active sessions must be revoked", security)
 
 
+    def test_non_guessable_request_reference_generation_is_required_but_disclosure_is_gated(self):
+        self.assertIn("request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference", self.database)
+        self.assertIn("for every accepted request", self.api_contract)
+        self.assertIn("at least 128 bits of entropy", self.api_contract)
+        self.assertIn("do not include it in the public success response", self.api_contract)
+        self.assertIn("Generation/persistence is required", self.openapi)
+        self.assertIn("REQ-015", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        self.assertIn("Generation is resolved; customer disclosure", self.decision_register)
+
+
 if __name__ == "__main__":
     unittest.main()
