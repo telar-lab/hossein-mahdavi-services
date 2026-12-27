@@ -333,3 +333,19 @@ The candidate API operation set and its stable operation IDs are maintained in `
 - Media and redirects: MED-014–024, RED-005–008.
 
 The mapping is test-design traceability, not executable test evidence. DTO field types/lengths, query parameter names, endpoint-specific success/error mappings, rate-limit numbers, upload limits, privacy retention and host topology remain open where identified above. Do not generate a final OpenAPI 3.1 file from these candidate records until the corresponding gates close.
+
+
+## 8. Transactional notification contract fields
+
+Notification history is admin-only and uses a separate logical notification resource; it is not embedded as unrestricted customer data.
+
+- Notification identity: opaque notification ID, stable event key, aggregate type/ID, created timestamp.
+- Recipient: recipient class plus masked destination; full phone destination is never exposed in list DTOs and must be access-restricted if a detail workflow requires it.
+- Template: canonical template key, locale, immutable version and provider template mapping/approval state. Provider template IDs are not secrets but are configuration metadata.
+- Delivery: stable internal state (pending, processing, submitted, delivered, failed_retryable, failed_permanent, cancelled), attempt count, provider key, provider message/pack reference, safe result class and relevant timestamps.
+- Attempt detail: attempt number, submitted/completed/next-retry timestamps and sanitized provider status; no raw provider response, credentials, full rendered SMS body or unnecessary PII.
+- Settings: global pause/enable, per-event enablement, sender-line status, verified internal recipient references and provider health metadata. API responses never include provider secrets.
+- Retry/test actions: retry only eligible failures; resend of an already delivered message is a distinct audited action; test send only to a verified administrator-controlled recipient.
+- Customer accepted response: include opaque request_reference for display on the success screen and in the receipt SMS. It is not authorization; no public lookup operation exists in Phase 1.
+
+The exact DTOs, lengths, pagination, status mappings and provider callback/polling details remain to be frozen in OpenAPI 3.1. The source architecture is docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
