@@ -616,6 +616,14 @@ components:
           items: { type: string }
         provider_template_id: { type: [string, 'null'] }
         approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationTemplatesEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationTemplate' }
     NotificationEventRule:
       type: object
       required: [event_key, enabled, template_key]
