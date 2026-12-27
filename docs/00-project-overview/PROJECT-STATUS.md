@@ -361,3 +361,13 @@ Exact commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation qua
 A further cross-document audit found stale upload assumptions in the Phase 1 Contract Decision Register (CON-05 and historical summary paragraphs) and an unconditional private-attachment acceptance phrase in Database Design. Corrected CON-05 to state that customer request-image uploads are excluded unless explicitly owner-approved; no transport or file limits are selected before owner approval and verified host/private-storage evidence. Historical JPEG/PNG/WebP, 5 MB/image and max-three values remain proposals only. Database acceptance now conditions private-attachment protection on separate owner approval. Added a regression test covering both documents and preventing stale multipart-preference language.
 
 This supersedes earlier historical wording in the register where it implied a preferred upload transport. Exact test-change commit `eca1680e93091f2fe578ea3b8c22d3aba3e6f7ad`; exact continuity records will be validated by the resulting Documentation Quality run. Issue #42 remains OPEN/BLOCKING; no backend, migrations, auth, persistence, uploads, merge or deployment is authorized.
+
+
+## 2026-12-27 — second-pass API/OpenAPI upload-boundary correction
+
+- A second cross-document audit found stale assumptions in OpenAPI Coverage: an old CON-05 table row still said the API preferred direct multipart and a legacy conflict row still implied shared JPEG/PNG/WebP, 5 MB/image and max-three values. Replaced these with the current rule: customer request-image uploads are excluded unless explicitly owner-approved; no transport or limits are selected before approval and verified host/private-storage evidence. Historical values remain proposals only.
+- Updated API Contract's operation-boundary summary to state that private request-attachment operations are excluded unless separately owner-approved and host/private-storage gates close. Scoped content-media upload/delivery remains a separate capability.
+- Added regression test `test_openapi_and_api_contract_have_no_stale_request_upload_defaults` to prevent those old assumptions from returning.
+- Relevant commits: OpenAPI Coverage `a1566f964edb41dfbc2416f52effb61df4471ef0`; API Contract `8a6ba1249c0f3300d3b9a87d9f520186e34817ab`; regression test `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`.
+- Latest PR #82 head is `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`; exact-head Documentation Quality run has not yet appeared. Validation is pending, not PASS.
+- PR #82 remains open/unmerged and Issue #42 remains OPEN/BLOCKING. Documentation-only; no backend, schema, migration, authentication, persistence, uploads, merge or deployment was performed.
