@@ -355,3 +355,13 @@ Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integr
 - Added `test_upload_decision_register_and_database_acceptance_do_not_assume_uploads` in `tests/docs/test_api_contract_consistency.py` to guard both boundaries and reject stale preference wording.
 - Test-change commit: `eca1680e93091f2fe578ea3b8c22d3aba3e6f7ad`. Documentation Quality run for the final continuity head must be checked before claiming validation.
 - Documentation-only correction. No schema, API, backend, migration, authentication, persistence, upload implementation, merge, deployment, DNS or hosting mutation occurred. Issue #42 remains OPEN/BLOCKING.
+
+
+## 2026-12-27 — second-pass API/OpenAPI upload-boundary correction
+
+- A second cross-document audit found stale assumptions in OpenAPI Coverage: an old CON-05 table row still said the API preferred direct multipart and a legacy conflict row still implied shared JPEG/PNG/WebP, 5 MB/image and max-three values. Replaced these with the current rule: customer request-image uploads are excluded unless explicitly owner-approved; no transport or limits are selected before approval and verified host/private-storage evidence. Historical values remain proposals only.
+- Updated API Contract's operation-boundary summary to state that private request-attachment operations are excluded unless separately owner-approved and host/private-storage gates close. Scoped content-media upload/delivery remains a separate capability.
+- Added regression test `test_openapi_and_api_contract_have_no_stale_request_upload_defaults` to prevent those old assumptions from returning.
+- Relevant commits: OpenAPI Coverage `a1566f964edb41dfbc2416f52effb61df4471ef0`; API Contract `8a6ba1249c0f3300d3b9a87d9f520186e34817ab`; regression test `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`.
+- Latest PR #82 head is `8fb765dfc12b63a4b6462c6651d10b46a02d95d9`; exact-head Documentation Quality run has not yet appeared. Validation is pending, not PASS.
+- PR #82 remains open/unmerged and Issue #42 remains OPEN/BLOCKING. Documentation-only; no backend, schema, migration, authentication, persistence, uploads, merge or deployment was performed.
