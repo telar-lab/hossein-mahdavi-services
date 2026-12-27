@@ -2344,13 +2344,24 @@ components:
         mime_type: { type: string }
         byte_size: { type: integer, minimum: 0 }
         uploaded_at: { type: string, format: date-time }
+        visibility: { type: string, enum: [private, public] }
+    StagedAdminMedia:
+      type: object
+      additionalProperties: false
+      required: [id, mime_type, byte_size, uploaded_at, visibility]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        display_filename: { type: [string, 'null'] }
+        mime_type: { type: string }
+        byte_size: { type: integer, minimum: 0 }
+        uploaded_at: { type: string, format: date-time }
         visibility: { type: string, const: private }
     MediaUploadEnvelope:
       allOf:
         - $ref: '#/components/schemas/SuccessEnvelope'
         - type: object
           properties:
-            data: { $ref: '#/components/schemas/AdminMedia' }
+            data: { $ref: '#/components/schemas/StagedAdminMedia' }
     ServiceActivationUpdate:
       type: object
       additionalProperties: false
@@ -2546,7 +2557,7 @@ components:
     AdminSettings:
       type: object
       additionalProperties: false
-      required: [business_name, short_description, primary_phone, additional_phones, whatsapp_enabled, whatsapp_phone, business_email, address, address_city, address_postal_code, address_is_public, service_areas, opening_hours, social_links, site_title, default_meta_description, logo_media, default_og_media]
+      required: [business_name, short_description, primary_phone, additional_phones, whatsapp_enabled, whatsapp_phone, business_email, address, address_city, address_postal_code, address_is_public, service_areas, opening_hours, opening_hours_timezone, social_links, site_title, default_meta_description, logo_media, default_og_media]
       properties:
         business_name: { type: string }
         short_description: { type: [string, 'null'] }
@@ -2571,6 +2582,7 @@ components:
               is_closed: { type: boolean }
               opens_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
               closes_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        opening_hours_timezone: { type: string, const: 'Asia/Tehran' }
         social_links:
           type: array
           items:
@@ -2625,10 +2637,26 @@ components:
         default_meta_description: { type: [string, 'null'] }
         logo_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
         default_og_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+    PublicOpeningHour:
+      type: object
+      additionalProperties: false
+      required: [day, is_closed]
+      properties:
+        day: { type: string, enum: [saturday, sunday, monday, tuesday, wednesday, thursday, friday] }
+        is_closed: { type: boolean }
+        opens_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        closes_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+    PublicSocialLink:
+      type: object
+      additionalProperties: false
+      required: [platform, url]
+      properties:
+        platform: { type: string }
+        url: { type: string, format: uri }
     PublicSettings:
       type: object
       additionalProperties: false
-      required: [business_name, short_description, phone, whatsapp_url, email, address, service_areas, opening_hours, social_links, site_title, default_meta_description, logo, default_og_image]
+      required: [business_name, short_description, phone, whatsapp_url, email, address, service_areas, opening_hours, opening_hours_timezone, social_links, site_title, default_meta_description, logo, default_og_image]
       properties:
         business_name: { type: string }
         short_description: { type: [string, 'null'] }
@@ -2637,8 +2665,9 @@ components:
         email: { type: [string, 'null'], format: email }
         address: { type: [string, 'null'], description: Null unless explicit public visibility is enabled and approved. }
         service_areas: { type: array, items: { type: string } }
-        opening_hours: { type: array, items: { type: object } }
-        social_links: { type: array, items: { type: object } }
+        opening_hours: { type: array, items: { $ref: '#/components/schemas/PublicOpeningHour' } }
+        opening_hours_timezone: { type: string, const: 'Asia/Tehran' }
+        social_links: { type: array, items: { $ref: '#/components/schemas/PublicSocialLink' } }
         site_title: { type: [string, 'null'] }
         default_meta_description: { type: [string, 'null'] }
         logo: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
