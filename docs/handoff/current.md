@@ -346,3 +346,12 @@ Branch head e6b4cea00c7fb862767ea44a34ec76f7739609d0 passed Documentation Integr
 - Added regression coverage in `tests/docs/test_api_contract_consistency.py` to reject the former ambiguous wording and assert the distinct admin-media scope.
 - Exact commit `8a219cd914ceea5ae8cdad93f8d981737cc525be` passed Documentation quality run #52121471150 / job #161167105120. All workflow steps succeeded, including documentation/contract tests and repository documentation validation.
 - This is documentation-only validation, not OpenAPI schema/runtime API/backend/DB/upload-security/host evidence. PR #82 remains open/unmerged; Issue #42 remains OPEN/BLOCKING. No implementation, merge, deployment, DNS or hosting mutation occurred.
+
+
+## 2026-12-27 — stale upload assumptions removed from decision register and DB acceptance
+
+- Updated `docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md`: CON-05 and historical summaries no longer imply direct multipart as a preferred/default request-image transport. Customer request-image uploads remain excluded absent explicit owner approval; no transport or file limits are selected before verified host/private-storage evidence. Historical file type/count/size values are proposals only.
+- Updated `docs/05-database/DATABASE-DESIGN.md`: private-attachment protection is now a conditional acceptance criterion only if private request attachments are separately owner-approved.
+- Added `test_upload_decision_register_and_database_acceptance_do_not_assume_uploads` in `tests/docs/test_api_contract_consistency.py` to guard both boundaries and reject stale preference wording.
+- Test-change commit: `eca1680e93091f2fe578ea3b8c22d3aba3e6f7ad`. Documentation Quality run for the final continuity head must be checked before claiming validation.
+- Documentation-only correction. No schema, API, backend, migration, authentication, persistence, upload implementation, merge, deployment, DNS or hosting mutation occurred. Issue #42 remains OPEN/BLOCKING.
