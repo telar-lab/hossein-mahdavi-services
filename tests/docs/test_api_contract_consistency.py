@@ -122,12 +122,14 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("Current shared PRD/Security proposal", self.client_decision_pack)
 
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
-        self.assertIn("actor identity/type (exact representation unresolved)", self.database)
-        self.assertIn("system vs administrator", self.database)
+        self.assertIn("actor_type enum(system, admin) NOT NULL", self.database)
+        self.assertIn("Initial new event actor_type=system", self.database)
         self.assertIn("stale updates cannot overwrite newer status", self.database)
         self.assertIn("history-write failure rolls back the status change", self.api_contract)
-        self.assertIn("ST-010", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
-        self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("ST-010", matrix)
+        self.assertIn("actor_type=system", matrix)
+        self.assertIn("actor_user_id FK SET NULL", matrix)
 
 
     def test_api_contract_does_not_publish_unapproved_customer_upload_limits_or_transport(self):
