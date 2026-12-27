@@ -139,7 +139,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("are provisional proposals only; verify", attachments)
 
     def test_idempotency_contract_covers_payload_fingerprint_concurrency_and_retention_boundary(self):
-        self.assertIn("SHA-256 fingerprint of the normalized, allowlisted payload", self.api_contract)
+        self.assertIn("HMAC-SHA-256 fingerprint of the normalized, allowlisted payload using a server-side secret", self.api_contract)
         self.assertIn("concurrent same-key submissions", self.api_contract)
         self.assertIn("re-read the committed record and compare fingerprints", self.api_contract)
         self.assertIn("after an approved purge, no replay/duplicate-prevention guarantee is claimed", self.api_contract)
@@ -147,11 +147,11 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
 
     def test_idempotency_fingerprint_is_represented_across_database_and_openapi_contracts(self):
-        self.assertIn("idempotency_payload_hash", self.database)
-        self.assertIn("idempotency_payload_version", self.database)
-        self.assertIn("versioned fingerprint of the canonical normalized allowlisted payload", self.openapi)
+        self.assertIn("idempotency_payload_fingerprint", self.database)
+        self.assertIn("idempotency_fingerprint_version", self.database)
+        self.assertIn("versioned HMAC-SHA-256 fingerprint of the canonical normalized allowlisted payload using a server-side secret", self.openapi)
         self.assertIn("Concurrent same-key submissions must converge on one request", self.openapi)
-        self.assertIn("versioned SHA-256 fingerprint", self.decision_register)
+        self.assertIn("versioned HMAC-SHA-256 fingerprint", self.decision_register)
 
     def test_handoff_does_not_keep_superseded_upload_or_admin_notes_decisions(self):
         current = (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8")
