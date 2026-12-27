@@ -291,5 +291,114 @@ class OpenApiContractTests(unittest.TestCase):
                     self.assertTrue(any("adminSessionCookie" in scheme for scheme in operation.get("security", [])))
 
 
+    def test_phase_one_public_content_and_settings_operations_are_complete(self):
+        paths = self.spec["paths"]
+        expected = {
+            "/api/v1/services": {"get"},
+            "/api/v1/services/{slug}": {"get"},
+            "/api/v1/service-categories": {"get"},
+            "/api/v1/portfolio": {"get"},
+            "/api/v1/portfolio/{slug}": {"get"},
+            "/api/v1/articles": {"get"},
+            "/api/v1/articles/{slug}": {"get"},
+            "/api/v1/article-categories": {"get"},
+            "/api/v1/settings/public": {"get"},
+            "/api/v1/admin/services": {"get", "post"},
+            "/api/v1/admin/services/{id}": {"get", "patch"},
+            "/api/v1/admin/services/{id}/publish": {"post"},
+            "/api/v1/admin/services/{id}/unpublish": {"post"},
+            "/api/v1/admin/services/{id}/archive": {"post"},
+            "/api/v1/admin/services/{id}/activation": {"patch"},
+            "/api/v1/admin/service-categories": {"get"},
+            "/api/v1/admin/portfolio": {"get", "post"},
+            "/api/v1/admin/portfolio/{id}": {"get", "patch"},
+            "/api/v1/admin/portfolio/{id}/publish": {"post"},
+            "/api/v1/admin/portfolio/{id}/unpublish": {"post"},
+            "/api/v1/admin/portfolio/{id}/archive": {"post"},
+            "/api/v1/admin/portfolio/{id}/images": {"post"},
+            "/api/v1/admin/portfolio/{id}/images/{imageId}": {"patch", "delete"},
+            "/api/v1/admin/articles": {"get", "post"},
+            "/api/v1/admin/articles/{id}": {"get", "patch"},
+            "/api/v1/admin/articles/{id}/publish": {"post"},
+            "/api/v1/admin/articles/{id}/unpublish": {"post"},
+            "/api/v1/admin/articles/{id}/archive": {"post"},
+            "/api/v1/admin/article-categories": {"get"},
+            "/api/v1/admin/settings": {"get", "patch"},
+            "/api/v1/admin/media": {"post"},
+        }
+        for path, methods in expected.items():
+            with self.subTest(path=path):
+                self.assertIn(path, paths)
+                self.assertTrue(methods.issubset({m.lower() for m in paths[path]}))
+        operations = [
+            operation
+            for path_item in paths.values()
+            for method, operation in path_item.items()
+            if method.lower() in {"get", "post", "put", "patch", "delete"}
+        ]
+        operation_ids = [operation["operationId"] for operation in operations]
+        self.assertEqual(len(operation_ids), 62)
+        self.assertEqual(len(operation_ids), len(set(operation_ids)))
+
+    def test_admin_content_mutations_require_session_and_csrf(self):
+        for path, path_item in self.spec["paths"].items():
+            if not path.startswith("/api/v1/admin/"):
+                continue
+            for method, operation in path_item.items():
+                if method.lower() not in {"post", "put", "patch", "delete"}:
+                    continue
+                with self.subTest(path=path, method=method):
+                    self.assertTrue(any("adminSessionCookie" in scheme for scheme in operation.get("security", [])))
+                    refs = [p.get("$ref") for p in operation.get("parameters", [])]
+                    self.assertIn("#/components/parameters/CsrfToken", refs)
+
+    def test_public_content_dtos_expose_no_internal_database_or_admin_fields(self):
+        schemas = self.spec["components"]["schemas"]
+        for name in ("PublicCategory", "PublicMedia", "PublicService", "PublicPortfolio", "PublicArticle", "PublicSettings"):
+            with self.subTest(schema=name):
+                props = schemas[name]["properties"]
+                self.assertNotIn("id", props)
+                self.assertNotIn("featured_media_id", props)
+                self.assertNotIn("uploader_id", props)
+                self.assertNotIn("storage_path", props)
+                self.assertNotIn("address_is_public", props)
+        self.assertNotIn("api_key", schemas["AdminSettings"]["properties"])
+        self.assertNotIn("password", schemas["AdminSettings"]["properties"])
+
+    def test_content_media_and_gallery_contract_preserve_private_staging_and_relation_boundary(self):
+        paths = self.spec["paths"]
+        upload = paths["/api/v1/admin/media"]["post"]
+        self.assertTrue(any("adminSessionCookie" in scheme for scheme in upload.get("security", [])))
+        self.assertIn("#/components/parameters/CsrfToken", [p.get("$ref") for p in upload["parameters"]])
+        upload_schema = upload["requestBody"]["content"]["multipart/form-data"]["schema"]
+        self.assertEqual(upload_schema["required"], ["file"])
+        self.assertNotIn("request_id", upload_schema["properties"])
+        self.assertNotIn("/api/v1/admin/service-requests/{id}/attachments/{attachmentId}", paths)
+        detach = paths["/api/v1/admin/portfolio/{id}/images/{imageId}"]["delete"]
+        self.assertIn("not purged", detach["responses"]["204"]["description"])
+        self.assertNotIn("/api/v1/public/requests/{request_reference}", paths)
+
+    def test_content_contract_traceability_and_phase_exclusions_are_synchronized(self):
+        inventory = INVENTORY_PATH.read_text(encoding="utf-8")
+        coverage = COVERAGE_PATH.read_text(encoding="utf-8")
+        api_contract = API_CONTRACT_PATH.read_text(encoding="utf-8")
+        field_register = FIELD_REGISTER_PATH.read_text(encoding="utf-8")
+        for operation_id in (
+            "listPublicServices", "getPublicService", "listPublicPortfolio",
+            "getPublicPortfolioProject", "listPublicArticles", "getPublicArticle",
+            "getPublicSettings", "listAdminServices", "createAdminService",
+            "updateAdminService", "publishAdminService", "listAdminPortfolio",
+            "attachAdminPortfolioImage", "detachAdminPortfolioImage",
+            "listAdminArticles", "updateAdminArticle", "getAdminSettings",
+            "updateAdminSettings", "uploadAdminContentMedia",
+        ):
+            with self.subTest(operation_id=operation_id):
+                self.assertIn(operation_id, self.spec["paths"].__str__())
+        self.assertIn("Customer request-image uploads are excluded from Phase 1", field_register)
+        self.assertIn("manual redirect CRUD are excluded", self.spec["info"]["description"])
+        self.assertIn("one optional category per article", field_register)
+        self.assertIn("Redirects are supporting behavior", api_contract)
+        self.assertIn("OPENAPI", coverage.upper())
+
 if __name__ == "__main__":
     unittest.main()
