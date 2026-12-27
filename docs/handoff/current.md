@@ -416,3 +416,9 @@ Corrections on `docs/42-upload-conditional-boundary-audit`:
 - Added regression tests `test_decision_register_does_not_reintroduce_request_upload_defaults` and `test_openapi_upload_tests_are_conditional_on_approved_enabled_operations`.
 
 This is documentation/test-scope correction only. It does not approve uploads, select transport/limits, validate OpenAPI or runtime security, close Issue #42, or authorize backend, migrations, auth, persistence, merge or deployment. PR #82 remains the parent stack and Issue #42 remains OPEN/BLOCKING; the new follow-up requires exact-head CI before any integration decision.
+
+## 2026-12-27 — lifecycle, history and idempotency audit continuation
+
+Created docs/04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md on branch docs/42-lifecycle-idempotency-audit. The audit records a proposed (unapproved) transition graph for the six PRD statuses; explicit actor-type and administrator-deactivation preservation recommendations; concurrent idempotency behavior using a normalized-payload fingerprint; and the consequence that idempotency protection ends when its linked request record is purged unless an owner-approved minimal tombstone policy is adopted. It also separates engineering defaults from owner/host gates for rate limits, recovery, log/backup retention, RPO/RTO and incident ownership.
+
+The API Contract was corrected to remove unapproved customer-request upload limits/transport from its contract text and to specify payload-fingerprint and concurrent same-key handling. Regression tests were added. PR #83 remains the parent documentation PR; this follow-up is not merged and requires exact-head CI. Issue #42 remains OPEN/BLOCKING. No client decision, backend, migration, authentication, persistence, upload, merge or deployment occurred.
