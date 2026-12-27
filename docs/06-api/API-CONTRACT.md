@@ -106,3 +106,31 @@ Every endpoint has request/response schema, auth requirements, validation, statu
 ## 11. Operation inventory authority
 
 The UX-reconciled `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` is the detailed candidate operation source for Phase 1. It supersedes broad references to generic CRUD in this document where those references could imply standalone category, media-library or redirect administration. Operation IDs and test references remain proposals until OpenAPI 3.1 and executable contract tests are completed. This clarification does not authorize implementation or change approved scope.
+
+
+## 12. Transactional notifications and SMS
+
+The Phase 1 notification subsystem is provider-neutral; SMS is the first channel. Business workflows emit stable domain events, a transactional outbox stores notification intents in the same transaction as the originating request/status mutation, and a background worker sends approved templates through a server-side provider adapter. SMS provider failure never rolls back request acceptance or status changes.
+
+### Admin notification operations (candidate contracts)
+
+- GET /admin/notifications: bounded, filtered notification history; destination masked by default.
+- GET /admin/notification-settings: provider connection metadata, sender-line state, global/event switches and template mapping status; never returns secrets.
+- PATCH /admin/notification-settings: update allowed non-secret configuration and event switches; CSRF protected and audited.
+- GET /admin/notification-templates: read canonical event/template versions and provider approval/mapping metadata.
+- POST /admin/notifications/{id}/retry: retry only eligible failures/uncertain states after authorization and confirmation; record actor/reason.
+- POST /admin/notifications/test: send a test template only to a verified administrator-controlled recipient.
+- Provider delivery webhook: provider-specific server endpoint; verify signature/authentication, timestamp/replay window and event deduplication before updating delivery state.
+
+These are candidate routes; exact OpenAPI schemas, permission checks, pagination and provider-specific callback paths must be frozen before implementation. There is no public notification-history or reference-only lookup endpoint in Phase 1.
+
+### Notification invariants
+
+- Customer events: request accepted, contact needed, in progress, completed and cancelled; internal reviewing, no-op, invalid transition and uncommitted transaction do not send customer SMS.
+- Internal new-request alerts are disabled until provider activation and staff-recipient verification.
+- Marketing, bulk campaigns and promotional messages are excluded. Marketing permission must never be inferred from a service-request phone number.
+- Store only minimized notification metadata and protected recipient/payload references; never log message bodies, full phone numbers, provider tokens, raw webhook secrets or customer request payloads.
+- Provider acknowledgement maps to submitted, not delivered; delivery receipts are separately authenticated and deduplicated.
+- Use bounded retries, a global pause switch and safe reconciliation after ambiguous provider timeouts. Manual resend of a delivered message is a distinct audited action.
+- The opaque request reference may be included in the acceptance SMS and success screen, but is not authorization and cannot retrieve request details by itself.
+- SMS is an alerting channel. The admin inbox and committed database state remain authoritative; SMS outage must not block request submission.
