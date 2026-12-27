@@ -27,15 +27,15 @@ This matrix converts the existing API baseline into a traceable OpenAPI worklist
 
 | Operation | Audience / auth | Contract inputs known | Response contract known | OpenAPI readiness |
 |---|---|---|---|---|
-| `GET /settings/public` | Public | None | Public settings resource; exact allowlisted fields need reconciliation with content baseline | Partial |
-| `GET /services` | Public | Bounded pagination; allowlisted sort/filter | Published + active service collection; exact pagination envelope pending | Partial |
-| `GET /services/{slug}` | Public | Slug path parameter | Published + active service detail; exact fields pending content/schema reconciliation | Partial |
-| `GET /service-categories` | Public | Bounded pagination if listing is paginated | Public active categories; exact fields pending | Partial |
-| `GET /portfolio` | Public | Bounded pagination; allowlisted filters/sort | Published portfolio collection; actual Phase 1 content may be empty | Partial |
-| `GET /portfolio/{slug}` | Public | Slug path parameter | Published portfolio detail; actual Phase 1 content may be empty | Partial |
-| `GET /articles` | Public | Bounded pagination; allowlisted filters/sort | Published article collection; actual Phase 1 content may be empty | Partial |
-| `GET /articles/{slug}` | Public | Slug path parameter | Published article detail; actual Phase 1 content may be empty | Partial |
-| `GET /article-categories` | Public | Bounded pagination if paginated | Public active categories; exact fields pending | Partial |
+| `GET /api/v1/settings/public` | Public | None | Typed verified/public allowlist; address null unless explicitly public; safe contact, hours, areas, social and SEO fields | Represented in OpenAPI 3.1; verified values and runtime privacy tests pending |
+| `GET /api/v1/services` | Public | Bounded pagination, title/slug search and allowlisted sort | Active + published services only; typed public DTO and pagination metadata | Represented in OpenAPI 3.1; content verification and runtime query tests pending |
+| `GET /api/v1/services/{slug}` | Public | Canonical slug | Active + published service detail; safe category/media metadata and SEO fields only | Represented in OpenAPI 3.1; slug policy and runtime visibility tests pending |
+| `GET /api/v1/service-categories` | Public | Bounded list | Category name/slug only; no admin/internal IDs | Represented in OpenAPI 3.1; source-data verification pending |
+| `GET /api/v1/portfolio` | Public | Bounded pagination and title/slug search | Published, owner-approved real projects only; empty list is valid | Represented in OpenAPI 3.1; actual content approval and runtime tests pending |
+| `GET /api/v1/portfolio/{slug}` | Public | Canonical slug | Published approved project with ordered public gallery; no internal media IDs or private paths | Represented in OpenAPI 3.1; content/media publication tests pending |
+| `GET /api/v1/articles` | Public | Bounded pagination, category and published-date filters | Published articles; one optional category per article; empty list valid | Represented in OpenAPI 3.1; runtime publication tests pending |
+| `GET /api/v1/articles/{slug}` | Public | Canonical slug | Published article and sanitized content only; author/account internals excluded | Represented in OpenAPI 3.1; sanitizer and runtime visibility tests pending |
+| `GET /api/v1/article-categories` | Public | Bounded list | Active category name/slug only; no internal IDs | Represented in OpenAPI 3.1; source-data verification pending |
 | `POST /service-requests` | Public, unauthenticated | Name, phone, required service, city and area; optional address, description and preferred-contact time; required `Idempotency-Key` UUID. No customer request-attachment field in Phase 1. | Request, non-guessable reference, key hash and initial `new` history insertion are atomic; same-key/same-payload replay; 409 on different-payload reuse; reference is included in the accepted response for customer confirmation; no public lookup endpoint exists | Partial; retention and host/security gates remain |
 | `GET /auth/csrf-cookie` | Browser session bootstrap | Browser origin context; no authentication | 204; framework-managed CSRF/session cookies; cookie attributes remain host-gated | Represented in OpenAPI 3.1; host-origin verification pending |
 | `POST /auth/admin/login` | Public + CSRF | `identifier` (email or phone) + password; named login rate-limit bucket | Generic 401 without account enumeration; successful session rotation and minimal admin identity | Represented in OpenAPI 3.1; numeric rate-limit/session tests pending |
@@ -46,8 +46,8 @@ This matrix converts the existing API baseline into a traceable OpenAPI worklist
 | `GET /admin/service-requests/{id}` | Admin session | Internal unsigned BIGINT ID serialized as decimal string; per-record authorization | Typed private detail; nullable address/description/preferred-time; no attachments or embedded unbounded history | Represented in OpenAPI 3.1; runtime privacy tests pending |
 | `PATCH /admin/service-requests/{id}/status` | Admin session + CSRF | Canonical target status and optional event-scoped note | Row-locked/conditional transition validation + exactly one immutable history event in one transaction; 409 for invalid/stale state | Represented in OpenAPI 3.1; runtime transaction/concurrency tests pending |
 | `GET /admin/service-requests/{id}/history` | Admin session | Internal decimal-string ID; page/per_page bounded pagination | Typed append-only history; `actor_type`, nullable `actor_user_id`, immutable non-PII `actor_label_snapshot`, event-scoped note; newest-first stable ordering | Represented in OpenAPI 3.1; runtime history tests pending |
-| Candidate admin operations (see `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`) | Admin session; CSRF for mutations; per-record checks for private resources | Operation IDs, candidate paths and test IDs are inventoried; exact DTOs/query allowlists still require freeze | Resource-specific envelopes, field schemas and error mappings remain pending | Partial — operation/test inventory mapped; schemas pending |
-| POST `/admin/media` (candidate `adminMediaUpload`) | Admin session + CSRF | Multipart shared-content media upload only; request attachments excluded | Opaque media reference + safe metadata; no path/private URL | Partial — MED-014–018; owner media policy and host limits open |
+| Admin service, portfolio, article, gallery and settings operations (see Section 18) | Admin session + CSRF on mutations | Typed allowlisted DTOs, pagination, status/category/service filters, slug/id path params | Resource-specific envelopes; lifecycle actions; private/no-store; gallery detach never purges shared media | Represented in OpenAPI 3.1; runtime auth, transaction and content-safety tests pending |
+| POST `/api/v1/admin/media` (`uploadAdminContentMedia`) | Admin session + CSRF | Multipart shared content media only; no customer request files; no numeric upload limit is assumed | Private staging; opaque internal media ID and safe metadata; no URL/storage key | Represented in OpenAPI 3.1; MIME/size/body/cleanup remain policy + host gates |
 | Public media delivery (exact route pending) | Public only for eligible published content relations | No client-controlled visibility; no draft/staged/request attachment delivery | Public media response; exact URL/cache/CDN strategy host-gated | Blocked by host/media policy |
 | Redirect resolution (Next.js server/route layer) | Public read | Safe same-site path resolution; no standalone CRUD endpoint | Permanent/approved redirect to canonical published target | Partial — RED-005–008; status/cache policy pending |
 
@@ -336,3 +336,32 @@ This is OpenAPI/schema and documentation coverage only. No Laravel endpoint, aut
 Cancelled and contact-needed are intentionally not additional KPI cards; their records remain accessible through the Requests module. Zero values and an empty recent list are valid. No charts, financial metrics, forecasts, percentage trends, caller-controlled limits or auto-refresh are included. The endpoint is session-protected and private/no-store. Summary and recent rows should be read from one consistent database snapshot where supported.
 
 This is OpenAPI and documentation coverage only; no dashboard query, database snapshot, server authorization or admin UI has been implemented or runtime-tested.
+
+
+## 18. Full Phase 1 HTTP operation coverage — 2026-12-27
+
+The OpenAPI document now represents 62 unique operationIds across 52 paths. The additions beyond the previously validated 23-operation request/notification/auth/dashboard slice cover:
+
+| Family | Machine-readable coverage |
+|---|---|
+| Public services | listPublicServices, getPublicService, listPublicServiceCategories |
+| Public portfolio | listPublicPortfolio, getPublicPortfolioProject |
+| Public blog | listPublicArticles, getPublicArticle, listPublicArticleCategories |
+| Public settings | getPublicSettings |
+| Admin services | list/create/read/update, publish/unpublish/archive, independent activation and category lookup |
+| Admin portfolio | list/create/read/update, publish/unpublish/archive, gallery attach/update/detach |
+| Admin blog | list/create/read/update, publish/unpublish/archive and single-category lookup |
+| Admin settings | typed read/update |
+| Shared content media | private staged upload; no customer request files |
+
+The 23 earlier operations remain: public service-request intake (1), notification administration (13), admin request list/detail/status/history (4), browser session/authentication (4), and dashboard (1). All 62 operationIds are unique and local references are covered by structural tests.
+
+### 18.1 Explicitly outside the HTTP operation count
+- Redirect resolution is a Next.js server/route-layer behavior, not a Laravel CRUD endpoint. Published slug mutation persists the old-path redirect in the same DB transaction; cache revalidation occurs after commit. Manual redirect CRUD remains excluded.
+- Public media delivery is relation/publication-aware server/CDN delivery. Its URL/cache/origin policy remains host-gated; public DTOs never return storage paths or internal media IDs.
+- SMS.ir delivery-status polling is an internal scheduled worker, not a public API endpoint. No provider callback is assumed.
+- Customer request-image upload and admin request-attachment delivery are excluded from Phase 1. No request attachment API, DB relation, UI or storage contract may be implemented.
+- No public request-reference lookup, media-library CRUD/purge, category CRUD or manual redirect CRUD exists in this phase.
+
+### 18.2 Remaining gates are not missing API operations
+OpenAPI path/schema coverage is complete for the currently authorized HTTP operation inventory. It does not close actual content verification, rich-text sanitizer implementation/tests, slug normalization/reserved-word policy, media MIME/size/body/cleanup policy, host origin/cookie/CORS/CSRF configuration, legal/privacy retention, backup/recovery, SMS.ir customer-owned account/template approval, or runtime/backend/browser tests. These remain explicit implementation/Production gates.
