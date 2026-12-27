@@ -4,7 +4,7 @@ info:
   version: 0.2.0
   summary: Phase 1 public, administrator, request and notification API contract.
   description: |
-    This document represents the Phase 1 HTTP API inventory: public service requests,
+    This document represents the Phase 1 HTTP API contract inventory, not the complete Phase 1 API implementation: public service requests,
     public content/settings reads, admin session/authentication, dashboard, request
     administration, service/portfolio/article/settings administration, portfolio
     gallery relations, content-media upload and transactional notification controls.
@@ -2066,9 +2066,9 @@ paths:
         '403':
           $ref: '#/components/responses/Forbidden'
         '413':
-          $ref: '#/components/responses/undefined'
+          $ref: '#/components/responses/UploadTooLarge'
         '415':
-          $ref: '#/components/responses/undefined'
+          $ref: '#/components/responses/UnsupportedMediaType'
         '422':
           $ref: '#/components/responses/ValidationError'
         '429':
@@ -3152,6 +3152,16 @@ components:
           properties:
             data: { $ref: '#/components/schemas/NotificationActionResult' }
   responses:
+    UploadTooLarge:
+      description: Upload exceeds the verified deployment limit; numeric limit is host-gated.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    UnsupportedMediaType:
+      description: Uploaded content is not allowed by the approved media policy after server-side inspection.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
     MalformedRequest:
       description: Malformed or unreadable JSON request body.
       content:
