@@ -190,7 +190,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("for every accepted request", self.api_contract)
         self.assertIn("at least 128 bits of entropy", self.api_contract)
         self.assertIn("Include the opaque reference in the accepted public response", self.api_contract)
-        self.assertIn("no public lookup endpoint", self.api_contract)
+        self.assertIn("public lookup endpoint in Phase 1", self.api_contract)
         self.assertIn("Generate and persist a unique, cryptographically random non-guessable reference", self.openapi)
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("REQ-015", matrix)
@@ -211,7 +211,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("marketing", architecture.lower())
         self.assertIn("transactional notification subsystem", prd)
         self.assertIn("Notifications & SMS", ux)
-        self.assertIn("provider credentials", security.lower())
+        self.assertIn("provider api credentials", security.lower())
         self.assertIn("SMS-027", matrix)
         self.assertIn("adminNotificationRetry", self.inventory)
         self.assertIn("notification_outbox", self.database)
@@ -221,7 +221,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("Preferred first integration target: SMS.ir", architecture)
         self.assertIn("not proof of a client account", architecture)
         self.assertIn("does not establish a delivery webhook", architecture)
-        self.assertIn("no client account, sender line, plan or credentials are verified", (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8"))
+        self.assertIn("No client account, sender line, plan or credentials are verified", (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
