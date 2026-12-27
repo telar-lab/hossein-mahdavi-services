@@ -75,7 +75,7 @@ id, source_path, destination_path, status_code (301/302), is_active, timestamps.
 - Service request → status history. No request-attachment relation exists in Phase 1.
 - Portfolio project → portfolio images.
 - Article category → articles.
-- Media → content and attachment relations.
+- Media → approved content and gallery relations only. Customer request-attachment relations are excluded from Phase 1.
 - User → content author/uploader and request status history.
 
 Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations. No customer request-attachment transaction exists in Phase 1. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
@@ -104,3 +104,19 @@ Schema supports all agreed Phase 1 journeys; required/optional fields match PRD;
 ## 9. Notification data safeguards
 
 The Phase 1 transactional notification model is specified in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. Keep outbox intent atomic with the originating request/status transaction; provider delivery remains asynchronous and must never roll back the business transaction. Encrypt/minimize recipient and payload snapshots, avoid storing rendered SMS bodies by default, protect provider credentials outside the database, and define retention/deletion across notification metadata, receipts and backups before Production. This logical addition is a design baseline, not a migration or schema freeze.
+
+
+## 10. Content API field and lifecycle reconciliation — 2026-12-27
+
+The Phase 1 API field contract is represented by OpenAPI 3.1 (62 unique operationIds across 52 paths). This addendum clarifies physical-model boundaries; it does not authorize migrations before host/evidence gates.
+
+- Service lifecycle remains status (draft/published/archived) plus independent is_active. Only published + active rows are publicly visible/selectable. Category is nullable. Service slug changes on published rows require an atomic redirect record.
+- Portfolio projects have optional service relation and project_date, plus featured_media_id. portfolio_images is a relation with media_file_id, alt_text, caption and display_order. Detach deletes only the relation; it never deletes the media_files row/file.
+- Articles have one nullable category_id, not a many-to-many junction. Do not add tags, author account management or multi-category fields in Phase 1.
+- business_settings is a singleton with structured validated fields for business identity, contact methods, address/public visibility, service areas, weekly hours, official social links, logo/Open Graph media and SEO defaults. Avoid an opaque unvalidated settings blob. Verification/approval state is server-controlled and not writable through public/admin settings DTOs.
+- Rich-text description/content fields are stored as content strings only after strict server-side semantic sanitization. Storage alone is not a security boundary; rendering must use sanitized canonical output.
+- media_files rows created by admin content upload are private by default. A staged upload is a private media row with no content relation; no extra staging-purpose/status column is assumed. MIME/decoder, byte/dimension/body limits, processing, orphan cleanup and retention require approved media policy and verified host/proxy/PHP limits. No request attachments.
+- Public media visibility is derived from approved published content relations; a client cannot set a media row public directly. Public URL/cache/CDN delivery remains host-gated. Storage paths, disk names and stored filenames are never API fields.
+- Redirect rows are supporting records for published slug changes. Insert/update the redirect and content slug in one transaction; reject collisions, self-loops and prohibited cycles/chains. Draft-only slug edits do not create public redirects. Next.js resolves redirects; no standalone admin redirect CRUD is in scope.
+
+Customer request-image upload and request-attachment delivery remain excluded: no table, relation, field, endpoint, storage object, UI or migration. The old JPEG/PNG/WebP/5 MB/max-three proposal is unapproved and superseded.
