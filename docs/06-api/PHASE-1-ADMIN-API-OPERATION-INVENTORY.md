@@ -214,6 +214,7 @@ The owner-authorized Phase 1 notification subsystem adds these candidate operati
 | adminNotificationTemplatesRead | GET /api/v1/admin/notification-templates | Read canonical template versions and provider approval state | Admin session | SMS-022 |
 | adminNotificationRetry | POST /api/v1/admin/notifications/{id}/retry | Retry eligible failed/uncertain notification | Admin session + CSRF | SMS-011–016 |
 | adminNotificationTestSend | POST /api/v1/admin/notifications/test | Send approved template to verified admin-controlled destination | Admin session + CSRF | SMS-024 |
-| providerDeliveryWebhook | POST provider-specific callback path | Authenticate, deduplicate and record provider delivery receipt | Provider signature/authentication; no browser session | SMS-008–010 |
+| providerDeliveryCallback | POST provider-specific callback path, only if provider supports it | Authenticate, deduplicate and record delivery receipt | Provider signature/authentication; no browser session | SMS-008–010 |
+| providerDeliveryStatusSync | Internal scheduled worker; no public route | Poll message/pack report APIs where callbacks are unavailable | Server-side provider credential; no browser session | SMS-008–010/027 |
 
 No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. Provider webhook path and signature contract are selected only after provider selection.
