@@ -96,11 +96,11 @@ These are engineering proposals, not silent product decisions:
 3. **Ordering:** paginated admin lists use deterministic ordering with a unique tie-breaker to prevent duplicate/missing records between pages.
 4. **Validation:** reject unknown sort/filter parameters and invalid state transitions with stable 4xx error codes.
 5. **Caching:** authenticated/admin/request/private attachment responses are never shared-cacheable. Public published content may use bounded cache/revalidation.
-6. **Uploads:** validate file signature and decoded image content, enforce request and per-file byte limits, generate random storage names, re-encode accepted images where practical, and store customer attachments outside the public web root or on a private disk.
+6. **Uploads:** customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved. Only after a scope change and verified host/private-storage evidence may a separate contract define signature/decoded-content validation, limits, random storage names, private delivery, retention and cleanup. Admin content-media is a separate capability.
 7. **Secrets:** environment-specific secrets remain outside Git and are never exposed to browser bundles or build logs.
 8. **Time:** persist absolute timestamps in UTC; use Asia/Tehran for display. Do not convert a time-of-day preference into a UTC timestamp without an owner-approved meaning.
 9. **Database:** use explicit FK constraints and transactions; avoid cascading deletion of service requests, status history, or audit evidence.
-10. **Testing:** migrations must run against a disposable MySQL-compatible test database; API schema, authorization, privacy, retry, upload, pagination and status-history behavior must have automated tests.
+10. **Testing:** migrations must run against a disposable MySQL-compatible test database; API schema, authorization, privacy, retry, pagination and status-history behavior must have automated tests. Upload tests apply only to separately approved and enabled upload operations.
 
 ## 5. Owner/client decisions required
 
@@ -109,7 +109,7 @@ The following cannot be safely invented by engineering:
 - Exact request status labels and permitted transitions.
 - Whether preferred contact time is represented as an absolute date/time or a defined time window; it is not a call/channel preference.
 - Whether request tracking is exposed to customers and what information it may reveal.
-- Public confirmation of the provisional image upload limits.
+- Whether to request a formal Phase 1 scope change for customer request-image uploads; absent that approval, uploads remain excluded. Any approved change requires verified host/private-storage evidence before defining limits or transport.
 - Request-data retention, deletion, anonymization and attachment retention policy.
 - Whether an email or SMS channel is monitored and approved for administrator recovery or notifications.
 - Business recovery expectations (RPO/RTO) and acceptable downtime.
@@ -218,7 +218,7 @@ Still owner/client/host-dependent: status transition graph and reopening; Persia
 
 ## 15. Owner/client decision collection pack — 2026-12-14
 
-A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, shared provisional upload policy, Phase 1 general-admin-notes exclusion boundary and formal change-control condition, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
+A draft, unsent decision request pack is available at `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It presents the proposed status-transition graph and Persian labels, preferred-time options, the default exclusion of customer request-image uploads and the formal scope-change path, Phase 1 general-admin-notes exclusion boundary and formal change-control condition, retention/deletion decisions, tracking-reference choices and the non-secret hosting evidence checklist. It is not sent and contains no approvals. Record each approved decision in this register and the corresponding API/DB/Security contract before implementation.
 
 
 ## 16. Hosting procurement status correction — 2026-12-14
