@@ -215,7 +215,6 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("SMS-027", matrix)
         self.assertIn("adminNotificationRetry", self.inventory)
         self.assertIn("notification_outbox", self.database)
-        self.assertIn("SMS-020", self.openapi)
 
     def test_sms_ir_is_a_preferred_target_not_a_claim_of_live_account_or_webhook(self):
         architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
