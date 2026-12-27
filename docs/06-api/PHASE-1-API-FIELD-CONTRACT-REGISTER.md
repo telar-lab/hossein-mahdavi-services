@@ -75,7 +75,7 @@ The final OpenAPI must map these per operation and define which response codes h
 | `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
 | `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
 | `preferred_contact_time` | nullable enum for fixed callback window | Private customer data | Owner-authorized stable wire enum: `morning` (08:00–12:00), `midday` (12:00–16:00), `afternoon` (16:00–20:00) Asia/Tehran; null means no preference; not an appointment |
-| `attachments[]` | excluded unless separately owner-approved | Private media | No request-attachment field/table/endpoint/storage in Phase 1 baseline without explicit approval and verified host/private-storage capability. If approved, all file limits remain provisional |
+| Customer request attachments | Excluded from Phase 1 | Not present in request DTO | No attachment field, table, endpoint, relation, storage object or UI control. Any future reintroduction requires a formal phase/scope change and separate security/host contract. |
 | `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
 
 No customer account, customer email, payment, appointment, technician, invoice, device, campaign-source, or customer-entered status field is part of this payload.
@@ -234,7 +234,7 @@ Never expose disk, filesystem path, stored filename, server location, internal u
 - Historical JPEG/PNG/WebP, 5 MB per file and maximum 3 files are unapproved proposals only; they are not defaults, validation rules or client-facing commitments.
 - No request-image transport is preferred or selected. After an explicit owner-approved scope change and verified host/proxy/PHP/total-body/private-storage evidence, define a separate reviewed transport, validation, authorization and cleanup contract.
 - A temporary-upload token is not assumed; if later selected, define a separate short-lived, random, single-use token contract and cleanup behavior.
-- Public content media can be served publicly only after approval/publication; customer attachments remain private.
+- Public content media can be served publicly only after approval/publication. Customer request attachments do not exist in Phase 1; any future capability must be private by default and separately contracted.
 - Detach is not physical delete. Physical purge requires approved retention, zero remaining references, backup-expiry/legal-hold checks, and auditable cleanup.
 
 No standalone media-management screen is established in the current Admin UX scope.
