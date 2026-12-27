@@ -157,3 +157,6 @@ This is an unsent historical decision-request draft. Do not send it as-is. The p
 - Phase 1 transactional SMS notification scope and provider-neutral architecture.
 
 These defaults are recorded in the Decision Register and PRD. Remaining non-delegable gates are evidence/legal matters: applicable privacy/telecom obligations, retention/deletion policy, provider account/line/commercial terms, actual hosting/worker/webhook capabilities, authentication-origin topology, backup/restore/RPO/RTO and incident responsibilities. Do not turn these into routine preference questions; gather evidence and escalate only if an actual legal/contractual approval is required.
+
+
+> **SUPERSEDED — DO NOT SEND (2026-12-27).** The project owner has explicitly delegated product and technical decisions to the delivery team. This historical draft is retained for audit context only. Its requests about status transitions, preferred callback-time options, request-reference disclosure, customer request-image uploads and Phase 1 notification scope are no longer customer questions. The delivery team has recorded the selected baselines in PRD, API, database, security, decision register and notification architecture. No customer response is required for those items. Remaining legal/privacy and host/provider facts are evidence gates, not this decision questionnaire.
