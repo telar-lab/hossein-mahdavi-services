@@ -159,3 +159,7 @@ New dependency:
 - DEP-021 — Client-owned SMS provider account, sender line, plan and credentials are not yet verified. Preferred first target is SMS.ir due to the documented Otragh integration and current official service-template/report/Sandbox API. Before live send: verify client account ownership, approved sender line/service route, current pricing/segments, API key scopes, sandbox behavior, provider delivery report semantics, local telecom/privacy requirements and secure secret provisioning. Keep provider adapter replaceable; do not reuse Otragh/Telar credentials. Status: Open / blocks live SMS only; does not block documentation design.
 
 Issue #42 remains OPEN/BLOCKING for host/worker/queue capability, OpenAPI schemas, retention/legal review, auth/session topology, numeric rate limits, backup/restore, RPO/RTO and incident ownership. PR #85 is documentation-only; no runtime or provider activation evidence.
+
+## Documentation validation checkpoint — 2026-12-27
+
+PR #85 exact head e74fec2bde68ec5457576984c3eea4488bf633ef passed Documentation Quality run #52143041223 / #821: 30 Python tests and repository documentation validation succeeded. This is static documentation evidence only. Re-run exact-head CI after any subsequent branch changes; no runtime/provider/host/Production evidence is implied.
