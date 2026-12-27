@@ -841,6 +841,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -885,6 +886,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -910,6 +912,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -954,6 +957,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/CategoryIdFilter'
         - $ref: '#/components/parameters/PublishedFrom'
@@ -1001,6 +1005,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -1045,6 +1050,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/ActiveFilter'
@@ -1325,6 +1331,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -1358,6 +1365,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/ServiceIdFilter'
@@ -1699,6 +1707,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/CategoryIdFilter'
@@ -1943,6 +1952,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
+        - $ref: '#/components/parameters/ContentSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
