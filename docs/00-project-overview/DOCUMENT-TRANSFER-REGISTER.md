@@ -235,3 +235,11 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Transactional notification documentation transfer — 2026-12-27
+
+- Added architecture baseline: docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. It defines the Phase 1 transactional SMS event catalogue, provider-neutral adapter/outbox, retry/delivery model, privacy/security boundaries and Persian provider-panel templates DG-SMS-001–007.
+- Added admin UX specification: docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md. Defines Settings → Notifications & SMS, buttons, states, history, test-send, retry/resend and global pause/resume.
+- Reconciled PRD, Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Admin API Operation Inventory, Contract Test Matrix and Authentication/Security specification.
+- Preferred first provider target: SMS.ir, based on Otragh's documented integration and current official API docs for service templates, reports and Sandbox. This is not a verified client account or live activation. No credentials, sender line or live templates were provisioned.
+- All changes are documentation/contract/UX only. Issue #42 remains OPEN/BLOCKING; no migration, backend, worker, admin UI, live SMS, merge or deployment.
