@@ -177,6 +177,46 @@ class OpenApiContractTests(unittest.TestCase):
         self.assertIn("in_progress to contact_needed, completed or cancelled", description)
         self.assertIn("completed and cancelled are terminal", description)
 
+    def test_admin_session_lifecycle_operations_are_declared(self):
+        paths = self.spec["paths"]
+        self.assertIn("/api/v1/auth/csrf-cookie", paths)
+        self.assertIn("/api/v1/auth/admin/login", paths)
+        self.assertIn("/api/v1/auth/me", paths)
+        self.assertIn("/api/v1/auth/logout", paths)
+        self.assertIn("204", paths["/api/v1/auth/csrf-cookie"]["get"]["responses"])
+        self.assertIn("204", paths["/api/v1/auth/logout"]["post"]["responses"])
+
+        login = paths["/api/v1/auth/admin/login"]["post"]
+        self.assertEqual(login.get("security"), [])
+        self.assertIn({"$ref": "#/components/parameters/CsrfToken"}, login["parameters"])
+        self.assertIn("401", login["responses"])
+        self.assertIn("429", login["responses"])
+
+        current = paths["/api/v1/auth/me"]["get"]
+        self.assertTrue(any("adminSessionCookie" in scheme for scheme in current.get("security", [])))
+        logout = paths["/api/v1/auth/logout"]["post"]
+        self.assertTrue(any("adminSessionCookie" in scheme for scheme in logout.get("security", [])))
+        self.assertIn({"$ref": "#/components/parameters/CsrfToken"}, logout["parameters"])
+
+    def test_admin_login_and_session_contract_avoid_bearer_tokens_and_account_enumeration(self):
+        schemas = self.spec["components"]["schemas"]
+        login = schemas["AdminLoginRequest"]
+        self.assertEqual(login["required"], ["identifier", "password"])
+        self.assertTrue(login["properties"]["password"]["writeOnly"])
+        self.assertNotIn("access_token", login["properties"])
+        self.assertNotIn("token", schemas["AdminSessionIdentity"]["properties"])
+        self.assertIn("Generic invalid-credentials", self.spec["paths"]["/api/v1/auth/admin/login"]["post"]["responses"]["401"]["description"])
+        self.assertIn("No", self.spec["paths"]["/api/v1/auth/admin/login"]["post"]["description"])
+
+    def test_admin_session_identity_is_minimal_and_private(self):
+        identity = self.spec["components"]["schemas"]["AdminSessionIdentity"]
+        self.assertEqual(set(identity["properties"]), {"id", "name", "email", "role"})
+        self.assertEqual(identity["properties"]["role"]["const"], "admin")
+        self.assertEqual(
+            self.spec["paths"]["/api/v1/auth/me"]["get"]["responses"]["200"]["headers"]["Cache-Control"]["schema"]["const"],
+            "private, no-store",
+        )
+
     def test_notification_contract_has_no_secrets_or_arbitrary_message_composer(self):
         schemas = self.spec["components"]["schemas"]
         settings = schemas["NotificationSettings"]
