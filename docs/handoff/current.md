@@ -265,9 +265,9 @@ Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec2
 Active documentation work is on `docs/42-contract-conditional-attachments-atomicity`, created from PR #67 head `c69defa4f5b905e1cbdd0a6501f0ce1d75d6c1d2`.
 
 Completed in this branch:
-- Database Design: customer request attachments are conditional and not part of Phase 1 without explicit owner approval; proposed `request_reference` naming separated from internal ID; actor identity/type left unresolved; request/status history atomicity and stale-write protection stated.
+- Database Design: customer request attachments are excluded from Phase 1; `request_reference` is separate from internal ID; actor identity/type was unresolved at that historical checkpoint and is now owner-authorized; request/status history atomicity and stale-write protection are stated.
 - API Contract: multipart is not a default request transport; request-image upload scope is conditional; optional preferred contact is a Select; atomic create/status-history invariants and canonical `/api/v1` request paths clarified.
-- OpenAPI Coverage and Field Contract Register: request attachment fields/metadata conditional; upload proposal no longer treated as approval; request reference terminology aligned.
+- OpenAPI Coverage and Field Contract Register: customer request attachment fields are excluded from Phase 1; admin/content-media remains a separate host-gated capability; request reference terminology is aligned.
 - Contract Test Matrix: attachment tests are gated; initial actor is not asserted as system; added ST-010 for stale concurrent status updates.
 - Decision Register: updated DB-03, DB-06, API-06–08 and SEC-04; recorded unresolved actor, client and host decisions.
 - Added documentation regression tests for attachment gating and history/atomicity semantics.
