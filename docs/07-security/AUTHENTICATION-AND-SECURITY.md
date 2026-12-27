@@ -112,3 +112,19 @@ This section is aligned with Issue #42 and PR #82 head `acc8d86247dea02b8686b294
 - Sanctum origin/session/CSRF/CORS/cookie/trusted-proxy settings remain dependent on verified domain and host topology.
 - Numeric rate limits, recovery channel, retention/deletion/anonymization, backup/log retention, RPO/RTO and incident ownership remain open decisions/evidence.
 - This document is a security baseline, not a frozen security configuration, runtime proof, implementation authorization or Production approval. Issue #42 remains OPEN/BLOCKING.
+
+
+## 12. Transactional SMS and notification security
+
+The provider-neutral notification architecture is defined in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
+
+- Provider API credentials and webhook secrets are server-side secrets only; never put them in the frontend, database plaintext, source control, Notion, support screenshots, logs or API responses.
+- Use least-privilege provider scopes for sending, template reads and reporting where supported. Rotate/revoke credentials and audit configuration changes.
+- Verify provider callbacks using the provider's documented signature/authentication mechanism, timestamp/replay window and event deduplication. IP allowlisting is defense-in-depth only when provider ranges are documented and maintained.
+- Never trust an unauthenticated callback to mark a message delivered. Map provider states conservatively; acknowledgement means submitted, not delivered.
+- Mask destination numbers in admin lists; restrict full destination access to the minimum operational role. Do not log full phone numbers, rendered SMS bodies, request payloads, template variables containing PII, provider tokens or raw callback bodies.
+- Minimize and encrypt recipient/payload snapshots where supported. Do not persist rendered SMS bodies by default. Apply request deletion/anonymization and retention policy consistently to notification metadata, provider receipts and backups.
+- Transactional service notices and marketing are separate purposes. Phase 1 has no marketing/bulk send operation; never infer marketing consent from the service-request phone field.
+- Rate-limit admin test/retry/resend actions and provider webhook processing. Use an outbox, unique logical notification keys, bounded retries and safe reconciliation to prevent duplicate sends and SMS cost abuse.
+- SMS failure must not block request acceptance or mutate the service-request lifecycle. Show notification state separately in the admin UI.
+- Provide a global provider pause switch and alert on queue backlog, repeated failure, abnormal volume and low balance. Do not send provider-failure alerts through the same failing channel by default.
