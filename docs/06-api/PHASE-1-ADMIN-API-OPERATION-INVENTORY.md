@@ -34,7 +34,7 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | adminLogin | POST `/api/v1/auth/admin/login` | Single-admin login using email-or-phone identifier | Public + CSRF + named login rate limit | AUTH-003/004; OpenAPI `loginAdmin` |
 | adminSessionRead | GET `/api/v1/auth/me` | Minimal current admin identity | Admin session | AUTH-001/007; OpenAPI `getAdminSession` |
 | adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006; OpenAPI `logoutAdmin` |
-| adminDashboardRead | GET `/api/v1/admin/dashboard` | Dashboard summary/recent requests | Admin session | DASH-001; AUTH-001/007 |
+| adminDashboardRead | GET `/api/v1/admin/dashboard` | Real request KPI counts + latest ten requests | Admin session | DASH-001; AUTH-001/007; OpenAPI `getAdminDashboard` |
 | adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001; OpenAPI `listAdminServiceRequests` |
 | adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
 | adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; owner-authorized graph; OpenAPI `changeAdminServiceRequestStatus` |
@@ -80,6 +80,10 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | publicArticleCategoryList | GET `/api/v1/article-categories` | Active public article categories | Public | PUB-011 |
 | publicServiceRequestCreate | POST `/api/v1/service-requests` | Public request submission | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
 | publicRedirectResolve | GET path resolution at Next.js edge/server | Resolve approved old slug to canonical destination | Public read | RED-005–008 |
+
+### 3.1c Machine-readable dashboard operation status — 2026-12-27
+
+`adminDashboardRead` is represented as `GET /api/v1/admin/dashboard` (`getAdminDashboard`). It returns only real persisted request counts (total, new, reviewing, in-progress and completed) plus at most ten newest requests. The recent rows reuse the minimized admin request-list DTO; no address, description, attachment or history note is exposed. Counts include non-deleted requests across all statuses for the total; cancelled and contact-needed are not extra KPI cards. The response includes a server-generated UTC `generated_at` and uses private/no-store caching. There is no caller-controlled limit or auto-refresh.
 
 ### 3.1b Machine-readable authentication-operation status — 2026-12-27
 
