@@ -52,6 +52,11 @@ This graph is an engineering recommendation for owner review, not an implementat
 - A transition rejected by the approved graph must leave both current status and history unchanged.
 - The admin UI must not infer that `completed` or `cancelled` can be reopened until the owner-approved matrix explicitly says so.
 
+
+### 2.4 Non-guessable request reference — resolved generation, unresolved disclosure
+
+Every accepted request must receive a server-generated unique cryptographically random reference with at least 128 bits of entropy, independent of the internal database primary key. Generate and persist it in the same transaction as the request and initial history event. The logical field name is `request_reference`. This requirement is resolved and must not be reopened as a client decision. Whether the reference is returned to the customer, whether a public lookup endpoint exists, and what information any lookup reveals remain owner/client privacy decisions. Until approved, omit the reference from public responses and expose no public lookup. The reference alone is never authorization.
+
 ## 3. History actor model and administrator deactivation
 
 ### 3.1 Recommended logical model — pending schema freeze
