@@ -1,6 +1,6 @@
 # Phase 1 Foreign-Key and Delete-Behavior Matrix — HM-SERVICE-001
 
-**Version:** 0.1.0  
+**Version:** 0.1.1 — history actor FK preservation proposal  
 **Status:** Engineering proposal for review; not a migration specification  
 **Related:** Issue #42; `DATABASE-DESIGN.md`; `PHASE-1-CONTRACT-DECISION-REGISTER.md`; ADR-0001  
 **Reviewed:** 2026-12-13
