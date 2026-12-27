@@ -433,3 +433,44 @@ Runtime acceptance remains:
 - [ ] Response is private/no-store and inaccessible without an admin session.
 
 The current OpenAPI/static tests do not execute SQL, authorization middleware, query plans, database snapshot isolation or dashboard UI. These require application implementation and runtime/browser tests.
+
+
+## 16. Full Phase 1 content API operation-to-runtime acceptance — 2026-12-27
+
+The OpenAPI 3.1 contract now represents the authorized public/admin content operation inventory. The following runtime/browser acceptance evidence is still required before implementation-ready or release-ready status:
+
+### 16.1 Public content and settings
+- [ ] Public lists return only published, non-deleted content; services additionally require is_active=true.
+- [ ] Draft, archived, inactive and unpublished slugs return safe 404; they are excluded from sitemap and public cache.
+- [ ] Empty portfolio/article/service/category collections return valid empty arrays and pagination metadata; no seed/fabricated records appear.
+- [ ] Public DTOs contain no internal IDs, admin fields, uploader IDs, private storage paths, private URLs, secrets or unpublished metadata.
+- [ ] Public settings expose only verified/approved enabled contacts; private address is absent from API, HTML, structured data and cache; public visibility change triggers safe revalidation.
+- [ ] Public category DTOs expose name/slug only; no internal category ID is required by public consumers.
+
+### 16.2 Admin services, portfolio and articles
+- [ ] Every admin content route and API operation enforces server-side session authorization; all mutations enforce CSRF.
+- [ ] Create defaults: service draft+inactive; portfolio/article draft. Save and publish validation follow the exact resource rules.
+- [ ] Publish/unpublish/archive are explicit, audited transitions. Service activation is independent from publication.
+- [ ] Slug uniqueness and reserved-word/normalization policy are validated server-side; conflict preserves entered content.
+- [ ] Published slug mutation writes old-path redirect and resource slug atomically; failed transaction writes neither; loops/chains/collisions are rejected; cache revalidation happens after commit.
+- [ ] Portfolio only publishes owner-approved real work. Gallery attach/update/detach validates relation ownership; detach never purges the shared file.
+- [ ] Article category is zero-or-one under the current DB model; no many-to-many behavior or category CRUD is introduced.
+
+### 16.3 Rich-text security
+- [ ] Sanitizer is applied server-side on writes and safe rendering boundary; no raw unsafe HTML is persisted/rendered.
+- [ ] Adversarial XSS suite covers script tags, event handlers, javascript/data/vbscript URLs, SVG payloads, malformed nesting, unsafe embeds/iframes, CSS injection and pasted HTML.
+- [ ] Safe semantic formatting survives round-trip; links use approved schemes and external-target policy.
+- [ ] Validation/network failures preserve editor content and do not publish partial writes.
+
+### 16.4 Shared content media
+- [ ] Only authenticated admin can upload; CSRF and named upload rate limit are enforced.
+- [ ] Server-side signature/decoder validation rejects spoofed extension/MIME and malformed files; resource relation validates content-media class.
+- [ ] No numeric MIME/size/dimension/total-body limits are assumed until approved media policy and host/proxy/PHP evidence are attached.
+- [ ] Staged uploads remain private; only eligible published relations receive public delivery; draft/unattached/private media never leaks.
+- [ ] Public delivery does not expose storage keys or private URLs; private metadata responses are private/no-store.
+- [ ] Failed DB relation writes trigger safe orphan handling; cleanup is idempotent/audited and follows approved retention/backup/legal-hold policy.
+- [ ] Gallery detach does not delete media; physical purge requires zero references, retention expiry, backup expiry/legal hold checks and auditable approval.
+- [ ] Customer request-image uploads and request attachment delivery remain absent from routes, schema, DB, UI and migrations.
+
+### 16.5 Test evidence boundary
+These are acceptance scenarios, not passed runtime tests. The current CI executes documentation/schema consistency tests and OpenAPI validation only. Laravel auth/policies, SQL/transactions, sanitizer, file decoder/storage, redirect resolution, public cache, Next.js browser behavior and real host topology require implementation and separate test jobs.
