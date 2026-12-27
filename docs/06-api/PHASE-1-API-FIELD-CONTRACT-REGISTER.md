@@ -1,7 +1,7 @@
 # Phase 1 API Field-Level Contract Register
 
-**Version:** 0.2.1 — idempotency and upload-boundary alignment  
-**Status:** Engineering reconciliation draft — not frozen OpenAPI and not implementation authorization  
+**Version:** 0.3.0 — owner-delegated request and notification contract alignment  
+**Status:** Engineering field-contract baseline; scoped OpenAPI 3.1 covers request intake and notifications; remaining Phase 1 resource schemas and runtime implementation gates remain open  
 **Date:** 2026-12-24  
 **Project:** HM-SERVICE-001 — Dama Gostar  
 **Parent:** Issue #42  
@@ -9,7 +9,7 @@
 
 ## 1. Purpose and authority
 
-This register translates the current Phase 1 product, database, API, security, and Admin UX documents into field-level API boundaries. It is an intermediate contract artifact for the later OpenAPI 3.1 document.
+This register translates the current Phase 1 product, database, API, security, and Admin UX documents into field-level API boundaries. The request-intake and notification subset is represented in `openapi.yaml`; remaining resource schemas are still being reconciled.
 
 Authority order:
 1. Approved Phase 1 scope and PRD baseline.
@@ -91,7 +91,7 @@ Candidate fields only:
 - `created_at`.
 - `status`.
 
-List responses must not include exact address, description, attachment content/URLs, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in OpenAPI.
+List responses must not include exact address, description, attachment content/URLs, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in the full OpenAPI coverage increment.
 
 ### 3.3 Admin request detail DTO
 
