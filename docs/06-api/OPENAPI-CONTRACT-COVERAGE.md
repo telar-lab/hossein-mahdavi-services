@@ -240,3 +240,27 @@ Until these decisions and exact-head validation are complete, OpenAPI remains a 
 The candidate operation inventory maps all 50 primary operation rows to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. Admin operation suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, REQ-015/016, DASH-001, ST-009 and PUB-010/011 plus shared response/error tests API-001–010 are acceptance design only; they are not executable tests.
 
 The generic admin CRUD line in the earlier matrix is superseded by the UX-reconciled operation inventory: category APIs are lookup-only; media APIs are scoped; redirects are supporting behavior. OpenAPI remains blocked until owner/host decisions and exact field/error schemas are stable.
+
+
+## 4. Transactional notification and SMS coverage
+
+The notification subsystem is a Phase 1 product capability. These rows are candidate contracts for the provider-neutral design; exact DTOs, provider callback paths, permission rules and schemas must be frozen in machine-readable OpenAPI before implementation.
+
+| Operation | Audience / auth | Contract inputs known | Response contract known | OpenAPI readiness |
+|---|---|---|---|---|
+| GET /admin/notifications | Admin session | Bounded pagination; filters by event/status/date; destination masked | Paginated notification metadata and attempt summaries; no rendered body or secret | Partial |
+| GET /admin/notification-settings | Admin session | None | Provider status, sender-line state, global/event switches and template mapping metadata; secrets excluded | Partial |
+| PATCH /admin/notification-settings | Admin session + CSRF | Allowlisted non-secret configuration and event switches | Updated safe settings; audited actor/time | Partial |
+| GET /admin/notification-templates | Admin session | Event/channel/locale filters | Canonical template version and provider approval/mapping status | Partial |
+| POST /admin/notifications/{id}/retry | Admin session + CSRF | Eligible notification ID; explicit confirmation/reason | New attempt linked to same logical notification; stable result | Partial |
+| POST /admin/notifications/test | Admin session + CSRF | Approved template and verified admin recipient only | Test attempt metadata; no arbitrary recipient | Partial |
+| Provider delivery webhook (provider-specific path) | Provider-authenticated callback | Signed callback, timestamp/replay window, provider event ID | Acknowledge only after verification and deduplication | Blocked by provider selection |
+
+### Notification event contracts
+
+- Customer events: request.accepted.customer, request.contact_needed.customer, request.in_progress.customer, request.completed.customer, request.cancelled.customer.
+- Internal events: request.created.internal and notification.delivery_failed.internal; internal recipients must be verified, and the delivery-failure SMS is disabled until a separate working operational contact is configured.
+- The reviewing state, no-op mutations, invalid transitions, rejected submissions and uncommitted transactions emit no customer SMS.
+- SMS delivery is asynchronous through a transactional outbox. Provider failure does not change request/status success. Provider acknowledgement is submitted; only authenticated provider receipt confirms delivered.
+- No public notification history, public request lookup or reference-only access endpoint is in Phase 1. Marketing/bulk campaigns are excluded.
+- Provider credentials, rendered bodies and full phone numbers are never returned or logged. Exact retention and provider webhook authentication depend on provider/legal/host evidence.
