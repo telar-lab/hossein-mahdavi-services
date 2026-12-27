@@ -254,7 +254,7 @@ The notification subsystem is a Phase 1 product capability. These rows are candi
 | GET /admin/notification-templates | Admin session | Event/channel/locale filters | Canonical template version and provider approval/mapping status | Partial |
 | POST /admin/notifications/{id}/retry | Admin session + CSRF | Eligible notification ID; explicit confirmation/reason | New attempt linked to same logical notification; stable result | Partial |
 | POST /admin/notifications/test | Admin session + CSRF | Approved template and verified admin recipient only | Test attempt metadata; no arbitrary recipient | Partial |
-| Provider delivery webhook (provider-specific path) | Provider-authenticated callback | Signed callback, timestamp/replay window, provider event ID | Acknowledge only after verification and deduplication | Blocked by provider selection |
+| Provider delivery status sync | Provider-authenticated callback where supported, otherwise scheduled polling | Callback signature/replay protection or authenticated report API; provider message/pack ID | Update only after authenticated, deduplicated evidence | Provider integration |
 
 ### Notification event contracts
 
@@ -263,4 +263,4 @@ The notification subsystem is a Phase 1 product capability. These rows are candi
 - The reviewing state, no-op mutations, invalid transitions, rejected submissions and uncommitted transactions emit no customer SMS.
 - SMS delivery is asynchronous through a transactional outbox. Provider failure does not change request/status success. Provider acknowledgement is submitted; only authenticated provider receipt confirms delivered.
 - No public notification history, public request lookup or reference-only access endpoint is in Phase 1. Marketing/bulk campaigns are excluded.
-- Provider credentials, rendered bodies and full phone numbers are never returned or logged. Exact retention and provider webhook authentication depend on provider/legal/host evidence.
+- Provider credentials, rendered bodies and full phone numbers are never returned or logged. Exact retention and callback authentication depend on provider/legal/host evidence. SMS.ir is the preferred first integration target; its current official REST guide documents message/pack delivery reports and Sandbox, not a webhook, so polling is the baseline unless the selected account/API version proves otherwise.
