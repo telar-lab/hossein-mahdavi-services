@@ -47,14 +47,14 @@ Validate all input server-side. Use parameterized ORM/query operations. Escape o
 
 ## 8. File and media security
 
-### 8.1 Customer request attachments — excluded unless explicitly approved
+### 8.1 Customer request attachments — excluded from Phase 1
 
-Customer image uploads are **not included in the Phase 1 baseline** unless the owner explicitly approves a scope change. Until that approval and verified host/private-storage evidence are recorded:
+Customer image uploads are **excluded from Phase 1**. The public request form/API has no attachment control, field, endpoint, table, storage object or migration. A future formal scope/phase change would require verified host/private-storage evidence before defining a separate contract. Until such a future change is authorized:
 - Do not accept attachment fields in public request submission.
 - Do not create request-attachment tables, migrations, upload endpoints, storage objects or UI upload controls.
 - Do not expose provisional file formats, per-file limits or image counts as product promises.
 
-If request attachments are later approved, define a separate request-scoped private-media contract. Verify reverse-proxy, PHP and total-body limits and private storage first. Every read must enforce authorization for the owning request; private objects must never receive public URLs. Define MIME/signature validation, size/count limits, random names, retention, deletion, orphan cleanup and backup expiry before implementation.
+If request attachments are considered in a future phase, define a separate request-scoped private-media contract. Verify reverse-proxy, PHP and total-body limits and private storage first. Every read must enforce authorization for the owning request; private objects must never receive public URLs. Define MIME/signature validation, size/count limits, random names, retention, deletion, orphan cleanup and backup expiry before implementation.
 
 ### 8.2 Administrator content media — separate capability
 
@@ -106,7 +106,7 @@ Define severity levels, containment steps, credential/session revocation, eviden
 ## 16. Contract alignment checkpoint — 2026-12-27
 
 This section is aligned with Issue #42 and PR #82 head `acc8d86247dea02b8686b294ab2dcf28d0fec18e`:
-- Customer request-image attachments are excluded from the Phase 1 baseline unless explicitly owner-approved; their provisional formats/limits are not approved.
+- Customer request-image attachments are excluded from Phase 1; historical formats/limits are not approved and no request-upload capability is authorized.
 - Admin content media remains a separate capability with its own operation, visibility and publication rules; it is not a request attachment.
 - Preferred contact remains an optional Select, with option values and persisted representation unresolved.
 - Sanctum origin/session/CSRF/CORS/cookie/trusted-proxy settings remain dependent on verified domain and host topology.
