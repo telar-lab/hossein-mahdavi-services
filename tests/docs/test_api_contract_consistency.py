@@ -86,6 +86,14 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("POST `/admin/media`", self.openapi)
         self.assertIn("request attachments excluded", self.openapi)
 
+    def test_upload_decision_register_and_database_acceptance_do_not_assume_uploads(self):
+        self.assertIn("No request-image transport or file limits are selected before owner approval", self.decision_register)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only", self.decision_register)
+        self.assertNotIn("direct multipart preference", self.decision_register)
+        self.assertNotIn("direct multipart as preferred initial upload transport", self.decision_register)
+        self.assertIn("if private request attachments are separately owner-approved", self.database)
+        self.assertNotIn("private attachments are protected;", self.database)
+
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
         self.assertIn("actor identity/type (exact representation unresolved)", self.database)
         self.assertIn("system vs administrator", self.database)
