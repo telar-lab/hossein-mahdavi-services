@@ -155,12 +155,22 @@ Requirements:
 - [ ] RTL, mixed-script data, focus, keyboard, contrast, and screen reader reviewed.
 - [ ] Private cache headers and server authorization verified.
 
+### 11.1 API contract reconciliation — 2026-12-27
+
+The dashboard API is now specified as `GET /api/v1/admin/dashboard` with no query parameters. It returns:
+- `total_requests`: all non-deleted requests across all statuses.
+- `new_requests`, `reviewing_requests`, `in_progress_requests`, `completed_requests`: exact status counts.
+- `recent_requests`: at most ten newest requests, using the minimized private request-list fields.
+- `generated_at`: server-generated UTC snapshot timestamp.
+
+Cancelled and contact-needed are not extra KPI cards. Zero counts and an empty recent list are valid; no sample values are allowed. The endpoint is authenticated and private/no-store. Summary and recent rows should be read from one consistent DB snapshot where supported. This is a contract decision; it does not claim that the endpoint or UI has been implemented.
+
 ## 12. Open decisions
 
 | Decision | Status | Resolution |
 |---|---|---|
-| Recent request count | Open | Choose bounded limit based on usability/performance |
-| Dashboard refresh | No auto-refresh by default | Manual refresh or navigation refresh initially |
-| Generated-at display | Optional | Add if API can provide reliable freshness |
-| KPI filter destinations | Candidate | Confirm with Requests list filter contract |
-| Timezone formatting | Asia/Tehran display candidate | Align API timestamps and frontend locale handling |
+| Recent request count | Resolved | Fixed server-side maximum of 10 newest requests; no caller-controlled limit. |
+| Dashboard refresh | Resolved | No auto-refresh in Phase 1; refresh on navigation or explicit user refresh. |
+| Generated-at display | Resolved | API returns server-generated UTC `generated_at`; UI may show a subtle last-updated timestamp in Asia/Tehran. |
+| KPI filter destinations | Resolved | Total opens unfiltered Requests; new/reviewing/in-progress/completed cards open the matching `status` filter. |
+| Timezone formatting | Resolved | API timestamps are UTC; UI displays Asia/Tehran local time. |
