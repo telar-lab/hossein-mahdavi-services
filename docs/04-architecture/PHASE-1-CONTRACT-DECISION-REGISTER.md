@@ -41,13 +41,13 @@ This document does not replace the source specifications, approve unconfirmed cu
 
 | ID | Gap | Current evidence | Required resolution |
 |---|---|---|---|
-| DB-01 | Preferred contact representation | PRD means one optional preferred-contact time; DB/API now use `preferred_contact_time` | Meaning is resolved as time, not channel. Owner/client must select absolute datetime vs time-window representation; no call/channel field. |
-| DB-02 | Request status vocabulary | Database Design now restricts status to the six PRD machine values; transition graph is not yet enumerated | Owner/client approves allowed transitions, terminal/reopen behavior and Persian display labels before status API/migrations. |
+| DB-01 | Preferred contact representation | PRD means one optional preferred-contact time; owner has authorized fixed callback windows | Resolved: optional enum 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference; not an appointment. |
+| DB-02 | Request status vocabulary | Six PRD machine values and owner-authorized transition graph are recorded | Resolved: new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled terminal; no reopen. |
 | DB-03 | Initial history event and actor model | Initial `new` history row is required but actor representation is not frozen | Define explicit actor type/identity. System-vs-admin attribution for the initial event remains open; preserve historical readability after administrator deactivation. Do not infer that nullable `changed_by_user_id` alone is sufficient. Timestamp is server-generated. |
 | DB-04 | History immutability | History is described as immutable, but enforcement and correction process are unspecified | Application exposes append-only history; no update/delete endpoint. Corrections use a separately audited compensating event if ever required. |
 | DB-05 | Foreign-key/delete behavior | General preservation rules exist; exact FK actions are not mapped per relation | Produce a relation-by-relation FK matrix before migrations. Historical requests/history must not cascade-delete with content. |
 | DB-06 | Conditional request-attachment scope | Customer request-image relation/table/endpoint is not part of the Phase 1 baseline without explicit owner approval | If approved, define private storage, per-request authorization, transactional attach/detach, host limits, retention and orphan cleanup before implementation; otherwise omit the relation, endpoint, fields and migrations. |
-| DB-07 | Preferred contact timezone | No timezone contract exists for a future datetime value | If a datetime is approved, store UTC and render in Asia/Tehran; if it is a time-of-day/period preference, store a timezone-independent enumerated value. Owner decision required first. |
+| DB-07 | Preferred contact timezone | Fixed callback windows are selected, not absolute datetimes | Resolved: store timezone-independent enum values representing Asia/Tehran windows; do not convert to UTC timestamps. |
 
 ### 3.2 API
 
@@ -83,7 +83,7 @@ This document does not replace the source specifications, approve unconfirmed cu
 
 - Customer request-image uploads are conditional, not an approved Phase 1 capability. The relation/table, request fields, upload endpoint, storage objects and migrations must be omitted unless the owner explicitly approves the scope and host/private-storage evidence is verified.
 - The preferred-contact control is an optional Select; its choices and persisted representation remain open.
-- Generate and persist `request_reference` for every accepted request as a unique CSPRNG-generated opaque value with at least 128 bits of entropy, independent of internal `id`. Generation is resolved; customer disclosure and any public lookup/data-access policy remain unresolved.
+- Generate and persist `request_reference` for every accepted request as a unique CSPRNG-generated opaque value with at least 128 bits of entropy, independent of internal `id`. Generation and customer disclosure are resolved: return the reference to the submitting customer in the accepted response/success screen/receipt SMS; no public lookup endpoint, and the reference alone is not authorization.
 - Request creation plus exactly one initial `new` history event is atomic. Each approved status transition plus exactly one immutable event is atomic; failure to write history rolls back the state change. Stale concurrent updates must not overwrite newer state.
 - History actor type/identity and initial system-vs-admin attribution remain unresolved; historical readability after administrator deactivation is required. Do not freeze a nullable-user-ID-only schema as a substitute for this decision.
 - Admin request paths are relative to `/api/v1`; the canonical full paths are `/api/v1/admin/service-requests`, `/api/v1/admin/service-requests/{id}`, `/api/v1/admin/service-requests/{id}/status`, `/api/v1/admin/service-requests/{id}/history`. Public create remains candidate `/api/v1/service-requests` pending freeze.
