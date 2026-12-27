@@ -841,7 +841,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/ServiceSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -882,12 +882,6 @@ paths:
       operationId: listPublicServiceCategories
       summary: List categories referenced by public services
       security: []
-      parameters:
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/PerPage'
-        - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
-        - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
           description: Public resources eligible for display.
@@ -912,7 +906,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/PortfolioSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
@@ -957,7 +951,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/ArticleSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/CategoryIdFilter'
         - $ref: '#/components/parameters/PublishedFrom'
@@ -1001,12 +995,6 @@ paths:
       operationId: listPublicArticleCategories
       summary: List active article categories
       security: []
-      parameters:
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/PerPage'
-        - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
-        - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
           description: Public resources eligible for display.
@@ -1050,7 +1038,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/ServiceSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/ActiveFilter'
@@ -1327,12 +1315,6 @@ paths:
       summary: List service categories for the selector
       security:
         - adminSessionCookie: []
-      parameters:
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/PerPage'
-        - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
-        - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
           description: Paginated administrator resource list.
@@ -1365,7 +1347,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/PortfolioSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/ServiceIdFilter'
@@ -1707,7 +1689,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
         - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
+        - $ref: '#/components/parameters/ArticleSortBy'
         - $ref: '#/components/parameters/ContentSortDirection'
         - $ref: '#/components/parameters/ContentStatusFilter'
         - $ref: '#/components/parameters/CategoryIdFilter'
@@ -1948,12 +1930,6 @@ paths:
       summary: List active article categories for the single-category selector
       security:
         - adminSessionCookie: []
-      parameters:
-        - $ref: '#/components/parameters/Page'
-        - $ref: '#/components/parameters/PerPage'
-        - $ref: '#/components/parameters/ContentSearch'
-        - $ref: '#/components/parameters/ContentSortBy'
-        - $ref: '#/components/parameters/ContentSortDirection'
       responses:
         '200':
           description: Paginated administrator resource list.
@@ -2208,6 +2184,18 @@ components:
       name: published_to
       in: query
       schema: { type: string, format: date }
+    ServiceSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, title, updated_at] }
+    PortfolioSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, project_date, title, updated_at] }
+    ArticleSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [published_at, title, updated_at] }
     ContentSortBy:
       name: sort_by
       in: query
