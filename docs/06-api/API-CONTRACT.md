@@ -32,15 +32,15 @@ Use the stable status/code mapping in Section 8. Do not expose stack traces, SQL
 
 ## 3. Authentication
 
-Preferred direction is Laravel Sanctum SPA/session authentication, subject to final frontend/API origin design.
+Preferred integration is Laravel Sanctum SPA/session authentication. The machine-readable operations are now:
+- `GET /api/v1/auth/csrf-cookie` (`bootstrapAdminCsrfCookie`): initialize framework-managed CSRF/session cookie context; no authentication; 204 with no body.
+- `POST /api/v1/auth/admin/login` (`loginAdmin`): CSRF-protected login using `identifier` (email or phone) and `password`; generic 401 failure without account enumeration; successful login rotates the session and establishes the HttpOnly cookie session.
+- `GET /api/v1/auth/me` (`getAdminSession`): read the minimal current admin identity from the authenticated session.
+- `POST /api/v1/auth/logout` (`logoutAdmin`): CSRF-protected server-side session invalidation; 204 with no body.
 
-Expected operations:
-- CSRF cookie initialization
-- POST /auth/admin/login
-- GET /auth/me or equivalent current-admin endpoint
-- POST /auth/logout
+The identity DTO contains only internal decimal-string `id`, `name`, `email` and the single Phase 1 `admin` role. No bearer token, session secret, password hash or privileged token is returned in JSON or stored in localStorage. Login accepts a generic identifier so the account may use its configured email or optional phone without exposing which value matched.
 
-Use secure HttpOnly session cookies. Define stateful domains, cookie domain, SameSite, Secure, CORS allowlist, and CSRF requirements for each environment. Do not store session tokens in localStorage.
+The cookie name, domain, SameSite, Secure, stateful-domain, CORS allowlist, trusted-proxy settings and exact origin topology remain dependent on verified local/staging/production host configuration. CSRF is required on login and logout. Numeric login thresholds, idle/absolute session expiry and recovery channel remain Production security gates; no provisional 12-character or five-failures-per-fifteen-minutes value is treated as approved.
 
 ## 4. Public endpoints
 
