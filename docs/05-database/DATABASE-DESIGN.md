@@ -29,7 +29,7 @@ id, request_reference (NOT NULL, unique, server-generated cryptographically rand
 
 City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. The UI preference is an optional Select with stable wire/database enum values `morning`, `midday`, `afternoon`, respectively representing 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; persist the enum, not a date/time booking. Null means no preference. The selection is not an appointment or callback guarantee. Every accepted request must receive a server-generated, unique, cryptographically random non-guessable `request_reference` with at least 128 bits of entropy, encoded as a fixed 22-character Base58 value, independent of the internal primary key. Generation and persistence are required; customer-facing disclosure is approved in the acceptance response/success screen and transactional SMS; no public lookup endpoint is included, and the reference alone is never authorization. Never expose sequential primary keys or treat the reference alone as authorization. The logical field name `request_reference` is established; physical column naming is finalized with the schema freeze. The idempotency key hash is unique and inserted atomically with the request; store no raw key. The payload fingerprint is an HMAC-SHA-256 using a server-side secret, not an unkeyed hash of low-entropy customer fields. Store its canonicalization/key version with it; never store the secret or log the fingerprint. Retain the matching verification key for the idempotency-record lifetime. These fields let concurrent/retried same-key submissions distinguish a replay from a payload conflict. Exact canonicalization and key-rotation rules must be frozen before implementation.
 
-### service_request_attachments — conditional, not in the approved baseline
+### service_request_attachments — excluded from Phase 1
 Customer request attachments are excluded from Phase 1. Do not create a request-attachment table, attachment columns, upload endpoint, storage objects or migrations. Reintroduction is a future formal scope/phase change only; it requires verified host/proxy/PHP/total-body/private-storage evidence and a separately reviewed data lifecycle/authorization contract.
 
 ### request_status_histories
@@ -72,13 +72,13 @@ id, source_path, destination_path, status_code (301/302), is_active, timestamps.
 
 - Service category → services.
 - Service → service requests and portfolio projects.
-- Service request → status history; attachments only if image-upload scope is explicitly approved.
+- Service request → status history. No request-attachment relation exists in Phase 1.
 - Portfolio project → portfolio images.
 - Article category → articles.
 - Media → content and attachment relations.
 - User → content author/uploader and request status history.
 
-Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations; attachment transactions apply only if uploads are approved. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
+Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations. No customer request-attachment transaction exists in Phase 1. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
 
 ## 4. Data standards
 
@@ -90,7 +90,7 @@ At minimum review indexes for unique slugs, the eventual unique non-guessable re
 
 ## 6. Privacy and retention
 
-Request data and attachments are private. Define retention period, deletion/anonymization workflow, access logging, and backup retention before Production. Do not log full request payloads or unnecessary personal data. Backups must be access-controlled.
+Request data, notification metadata and audit history are private. Define lawful basis, retention period, deletion/anonymization workflow, access logging and backup retention before Production. Customer request attachments are excluded from Phase 1. Do not log full request payloads or unnecessary personal data. Backups must be access-controlled.
 
 ## 7. Future entities — not Phase 1
 
