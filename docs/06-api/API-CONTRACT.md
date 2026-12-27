@@ -1,7 +1,7 @@
 # API Contract and Communication Standards — HM-SERVICE-001
 
-**Version:** 1.0.2 — idempotency lifecycle and upload-boundary reconciliation  
-**Status:** Contract baseline; endpoint schemas and OpenAPI must be completed before implementation.
+**Version:** 1.0.3 — owner-delegated lifecycle and transactional notification contract  
+**Status:** Contract baseline; scoped OpenAPI 3.1 request/notification slice exists and validates in CI. Remaining Phase 1 endpoint schemas and runtime gates must close before implementation.
 
 ## 1. Conventions
 
@@ -137,3 +137,8 @@ These routes are specified in the scoped `openapi.yaml`; the remaining Phase 1 A
 - Use bounded retries, a global pause switch and safe reconciliation after ambiguous provider timeouts. Manual resend of a delivered message is a distinct audited action.
 - The opaque request reference may be included in the acceptance SMS and success screen, but is not authorization and cannot retrieve request details by itself.
 - SMS is an alerting channel. The admin inbox and committed database state remain authoritative; SMS outage must not block request submission.
+
+
+## 13. Machine-readable contract status
+
+The scoped OpenAPI 3.1.0 working contract is `openapi.yaml`. It covers public service-request intake and notification administration only. It is validated by the pinned `openapi-spec-validator` in Documentation Quality CI. It is not the complete Phase 1 API: public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain in the operation inventory/coverage matrix. Do not begin implementation of an operation solely because it appears in the inventory; its DTO, query allowlist, auth/CSRF, error mapping and runtime tests must be closed.
