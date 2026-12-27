@@ -74,3 +74,19 @@ Status meanings: Not Assessed; Planned; Implemented; Verified; Exception. Implem
 2. DEV-03 does not mean all application layers have CI. Documentation CI is on main; Web Quality exists and passed only on the unmerged PR #45 head.
 3. Branch protection is disabled (main.protected=false). Manual review/merge controls are not platform enforcement.
 4. Do not mark planned controls Verified without current exact evidence.
+
+
+## Current evidence addendum — 2026-12-27
+
+This addendum updates evidence status without rewriting the historical baseline above:
+
+- DEV / public frontend: PR #79 exact head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62 passed Web #52116953007, Browser #52116952995 and Docs #52116952994. Browser evidence artifact #17979271661. This verifies the public frontend candidate only.
+- UX-05 / responsive automation: current Browser workflow passed responsive/reflow checks on the exact public head; manual device/browser and 200% zoom review remain NOT VERIFIED.
+- UX-06 / accessibility automation: Chromium axe WCAG 2.2 AA and automated keyboard checks are part of the current browser suite; manual screen-reader and remaining focus/interaction review remain NOT VERIFIED.
+- UX-08 / UX-09 / G4: source-derived handoff and screenshots exist, but original client screenshot comparison and explicit rendered owner/client acceptance remain open. Do not mark visual QA complete.
+- SEC-01–SEC-03: request personal-data lifecycle, admin identity/authentication, session/CSRF/CORS/origin and threat review remain NOT VERIFIED / BLOCKED by Issue #42 decisions and host evidence.
+- OPS-01–OPS-05: no Staging/Production, backup/restore, monitoring, rollback, incident or support evidence exists; remain Planned/Not Verified.
+- DEL-02: client handover and exit acceptance remain Planned.
+- Governance: Issue #33 remains OPEN; connected integration cannot independently verify branch-protection/required-check enforcement. Do not assert the current setting beyond last-known evidence.
+
+The security specification alignment commit d92e0f3f65c95c9c29fefc1fd0e3d4edeb56dede is documentation-only and awaits exact-head CI. No control is marked Verified by this addendum unless a current artifact explicitly proves it.
