@@ -572,8 +572,12 @@ paths:
         validates the owner-authorized transition graph, and inserts exactly
         one immutable history event in the same transaction. A history-write
         failure rolls back the status change. Concurrent stale writes cannot
-        overwrite a newer state. completed and cancelled are terminal.
-        The optional note belongs only to this transition event.
+        overwrite a newer state. Allowed transitions are new to reviewing or
+        cancelled; reviewing to contact_needed, in_progress or cancelled;
+        contact_needed to reviewing, in_progress or cancelled; and in_progress
+        to contact_needed, completed or cancelled. completed and cancelled are
+        terminal; reopening is not supported in Phase 1. The optional note
+        belongs only to this transition event.
       security:
         - adminSessionCookie: []
       parameters:
