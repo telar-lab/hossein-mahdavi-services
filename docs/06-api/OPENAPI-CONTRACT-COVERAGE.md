@@ -145,7 +145,7 @@ Once schemas are resolved, CI must:
 - test admin authentication and server-side authorization, including direct-object access;
 - test request idempotency/replay and atomic initial history creation;
 - test status transition allowlist and append-only history;
-- test upload content, size/count, private storage and authorization;
+- test content, size/count, private storage and per-request authorization only for upload operations explicitly approved, enabled and backed by verified host/private-storage evidence; customer request-image uploads remain excluded by default;
 - test no-store cache headers for private resources;
 - ensure the generated/documented contract is synchronized with implementation.
 
