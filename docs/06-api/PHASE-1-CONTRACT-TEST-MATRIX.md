@@ -44,7 +44,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-012 | Same key, different payload | `409 IDEMPOTENCY_CONFLICT`; original record unchanged | Implementation |
 | REQ-013 | Concurrent same-key submissions | Exactly one logical request; retries resolve to same result | DB + implementation |
 | REQ-014 | Key reuse after retention/deletion boundary | Follow approved request/key lifecycle; no independent TTL inferred | Decision |
-| REQ-015 | Accepted request reference generation | Every committed request has a unique CSPRNG-generated opaque reference with at least 128 bits of entropy, independent of internal primary key | DB + implementation |
+| REQ-015 | Accepted request reference generation | Every committed request has a unique 22-character Base58 CSPRNG-generated opaque reference encoding at least 128 bits of entropy, independent of internal primary key; value fits provider template parameter limits | DB + implementation |
 | REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Implementation |
 
 ### 3.2 Uploads and private media
