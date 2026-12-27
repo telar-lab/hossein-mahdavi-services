@@ -452,3 +452,18 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Owner-authorized product and SMS decisions — 2026-12-27
+
+This addendum supersedes older handoff statements that treated all SMS notifications as excluded. Phase 1 now includes outbound transactional SMS notifications and an admin notification centre; inbound SMS capture, WhatsApp automation, marketing and bulk campaigns remain excluded.
+
+- New accepted request: return and display its opaque request reference, and enqueue a customer receipt SMS. Reference alone never grants access; no public lookup API.
+- Customer status notices: contact_needed, in_progress, completed and cancelled only. Internal reviewing, no-op and rejected transitions do not notify.
+- Status transitions are owner-authorized with terminal completed/cancelled states and no reopening in Phase 1.
+- Preferred callback time is an optional fixed Asia/Tehran Select: 08:00–12:00, 12:00–16:00, 16:00–20:00; null means no preference and is not an appointment.
+- SMS provider architecture is provider-neutral; SMS.ir is the preferred first target based on Otragh's documented integration and current official service-template/report/Sandbox documentation. No client account, sender line, plan or credentials are verified. Do not reuse Otragh/Telar credentials.
+- Outbox, asynchronous provider delivery, status polling when callbacks are unavailable, bounded retry, admin test/retry/resend and global pause are designed.
+- Persian panel templates DG-SMS-001–007 are ready in the architecture document; they have not been created or approved in a live provider panel.
+- Admin UX controls are specified in docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md.
+
+PR #85 is the documentation-only continuation for this addition. Issue #42 remains OPEN/BLOCKING. Backend, migrations, queues/workers, provider purchase/activation, API credentials, frontend admin controls, live SMS, merge and deployment remain unperformed.
