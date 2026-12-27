@@ -84,7 +84,7 @@ No customer account, customer email, payment, appointment, technician, invoice, 
 
 Candidate fields only:
 - `id`: internal/stable resource identifier for authenticated admin use; not a public tracking secret.
-- `request_reference`: proposed canonical domain/API term for the non-guessable reference, distinct from internal `id`; customer-facing disclosure and lookup remain separate unresolved decisions. Physical DB column naming is not frozen.
+- `request_reference`: unique server-generated non-guessable reference persisted for every accepted request; independent of internal `id`. Its generation is required; customer-facing disclosure and public lookup remain separate unresolved decisions.
 - `full_name`, `phone`.
 - `service`: safe historical display label and stable relation identifier where needed.
 - `city`, `area`.
