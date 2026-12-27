@@ -382,3 +382,46 @@ Cancelled and contact_needed are intentionally not separate KPI cards. Do not su
 - No auto-refresh in Phase 1; refresh on navigation or explicit user refresh. The UI may show a subtle localized last-updated time in Asia/Tehran.
 
 No address, description, attachment content, status-history notes, customer-facing private lookup, charts, revenue, forecasts or out-of-scope analytics are included. This read-model contract does not imply a runtime query or admin UI exists.
+
+
+## 19. Full Phase 1 content DTO reconciliation — 2026-12-27
+
+OpenAPI component schemas now represent admin and public DTOs for services, portfolio, articles, categories, media and business settings. This section records the stable decisions behind those DTOs.
+
+### 19.1 Services
+- Admin write allowlist: title, slug, optional category_id, nullable summary, required description, nullable featured_media_id, non-negative display_order, nullable SEO title/description.
+- Server-owned fields: decimal-string id, draft/published/archived status, independent is_active, published_at and timestamps.
+- Only status=published AND is_active=true is public and selectable. Deactivation/archive preserve historical request references.
+- Public DTO: slug/title/summary/sanitized description, public category name+slug, approved public media representation, display order and SEO fields only. No internal IDs or lifecycle/admin metadata.
+
+### 19.2 Portfolio
+- Admin write allowlist: title, slug, nullable summary/description, nullable service_id, nullable verified project_date, nullable featured_media_id, display_order and SEO fields.
+- Gallery is a relation DTO: media reference, accurate alt text, optional caption and display order. Detach removes only the relation, never purges the shared file.
+- Public DTO uses slug, approved title/summary/description, optional public related service/date, approved featured media and ordered public gallery metadata. It omits internal IDs, uploader/storage details and unapproved customer/location claims.
+- Publish requires complete approved narrative and normally a featured image; a text-only exception requires explicit owner approval.
+
+### 19.3 Articles and categories
+- Admin write allowlist: title, slug, nullable summary/content, nullable single category_id, nullable featured_media_id and SEO fields. Server owns ID, lifecycle status and timestamps.
+- Current database model supports one nullable category_id, not many-to-many. The API does not expose a category array or multi-select relation.
+- Public article DTO exposes published slug/title/summary/sanitized content, public category name+slug, approved media, SEO fields and publication timestamp only.
+
+### 19.4 Rich-text sanitizer baseline
+Use a strict server-side semantic allowlist: headings, paragraphs, ordered/unordered lists, safe links, blockquotes, tables only where the editor/data model supports them, and approved content-media references. Reject/strip scripts, inline event handlers, unsafe protocols, arbitrary iframes/embeds, style/script payloads and untrusted raw HTML. Link schemes and external-target handling must be validated. Preserve content safely on validation failure. The OpenAPI field type is string; sanitizer implementation, parser configuration, canonical output and adversarial tests remain runtime/security work.
+
+### 19.5 Settings DTO
+Admin settings are typed, never a generic settings blob: business_name, short_description, primary_phone, additional_phones, whatsapp_enabled, whatsapp_phone, business_email, address/address_city/address_postal_code, address_is_public, service_areas, weekly opening_hours, social_links, site_title, default_meta_description, logo_media and default_og_media. Write requests use logo_media_id/default_og_media_id and cannot set verification or secret fields. Opening hours are per weekday with closed/open state and optional HH:MM bounds; display timezone is Asia/Tehran. Split shifts/seasonal exceptions are not assumed.
+
+Public settings contain only approved public business name/description, verified enabled contact methods, address only when explicitly public, confirmed service areas, confirmed hours, official social links and approved site SEO/media. The public DTO does not expose address_is_public, internal IDs, approval metadata, provider credentials or private contacts. No placeholder values are invented.
+
+### 19.6 Shared content media and delivery
+- POST /api/v1/admin/media accepts only shared content media. It creates private staging and returns safe metadata; no private URL, disk path, stored filename or object key.
+- A staged upload is a private media record with no content relation; no persisted staging-state/purpose column is assumed.
+- Resource-specific attach operations validate media class, relation compatibility and admin authorization in the same transaction as the content relation update.
+- Public media eligibility derives from approved published content relations. Client input cannot set public visibility.
+- No request-image or request-attachment schema/route exists in Phase 1. No media browse/purge console exists.
+- MIME allowlist, decoded image policy, dimensions, file/total-body limits, processing, orphan cleanup, retention, storage provider and CDN/public URL policy require approved media policy and verified host evidence.
+
+### 19.7 Redirect contract
+Published slug mutation for service, portfolio or article reserves the previous path and creates/updates its redirect record in the same DB transaction. A collision, self-loop or prohibited cycle/chain rejects the whole mutation. Draft-only slug edits do not create public redirects. Revalidation occurs after commit. Resolution is performed by Next.js; no public Laravel redirect CRUD endpoint or manual admin console exists.
+
+The corresponding OpenAPI 3.1 file contains 62 unique operationIds across 52 paths. This register is complete for authorized Phase 1 HTTP field families; actual data verification, runtime validators, sanitization, media storage, DB migrations and browser/API tests remain outstanding.
