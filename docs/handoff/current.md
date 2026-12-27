@@ -505,3 +505,16 @@ This is the latest exact-head evidence for the current branch checkpoint. It val
 - OpenAPI 3.1 scoped artifact: docs/06-api/openapi.yaml. It covers request creation and notification admin only; full Phase 1 API coverage remains incomplete.
 - PR #85 exact tested head 2e3854f893ce6c5a24e1323f263ee1669fb99e5a passed run #845/job #161242977841: 36 Python tests, OpenAPI validator OK and repository docs validation. The latest continuity synchronization head is separately tracked in the final checkpoint below.
 - PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No backend, migrations, queues/workers, admin UI, provider activation, credentials, live SMS, merge or deployment.
+
+
+## Final exact-head validation after delegated-scope reconciliation — 2026-12-27
+
+- Latest PR #85 branch head: `3499147ea549877bdf336ccd1ea3bf718edd157b`.
+- Documentation Quality run #52146040340 / #859, job #161245784275: SUCCESS.
+- All 36 Python documentation/contract tests passed.
+- `openapi-spec-validator==0.7.2` returned `docs/06-api/openapi.yaml: OK`.
+- Repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- This exact-head evidence includes the final reconciliation that customer request-image uploads are excluded from Phase 1 (not a pending owner approval), the old client decision pack is marked SUPERSEDED / DO NOT SEND, and lifecycle/reference/actor/callback-time/SMS decisions are owner-delegated baselines.
+- Evidence boundary: documentation and the represented OpenAPI subset only; not complete Phase 1 API coverage, runtime endpoints, backend, migrations, queues/workers, actual SMS provider account/line, carrier delivery, admin UI, host or Production.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING for full API coverage and remaining legal/privacy/host/security/operational evidence.
+- No backend, migrations, queues/workers, admin UI, provider activation, credentials, live templates, real SMS, merge or deployment occurred.
