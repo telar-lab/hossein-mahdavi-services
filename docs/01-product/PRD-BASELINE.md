@@ -158,3 +158,27 @@ Client-supplied service coverage: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar
 A logo image and a work/banner image are reported to exist, but their actual files are not yet available in the repository/project attachments. Phone, WhatsApp, email, exact public address, social links, and operating days remain unknown.
 
 All supplied information remains pending final client approval. Do not publish unverified data or infer credentials, years of experience, legal registration, warranties, or guaranteed results.
+
+
+## 12. Owner-authorized Phase 1 product addition — transactional notifications (2026-12-27)
+
+The project owner has delegated product and technical decisions to the delivery team and authorized the team to select the best standard behaviors. Phase 1 therefore includes a provider-neutral transactional notification subsystem with SMS as its first delivery channel.
+
+Customer notifications:
+- Request accepted: send a receipt with the non-guessable request reference.
+- Contact needed, in progress, completed and cancelled: send concise notices after the corresponding approved status transition.
+- Internal reviewing state, no-op/invalid transitions and uncommitted operations do not generate customer SMS.
+- Request reference is displayed on the success screen and returned in the accepted response; no public request lookup API or customer account is introduced.
+
+Internal notifications:
+- New accepted request alert to verified staff recipients only, after the recipient and provider are configured.
+- Delivery failures are visible in the admin notification centre; do not recursively send failure alerts through the same unavailable provider.
+
+Admin capability:
+- Notification/SMS settings, event switches, template mapping/approval state, test-send to a verified admin number, delivery history, safe retry/resend and global pause/resume.
+
+Scope exclusions:
+- Marketing, promotions, bulk campaigns, arbitrary message composer, inbound SMS capture, WhatsApp automation and customer accounts remain excluded.
+- Provider account, sender line, credentials, commercial plan and local legal/telecom compliance must be verified before live sends.
+
+Authoritative design and Persian template pack: docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. Admin UX: docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md. This product-scope addition does not authorize implementation, procurement or Production sends before contract/host/security gates close.
