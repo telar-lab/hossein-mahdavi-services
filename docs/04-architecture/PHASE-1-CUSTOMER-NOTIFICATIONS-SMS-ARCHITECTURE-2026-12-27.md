@@ -76,7 +76,7 @@ Only transitions permitted by the owner-approved status matrix may emit their co
 - **Template renderer:** renders only allowlisted, validated variables into the selected Persian template version. Never concatenate untrusted arbitrary text into a template.
 - **Provider adapter:** a server-side interface for send, status lookup where supported, template lookup and balance/health checks. Provider-specific IDs and response codes stay inside the adapter.
 - **Delivery attempt ledger:** records each attempt and provider message/batch identifier, sanitized result code, timing and retry decision.
-- **Delivery receipt webhook:** verifies provider authenticity, deduplicates callbacks and updates delivery state monotonically where the provider's status model permits.
+- **Delivery status synchronizer:** prefers authenticated provider callbacks when supported; otherwise polls the provider's message/pack report API on a bounded schedule. Both paths deduplicate observations and update delivery state monotonically where the provider's status model permits.
 - **Admin notification centre:** exposes safe configuration state, event switches, template mapping, test-send, history and retry actions to authorized administrators.
 
 ### 4.2 Required send sequence
@@ -88,7 +88,7 @@ Only transitions permitted by the owner-approved status matrix may emit their co
 5. A worker claims an outbox item with a lease/lock and creates a delivery attempt.
 6. The provider adapter submits the approved template or the provider's approved equivalent.
 7. Persist the provider's acknowledgement as `submitted`, not `delivered`.
-8. Process authenticated delivery receipts or provider status polling to update the final delivery state.
+8. Process authenticated delivery callbacks where supported, or poll provider message/pack reports on a bounded schedule, to update the final delivery state.
 9. On transient errors, retry with bounded exponential backoff and jitter. On permanent rejection, invalid destination, disabled sender line or template-not-approved response, stop automatic retries and surface an actionable admin alert.
 10. A retry or manual resend must be idempotent and linked to the original notification intent; it must never duplicate a successful delivery merely because the caller timed out.
 
@@ -170,7 +170,7 @@ The first provider must be selected through a short technical/commercial compari
 - Support response, status page, service availability, data location/processing and account ownership/transferability.
 - Sandbox/test-send capability and documented failure codes.
 
-Arianet's public documentation is one example of a provider model with approved templates, scoped API permissions, delivery reports and webhooks; it is a research reference only, not a provider selection. Confirm the chosen provider's current API, local regulatory requirements, pricing and account terms before procurement.
+**Preferred first integration target: SMS.ir.** The Otragh project context records SMS.ir as an existing integration, which gives the team a useful operational reference and reduces provider-switching friction. SMS.ir's current official REST documentation describes a service-line Verify/pattern route for transactional notices, template IDs and parameters, message/pack delivery reports, sender-line lookup and a Sandbox API key that simulates sends without real delivery or credit deduction. Its published REST guide documents polling/report endpoints; it does not establish a delivery webhook, so the adapter must support scheduled report polling and must not assume callbacks exist. This is the preferred provider target, not proof of a client account, approved sender line, pricing or legal eligibility. Verify the current account/plan and use the sandbox before any real send. [Official SMS.ir REST API](https://sms.ir/rest-api/). Arianet's public docs are an alternative provider reference only. Confirm current pricing, sender-line/brand requirements, local regulatory rules and account terms before procurement.
 
 Operational safeguards:
 - Start with a low daily message ceiling and per-event limits; configure alert thresholds for unexpected volume and balance depletion.
