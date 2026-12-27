@@ -231,9 +231,9 @@ Owner context confirmed on 2026-12-11: the hosting/server/domain had not yet bee
 A prior project-owner discussion recorded two preferences that should not be re-asked as unknowns:
 
 1. **Preferred contact time — superseded/resolved:** optional Select with stable values `morning`, `midday`, `afternoon`, representing fixed Asia/Tehran windows; null means no preference and is not an appointment.
-2. **Request reference:** generate a non-guessable request/tracking reference for each accepted request. This does not authorize exposing the reference in the success response or providing a public lookup endpoint. Customer-facing disclosure and any lookup data/access policy remain pending client/privacy approval. Never use a sequential database ID as a public secret.
+2. **Request reference — superseded/resolved:** every accepted request receives a 22-character Base58 CSPRNG reference with at least 128 bits of entropy. Return it to the submitting customer in the accepted response/success screen/receipt SMS. No public lookup endpoint; the reference alone is never authorization.
 
-These are owner preferences recorded from prior conversation, not evidence that the client decision request was sent or approved. Preserve the existing approval gate and keep Issue #42 open until the required decisions and host evidence are recorded.
+The project owner explicitly delegated product and technical decisions. These behaviors are delivery-team product/engineering baselines, not pending customer approvals. Keep Issue #42 open only for the remaining legal/privacy, host, provider, security and operational evidence gates.
 
 ## 18. Current delivery and exact-head evidence — 2026-12-25
 
