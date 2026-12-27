@@ -7,7 +7,7 @@
 
 - Base path: /api/v1
 - Transport: HTTPS in all non-local environments.
-- Content: JSON by default. Multipart/form-data exists only for explicitly approved upload operations; customer request images are not part of the Phase 1 contract unless separately approved.
+- Content: JSON by default. Multipart/form-data exists only for enabled admin/content-media upload operations; customer request-image uploads are excluded from Phase 1.
 - Methods: GET, POST, PUT, PATCH, DELETE according to resource semantics.
 - Use stable resource identifiers; never expose database primary keys as security tokens.
 - Publish an OpenAPI 3.x document and keep it synchronized with implementation/tests.
