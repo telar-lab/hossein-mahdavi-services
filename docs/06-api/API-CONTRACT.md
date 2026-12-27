@@ -182,3 +182,16 @@ The machine-readable contract is version 0.2.0 and includes all authorized Phase
 List endpoints use page (default 1), per_page (default 10, 1–100), trimmed title/slug search and resource-allowlisted sorting/filtering. Unknown keys return 422 INVALID_QUERY_PARAMETER; invalid known values return 422 VALIDATION_ERROR. IDs in administrator DTOs are decimal strings; public DTOs do not expose internal IDs. Body-bearing success uses the shared typed envelope; 204 responses have no body. All admin mutations require session + CSRF and private responses are no-store.
 
 Complete machine-readable path coverage is a documentation/schema achievement. Required runtime evidence includes actual authorization/query tests, publication/slug transaction tests, sanitizer security tests, media content inspection and private/public eligibility tests, settings privacy/cache tests, and browser behavior against the real host topology.
+
+
+## 15. Content list query allowlists — 2026-12-27
+
+All paginated content lists use page (default 1), per_page (default 10, minimum 1, maximum 100), trimmed title/slug-only search and resource-specific sorting. They use deterministic tie-breaking with the internal ID as a final stable order key. Search never scans rich-text bodies.
+
+- Service lists: sort_by is display_order, title or updated_at. Admin-only filters include lifecycle status, is_active and category_id.
+- Portfolio lists: sort_by is display_order, project_date, title or updated_at. Admin filters may include lifecycle status and service_id.
+- Article lists: sort_by is published_at, title or updated_at. Filters include one category_id and published_from/published_to date bounds.
+- Category lookups are unpaginated, bounded lookup responses with no query parameters; public service categories are those referenced by public active/published services, and public article categories are those referenced by published articles.
+- Unknown query keys or sort fields return 422 INVALID_QUERY_PARAMETER; invalid values for recognized parameters return 422 VALIDATION_ERROR. Never interpolate untrusted query input into SQL.
+
+Business opening hours are expressed in Asia/Tehran; the typed AdminSettings and PublicSettings DTOs expose opening_hours_timezone as the constant Asia/Tehran. Public opening hours and social links use typed DTOs rather than generic objects. Admin media DTO visibility may report private/public state, but upload returns a distinct StagedAdminMedia schema with visibility=private; the client cannot set visibility.
