@@ -66,7 +66,7 @@ The following reusable OpenAPI components are required. Their field-level defini
 | `NoContent` | HTTP 204 with no body | Use only for operations explicitly defined as having no response representation |
 | `PublicService` / `PublicCategory` | Only fields approved for public publication | Pending content/schema reconciliation |
 | `PublicPortfolioItem` / `PublicArticle` | Only approved public content and media metadata | Pending; no fabricated content |
-| `ServiceRequestCreate` | Required contact/location fields, optional address/description/preferred-contact Select; attachment fields excluded unless owner-approved | Partial; preferred-time choices/representation unresolved |
+| `ServiceRequestCreate` | Required contact/location fields, optional address/description/preferred-contact Select; attachment fields excluded unless owner-approved | Partial; fixed callback-time enum defined, OpenAPI schema pending |
 | `AdminServiceRequest` | Private request data with explicit field allowlist | Privacy review pending |
 | `StatusHistoryEntry` | Old/new status from the canonical six-value set, actor, optional event-scoped note, server timestamp | Field intent known; allowed transitions, actor representation and exact schema remain pending |
 | `PrivateMediaReference` | Opaque identifier, safe metadata; no public storage URL | Delivery authorization and lifecycle pending |
@@ -101,9 +101,9 @@ Unknown/unsupported query keys use `INVALID_QUERY_PARAMETER` (422); invalid valu
 | Decision | Owner needed | Consequence if unresolved |
 |---|---|---|
 | Allowed status transitions, terminal/reopen behavior and Persian labels | Project owner/client | Machine values are fixed by PRD; cannot freeze status PATCH, dashboard aggregates or full history workflow until transition rules are approved |
-| Preferred contact value representation: absolute date/time vs time window | Project owner/client | Meaning is fixed as optional time, not channel; exact field type and timezone/display rules remain open |
+| Preferred contact value representation | Owner-authorized default | Optional enum: 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; null means no preference and is not an appointment |
 | Request-reference generation | Resolved engineering requirement | Generate and persist a unique, cryptographically random non-guessable reference for every accepted request, independent of the database primary key |
-| Customer reference disclosure and lookup | Project owner/client | Do not expose the reference or define public lookup/data disclosure until approved |
+| Customer reference disclosure and lookup | Resolved product decision | Return opaque reference to submitting customer in accepted response/success screen/receipt SMS; no public lookup; reference alone is not authorization |
 | Retention, deletion, anonymization and attachment lifecycle | Project owner/client; legal advice where applicable | Cannot finalize privacy/retention claims or Production data lifecycle |
 | Customer request-image upload scope/limits | Excluded from Phase 1 unless explicitly owner-approved; historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only | No request upload schema, transport, 413 behavior or limits may be frozen before explicit approval and verified host/private-storage evidence; admin content-media remains a separate capability |
 | Sanctum same-origin vs cross-subdomain topology | Domain + host evidence and engineering | Cannot freeze cookies, CORS, CSRF and stateful domains |
