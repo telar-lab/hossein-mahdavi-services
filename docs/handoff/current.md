@@ -8,79 +8,91 @@
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
 **Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
 
-## 1. Current repository work
+## 1. Current repository and PR state — 2026-12-27
 
-- **PR #48** — https://github.com/telar-lab/hossein-mahdavi-services/pull/48 — public frontend UX implementation, branch feat/35-premium-public-ux, Draft/open/unmerged. Public frontend source exists on this branch. G4 design handoff remains BLOCKED; no application UI/CSS changes are permitted outside accepted design handoff. Browser visual QA and exact-head CI are NOT VERIFIED.
-- **PR #43** — https://github.com/telar-lab/hossein-mahdavi-services/pull/43 — documentation-only Phase 1 database/API/privacy/security contract reconciliation, branch docs/42-phase1-contract-decision-register, Draft/open/unmerged. Current branch files include the reconciliation, decision request pack, DB/API updates, FK matrix, OpenAPI coverage, Event Log and handoff.
-- **Issue #42** — https://github.com/telar-lab/hossein-mahdavi-services/issues/42 — remains OPEN. Contract freeze and implementation gates are not closed.
-- Do not infer a current exact branch SHA from historical comments; re-fetch PR metadata/workflow evidence before making an exact-head claim. The latest reported Docs run failed before executable steps/logs (steps=null, logs_url=null): validation NOT VERIFIED, not PASS.
+- **PR #79 — public frontend integration candidate:** https://github.com/telar-lab/hossein-mahdavi-services/pull/79. Draft/open/unmerged. Exact head: b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62. Web Quality run #473 passed: 46 source tests, zero dependency vulnerabilities, lint, type-check and Next.js production build; 19 static pages generated. Browser Quality run #386 passed: 37 tests, 4 expected skips (cross-browser axe checks intentionally run in Chromium). Documentation Quality #754 passed. The frontend is a candidate branch, not integrated into main or Production. Public content and routes retain fail-closed gates where owner facts/approval are missing.
+- **PR #84 — lifecycle/idempotency baseline:** Draft/open/unmerged. Parent branch for PR #85; no merge or implementation authorization is implied.
+- **PR #85 — full Phase 1 API contract continuation:** https://github.com/telar-lab/hossein-mahdavi-services/pull/85. Draft/open/unmerged, stacked on PR #84. Exact head: d842ee0290c6ed2c955d5fca04443993a0b309ed. Documentation Quality #929 / 52155914768, job 161277459917: 53 Python tests passed, OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK, repository docs validation passed.
+- **Issue #42:** OPEN/BLOCKING for implementation, legal/privacy, host/security and operational evidence gates. Its authorized HTTP contract coverage is now represented; it must remain open until runtime/evidence gates close.
+- No PR #79/#84/#85 is merged. No Staging/Production release is evidenced.
 
 ## 2. Phase 1 product boundary
 
-Phase 1 includes a public service website, one protected administrator, website-submitted service requests, request lifecycle operations, content management for services/portfolio/blog/business settings, and provider-neutral transactional notifications with SMS as the first channel. It excludes full CRM, customer portal, dispatch/work orders, scheduling, accounting, inventory, ecommerce/payments, marketing/bulk SMS, inbound SMS/WhatsApp capture, mobile apps and AI automation.
+Phase 1 includes a Persian public service website, one protected administrator, website-submitted service requests and their lifecycle, CMS for services/portfolio/articles/business settings, and provider-neutral transactional notifications with SMS as the first channel.
 
-Actual delivery remains PARTIAL:
-- Public Home, About, Services, Contact, Blog, Portfolio and Request-related public routes are represented in the frontend branch with content/activation gates as documented.
-- Service-detail routes remain disabled/noindex pending approved exact service catalogue.
-- Request submission remains inactive; no live request persistence.
-- Backend/API, database migrations, admin authentication, admin dashboard/request workflow and CMS are NOT implemented.
-- Portfolio and Blog are static empty states; no approved case studies/articles or CMS.
-- No Staging or Production release is evidenced.
+Explicit exclusions: full CRM, customer accounts, technician dispatch/work orders, scheduling, accounting, inventory, ecommerce/payments, marketing/bulk SMS, inbound SMS capture, WhatsApp automation, mobile app, AI automation, customer request-image uploads/attachments, media-library purge UI, standalone category CRUD and manual redirect CRUD.
 
-## 3. Canonical contract decisions reconciled to PRD
+Canonical content and service data must be real and approved. Empty portfolio/article collections are valid. No fabricated client logos, customers, projects, dates, credentials, warranties, performance claims, service coverage or testimonials may be published.
 
-1. Request status machine values: new, reviewing, contact_needed, in_progress, completed, cancelled. The owner-authorized graph is new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled. completed/cancelled are terminal; no Phase 1 reopen. Persian labels are presentation copy.
-2. Service is required for every submitted request; generic/no-service requests are excluded. Only active/published approved services may be selected.
-3. Public routes are /blog and /blog/[slug]; admin routes are /admin/blog, /admin/blog/new, /admin/blog/[id]/edit; API resource is /api/v1/articles. No public /articles route is implied.
-4. Preferred contact means optional preferred **time**, not a channel: stable enum morning/midday/afternoon for Asia/Tehran windows 08:00–12:00, 12:00–16:00, 16:00–20:00; null means no preference and is not an appointment.
-5. Customer request-image uploads are excluded from Phase 1. No request attachment field, endpoint, relation, storage object, UI control or migration exists. Any future reintroduction requires a formal phase/scope change, verified host/private-storage evidence and a separate security contract.
-6. General mutable admin notes are resolved as excluded from Phase 1. Only the optional append-only note attached to a specific status-history event remains in scope; reintroduction requires a formal owner-approved scope/data-model change.
+## 3. Canonical product and technical decisions
 
-## 4. Remaining evidence and operational gates
+1. Request status values: new, reviewing, contact_needed, in_progress, completed, cancelled. Owner-authorized graph: new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled. completed/cancelled are terminal; Phase 1 has no reopen.
+2. Service is required for every submitted request. Only active + published approved services may be selected. Service activation is independent from publication.
+3. Preferred contact means optional time window, not a channel: morning/midday/afternoon for Asia/Tehran windows 08:00–12:00, 12:00–16:00, 16:00–20:00. Null means no preference and is not an appointment.
+4. Every accepted request receives a unique 22-character Base58 CSPRNG reference with at least 128-bit entropy, independent of DB ID. It is returned to the submitter/success screen/receipt SMS. No public reference lookup; reference alone is not authorization.
+5. History actor model: system/admin, nullable administrator FK with SET NULL and immutable non-PII role-label snapshot. General mutable admin notes are excluded; only optional event-scoped status-history note remains.
+6. Customer request-image uploads and attachment delivery are excluded. No field/table/relation/endpoint/storage/UI/migration or admin attachment-read route.
+7. Transactional SMS is in Phase 1. SMS.ir is the preferred first target; the client must supply its own account, sender line, plan/API key and approved live templates. No Otragh/Telar credential reuse. Polling provider reports is the baseline; no webhook assumed.
+8. Services: draft/published/archived + is_active; only published+active is public. Portfolio: real owner-approved projects only; gallery relation detach never purges shared media. Articles: one optional category_id; no many-to-many. Settings: typed allowlist; secrets and client-writable verification flags excluded.
+9. Rich text must be server-sanitized against a strict semantic allowlist. Shared content media is private by default and public only through approved published relations. Published slug changes persist redirect records atomically; Next.js resolves them after commit.
 
-The project owner has delegated product and technical decisions. No customer workshop is required for status transitions, terminal states, history actor model, callback-time options, request-reference disclosure, request-image exclusion or transactional SMS scope.
+## 4. API contract status
 
-Remaining gates are evidence/legal/operational: request/notification/audit retention and lawful basis; client-owned SMS.ir account, approved sender line, plan, API key and live template approval; actual host/domain/runtime and queue/worker/cron support; concrete Sanctum origin/session/CSRF/CORS configuration; numeric rate limits and recovery path; backup/restore, RPO/RTO, log retention and incident ownership; final verified service catalogue, brand assets and approved public content.
+OpenAPI 3.1 at docs/06-api/openapi.yaml contains **62 unique operationIds across 52 paths**. It covers public service requests, public service/portfolio/article/settings reads, admin request lifecycle, browser session/authentication, dashboard, admin service/portfolio/article/settings CRUD and lifecycle, portfolio gallery relation operations, shared content-media upload and transactional notification administration.
 
-The historical client decision request is superseded and marked DO NOT SEND. It is not approval evidence and no customer response is required for the delegated product decisions.
+API contract files synchronized: API Contract, OpenAPI Coverage Matrix, Field Contract Register, Admin API Operation Inventory, Contract Test Matrix, PRD, Database Design, Security, relevant admin UX specs, decision register, Project Status and this handoff.
 
-## 5. Hosting and architecture
+This is a documentation/schema achievement only. It does not mean Laravel endpoints, DB migrations/transactions, Sanctum middleware, rich-text sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS UI, notification outbox/worker or real SMS exist.
 
-ADR-0001 remains the approved architecture baseline: Modular Monolith, Next.js App Router + TypeScript, Laravel 13 + PHP 8.4 target, MySQL 8, REST /api/v1, Laravel Sanctum. Do not change it without a new ADR and explicit approval.
+## 5. Remaining legal, client, host and operational evidence gates
 
-Owner context confirms hosting/server/domain had NOT been purchased as of 2026-12-11. AzarOnline with cPanel is intended direction only. Node/Next.js process support, PHP 8.4, MySQL 8, SSH/Composer, cron/queue workers, private storage, upload/request limits, SSL/DNS and backup/restore remain UNVERIFIED. Do not implement backend or freeze topology/upload transport until evidence exists.
+- Actual service catalogue, confirmed service areas/hours, final public copy, brand asset source/rights, portfolio permissions and editorial approval/reviewer.
+- Purchased AzarOnline/actual hosting plan and evidence for Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, proxy/PHP request limits, SSL/DNS and backups.
+- Domain ownership/DNS, public canonical origin, frontend/API origin topology and final Sanctum cookie/session/CSRF/CORS/stateful-domain/trusted-proxy configuration.
+- Lawful basis/privacy notice, request/notification/audit retention, deletion/anonymization, legal hold and log retention.
+- Client-owned SMS.ir account, approved sender line, commercial plan/API credentials and live template approval.
+- Approved content-media MIME/decoder allowlist, file/dimension/body limits, processing, orphan cleanup, storage provider, CDN/public URL policy after host evidence.
+- Numeric rate limits, admin recovery path, session expiry, backup/restore test, RPO/RTO, incident ownership and rollback/monitoring.
+- Runtime implementation and tests: API auth/policies, DB query/transactions, idempotency/concurrency, sanitizer, media security, redirect loops/cache, public settings privacy, browser/E2E/accessibility/SEO, Staging and client acceptance.
+
+No product decision already delegated to the delivery team should be re-asked. The historical client decision pack is SUPERSEDED / DO NOT SEND.
 
 ## 6. Required sequence
 
-1. Obtain owner/client decisions and verified service/public-content facts.
-2. Verify actual host plan and runtime capabilities when purchased.
-3. Close Issue #42: complete the remaining OpenAPI 3.1 resource schemas (the request/notification slice already exists), runtime contract tests, privacy/retention, host/worker, auth/session, rate-limit and backup/restore evidence.
-4. Complete accepted G4 design handoff before any further application UI/CSS work.
-5. Implement backend/admin authentication and end-to-end request persistence only after gates close.
-6. Implement admin request lifecycle and CMS, then integrate public content/request UI.
-7. Run exact-head CI, integration/security/E2E/accessibility/SEO QA, Staging, backup/restore and client acceptance.
-8. Production only with explicit owner authorization.
+1. Review PR #79 against current G4/independent design, accessibility, content and release controls; resolve its open comments and merge dependencies without bypassing checks.
+2. Verify actual host/domain capabilities and close legal/privacy/security/operations gates.
+3. Implement backend schema/migrations and runtime endpoints against the 62-operation OpenAPI contract; run DB/API/auth/idempotency/concurrency tests.
+4. Implement rich-text sanitizer, shared media upload/storage/delivery, transactional slug redirects and cache revalidation.
+5. Implement admin login/session, dashboard, requests, CMS/settings and notification admin UI.
+6. Implement outbox/worker, SMS.ir adapter/polling and client-owned live provider setup only after credentials/line/templates are approved.
+7. Integrate frontend with real APIs; verify empty/approved content states, forms, SEO, privacy and security.
+8. Run exact-head CI, runtime integration/security/E2E/accessibility tests, Staging, backup/restore and client acceptance.
+9. Production only with explicit owner authorization and verified rollback/monitoring.
 
 ## 7. Governance and validation boundaries
 
-- No merge of PR #43 or #48, no Production deployment, DNS/domain, billing, backend/API/database/auth or infrastructure changes without explicit approval.
-- Do not weaken workflows or tests to obtain a green check.
-- GitHub Actions runner failures before executable steps are infrastructure/runner evidence, not application test failure and not PASS. Current validation status remains NOT VERIFIED until executable steps and exact-head success are visible.
-- Vercel Preview rate-limit errors do not establish application build correctness. Do not buy/upgrade or change billing.
-- G4 remains BLOCKED. No browser visual QA, accessibility, responsive or screen-reader pass is claimed.
-- Keep this handoff, Project Status, Document Transfer Register, Event Log, PR comments and Notion synchronized after material work.
+- No merge, Production deployment, DNS/domain, billing, provider purchase/activation, destructive data operation or secret provisioning without applicable owner authorization.
+- PR #79, #84 and #85 remain Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING.
+- Do not weaken workflows or tests to obtain a green check. Report CI against the exact head only.
+- Frontend CI success is not backend/API/runtime validation. Documentation/OpenAPI CI is not runtime endpoint validation. A Preview is not Staging or Production.
+- Keep Project Status, Event Log, Dependencies, Control Register, PR/Issue comments, Notion and this handoff synchronized after material work.
 
 ## 8. Canonical working documents
 
-- Product audit: docs/01-product/PRD-CONFORMANCE-AUDIT-2026-12-14.md
-- Contract reconciliation: docs/04-architecture/CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md
-- Decision register: docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md
-- Owner/client decision request (unsent): docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md
-- DB design and FK matrix: docs/05-database/DATABASE-DESIGN.md, docs/05-database/FOREIGN-KEY-AND-DELETE-MATRIX.md
-- API contract/coverage: docs/06-api/API-CONTRACT.md, docs/06-api/openapi.yaml (scoped OpenAPI 3.1), docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
-- UX/G4: docs/02-ux/UX-FOUNDATION-AND-DESIGN-GATE-RECONCILIATION.md, docs/02-ux/DAMA-GOSTAR-ART-DIRECTION-V2.md
+- PRD: docs/01-product/PRD-BASELINE.md
+- Project Status: docs/00-project-overview/PROJECT-STATUS.md
+- Decision Register: docs/04-architecture/PHASE-1-CONTRACT-DECISION-REGISTER.md
+- Database Design: docs/05-database/DATABASE-DESIGN.md
+- API Contract/OpenAPI: docs/06-api/API-CONTRACT.md, docs/06-api/openapi.yaml
+- OpenAPI Coverage: docs/06-api/OPENAPI-CONTRACT-COVERAGE.md
+- Field Register: docs/06-api/PHASE-1-API-FIELD-CONTRACT-REGISTER.md
+- Operation Inventory: docs/06-api/PHASE-1-ADMIN-API-OPERATION-INVENTORY.md
+- Contract Test Matrix: docs/06-api/PHASE-1-CONTRACT-TEST-MATRIX.md
+- Security: docs/07-security/AUTHENTICATION-AND-SECURITY.md
+- Media/Redirect boundary: docs/06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md
 - Event Log: docs/engineering/event-log.md
-
+- Dependencies: docs/engineering/dependencies.md
+- Control Register: docs/engineering/control-register.md
 
 ## 9. API test-design continuation — 2026-12-14
 
