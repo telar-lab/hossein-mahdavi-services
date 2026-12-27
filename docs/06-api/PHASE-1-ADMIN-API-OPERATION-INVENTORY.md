@@ -35,10 +35,10 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | adminSessionRead | GET `/api/v1/auth/me` | Current admin identity | Admin session | AUTH-001/007 |
 | adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006 |
 | adminDashboardRead | GET `/api/v1/admin/dashboard` | Dashboard summary/recent requests | Admin session | DASH-001; AUTH-001/007 |
-| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001 |
-| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002 |
-| adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; transition decision |
-| adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007/009 |
+| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001; OpenAPI `listAdminServiceRequests` |
+| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
+| adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; owner-authorized graph; OpenAPI `changeAdminServiceRequestStatus` |
+| adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007/009; OpenAPI `listAdminServiceRequestHistory` |
 | adminRequestAttachmentRead | GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Authenticated private attachment delivery | Admin session + per-record authorization | MED-006–009/023; per-request authorization |
 | adminServiceList | GET `/api/v1/admin/services` | Search/filter/sort/paginate services | Admin session | SVC-009; AUTH-001 |
 | adminServiceCreate | POST `/api/v1/admin/services` | Create Draft/Inactive service | Admin session + CSRF | SVC-010 |
@@ -80,6 +80,16 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | publicArticleCategoryList | GET `/api/v1/article-categories` | Active public article categories | Public | PUB-011 |
 | publicServiceRequestCreate | POST `/api/v1/service-requests` | Public request submission | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
 | publicRedirectResolve | GET path resolution at Next.js edge/server | Resolve approved old slug to canonical destination | Public read | RED-005–008 |
+
+### 3.1a Machine-readable request-operation status — 2026-12-27
+
+The following four request-administration operations now have concrete OpenAPI 3.1 paths, operationIds, typed DTOs, auth/CSRF declarations, cache classification, query parameters and stable error responses:
+- `adminRequestList` → `listAdminServiceRequests`
+- `adminRequestRead` → `getAdminServiceRequest`
+- `adminRequestStatusChange` → `changeAdminServiceRequestStatus`
+- `adminRequestHistoryRead` → `listAdminServiceRequestHistory`
+
+Their internal unsigned BIGINT identifiers are serialized as decimal strings. The list query contract and date/order semantics are specified in the Field Contract Register and OpenAPI Coverage Matrix. Request detail excludes embedded history to keep payloads bounded; history has its own paginated endpoint. This does not close runtime auth, transaction, privacy-retention or rate-limit gates.
 
 ## 4. UX-to-data conflict decisions
 
