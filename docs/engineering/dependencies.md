@@ -285,3 +285,19 @@ End-to-end Phase 1 progress estimate remains 42% on the weighted milestone model
 Latest synchronized PR #85 branch head: f2016be17b265bd3418a2683aff8a73d4d41db72. Documentation Quality run #947 / 52157015794, job 161280924629: SUCCESS; 56 Python tests passed; pinned OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded. This is the latest exact-head evidence for the 62-operation/52-path Phase 1 HTTP contract and the continuity documents.
 
 PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. PR #79 frontend candidate remains Draft/open/unmerged with exact-head Web Quality #473, Browser Quality #386 and Documentation Quality #754 passing as recorded above. No merge, backend implementation, migrations, runtime auth, admin CMS, worker, live SMS, Staging or Production release occurred. Overall weighted Phase 1 estimate remains 42%.
+
+
+## CHG-001 — Transactional notifications: scope and dependency record — 2026-12-28
+
+The owner-authorized 2026-12-27 decision makes provider-neutral transactional notifications/SMS part of Phase 1; it supersedes the earlier blanket automated-SMS exclusion only for request receipt/status notices and restricted internal alerts.
+
+**Critical dependencies before runtime work or activation:**
+- Verified Dama-specific hosting plan and evidence of persistent DB/runtime plus cron/worker/process capability, secure secret storage, monitoring and backup/restore.
+- Client-owned provider account, verified sender line, plan/API credentials and approved live templates. No Telar/Otragh credentials or account reuse.
+- Approved privacy notice/lawful basis, message purpose, data minimisation and request/notification/audit retention for the actual operating jurisdiction.
+- Transactional outbox and provider adapter implementation, deduplication, bounded retries, delivery report polling, provider pause control and admin-inbox fallback.
+- Exact-head API/DB/integration/security tests and Staging verification before activation.
+
+**Commercial boundary:** the recorded 30,000,000 toman amount and 18–28 working-day estimate are not amended by this technical decision. Provider account/line/plan/message usage remain separate third-party charges. No incremental fee or unchanged delivery-date promise is inferred; schedule reforecast depends on verified host/provider/legal inputs.
+
+No runtime work, provider purchase, credentials, live send, merge or deployment is evidenced. Issue #42 remains OPEN/BLOCKING.
