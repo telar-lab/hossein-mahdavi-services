@@ -46,9 +46,9 @@ The public website and functional single-admin panel are both part of Phase 1. T
 
 ## Scope boundaries
 
-Phase 1 excludes full CRM, customer accounts, technician roles/dispatch/work orders, appointment scheduling, accounting, inventory, ecommerce, payments, automated SMS, automatic WhatsApp/call ingestion, mobile apps, AI/advanced automation, ongoing SEO services and advertising.
+Phase 1 excludes full CRM, customer accounts, technician roles/dispatch/work orders, appointment scheduling, accounting, inventory, ecommerce, payments, marketing/promotional/bulk SMS, inbound SMS capture, automatic WhatsApp/call ingestion, mobile apps, AI/advanced automation, ongoing SEO services and advertising.
 
-The approved architecture remains Next.js App Router + TypeScript (SSR/SSG/ISR) with Laravel 13 + PHP 8.4, MySQL 8, REST /api/v1 and Laravel Sanctum, targeting AzarOnline cPanel subject to purchased-plan verification. Backend/API/DB/authentication, request persistence and private attachment work remain blocked by Issue #42 until the required contract decisions, hosting evidence and executable contract/security tests are complete.
+The approved architecture remains Next.js App Router + TypeScript (SSR/SSG/ISR) with Laravel 13 + PHP 8.4, MySQL 8, REST /api/v1 and Laravel Sanctum, targeting AzarOnline cPanel subject to purchased-plan verification. Backend/API/DB/authentication and request persistence remain unimplemented under Issue #42. Customer request-image attachments are excluded from Phase 1; shared admin content-media is included in the approved API contract but remains host/security-gated.
 
 ## Acceptance evidence
 
@@ -173,3 +173,12 @@ Exact-head evidence:
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots across 360/768/1440.
 - PR #79 remains Draft/unmerged. Issue #80 is closed after acceptance. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Scope amendment — transactional notifications supersede earlier SMS exclusion (2026-12-28)
+
+The Phase 1 exclusion list above is amended by the later owner-authorized decision dated 2026-12-27 in `docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md`. **Transactional notifications with SMS as the first channel are included in Phase 1.** This includes customer request receipt/status notices and restricted internal operational alerts through a provider-neutral outbox/adapter. The earlier phrase "automated SMS" is superseded only to this limited extent.
+
+Marketing/promotional/bulk SMS, inbound SMS capture, SMS-based login, public request lookup, arbitrary bulk composer, WhatsApp/call ingestion and appointment promises remain excluded. Provider account, sender line, plan, credentials, templates and live sends are not procured or activated by this scope decision; client ownership and Issue #42 gates still apply.
+
+This amendment does not alter the accepted homepage visual baseline, authorize a public UI redesign, change the commercial agreement, or authorize merge/deployment. Customer request-image uploads remain excluded; shared admin content-media is a distinct, approved Phase 1 capability and remains gated by host/security implementation.
