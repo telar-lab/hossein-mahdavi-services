@@ -401,3 +401,12 @@ End-to-end Phase 1 progress estimate remains 42% on the weighted milestone model
 Latest synchronized PR #85 branch head: f2016be17b265bd3418a2683aff8a73d4d41db72. Documentation Quality run #947 / 52157015794, job 161280924629: SUCCESS; 56 Python tests passed; pinned OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded. This is the latest exact-head evidence for the 62-operation/52-path Phase 1 HTTP contract and the continuity documents.
 
 PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. PR #79 frontend candidate remains Draft/open/unmerged with exact-head Web Quality #473, Browser Quality #386 and Documentation Quality #754 passing as recorded above. No merge, backend implementation, migrations, runtime auth, admin CMS, worker, live SMS, Staging or Production release occurred. Overall weighted Phase 1 estimate remains 42%.
+
+ 
+## 2026-12-28 — WebKit skip-link correction and host evidence recheck
+
+PR #79 advanced to exact head `18bec060496a00a011261c17d426b1487b19be28` with a focused `:focus-visible` reveal rule and a behavior-based Playwright assertion that the keyboard-focused skip link is fully in the viewport. Exact-head CI: Web Quality #52266272022 SUCCESS (46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages); Browser Quality #52266271961 SUCCESS (38 passed / 4 documented skips, including first-attempt WebKit skip-link pass, no flaky retry); Documentation Quality #52266272072 SUCCESS. Evidence artifact #18036573964 (SHA-256 `628d026207a5e6eac134fbfafbdb74491c9aa063878ecbf4833c74cc7610acb1`).
+
+Vercel deployment history returned zero deployments since 2026-12-28 00:00 UTC after the branch commits. No Preview URL, merge, alias/DNS change or Production release is claimed.
+
+A fresh GitHub/Notion evidence search did not locate a purchased hosting plan or newer host capability proof. The latest recorded owner context says hosting/server/domain had not been purchased as of 2026-12-11; AzarOnline/cPanel remains intended direction only. Exact plan, persistent Node, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, request limits, SSL/DNS and backup/restore remain unverified. Issue #42 remains OPEN/BLOCKING. Weighted Phase 1 progress remains 42.3%; the quality correction is not counted as a material milestone increase.
