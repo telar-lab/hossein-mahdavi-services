@@ -14,7 +14,7 @@ final class Service extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'category_id', 'title', 'slug', 'summary', 'description', 'status',
+        'category_id', 'title', 'slug', 'summary', 'description', 'featured_media_id', 'status',
         'is_active', 'display_order', 'seo_title', 'seo_description', 'published_at',
     ];
 
