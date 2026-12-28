@@ -12,7 +12,8 @@ test("keyboard users can reveal and activate the skip-to-content link", async ({
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeVisible();
 
-  await expect(skipLink).toHaveCSS("transform", "none");
+  // Assert the keyboard-accessible outcome, not a browser-specific transform serialization.
+  await expect(skipLink).toBeInViewport({ ratio: 1 });
   const focusedStyle = await skipLink.evaluate((element) => {
     const style = getComputedStyle(element);
     return {
