@@ -101,28 +101,57 @@ return new class extends Migration
             $table->index(['service_request_id', 'created_at', 'id']);
         });
 
+        Schema::create('notification_templates', function (Blueprint $table): void {
+            $table->id();
+            $table->string('event_key', 100);
+            $table->string('channel', 16);
+            $table->string('locale', 12);
+            $table->unsignedSmallInteger('version');
+            $table->longText('body');
+            $table->string('provider_template_id')->nullable();
+            $table->string('status', 24)->default('draft');
+            $table->timestamps();
+            $table->unique(['event_key', 'channel', 'locale', 'version'], 'notification_template_version_unique');
+        });
+
         Schema::create('notification_outbox', function (Blueprint $table): void {
             $table->id();
-            $table->string('event_key', 80);
+            $table->string('event_key', 100);
             $table->string('aggregate_type', 80);
             $table->unsignedBigInteger('aggregate_id');
             $table->char('notification_key_hash', 64)->unique();
             $table->string('recipient_type', 24);
-            $table->longText('recipient_reference_encrypted');
-            $table->string('template_key', 100);
-            $table->unsignedSmallInteger('template_version')->default(1);
-            $table->longText('payload_encrypted');
+            $table->longText('recipient_ref_encrypted');
+            $table->foreignId('template_version_id')->nullable()->constrained('notification_templates')->restrictOnDelete();
+            $table->longText('payload_snapshot_encrypted');
             $table->string('status', 24)->default('pending');
             $table->timestamp('available_at')->useCurrent();
             $table->timestamp('lease_expires_at')->nullable();
             $table->timestamps();
             $table->index(['status', 'available_at']);
         });
+
+        Schema::create('notification_attempts', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('notification_id')->constrained('notification_outbox')->restrictOnDelete();
+            $table->unsignedSmallInteger('attempt_number');
+            $table->string('provider_key', 48);
+            $table->string('provider_message_id')->nullable();
+            $table->string('status', 24);
+            $table->string('safe_result_code', 80)->nullable();
+            $table->timestamp('submitted_at')->nullable();
+            $table->timestamp('completed_at')->nullable();
+            $table->timestamp('next_retry_at')->nullable();
+            $table->timestamp('created_at')->useCurrent();
+            $table->unique(['notification_id', 'attempt_number'], 'notification_attempt_number_unique');
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('notification_attempts');
         Schema::dropIfExists('notification_outbox');
+        Schema::dropIfExists('notification_templates');
         Schema::dropIfExists('request_status_histories');
         Schema::dropIfExists('service_requests');
         Schema::dropIfExists('services');
