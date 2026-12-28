@@ -474,3 +474,24 @@ The OpenAPI 3.1 contract now represents the authorized public/admin content oper
 
 ### 16.5 Test evidence boundary
 These are acceptance scenarios, not passed runtime tests. The current CI executes documentation/schema consistency tests and OpenAPI validation only. Laravel auth/policies, SQL/transactions, sanitizer, file decoder/storage, redirect resolution, public cache, Next.js browser behavior and real host topology require implementation and separate test jobs.
+
+
+## 8. Data lifecycle and privacy test suite — 2026-12-28
+
+The normative data inventory and policy gates are defined in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). The following are test-design cases only; no runtime behavior or policy duration is implied.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| PRIV-001 | Public/admin DTO field inventory | Only approved fields are returned; no internal IDs, storage paths, secrets, private URLs or unnecessary personal metadata | Contract + implementation |
+| PRIV-002 | Request phone used for messaging | Phone is used only for approved transactional service notices; no marketing/bulk route and no inferred marketing consent | Scope + implementation |
+| PRIV-003 | Request deletion/anonymization | Approved request fields and linked history/notification data follow the approved policy; required non-PII accountability evidence is preserved as approved | Decision + implementation |
+| PRIV-004 | Legal hold active | Deletion is suspended only for the documented scope and authorized hold; access is restricted and release is auditable | Legal decision + implementation |
+| PRIV-005 | Retention scheduler | No record is deleted before its approved trigger/period; no destructive scheduler is enabled while policy values are unresolved | Decision + implementation |
+| PRIV-006 | Backup expiry and restore | Backup lifecycle follows approved schedule; restore reconciliation reapplies completed deletion/anonymization actions | Host + owner + implementation |
+| PRIV-007 | Notification lifecycle | Recipient/payload/attempt/provider metadata follows approved retention and request-linkage policy; rendered message bodies are not retained by default | Decision + provider + implementation |
+| PRIV-008 | Sensitive log redaction | Passwords, tokens, cookies, provider credentials, raw idempotency keys, HMAC fingerprints, request bodies and unnecessary PII are absent | Security + implementation |
+| PRIV-009 | Administrator disablement | Active sessions are revoked and disabled accounts cannot read private records | Implementation |
+| PRIV-010 | Media orphan cleanup | Referenced assets are never deleted; only eligible unreferenced media is cleaned under an approved policy | Media policy + implementation |
+| PRIV-011 | Privacy request workflow | Access/correction/deletion request handling follows the approved jurisdictional process and verifies requester identity | Legal decision + implementation |
+
+These tests become executable only after their corresponding policy/contract gates close. Do not mark the matrix rows passed from documentation alone.
