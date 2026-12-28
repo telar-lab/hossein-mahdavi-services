@@ -661,3 +661,13 @@ No backend, migrations, runtime auth, admin UI, worker, provider procurement/act
 - Hosting evidence remains missing and Dama-specific. No Otragh hosting material is reused.
 - G4 remains IN PROGRESS pending manual screen-reader/200% zoom, interaction-state/focus review, independent review and client/owner acceptance. Issue #42 remains OPEN/BLOCKING.
 - No backend/runtime, migrations, admin UI, worker, provider purchase/activation, live SMS, merge, Vercel deployment, Staging or Production release occurred. Weighted Phase 1 progress remains 42.3%.
+
+
+## Main-branch governance readback — 2026-12-28
+
+- GitHub `branches/main` reports `protected=false`, `protection.enabled=false`, required checks `enforcement_level=off`, and empty required contexts/checks.
+- Repository rulesets endpoint returns `[]`.
+- Direct branch-protection endpoint is inaccessible to the connected integration (403); the branch resource response independently confirms protection is disabled.
+- Issue #33 now records the evidence and remains OPEN for owner/admin configuration and read-back.
+- No repository setting, visibility or billing change was made. No paid-plan upgrade is proposed.
+- PR #79 and #85 remain Draft/open/unmerged. Their exact-head CI success is not a substitute for enforced merge protection.
