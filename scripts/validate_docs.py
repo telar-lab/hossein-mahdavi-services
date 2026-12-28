@@ -20,6 +20,7 @@ REQUIRED_FILES = (
     "docs/06-api/API-CONTRACT.md",
     "docs/07-security/AUTHENTICATION-AND-SECURITY.md",
     "docs/07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md",
+    "docs/07-security/PHASE-1-THREAT-MODEL.md",
 )
 LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
 REFERENCE_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
