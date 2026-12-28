@@ -1,7 +1,7 @@
 # Database Design — HM-SERVICE-001
 
-**Version:** 1.0.0 — reconciled baseline  
-**Status:** Logical model; migrations must wait for architecture and retention decisions.
+**Version:** 1.0.1 — reconciled logical model  
+**Status:** Logical model aligned with accepted ADR-0001 and Phase 1 data contracts; schema implementation may proceed for the defined Phase 1 entities. Policy-dependent retention/deletion automation remains blocked until retention, legal-hold and backup-expiry decisions are approved; no durations or destructive cleanup behavior may be inferred.
 
 ## 1. Design principles
 

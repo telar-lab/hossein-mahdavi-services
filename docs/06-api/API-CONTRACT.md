@@ -1,7 +1,7 @@
 # API Contract and Communication Standards — HM-SERVICE-001
 
-**Version:** 1.0.3 — owner-delegated lifecycle and transactional notification contract  
-**Status:** Contract baseline; scoped OpenAPI 3.1 request/notification slice exists and validates in CI. Remaining Phase 1 endpoint schemas and runtime gates must close before implementation.
+**Version:** 1.0.4 — complete Phase 1 HTTP contract inventory, aligned with OpenAPI 3.1  
+**Status:** Contract baseline; all authorized Phase 1 HTTP operations are inventoried in OpenAPI 3.1 (62 unique operationIds across 52 paths). Backend implementation may proceed against this contract, subject to the separate runtime, security, privacy/legal and hosting gates in Issue #42.
 
 ## 1. Conventions
 
