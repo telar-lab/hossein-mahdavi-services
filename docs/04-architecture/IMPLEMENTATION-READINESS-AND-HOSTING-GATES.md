@@ -306,3 +306,18 @@ No backend runtime, migrations, admin UI, worker, provider procurement/activatio
 **Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
 
 **Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## 9. Privacy/data lifecycle implementation gate — 2026-12-28
+
+The Phase 1 data inventory and control design is now centralized in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md), with explicit test IDs PRIV-001–PRIV-011 in the Contract Test Matrix.
+
+Gate 0/3 must distinguish engineering-safe work from policy-dependent work:
+
+- Engineering may proceed with data minimization, server-side authorization, safe DTO boundaries, secret/log redaction, append-only audit design and non-destructive test scaffolding.
+- Do not set retention periods, legal basis, jurisdiction, controller identity, public privacy wording, legal-hold authority, backup expiry, RPO/RTO or incident reporting deadlines by assumption.
+- Do not implement destructive retention/deletion jobs or automatic cleanup schedules until their policy triggers and durations are approved.
+- Before Production, prove that deletion/anonymization covers linked request history and notification/provider metadata and that backup restore cannot silently reintroduce deleted records.
+- The client/controller and appropriate legal reviewer must approve the jurisdiction-specific processing and telecom/privacy terms. The user's current physical location is not evidence of the project's operating jurisdiction.
+
+This refinement does not close Issue #42 or authorize Production processing. Legal/privacy decisions and operational evidence remain blocking gates.
