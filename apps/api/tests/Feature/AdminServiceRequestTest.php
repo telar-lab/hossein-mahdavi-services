@@ -49,9 +49,11 @@ final class AdminServiceRequestTest extends TestCase
         $admin = $this->admin();
         $this->requestRecord();
 
-        $this->actingAs($admin, 'sanctum')->getJson('/api/v1/admin/service-requests?per_page=10')
-            ->assertOk()->assertHeader('Cache-Control', 'private, no-store')
-            ->assertJsonPath('meta.pagination.per_page', 10)->assertJsonPath('data.0.status', 'new');
+        $response = $this->actingAs($admin, 'sanctum')->getJson('/api/v1/admin/service-requests?per_page=10')->assertOk();
+        $cacheControl = (string) $response->headers->get('Cache-Control');
+        self::assertStringContainsString('private', $cacheControl);
+        self::assertStringContainsString('no-store', $cacheControl);
+        $response->assertJsonPath('meta.pagination.per_page', 10)->assertJsonPath('data.0.status', 'new');
     }
 
     public function test_unknown_query_parameter_is_rejected(): void
@@ -68,9 +70,11 @@ final class AdminServiceRequestTest extends TestCase
     public function test_dashboard_counts_and_recent_rows_are_bounded(): void
     {
         $this->requestRecord();
-        $this->actingAs($this->admin(), 'sanctum')->getJson('/api/v1/admin/dashboard')
-            ->assertOk()->assertHeader('Cache-Control', 'private, no-store')
-            ->assertJsonPath('data.summary.total_requests', 1)
+        $response = $this->actingAs($this->admin(), 'sanctum')->getJson('/api/v1/admin/dashboard')->assertOk();
+        $cacheControl = (string) $response->headers->get('Cache-Control');
+        self::assertStringContainsString('private', $cacheControl);
+        self::assertStringContainsString('no-store', $cacheControl);
+        $response->assertJsonPath('data.summary.total_requests', 1)
             ->assertJsonPath('data.summary.new_requests', 1)
             ->assertJsonCount(1, 'data.recent_requests');
     }

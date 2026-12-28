@@ -47,7 +47,6 @@ final class PublicServiceRequestController
         ]);
 
         $idempotencyKey = trim((string) $request->header('Idempotency-Key', ''));
-
         if (! Str::isUuid($idempotencyKey)) {
             return $this->error('A valid Idempotency-Key UUID is required.', 'VALIDATION_ERROR', 422, [
                 'Idempotency-Key' => ['A valid UUID is required.'],
@@ -55,7 +54,6 @@ final class PublicServiceRequestController
         }
 
         $secret = config('services.idempotency_fingerprint_key');
-
         if (! is_string($secret) || strlen($secret) < 32) {
             return $this->error('Request intake is temporarily unavailable.', 'SERVICE_UNAVAILABLE', 503);
         }
@@ -84,10 +82,7 @@ final class PublicServiceRequestController
         $keyHash = $fingerprinter->hashKey($idempotencyKey);
         $payloadFingerprint = $fingerprinter->fingerprint($normalized);
         $existing = ServiceRequest::query()->where('idempotency_key_hash', $keyHash)->first();
-
-        if ($existing !== null) {
-            return $this->resolveReplay($existing, $payloadFingerprint);
-        }
+        if ($existing !== null) return $this->resolveReplay($existing, $payloadFingerprint);
 
         $service = Service::query()
             ->whereKey($normalized['service_id'])
@@ -105,9 +100,16 @@ final class PublicServiceRequestController
             $record = DB::transaction(function () use ($normalized, $service, $keyHash, $payloadFingerprint, $fingerprintVersion): ServiceRequest {
                 $reference = $this->referenceGenerator->generate();
                 $record = ServiceRequest::query()->create([
-                    ...$normalized,
-                    'request_reference' => $reference,
+                    'full_name' => $normalized['full_name'],
+                    'normalized_phone' => $normalized['phone'],
+                    'service_id' => $normalized['service_id'],
                     'service_title_snapshot' => $service->title,
+                    'city' => $normalized['city'],
+                    'area' => $normalized['area'],
+                    'address' => $normalized['address'],
+                    'description' => $normalized['description'],
+                    'preferred_contact_time' => $normalized['preferred_contact_time'],
+                    'request_reference' => $reference,
                     'idempotency_key_hash' => $keyHash,
                     'idempotency_payload_fingerprint' => $payloadFingerprint,
                     'idempotency_fingerprint_version' => $fingerprintVersion,
@@ -146,11 +148,7 @@ final class PublicServiceRequestController
             });
         } catch (QueryException $exception) {
             $raced = ServiceRequest::query()->where('idempotency_key_hash', $keyHash)->first();
-
-            if ($raced !== null) {
-                return $this->resolveReplay($raced, $payloadFingerprint);
-            }
-
+            if ($raced !== null) return $this->resolveReplay($raced, $payloadFingerprint);
             throw $exception;
         } catch (Throwable $exception) {
             report($exception);
