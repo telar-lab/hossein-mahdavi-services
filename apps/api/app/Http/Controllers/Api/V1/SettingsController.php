@@ -154,7 +154,7 @@ final class SettingsController
         }
 
         $address = null;
-        if ((bool) $get('address_is_public', false)) {
+        if ($get('address') !== null) {
             $parts = array_filter([
                 $get('address'),
                 $get('address_city'),
@@ -195,7 +195,7 @@ final class SettingsController
     private function isPublic(string $key, mixed $value, array $merged): bool
     {
         if (! in_array($key, self::PUBLIC_KEYS, true)) return false;
-        if ($key === 'address') return (bool) ($merged['address_is_public'] ?? false);
+        if (in_array($key, ['address', 'address_city', 'address_postal_code'], true)) return (bool) ($merged['address_is_public'] ?? false);
         if ($key === 'address_is_public') return false;
         if ($key === 'whatsapp_phone') return (bool) ($merged['whatsapp_enabled'] ?? false);
         if ($key === 'whatsapp_enabled') return (bool) $value && trim((string) ($merged['whatsapp_phone'] ?? '')) !== '';
