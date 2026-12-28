@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\PortfolioController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\MediaController;
 use App\Http\Controllers\Api\V1\PublicServiceRequestController;
 use App\Http\Controllers\Api\V1\ServiceController;
 use App\Http\Controllers\Api\V1\SettingsController;
@@ -34,6 +35,7 @@ Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(func
     Route::get('/settings', [SettingsController::class, 'adminShow']);
     Route::patch('/settings', [SettingsController::class, 'update']);
 
+    Route::post('/media', [MediaController::class, 'upload']);
     Route::get('/notification-settings', [NotificationController::class, 'settings']);
     Route::patch('/notification-settings', [NotificationController::class, 'updateSettings']);
     Route::post('/notification-settings/test-connection', [NotificationController::class, 'testConnection']);
