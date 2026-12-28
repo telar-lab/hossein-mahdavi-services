@@ -228,3 +228,11 @@ test("disabled contact CTA does not imply public request tracking", async ({ pag
   await expect(page.getByRole("heading", { name: "فرم دریافت اطلاعات هنوز فعال نیست." })).toBeVisible();
   await expect(page.getByText("در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود.")).toBeVisible();
 });
+
+test("global header omits request CTA while online intake is disabled", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator(".site-header");
+
+  await expect(header.getByRole("link", { name: "ثبت درخواست خدمات" })).toHaveCount(0);
+  await expect(header.locator(".header-call")).toBeVisible();
+});
