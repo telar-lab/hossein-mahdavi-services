@@ -370,3 +370,10 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - Added PRIV-001–PRIV-011 to the API Contract Test Matrix for DTO minimization, transactional-only messaging, deletion/anonymization, legal hold, retention automation, backup restore, notification lifecycle, log redaction, admin revocation, media cleanup and privacy requests.
 - This is design and test planning only. No lawful basis, jurisdiction, privacy notice, retention duration, legal-hold authority, RPO/RTO or incident deadline was invented. No destructive deletion/retention scheduler or runtime control was implemented.
 - Issue #42 remains OPEN/BLOCKING. The exact-head Documentation Quality workflow must validate the updated branch before these documents are treated as CI-validated.
+
+
+## Phase 1 threat model — 2026-12-28
+
+- Added `docs/07-security/PHASE-1-THREAT-MODEL.md`, a preliminary STRIDE-oriented threat register covering 18 threats across public intake, admin auth/authorization, PII, XSS, media, redirects, idempotency, SMS/provider, shared-host isolation, CI/supply chain, backups and runtime availability.
+- The key newly explicit risk is shared cPanel cross-project lateral access: separate DB names/users and document roots do not prove process/filesystem isolation if apps share a Unix/cPanel identity. Provider evidence is required before Production; if inadequate, another approved hosting boundary is required.
+- This is design assessment only, not a penetration test or runtime proof. Issue #42 remains OPEN/BLOCKING.
