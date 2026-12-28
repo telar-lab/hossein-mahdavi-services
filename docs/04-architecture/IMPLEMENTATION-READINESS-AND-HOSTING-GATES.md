@@ -326,3 +326,8 @@ This refinement does not close Issue #42 or authorize Production processing. Leg
 ## 10. Shared-host security isolation gate — 2026-12-28
 
 The owner-confirmed shared AzarOnline cPanel account/server creates a cross-project trust boundary. Follow the [Phase 1 Threat Model](../07-security/PHASE-1-THREAT-MODEL.md), especially TH-13. Before Production, verify whether Dama and Otragh have distinct OS/process identities or equivalent enforced isolation, whether one app can read the other's source/env/log/backup files, and whether DB grants, cron/app entries, writable paths and resource limits are isolated. Separate DB names/users and document roots are necessary but do not alone prove process/filesystem isolation. If the provider cannot demonstrate adequate isolation, Production remains blocked pending an approved separate hosting identity/account or another deployment boundary. Any cost/scope impact requires owner review; no hosting change is authorized here.
+
+
+## Exact-head Documentation Quality validation — 2026-12-28
+
+PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
