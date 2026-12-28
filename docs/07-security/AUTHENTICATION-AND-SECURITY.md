@@ -158,3 +158,8 @@ No customer request-image uploads, request attachment table/route/storage/UI or 
 Published slug changes persist redirect records in the same DB transaction as content changes. Reject collisions, self-loops and prohibited cycles/chains. Next.js resolves same-site paths; no external destination or manual redirect CRUD is permitted. Cache revalidation happens after commit.
 
 These are security contract requirements, not implemented middleware, sanitizer, storage, redirect runtime or browser evidence.
+
+
+## 19. Data lifecycle and privacy control matrix — 2026-12-28
+
+The detailed Phase 1 inventory, purpose limitations, data classification, retention/deletion matrix, legal-hold controls, backup/restore deletion consistency, controller/legal evidence checklist and PRIV test gates are maintained in [Data Lifecycle and Privacy Controls](./DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). That document is an engineering control design only; it does not assert a lawful basis, applicable jurisdiction, privacy notice approval or retention duration. No destructive retention/deletion scheduler may be implemented until the corresponding values and triggers are approved. Issue #42 remains OPEN/BLOCKING.
