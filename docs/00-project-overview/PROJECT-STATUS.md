@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.1  
+**Version:** 2.9.2  
 **Status:** Public frontend implementation candidate validated in PR #79; full Phase 1 HTTP API contract represented in PR #85; backend/admin runtime, production hosting and release remain unimplemented/gated  
 **Last reviewed:** 2026-12-28  
 **Project:** Dama Gostar Service Platform  
@@ -685,3 +685,16 @@ Weighted Phase 1 progress remains **42.3% (≈42%)**. The UX/accessibility corre
 The root `PROJECT_RULES.md` is now version 1.1.0. Its earlier blanket automated-SMS exclusion is superseded by the owner-authorized 2026-12-27 Phase 1 transactional-notification decision. Phase 1 includes provider-neutral transactional request/customer-status SMS and restricted internal operational alerts; marketing/promotional/bulk SMS and inbound SMS remain excluded. Customer request-image uploads remain excluded, while shared admin content-media remains a separate approved capability under host/security gates.
 
 The amendment records cost/schedule treatment without implying a commercial change: the 30,000,000 toman and 18–28 working-day baselines remain recorded, third-party provider charges remain separate, and no additional fee or unchanged delivery promise is authorized by the technical decision. Provider/runtime/legal/security dependencies remain under Issue #42. This is documentation/governance alignment only; no provider procurement, live sends, backend/worker implementation, merge or deployment occurred.
+
+
+## Latest exact-head frontend and scope-documentation checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged at `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b`. This is a documentation-only update to `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`, reconciling the later owner-authorized transactional-notification scope decision. No application source or runtime behavior changed.
+
+Exact-head GitHub-hosted CI:
+- Web Quality #52272415486: SUCCESS.
+- Browser Quality #52272415400: SUCCESS across Chromium, Firefox and WebKit; responsive/accessibility/browser checks completed and screenshot artifact uploaded.
+- Documentation Quality #52272415424: SUCCESS.
+- Browser evidence artifact #18041591075; SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`.
+
+The amendment does not alter the accepted homepage visual baseline. G4 remains IN PROGRESS pending manual screen-reader, real browser 200% zoom/reflow, remaining interaction/focus review, independent design review and client/owner acceptance. Editorial/public-content approvals remain open. No admin UI, backend, migrations, runtime auth, worker, live SMS, merge, Vercel deployment, Staging or Production work is claimed. Weighted end-to-end Phase 1 progress remains 42.3%.
