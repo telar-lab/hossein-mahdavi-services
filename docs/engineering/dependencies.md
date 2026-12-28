@@ -325,3 +325,8 @@ No runtime work, provider purchase, credentials, live send, merge or deployment 
 - **Engineering + host + owner:** content-media allowlist/decoder, upload/body limits, private storage, orphan cleanup and publication-aware delivery.
 
 These dependencies are not resolved by documentation. No durations, legal rules or host capabilities are assumed. Destructive retention/deletion automation remains blocked until its policy values and triggers are approved.
+
+
+## Shared-host cross-project isolation dependency — 2026-12-28
+
+- **Host/provider + owner:** prove Dama/Otragh OS/process identity or equivalent account-level isolation, filesystem read boundaries, database grants, cron/app entries, writable paths, backup separation and resource limits. Reference: `docs/07-security/PHASE-1-THREAT-MODEL.md` TH-13. Separate DB names/users and document roots alone are insufficient evidence if both applications execute under the same Unix/cPanel identity. If isolation is inadequate, Production requires another approved hosting boundary and owner review of any cost/scope impact.
