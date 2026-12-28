@@ -1,0 +1,46 @@
+name: Backend quality
+
+on:
+  pull_request:
+    paths:
+      - "apps/api/**"
+      - ".github/workflows/backend-quality.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/api/**"
+      - ".github/workflows/backend-quality.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: PHP 8.4 domain and dependency checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@ec406be512d7077f68eed36e63f4d91bc006edec # v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, pdo_sqlite, pdo_mysql, xml, curl, fileinfo
+          coverage: none
+      - name: Validate Composer manifest
+        run: composer validate --no-check-publish
+      - name: Resolve declared dependencies for this CI run
+        run: composer update --no-interaction --prefer-dist --no-progress
+      - name: Audit resolved dependencies
+        run: composer audit --locked
+      - name: Run domain unit tests
+        run: composer test
