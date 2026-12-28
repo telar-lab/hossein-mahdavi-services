@@ -614,3 +614,18 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - Host evidence remains unresolved: latest recorded owner context says hosting/server/domain had not been purchased as of 2026-12-11; AzarOnline/cPanel is only the intended direction. No exact plan or runtime capability evidence was found in the fresh repository/Notion search.
 - No backend implementation is evidenced or claimed. Issue #42 remains OPEN/BLOCKING for host, legal/privacy, runtime security, provider and operational evidence.
 - Weighted Phase 1 estimate remains 42.3% (≈42%); this quality fix does not justify inflating the end-to-end estimate.
+
+ 
+## Latest handoff — 2026-12-28 (supersedes earlier frontend checkpoint)
+
+- PR #79: Draft/open/unmerged, exact head `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`.
+- Contact CTA wording now describes form activation availability, not request-status lookup. Shared header omits active-request CTA while intake is disabled. Both states have Playwright regression tests.
+- Responsive overflow/reflow coverage includes 320, 360, 390, 768, 1024, 1280 and 1440 CSS px.
+- Exact-head Web Quality #52268556471: SUCCESS (46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages).
+- Exact-head Browser Quality #52268556443: SUCCESS (44 passed / 4 documented skips, Chromium/Firefox/WebKit, no flaky retries).
+- Exact-head Documentation Quality #52268556448: SUCCESS. Artifact #18038482956.
+- Dama's PROJECT_RULES require authoritative CI on GitHub-hosted ubuntu-24.04; the current runs comply. Do not switch this repo to self-hosted/MSI.
+- Vercel history shows zero deployments since 2026-12-28 00:00 UTC after branch pushes. No merge, alias/DNS, Preview URL or Production release is claimed.
+- Hosting evidence remains missing: no Dama-specific plan or purchase proof in repo, Notion, Library or connected Gmail. The old cPanel file found in Library is Otragh-only and must not be reused.
+- G4 remains IN PROGRESS pending manual screen-reader/real 200% zoom, independent review and owner/client acceptance. Issue #42 remains OPEN/BLOCKING.
+- Weighted Phase 1 progress remains 42.3% (≈42%); no backend/runtime, migrations, CMS, live SMS or Staging/Production work is claimed.
