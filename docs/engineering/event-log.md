@@ -448,3 +448,10 @@ Exact-head CI:
 PR #85 governance/API docs branch exact head at this checkpoint: `0aedb0ee83eacc0f7788a4f227fe8081fb8c162b`; Documentation Quality #52272926850 — SUCCESS. This does not validate runtime API/backend behavior.
 
 G4 remains IN PROGRESS pending manual screen-reader and 200% zoom/reflow review, remaining keyboard/focus/interaction-state checks, independent design review and client/owner acceptance. No backend, migrations, admin UI, worker, provider procurement/activation, live SMS, merge, Vercel deployment, Staging or Production occurred. Weighted Phase 1 progress remains 42.3%.
+
+
+## 2026-12-28 — Main branch protection readback
+
+A fresh read-only GitHub API inspection confirms main is not protected: branch resource reports `protected=false`, `protection.enabled=false`, required status checks `enforcement_level=off` and no required contexts/checks; repository rulesets return `[]`. The direct branch-protection endpoint returns 403 to the connected integration. No settings were changed.
+
+Issue #33 now records this confirmed governance gap and remains OPEN for owner/admin configuration and read-back. Passing PR workflows are not enforced merge gates while main is unprotected. PR #79 (`a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b`) and PR #85 (`ec93b1b28d6062714bc1557e9bd64aa153335bfd`) remain Draft/open/unmerged. No paid-plan upgrade, visibility change, settings mutation, merge or deployment occurred.
