@@ -37,7 +37,7 @@ class Phase1ThreatModelTests(unittest.TestCase):
         self.assertIn("Phase 1 Threat Model", self.readiness)
 
     def test_phase1_request_attachments_remain_excluded(self):
-        self.assertIn("request attachments excluded", self.threat)
+        self.assertIn("request attachment delivery are excluded from Phase 1", self.threat)
 
 
 if __name__ == "__main__":
