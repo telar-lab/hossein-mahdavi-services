@@ -625,3 +625,28 @@ End-to-end Phase 1 progress estimate remains 42% on the weighted milestone model
 Latest synchronized PR #85 branch head: f2016be17b265bd3418a2683aff8a73d4d41db72. Documentation Quality run #947 / 52157015794, job 161280924629: SUCCESS; 56 Python tests passed; pinned OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded. This is the latest exact-head evidence for the 62-operation/52-path Phase 1 HTTP contract and the continuity documents.
 
 PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. PR #79 frontend candidate remains Draft/open/unmerged with exact-head Web Quality #473, Browser Quality #386 and Documentation Quality #754 passing as recorded above. No merge, backend implementation, migrations, runtime auth, admin CMS, worker, live SMS, Staging or Production release occurred. Overall weighted Phase 1 estimate remains 42%.
+
+ 
+## Exact-head public frontend accessibility fix and delivery checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged. Its current exact head is `18bec060496a00a011261c17d426b1487b19be28`. Two bounded commits address the WebKit skip-to-content finding:
+- `cd2105059e1f15404a293852daa94ea686bcb78a`: explicitly reveal the skip link on `:focus-visible`.
+- `18bec060496a00a011261c17d426b1487b19be28`: assert that the focused skip link is fully inside the viewport, rather than relying on browser-specific computed transform serialization. The keyboard and focus-indicator checks remain active.
+
+All three exact-head workflows passed:
+- Web Quality #52266272022 / job 161631972814: 46/46 source tests, zero dependency vulnerabilities, ESLint, TypeScript and production build; 19 static pages.
+- Browser Quality #52266271961 / job 161631972516: 38 passed / 4 documented skips across Chromium, Firefox and WebKit. The skip-link test passed in WebKit on its first attempt; no flaky retry.
+- Documentation Quality #52266272072 / job 161631973439: validator and repository documentation integrity checks passed.
+- Browser artifact #18036573964; SHA-256 `628d026207a5e6eac134fbfafbdb74491c9aa063878ecbf4833c74cc7610acb1`.
+
+Vercel deployment history returned zero deployments created since 2026-12-28 00:00 UTC, including after these branch commits. No Preview URL is asserted for this exact head. No merge, alias/DNS change or Production release occurred.
+
+G4 remains IN PROGRESS: automated browser success does not replace manual screen-reader review, 200% zoom/reflow, independent design review or client/owner acceptance. Editorial and public-content approvals remain open.
+
+### Hosting evidence recheck
+
+A fresh repository and Notion search found no newer purchased-plan evidence. The latest documented owner context (2026-12-11) says the hosting/server/domain had not yet been purchased; AzarOnline with cPanel is the intended direction only. The exact plan and persistent Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. The implementation-readiness document still requires the exact purchased plan before Gate 0 can close. No hosting or domain mutation was performed.
+
+No Laravel runtime manifest/entry point (`composer.json`, `artisan`, `backend/composer.json` or `apps/api/composer.json`) was found at the inspected current `main` tree paths. This is consistent with the documented runtime gap; no Backend implementation is claimed.
+
+The weighted Phase 1 estimate remains **42.3% (≈42%)**. The accessibility correction improves verified frontend quality but does not materially change the weighted workstream completion. Backend/runtime, DB migrations, Sanctum, sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS, notification outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
