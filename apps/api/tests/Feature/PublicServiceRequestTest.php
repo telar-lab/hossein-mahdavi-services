@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Crypt;
 use Tests\TestCase;
 
 final class PublicServiceRequestTest extends TestCase
@@ -31,6 +32,12 @@ final class PublicServiceRequestTest extends TestCase
         $this->assertDatabaseCount('request_status_histories', 1);
         $this->assertDatabaseCount('notification_outbox', 1);
         $this->assertDatabaseHas('request_status_histories', ['actor_type' => 'system', 'actor_label_snapshot' => 'سامانه', 'new_status' => 'new']);
+
+        $outbox = \App\Models\NotificationOutbox::query()->firstOrFail();
+        self::assertSame('request.accepted.customer', $outbox->event_key);
+        self::assertSame('+989121234567', Crypt::decryptString($outbox->recipient_ref_encrypted));
+        self::assertNull($outbox->template_version_id);
+        self::assertStringNotContainsString('+989121234567', $outbox->payload_snapshot_encrypted);
     }
 
     public function test_same_key_and_payload_replays_original_acceptance_without_duplicate_side_effects(): void

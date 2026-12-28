@@ -128,17 +128,16 @@ final class PublicServiceRequestController
                 ]);
 
                 NotificationOutbox::query()->create([
-                    'event_key' => 'customer_request_accepted',
+                    'event_key' => 'request.accepted.customer',
                     'aggregate_type' => 'service_request',
                     'aggregate_id' => $record->id,
-                    'notification_key_hash' => hash('sha256', 'customer_request_accepted|'.$record->id),
+                    'notification_key_hash' => hash('sha256', 'request.accepted.customer|service_request|'.$record->id),
                     'recipient_type' => 'customer',
-                    'recipient_reference_encrypted' => Crypt::encryptString($normalized['phone']),
-                    'template_key' => 'customer_request_accepted',
-                    'template_version' => 1,
-                    'payload_encrypted' => Crypt::encryptString(json_encode([
+                    'recipient_ref_encrypted' => Crypt::encryptString($normalized['phone']),
+                    'template_version_id' => null,
+                    'payload_snapshot_encrypted' => Crypt::encryptString(json_encode([
                         'request_reference' => $reference,
-                        'event_key' => 'customer_request_accepted',
+                        'event_key' => 'request.accepted.customer',
                     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)),
                     'status' => 'pending',
                     'available_at' => now(),
