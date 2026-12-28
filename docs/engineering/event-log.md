@@ -469,3 +469,14 @@ Issue #33 now records this confirmed governance gap and remains OPEN for owner/a
 **Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
 
 **Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## 2026-12-28 — privacy controls, STRIDE threat model and exact-head validation
+
+- Added `docs/07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md`; synchronized security, database, decision register, test matrix, readiness, status, handoff, dependencies and control register.
+- Added `docs/07-security/PHASE-1-THREAT-MODEL.md` with 18 preliminary threats and shared-host trust-boundary analysis; synchronized security, readiness, dependencies, control register and docs index.
+- Added PRIV-001–PRIV-011 test-design cases; added 10 documentation tests across the new privacy/threat-model test modules; registered both security documents as required docs; updated the documentation map.
+- Corrected the unsent client decision pack's hosting section: the shared AzarOnline host is confirmed; only account-specific runtime/isolation checks remain; domain/DNS are deferred until final release.
+- PR #85 exact head `9e8cb337e4de1508dcea84a876a4f416e6784e85`; Documentation Quality #52277946663 / run #986 / job #161670773689 SUCCESS: 66 tests passed, OpenAPI 3.1 validator OK, repository documentation validation passed.
+- Evidence boundary: documentation and static contract checks only. No runtime backend, penetration testing, cPanel live inspection, Node/Passenger verification, provider activation, merge, DNS or deployment.
+- Issue #42 remains OPEN/BLOCKING. Weighted Phase 1 progress is unchanged.
