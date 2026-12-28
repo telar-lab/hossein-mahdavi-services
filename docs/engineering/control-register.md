@@ -362,3 +362,11 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 **Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
 
 **Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## Data lifecycle and privacy controls — 2026-12-28
+
+- Added `docs/07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md` as the Phase 1 data inventory, classification, purpose/access boundary, retention/deletion matrix, legal-hold, backup/restore consistency and controller/legal evidence register.
+- Added PRIV-001–PRIV-011 to the API Contract Test Matrix for DTO minimization, transactional-only messaging, deletion/anonymization, legal hold, retention automation, backup restore, notification lifecycle, log redaction, admin revocation, media cleanup and privacy requests.
+- This is design and test planning only. No lawful basis, jurisdiction, privacy notice, retention duration, legal-hold authority, RPO/RTO or incident deadline was invented. No destructive deletion/retention scheduler or runtime control was implemented.
+- Issue #42 remains OPEN/BLOCKING. The exact-head Documentation Quality workflow must validate the updated branch before these documents are treated as CI-validated.
