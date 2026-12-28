@@ -377,3 +377,11 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - Added `docs/07-security/PHASE-1-THREAT-MODEL.md`, a preliminary STRIDE-oriented threat register covering 18 threats across public intake, admin auth/authorization, PII, XSS, media, redirects, idempotency, SMS/provider, shared-host isolation, CI/supply chain, backups and runtime availability.
 - The key newly explicit risk is shared cPanel cross-project lateral access: separate DB names/users and document roots do not prove process/filesystem isolation if apps share a Unix/cPanel identity. Provider evidence is required before Production; if inadequate, another approved hosting boundary is required.
 - This is design assessment only, not a penetration test or runtime proof. Issue #42 remains OPEN/BLOCKING.
+
+
+## Exact-head privacy/threat-model validation — 2026-12-28
+
+- PR #85 head `9e8cb337e4de1508dcea84a876a4f416e6784e85`; Documentation Quality #52277946663 / run #986 / job #161670773689: SUCCESS.
+- 66 documentation tests passed, including new privacy inventory/lifecycle and 18-item threat-register checks. OpenAPI 3.1 validation returned OK; repository documentation validation passed (required files, UTF-8 and local links).
+- Evidence is documentation/OpenAPI/static-test only; no runtime backend, host isolation, penetration test, Node/Passenger, SMS, backup restore, Staging or Production behavior is verified.
+- Issue #42 remains OPEN/BLOCKING; no merge or deployment was performed.
