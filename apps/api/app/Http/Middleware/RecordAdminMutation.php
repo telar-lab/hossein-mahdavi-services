@@ -8,7 +8,10 @@ use App\Models\AuditEvent;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Throwable;
 
 final class RecordAdminMutation
@@ -40,17 +43,40 @@ final class RecordAdminMutation
             DB::commit();
 
             return $response;
+        } catch (ValidationException $exception) {
+            $this->rollbackCurrent();
+            $this->recordInNewTransaction($request, 422, 'blocked');
+            throw $exception;
+        } catch (HttpResponseException $exception) {
+            $status = $exception->getResponse()->getStatusCode();
+            $this->rollbackCurrent();
+            $this->recordInNewTransaction($request, $status, 'blocked');
+            throw $exception;
+        } catch (HttpExceptionInterface $exception) {
+            $status = $exception->getStatusCode();
+            $this->rollbackCurrent();
+            $this->recordInNewTransaction($request, $status, 'blocked');
+            throw $exception;
+        } catch (Throwable $exception) {
+            $this->rollbackCurrent();
+            $this->recordInNewTransaction($request, 500, 'error');
+            throw $exception;
+        }
+    }
+
+    private function rollbackCurrent(): void
+    {
+        if (DB::transactionLevel() > 0) DB::rollBack();
+    }
+
+    private function recordInNewTransaction(Request $request, int $status, string $outcome): void
+    {
+        DB::beginTransaction();
+        try {
+            $this->record($request, $status, $outcome);
+            DB::commit();
         } catch (Throwable $exception) {
             if (DB::transactionLevel() > 0) DB::rollBack();
-            DB::beginTransaction();
-
-            try {
-                $this->record($request, 500, 'error');
-                DB::commit();
-            } catch (Throwable) {
-                if (DB::transactionLevel() > 0) DB::rollBack();
-            }
-
             throw $exception;
         }
     }
