@@ -224,7 +224,7 @@ test("disabled contact CTA does not imply public request tracking", async ({ pag
   await expect(page.getByText("ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.")).toBeVisible();
 
   await cta.click();
-  await expect(page).toHaveURL(/\\/request-service$/);
+  await expect(page).toHaveURL(/\/request-service$/);
   await expect(page.getByRole("heading", { name: "فرم دریافت اطلاعات هنوز فعال نیست." })).toBeVisible();
   await expect(page.getByText("در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود.")).toBeVisible();
 });
