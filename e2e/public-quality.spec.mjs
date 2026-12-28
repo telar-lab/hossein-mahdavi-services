@@ -35,7 +35,7 @@ test("all public routes render one main heading without runtime errors", async (
 });
 
 test("homepage and primary routes reflow without horizontal overflow", async ({ page }) => {
-  const widths = [360, 390, 768, 1024, 1280, 1440];
+  const widths = [320, 360, 390, 768, 1024, 1280, 1440];
   const routes = ["/", "/services", "/contact", "/blog", "/blog/building-systems-preventive-maintenance"];
 
   for (const width of widths) {
