@@ -35,7 +35,7 @@ final class SettingsController
 
     private const PUBLIC_KEYS = [
         'business_name', 'short_description', 'primary_phone', 'whatsapp_enabled',
-        'whatsapp_phone', 'business_email', 'address', 'service_areas',
+        'whatsapp_phone', 'business_email', 'address', 'address_city', 'address_postal_code', 'service_areas',
         'opening_hours', 'social_links', 'site_title', 'default_meta_description',
     ];
 
