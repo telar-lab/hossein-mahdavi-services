@@ -51,8 +51,8 @@ class DataLifecyclePrivacyTests(unittest.TestCase):
         self.assertIn("legal hold", self.privacy.lower())
 
     def test_privacy_test_ids_are_unique_and_traceable(self):
-        ids = re.findall(r"^\\| (PRIV-\\d{3}) \\|", self.privacy, flags=re.MULTILINE)
-        self.assertEqual(len(ids), 12)
+        ids = re.findall(r"^\| (PRIV-\d{3}) \|", self.matrix, flags=re.MULTILINE)
+        self.assertEqual(len(ids), 11)
         self.assertEqual(len(ids), len(set(ids)))
         for test_id in (f"PRIV-{number:03d}" for number in range(1, 12)):
             self.assertIn(test_id, self.matrix)
