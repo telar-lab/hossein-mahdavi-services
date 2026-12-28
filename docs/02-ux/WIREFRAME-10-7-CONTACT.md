@@ -156,8 +156,10 @@ Do not force every optional section into the page. A concise contact page with t
 
 ### 6.3 Service request
 
-- Primary CTA: «ثبت درخواست خدمات» → `/request-service`.
-- Explain briefly that this is the website's formal request channel and that the visitor submits information for the administrator to review.
+- When online intake is active and the runtime API is ready, the primary CTA is «ثبت درخواست خدمات» → `/request-service`.
+- While intake is disabled/fail-closed, use an availability-only label such as «اطلاع از وضعیت فعال‌سازی فرم» → `/request-service`; the destination must clearly state that no data is collected or stored.
+- Do not use «وضعیت درخواست آنلاین» or any label that implies public request-reference/status lookup. Phase 1 has no public request lookup endpoint.
+- Explain briefly that the active website request channel submits information for administrator review.
 - Do not promise an exact follow-up time unless confirmed.
 - Show success only after the backend confirms persistence, as defined in the Service Request specification and API contract.
 - If a service has been selected on a previous page, preserve the preselection only according to the approved route/API contract.
