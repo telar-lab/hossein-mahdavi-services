@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('web')->group(function (): void {
     Route::get('/auth/csrf-cookie', [AuthController::class, 'csrfCookie']);
     Route::post('/auth/admin/login', [AuthController::class, 'login']);
-    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.admin']);
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.admin', 'audit.admin.mutations']);
 });
 
 Route::get('/services', [ServiceController::class, 'publicIndex']);
@@ -30,7 +30,7 @@ Route::get('/portfolio/{slug}', [PortfolioController::class, 'publicShow']);
 Route::get('/settings/public', [SettingsController::class, 'publicShow']);
 Route::post('/service-requests', [PublicServiceRequestController::class, 'store']);
 
-Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(function (): void {
+Route::middleware(['auth:sanctum', 'active.admin', 'audit.admin.mutations'])->prefix('admin')->group(function (): void {
     Route::get('/dashboard', [AdminServiceRequestController::class, 'dashboard']);
     Route::get('/settings', [SettingsController::class, 'adminShow']);
     Route::patch('/settings', [SettingsController::class, 'update']);
