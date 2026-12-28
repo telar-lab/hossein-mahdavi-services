@@ -371,3 +371,12 @@ Still-open evidence/implementation gates (not customer product questions):
 9. Runtime backend/DB/browser/accessibility/SEO/security tests and staging/client acceptance.
 
 This completes the authorized Phase 1 HTTP API contract documentation, not the application implementation or Production gates. Issue #42 remains OPEN/BLOCKING until the evidence/implementation gates are closed and separately validated.
+
+
+## 24. Data lifecycle and privacy decision decomposition — 2026-12-28
+
+The broad SEC-05/SEC-06/SEC-07/SEC-08 gaps are now decomposed into a dedicated engineering control matrix: [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md).
+
+The matrix identifies the data sets, purpose, classification, access boundary, retention trigger, deletion behavior and accountable approver without inventing policy values. Open decisions include controller identity/jurisdiction, lawful basis, privacy notice, request/history/idempotency retention, notification/provider receipt retention, legal holds, audit/log retention, backup expiry/RPO/RTO/restore reconciliation, admin session expiry/recovery, numeric abuse limits and content-media policy.
+
+This is a documentation refinement, not closure of those decisions. Engineering may implement minimization, access boundaries, safe DTOs and log redaction; it must not implement destructive retention/deletion schedulers or assert legal compliance until client/controller and appropriate legal approvals are recorded. Issue #42 remains OPEN/BLOCKING.
