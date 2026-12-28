@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AdminServiceRequestController;
+use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\PortfolioController;
 use App\Http\Controllers\Api\V1\PublicServiceRequestController;
 use App\Http\Controllers\Api\V1\ServiceController;
 use Illuminate\Support\Facades\Route;
@@ -17,10 +19,16 @@ Route::middleware('web')->group(function (): void {
 Route::get('/services', [ServiceController::class, 'publicIndex']);
 Route::get('/services/{slug}', [ServiceController::class, 'publicShow']);
 Route::get('/service-categories', [ServiceController::class, 'publicCategories']);
+Route::get('/articles', [ArticleController::class, 'publicIndex']);
+Route::get('/articles/{slug}', [ArticleController::class, 'publicShow']);
+Route::get('/article-categories', [ArticleController::class, 'publicCategories']);
+Route::get('/portfolio', [PortfolioController::class, 'publicIndex']);
+Route::get('/portfolio/{slug}', [PortfolioController::class, 'publicShow']);
 Route::post('/service-requests', [PublicServiceRequestController::class, 'store']);
 
 Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(function (): void {
     Route::get('/dashboard', [AdminServiceRequestController::class, 'dashboard']);
+
     Route::get('/services', [ServiceController::class, 'adminIndex']);
     Route::post('/services', [ServiceController::class, 'store']);
     Route::get('/services/{id}', [ServiceController::class, 'adminShow'])->whereNumber('id');
@@ -30,6 +38,26 @@ Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(func
     Route::post('/services/{id}/archive', [ServiceController::class, 'archive'])->whereNumber('id');
     Route::patch('/services/{id}/activation', [ServiceController::class, 'activation'])->whereNumber('id');
     Route::get('/service-categories', [ServiceController::class, 'adminCategories']);
+
+    Route::get('/articles', [ArticleController::class, 'adminIndex']);
+    Route::post('/articles', [ArticleController::class, 'store']);
+    Route::get('/articles/{id}', [ArticleController::class, 'adminShow'])->whereNumber('id');
+    Route::patch('/articles/{id}', [ArticleController::class, 'update'])->whereNumber('id');
+    Route::post('/articles/{id}/publish', [ArticleController::class, 'publish'])->whereNumber('id');
+    Route::post('/articles/{id}/unpublish', [ArticleController::class, 'unpublish'])->whereNumber('id');
+    Route::post('/articles/{id}/archive', [ArticleController::class, 'archive'])->whereNumber('id');
+    Route::get('/article-categories', [ArticleController::class, 'adminCategories']);
+
+    Route::get('/portfolio', [PortfolioController::class, 'adminIndex']);
+    Route::post('/portfolio', [PortfolioController::class, 'store']);
+    Route::get('/portfolio/{id}', [PortfolioController::class, 'adminShow'])->whereNumber('id');
+    Route::patch('/portfolio/{id}', [PortfolioController::class, 'update'])->whereNumber('id');
+    Route::post('/portfolio/{id}/publish', [PortfolioController::class, 'publish'])->whereNumber('id');
+    Route::post('/portfolio/{id}/unpublish', [PortfolioController::class, 'unpublish'])->whereNumber('id');
+    Route::post('/portfolio/{id}/archive', [PortfolioController::class, 'archive'])->whereNumber('id');
+    Route::post('/portfolio/{id}/images', [PortfolioController::class, 'attachImage'])->whereNumber('id');
+    Route::patch('/portfolio/{id}/images/{imageId}', [PortfolioController::class, 'updateImage'])->whereNumber('id');
+    Route::delete('/portfolio/{id}/images/{imageId}', [PortfolioController::class, 'detachImage'])->whereNumber('id');
     Route::get('/service-requests', [AdminServiceRequestController::class, 'index']);
     Route::get('/service-requests/{id}', [AdminServiceRequestController::class, 'show'])->whereNumber('id');
     Route::patch('/service-requests/{id}/status', [AdminServiceRequestController::class, 'changeStatus'])->whereNumber('id');
