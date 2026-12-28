@@ -692,3 +692,12 @@ No backend, migrations, runtime auth, admin UI, worker, provider procurement/act
 The next implementation-blocking area was decomposed into [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). It maps request data, status history, idempotency metadata, admin sessions, transactional notifications/provider attempts, internal recipients, content media, logs and backups to purpose, classification, access and unresolved retention/deletion rules. Contract Test Matrix PRIV-001–PRIV-011 records executable acceptance expectations.
 
 No legal basis, jurisdiction, privacy notice, retention duration, legal-hold authority, backup expiry, RPO/RTO or incident deadline was inferred. No destructive retention scheduler or deletion job was implemented. The client/controller and appropriate legal reviewer remain accountable for legal/business approvals; engineering owns implementation and evidence once approved. Issue #42 remains OPEN/BLOCKING. The shared AzarOnline host remains owner-confirmed; Dama domain purchase remains deferred to final release.
+
+
+## Latest continuation checkpoint — threat model and privacy validation — 2026-12-28
+
+The Phase 1 data-lifecycle control matrix and preliminary STRIDE threat model are now in `docs/07-security/`; they are linked from Security, Implementation Readiness, Dependencies, Control Register and Documentation Map. Contract Test Matrix PRIV-001–PRIV-011 covers privacy/lifecycle acceptance; the threat model records 18 risks and makes shared cPanel cross-project isolation a Production gate.
+
+Exact PR #85 head `9e8cb337e4de1508dcea84a876a4f416e6784e85` passed Documentation Quality #52277946663 / run #986, job #161670773689: 66 tests passed, OpenAPI 3.1 valid, repository docs validation passed. This is static documentation/contract evidence only. No runtime, backend, penetration test, host isolation or Production behavior is verified.
+
+Current boundary: shared AzarOnline host/server is owner-confirmed; Dama domain/DNS are deferred to final release. Node.js/Passenger/Next.js SSR, private storage, worker feasibility, Dama/Otragh process/filesystem isolation and backup restore remain host gates. Legal basis/jurisdiction, privacy notice, retention/legal hold, RPO/RTO, admin session/recovery and numeric abuse limits remain unresolved. No destructive cleanup, backend runtime, merge or deployment occurred. Issue #42 remains OPEN/BLOCKING.
