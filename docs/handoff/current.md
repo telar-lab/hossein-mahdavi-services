@@ -3,7 +3,7 @@
 **Project:** Dama Gostar Service Platform  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Project ID:** HM-SERVICE-001  
-**Handoff date:** 2026-12-24  
+**Handoff date:** 2026-12-28  
 **Canonical brand:** «دما گستر»  
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
 **Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
