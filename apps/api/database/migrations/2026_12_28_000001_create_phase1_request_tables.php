@@ -51,6 +51,7 @@ return new class extends Migration
         Schema::create('services', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('category_id')->nullable()->constrained('service_categories')->nullOnDelete();
+            $table->unsignedBigInteger('featured_media_id')->nullable(); // FK is added with the approved media table migration.
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('summary')->nullable();
