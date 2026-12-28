@@ -234,7 +234,7 @@ final class ServiceController
     {
         $query = $request->query();
         if (array_diff(array_keys($query), $allowed) !== []) {
-            abort(response()->json(['success' => false, 'message' => 'Unsupported query parameter.', 'code' => 'INVALID_QUERY_PARAMETER'], 422);
+            abort(response()->json(['success' => false, 'message' => 'Unsupported query parameter.', 'code' => 'INVALID_QUERY_PARAMETER'], 422));
         }
 
         return Validator::make($query, [
