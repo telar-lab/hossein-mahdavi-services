@@ -730,3 +730,12 @@ Issue #33 is OPEN with this evidence and requires owner/admin configuration plus
 A dedicated [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md) document now inventories Phase 1 data classes, purposes, access boundaries, retention/deletion triggers, legal holds, backup/restore consistency and client/legal evidence requirements. The API Contract Test Matrix now defines PRIV-001–PRIV-011.
 
 This is design/documentation progress only. Controller identity/jurisdiction, lawful basis, privacy notice, retention durations, deletion triggers, legal-hold authority, backup expiry/RPO/RTO, admin session expiry/recovery and numeric abuse limits remain unresolved. No retention values were invented and no destructive cleanup/deletion scheduler was implemented. Issue #42 remains OPEN/BLOCKING; overall weighted Phase 1 progress is unchanged by this documentation work.
+
+
+## Privacy and threat-model checkpoint — exact-head validation — 2026-12-28
+
+Added and cross-linked two security artifacts: Data Lifecycle and Privacy Controls (data inventory, classification, purpose/access boundaries, retention/deletion/legal-hold and backup/restore reconciliation) and the preliminary Phase 1 STRIDE Threat Model (18 threats). The Contract Test Matrix now includes PRIV-001–PRIV-011. The threat model highlights shared-host lateral access: separate DB names/users and document roots do not prove Dama/Otragh process/filesystem isolation if both apps share a Unix/cPanel identity; provider evidence is required before Production.
+
+PR #85 exact head: `9e8cb337e4de1508dcea84a876a4f416e6784e85`. Documentation Quality run #52277946663 / run #986, job #161670773689: SUCCESS. All 66 documentation tests passed; OpenAPI 3.1 validator returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links). This validates documentation, represented OpenAPI and static controls only—not runtime/backend, penetration testing, host isolation, Node/Passenger, SMS delivery, Staging or Production.
+
+No retention durations, legal basis, jurisdiction, privacy notice, legal-hold authority or RPO/RTO were invented. No destructive retention/deletion scheduler, backend runtime, merge or deployment was implemented. Issue #42 remains OPEN/BLOCKING; overall weighted Phase 1 progress remains unchanged by this documentation work.
