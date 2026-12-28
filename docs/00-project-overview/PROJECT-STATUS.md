@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.2  
+**Version:** 2.9.3  
 **Status:** Public frontend implementation candidate validated in PR #79; full Phase 1 HTTP API contract represented in PR #85; backend/admin runtime, production hosting and release remain unimplemented/gated  
 **Last reviewed:** 2026-12-28  
 **Project:** Dama Gostar Service Platform  
@@ -698,3 +698,14 @@ Exact-head GitHub-hosted CI:
 - Browser evidence artifact #18041591075; SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`.
 
 The amendment does not alter the accepted homepage visual baseline. G4 remains IN PROGRESS pending manual screen-reader, real browser 200% zoom/reflow, remaining interaction/focus review, independent design review and client/owner acceptance. Editorial/public-content approvals remain open. No admin UI, backend, migrations, runtime auth, worker, live SMS, merge, Vercel deployment, Staging or Production work is claimed. Weighted end-to-end Phase 1 progress remains 42.3%.
+
+
+## Main-branch integration control status — 2026-12-28
+
+A fresh read-only GitHub check confirms the default branch is currently unprotected:
+- `branches/main`: `protected=false`, `protection.enabled=false`.
+- Required status checks: `enforcement_level=off`, with no required contexts/checks.
+- Repository rulesets endpoint: empty array (`[]`).
+- Direct branch-protection endpoint: HTTP 403 to the connected integration; no settings were changed.
+
+Issue #33 is OPEN with this evidence and requires owner/admin configuration plus read-back. Until resolved, passing PR workflows are evidence but are not an enforced merge gate. PR #79 and PR #85 remain Draft/open/unmerged. No paid-plan upgrade or repository settings mutation is proposed or performed. This governance blocker is separate from Issue #42's runtime/host/privacy/security gates.
