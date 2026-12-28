@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AdminServiceRequestController;
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\PublicServiceRequestController;\nuse App\Http\Controllers\Api\V1\ServiceController;
+use App\Http\Controllers\Api\V1\PublicServiceRequestController;
+use App\Http\Controllers\Api\V1\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('web')->group(function (): void {
@@ -13,10 +14,22 @@ Route::middleware('web')->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.admin']);
 });
 
-Route::get('/services', [ServiceController::class, 'publicIndex']);\nRoute::get('/services/{slug}', [ServiceController::class, 'publicShow']);\nRoute::get('/service-categories', [ServiceController::class, 'publicCategories']);\nRoute::post('/service-requests', [PublicServiceRequestController::class, 'store']);
+Route::get('/services', [ServiceController::class, 'publicIndex']);
+Route::get('/services/{slug}', [ServiceController::class, 'publicShow']);
+Route::get('/service-categories', [ServiceController::class, 'publicCategories']);
+Route::post('/service-requests', [PublicServiceRequestController::class, 'store']);
 
 Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(function (): void {
     Route::get('/dashboard', [AdminServiceRequestController::class, 'dashboard']);
+    Route::get('/services', [ServiceController::class, 'adminIndex']);
+    Route::post('/services', [ServiceController::class, 'store']);
+    Route::get('/services/{id}', [ServiceController::class, 'adminShow'])->whereNumber('id');
+    Route::patch('/services/{id}', [ServiceController::class, 'update'])->whereNumber('id');
+    Route::post('/services/{id}/publish', [ServiceController::class, 'publish'])->whereNumber('id');
+    Route::post('/services/{id}/unpublish', [ServiceController::class, 'unpublish'])->whereNumber('id');
+    Route::post('/services/{id}/archive', [ServiceController::class, 'archive'])->whereNumber('id');
+    Route::patch('/services/{id}/activation', [ServiceController::class, 'activation'])->whereNumber('id');
+    Route::get('/service-categories', [ServiceController::class, 'adminCategories']);
     Route::get('/service-requests', [AdminServiceRequestController::class, 'index']);
     Route::get('/service-requests/{id}', [AdminServiceRequestController::class, 'show'])->whereNumber('id');
     Route::patch('/service-requests/{id}/status', [AdminServiceRequestController::class, 'changeStatus'])->whereNumber('id');
