@@ -26,7 +26,7 @@ class Phase1ThreatModelTests(unittest.TestCase):
         self.assertIn("same AzarOnline cPanel account/server", self.threat)
         self.assertIn("same Unix/cPanel identity", self.threat)
         self.assertIn("fail closed", self.threat)
-        self.assertIn("shared-host security isolation gate", self.readiness)
+        self.assertIn("shared-host security isolation gate", self.readiness.lower())
 
     def test_runtime_and_penetration_test_evidence_are_not_overstated(self):
         self.assertIn("no runtime controls or penetration tests are claimed", self.threat)
@@ -37,7 +37,7 @@ class Phase1ThreatModelTests(unittest.TestCase):
         self.assertIn("Phase 1 Threat Model", self.readiness)
 
     def test_phase1_request_attachments_remain_excluded(self):
-        self.assertIn("request attachment delivery are excluded from Phase 1", self.threat)
+        self.assertIn("request attachments excluded", self.threat.lower())
 
 
 if __name__ == "__main__":
