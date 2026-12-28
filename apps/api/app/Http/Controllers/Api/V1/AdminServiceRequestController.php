@@ -78,6 +78,9 @@ final class AdminServiceRequestController
 
     public function changeStatus(Request $request, string $id): JsonResponse
     {
+        $unknown = array_values(array_diff(array_keys($request->json()->all()), ['status', 'note']));
+        if ($unknown !== []) return $this->error('Unsupported request field.', 'VALIDATION_ERROR', 422);
+
         $validated = $request->validate([
             'status' => ['required', 'in:new,reviewing,contact_needed,in_progress,completed,cancelled'],
             'note' => ['nullable', 'string'],
@@ -118,8 +121,17 @@ final class AdminServiceRequestController
     public function history(Request $request, string $id): JsonResponse
     {
         ServiceRequest::query()->findOrFail($id);
-        $perPage = min(100, max(1, (int) $request->query('per_page', 10)));
-        $page = max(1, (int) $request->query('page', 1));
+        $query = $request->query();
+        $unknown = array_values(array_diff(array_keys($query), ['page', 'per_page']));
+        if ($unknown !== []) return $this->error('Unsupported query parameter.', 'INVALID_QUERY_PARAMETER', 422);
+
+        $validated = Validator::make($query, [
+            'page' => ['sometimes', 'integer', 'min:1'],
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ])->validate();
+
+        $perPage = (int) ($validated['per_page'] ?? 10);
+        $page = (int) ($validated['page'] ?? 1);
         $paginator = RequestStatusHistory::query()
             ->where('service_request_id', $id)
             ->orderBy('created_at', 'desc')
@@ -140,21 +152,32 @@ final class AdminServiceRequestController
 
     public function dashboard(): JsonResponse
     {
-        $counts = ServiceRequest::query()->selectRaw('status, COUNT(*) AS aggregate')->groupBy('status')->pluck('aggregate', 'status');
-        $recent = ServiceRequest::query()->orderBy('created_at', 'desc')->orderBy('id', 'desc')->limit(10)->get()
-            ->map(fn (ServiceRequest $record): array => $this->listItem($record))->values();
+        return DB::transaction(function (): JsonResponse {
+            $counts = ServiceRequest::query()
+                ->selectRaw('status, COUNT(*) AS aggregate')
+                ->groupBy('status')
+                ->pluck('aggregate', 'status');
+            $total = (int) ServiceRequest::query()->count();
+            $recent = ServiceRequest::query()
+                ->orderBy('created_at', 'desc')
+                ->orderBy('id', 'desc')
+                ->limit(10)
+                ->get()
+                ->map(fn (ServiceRequest $record): array => $this->listItem($record))
+                ->values();
 
-        return $this->privateJson(['success' => true, 'data' => [
-            'summary' => [
-                'total_requests' => (int) ServiceRequest::query()->count(),
-                'new_requests' => (int) ($counts['new'] ?? 0),
-                'reviewing_requests' => (int) ($counts['reviewing'] ?? 0),
-                'in_progress_requests' => (int) ($counts['in_progress'] ?? 0),
-                'completed_requests' => (int) ($counts['completed'] ?? 0),
-            ],
-            'recent_requests' => $recent,
-            'generated_at' => now()->toISOString(),
-        ]]);
+            return $this->privateJson(['success' => true, 'data' => [
+                'summary' => [
+                    'total_requests' => $total,
+                    'new_requests' => (int) ($counts['new'] ?? 0),
+                    'reviewing_requests' => (int) ($counts['reviewing'] ?? 0),
+                    'in_progress_requests' => (int) ($counts['in_progress'] ?? 0),
+                    'completed_requests' => (int) ($counts['completed'] ?? 0),
+                ],
+                'recent_requests' => $recent,
+                'generated_at' => now()->toISOString(),
+            ]]);
+        });
     }
 
     private function listItem(ServiceRequest $record): array
