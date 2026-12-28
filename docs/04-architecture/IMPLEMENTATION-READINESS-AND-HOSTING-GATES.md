@@ -321,3 +321,8 @@ Gate 0/3 must distinguish engineering-safe work from policy-dependent work:
 - The client/controller and appropriate legal reviewer must approve the jurisdiction-specific processing and telecom/privacy terms. The user's current physical location is not evidence of the project's operating jurisdiction.
 
 This refinement does not close Issue #42 or authorize Production processing. Legal/privacy decisions and operational evidence remain blocking gates.
+
+
+## 10. Shared-host security isolation gate — 2026-12-28
+
+The owner-confirmed shared AzarOnline cPanel account/server creates a cross-project trust boundary. Follow the [Phase 1 Threat Model](../07-security/PHASE-1-THREAT-MODEL.md), especially TH-13. Before Production, verify whether Dama and Otragh have distinct OS/process identities or equivalent enforced isolation, whether one app can read the other's source/env/log/backup files, and whether DB grants, cron/app entries, writable paths and resource limits are isolated. Separate DB names/users and document roots are necessary but do not alone prove process/filesystem isolation. If the provider cannot demonstrate adequate isolation, Production remains blocked pending an approved separate hosting identity/account or another deployment boundary. Any cost/scope impact requires owner review; no hosting change is authorized here.
