@@ -146,15 +146,15 @@ Full CRM, customer account, technician dispatch, work orders, appointment schedu
 
 ## 14. Open decisions
 
-Final brand/logo/palette; verified service catalogue and content; phone/WhatsApp/areas/hours/address; images and permissions; domain and target host; exact PHP/DB/Node support; frontend rendering architecture; Sanctum cookie/CSRF/CORS configuration; preferred-contact-time representation; request retention/deletion; and final file upload limits.
+Final brand spelling/tagline and About-copy approval; verified service catalogue and content; final service-area coverage and public-display approval; WhatsApp enablement, email, public address, and social links; domain and target host; exact PHP/DB/Node support; frontend rendering architecture; Sanctum cookie/CSRF/CORS configuration; preferred-contact-time representation; request retention/deletion; and final file upload limits.
 
 
-## 15. Initial client brand/content update — 2026-12-08
+## 15. Client brand/content approvals and publication gates — reviewed 2026-12-12
 
-The initial client-supplied brand/content details are recorded in `DAMA-GOSTAR-CONTENT-BASELINE.md`. The current provisional display name is «دما گستر» with the tagline «مهندسی دمای مطلوب، آسایش پایدار». The supplied About copy covers building mechanical installations, HVAC, cooling/heating equipment, installation/commissioning, servicing, troubleshooting, and repairs.
+The source and approval history is recorded in `DAMA-GOSTAR-CONTENT-BASELINE.md` and the open content PRs #32, #34, and #41. The supplied public display name is «دما گستر» and the supplied tagline is «مهندسی دمای مطلوب، آسایش پایدار»; final spelling/style and tagline approval remain open.
 
-Client-supplied service coverage: Sari, Qaemshahr, Neka, Behshahr, Babol, Juybar, and areas near Sari. The raw working-hours statement is «۸ تا ۸»; 08:00–20:00 is only a provisional interpretation pending confirmation of time range and operating days.
+Owner-confirmed facts: primary phone 09054945338; business-hours interval 08:00–20:00 (Asia/Tehran) on working days excluding holidays; unrestricted public use/adaptation of the two supplied brand images. The source assets and approval record remain in open PR #32; preserve canonical originals and store derivatives separately. The hours must not be interpreted as emergency support or a guaranteed response time.
 
-A logo image and a work/banner image are reported to exist, but their actual files are not yet available in the repository/project attachments. Phone, WhatsApp, email, exact public address, social links, and operating days remain unknown.
+The city list (ساری، قائم‌شهر، نکا، بهشهر، بابل، جویبار و مناطق نزدیک ساری) was received, but actual service coverage and permission for public display remain unconfirmed. It is therefore withheld from all public routes and the shared footer. WhatsApp enablement, email, public address, and social links are not confirmed and must not be invented.
 
-All supplied information remains pending final client approval. Do not publish unverified data or infer credentials, years of experience, legal registration, warranties, or guaranteed results.
+The actual service catalogue, final About-copy approval, equipment/brand claims, credentials, warranties, and portfolio publication permissions remain open. Do not publish unverified data or infer years of experience, legal registration, warranties, or guaranteed results.

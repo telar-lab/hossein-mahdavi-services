@@ -9,6 +9,8 @@
 
 > This is the authoritative page-level UX and implementation handoff for Stage 10.4. It does not represent a Figma file, deployed page, or real portfolio content. The owner has elected not to require visual previews in chat; design decisions are therefore recorded here in sufficient detail for implementation.
 
+> **Owner-confirmed visual baseline update — 2026-12-25:** The current homepage/template has been shown to and liked by the client. Preserve its composition and extend its actual source-derived visual language to this page without copying the homepage's section structure. Use the tokens, shared components and constraints in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). The earlier exploratory visual-direction selection is superseded. This page's information architecture, content hierarchy, responsive behavior and interaction requirements remain authoritative.
+
 ## 1. Product intent and design principles
 
 The portfolio should help a prospective customer understand the kinds of technical work the business actually performs, inspect credible examples, and move naturally toward the relevant service or request form.
@@ -29,7 +31,7 @@ Use a contemporary, premium technical-services aesthetic:
 - Strong but controlled heading hierarchy; concise supporting text.
 - Consistent image crops and a visually coherent portfolio grid.
 - Subtle card hover/focus feedback; no excessive shadows, glass effects, ornamental gradients, or motion-heavy interactions.
-- Use the semantic Design System tokens. Final brand colors must be derived from the client's approved logo/brand assets; this specification does not declare a final brand palette.
+- Use the source-derived semantic tokens recorded in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md` (including navy, blue, orange and neutral surfaces). The canonical approved logo/emblem remains unchanged. Do not invent a new palette; verify rendered contrast and focus visibility.
 - Use real approved project images. In non-production design/development contexts, use clearly labeled neutral placeholders only.
 
 ### 1.2 Layout and responsive tokens

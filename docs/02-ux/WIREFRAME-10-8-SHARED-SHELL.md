@@ -9,6 +9,8 @@
 
 > This is the authoritative shared-shell specification for all public pages. Separate visual previews in chat or a Figma artifact are not required by the owner. It defines reusable UI behavior and component ownership for direct implementation.
 
+> **Owner-confirmed visual baseline update — 2026-12-25:** The current homepage/template has been shown to and liked by the client. Preserve its composition and extend its actual source-derived visual language to this page without copying the homepage's section structure. Use the tokens, shared components and constraints in [OWNER-ACCEPTED-HOMEPAGE-BASELINE.md](OWNER-ACCEPTED-HOMEPAGE-BASELINE.md). The earlier exploratory visual-direction selection is superseded. This page's information architecture, content hierarchy, responsive behavior and interaction requirements remain authoritative.
+
 ## 1. Purpose and scope
 
 The shared public shell provides a consistent navigation and layout framework across:
@@ -44,7 +46,7 @@ Use the shared visual direction established in Stages 10.4–10.7:
 - Consistent spacing, typography, button, card, and focus tokens.
 - Minimal, useful motion; respect `prefers-reduced-motion`.
 - No decorative glass effects, noisy gradients, fake trust badges, or unnecessary animation.
-- Final brand colors and logo usage depend on approved client assets; do not invent a final palette or wordmark.
+- Use the actual source-derived tokens and canonical emblem documented in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`; do not invent a new palette or wordmark. Verify rendered contrast and focus visibility.
 
 The shell must feel consistent without making every page visually identical. Page content owns its own composition; the shell owns only global navigation, containers, and shared patterns.
 
@@ -88,7 +90,7 @@ Rules:
 - Current route must be visually and programmatically identifiable (for example, `aria-current="page"`).
 - Service, portfolio, and blog navigation links remain visible even if their current content list is empty; the destination page handles its own empty state.
 - Do not show admin routes, global search, customer login, social feeds, or unapproved items.
-- Header CTA: «ثبت درخواست خدمات» → `/request-service`.
+- Show the header CTA «ثبت درخواست خدمات» → `/request-service` only when online intake is active and the endpoint can persist a request. While intake is disabled/fail-closed, omit the request CTA from the global header; retain the verified phone action and the Contact-page availability link. Do not use any header wording that implies public request-reference/status lookup.
 - Optional phone action appears only when a verified phone number exists.
 - Header height and spacing use shared tokens; avoid excessive vertical height.
 - Header is not sticky by default. Sticky behavior may be introduced only after usability/performance testing and a documented decision.
