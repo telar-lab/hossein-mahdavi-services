@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 final class NotificationOutbox extends Model
 {
@@ -19,5 +20,10 @@ final class NotificationOutbox extends Model
     protected function casts(): array
     {
         return ['template_version_id' => 'integer', 'available_at' => 'datetime', 'lease_expires_at' => 'datetime'];
+    }
+
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(NotificationAttempt::class, 'notification_id');
     }
 }
