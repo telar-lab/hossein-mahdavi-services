@@ -1,7 +1,7 @@
 # Implementation Readiness and Hosting Verification Gates
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Status:** UX design baseline complete; application implementation is gated on hosting and architecture verification  
 **Last reviewed:** 2026-12-28
 
@@ -282,3 +282,12 @@ Dama's project-specific CI rule requires GitHub-hosted `ubuntu-24.04` and explic
 Vercel's project read endpoint does not expose `previewDeploymentsDisabled`; after the 2026-12-28 branch commits, the deployment-history query returned zero records since 00:00 UTC. This is observed suppression evidence for those commits, not an independent read-back of the setting. No deployment, alias, DNS or Production action was performed.
 
 A Library cPanel dossier is explicitly Otragh-only (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`) and must not be reused for Dama Gostar. GitHub, Notion, Library and connected Gmail searches did not locate a Dama-specific purchased hosting plan or purchase receipt. Gate 0 remains OPEN.
+
+
+## Latest exact-head frontend and governance checkpoint — 2026-12-28
+
+PR #79 head `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b` contains only the scope-documentation amendment in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`; no frontend application code changed. Exact-head Web Quality #52272415486, Browser Quality #52272415400 and Documentation Quality #52272415424 all completed SUCCESS. Browser artifact #18041591075 (SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`).
+
+PR #85's governance/API documentation branch had exact-head Documentation Quality #52272926850 SUCCESS on head `0aedb0ee83eacc0f7788a4f227fe8081fb8c162b` when this checkpoint was prepared. This validates documentation/OpenAPI/static checks only.
+
+No backend runtime, migrations, admin UI, worker, provider procurement/activation, live SMS, host/domain changes, Staging, Production, merge or release occurred. Issue #42 remains OPEN/BLOCKING. G4 remains IN PROGRESS; automated CI does not replace manual screen-reader/200% zoom, interaction-state review or client/owner acceptance.
