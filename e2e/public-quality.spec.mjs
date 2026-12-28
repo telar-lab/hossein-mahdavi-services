@@ -215,3 +215,16 @@ test("unknown article slugs remain indistinguishable 404s", async ({ request }) 
   const body = await response.text();
   expect(body).not.toMatch(/unpublished-random-slug|private article|draft content/i);
 });
+
+test("disabled contact CTA does not imply public request tracking", async ({ page }) => {
+  await page.goto("/contact");
+  const cta = page.getByRole("link", { name: "اطلاع از وضعیت فعال‌سازی فرم" });
+
+  await expect(cta).toHaveAttribute("href", "/request-service");
+  await expect(page.getByText("ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.")).toBeVisible();
+
+  await cta.click();
+  await expect(page).toHaveURL(/\\/request-service$/);
+  await expect(page.getByRole("heading", { name: "فرم دریافت اطلاعات هنوز فعال نیست." })).toBeVisible();
+  await expect(page.getByText("در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود.")).toBeVisible();
+});
