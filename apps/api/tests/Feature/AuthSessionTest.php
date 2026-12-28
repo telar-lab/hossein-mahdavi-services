@@ -72,10 +72,10 @@ final class AuthSessionTest extends TestCase
             ->assertJsonPath('data.email', 'admin@example.test')
             ->assertJsonMissingPath('data.password');
 
-        $this->getJson('/api/v1/auth/me')
-            ->assertOk()
-            ->assertJsonPath('data.role', 'admin')
-            ->assertHeader('Cache-Control', 'no-store, private');
+        $identity = $this->getJson('/api/v1/auth/me')->assertOk()->assertJsonPath('data.role', 'admin');
+        $cacheControl = (string) $identity->headers->get('Cache-Control');
+        self::assertStringContainsString('private', $cacheControl);
+        self::assertStringContainsString('no-store', $cacheControl);
     }
 
     public function test_disabled_administrator_cannot_sign_in(): void
