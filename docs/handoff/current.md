@@ -611,7 +611,7 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - WebKit correction: focus-visible reveal is explicit; E2E asserts full in-viewport visibility rather than exact transform serialization.
 - Vercel deployment history shows zero deployments since 2026-12-28 00:00 UTC, including after these commits. No Preview URL is asserted for the exact head; no merge, DNS/alias or Production action occurred.
 - G4 is still IN PROGRESS pending manual screen-reader, 200% zoom/reflow, independent design review and client/owner acceptance. Editorial/public content approvals also remain.
-- Host evidence remains unresolved: latest recorded owner context says hosting/server/domain had not been purchased as of 2026-12-11; AzarOnline/cPanel is only the intended direction. No exact plan or runtime capability evidence was found in the fresh repository/Notion search.
+- Shared AzarOnline cPanel account/server is owner-confirmed (same as Otragh); use its transferable non-secret dossier baseline. Node.js/Passenger/Next.js SSR, persistent worker and off-host restore remain unverified. Dama domain purchase/DNS are deferred to final release, not current development blockers.
 - No backend implementation is evidenced or claimed. Issue #42 remains OPEN/BLOCKING for host, legal/privacy, runtime security, provider and operational evidence.
 - Weighted Phase 1 estimate remains 42.3% (≈42%); this quality fix does not justify inflating the end-to-end estimate.
 
@@ -626,7 +626,7 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - Exact-head Documentation Quality #52268556448: SUCCESS. Artifact #18038482956.
 - Dama's PROJECT_RULES require authoritative CI on GitHub-hosted ubuntu-24.04; the current runs comply. Do not switch this repo to self-hosted/MSI.
 - Vercel history shows zero deployments since 2026-12-28 00:00 UTC after branch pushes. No merge, alias/DNS, Preview URL or Production release is claimed.
-- Hosting evidence remains missing: no Dama-specific plan or purchase proof in repo, Notion, Library or connected Gmail. The old cPanel file found in Library is Otragh-only and must not be reused.
+- Owner confirmed Dama uses the exact same AzarOnline cPanel account/server as Otragh. Its non-secret host capabilities/constraints are transferable; Otragh domains, DBs, paths, credentials and data remain isolated. Node.js/Passenger/Next.js SSR remain unverified; domain/DNS are final-release tasks.
 - G4 remains IN PROGRESS pending manual screen-reader/real 200% zoom, independent review and owner/client acceptance. Issue #42 remains OPEN/BLOCKING.
 - Weighted Phase 1 progress remains 42.3% (≈42%); no backend/runtime, migrations, CMS, live SMS or Staging/Production work is claimed.
 
