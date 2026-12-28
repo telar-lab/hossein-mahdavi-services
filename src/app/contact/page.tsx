@@ -49,7 +49,7 @@ export default function ContactPage() {
       <section className="contact-request-v2">
         <div><p className="eyebrow">درخواست خدمات</p><h2>ترجیح می‌دهید موضوع را مکتوب مطرح کنید؟</h2></div>
         <p>ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.</p>
-        <Link className="button button-secondary" href="/request-service">وضعیت درخواست آنلاین</Link>
+        <Link className="button button-secondary" href="/request-service">اطلاع از وضعیت فعال‌سازی فرم</Link>
       </section>
     </div>
   );
