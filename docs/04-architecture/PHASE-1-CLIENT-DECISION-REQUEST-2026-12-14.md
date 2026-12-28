@@ -73,33 +73,19 @@ The only note-like value in the current contract is the optional `request_status
 
 Reintroducing general administrator notes requires a separate, explicit owner-approved scope/data-model change covering visibility, edit/delete, audit, retention, export and tests. This is not a pending Phase 1 decision; no client decision is requested for this excluded capability.
 
-## 5. Request and attachment retention
+## 5. Data retention and privacy evidence — still open
 
-No retention duration is assumed. The owner/client must define:
+No retention duration or legal basis is assumed. The client/controller and appropriate legal reviewer must establish the operating jurisdiction, purpose/lawful basis, privacy notice/contact, data-subject request process where applicable, and approved retention/deletion schedule for request data, status history, idempotency metadata, transactional notifications/provider receipts, administrator audit data, logs, admin content media and backups.
 
-- How long request records are retained.
-- When deletion or anonymization is triggered.
-- How attachments are deleted and orphaned files are cleaned.
-- Whether legal holds or disputes suspend deletion.
-- How backup expiry interacts with deletion requests.
-- Who approves and performs a purge.
+The decision must also define deletion/anonymization triggers, legal-hold authority and scope, backup expiry, provider-held copies, restore reconciliation and named approvers. Customer request-image uploads/attachments are excluded from Phase 1 and are not part of this retention request. Admin content-media is a separate capability.
 
-**Decision / retention period:** ______________________________  
-**Deletion/anonymization trigger:** ______________________________  
-**Backup expiry / legal hold:** ______________________________  
-**Approver:** ______________________________
+**Current detailed control register:** `docs/07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md`.
 
-This is a privacy/contract decision; engineering must not invent a duration.
+Engineering must not invent a duration, legal basis, jurisdiction or indefinite-retention default.
 
-## 6. Customer tracking reference
+## 6. Customer request reference — owner-authorized and resolved
 
-The current API proposal does not assume a public tracking endpoint. Decide whether the successful form response should show a non-guessable request reference.
-
-- ☐ Show a one-time reference only; no public lookup.
-- ☐ Show a reference and allow a separately specified public lookup flow.
-- ☐ Do not expose a reference to the customer.
-
-If lookup is desired, define what data can be returned and how access is proven. Sequential database IDs are never public authorization tokens.
+The owner has delegated this product/technical decision. Phase 1 uses a 22-character Base58 CSPRNG-generated opaque reference with at least 128-bit entropy. It is disclosed in the accepted API response, success screen and receipt SMS. There is no public lookup endpoint, and the reference is never an authorization token. Sequential database IDs are never public. This is not a pending client decision.
 
 ## 7. Shared host confirmation and remaining runtime evidence — 2026-12-28
 
@@ -121,15 +107,18 @@ Do not share passwords, API keys, session cookies or private credentials in this
 
 ## 8. Approval record
 
-| Decision | Approver / role | Decision | Date | Evidence / reference |
-|---|---|---|---|---|
-| Status transitions |  | Pending |  |  |
-| Preferred contact time |  | Pending |  |  |
-| Customer request-image uploads | No uploads in current Phase 1 baseline; any inclusion requires explicit scope change and verified host/private-storage evidence | Excluded by default; change request pending only if client wants the capability |  |  |
-| General admin notes | Not a Phase 1 decision | Excluded from baseline; formal scope/data-model change required for reintroduction | 2026-12-25 | Contract Decision Register §19 |
-| Retention / deletion |  | Pending |  |  |
-| Customer tracking reference |  | Pending |  |  |
-| Hosting evidence |  | Pending |  |  |
+| Topic | Current state | Evidence / next action |
+|---|---|---|
+| Status transition graph and terminal policy | Owner-authorized; completed/cancelled terminal; no Phase 1 reopen | PR #85 / Contract Decision Register |
+| Preferred callback-time Select | Owner-authorized; morning/midday/afternoon fixed Asia/Tehran windows | PR #85 / PRD / API contract |
+| Customer request reference | Owner-authorized; 22-character Base58 reference; no public lookup | PR #85 / OpenAPI |
+| Customer request-image uploads | Excluded from Phase 1 | No request upload field/table/endpoint/storage/UI/migration |
+| General admin notes | Excluded from Phase 1 | Contract Decision Register |
+| Transactional notifications/SMS | Included under CHG-001; provider/account/line/templates remain gated | Project Rules v1.1.0 / SMS architecture |
+| Shared hosting provider/account | Confirmed: same AzarOnline cPanel account/server as Otragh | Shared-host dossier baseline; Dama resources must remain isolated |
+| Domain/DNS | Deferred by owner until final release | Not a development blocker |
+| Privacy/legal basis and retention/deletion | Open; no values assumed | Data Lifecycle and Privacy Controls; client/controller + legal evidence |
+| Node/Passenger, worker, private storage and cross-project isolation | Open; host verification required before Staging/Production | Implementation Readiness and Threat Model |
 
 ## 9. Implementation gate
 
