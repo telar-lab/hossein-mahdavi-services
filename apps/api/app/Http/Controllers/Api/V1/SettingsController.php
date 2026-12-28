@@ -123,6 +123,16 @@ final class SettingsController
                     ],
                 );
             }
+
+            if (array_key_exists('address_is_public', $validated)) {
+                Setting::query()->whereIn('setting_key', ['address', 'address_city', 'address_postal_code'])
+                    ->update(['is_public' => (bool) $merged['address_is_public']]);
+            }
+
+            if (array_key_exists('whatsapp_enabled', $validated)) {
+                Setting::query()->where('setting_key', 'whatsapp_phone')
+                    ->update(['is_public' => (bool) $merged['whatsapp_enabled']]);
+            }
         });
 
         return $this->adminShow();
