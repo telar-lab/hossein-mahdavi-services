@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.9.0  
+**Version:** 2.9.1  
 **Status:** Public frontend implementation candidate validated in PR #79; full Phase 1 HTTP API contract represented in PR #85; backend/admin runtime, production hosting and release remain unimplemented/gated  
-**Last reviewed:** 2026-12-27  
+**Last reviewed:** 2026-12-28  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -678,3 +678,10 @@ Repository, Notion, Library and connected Gmail searches found no Dama Gostar-sp
 G4 remains IN PROGRESS pending manual screen-reader and real 200% zoom/reflow review, independent design review and client/owner acceptance. Editorial and public-content approvals remain open. Backend/runtime, DB migrations, Sanctum, sanitizer, media delivery, Redirect runtime, admin CMS, outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
 
 Weighted Phase 1 progress remains **42.3% (≈42%)**. The UX/accessibility corrections and 320px automated reflow coverage improve verified quality but do not close a weighted product milestone or justify inflating the estimate.
+
+
+## Governance scope reconciliation — CHG-001 — 2026-12-28
+
+The root `PROJECT_RULES.md` is now version 1.1.0. Its earlier blanket automated-SMS exclusion is superseded by the owner-authorized 2026-12-27 Phase 1 transactional-notification decision. Phase 1 includes provider-neutral transactional request/customer-status SMS and restricted internal operational alerts; marketing/promotional/bulk SMS and inbound SMS remain excluded. Customer request-image uploads remain excluded, while shared admin content-media remains a separate approved capability under host/security gates.
+
+The amendment records cost/schedule treatment without implying a commercial change: the 30,000,000 toman and 18–28 working-day baselines remain recorded, third-party provider charges remain separate, and no additional fee or unchanged delivery promise is authorized by the technical decision. Provider/runtime/legal/security dependencies remain under Issue #42. This is documentation/governance alignment only; no provider procurement, live sends, backend/worker implementation, merge or deployment occurred.
