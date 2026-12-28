@@ -338,3 +338,13 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - **Blocking controls:** client-owned provider account/line/plan/credentials/templates; privacy/lawful basis/retention; verified host, worker, secret storage, backups, monitoring and rollback. Issue #42 remains OPEN/BLOCKING.
 - **Acceptance:** durable request unaffected by SMS failure; atomic outbox; deduplication; allowlisted events/verified recipients; minimal approved templates; auditable bounded retries; pause/fallback; authorized test sends only.
 - **Current disposition:** documentation/governance alignment only. No provider purchase, runtime backend/worker, live SMS, merge, deployment, DNS or billing change.
+
+
+## Main branch protection — confirmed disabled — 2026-12-28
+
+- **Observed:** GitHub branch resource for `main` reports `protected=false`, `protection.enabled=false`, required status checks `enforcement_level=off`, empty contexts/checks.
+- **Observed:** repository rulesets return `[]`.
+- **Access limitation:** direct branch-protection endpoint returns 403 to the connected integration; no repository settings were changed.
+- **Risk:** green PR CI is not enforced against direct pushes or merge while main is unprotected.
+- **Control owner/action:** repository owner/admin must configure PR-only integration, force-push/deletion restrictions, review policy and exact observed required checks, then read back the result. Issue #33 remains OPEN.
+- **Boundary:** no paid-plan upgrade, repository visibility change, setting mutation, merge or deployment was performed. PR #79/#85 remain Draft/open/unmerged.
