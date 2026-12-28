@@ -433,3 +433,18 @@ Reconciled:
 Commercial baseline remains recorded at 30,000,000 toman and 18–28 working days; the technical scope decision does not approve an extra fee or promise the original schedule remains achievable. Provider/line/usage costs remain separate. Provider account, legal/privacy, verified host/worker and operational controls remain Issue #42 gates.
 
 Documentation Quality on PR #85 head 048dfc4b1900366aadea5050911c69c1b19b9dfa passed run #52272726360 / job #161653438912; OpenAPI 3.1 validation and repository documentation integrity steps succeeded. No backend, migrations, worker, provider purchase/activation, live SMS, merge or deployment occurred.
+
+
+## 2026-12-28 — PR #79 scope-documentation amendment exact-head validation
+
+PR #79 advanced to `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b` with a documentation-only update to the owner-accepted homepage baseline, reconciling the 2026-12-27 owner-authorized transactional-notification scope. The accepted homepage visual baseline is unchanged; no application code changed.
+
+Exact-head CI:
+- Web Quality #52272415486 — SUCCESS.
+- Browser Quality #52272415400 — SUCCESS; all browser/responsive/accessibility workflow steps and screenshot upload completed.
+- Documentation Quality #52272415424 — SUCCESS.
+- Browser artifact #18041591075; SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`.
+
+PR #85 governance/API docs branch exact head at this checkpoint: `0aedb0ee83eacc0f7788a4f227fe8081fb8c162b`; Documentation Quality #52272926850 — SUCCESS. This does not validate runtime API/backend behavior.
+
+G4 remains IN PROGRESS pending manual screen-reader and 200% zoom/reflow review, remaining keyboard/focus/interaction-state checks, independent design review and client/owner acceptance. No backend, migrations, admin UI, worker, provider procurement/activation, live SMS, merge, Vercel deployment, Staging or Production occurred. Weighted Phase 1 progress remains 42.3%.
