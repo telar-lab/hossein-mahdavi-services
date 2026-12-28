@@ -419,3 +419,17 @@ PR #79 advanced to `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. The disabled Cont
 Exact-head Web Quality #52268556471 passed (46/46 source tests, zero vulnerabilities, lint/typecheck/build, 19 static pages). Browser Quality #52268556443 passed (44 passed / 4 documented skips; Chromium, Firefox and WebKit; no flaky retries). Documentation Quality #52268556448 passed. Browser evidence artifact #18038482956 (SHA-256 `282515c76c9f3679d5be5455bf36fd51a07648e720180be2131a518ee93e09b5`).
 
 Dama-specific host evidence was re-searched in GitHub, Notion, Library and connected Gmail. No purchased plan or receipt was found. The only cPanel dossier in Library is explicitly Otragh-only and is excluded from Dama. The latest Dama owner context remains the 2026-12-11 note that hosting/server/domain had not yet been purchased. Issue #42 remains OPEN/BLOCKING; weighted progress remains 42.3%.
+
+
+## 2026-12-28 — Phase 1 transactional-notification scope reconciliation (CHG-001)
+
+The later owner-authorized decision dated 2026-12-27 includes provider-neutral transactional notifications, with SMS as the first channel, in Phase 1. This supersedes the earlier blanket "automated SMS" exclusion in Project Rules v1.0.0 and the 2026-12-25 homepage-baseline scope note, only for request receipt/status notices and restricted internal operational alerts. Marketing/promotional/bulk SMS, inbound capture, SMS login/recovery, public lookup and arbitrary bulk sending remain excluded.
+
+Reconciled:
+- Root PROJECT_RULES.md → v1.1.0 with formal CHG-001, dependencies, acceptance criteria and explicit commercial/schedule boundary.
+- OWNER-ACCEPTED-HOMEPAGE-BASELINE.md on PR #79 branch → later transactional-SMS scope decision referenced; customer-approved visual baseline unchanged.
+- Project Status, Implementation Readiness, Document Transfer Register and Current Handoff updated.
+
+Commercial baseline remains recorded at 30,000,000 toman and 18–28 working days; the technical scope decision does not approve an extra fee or promise the original schedule remains achievable. Provider/line/usage costs remain separate. Provider account, legal/privacy, verified host/worker and operational controls remain Issue #42 gates.
+
+Documentation Quality on PR #85 head 048dfc4b1900366aadea5050911c69c1b19b9dfa passed run #52272726360 / job #161653438912; OpenAPI 3.1 validation and repository documentation integrity steps succeeded. No backend, migrations, worker, provider purchase/activation, live SMS, merge or deployment occurred.
