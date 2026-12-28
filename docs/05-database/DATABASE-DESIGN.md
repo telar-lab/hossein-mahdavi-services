@@ -130,3 +130,20 @@ The logical entities and relationships in this document must be implemented agai
 - Request retention, history retention/redaction, idempotency expiry/tombstone behavior, notification/provider receipt retention, legal holds, log retention and backup expiry remain unapproved. No numeric duration or indefinite-retention default is authorized.
 - A future deletion/anonymization workflow must cover linked request history and notification data according to the approved policy. Backup restore must include a tested reconciliation process so previously completed deletions are not silently undone.
 - Do not implement destructive cleanup jobs or automatic retention schedulers until policy values/triggers are approved. This section does not freeze migrations or claim runtime behavior.
+
+
+## 12. Implemented Phase 1 persistence checkpoint — 2026-12-28
+
+The first Laravel migration is `apps/api/database/migrations/2026_12_28_000001_create_phase1_request_tables.php`. It creates:
+
+- `users`, `password_reset_tokens`, `sessions`
+- `service_categories`, `services`
+- `service_requests` with physical `request_reference`, `normalized_phone`, service-title snapshot, unique idempotency key digest, HMAC payload fingerprint and fingerprint version
+- `request_status_histories` with restrictive request FK and nullable administrator FK
+- `notification_templates` with unique event/channel/locale/version
+- `notification_outbox` with stable event key, dedupe digest, encrypted recipient reference, nullable approved template-version FK and encrypted minimal payload snapshot
+- `notification_attempts` with per-notification unique attempt number and sanitized provider result metadata
+
+The public intake transaction persists request + initial `new` history + `request.accepted.customer` outbox intent atomically. It does not send SMS. The outbox row has no template version until an approved template is provisioned; no worker is registered. The internal `request.created.internal` event is not enqueued until staff recipients are verified and enabled.
+
+Implementation constraints introduced in the first schema slice: `full_name`, `normalized_phone`, `city`, and `area` use 255-character columns; phone normalization is trim-only and does not assume a national numbering plan. OpenAPI 3.1 now states these limits. MySQL 8 integration, concurrency behavior, production indexes/query plans, migration rollback, data retention and restore remain subject to exact-head tests and Issue #42 evidence.
