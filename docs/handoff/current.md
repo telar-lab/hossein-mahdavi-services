@@ -629,3 +629,20 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 - Hosting evidence remains missing: no Dama-specific plan or purchase proof in repo, Notion, Library or connected Gmail. The old cPanel file found in Library is Otragh-only and must not be reused.
 - G4 remains IN PROGRESS pending manual screen-reader/real 200% zoom, independent review and owner/client acceptance. Issue #42 remains OPEN/BLOCKING.
 - Weighted Phase 1 progress remains 42.3% (≈42%); no backend/runtime, migrations, CMS, live SMS or Staging/Production work is claimed.
+
+
+## Phase 1 scope and governance reconciliation — 2026-12-28
+
+The owner-authorized 2026-12-27 transactional-notification decision is now reconciled across project governance:
+- PROJECT_RULES.md v1.1.0 formally supersedes the earlier blanket automated-SMS exclusion with CHG-001.
+- Phase 1 includes provider-neutral transactional customer receipt/status SMS and restricted internal operational alerts only. Marketing/promotional/bulk SMS, inbound capture, SMS login/recovery, public lookup and arbitrary bulk sending remain excluded.
+- Customer request-image uploads/attachments remain excluded. Shared admin content-media is a distinct approved capability, still host/security-gated.
+- OWNER-ACCEPTED-HOMEPAGE-BASELINE.md on PR #79 references the later scope decision; the customer-approved visual baseline is unchanged.
+- The recorded 30,000,000 toman and 18–28 working-day commercial baselines are not amended; no extra fee or unchanged delivery-date promise is inferred. Provider/line/usage charges remain separate.
+- Provider account/line/plan/templates, privacy/legal approval, actual host/worker, security, backups and runtime implementation remain blocked by Issue #42.
+
+PR #79 current code/doc head at this checkpoint: a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b; Web Quality #52272415486 SUCCESS and Documentation Quality #52272415424 SUCCESS. Browser Quality #52272415400 was still running when this entry was drafted, so no Browser result is claimed here.
+
+PR #85 documentation branch had passed Documentation Quality #52272726360 / job #161653438912 on head 048dfc4b1900366aadea5050911c69c1b19b9dfa. This checkpoint does not claim that subsequent continuity commits, if any, have been tested until their exact-head run is inspected.
+
+No backend, migrations, runtime auth, admin UI, worker, provider procurement/activation, live SMS, merge, Vercel deployment, Staging, Production, alias/DNS or billing action occurred. Issue #42 remains OPEN/BLOCKING.
