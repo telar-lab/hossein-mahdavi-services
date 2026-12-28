@@ -646,3 +646,18 @@ PR #79 current code/doc head at this checkpoint: a11e28a87bfa237bd6dfc8cec3dd293
 PR #85 documentation branch had passed Documentation Quality #52272726360 / job #161653438912 on head 048dfc4b1900366aadea5050911c69c1b19b9dfa. This checkpoint does not claim that subsequent continuity commits, if any, have been tested until their exact-head run is inspected.
 
 No backend, migrations, runtime auth, admin UI, worker, provider procurement/activation, live SMS, merge, Vercel deployment, Staging, Production, alias/DNS or billing action occurred. Issue #42 remains OPEN/BLOCKING.
+
+
+## Latest exact-head frontend and governance handoff — 2026-12-28
+
+- PR #79: Draft/open/unmerged, exact head `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b`. The only new change since `c670e9d` is a documentation-only amendment to the owner-accepted homepage baseline, reflecting CHG-001 transactional SMS scope; no application code changed.
+- Web Quality #52272415486: SUCCESS.
+- Browser Quality #52272415400: SUCCESS; Chromium, Firefox and WebKit workflow completed, including responsive/accessibility checks and evidence upload.
+- Documentation Quality #52272415424: SUCCESS.
+- Browser artifact #18041591075; SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`.
+- PR #85 documentation branch exact head at this checkpoint: `0aedb0ee83eacc0f7788a4f227fe8081fb8c162b`; Documentation Quality #52272926850: SUCCESS.
+- Root PROJECT_RULES.md is v1.1.0 with CHG-001: transactional request/customer-status SMS and restricted internal alerts are in Phase 1; marketing/promotional/bulk and inbound SMS remain excluded. Customer request attachments remain excluded; shared admin content-media is separate.
+- Recorded commercial baseline remains 30,000,000 toman and 18–28 working days; no extra fee or unchanged schedule promise is inferred. Provider charges remain separate.
+- Hosting evidence remains missing and Dama-specific. No Otragh hosting material is reused.
+- G4 remains IN PROGRESS pending manual screen-reader/200% zoom, interaction-state/focus review, independent review and client/owner acceptance. Issue #42 remains OPEN/BLOCKING.
+- No backend/runtime, migrations, admin UI, worker, provider purchase/activation, live SMS, merge, Vercel deployment, Staging or Production release occurred. Weighted Phase 1 progress remains 42.3%.
