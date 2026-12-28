@@ -410,3 +410,12 @@ PR #79 advanced to exact head `18bec060496a00a011261c17d426b1487b19be28` with a 
 Vercel deployment history returned zero deployments since 2026-12-28 00:00 UTC after the branch commits. No Preview URL, merge, alias/DNS change or Production release is claimed.
 
 A fresh GitHub/Notion evidence search did not locate a purchased hosting plan or newer host capability proof. The latest recorded owner context says hosting/server/domain had not been purchased as of 2026-12-11; AzarOnline/cPanel remains intended direction only. Exact plan, persistent Node, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, request limits, SSL/DNS and backup/restore remain unverified. Issue #42 remains OPEN/BLOCKING. Weighted Phase 1 progress remains 42.3%; the quality correction is not counted as a material milestone increase.
+
+ 
+## 2026-12-28 — Contact request-intake semantics and 320px reflow
+
+PR #79 advanced to `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. The disabled Contact CTA now says `اطلاع از وضعیت فعال‌سازی فرم` and routes to the fail-closed explanation; it no longer implies public request-status lookup. The Contact wireframe and shared-shell wireframe now make request CTAs conditional on actual intake activation. A regression test verifies the disabled Contact flow, and another verifies the global header omits the request CTA while intake is disabled. Responsive reflow/overflow coverage includes 320 CSS px.
+
+Exact-head Web Quality #52268556471 passed (46/46 source tests, zero vulnerabilities, lint/typecheck/build, 19 static pages). Browser Quality #52268556443 passed (44 passed / 4 documented skips; Chromium, Firefox and WebKit; no flaky retries). Documentation Quality #52268556448 passed. Browser evidence artifact #18038482956 (SHA-256 `282515c76c9f3679d5be5455bf36fd51a07648e720180be2131a518ee93e09b5`).
+
+Dama-specific host evidence was re-searched in GitHub, Notion, Library and connected Gmail. No purchased plan or receipt was found. The only cPanel dossier in Library is explicitly Otragh-only and is excluded from Dama. The latest Dama owner context remains the 2026-12-11 note that hosting/server/domain had not yet been purchased. Issue #42 remains OPEN/BLOCKING; weighted progress remains 42.3%.
