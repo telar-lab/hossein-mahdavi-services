@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { adminApi, errorMessage } from "@/lib/admin-api";
+import { AdminApiError, adminApi, errorMessage } from "@/lib/admin-api";
 
 type AdminIdentity = { id: string; name: string; email: string | null; role: string };
 const nav = [
@@ -35,7 +35,7 @@ function AdminGate({ children }: Readonly<{ children: React.ReactNode }>) {
       .then((response) => { if (active) setIdentity(response.data); })
       .catch((reason: unknown) => {
         if (!active) return;
-        if (reason instanceof Error && "status" in reason && reason.status === 401) router.replace("/admin/login");
+        if (reason instanceof AdminApiError && reason.status === 401) router.replace("/admin/login");
         else setError(errorMessage(reason));
       })
       .finally(() => { if (active) setChecking(false); });
