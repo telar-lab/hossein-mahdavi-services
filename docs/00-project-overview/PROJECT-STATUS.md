@@ -650,3 +650,31 @@ A fresh repository and Notion search found no newer purchased-plan evidence. The
 No Laravel runtime manifest/entry point (`composer.json`, `artisan`, `backend/composer.json` or `apps/api/composer.json`) was found at the inspected current `main` tree paths. This is consistent with the documented runtime gap; no Backend implementation is claimed.
 
 The weighted Phase 1 estimate remains **42.3% (≈42%)**. The accessibility correction improves verified frontend quality but does not materially change the weighted workstream completion. Backend/runtime, DB migrations, Sanctum, sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS, notification outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
+
+ 
+## Final exact-head UX, reflow and hosting-evidence checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged at `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. Its latest bounded UX/QA changes:
+- Contact page disabled-intake CTA now says `اطلاع از وضعیت فعال‌سازی فرم`, not `وضعیت درخواست آنلاین`; the latter could imply the explicitly excluded public request-reference lookup.
+- Contact wireframe distinguishes the disabled availability label from the active-intake CTA `ثبت درخواست خدمات`.
+- Shared-shell wireframe now shows the global request CTA only when online intake is active and can persist a request. While disabled, the header omits it and retains the verified phone action.
+- Regression tests cover the disabled Contact CTA and the global header's fail-closed state.
+- Responsive overflow/reflow test now includes 320 CSS px through 1440 CSS px.
+
+Exact-head CI:
+- Web Quality #52268556471 / job 161639522789: SUCCESS — 46/46 source tests, zero dependency vulnerabilities, ESLint, TypeScript, production build; 19 static pages.
+- Browser Quality #52268556443 / job 161639522373: SUCCESS — 44 passed / 4 documented skips across Chromium, Firefox and WebKit. Skip-link, Contact CTA and global-header CTA tests passed; 320–1440px reflow checks passed; no flaky retry.
+- Documentation Quality #52268556448 / job 161639522181: SUCCESS.
+- Browser artifact #18038482956; SHA-256 `282515c76c9f3679d5be5455bf36fd51a07648e720180be2131a518ee93e09b5`.
+
+The Dama project rules explicitly require GitHub-hosted `ubuntu-24.04` for authoritative CI and prohibit self-hosted/Mac/MSI/UTM/WSL runners for this repository. These exact-head workflows followed that project-specific policy.
+
+Vercel deployment history returned zero deployments since 2026-12-28 00:00 UTC after the PR #79 branch commits. No Preview URL is asserted for this exact head; no merge, alias/DNS change or Production release occurred.
+
+### Hosting evidence and project isolation
+
+Repository, Notion, Library and connected Gmail searches found no Dama Gostar-specific purchased hosting plan, account-specific capability proof, domain/DNS details or purchase receipt. Latest recorded owner context (2026-12-11) says hosting/server/domain had not yet been purchased; AzarOnline/cPanel remains intended direction only. A cPanel dossier found in the Library is explicitly for Otragh (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`) and is not reusable for Dama Gostar. Do not copy its paths, DB identifiers, plan assumptions, credentials or deployment scripts.
+
+G4 remains IN PROGRESS pending manual screen-reader and real 200% zoom/reflow review, independent design review and client/owner acceptance. Editorial and public-content approvals remain open. Backend/runtime, DB migrations, Sanctum, sanitizer, media delivery, Redirect runtime, admin CMS, outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
+
+Weighted Phase 1 progress remains **42.3% (≈42%)**. The UX/accessibility corrections and 320px automated reflow coverage improve verified quality but do not close a weighted product milestone or justify inflating the estimate.
