@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AdminServiceRequestController;
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\PublicServiceRequestController;
+use App\Http\Controllers\Api\V1\PublicServiceRequestController;\nuse App\Http\Controllers\Api\V1\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('web')->group(function (): void {
@@ -13,7 +13,7 @@ Route::middleware('web')->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.admin']);
 });
 
-Route::post('/service-requests', [PublicServiceRequestController::class, 'store']);
+Route::get('/services', [ServiceController::class, 'publicIndex']);\nRoute::get('/services/{slug}', [ServiceController::class, 'publicShow']);\nRoute::get('/service-categories', [ServiceController::class, 'publicCategories']);\nRoute::post('/service-requests', [PublicServiceRequestController::class, 'store']);
 
 Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(function (): void {
     Route::get('/dashboard', [AdminServiceRequestController::class, 'dashboard']);
