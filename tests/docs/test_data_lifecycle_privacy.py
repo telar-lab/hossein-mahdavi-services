@@ -46,7 +46,7 @@ class DataLifecyclePrivacyTests(unittest.TestCase):
         self.assertIn("Marketing, promotional/bulk sending", self.privacy)
 
     def test_deletion_and_backup_restore_consistency_are_explicit(self):
-        self.assertIn("backup restore cannot silently reintroduce deleted records", self.privacy)
+        self.assertIn("previously completed deletion/anonymization actions remain effective after restoring an older backup", self.privacy)
         self.assertIn("restore reconciliation reapplies completed deletion/anonymization", self.privacy)
         self.assertIn("legal hold", self.privacy.lower())
 
