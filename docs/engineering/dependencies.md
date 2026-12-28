@@ -315,3 +315,13 @@ No runtime work, provider purchase, credentials, live send, merge or deployment 
 **Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
 
 **Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## Privacy and data lifecycle dependencies — 2026-12-28
+
+- **Client/controller + legal:** controller identity, operating jurisdiction, lawful basis per purpose, privacy notice/contact, privacy request process, retention periods, deletion/anonymization triggers, legal-hold authority, audit retention and telecom/provider terms. Reference: `docs/07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md`.
+- **Owner + host:** backup frequency/expiry, off-host copy, RPO/RTO, restore rehearsal and deletion reconciliation after restore.
+- **Security + engineering:** log class/access/retention policy, admin session expiry/recovery, numeric abuse limits and executable redaction/access tests.
+- **Engineering + host + owner:** content-media allowlist/decoder, upload/body limits, private storage, orphan cleanup and publication-aware delivery.
+
+These dependencies are not resolved by documentation. No durations, legal rules or host capabilities are assumed. Destructive retention/deletion automation remains blocked until its policy values and triggers are approved.
