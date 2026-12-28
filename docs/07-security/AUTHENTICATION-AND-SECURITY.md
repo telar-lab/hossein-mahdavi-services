@@ -163,3 +163,10 @@ These are security contract requirements, not implemented middleware, sanitizer,
 ## 19. Data lifecycle and privacy control matrix — 2026-12-28
 
 The detailed Phase 1 inventory, purpose limitations, data classification, retention/deletion matrix, legal-hold controls, backup/restore deletion consistency, controller/legal evidence checklist and PRIV test gates are maintained in [Data Lifecycle and Privacy Controls](./DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). That document is an engineering control design only; it does not assert a lawful basis, applicable jurisdiction, privacy notice approval or retention duration. No destructive retention/deletion scheduler may be implemented until the corresponding values and triggers are approved. Issue #42 remains OPEN/BLOCKING.
+
+
+## 20. Phase 1 threat model — 2026-12-28
+
+The preliminary STRIDE-oriented threat register is maintained in [Phase 1 Threat Model](./PHASE-1-THREAT-MODEL.md). It covers public intake, admin session/CSRF/authorization, PII/logging, rich-text XSS, content-media, redirects, idempotency, SMS abuse/provider reports, CI/supply chain, backups, runtime availability and the owner-confirmed shared cPanel boundary between Dama and Otragh.
+
+**Priority finding:** separate database names/users and document roots do not by themselves prove cross-project isolation if both apps execute under the same Unix/cPanel identity. Obtain non-secret evidence of process/filesystem/DB/cron isolation before Production. If adequate isolation cannot be demonstrated, fail closed and require another approved hosting boundary before Production. This is a risk gate, not a claim that the current host is compromised or that isolation has been verified.
