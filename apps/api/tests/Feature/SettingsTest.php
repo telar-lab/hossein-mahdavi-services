@@ -90,6 +90,32 @@ final class SettingsTest extends TestCase
         ])->assertStatus(503)->assertJsonPath('code', 'SERVICE_UNAVAILABLE');
     }
 
+    public function test_disabling_public_address_and_whatsapp_revokes_previous_visibility(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/settings', [
+            'address' => 'نشانی دفتر',
+            'address_city' => 'ساری',
+            'address_is_public' => true,
+            'whatsapp_enabled' => true,
+            'whatsapp_phone' => '+989121234567',
+        ])->assertOk();
+
+        $this->getJson('/api/v1/settings/public')->assertOk()
+            ->assertJsonPath('data.address', 'نشانی دفتر، ساری')
+            ->assertJsonPath('data.whatsapp_url', 'https://wa.me/989121234567');
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/settings', [
+            'address_is_public' => false,
+            'whatsapp_enabled' => false,
+        ])->assertOk();
+
+        $this->getJson('/api/v1/settings/public')->assertOk()
+            ->assertJsonPath('data.address', null)
+            ->assertJsonPath('data.whatsapp_url', null);
+    }
+
     private function admin(): User
     {
         return User::query()->create([
