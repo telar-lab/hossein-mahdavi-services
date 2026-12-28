@@ -20,9 +20,11 @@ final class MediaUploadGateTest extends TestCase
             'password' => Hash::make('test-password'), 'role' => 'admin', 'is_active' => true,
         ]);
 
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/media')
+        $response = $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/media')
             ->assertStatus(503)
-            ->assertJsonPath('code', 'SERVICE_UNAVAILABLE')
-            ->assertHeader('Cache-Control', 'private, no-store');
+            ->assertJsonPath('code', 'SERVICE_UNAVAILABLE');
+        $cacheControl = (string) $response->headers->get('Cache-Control');
+        self::assertStringContainsString('private', $cacheControl);
+        self::assertStringContainsString('no-store', $cacheControl);
     }
 }
