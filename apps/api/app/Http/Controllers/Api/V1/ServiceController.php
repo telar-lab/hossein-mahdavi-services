@@ -265,21 +265,38 @@ final class ServiceController
             'seo_description' => ['sometimes', 'nullable', 'string'],
         ])->validate();
 
-        if (! empty($data['featured_media_id'])) {
+        if (isset($data['featured_media_id'])) {
             return $this->error('Content media is not available until its storage and validation gates are complete.', 'SERVICE_UNAVAILABLE', 503);
         }
 
-        return [
+        $normalized = [
             'title' => trim($data['title']),
             'slug' => trim($data['slug']),
-            'category_id' => $data['category_id'] ?? null,
-            'summary' => isset($data['summary']) ? trim($data['summary']) : null,
             'description' => $data['description'],
-            'featured_media_id' => null,
-            'display_order' => (int) ($data['display_order'] ?? 0),
-            'seo_title' => $data['seo_title'] ?? null,
-            'seo_description' => $data['seo_description'] ?? null,
         ];
+
+        $optionalDefaults = [
+            'category_id' => null,
+            'summary' => null,
+            'featured_media_id' => null,
+            'display_order' => 0,
+            'seo_title' => null,
+            'seo_description' => null,
+        ];
+
+        foreach ($optionalDefaults as $field => $default) {
+            if (array_key_exists($field, $data)) {
+                $normalized[$field] = $data[$field] === null ? null : $data[$field];
+            } elseif ($ignoreId === null) {
+                $normalized[$field] = $default;
+            }
+        }
+
+        if (array_key_exists('summary', $normalized) && is_string($normalized['summary'])) {
+            $normalized['summary'] = trim($normalized['summary']);
+        }
+
+        return $normalized;
     }
 
     private function sanitizeWrite(array $data): array|JsonResponse
@@ -298,7 +315,7 @@ final class ServiceController
             'title' => $service->title,
             'summary' => $service->summary ?? '',
             'description' => $service->description,
-            'category' => $service->category === null ? null : ['name' => $service->category->name, 'slug' => $service->category->slug],
+            'category' => $service->category === null || ! $service->category->is_active ? null : ['name' => $service->category->name, 'slug' => $service->category->slug],
             'featured_media' => null,
             'display_order' => (int) $service->display_order,
             'seo_title' => $service->seo_title,
