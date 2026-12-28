@@ -120,3 +120,13 @@ The Phase 1 API field contract is represented by OpenAPI 3.1 (62 unique operatio
 - Redirect rows are supporting records for published slug changes. Insert/update the redirect and content slug in one transaction; reject collisions, self-loops and prohibited cycles/chains. Draft-only slug edits do not create public redirects. Next.js resolves redirects; no standalone admin redirect CRUD is in scope.
 
 Customer request-image upload and request-attachment delivery remain excluded: no table, relation, field, endpoint, storage object, UI or migration. The old JPEG/PNG/WebP/5 MB/max-three proposal is unapproved and superseded.
+
+
+## 11. Data lifecycle and privacy alignment — 2026-12-28
+
+The logical entities and relationships in this document must be implemented against the data classification and lifecycle controls in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). In particular:
+
+- Request personal fields, status-history notes, idempotency metadata, notification recipients/payload snapshots/attempts, administrator sessions, media metadata, logs and backups have distinct purposes and access boundaries.
+- Request retention, history retention/redaction, idempotency expiry/tombstone behavior, notification/provider receipt retention, legal holds, log retention and backup expiry remain unapproved. No numeric duration or indefinite-retention default is authorized.
+- A future deletion/anonymization workflow must cover linked request history and notification data according to the approved policy. Backup restore must include a tested reconciliation process so previously completed deletions are not silently undone.
+- Do not implement destructive cleanup jobs or automatic retention schedulers until policy values/triggers are approved. This section does not freeze migrations or claim runtime behavior.
