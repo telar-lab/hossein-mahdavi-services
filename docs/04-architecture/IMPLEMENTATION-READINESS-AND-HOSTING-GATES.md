@@ -264,3 +264,10 @@ Production deployment, DNS cutover, data migration, destructive operations, or p
 ## 12. Immediate next action
 
 Reconfirm the exact purchased hosting provider/product/plan (or explicitly confirm that no plan has been purchased) and obtain provider evidence for persistent Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, upload/proxy limits, SSL/DNS and backup/restore. Repository and Notion rechecks on 2026-12-28 found no newer purchase evidence; the latest recorded owner context says the hosting/server/domain had not been purchased as of 2026-12-11, with AzarOnline/cPanel only the intended direction. Do not infer capability from the provider name or generic cPanel support. Until Gate 0 closes, continue only non-host-dependent frontend/UX/quality work; keep backend/runtime, media transport, Sanctum topology, Staging and release fail-closed.
+
+
+### Cross-project hosting evidence isolation — 2026-12-28
+
+A Library search surfaced a cPanel deployment dossier, but its title, repository, domains and account paths identify it as **Otragh-only** (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`). It is not evidence for Dama Gostar and must not be reused for this project. Do not copy its hosting plan assumptions, cPanel capability claims, account paths, database identifiers, deployment scripts, or any credentials/provider integrations into Dama Gostar.
+
+The Dama Gostar-specific GitHub, Notion and Library searches did not locate an exact purchased hosting plan, account-specific capability evidence, domain/DNS details or a purchase record. Connected Gmail searches for AzarOnline/cPanel/hosting/domain also returned no matching threads. The only recorded Dama owner context remains the 2026-12-11 note that hosting/server/domain had not yet been purchased, with AzarOnline/cPanel as intended direction only. Gate 0 remains OPEN.
