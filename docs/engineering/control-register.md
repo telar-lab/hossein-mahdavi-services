@@ -327,3 +327,14 @@ End-to-end Phase 1 progress estimate remains 42% on the weighted milestone model
 Latest synchronized PR #85 branch head: f2016be17b265bd3418a2683aff8a73d4d41db72. Documentation Quality run #947 / 52157015794, job 161280924629: SUCCESS; 56 Python tests passed; pinned OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded. This is the latest exact-head evidence for the 62-operation/52-path Phase 1 HTTP contract and the continuity documents.
 
 PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. PR #79 frontend candidate remains Draft/open/unmerged with exact-head Web Quality #473, Browser Quality #386 and Documentation Quality #754 passing as recorded above. No merge, backend implementation, migrations, runtime auth, admin CMS, worker, live SMS, Staging or Production release occurred. Overall weighted Phase 1 estimate remains 42%.
+
+
+## CHG-001 — Owner-authorized transactional notifications — 2026-12-28
+
+- **Authority:** owner-delegated product/technical decision recorded in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
+- **Scope:** Phase 1 includes provider-neutral transactional customer request receipt/status SMS and restricted internal new-request alerts. Marketing/promotional/bulk, inbound SMS, SMS login/recovery, public lookup and arbitrary bulk composer remain excluded.
+- **Supersedes:** earlier blanket automated-SMS exclusion in Project Rules v1.0.0 and the 2026-12-25 homepage-baseline scope statement. Project Rules v1.1.0 and the PR #79 homepage-baseline amendment now reflect the later decision.
+- **Commercial:** recorded 30,000,000 toman and 18–28 working-day baseline retained; no additional fee or unchanged schedule promise is authorized. Provider charges remain separate; reforecast pending host/provider/legal evidence.
+- **Blocking controls:** client-owned provider account/line/plan/credentials/templates; privacy/lawful basis/retention; verified host, worker, secret storage, backups, monitoring and rollback. Issue #42 remains OPEN/BLOCKING.
+- **Acceptance:** durable request unaffected by SMS failure; atomic outbox; deduplication; allowlisted events/verified recipients; minimal approved templates; auditable bounded retries; pause/fallback; authorized test sends only.
+- **Current disposition:** documentation/governance alignment only. No provider purchase, runtime backend/worker, live SMS, merge, deployment, DNS or billing change.
