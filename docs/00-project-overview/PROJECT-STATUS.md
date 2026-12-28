@@ -138,7 +138,7 @@ Every change needs an Issue, testable acceptance criteria, appropriate tests, re
 - Still OPEN: status transition graph/terminal reopening/Persian labels; preferred-time representation; owner approval of provisional image type/count/size; total request-body limit and host feasibility; request/attachment retention and deletion; general admin-note policy; customer tracking-reference disclosure; Sanctum origin topology; OpenAPI schemas and executable contract tests.
 - Clarification: optional request_status_histories.note is event-scoped and append-only; it is not a general mutable admin_notes field. General admin notes remain excluded pending approval.
 - Client decision request docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft, not client approval.
-- Hosting/server/domain were confirmed not purchased as of 2026-12-11. AzarOnline/cPanel is only the intended direction. Node runtime, PHP 8.4, MySQL 8, SSH/Composer, cron/workers, private storage, upload limits, SSL/DNS and backup/restore remain UNVERIFIED.
+- Owner confirmation 2026-12-28: Dama Gostar uses the exact same AzarOnline cPanel account/server as Otragh. The non-secret Otragh host dossier baseline is transferable. PHP 8.4/MySQL 8.0.34, cPanel capabilities, Cron (minimum one minute), 128 MB PHP memory, no usable SSH/Terminal and CI-based Composer/build are recorded. Node.js/Passenger/Next.js SSR, persistent worker and off-host restore remain UNVERIFIED. Domain purchase/DNS are deferred to final release.
 - Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence, private uploads, merge or Production action is authorized by this reconciliation.
 - Exact-head documentation validation remains NOT VERIFIED: the latest reported Docs run on PR #43 failed before executable steps/logs (steps=null, logs_url=null). No validator/test PASS is claimed.
 - PR #43 and PR #48 remain Draft/open/unmerged. The current source reconciliation is not client acceptance and does not authorize implementation.
@@ -645,7 +645,7 @@ G4 remains IN PROGRESS: automated browser success does not replace manual screen
 
 ### Hosting evidence recheck
 
-A fresh repository and Notion search found no newer purchased-plan evidence. The latest documented owner context (2026-12-11) says the hosting/server/domain had not yet been purchased; AzarOnline with cPanel is the intended direction only. The exact plan and persistent Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, upload/proxy limits, SSL/DNS and backup/restore capabilities remain UNVERIFIED. The implementation-readiness document still requires the exact purchased plan before Gate 0 can close. No hosting or domain mutation was performed.
+Owner confirmation on 2026-12-28 supersedes the earlier search-based assumption: Dama uses the exact same AzarOnline cPanel account/server as Otragh. The non-secret shared-host baseline is documented in Implementation Readiness. Node.js/Passenger and persistent Next.js SSR remain unverified; domain purchase/DNS are intentionally deferred to final release. No cPanel provisioning, DNS, deployment or hosting mutation was performed.
 
 No Laravel runtime manifest/entry point (`composer.json`, `artisan`, `backend/composer.json` or `apps/api/composer.json`) was found at the inspected current `main` tree paths. This is consistent with the documented runtime gap; no Backend implementation is claimed.
 
@@ -673,7 +673,7 @@ Vercel deployment history returned zero deployments since 2026-12-28 00:00 UTC a
 
 ### Hosting evidence and project isolation
 
-Repository, Notion, Library and connected Gmail searches found no Dama Gostar-specific purchased hosting plan, account-specific capability proof, domain/DNS details or purchase receipt. Latest recorded owner context (2026-12-11) says hosting/server/domain had not yet been purchased; AzarOnline/cPanel remains intended direction only. A cPanel dossier found in the Library is explicitly for Otragh (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`) and is not reusable for Dama Gostar. Do not copy its paths, DB identifiers, plan assumptions, credentials or deployment scripts.
+Owner confirmation on 2026-12-28 establishes that Dama uses the same AzarOnline cPanel account/server as Otragh; the non-secret technical baseline from that shared-host dossier is transferable. Keep all Otragh application resources/secrets isolated. Node.js/Passenger/Next.js SSR remain unverified. Domain purchase and DNS are deferred to final release.
 
 G4 remains IN PROGRESS pending manual screen-reader and real 200% zoom/reflow review, independent design review and client/owner acceptance. Editorial and public-content approvals remain open. Backend/runtime, DB migrations, Sanctum, sanitizer, media delivery, Redirect runtime, admin CMS, outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
 
