@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AdminServiceRequestController;
 use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\PortfolioController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\PublicServiceRequestController;
 use App\Http\Controllers\Api\V1\ServiceController;
 use App\Http\Controllers\Api\V1\SettingsController;
@@ -32,6 +33,20 @@ Route::middleware(['auth:sanctum', 'active.admin'])->prefix('admin')->group(func
     Route::get('/dashboard', [AdminServiceRequestController::class, 'dashboard']);
     Route::get('/settings', [SettingsController::class, 'adminShow']);
     Route::patch('/settings', [SettingsController::class, 'update']);
+
+    Route::get('/notification-settings', [NotificationController::class, 'settings']);
+    Route::patch('/notification-settings', [NotificationController::class, 'updateSettings']);
+    Route::post('/notification-settings/test-connection', [NotificationController::class, 'testConnection']);
+    Route::get('/notification-templates', [NotificationController::class, 'templates']);
+    Route::get('/notification-recipients', [NotificationController::class, 'recipients']);
+    Route::post('/notification-recipients', [NotificationController::class, 'createRecipient']);
+    Route::post('/notification-recipients/{id}/verify', [NotificationController::class, 'verifyRecipient'])->whereNumber('id');
+    Route::patch('/notification-recipients/{id}', [NotificationController::class, 'updateRecipient'])->whereNumber('id');
+    Route::get('/notifications', [NotificationController::class, 'notifications']);
+    Route::get('/notifications/{id}', [NotificationController::class, 'notification'])->whereNumber('id');
+    Route::post('/notifications/{id}/retry', [NotificationController::class, 'retry'])->whereNumber('id');
+    Route::post('/notifications/{id}/resend', [NotificationController::class, 'resend'])->whereNumber('id');
+    Route::post('/notifications/test', [NotificationController::class, 'testSend']);
 
     Route::get('/services', [ServiceController::class, 'adminIndex']);
     Route::post('/services', [ServiceController::class, 'store']);
