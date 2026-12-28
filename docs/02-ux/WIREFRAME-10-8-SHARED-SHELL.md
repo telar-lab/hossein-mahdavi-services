@@ -90,7 +90,7 @@ Rules:
 - Current route must be visually and programmatically identifiable (for example, `aria-current="page"`).
 - Service, portfolio, and blog navigation links remain visible even if their current content list is empty; the destination page handles its own empty state.
 - Do not show admin routes, global search, customer login, social feeds, or unapproved items.
-- Header CTA: «ثبت درخواست خدمات» → `/request-service`.
+- Show the header CTA «ثبت درخواست خدمات» → `/request-service` only when online intake is active and the endpoint can persist a request. While intake is disabled/fail-closed, omit the request CTA from the global header; retain the verified phone action and the Contact-page availability link. Do not use any header wording that implies public request-reference/status lookup.
 - Optional phone action appears only when a verified phone number exists.
 - Header height and spacing use shared tokens; avoid excessive vertical height.
 - Header is not sticky by default. Sticky behavior may be introduced only after usability/performance testing and a documented decision.
