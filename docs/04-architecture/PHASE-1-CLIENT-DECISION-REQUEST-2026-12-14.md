@@ -101,18 +101,21 @@ The current API proposal does not assume a public tracking endpoint. Decide whet
 
 If lookup is desired, define what data can be returned and how access is proven. Sequential database IDs are never public authorization tokens.
 
-## 7. Host evidence required (technical gate, not a business-policy choice)
+## 7. Shared host confirmation and remaining runtime evidence — 2026-12-28
 
-Provide the purchased hosting plan name or non-secret provider/control-panel evidence for:
+The owner has confirmed that Dama Gostar uses the exact same AzarOnline cPanel account/server as Otragh. Do not request the provider/server identity or a hosting purchase receipt again. The non-secret shared-host baseline is recorded in `docs/04-architecture/IMPLEMENTATION-READINESS-AND-HOSTING-GATES.md` and the Otragh cPanel dossier; Otragh application resources and secrets remain isolated.
 
-- Node.js version/runtime and long-running process support.
-- PHP version/extensions and PHP-FPM/process limits.
-- MySQL version and connection/resource limits.
-- `upload_max_filesize`, `post_max_size`, proxy/request body limits.
-- Private storage outside public web root, disk quotas and permissions.
-- SSH/Composer, cron/scheduler and queue/worker support.
-- SSL/domain/DNS ownership and deployment topology.
-- Backup frequency, retention, restore capability and support contact.
+Only the following account-specific capabilities remain to be verified before selecting the final deployment topology:
+
+- Node.js runtime availability/version, Passenger support/version and persistent Next.js SSR/routing.
+- Private storage outside the public web root, permissions, quotas and safe media delivery.
+- Cron/worker feasibility; do not assume a persistent worker.
+- Actual request/proxy/PHP upload limits and decoder/storage constraints for the separate admin content-media capability.
+- Backup frequency/expiry, off-host copy, restore procedure and achievable RPO/RTO.
+
+Composer and frontend compilation run in CI because the shared account dossier records no usable Terminal/SSH. HTTPS Git clone is available; outbound SSH port 22 is blocked.
+
+The owner has deferred Dama domain purchase, DNS mapping and final canonical origin until the final release/launch stage. They are not current development blockers and must not be requested as a prerequisite to development.
 
 Do not share passwords, API keys, session cookies or private credentials in this document.
 
