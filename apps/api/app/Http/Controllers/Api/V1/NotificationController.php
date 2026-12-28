@@ -70,7 +70,7 @@ final class NotificationController
             }
         }
 
-        $configuration = NotificationConfiguration::query()->first() ?? new NotificationConfiguration();
+        $configuration = NotificationConfiguration::query()->firstOrNew(['id' => 1]);
         if (array_key_exists('global_enabled', $validated)) $configuration->global_enabled = (bool) $validated['global_enabled'];
         if (array_key_exists('event_rules', $validated)) {
             $configuration->event_rules = array_map(fn (array $rule): array => [
@@ -214,7 +214,8 @@ final class NotificationController
         ])->validate();
 
         $builder = NotificationOutbox::query()->withCount('attempts')
-            ->where('aggregate_type', 'service_request');
+            ->where('aggregate_type', 'service_request')
+            ->whereIn('aggregate_id', ServiceRequest::withTrashed()->select('id'));
 
         if (isset($validated['event_key'])) $builder->where('event_key', self::EVENT_MAP[$validated['event_key']]);
         if (isset($validated['status'])) $builder->where('status', $validated['status']);
@@ -296,6 +297,7 @@ final class NotificationController
     private function notificationItem(NotificationOutbox $notification): array
     {
         $request = ServiceRequest::withTrashed()->find($notification->aggregate_id);
+        abort_unless($request !== null, 404);
         $event = $this->apiEventKey($notification->event_key);
         $template = $notification->template_version_id === null
             ? null
@@ -334,7 +336,8 @@ final class NotificationController
     private function apiEventKey(string $eventKey): string
     {
         $mapped = array_search($eventKey, self::EVENT_MAP, true);
-        return $mapped === false ? 'customer_request_accepted' : $mapped;
+        abort_if($mapped === false, 500, 'Unsupported notification event key.');
+        return $mapped;
     }
 
     private function maskEncryptedRecipient(string $encrypted): string
