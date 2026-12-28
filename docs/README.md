@@ -66,3 +66,5 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 
 - [Phase 1 Customer Notifications and SMS Architecture](04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md) — owner-authorized provider-neutral transactional SMS design, event catalogue, outbox/retry/security model and Persian provider-panel templates; implementation/procurement remain gated.
 - [Admin Notifications & SMS UX Specification](02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md) — Settings controls, buttons, delivery history, test/retry/resend, pause/resume and accessibility requirements.
+
+- [Data Lifecycle and Privacy Controls](07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md) — Phase 1 data inventory, classification, purpose/access boundaries, retention/deletion, legal-hold, backup/restore and privacy evidence gates.
