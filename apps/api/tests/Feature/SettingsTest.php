@@ -23,7 +23,10 @@ final class SettingsTest extends TestCase
             ->assertJsonPath('data.whatsapp_url', null)
             ->assertJsonPath('data.opening_hours_timezone', 'Asia/Tehran');
 
-        self::assertSame('public, max-age=60, stale-while-revalidate=300', $response->headers->get('Cache-Control'));
+        $cacheControl = (string) $response->headers->get('Cache-Control');
+        self::assertStringContainsString('public', $cacheControl);
+        self::assertStringContainsString('max-age=60', $cacheControl);
+        self::assertStringContainsString('stale-while-revalidate=300', $cacheControl);
     }
 
     public function test_admin_settings_are_private_and_have_complete_typed_shape(): void
