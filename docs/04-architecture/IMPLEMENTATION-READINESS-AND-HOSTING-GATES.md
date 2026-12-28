@@ -11,7 +11,7 @@
 - Admin UX specifications for Login, Shell, Dashboard, Requests, Services, Portfolio, Blog, and General Settings are merged.
 - Core project requirements, logical database design, API contract, security baseline, design system, and engineering delivery baseline are present.
 - A Next.js App Router/TypeScript frontend candidate exists on PR #79 (`feature/79-original-blog-library`) with root `package.json`, `src/` application source, source tests, Browser Quality and frontend CI. PR #79 remains Draft/open/unmerged and is not integrated into `main`.
-- Exact-head frontend evidence on 2026-12-28: 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages, and 38 browser tests passed with 4 documented skips. This is candidate-branch evidence, not main integration or release.
+- Exact-head frontend evidence on 2026-12-28: PR #79 head `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861` passed 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages, and 44 browser tests with 4 documented skips. The browser suite includes 320–1440 CSS px reflow/overflow checks and fail-closed request CTA regression tests. This is candidate-branch evidence, not main integration or release.
 - No Laravel backend source, migrations, runtime API, admin CMS, notification worker or live SMS implementation is evidenced. Root/backend `composer.json`, `artisan`, and `apps/api` manifests were not found at the inspected paths.
 - Documentation Quality and frontend Web/Browser CI workflows are active. A backend-specific CI workflow is not present/evidenced.
 - No Staging or Production deployment is claimed.
@@ -271,3 +271,14 @@ Reconfirm the exact purchased hosting provider/product/plan (or explicitly confi
 A Library search surfaced a cPanel deployment dossier, but its title, repository, domains and account paths identify it as **Otragh-only** (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`). It is not evidence for Dama Gostar and must not be reused for this project. Do not copy its hosting plan assumptions, cPanel capability claims, account paths, database identifiers, deployment scripts, or any credentials/provider integrations into Dama Gostar.
 
 The Dama Gostar-specific GitHub, Notion and Library searches did not locate an exact purchased hosting plan, account-specific capability evidence, domain/DNS details or a purchase record. Connected Gmail searches for AzarOnline/cPanel/hosting/domain also returned no matching threads. The only recorded Dama owner context remains the 2026-12-11 note that hosting/server/domain had not yet been purchased, with AzarOnline/cPanel as intended direction only. Gate 0 remains OPEN.
+
+ 
+### Exact-head UX and host-evidence update — 2026-12-28
+
+PR #79 current head: `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. Exact-head frontend evidence is now 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build and 19 static pages; Browser Quality is 44 passed / 4 documented skips across Chromium, Firefox and WebKit, including 320 CSS px reflow/overflow coverage and fail-closed Contact/global-header CTA regression checks. Documentation Quality passed. See the current Project Status and Handoff for run IDs and artifact.
+
+Dama's project-specific CI rule requires GitHub-hosted `ubuntu-24.04` and explicitly prohibits self-hosted/Mac/MSI/UTM/WSL runners for authoritative checks. The current workflows follow that rule.
+
+Vercel's project read endpoint does not expose `previewDeploymentsDisabled`; after the 2026-12-28 branch commits, the deployment-history query returned zero records since 00:00 UTC. This is observed suppression evidence for those commits, not an independent read-back of the setting. No deployment, alias, DNS or Production action was performed.
+
+A Library cPanel dossier is explicitly Otragh-only (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`) and must not be reused for Dama Gostar. GitHub, Notion, Library and connected Gmail searches did not locate a Dama-specific purchased hosting plan or purchase receipt. Gate 0 remains OPEN.
