@@ -16,7 +16,7 @@
 - Documentation Quality and frontend Web/Browser CI workflows are active. A backend-specific CI workflow is not present/evidenced.
 - No Staging or Production deployment is claimed.
 
-The current phase is frontend candidate validation and host/architecture readiness. Laravel backend scaffolding and host-dependent runtime work remain gated by the exact purchased hosting plan and the remaining privacy/security decisions.
+The current phase is G4 acceptance and Phase 1 product/contract closure. The owner has confirmed the exact shared AzarOnline cPanel account/server used by Otragh; its non-secret technical baseline is recorded below. Node.js/Passenger and persistent Next.js SSR remain unverified. Laravel runtime work remains gated by the approved privacy/security and operational contracts. Domain purchase is deferred to final release and is not a current development blocker.
 
 ## 2. Architecture candidates
 
@@ -127,7 +127,8 @@ If hosting/deployment ownership or release cadence requires separate repositorie
 ## 6. Implementation order
 
 ### Gate 0 — Environment and architecture
-- Verify hosting plan and domain.
+- Use the owner-confirmed shared AzarOnline cPanel host baseline; verify only remaining runtime capabilities (especially Node.js/Passenger/Next.js SSR), private storage, worker feasibility, upload/proxy limits and restore procedure.
+- Defer Dama domain purchase, DNS mapping and final canonical origin to the final release checklist.
 - Select deployment topology.
 - Record Architecture Decision Records.
 - Confirm supported runtime versions and operational constraints.
@@ -245,11 +246,13 @@ Do not claim backups are working until a restore test has been completed.
 
 | Item | Status | Owner/action |
 |---|---|---|
-| Exact hosting provider/plan | Unknown | Client/project owner to provide |
-| Domain/DNS | Unknown | Confirm ownership and access |
-| Node persistent-process support | Unknown | Verify with provider |
-| PHP/Composer/MySQL versions | Unknown | Verify with provider |
-| SSH/deploy access | Unknown | Verify plan and safe access method |
+| Shared hosting provider/account | Confirmed: same AzarOnline cPanel account/server as Otragh; transferable non-secret baseline documented below | Preserve strict Dama resource isolation |
+| Domain/DNS | Deferred by owner until final release | No domain purchase or DNS work during development |
+| Node.js/Passenger/Next.js SSR | Unverified | Verify runtime/version and persistent process support before choosing deploy mode |
+| PHP/MySQL baseline | PHP 8.4 and MySQL 8.0.34 recorded from shared-host dossier | Recheck only if account state/provider plan changes |
+| SSH/Terminal | No usable Terminal/SSH in account-specific dossier; HTTPS Git clone works; outbound SSH 22 blocked | CI handles Composer/build; verify any later account change |
+| Cron/worker | Cron minimum one minute; persistent worker not confirmed | Design bounded scheduled jobs; do not assume daemon |
+| Backups | cPanel full/partial backups available; off-host restore target unapproved | Define retention/RPO/RTO and test restore before Production |
 | Staging environment | Not provisioned/verified | Decide after hosting gate |
 | Frontend rendering architecture | Next.js App Router implementation candidate exists on PR #79; SSR/ISR/cache topology remains host-gated | Finalize deployment mode after host verification |
 | API origin/cookie topology | Open | ADR after domain/host verification |
@@ -263,14 +266,12 @@ Production deployment, DNS cutover, data migration, destructive operations, or p
 
 ## 12. Immediate next action
 
-Reconfirm the exact purchased hosting provider/product/plan (or explicitly confirm that no plan has been purchased) and obtain provider evidence for persistent Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, upload/proxy limits, SSL/DNS and backup/restore. Repository and Notion rechecks on 2026-12-28 found no newer purchase evidence; the latest recorded owner context says the hosting/server/domain had not been purchased as of 2026-12-11, with AzarOnline/cPanel only the intended direction. Do not infer capability from the provider name or generic cPanel support. Until Gate 0 closes, continue only non-host-dependent frontend/UX/quality work; keep backend/runtime, media transport, Sanctum topology, Staging and release fail-closed.
+The owner has confirmed the shared AzarOnline cPanel account/server; do not ask again for provider/server identity or purchase evidence. Use the transferable non-secret baseline documented in the owner-confirmed section below. The next hosting verification is limited to account-specific Node.js/Passenger versions, persistent Next.js SSR/routing, private storage and worker feasibility; do not infer these from Application Manager presence. Domain purchase/DNS/canonical origin are deferred until final release and are not Gate 0 blockers for development. Continue G4 and contract closure; keep Staging/Production, DNS and release fail-closed.
 
 
 ### Cross-project hosting evidence isolation — 2026-12-28
 
-A Library search surfaced a cPanel deployment dossier, but its title, repository, domains and account paths identify it as **Otragh-only** (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`). It is not evidence for Dama Gostar and must not be reused for this project. Do not copy its hosting plan assumptions, cPanel capability claims, account paths, database identifiers, deployment scripts, or any credentials/provider integrations into Dama Gostar.
-
-The Dama Gostar-specific GitHub, Notion and Library searches did not locate an exact purchased hosting plan, account-specific capability evidence, domain/DNS details or a purchase record. Connected Gmail searches for AzarOnline/cPanel/hosting/domain also returned no matching threads. The only recorded Dama owner context remains the 2026-12-11 note that hosting/server/domain had not yet been purchased, with AzarOnline/cPanel as intended direction only. Gate 0 remains OPEN.
+A Library search surfaced the cPanel dossier under Otragh project records, but the owner has since explicitly confirmed that Dama Gostar uses the exact same AzarOnline cPanel hosting account/server. Therefore its non-secret account/server capabilities and constraints are transferable to Dama as a shared-host baseline. Otragh application resources remain isolated and must never be copied: domain, DB identifiers/users, app paths, credentials, repository/deployment paths, configuration and production data. Node.js/Passenger/Next.js SSR remain unverified; domain purchase/DNS are deferred to final release.
 
  
 ### Exact-head UX and host-evidence update — 2026-12-28
@@ -281,7 +282,7 @@ Dama's project-specific CI rule requires GitHub-hosted `ubuntu-24.04` and explic
 
 Vercel's project read endpoint does not expose `previewDeploymentsDisabled`; after the 2026-12-28 branch commits, the deployment-history query returned zero records since 00:00 UTC. This is observed suppression evidence for those commits, not an independent read-back of the setting. No deployment, alias, DNS or Production action was performed.
 
-A Library cPanel dossier is explicitly Otragh-only (`telar-lab/otragh`, `otragh3.ir`, `dev.otragh3.ir`) and must not be reused for Dama Gostar. GitHub, Notion, Library and connected Gmail searches did not locate a Dama-specific purchased hosting plan or purchase receipt. Gate 0 remains OPEN.
+The shared AzarOnline cPanel host/server is owner-confirmed. The Otragh dossier is transferable only for non-secret host capabilities/constraints; Otragh application resources and secrets remain excluded. Dama's Node.js/Passenger/Next.js SSR capability is still unverified. Domain purchase/DNS are intentionally deferred to final release.
 
 
 ## Latest exact-head frontend and governance checkpoint — 2026-12-28
