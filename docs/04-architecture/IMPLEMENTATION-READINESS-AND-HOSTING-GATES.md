@@ -10,22 +10,26 @@
 - Public UX specifications 10.4–10.8 are merged.
 - Admin UX specifications for Login, Shell, Dashboard, Requests, Services, Portfolio, Blog, and General Settings are merged.
 - Core project requirements, logical database design, API contract, security baseline, design system, and engineering delivery baseline are present.
-- The repository is currently documentation-first. No application source tree, runnable app package manifests, CI workflow, application test suite, Staging environment, or deployment evidence has been confirmed.
-- No application build, automated application test, Staging deployment, or Production deployment is claimed.
+- A Next.js App Router/TypeScript frontend candidate exists on PR #79 (`feature/79-original-blog-library`) with root `package.json`, `src/` application source, source tests, Browser Quality and frontend CI. PR #79 remains Draft/open/unmerged and is not integrated into `main`.
+- Exact-head frontend evidence on 2026-12-28: 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages, and 38 browser tests passed with 4 documented skips. This is candidate-branch evidence, not main integration or release.
+- No Laravel backend source, migrations, runtime API, admin CMS, notification worker or live SMS implementation is evidenced. Root/backend `composer.json`, `artisan`, and `apps/api` manifests were not found at the inspected paths.
+- Documentation Quality and frontend Web/Browser CI workflows are active. A backend-specific CI workflow is not present/evidenced.
+- No Staging or Production deployment is claimed.
 
-The next phase is application architecture and environment readiness, followed by code scaffolding and vertical-slice implementation.
+The current phase is frontend candidate validation and host/architecture readiness. Laravel backend scaffolding and host-dependent runtime work remain gated by the exact purchased hosting plan and the remaining privacy/security decisions.
 
 ## 2. Architecture candidates
 
-### 2.1 Preferred direction when the host supports Node and PHP
+### 2.1 Approved Phase 1 application baseline; deployment remains host-gated
 
-- Frontend: Next.js App Router with TypeScript and server rendering for crawlable public pages.
-- Backend: Laravel 13.x API with Sanctum session authentication.
-- Database: MySQL, with exact supported version confirmed from host.
-- Public pages: server-rendered/ISR strategy chosen according to content freshness and host capabilities.
-- Admin: authenticated Next.js application consuming protected Laravel APIs.
-- Media: controlled storage and authorized delivery for private request attachments; public delivery for approved published media.
-- Deployment: frontend and API may share a domain/subdomains or be deployed together; cookie, CORS, CSRF, and Sanctum stateful domains must match the final topology.
+- Product architecture: Modular Monolith.
+- Frontend: Next.js App Router + TypeScript; the public frontend candidate is implemented under the repository-root `src/` tree on PR #79.
+- Backend: Laravel 13 + PHP 8.4 target, REST JSON API under `/api/v1`, with Sanctum SPA/session authentication. Runtime implementation has not started.
+- Database: MySQL 8 target; exact provider-supported version and limits remain unverified.
+- Public pages: server-rendered/ISR behavior and cache revalidation must be finalized against verified host capabilities.
+- Admin: authenticated Next.js application consuming protected Laravel APIs; admin runtime UI and API integration are not implemented.
+- Media: private staged content media and relation/publication-aware public delivery for approved content. Customer request-image uploads and request-attachment delivery are explicitly excluded from Phase 1.
+- Deployment: frontend/API origin topology, cookie, CORS, CSRF, Sanctum stateful domains and trusted proxy must match the actual verified host/domain.
 
 Evidence: Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, and MySQL configuration were verified in the Otragh project. This is a useful team baseline, not proof that the target host supports the same stack.
 
@@ -110,15 +114,13 @@ Before locking topology:
 
 ## 5. Proposed repository/application structure
 
-Keep project documentation at repository root and add applications only after the stack decision.
+Keep project documentation at repository root. Current repository layout is not the earlier proposed `apps/web` layout:
+- `src/` + root `package.json` — current Next.js public frontend candidate on PR #79.
+- `apps/api` — potential Laravel 13 API location after Gate 0 and the approved host/security gates; no backend scaffold currently exists.
+- `docs/` — product, UX, architecture, database, API, security, operations and handoff records.
+- `.github/workflows/` — documentation and frontend quality workflows are present; backend/integration workflows must be added with the backend scaffold.
 
-Preferred monorepo candidate:
-- apps/web — Next.js public website and admin UI.
-- apps/api — Laravel API.
-- docs — product, UX, architecture, database, API, security, operations.
-- .github/workflows — docs, frontend, backend, and integration CI.
-
-Benefits: one reviewable project history, coordinated API/UI changes, shared Issues/PRs, and consistent release records.
+Do not move the existing frontend into `apps/web` or create a separate repository without a documented architecture decision.
 
 If hosting/deployment ownership or release cadence requires separate repositories, split only through a documented decision; do not create duplicate sources of truth.
 
@@ -131,7 +133,8 @@ If hosting/deployment ownership or release cadence requires separate repositorie
 - Confirm supported runtime versions and operational constraints.
 
 ### Gate 1 — Repository and application scaffolding
-- Add Next.js/Laravel application structure or the approved alternative.
+- Next.js frontend scaffold exists at repository root on PR #79; it remains a Draft candidate and is not merged into `main`.
+- After Gate 0, add the Laravel 13 API scaffold in the approved location; do not assume `apps/api` until the repository/ADR decision is recorded.
 - Pin supported runtime versions.
 - Commit lockfiles.
 - Add environment variable examples without secrets.
@@ -179,7 +182,7 @@ Each slice includes UI, API, database, validation, authorization, tests, accessi
 
 ## 7. CI baseline
 
-No CI workflow is currently confirmed. The first application PR must introduce workflows appropriate to the final stack.
+Documentation Quality and frontend Web/Browser Quality workflows are present and have exact-head successful evidence on the current PR branches. The frontend workflow runs source tests, dependency audit, ESLint, TypeScript, Next.js production build and Playwright browser checks. No Laravel/backend/database integration workflow is evidenced; the first backend code PR must introduce it.
 
 Minimum PR checks:
 - Formatting/lint.
@@ -248,10 +251,10 @@ Do not claim backups are working until a restore test has been completed.
 | PHP/Composer/MySQL versions | Unknown | Verify with provider |
 | SSH/deploy access | Unknown | Verify plan and safe access method |
 | Staging environment | Not provisioned/verified | Decide after hosting gate |
-| Frontend rendering architecture | Candidate only | ADR after host verification |
+| Frontend rendering architecture | Next.js App Router implementation candidate exists on PR #79; SSR/ISR/cache topology remains host-gated | Finalize deployment mode after host verification |
 | API origin/cookie topology | Open | ADR after domain/host verification |
-| CI workflow | Not present/verified | Add with app scaffold |
-| Application code/tests | Not present/verified | Start after Gate 0 |
+| CI workflow | Documentation and frontend workflows present; backend CI absent | Add Laravel/database/security/integration workflow with backend scaffold |
+| Application code/tests | Frontend candidate exists on PR #79; no backend runtime code/tests | Continue frontend QA; backend scaffold after Gate 0 |
 | Production monitoring/backups | Not configured/verified | Select after host decision |
 
 ## 11. Production authorization
@@ -260,4 +263,4 @@ Production deployment, DNS cutover, data migration, destructive operations, or p
 
 ## 12. Immediate next action
 
-Obtain the exact hosting provider and plan (or confirm that hosting has not yet been purchased). With that evidence, choose the final frontend/backend deployment architecture and create the first application scaffold.
+Reconfirm the exact purchased hosting provider/product/plan (or explicitly confirm that no plan has been purchased) and obtain provider evidence for persistent Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, upload/proxy limits, SSL/DNS and backup/restore. Repository and Notion rechecks on 2026-12-28 found no newer purchase evidence; the latest recorded owner context says the hosting/server/domain had not been purchased as of 2026-12-11, with AzarOnline/cPanel only the intended direction. Do not infer capability from the provider name or generic cPanel support. Until Gate 0 closes, continue only non-host-dependent frontend/UX/quality work; keep backend/runtime, media transport, Sanctum topology, Staging and release fail-closed.
