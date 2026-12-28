@@ -243,3 +243,14 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Reconciled PRD, Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Admin API Operation Inventory, Contract Test Matrix and Authentication/Security specification.
 - Preferred first provider target: SMS.ir, based on Otragh's documented integration and current official API docs for service templates, reports and Sandbox. This is not a verified client account or live activation. No credentials, sender line or live templates were provisioned.
 - All changes are documentation/contract/UX only. Issue #42 remains OPEN/BLOCKING; no migration, backend, worker, admin UI, live SMS, merge or deployment.
+
+
+## Project Rules v1.1.0 — owner-authorized transactional-notification scope amendment — 2026-12-28
+
+- Updated `PROJECT_RULES.md` from v1.0.0 to v1.1.0 to reconcile the earlier blanket automated-SMS exclusion with the later owner-authorized Phase 1 transactional notification decision dated 2026-12-27.
+- The amendment explicitly includes only provider-neutral transactional request/customer-status SMS and restricted internal operational alerts; marketing/promotional/bulk SMS, inbound capture, SMS login/recovery and arbitrary bulk sending remain excluded.
+- Reconciled request fields/status vocabulary: customer request-image uploads remain excluded; status machine values use the approved lifecycle vocabulary; preferred contact is an optional callback-time window, not an appointment.
+- Recorded cost/schedule treatment without inventing a commercial change: the 30,000,000 toman and 18–28 working-day baselines remain recorded, but no additional fee or unchanged delivery promise is implied. Third-party provider charges remain separate; revised effort forecast is pending verified host/provider/legal dependencies.
+- The owner-accepted homepage baseline on PR #79 was amended to point to the later transactional-SMS scope decision without changing the approved visual baseline.
+- Provider procurement, credentials, sender-line activation, live sends, backend/worker implementation and release remain gated by Issue #42.
+- This is a documentation/governance reconciliation only; no runtime implementation, purchase, live SMS, merge or deployment occurred.
