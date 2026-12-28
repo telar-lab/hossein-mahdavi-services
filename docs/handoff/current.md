@@ -685,3 +685,10 @@ No backend, migrations, runtime auth, admin UI, worker, provider procurement/act
 **Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
 
 **Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## Latest continuation checkpoint — privacy/data lifecycle controls — 2026-12-28
+
+The next implementation-blocking area was decomposed into [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). It maps request data, status history, idempotency metadata, admin sessions, transactional notifications/provider attempts, internal recipients, content media, logs and backups to purpose, classification, access and unresolved retention/deletion rules. Contract Test Matrix PRIV-001–PRIV-011 records executable acceptance expectations.
+
+No legal basis, jurisdiction, privacy notice, retention duration, legal-hold authority, backup expiry, RPO/RTO or incident deadline was inferred. No destructive retention scheduler or deletion job was implemented. The client/controller and appropriate legal reviewer remain accountable for legal/business approvals; engineering owns implementation and evidence once approved. Issue #42 remains OPEN/BLOCKING. The shared AzarOnline host remains owner-confirmed; Dama domain purchase remains deferred to final release.
