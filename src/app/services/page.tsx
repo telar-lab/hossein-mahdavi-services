@@ -52,9 +52,7 @@ export default async function ServicesPage() {
           <div className="dg-services-editorial-list" id="service-paths">
             {services.map((service, index) => (
               <section className={`dg-services-feature dg-services-feature-${index % 2 === 0 ? "cool" : "warm"}`} id={`service-${service.slug}`} key={service.slug} aria-labelledby={`service-title-${service.slug}`}>
-                <div className="dg-services-feature-visual" aria-hidden="true">
-                  <span>{String(index + 1).padStart(2, "0")} / BUILDING SERVICES</span>
-                </div>
+                <ArticleArtwork tone="maintenance" index={String(index + 1).padStart(2, "0")} compact />
                 <div className="dg-services-feature-copy">
                   {service.category ? <p className="eyebrow">{service.category.name}</p> : null}
                   <h2 id={`service-title-${service.slug}`}>{service.title}</h2>
