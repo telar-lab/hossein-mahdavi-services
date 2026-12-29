@@ -23,8 +23,10 @@ test("all agreed initial public route entrypoints exist", async () => {
 
 test("root document declares Persian language and RTL direction", async () => {
   const layout = await read("../src/app/layout.tsx");
+  const frame = await read("../src/components/site-frame.tsx");
   assert.match(layout, /<html lang="fa" dir="rtl">/);
-  assert.match(layout, /id="main-content"/);
+  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(frame, /<main id="main-content"/);
 });
 
 test("confirmed primary contact number is consistent", async () => {
