@@ -790,4 +790,4 @@ No PR has been merged. No Staging/Production deployment, DNS mutation, provider 
 
 ### Progress estimate
 
-Implementation completion is estimated at **approximately 80%** of the Phase 1 technical scope, counting code and automated candidate verification but not external activation or release acceptance. Release readiness is materially lower and remains **BLOCKED**. This is a weighted engineering estimate, not a measured business KPI or an authorization to release.
+Implementation completion is estimated at **approximately 76%** of the Phase 1 technical scope, counting code and automated candidate verification but not external activation or release acceptance. Release readiness remains **BLOCKED**; the weighted code-scope calculation is documented in the Phase 1 remaining-sprints roadmap. This is a weighted engineering estimate, not a measured business KPI or an authorization to release.
