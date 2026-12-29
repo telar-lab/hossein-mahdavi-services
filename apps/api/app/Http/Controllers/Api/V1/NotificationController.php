@@ -32,7 +32,7 @@ final class NotificationController
         $configuration = NotificationConfiguration::query()->first();
 
         return $this->privateJson(['success' => true, 'data' => [
-            'provider' => 'sms_ir',
+            'provider' => null,
             'connection_state' => $configuration?->connection_state ?? 'not_configured',
             'sender_line_masked' => $configuration?->sender_line_masked,
             'balance' => $configuration?->balance === null ? null : (float) $configuration->balance,
