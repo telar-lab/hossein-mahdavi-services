@@ -1,0 +1,104 @@
+# UI/UX Design Specification — HM-SERVICE-001
+
+**Version:** 1.0.0 — reconciled baseline  
+**Status:** Design baseline for page and component specifications.
+
+## 1. Goal
+
+Define a usable, credible, Persian-first experience for public visitors and a clear operational interface for the sole Phase 1 administrator. This document governs page structure, interaction, states, responsive behavior, accessibility, and design handoff.
+
+## 2. User groups and UX principles
+
+Users:
+- Household customers
+- Commercial customers/building managers
+- Administrator (Hossein)
+
+Principles:
+- Mobile-first and low-friction request flow.
+- Trust through real, verified content rather than invented claims.
+- Clear service information and contact actions.
+- Consistent components and predictable states.
+- Readability and accessibility before decorative effects.
+- Public website and admin panel share foundations but have distinct visual density and interaction priorities.
+
+## 3. Visual direction
+
+Persian RTL. Vazirmatn is the primary font candidate. Final color palette depends on the client's logo and brand assets. Use clear hierarchy, restrained decoration, suitable imagery, consistent spacing, and readable line lengths. Do not fabricate portfolio imagery, testimonials, credentials, or service coverage.
+
+## 4. Public page inventory
+
+- Home
+- About
+- Services Listing
+- Service Detail
+- Portfolio Listing
+- Portfolio Detail
+- Blog Listing
+- Article Detail
+- Contact
+- Service Request
+
+Home may include Header, Hero, service overview, verified differentiators, business introduction, real portfolio preview, request process, confirmed service areas, FAQ when verified, CTA, contact summary, and Footer.
+
+Service detail should provide useful service-specific content and a CTA that preselects the service in the request form. Contact methods are external phone/WhatsApp actions; they are not automatically ingested.
+
+## 5. Admin inventory
+
+- Login
+- Dashboard
+- Requests list/detail and status history
+- Services management
+- Portfolio management
+- Blog management
+- General settings
+
+Admin UI includes sidebar/header, breadcrumb, account/logout controls, stat cards, search/filter, tables or responsive lists, detail panels, content forms, media selection, and confirmation dialogs as required.
+
+## 6. Responsive behavior
+
+Mobile-first. Review mobile, tablet, desktop, and wide widths. Admin tables may transform into cards/lists on narrow screens. Ensure filters/search remain usable, phone links are actionable, attachments can be opened safely, and status actions remain accessible.
+
+## 7. States and interaction
+
+For relevant pages/components define:
+- Loading
+- Success
+- Error
+- Empty
+- Not Found
+- Unauthorized
+
+Forms must show field-level validation, preserve valid values after recoverable failures, prevent accidental duplicate submission, and show success only after backend persistence is confirmed. Do not display a tracking code unless the backend actually returns one.
+
+Destructive operations require confirmation. Do not expose internal stack traces or sensitive server details.
+
+## 8. Accessibility
+
+Target WCAG 2.2 AA. Include keyboard operation, visible focus, labels, accessible error/status announcements, contrast, semantic headings/landmarks, touch target sizing, zoom/reflow, reduced motion, and screen-reader testing for dynamic controls.
+
+## 9. SEO and rendering
+
+Public pages need semantic HTML and crawlable content. Rendering strategy is defined by the technical architecture and must not default to a client-only SPA. Admin routes are noindex and private. Use meaningful alt text, metadata, canonical URLs, and valid structured data only when supported by real facts.
+
+## 10. Assets and content integrity
+
+Required client inputs include logo, approved brand assets, real service images, real portfolio/work images, business information, and approved copy. Mark design placeholders clearly. Unverified or unlicensed assets cannot reach Production.
+
+## 11. Design handoff
+
+For each page and component record:
+- Page/component identifier and version
+- Desktop/mobile layouts and tablet behavior where needed
+- Spacing, typography, tokens, and responsive rules
+- Interaction and navigation behavior
+- Loading/empty/error/success states
+- Form validation and content requirements
+- API/data dependencies
+- Accessibility requirements
+- Asset list and image dimensions
+- Testable acceptance criteria
+
+## 12. Approval and QA
+
+Design proceeds from low-fidelity structure to detailed visual design and prototype. Review against wireframes and Design System, then run responsive, RTL, interaction, accessibility, and content-integrity QA. Existing 10.1–10.3 specifications should be reconciled, not recreated.
