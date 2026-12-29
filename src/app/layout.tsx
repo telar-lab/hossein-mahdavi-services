@@ -23,11 +23,11 @@ const socialImageUrl = getSocialImageUrl("/brand/dama-gostar-emblem.jpeg");
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteInfo = await getPublicSitePresentation();
-  const title = siteInfo.name + " | سیستم‌های سرمایش و گرمایش ساختمان";
+  const title = siteInfo.siteTitle + " | سیستم‌های سرمایش و گرمایش ساختمان";
   return {
     metadataBase,
-    title: { default: siteInfo.name + (siteInfo.phone ? " | سیستم‌های سرمایش و گرمایش ساختمان، کولر گازی و پکیج" : ""), template: "%s | " + siteInfo.name },
-    description: siteInfo.description,
+    title: { default: siteInfo.siteTitle + " | سیستم‌های سرمایش و گرمایش ساختمان", template: "%s | " + siteInfo.name },
+    description: siteInfo.metaDescription,
     applicationName: siteInfo.name,
     alternates: metadataBase ? { canonical: "/" } : undefined,
     openGraph: {
