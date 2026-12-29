@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.11.0  
+**Version:** 2.12.0  
 **Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-08
 
@@ -276,3 +276,8 @@ All implementation PRs remain open/unmerged. No Staging/Production deployment, l
 ### CI runner boundary — 2026-12-29
 
 The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
+
+
+## Final continuation handoff — 2026-12-29
+
+See docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md for the full Persian report, exact PR/CI state, 76% weighted product-code estimate, explicit Phase 1 exclusions, release blockers and remaining sprint plan. The project remains PARTIAL / release BLOCKED.
