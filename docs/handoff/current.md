@@ -10,21 +10,23 @@
 
 ## 1. Current repository and PR state — 2026-12-29
 
-All five implementation/contract PRs remain Draft/open/unmerged. No merge, Staging/Production deployment, DNS mutation or provider activation occurred.
+All five implementation/contract PRs remain Draft/open/unmerged. All branches are clean/mergeable. No PR was merged, and no Staging/Production deployment, DNS mutation or provider activation occurred.
 
-| PR | Branch | Current head | Exact-head checks |
+| PR | Branch | Verified code head | Exact-head checks |
 |---|---|---|---|
 | #79 | feature/79-original-blog-library | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser, Docs SUCCESS |
 | #85 | docs/phase-1-customer-notification-sms-architecture | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Documentation Integrity SUCCESS |
-| #86 | feat/phase1-laravel-request-domain | e060a1ded5363154f65425bb74b0a9e9c377cbc3 | PHP 8.4 SUCCESS; MySQL 8 integration running after base-sync |
-| #87 | feat/phase1-admin-console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web and Docs SUCCESS; Browser running |
-| #88 | feat/88-public-cms-integration | 9c58f6355e8240014d8a640b019696eeed703b1c | New synchronized head; exact-head checks pending |
+| #86 | feat/phase1-laravel-request-domain | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4 and MySQL 8: 68 tests / 2,278 assertions PASS; Docs PASS |
+| #87 | feat/phase1-admin-console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web: 53 tests PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
+| #88 | feat/88-public-cms-integration | 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 | Web: 61 tests PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
+
+PR #88's code head 67211d3 is fully verified. Subsequent commits on the same branch update documentation only; the final documentation-only head is pending its Documentation Integrity rerun. No product code changed after the verified code head.
 
 ### Current implementation facts
 
-- Backend PR #86: previous exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,277 assertions. Public article HTML is sanitized again at the API read boundary. The newer provider-neutral correction sets provider=null until a client-approved provider is selected; exact-head CI for the synchronized head remains pending.
+- Backend PR #86: 68 tests / 2,278 assertions passed on PHP 8.4.29 and MySQL 8.0.46. Public article HTML is sanitized again at the API read boundary, with legacy persisted unsafe-HTML regression coverage.
 - Admin PR #87: authenticated admin console, request lifecycle, CMS CRUD/publication, settings and notification views are implemented. The provider UI displays «انتخاب نشده» while provider is unselected.
-- Public CMS PR #88: server-only no-store reads for services/articles/portfolio; dynamic sitemap; neutral empty/unavailable states; safe slug validation/redirects. PUBLIC_CMS_CONTENT_ENABLED defaults false; no public CMS records are fetched while off. Exact-head Browser CI remains a gate.
+- Public CMS PR #88: server-only no-store reads for services/articles/portfolio; dynamic sitemap; neutral empty/unavailable states; safe slug validation/redirects. PUBLIC_CMS_CONTENT_ENABLED defaults false; no public CMS records are fetched while off. Web/Browser/Docs checks passed on the verified code head.
 - Public request intake remains disabled by default (NEXT_PUBLIC_REQUEST_INTAKE_ENABLED=false). No real customer information is being collected by this code candidate.
 - The eight source-controlled educational articles remain Pending Technical Review. The CMS does not yet enforce a separate qualified technical-review approval record; no public article publication is authorized.
 - SMS provider is not selected. SMS.ir is only a preferred candidate/reference; API returns provider=null and the UI says «انتخاب نشده». No account, line, credentials, approved templates or real sends.
@@ -40,8 +42,8 @@ The central Company Skills v2 candidate is PR #42 at caea7a23b4b7f8e1c84561516a2
 
 ### Current next actions
 
-1. Complete exact-head Browser CI for PR #87 and #88; resolve any failure and rerun all affected checks on the final exact head.
-2. Update Project Status, PR bodies, Issue #42 and Notion with exact final evidence.
+1. Complete Documentation Integrity on the final docs-only PR #88 head and reconcile the latest head in status/Notion.
+2. Update Issue #42 and Notion with exact final evidence.
 3. Continue the safe worker/media design and implementation slices only where provider, privacy, host and storage gates permit; do not activate real services.
 4. Keep Issue #42 open until legal/privacy/retention, numeric rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock, backup/restore, Staging and manual G4 are evidenced.
 
