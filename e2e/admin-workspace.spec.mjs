@@ -11,6 +11,7 @@ test("admin login is isolated from public chrome and exposes labelled credential
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/admin/login");
 
+  await expect(page).toHaveTitle("ورود مدیر | پنل مدیریت دما گستر");
   await expect(page.locator("main.admin-root")).toBeVisible();
   await expect(page.getByRole("heading", { name: "ورود مدیر" })).toBeVisible();
   await expect(page.getByLabel("ایمیل یا شناسه ورود")).toBeVisible();
