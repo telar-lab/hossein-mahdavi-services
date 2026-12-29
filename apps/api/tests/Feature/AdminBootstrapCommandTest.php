@@ -25,6 +25,20 @@ final class AdminBootstrapCommandTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
+    public function test_first_admin_bootstrap_is_forbidden_in_production_even_when_enabled(): void
+    {
+        config([
+            'app.env' => 'production',
+            'security.admin_bootstrap_enabled' => true,
+        ]);
+
+        $this->artisan('admin:create-first')
+            ->expectsOutputToContain('forbidden in Production')
+            ->assertExitCode(1);
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
     public function test_command_creates_first_admin_with_a_hashed_password_and_does_not_echo_it(): void
     {
         config(['security.admin_bootstrap_enabled' => true]);
