@@ -68,7 +68,7 @@ export default async function ServicesPage() {
           <p className="eyebrow">فهرست خدمات</p>
           <h2 id="services-empty-title">جزئیات خدمات در حال آماده‌سازی است.</h2>
           <p>در حال حاضر جزئیات خدمات برای نمایش در دسترس نیست. برای بررسی اولیه موضوع و اطلاع از امکان ارائه خدمت، با مجموعه تماس بگیرید.</p>
-          <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
+          {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس با دما گستر</a> : null}
         </section>
       )}
 
