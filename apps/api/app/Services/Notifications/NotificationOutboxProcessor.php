@@ -13,6 +13,7 @@ use App\Models\NotificationOutbox;
 use App\Models\NotificationTemplate;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 use JsonException;
 use Throwable;
 
@@ -246,6 +247,8 @@ final class NotificationOutboxProcessor
             return 'submitted';
         } catch (NotificationProviderException $exception) {
             return $this->finishFailure($notification, $attempt, $exception->safeResultCode, $exception->retryable);
+        } catch (InvalidArgumentException) {
+            return $this->finishFailure($notification, $attempt, 'TEMPLATE_RENDER_FAILED', false);
         } catch (Throwable) {
             return $this->finishFailure($notification, $attempt, 'WORKER_SAFE_FAILURE', true);
         }
