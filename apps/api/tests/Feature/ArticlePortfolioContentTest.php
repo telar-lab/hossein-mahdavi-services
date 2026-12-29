@@ -44,6 +44,24 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertJsonPath('data.summary', 'خلاصه مقاله');
     }
 
+
+    public function test_public_article_read_re_sanitizes_legacy_persisted_rich_text(): void
+    {
+        Article::query()->create([
+            'title' => 'محتوای قدیمی', 'slug' => 'legacy-rich-text', 'summary' => 'خلاصه',
+            'content' => '<p onclick="alert(1)">متن <strong>مجاز</strong><script>alert(1)</script><a href="javascript:alert(1)">پیوند</a></p>',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+
+        $response = $this->getJson('/api/v1/articles/legacy-rich-text')->assertOk();
+        $content = (string) $response->json('data.content');
+
+        $this->assertStringContainsString('<strong>مجاز</strong>', $content);
+        $this->assertStringNotContainsString('script', strtolower($content));
+        $this->assertStringNotContainsString('onclick', strtolower($content));
+        $this->assertStringNotContainsString('javascript:', strtolower($content));
+    }
+
     public function test_article_slug_change_records_redirect_and_old_slug_redirects(): void
     {
         $admin = $this->admin();
