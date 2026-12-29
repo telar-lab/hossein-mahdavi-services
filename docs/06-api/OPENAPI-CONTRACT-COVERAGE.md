@@ -375,3 +375,21 @@ Section 18 supersedes earlier historical statements in Sections 1–17 that desc
 ### 18.3 Current content list query refinement — 2026-12-27
 
 Service lists use ServiceSortBy (display_order/title/updated_at); portfolio lists use PortfolioSortBy (display_order/project_date/title/updated_at); article lists use ArticleSortBy (published_at/title/updated_at). Category lookup endpoints are bounded unpaginated lookups and accept no query parameters. This avoids applying an overly broad generic sort/filter schema to resource families that do not support it. Unknown query keys remain 422 INVALID_QUERY_PARAMETER.
+
+
+### 19. Current implementation and test evidence — 2026-12-29
+
+This section supersedes earlier historical statements in Sections 1–18 that application source, backend tests or browser tests did not exist.
+
+- PR #85 holds the API contract candidate; its current branch is Draft/open/unmerged.
+- PR #86 implements the Laravel API/domain candidate. Its verified code head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions.
+- PR #87 implements the authenticated admin-console candidate. Its verified head passed 53 Web tests and 59 Browser tests with 4 expected skips; browser tests use API mocks, not a live Laravel session.
+- PR #88 implements public CMS reads and server-rendered business settings. The current branch's latest exact-head Web/Browser CI is tracked on PR #88; the previously verified code head 4c32f4118464c006c3b840bd1e008797fa832a8 passed 63/63 source tests, dependency audit with zero vulnerabilities, lint, typecheck and Next.js production build. Public CMS remains default-off and no live Laravel-to-Next Staging integration is claimed.
+- PR #89 implements the provider-neutral notification outbox worker foundation. Exact code head 20e08015607983848b5b1ce8e81720083832a52a passed PHP 8.4.29 and MySQL 8.0.34 with 77 tests / 2,324 assertions on each. Composer lock is committed and composer audit reported no advisories.
+- Documentation Quality CI validates the OpenAPI 3.1 contract and cross-document consistency. It does not prove live endpoint, browser session, host or provider behavior.
+
+Still not implemented/verified: admin content-media upload/gallery storage and public delivery; full live Sanctum/CSRF/CORS/origin integration; field-level encryption and key management; approved privacy/consent/retention/deletion; numeric rate limits; provider adapter and provider-side idempotency/reconciliation; Dama-specific cron; Node/Passenger/SSR; Dama/Otragh isolation; backup/restore; Staging/rollback; manual G4 and client acceptance.
+
+Customer request-image uploads and all request-attachment delivery are excluded from Phase 1. No request-attachment field/table/route/storage/test/UI may be added. Admin shared content-media is a separate Phase 1 capability and remains gated by approved policy and verified host/storage behavior.
+
+All PRs remain open/unmerged. No Production deployment, DNS mutation, live SMS or real customer intake activation occurred. Issue #42 remains OPEN/BLOCKING.
