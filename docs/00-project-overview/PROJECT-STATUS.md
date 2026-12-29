@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 3.2.0  
+**Version:** 3.3.0  
 **Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS + public business settings (PR #88) and provider-neutral notification worker foundation (PR #89) are implemented as Draft/open/unmerged candidates with exact-head automated evidence. Public CMS and request-intake gates remain default-off. Private media, live API/session integration, host runtime/isolation, legal/privacy approvals, provider activation, backup/restore, Staging, manual G4 and release approval remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
