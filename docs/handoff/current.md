@@ -717,7 +717,7 @@ The following exact live state supersedes older snapshots in this file:
 - PR #86 Laravel backend: a7c0466e6f847b1041734198e624dcc8d822da14; PHP 8.4.29 + MySQL 8.0.46, 68 tests / 2,278 assertions; Docs PASS.
 - PR #87 admin console: c93f36ac1c4b08940fd1365947953bffda6f407e; Web 53 PASS, Browser 59 PASS / 4 expected skips, Docs PASS.
 - PR #88 public CMS + settings: exact code/docs head 9274a45b8159268afcab156661b43775f15c7d5a; Web 63 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips with Chromium axe WCAG 2.2 AA PASS; Docs PASS. Public settings are server-rendered; CMS remains default-off and no live API integration is claimed.
-- PR #89 worker + lockfile: code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head 050108174d525ddb16efe28db3863f62859fe98c; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both dependency audits show no advisories; Backend Quality #52510564659 and Documentation Quality #52510564739 PASS.
+- PR #89 worker + lockfile: code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head b102145a250c88ca29c2574d872d7bae074ba039; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both dependency audits show no advisories; Backend Quality #52511116167 and Documentation Quality #52511116151 PASS.
 
 All listed PRs remain Draft/open/unmerged. PR #89 is stacked on PR #86. PR #88 is stacked on PR #87; PR #87 is stacked on PR #79. These are candidate branches, not merged application state. PRs #82–#84 remain open in the contract-documentation dependency chain and Issue #42 remains OPEN/BLOCKING.
 
