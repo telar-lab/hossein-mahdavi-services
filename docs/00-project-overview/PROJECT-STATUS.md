@@ -731,7 +731,7 @@ Issue #33 is OPEN with this evidence and requires owner/admin configuration plus
 
 ## Data lifecycle/privacy control decomposition — 2026-12-28
 
-A dedicated [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md) document now inventories Phase 1 data classes, purposes, access boundaries, retention/deletion triggers, legal holds, backup/restore consistency and client/legal evidence requirements. The API Contract Test Matrix now defines PRIV-001–PRIV-011.
+A dedicated Data Lifecycle and Privacy Controls document now inventories Phase 1 data classes, purposes, access boundaries, retention/deletion triggers, legal holds, backup/restore consistency and client/legal evidence requirements. The API Contract Test Matrix now defines PRIV-001–PRIV-011.
 
 This is design/documentation progress only. Controller identity/jurisdiction, lawful basis, privacy notice, retention durations, deletion triggers, legal-hold authority, backup expiry/RPO/RTO, admin session expiry/recovery and numeric abuse limits remain unresolved. No retention values were invented and no destructive cleanup/deletion scheduler was implemented. Issue #42 remains OPEN/BLOCKING; overall weighted Phase 1 progress is unchanged by this documentation work.
 
