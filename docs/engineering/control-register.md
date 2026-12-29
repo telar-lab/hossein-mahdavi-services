@@ -225,3 +225,14 @@ Overall conformance remains PARTIAL. No Production readiness claim is made.
 - Company Skills v2 PR #42 remains Draft with 50 Skills; Issue #54 Level C, specialist review and owner approval remain outstanding. Dama's nine-skill pilot remains pinned.
 
 Overall conformance remains PARTIAL. No Production readiness claim is made.
+
+
+## Worker and hosting controls — 2026-12-29
+
+- PR #89 code head 50da136c9b332c7ebdb4f32ed864db071447c8e5 passed PHP 8.4.29 and MySQL 8.0.34 with 75 tests / 2,313 assertions each; Docs passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5.
+- Worker is fail-closed: empty provider registry, default deny-all delivery guard, idempotency requirement, approved event/template mapping and verified connection. No real provider or schedule.
+- Privacy register identifies plaintext-at-application-level service-request identity/contact columns; field-level encryption and DB-at-rest encryption remain unverified.
+- Host capability register records PHP 8.4/MySQL 8.0.34/cPanel 136.0.28, 128 MB memory, no usable SSH/Terminal, Git HTTPS, File Manager, backups and one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and Otragh isolation remain unverified.
+- Private media remains unavailable until private path, scan, processing, publication, retention and restore gates pass.
+
+SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
