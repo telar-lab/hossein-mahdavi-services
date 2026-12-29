@@ -316,4 +316,4 @@ Draft PR #89 adds a provider-neutral outbox processor and manual Artisan command
 
 The production provider registry is empty. The production delivery guard is fail-closed and denies all sends until consent, privacy/retention and numeric rate-limit controls are approved and implemented. Customer outbox records currently do not contain explicit SMS consent, so they remain ineligible. No real provider adapter, credentials, sender line, scheduler/cron or live send is present. The command is manual only; scheduling remains blocked pending AzarOnline host execution verification.
 
-PR #89 exact-head CI passed on 54139d5ddcaefb43aab944c10605df537f429e2e: PHP 8.4.29 75 tests / 2,313 assertions; MySQL 8.0.46 74 tests / 2,310 assertions; Documentation Integrity PASS. This is worker infrastructure foundation, not provider readiness or release authorization.
+PR #89 exact-head CI passed on 2d0015d6edd24ad64f1f4c129d56ffcab528b1ef: PHP 8.4.29 and MySQL 8.0.46 each passed 75 tests / 2,313 assertions; Documentation Integrity PASS. This is worker infrastructure foundation, not provider readiness or release authorization.
