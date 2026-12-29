@@ -313,3 +313,10 @@ The Phase 1 technical implementation estimate is approximately 75–80%, not a r
 PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions plus Docs. PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e passed Web (53 tests), Browser (59 passed / 4 expected skips) and Docs. All PRs remain Draft/open/unmerged.
 
 Public CMS reads remain behind PUBLIC_CMS_CONTENT_ENABLED=false; no live Laravel-to-Next runtime integration is claimed. The eight articles remain Pending Technical Review; the CMS has no separate technical-review approval record. SMS provider is unselected; SMS.ir is only a preferred candidate. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
+
+
+## Worker and security baseline snapshot — 2026-12-29
+
+PR #89 adds a provider-neutral outbox worker foundation. Exact code head 50da136c9b332c7ebdb4f32ed864db071447c8e5 passed PHP 8.4.29 and MySQL 8.0.34 (recorded AzarOnline host version) with 75 tests / 2,313 assertions each; Docs passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5. Provider registry remains empty and default delivery guard denies all sends; no schedule or live SMS.
+
+PR #88 docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Docs. Privacy, private-media and host capability registers were added. Service-request identity/contact fields are not evidenced as application-encrypted. Legal basis, consent, retention, deletion, numeric rate limits, private media, host SSR/isolation, backup restore, Staging and G4 remain open.
