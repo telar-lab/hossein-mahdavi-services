@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
 **Version:** 3.0.0  
-**Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
+**Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS integration (PR #88) and provider-neutral notification worker core (PR #89) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, privacy approval, private media, real SMS delivery, manual acceptance and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
