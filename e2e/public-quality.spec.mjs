@@ -8,14 +8,6 @@ const publicRoutes = [
   "/services",
   "/portfolio",
   "/blog",
-  "/blog/building-systems-preventive-maintenance",
-  "/blog/air-conditioner-running-not-cooling",
-  "/blog/heating-system-cold-season-readiness",
-  "/blog/ventilation-is-not-the-same-as-cooling",
-  "/blog/choosing-hvac-air-filter-correctly",
-  "/blog/why-one-room-is-always-warmer",
-  "/blog/hvac-noise-vibration-warning-signs",
-  "/blog/building-energy-use-operating-schedule",
   "/contact",
   "/request-service",
 ];
@@ -36,7 +28,7 @@ test("all public routes render one main heading without runtime errors", async (
 
 test("homepage and primary routes reflow without horizontal overflow", async ({ page }) => {
   const widths = [320, 360, 390, 768, 1024, 1280, 1440];
-  const routes = ["/", "/services", "/contact", "/blog", "/blog/building-systems-preventive-maintenance"];
+  const routes = ["/", "/services", "/contact", "/blog"];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
@@ -104,7 +96,7 @@ test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, tes
 
 test("responsive visual evidence is captured for key public pages", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "Reference screenshots are captured once in Chromium.");
-  const pages = ["/", "/services", "/about", "/contact", "/portfolio", "/blog", "/blog/building-systems-preventive-maintenance"];
+  const pages = ["/", "/services", "/about", "/contact", "/portfolio", "/blog"];
   const viewports = [
     { name: "mobile-360", width: 360, height: 800 },
     { name: "tablet-768", width: 768, height: 1024 },
@@ -142,7 +134,7 @@ test("production responses include the configured baseline security headers", as
 });
 
 test("browser metadata uses the configured HTTPS canonical origin and keeps indexing disabled", async ({ page }) => {
-  const canonicalRoutes = ["/", "/about", "/services", "/contact", "/blog", "/blog/building-systems-preventive-maintenance"];
+  const canonicalRoutes = ["/", "/about", "/services", "/contact", "/blog"];
 
   for (const route of publicRoutes) {
     await page.goto(route);
@@ -174,7 +166,7 @@ test("unapproved service detail slugs are not publicly routable", async ({ reque
 });
 
 
-test("approved article slugs render unique, index-gated educational content", async ({ page, request }) => {
+test("unreviewed article fixtures stay unavailable until CMS publication is approved", async ({ page, request }) => {
   const slugs = [
     "building-systems-preventive-maintenance",
     "air-conditioner-running-not-cooling",
@@ -187,21 +179,11 @@ test("approved article slugs render unique, index-gated educational content", as
   ];
   for (const slug of slugs) {
     const response = await request.get("/blog/" + slug);
-    expect(response.status(), slug).toBe(200);
-    const body = await response.text();
-    expect(body).toContain("<h1");
-    expect(body).toContain("منابع و مراجع فنی");
-    expect(body).not.toMatch(/lorem ipsum|TODO|نمونه مقاله/i);
-    await page.goto("/blog/" + slug);
-    const related = page.locator(".article-related-card");
-    await expect(related).toHaveCount(3);
-    const relatedHrefs = await related.evaluateAll((items) => items.map((item) => item.getAttribute("href")));
-    expect(relatedHrefs).not.toContain("/blog/" + slug);
-    expect(new Set(relatedHrefs).size).toBe(3);
+    expect(response.status(), slug).toBe(404);
   }
   await page.goto("/blog");
-  await expect(page.locator(".journal-article-card")).toHaveCount(8);
-  await expect(page.getByRole("heading", { name: "دانش فنی، برای تصمیم‌های روشن‌تر." })).toBeVisible();
+  await expect(page.locator(".journal-article-card")).toHaveCount(0);
+  await expect(page.getByText("در حال حاضر مقاله‌ای برای نمایش در دسترس نیست.")).toBeVisible();
 });
 
 test("unapproved portfolio detail slugs remain 404s", async ({ request }) => {
@@ -213,7 +195,7 @@ test("unknown article slugs remain indistinguishable 404s", async ({ request }) 
   const response = await request.get("/blog/unpublished-random-slug");
   expect(response.status()).toBe(404);
   const body = await response.text();
-  expect(body).not.toMatch(/unpublished-random-slug|private article|draft content/i);
+  expect(body).not.toMatch(/private article|draft content|secret editorial text/i);
 });
 
 test("contact and global navigation expose the request CTA only when the intake build flag is enabled", async ({ page }) => {
