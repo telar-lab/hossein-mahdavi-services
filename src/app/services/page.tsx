@@ -84,7 +84,7 @@ export default async function ServicesPage() {
         <p className="eyebrow">شفافیت در ارائه خدمت</p>
         <h2 id="services-disclaimer-title">انتشار محتوا به معنی پذیرش قطعی هر درخواست نیست.</h2>
         <p>امکان ارائه خدمت، شرایط پذیرش و محدوده پوشش هر درخواست پس از بررسی اطلاعات واقعی ساختمان مشخص می‌شود.</p>
-        <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
+        {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس با دما گستر</a> : null}
       </section>
     </div>
   );
