@@ -24,7 +24,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         import re
 
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
-        ids = re.findall(r"^\\|\\s*([A-Z]+(?:-[A-Z]+)?-\\d{3})\\s*\\|", matrix, flags=re.MULTILINE)
+        ids = re.findall(r"^\|\s*([A-Z]+(?:-[A-Z]+)?-\d{3})\s*\|", matrix, flags=re.MULTILINE)
         self.assertEqual(len(ids), len(set(ids)))
         self.assertIn("ADM-REQ-001", matrix)
         self.assertIn("ADM-REQ-002", matrix)
