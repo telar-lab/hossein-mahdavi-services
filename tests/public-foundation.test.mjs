@@ -76,7 +76,7 @@ test("CMS article routes use canonical metadata and the public indexing gate", a
   }
   assert.match(sitemap, /getPublicArticles/);
   assert.match(sitemap, /article\.slug/);
-  assert.doesNotMatch(sitemap, /articles\.map/);
+  assert.doesNotMatch(sitemap, /@\/lib\/articles/);
 });
 
 test("public request intake is disabled by default and only rendered behind the explicit environment gate", async () => {
@@ -169,14 +169,15 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   const sitemap = await read("../src/app/sitemap.ts");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   assert.match(layout, /isPublicIndexingEnabled\(\)/);
   assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
-  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/request-service"/);
-  for (const page of [portfolio, request]) assert.match(page, /index: false/);
-  assert.match(blog, /index: indexingEnabled/);
+  assert.match(sitemap, /projects\.length/);
+  assert.doesNotMatch(sitemap, /request-service/);
+  for (const page of [portfolio, blog, services, request]) assert.match(page, /index: false|index: indexing/);
 });
 
 test("shared metadata uses only broad verified business positioning", async () => {
@@ -258,16 +259,17 @@ test("unapproved About and service catalog content is excluded from indexing and
   const services = await read("../src/app/services/page.tsx");
   const detail = await read("../src/app/services/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
-  for (const page of [about, services]) assert.match(page, /index: false/);
-  assert.match(detail, /dynamicParams = false/);
+  assert.match(about, /index: false/);
+  assert.match(services, /getPublicServices/);
+  assert.match(services, /publishedServices\.length > 0/);
+  assert.match(detail, /getPublicService/);
+  assert.match(detail, /notFound\(\)/);
   assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
   assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
-  assert.ok(sitemap.includes('const routes = ["/", "/contact", "/blog"]'));
-  assert.doesNotMatch(sitemap, /services|about|portfolio|request-service/);
-  assert.match(sitemap, /articles\.map/);
-  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
+  assert.match(sitemap, /service\.slug/);
+  assert.match(sitemap, /article\.slug/);
+  assert.match(sitemap, /project\.slug/);
 });
 
 test("mobile header has compact 360px-safe layout rules", async () => {
