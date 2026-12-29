@@ -133,6 +133,60 @@ final class NotificationOutboxWorkerTest extends TestCase
         $this->assertStringNotContainsString('09xxxxxxxxx', (string) $attempt->safe_result_code);
     }
 
+    public function test_worker_stops_after_four_total_attempts_with_three_bounded_backoffs(): void
+    {
+        $this->configuredOutbox(providerKey: 'fake');
+        $provider = new FakeNotificationProvider();
+        $provider->failure = new NotificationProviderException('TEMPORARY_UNAVAILABLE', true);
+        $processor = $this->processor([$provider], new AllowNotificationDeliveryGuard());
+
+        $first = $processor->process();
+        $this->assertSame(1, $first['retryable_failure']);
+        $this->travel(61)->seconds();
+
+        $second = $processor->process();
+        $this->assertSame(1, $second['retryable_failure']);
+        $this->travel(301)->seconds();
+
+        $third = $processor->process();
+        $this->assertSame(1, $third['retryable_failure']);
+        $this->travel(901)->seconds();
+
+        $fourth = $processor->process();
+
+        $this->assertSame(1, $fourth['permanent_failure']);
+        $this->assertSame('permanent_failure', NotificationOutbox::query()->firstOrFail()->status);
+        $this->assertSame(4, NotificationAttempt::query()->count());
+        $this->assertSame('permanent_failure', NotificationAttempt::query()->orderByDesc('attempt_number')->firstOrFail()->status);
+    }
+
+    public function test_stale_worker_cannot_overwrite_a_newer_lease_completion(): void
+    {
+        $this->configuredOutbox(providerKey: 'fake');
+        $provider = new FakeNotificationProvider();
+        $provider->duringSend = function (): void {
+            $notification = NotificationOutbox::query()->firstOrFail();
+            $notification->lease_expires_at = now()->addMinutes(5);
+            $notification->save();
+
+            NotificationAttempt::query()->create([
+                'notification_id' => $notification->id,
+                'attempt_number' => 2,
+                'provider_key' => 'fake',
+                'status' => 'processing',
+                'created_at' => now(),
+            ]);
+        };
+
+        $result = $this->processor([$provider], new AllowNotificationDeliveryGuard())->process();
+
+        $notification = NotificationOutbox::query()->firstOrFail();
+        $this->assertSame(1, $result['claimed']);
+        $this->assertSame('processing', $notification->status);
+        $this->assertSame(2, (int) $notification->attempts()->max('attempt_number'));
+        $this->assertSame('processing', $notification->attempts()->orderByDesc('attempt_number')->firstOrFail()->status);
+    }
+
     private function configuredOutbox(?string $providerKey): void
     {
         NotificationConfiguration::query()->create([
@@ -198,6 +252,9 @@ final class FakeNotificationProvider implements NotificationProvider
 
     public ?NotificationProviderException $failure = null;
 
+    /** @var null|callable():void */
+    public $duringSend = null;
+
     public function key(): string
     {
         return 'fake';
@@ -216,6 +273,7 @@ final class FakeNotificationProvider implements NotificationProvider
             'idempotency_key' => $idempotencyKey,
         ];
 
+        if ($this->duringSend !== null) ($this->duringSend)();
         if ($this->failure !== null) throw $this->failure;
 
         return new NotificationSendResult('fake-message-1', 'ACCEPTED');
