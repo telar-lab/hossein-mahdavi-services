@@ -47,7 +47,7 @@ export default async function PortfolioPage() {
             <div className="portfolio-empty-visual" aria-hidden="true"><span>DG</span><i /><b>PROJECT ARCHIVE</b></div>
             <div className="portfolio-empty-copy">
               <p className="eyebrow">آرشیو پروژه‌ها / در انتظار مستندات</p>
-              <h2>هنوز پروژه‌ای برای انتشار تأیید نشده است.</h2>
+              <h2>در حال حاضر پروژه‌ای برای نمایش در دسترس نیست.</h2>
               <p>برای حفظ شفافیت، تصویر، نام کارفرما، جزئیات اجرا یا نتیجه‌ای که مستند و مجاز به انتشار نباشد در این بخش قرار نمی‌گیرد.</p>
               <div className="empty-state-actions"><Link className="button button-primary" href="/services">حوزه‌های فعالیت</Link><Link className="button button-secondary" href="/contact">ارتباط با مجموعه</Link></div>
             </div>
