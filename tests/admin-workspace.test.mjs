@@ -38,3 +38,17 @@ test("media and SMS actions are visibly gated instead of presented as operationa
   assert.match(read("src/app/admin/notifications/page.tsx"), /ارسال واقعی/);
   assert.match(read("src/app/admin/notifications/page.tsx"), /بدون ارسال تأیید/);
 });
+
+test("service, article and portfolio editors load existing records and persist updates", () => {
+  for (const path of [
+    "src/app/admin/services/page.tsx",
+    "src/app/admin/articles/page.tsx",
+    "src/app/admin/portfolio/page.tsx",
+  ]) {
+    const source = read(path);
+    assert.match(source, /adminApi<\{ data: [A-Za-z]+Detail \}>\("\/admin\//);
+    assert.match(source, /method: editingId \? "PATCH" : "POST"/);
+    assert.match(source, /لغو ویرایش/);
+    assert.match(source, /aria-label=\{"ویرایش " \+ item\.title\}/);
+  }
+});

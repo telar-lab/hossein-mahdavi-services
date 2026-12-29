@@ -70,3 +70,45 @@ test("authenticated admin sees the private dashboard and can end the session", a
   await page.getByRole("button", { name: "خروج امن" }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);
 });
+
+test("admin service editor loads an existing record and saves an update", async ({ page }) => {
+  let savedPayload = null;
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/services?per_page=50", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, data: [{ id: "10", title: "خدمت نمونه", slug: "sample-service", summary: "خلاصه", status: "draft", is_active: false }] }),
+    }),
+  );
+  await page.route("**/api/v1/admin/services/10", async (route) => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, data: { id: "10", title: "خدمت نمونه", slug: "sample-service", summary: "خلاصه", description: "<p>شرح فعلی</p>", status: "draft", is_active: false } }),
+      });
+      return;
+    }
+    if (route.request().method() === "PATCH") {
+      savedPayload = route.request().postDataJSON();
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, data: { id: "10", title: savedPayload.title, slug: savedPayload.slug, summary: savedPayload.summary, status: "draft", is_active: false } }),
+      });
+      return;
+    }
+    await route.fallback();
+  });
+
+  await page.goto("/admin/services");
+  await page.getByRole("button", { name: "ویرایش خدمت نمونه" }).click();
+  await expect(page.getByRole("heading", { name: "ویرایش خدمت" })).toBeVisible();
+  await page.getByLabel("عنوان").fill("خدمت نمونه ویرایش‌شده");
+  await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
+  await expect(page.getByRole("status")).toContainText("تغییرات خدمت ذخیره شد.");
+  expect(savedPayload).toMatchObject({ title: "خدمت نمونه ویرایش‌شده", slug: "sample-service", description: "<p>شرح فعلی</p>" });
+});
