@@ -218,7 +218,7 @@ test("unknown article slugs remain indistinguishable 404s", async ({ request }) 
 
 test("contact and global navigation expose the request CTA only when the intake build flag is enabled", async ({ page }) => {
   await page.goto("/contact");
-  const cta = page.getByRole("link", { name: "ثبت درخواست خدمات" });
+  const cta = page.locator(".contact-request-v2").getByRole("link", { name: "ثبت درخواست خدمات" });
   await expect(cta).toHaveAttribute("href", "/request-service");
   await expect(page.getByText("می‌توانید اطلاعات اولیه درخواست را از طریق فرم امن ثبت کنید.")).toBeVisible();
   await expect(page.locator(".site-header").getByRole("link", { name: "ثبت درخواست خدمات" })).toBeVisible();
