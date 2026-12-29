@@ -791,3 +791,8 @@ No PR has been merged. No Staging/Production deployment, DNS mutation, provider 
 ### Progress estimate
 
 Implementation completion is estimated at **approximately 76%** of the Phase 1 technical scope, counting code and automated candidate verification but not external activation or release acceptance. Release readiness remains **BLOCKED**; the weighted code-scope calculation is documented in the Phase 1 remaining-sprints roadmap. This is a weighted engineering estimate, not a measured business KPI or an authorization to release.
+
+
+### CI runner boundary — 2026-12-29
+
+The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
