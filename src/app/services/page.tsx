@@ -1,48 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
+import { getPublicServices, plainText } from "@/lib/public-content";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "حوزه‌های سرمایش و گرمایش ساختمان | دما گستر",
-  description: "آشنایی با حوزه‌های مرتبط با کولر گازی، سیستم‌های سرمایشی، پکیج و تجهیزات گرمایشی و بررسی تجهیزات ساختمان.",
+  title: "خدمات دما گستر",
+  description: "خدمات منتشرشده و تأییدشده دما گستر در حوزه سیستم‌های مکانیکی ساختمان.",
   alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined,
   robots: { index: false, follow: true },
 };
-
-const services = [
-  {
-    id: "cooling",
-    number: "01",
-    label: "سرمایش ساختمان",
-    title: "کولر گازی و سیستم‌های سرمایشی",
-    description: "حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود.",
-    image: "/images/dg-cooling-home.svg",
-    alt: "تصویر مفهومی از تجهیزات سرمایش یک فضای مسکونی",
-    tone: "cool",
-  },
-  {
-    id: "heating",
-    number: "02",
-    label: "گرمایش ساختمان",
-    title: "پکیج و تجهیزات گرمایشی",
-    description: "حوزه گرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود.",
-    image: "/images/dg-heating-home.svg",
-    alt: "تصویر مفهومی از سیستم گرمایش یک ساختمان مسکونی",
-    tone: "warm",
-  },
-  {
-    id: "maintenance-repair",
-    number: "03",
-    label: "سرویس و تعمیر",
-    title: "رسیدگی به عملکرد تجهیزات",
-    description: "حوزه سرویس و تعمیر تجهیزات در اطلاعات اولیه مجموعه ثبت شده است. دامنه دقیق خدمات پس از تأیید فهرست نهایی مشخص و منتشر می‌شود.",
-    image: "/images/dg-home-systems.svg",
-    alt: "نمای مفهومی از ارتباط تجهیزات سرمایش و گرمایش در ساختمان",
-    tone: "service",
-  },
-];
 
 const preparation = [
   "نوع دستگاه یا سیستم و در صورت امکان مدل آن",
@@ -50,44 +19,54 @@ const preparation = [
   "شهر و محدوده ساختمان",
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getPublicServices();
+
   return (
     <div className="container page-wrap dg-services-page">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "خدمات" }]} />
-
       <header className="dg-services-intro">
         <p className="eyebrow">دما گستر / سیستم‌های مکانیکی ساختمان</p>
         <h1>برای آسایش ساختمان، از کجا شروع کنیم؟</h1>
         <p>حوزه فعالیت دما گستر بر سیستم‌های سرمایش و گرمایش ساختمان و تجهیزات مکانیکی مرتبط متمرکز است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
         <div className="dg-services-intro-actions">
           <a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>
-          <a className="dg-services-text-link" href="#service-paths">مشاهده حوزه‌های خدمات <span aria-hidden="true">↓</span></a>
+          <a className="dg-services-text-link" href="#service-paths">مشاهده خدمات منتشرشده <span aria-hidden="true">↓</span></a>
         </div>
       </header>
 
-      <nav className="dg-services-index" aria-label="دسترسی سریع به حوزه‌های خدمات">
-        <span>انتخاب موضوع</span>
-        {services.map((service) => (
-          <a href={`#${service.id}`} key={service.id}>{service.number} / {service.label}</a>
-        ))}
-      </nav>
-
-      <div className="dg-services-editorial-list" id="service-paths">
-        {services.map((service) => (
-          <section className={`dg-services-feature dg-services-feature-${service.tone}`} id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
-            <div className="dg-services-feature-visual">
-              <Image src={service.image} alt={service.alt} fill sizes="(max-width: 760px) 90vw, 42vw" />
-              <span>{service.number} / BUILDING SERVICES</span>
-            </div>
-            <div className="dg-services-feature-copy">
-              <p className="eyebrow">{service.label}</p>
-              <h2 id={`${service.id}-title`}>{service.title}</h2>
-              <p>{service.description}</p>
-              <a className="dg-service-contact" href={site.phoneHref}>برای این موضوع تماس بگیرید <span aria-hidden="true">←</span></a>
-            </div>
-          </section>
-        ))}
-      </div>
+      {services.length > 0 ? (
+        <>
+          <nav className="dg-services-index" aria-label="دسترسی سریع به خدمات">
+            <span>خدمات منتشرشده</span>
+            {services.map((service, index) => (
+              <a href={`#service-${service.slug}`} key={service.slug}>{String(index + 1).padStart(2, "0")} / {service.title}</a>
+            ))}
+          </nav>
+          <div className="dg-services-editorial-list" id="service-paths">
+            {services.map((service, index) => (
+              <section className={`dg-services-feature dg-services-feature-${index % 2 === 0 ? "cool" : "warm"}`} id={`service-${service.slug}`} key={service.slug} aria-labelledby={`service-title-${service.slug}`}>
+                <div className="dg-services-feature-visual" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, "0")} / BUILDING SERVICES</span>
+                </div>
+                <div className="dg-services-feature-copy">
+                  {service.category ? <p className="eyebrow">{service.category.name}</p> : null}
+                  <h2 id={`service-title-${service.slug}`}>{service.title}</h2>
+                  <p>{plainText(service.summary || service.description)}</p>
+                  <Link className="dg-service-contact" href={`/services/${service.slug}`}>مشاهده جزئیات خدمت <span aria-hidden="true">←</span></Link>
+                </div>
+              </section>
+            ))}
+          </div>
+        </>
+      ) : (
+        <section className="dg-services-disclaimer" id="service-paths" aria-labelledby="services-empty-title">
+          <p className="eyebrow">فهرست خدمات</p>
+          <h2 id="services-empty-title">جزئیات خدمات در حال آماده‌سازی است.</h2>
+          <p>در حال حاضر خدمت منتشرشده‌ای در فهرست عمومی وجود ندارد. برای بررسی اولیه موضوع و اطلاع از امکان ارائه خدمت، با مجموعه تماس بگیرید.</p>
+          <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
+        </section>
+      )}
 
       <section className="dg-services-process" aria-labelledby="services-process-title">
         <div>
@@ -97,11 +76,10 @@ export default function ServicesPage() {
         </div>
         <ol>{preparation.map((item) => <li key={item}>{item}</li>)}</ol>
       </section>
-
       <section className="dg-services-disclaimer" aria-labelledby="services-disclaimer-title">
         <p className="eyebrow">شفافیت در ارائه خدمت</p>
-        <h2 id="services-disclaimer-title">این صفحه، حوزه‌های کلی فعالیت را معرفی می‌کند.</h2>
-        <p>فهرست دقیق خدمات، شرایط پذیرش، محدوده پوشش و جزئیات اجرایی تا زمان تأیید نهایی مجموعه منتشر نمی‌شوند. این صفحه به‌تنهایی به معنی پذیرش قطعی هر درخواست یا امکان ارائه خدمت در هر محل نیست.</p>
+        <h2 id="services-disclaimer-title">انتشار محتوا به معنی پذیرش قطعی هر درخواست نیست.</h2>
+        <p>امکان ارائه خدمت، شرایط پذیرش و محدوده پوشش هر درخواست پس از بررسی اطلاعات واقعی ساختمان مشخص می‌شود.</p>
         <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
       </section>
     </div>
