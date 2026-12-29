@@ -341,7 +341,7 @@ PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Q
 
 | ID | Dependency / blocker | Status | Unblock evidence |
 |---|---|---|---|
-| DEP-042-01 | Public CMS reads for services/articles/portfolio | Implemented candidate; PR #88 Draft/open | Exact-head Web/Browser/Docs passed; live API origin/integration not tested; homepage and global public settings still not CMS-backed |
+| DEP-042-01 | Public CMS reads for services/articles/portfolio | Implemented candidate; PR #88 Draft/open | Exact-head Web/Browser/Docs passed on 9274a45b8159268afcab156661b43775f15c7d5a; homepage/global public settings are now server-rendered from the public settings endpoint; live API origin/integration not tested |
 | DEP-042-02 | Backend domain/API | Implemented candidate; PR #86 Draft/open | PHP/MySQL tests pass; live Sanctum session and host integration not verified |
 | DEP-042-03 | Admin console | Implemented candidate; PR #87 Draft/open | Web/Browser/Docs pass with API mocks; live backend integration remains unverified |
 | DEP-042-04 | Notification worker and deterministic dependencies | Implemented candidate; PR #89 Draft/open | Locked Composer install, audit and 77 tests/2,324 assertions pass on PHP 8.4.29 and MySQL 8.0.34; provider registry empty and guard denies all sends |
