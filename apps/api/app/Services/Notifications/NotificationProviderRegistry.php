@@ -17,7 +17,7 @@ final class NotificationProviderRegistry
     {
         foreach ($providers as $provider) {
             $key = $provider->key();
-            if ($key === '' || isset($this->providers[$key])) {
+            if (preg_match('/^[a-z0-9_]{1,48}$/', $key) !== 1 || isset($this->providers[$key])) {
                 throw new InvalidArgumentException('Notification provider keys must be unique and non-empty.');
             }
             $this->providers[$key] = $provider;
