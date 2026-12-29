@@ -265,12 +265,12 @@ The existing MED-010–013 and RED-001–004 identifiers remain unchanged. Candi
 
 ## 12. Admin operation, query and public-category coverage — 2026-12-24
 
-The following cases close operation-level gaps between the candidate inventory and the earlier lifecycle-only suites. They are acceptance design only; no automated tests are created or run. Test IDs are unique additions and must be referenced by the corresponding operation row.
+The following cases close operation-level gaps between the candidate inventory and the earlier lifecycle-only suites. They are acceptance-design additions; executable coverage exists for selected operations, but each row remains a design requirement until linked to a test that actually exercises it on an exact candidate SHA.
 
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
-| REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
-| REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
+| ADM-REQ-001 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, request attachment data and history notes. | Contract + implementation |
+| ADM-REQ-002 | Admin request detail privacy allowlist | Admin detail returns only approved private fields; no request attachment fields or metadata exist in Phase 1. Unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
 | DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
 | ST-009 | Status history ordering and server attribution | History is chronological and immutable; server timestamp; initial new event actor_type=system; admin transitions actor_type=admin with nullable actor_user_id FK SET NULL and non-PII actor_label_snapshot; no hard-delete on deactivation. | Implementation |
 | SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
