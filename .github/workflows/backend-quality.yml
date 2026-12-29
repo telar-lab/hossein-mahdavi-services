@@ -44,6 +44,14 @@ jobs:
         run: composer audit --locked
       - name: Run domain unit tests
         run: composer test
+      - name: Upload Composer lock candidate for review
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: composer-lock-candidate
+          path: apps/api/composer.lock
+          if-no-files-found: error
+          retention-days: 7
 
   mysql-integration:
     name: MySQL 8.0.34 AzarOnline compatibility tests
