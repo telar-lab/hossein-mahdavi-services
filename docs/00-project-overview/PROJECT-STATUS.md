@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 3.1.0  
+**Version:** 3.2.0  
 **Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS reads (PR #88) and provider-neutral notification worker foundation (PR #89) are implemented as Draft/open/unmerged candidates with exact-head automated evidence. Public CMS and request-intake gates remain default-off. Private media, live API/session integration, host runtime/isolation, legal/privacy approvals, provider activation, backup/restore, Staging, manual G4 and release approval remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -767,12 +767,12 @@ This closes the previous CI-only MySQL integration evidence gap for the test sui
 | #85 | Phase 1 HTTP contract inventory | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs PASS | Draft/open/unmerged |
 | #86 | Laravel API/domain foundation | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS | Draft/open/unmerged |
 | #87 | Authenticated admin console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
-| #88 | Public CMS reads | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs 088fad2c51dd509610eb96c27a108d1c6de16db4 | Web 61 PASS, zero dependency advisories, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+| #88 | Public CMS + global public settings | code/docs 9274a45b8159268afcab156661b43775f15c7d5a | Web 63 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS; Docs PASS | Draft/open/unmerged |
 | #89 | Notification outbox worker + Composer lock | 20e08015607983848b5b1ce7af8d2513273921ba | PHP 8.4.29 + MySQL 8.0.34: 77 tests / 2,324 assertions PASS on each; both Composer audits no advisories; Docs PASS | Draft/open/unmerged |
 
 PR #89 now commits apps/api/composer.lock and uses composer install with the lockfile in both PHP and MySQL CI jobs. Worker recovery is bounded to 100 expired leases per pass with SKIP LOCKED on MySQL. Stale workers are fenced from overwriting a newer attempt/lease. Retry ceiling is four total attempts (initial + three retries) with 60/300/900-second retry backoff. These controls are covered by regression tests.
 
-PR #88 code remains unchanged from its Web/Browser-verified code head; its later changes are documentation-only. Its CMS public reads cover services, articles and portfolio, but do not yet dynamically source the homepage, global business settings or shared media. The CMS integration and public indexing remain disabled unless separately configured; customer request intake remains disabled by default.
+PR #88 now includes server-side public business settings for metadata, global shell, homepage, services, contact, request-status and detail pages. The public CMS flag remains default-off; no live Laravel-to-Next Staging integration is claimed. Shared media remains unimplemented and host/policy-gated. Customer request intake remains disabled by default.
 
 ### Privacy and media boundaries
 
