@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.4  
+**Version:** 2.9.5  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -117,7 +117,7 @@ The current delivery is split across Draft/open/unmerged candidates; none is on 
 - **PR #79 — public frontend:** latest integration candidate is still Draft/open/unmerged. Its earlier exact-head Web/Browser/Documentation checks passed; this validates the public static frontend candidate only.
 - **PR #85 — API contract and governance:** OpenAPI 3.1 inventory contains 62 unique operationIds across 52 paths. Documentation Quality passed on its recorded exact heads; contract/documentation validation does not imply runtime behavior.
 - **PR #86 — Laravel backend:** exact head `326c9fa1a72c21327a7b6e5c0274664d5b149646` passed Backend Quality #52471177173 and Documentation Quality #52471177184. PHP 8.4 suite: 67 tests / 2,272 assertions passed against both SQLite and MySQL 8.0 CI service container; Composer audit reported no advisories for the dependency set resolved in that run. Implemented request intake/idempotency/history/outbox intent, admin request lifecycle/dashboard, Sanctum session/CSRF/admin identity, services/categories, articles, portfolio, typed settings, notification administration and audit middleware.
-- **PR #87 — authenticated admin console:** exact head `1f941ebb312904c64442facac1c492fd03c46d19` passed Web #52471992445, Browser #52471992456 and Docs #52471992542. Web: 51 source tests, dependency audit, lint, typecheck and production build passed. Browser: 56 passed / 4 expected skips across Chromium, Firefox and WebKit; Chromium axe WCAG 2.2 AA passed. Admin login, protected dashboard, request workspace, services/articles/portfolio editing and settings/notification surfaces have automated browser/source coverage. Browser artifact #18123124967 contains 21 evidence files.
+- **PR #87 — authenticated admin console:** current exact head `62875cb1b7ee76c83d759d67ee850dbab6c133df` passed Web #52472849020, Browser #52472848999 and Docs #52472848982. Web: 52 source tests, dependency audit, lint, typecheck and production build passed. Browser: 59 passed / 4 expected skips across Chromium, Firefox and WebKit; Chromium axe WCAG 2.2 AA passed. Admin login, protected dashboard, request workspace, services/articles/portfolio create/edit/publish/unpublish/archive, settings and notification surfaces have automated source/browser coverage. Unpublish/archive require confirmation. Browser artifact #18124915765 contains 21 evidence files.
 
 These are candidate CI results, not merged or deployed functionality. Admin browser tests use controlled API mocks and do not prove live backend/session integration. No host-specific AzarOnline validation, manual G4/client acceptance or Production runtime is claimed. Media upload/gallery delivery remains fail-closed; SMS worker/provider delivery is not activated. Composer.lock/locked install remains a merge/release gate.
 
