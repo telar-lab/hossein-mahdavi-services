@@ -4,14 +4,14 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicService, plainText } from "@/lib/public-content";
-import { site } from "@/lib/site";
+import { getPublicSitePresentation } from "@/lib/public-content";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getPublicService(slug);
+  const [service, siteInfo] = await Promise.all([getPublicService(slug), getPublicSitePresentation()]);
   if (!service) return { title: "خدمت پیدا نشد", robots: { index: false, follow: false } };
   const canonical = getCanonicalUrl("/services/" + service.slug);
   const indexing = isPublicIndexingEnabled();
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const service = await getPublicService(slug);
+  const [service, siteInfo] = await Promise.all([getPublicService(slug), getPublicSitePresentation()]);
   if (!service) notFound();
 
   return (
@@ -36,7 +36,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <h1>{service.title}</h1>
         {service.summary ? <p>{service.summary}</p> : null}
         <div className="dg-services-intro-actions">
-          <a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>
+          {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس برای هماهنگی</a> : null}
           <Link className="dg-services-text-link" href="/services">بازگشت به فهرست خدمات</Link>
         </div>
       </header>
