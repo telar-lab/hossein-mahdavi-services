@@ -57,3 +57,19 @@ Verified PR #88 code head: 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
 - Documentation Integrity #52488384701: SUCCESS.
 
 The browser suite confirms the default-off behavior, 404 handling for the eight pending article fixtures, route metadata, responsive behavior and accessible empty states. It does not exercise a live Laravel API because PUBLIC_CMS_CONTENT_ENABLED remains false and API_BASE_URL is not configured in CI. Live API integration, manual G4 visual review, screen-reader/200% zoom checks, content-owner approval, technical review, AzarOnline Node/Passenger/SSR and process/filesystem isolation remain separate gates.
+
+
+## Public business settings integration — 2026-12-29
+
+The public settings endpoint `GET /api/v1/settings/public` is now consumed server-side through `getPublicSettings()` and `getPublicSitePresentation()`. The typed DTO supports business name, short description, primary phone, WhatsApp URL, email, public address, service areas, opening hours/timezone, social links, site title and default meta description. Logo and Open Graph media remain null until the separate admin content-media pipeline exists.
+
+The server-rendered root layout uses the public settings for global metadata and passes a serializable presentation object to the shared header/footer. The homepage, services listing/detail, contact page, request-status page and article detail use the same fail-safe presentation. Public contact details are not read from browser-visible API calls.
+
+Fail-closed states:
+- CMS disabled: existing verified static brand/contact baseline remains as the compatibility fallback.
+- CMS enabled and settings unavailable: phone, WhatsApp, email, address and social links are not rendered; no stale static phone is exposed.
+- CMS ready: phone is converted to a `tel:` URL only after strict normalization; WhatsApp must be an HTTPS `wa.me` URL with a numeric path; social links must be HTTPS, without userinfo or local/reserved hosts. Email is validated by Laravel and rendered as text/mailto.
+
+The settings endpoint's server-side response remains governed by `is_public` flags in Laravel. Address and WhatsApp visibility depend on their explicit settings flags. This integration does not make private settings public and does not activate the CMS flag.
+
+Exact-head verification for the settings integration is pending in the current branch run; no live Laravel API request was executed because CI keeps `PUBLIC_CMS_CONTENT_ENABLED=false` and does not configure `API_BASE_URL`.
