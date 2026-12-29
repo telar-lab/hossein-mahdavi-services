@@ -45,7 +45,7 @@ Terminal or blocked states: `rejected`, `revoked`, `deleted`, `scan_unavailable`
 
 ## 4. Storage and hosting gates
 
-Before choosing a disk or enabling upload, verify on the actual AzarOnline Dama cPanel account:
+Before choosing a disk or enabling upload, apply the recorded host capability register at [AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md](./AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md). The host dossier records cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git over HTTPS, File Manager and full/partial backups. It records a one-minute minimum cron interval but does not prove Dama-specific command execution. Persistent workers are not assumed. The following still must be verified on the actual Dama cPanel account:
 
 - A private filesystem path outside the web document root and outside Otragh's paths.
 - Separate Dama ownership, database, app root, credentials, permissions and backup scope.
