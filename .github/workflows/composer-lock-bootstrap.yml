@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: composer-lock-bootstrap-\${{ github.ref }}
+  group: composer-lock-bootstrap-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
