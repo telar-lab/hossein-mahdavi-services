@@ -138,6 +138,7 @@ test("browser metadata uses the configured HTTPS canonical origin and keeps inde
 
   for (const route of publicRoutes) {
     await page.goto(route);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
     const robots = await page.locator('meta[name="robots"]').getAttribute("content");
     expect(robots, `Robots metadata on ${route}`).toContain("noindex");
   }
