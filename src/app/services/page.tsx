@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ArticleArtwork } from "@/components/article-artwork";
 import { site } from "@/lib/site";
-import { getCanonicalUrl } from "@/lib/site-origin";
+import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicServices, plainText } from "@/lib/public-content";
 import { isPublicIndexingEnabled } from "@/lib/site-origin";
 
