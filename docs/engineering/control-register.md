@@ -219,7 +219,7 @@ Overall conformance remains PARTIAL. No Production readiness claim is made.
 
 - DEV-03 / QA-02: PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions; Documentation Integrity passed.
 - UX-05 / UX-06: PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e passed Web (53 tests), Browser (59 passed / 4 expected skips) and Docs. PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 passed Web (61 tests), Browser (59 passed / 4 expected skips) and Docs; Chromium axe WCAG 2.2 AA passed.
-- The current PR #88 docs-only head is a90f225d025dabde17eeb4bac7868b9238c6092e; Documentation Integrity rerun is pending. No product code changed after the verified code head.
+- PR #88 documentation-only head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a passed Web, Browser and Documentation Integrity. No product code changed after the verified code head.
 - SEC-01/SEC-03/OPS-02/OPS-03/OPS-05 remain OPEN for lawful basis/privacy/retention, numeric abuse limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
 - CMS publication governance remains OPEN: eight L2 articles are Pending Technical Review and the CMS schema does not enforce a separate qualified-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains false.
 - Company Skills v2 PR #42 remains Draft with 50 Skills; Issue #54 Level C, specialist review and owner approval remain outstanding. Dama's nine-skill pilot remains pinned.
