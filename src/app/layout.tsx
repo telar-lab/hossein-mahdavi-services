@@ -6,7 +6,6 @@ import { site } from "@/lib/site";
 import {
   getPublicSiteOrigin,
   getSocialImageUrl,
-  isPublicIndexingEnabled,
 } from "@/lib/site-origin";
 
 const vazirmatn = localFont({
