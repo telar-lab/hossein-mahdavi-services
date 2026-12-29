@@ -119,7 +119,8 @@ final class NotificationAdminTest extends TestCase
             ->assertOk()->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.request_reference', $request->request_reference)
             ->assertJsonPath('data.0.recipient_masked', '***4567')
-            ->assertJsonPath('data.0.template_version', null);
+            ->assertJsonPath('data.0.template_version', null)
+            ->assertJsonPath('data.0.provider', null);
 
         self::assertStringNotContainsString('+989121234567', $list->getContent());
 
