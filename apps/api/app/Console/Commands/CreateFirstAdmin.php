@@ -31,59 +31,59 @@ final class CreateFirstAdmin extends Command
             return self::FAILURE;
         }
 
-        if (User::query()->where('role', 'admin')->exists()) {
-            $this->error('An administrator already exists. This command never resets or replaces an account.');
-            return self::FAILURE;
-        }
-
-        $name = trim((string) $this->ask('Administrator name'));
-        $emailInput = trim((string) $this->ask('Email address (leave blank if using phone)'));
-        $phoneInput = trim((string) $this->ask('Phone number (leave blank if using email)'));
-
-        $email = $emailInput === '' ? null : mb_strtolower($emailInput);
-        $phone = $phoneInput === '' ? null : $phoneInput;
-
-        if (($email === null) === ($phone === null)) {
-            $this->error('Provide exactly one login identifier: either an email address or a phone number.');
-            return self::FAILURE;
-        }
-
-        $validator = Validator::make(
-            ['name' => $name, 'email' => $email, 'phone' => $phone],
-            [
-                'name' => ['required', 'string', 'max:255'],
-                'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
-                'phone' => ['nullable', 'string', 'min:5', 'max:32', 'regex:/\A[0-9+().\-\s]+\z/', 'unique:users,phone'],
-            ],
-        );
-
-        if ($validator->fails()) {
-            foreach ($validator->errors()->all() as $message) {
-                $this->error($message);
+        try {
+            if (User::query()->where('role', 'admin')->exists()) {
+                $this->error('An administrator already exists. This command never resets or replaces an account.');
+                return self::FAILURE;
             }
 
-            return self::FAILURE;
-        }
+            $name = trim((string) $this->ask('Administrator name'));
+            $emailInput = trim((string) $this->ask('Email address (leave blank if using phone)'));
+            $phoneInput = trim((string) $this->ask('Phone number (leave blank if using email)'));
 
-        $password = $this->secret('Password (minimum 12 characters)');
-        $confirmation = $this->secret('Confirm password');
+            $email = $emailInput === '' ? null : mb_strtolower($emailInput);
+            $phone = $phoneInput === '' ? null : $phoneInput;
 
-        if (! is_string($password) || ! is_string($confirmation) || $password === '' || $confirmation === '') {
-            $this->error('A password and confirmation are required.');
-            return self::FAILURE;
-        }
+            if (($email === null) === ($phone === null)) {
+                $this->error('Provide exactly one login identifier: either an email address or a phone number.');
+                return self::FAILURE;
+            }
 
-        if (trim($password) === '' || mb_strlen($password) < 12) {
-            $this->error('The bootstrap password must contain at least 12 characters.');
-            return self::FAILURE;
-        }
+            $validator = Validator::make(
+                ['name' => $name, 'email' => $email, 'phone' => $phone],
+                [
+                    'name' => ['required', 'string', 'max:255'],
+                    'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
+                    'phone' => ['nullable', 'string', 'min:5', 'max:32', 'regex:/\A[0-9+().\-\s]+\z/', 'unique:users,phone'],
+                ],
+            );
 
-        if (! hash_equals($password, $confirmation)) {
-            $this->error('The password confirmation does not match.');
-            return self::FAILURE;
-        }
+            if ($validator->fails()) {
+                foreach ($validator->errors()->all() as $message) {
+                    $this->error($message);
+                }
 
-        try {
+                return self::FAILURE;
+            }
+
+            $password = $this->secret('Password (minimum 12 characters)');
+            $confirmation = $this->secret('Confirm password');
+
+            if (! is_string($password) || ! is_string($confirmation) || $password === '' || $confirmation === '') {
+                $this->error('A password and confirmation are required.');
+                return self::FAILURE;
+            }
+
+            if (trim($password) === '' || mb_strlen($password) < 12) {
+                $this->error('The bootstrap password must contain at least 12 characters.');
+                return self::FAILURE;
+            }
+
+            if (! hash_equals($password, $confirmation)) {
+                $this->error('The password confirmation does not match.');
+                return self::FAILURE;
+            }
+
             return $this->createFirstAdministrator([
                 'name' => $name,
                 'email' => $email,
