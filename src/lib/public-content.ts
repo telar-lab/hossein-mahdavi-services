@@ -91,7 +91,7 @@ export async function getPublicServices(): Promise<PublicService[]> {
 
 export async function getPublicService(slug: string): Promise<PublicService | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
-  const data = await publicApi<PublicService | { redirect_to?: string }>("/services/" + encodeURIComponent(slug));
+  const data = await publicApi<PublicService | { redirect_to: string }>("/services/" + encodeURIComponent(slug));
   if (!data || "redirect_to" in data) return null;
   return data;
 }
