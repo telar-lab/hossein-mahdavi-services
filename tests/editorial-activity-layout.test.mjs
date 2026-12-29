@@ -106,7 +106,7 @@ test("public information architecture avoids invented credentials and keeps edit
   assert.match(about, /جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند/);
   assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
-  assert.match(blog, /مقاله تأییدشده‌ای برای انتشار وجود ندارد/);
+  assert.match(blog, /در حال حاضر مقاله‌ای برای نمایش در دسترس نیست/);
   assert.match(register, /Pending Technical Review/);
   assert.match(articleDetail, /راهنمای آموزشی/);
   assert.doesNotMatch(articles, /author:/);
