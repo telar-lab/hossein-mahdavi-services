@@ -48,6 +48,27 @@ final class AdminBootstrapCommandTest extends TestCase
         self::assertStringNotContainsString($password, Artisan::output());
     }
 
+    public function test_command_can_create_the_first_admin_with_a_phone_identifier(): void
+    {
+        config(['security.admin_bootstrap_enabled' => true]);
+        $password = 'a-strong-test-password';
+
+        $this->artisan('admin:create-first')
+            ->expectsQuestion('Administrator name', 'Test Administrator')
+            ->expectsQuestion('Email address (leave blank if using phone)', '')
+            ->expectsQuestion('Phone number (leave blank if using email)', '+989121234567')
+            ->expectsQuestion('Password (minimum 12 characters)', $password)
+            ->expectsQuestion('Confirm password', $password)
+            ->expectsOutputToContain('The first administrator account was created')
+            ->assertExitCode(0);
+
+        $user = User::query()->where('phone', '+989121234567')->firstOrFail();
+
+        self::assertNull($user->email);
+        self::assertSame('admin', $user->role);
+        self::assertTrue(Hash::check($password, $user->password));
+    }
+
     public function test_command_refuses_to_run_when_an_administrator_already_exists(): void
     {
         config(['security.admin_bootstrap_enabled' => true]);
