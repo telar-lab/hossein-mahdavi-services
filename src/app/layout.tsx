@@ -21,7 +21,6 @@ const vazirmatn = localFont({
 const publicSiteOrigin = getPublicSiteOrigin();
 const metadataBase = publicSiteOrigin ?? undefined;
 const socialImageUrl = getSocialImageUrl("/brand/dama-gostar-emblem.jpeg");
-const indexingEnabled = isPublicIndexingEnabled();
 
 export const metadata: Metadata = {
   metadataBase,
@@ -43,7 +42,6 @@ export const metadata: Metadata = {
     description: site.description,
     images: socialImageUrl ? [socialImageUrl] : undefined,
   },
-  robots: { index: indexingEnabled, follow: indexingEnabled },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
