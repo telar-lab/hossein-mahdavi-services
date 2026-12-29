@@ -226,3 +226,13 @@ The backend notification provider is now nullable and not selected. SMS.ir remai
 Company Skills v2 PR #42 remains Draft/open/unmerged at caea7a23b4b7f8e1c84561516a280fcc038fa35c (50 Skills). Issue #54: Level A/B1/B2 PASS; Level C NOT RUN/BLOCKED, specialist review and fresh owner approval outstanding. Dama's nine project-local pilot Skills remain pinned; no v2 adoption.
 
 Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock/locked install, backup/restore, Staging, manual G4 and release approval.
+
+
+## Final code-head verification — 2026-12-29
+
+- PR #86 code head a7c0466e6f847b1041734198e624dcc8d822da14: PHP 8.4.29 and MySQL 8.0.46 both passed 68 tests / 2,278 assertions; Documentation Integrity passed.
+- PR #87 code head c93f36ac1c4b08940fd1365947953bffda6f407e: Web 53 tests passed; Browser 59 passed / 4 expected skips; Docs passed.
+- PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e7: Web 61 tests passed, zero dependency vulnerabilities, lint/typecheck/build passed; Browser 59 passed / 4 expected skips; Docs passed. Chromium axe WCAG 2.2 AA passed.
+- PR #88's later branch commits are documentation-only. Current docs-only head is a90f225d025dabde17eeb4bac7868b9238c6092e; its Documentation Integrity run is pending. No product code changed after the verified code head.
+- CMS API runtime integration remains unverified because the public flag is false and no API_BASE_URL is configured in CI. Live API/Staging evidence remains required.
+- Estimated technical implementation is now approximately 75–80%; release readiness remains materially lower. Issue #42 stays OPEN/BLOCKING.
