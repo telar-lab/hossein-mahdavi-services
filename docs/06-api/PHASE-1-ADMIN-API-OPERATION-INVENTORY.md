@@ -131,7 +131,7 @@ Their internal unsigned BIGINT identifiers are serialized as decimal strings. Th
 
 - Media is selected/uploaded from service, portfolio, blog and settings workflows. UX documents do not define a standalone Media Library route or screen.
 - Media endpoints in Phase 1 should be scoped to upload/attach/update/detach required by those workflows. No general browse/search/purge media console is authorized by current scope.
-- Customer request attachments are a separate private-media class with stricter per-request authorization.
+- Customer request-image uploads and all request-attachment delivery are excluded from Phase 1; do not create a request-attachment media class, route, table, storage object or UI.
 
 ### 4.5 Redirects
 
@@ -194,7 +194,7 @@ The field-level contract uses featured-media references across services, portfol
 | `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads shared content media only; stores it private and returns opaque id plus safe metadata. Resource attachment validates relation compatibility. Request attachments are excluded. No media-library CRUD/purge screen. |
 | `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers approved public content media only; never staged/private files. Not a public API operation in OpenAPI. |
 | Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media class/eligibility and attach the media reference transactionally with the resource mutation. |
-| `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | REQ-001–014; owner/host gates |
+| `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + approved rate limit + idempotency | REQ-001–016; no attachment fields or multipart request upload |
 | `publicRedirectResolve` | Next.js server/route layer | Public read | RED-005–008 |
 
 Portfolio gallery attach/update/detach operations remain relation operations. Detach never means physical media deletion. The full lifecycle and candidate test additions are specified in `PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`.
@@ -205,7 +205,7 @@ Redirect creation is a side effect of a published service/portfolio/article slug
 
 - Operation-to-field/test coverage supplement: documented in PR #56.
 - Shared admin content-media upload operation identified: candidate only.
-- Public media delivery and private request attachment boundaries clarified: proposal only.
+- Public media delivery remains host-gated; customer request-image uploads and request-attachment delivery are excluded from Phase 1.
 - Redirect mutation atomicity clarified: proposal only.
 - At this 2026-12-14 historical checkpoint, OpenAPI/endpoints/migrations/tests/host validation were not created or executed. Current superseding OpenAPI status is recorded in Section 12.
 - Owner/host approval: none implied.
@@ -255,12 +255,12 @@ The owner-authorized Phase 1 notification subsystem adds these candidate operati
 | providerDeliveryCallback | Not included for SMS.ir initial adapter; only add a provider-specific route if a later provider demonstrably supports authenticated callbacks | No callback assumption | N/A | SMS-009/010 |
 | providerDeliveryStatusSync | Internal scheduled worker; no public route | Poll SMS.ir message/pack reports and reconcile provider states | Server-side provider credential; no browser session | SMS-008–010/027 |
 
-No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. The initial SMS.ir adapter uses authenticated scheduled report polling; no public delivery callback route is included. A future provider callback is a separate adapter-specific change only after its official support and signature contract are verified. The current scoped OpenAPI artifact is `docs/06-api/openapi.yaml`; it covers request intake and notifications only, not the complete inventory.
+No arbitrary-message composer, bulk-recipient upload, public notification history or public reference lookup is included. No SMS provider has been selected. A future adapter may use authenticated status polling only if the selected provider supports it; no public delivery callback route is included. Any provider callback is a separate adapter-specific change only after official support, signature verification and replay protection are proven. The current scoped OpenAPI artifact is `docs/06-api/openapi.yaml`; it covers request intake and notifications only, not the complete inventory.
 
 
 ## 12. Scoped OpenAPI 3.1 status — 2026-12-27
 
-The machine-readable contract at `docs/06-api/openapi.yaml` now represents the authorized Phase 1 HTTP operation inventory (62 unique operationIds across 52 paths), including public content/settings, dashboard, request lifecycle, browser auth/session, admin content CRUD/lifecycle, gallery relations, shared content-media upload and notifications. Redirect resolution and public media delivery are server-layer behaviors; SMS.ir status polling is an internal worker. Customer request attachments and manual redirect/media-library CRUD are excluded. CI validates documentation/schema only; no runtime endpoint, database migration, worker or admin UI has been implemented.
+The machine-readable contract at `docs/06-api/openapi.yaml` represents the authorized Phase 1 HTTP operation inventory (62 unique operationIds across 52 paths), including public content/settings, dashboard, request lifecycle, browser auth/session, admin content CRUD/lifecycle, gallery relations, shared content-media upload and notifications. Redirect resolution and public media delivery are server-layer behaviors; provider status polling is an internal worker only if supported by the selected provider. Customer request attachments and manual redirect/media-library CRUD are excluded. Candidate implementation evidence now exists in PRs #79 and #85–#89; API/media/host/runtime gaps remain and are not implied complete by the OpenAPI contract.
 
 
 ### 3.1d Full machine-readable operation mapping — 2026-12-27
