@@ -147,7 +147,7 @@ Canonical paths are under `/api/v1`:
 - POST `/admin/notifications/test`: send one approved template only to a verified administrator-controlled recipient.
 - POST `/admin/notifications/{id}/retry`: retry only eligible failures/uncertain states after authorization and confirmation; record actor/reason.
 - POST `/admin/notifications/{id}/resend`: distinct new audited send action, including a previously delivered message only after explicit confirmation and reason.
-- SMS.ir initial adapter: no public provider callback route. Use scheduled authenticated polling of provider message/pack reports; internal worker only, not a public API endpoint.
+- Selected-provider delivery-status polling: no public provider callback route is assumed. Use scheduled authenticated polling of the selected provider's message/pack reports where supported; internal worker only, not a public API endpoint.
 
 These routes are specified in the scoped `openapi.yaml`; the remaining Phase 1 API operations are still tracked in the operation inventory and coverage matrix and are not represented as complete. Cookie-session transport is documented generically; concrete cookie name/domain/SameSite settings remain host/origin gated. All cookie-authenticated mutations require CSRF protection. The preferred first integration target is SMS.ir because Otragh already has a documented SMS.ir integration; validate the client's own account, sender line, plan and sandbox before enabling it. There is no public notification-history or reference-only lookup endpoint in Phase 1.
 
