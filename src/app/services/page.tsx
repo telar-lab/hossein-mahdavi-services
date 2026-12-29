@@ -69,7 +69,7 @@ export default async function ServicesPage() {
         <section className="dg-services-disclaimer" id="service-paths" aria-labelledby="services-empty-title">
           <p className="eyebrow">فهرست خدمات</p>
           <h2 id="services-empty-title">جزئیات خدمات در حال آماده‌سازی است.</h2>
-          <p>در حال حاضر خدمت منتشرشده‌ای در فهرست عمومی وجود ندارد. برای بررسی اولیه موضوع و اطلاع از امکان ارائه خدمت، با مجموعه تماس بگیرید.</p>
+          <p>در حال حاضر جزئیات خدمات برای نمایش در دسترس نیست. برای بررسی اولیه موضوع و اطلاع از امکان ارائه خدمت، با مجموعه تماس بگیرید.</p>
           <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
         </section>
       )}
