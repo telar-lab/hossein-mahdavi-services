@@ -6,9 +6,11 @@ Implemented as a provider-neutral worker foundation in Draft PR #89. This is not
 
 ## Runtime entry point
 
+The recorded AzarOnline host uses cPanel 136.0.28, PHP 8.4, MySQL 8.0.34 and PHP memory_limit 128 MB; there is no usable SSH/Terminal. Builds/dependency resolution run in GitHub Actions and cPanel Git uses HTTPS. Keep batches bounded and do not assume a persistent process.
+
 - Manual command: `php artisan notifications:process-outbox --limit=25`.
 - Allowed batch size: 1–100.
-- No scheduler or cron registration is present. The target AzarOnline execution model must be verified before scheduling.
+- No scheduler or cron registration is present. The recorded cPanel host supports a one-minute minimum cron interval, but Dama-specific command execution, environment and overlap behavior remain unverified. No persistent worker is assumed.
 - The production provider registry is intentionally empty.
 - The production `NotificationDeliveryGuard` intentionally denies all deliveries until the approved consent, privacy/retention and numeric rate-limit controls are implemented and independently reviewed.
 
@@ -48,4 +50,4 @@ The default guard returns `DELIVERY_POLICY_NOT_APPROVED`; therefore no real cust
 
 ## Tests
 
-Fake-provider tests cover provider-not-selected, adapter-not-registered, default fail-closed guard, approved test-only dispatch and retry behavior. The fake adapter is test-only; no fake adapter is registered in the production service container. Exact-head CI passed on 2d0015d6edd24ad64f1f4c129d56ffcab528b1ef: PHP 8.4.29 and MySQL 8.0.46 each passed 75 tests / 2,313 assertions; Documentation Integrity passed.
+Fake-provider tests cover provider-not-selected, adapter-not-registered, default fail-closed guard, approved test-only dispatch and retry behavior. The fake adapter is test-only; no fake adapter is registered in the production service container. Exact-head CI passed on 50da136c9b332c7ebdb4f32ed864db071447c8e5: PHP 8.4.29 and MySQL 8.0.34 each passed 75 tests / 2,313 assertions; Documentation Integrity passed.
