@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { site } from "@/lib/site";
+import { getPublicSitePresentation } from "@/lib/public-content";
 import { RequestServiceForm } from "@/components/request-service-form";
 
 export const metadata: Metadata = {
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/request-service" },
 };
 
-export default function RequestServicePage() {
+export default async function RequestServicePage() {
+  const siteInfo = await getPublicSitePresentation();
   const intakeEnabled = process.env.NEXT_PUBLIC_REQUEST_INTAKE_ENABLED === "true";
   return (
     <div className="container page-wrap request-page-v2">
@@ -22,7 +23,7 @@ export default function RequestServicePage() {
       {intakeEnabled ? <RequestServiceForm /> : <section className="request-status-v2" aria-labelledby="request-status-title">
         <div className="request-status-mark" aria-hidden="true"><span>!</span></div>
         <div className="request-status-copy"><p className="eyebrow">وضعیت ثبت آنلاین</p><h2 id="request-status-title">فرم دریافت اطلاعات هنوز فعال نیست.</h2><p>در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود. برای حفظ امنیت و امکان پیگیری درخواست، فرم تا زمان تکمیل قرارداد API، قواعد اعتبارسنجی، نگهداری و امنیت بارگذاری فایل فعال نخواهد شد.</p></div>
-        <div className="request-status-action"><a className="button button-primary" href={site.phoneHref}>تماس مستقیم</a><Link className="text-link" href="/contact">اطلاعات تماس</Link></div>
+        <div className="request-status-action">{siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس مستقیم</a> : null}<Link className="text-link" href="/contact">اطلاعات تماس</Link></div>
       </section>}
       <section className="request-next-v2"><span>BEFORE CONTACT</span><p>برای گفت‌وگوی اولیه، نوع سیستم، شرح کوتاه مسئله و شرایط کلی ساختمان را آماده کنید. از ارسال اطلاعات شخصی یا فایل از مسیرهای تأییدنشده خودداری کنید.</p></section>
     </div>
