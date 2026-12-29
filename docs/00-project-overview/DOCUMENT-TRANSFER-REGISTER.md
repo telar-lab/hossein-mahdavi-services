@@ -364,3 +364,20 @@ Use `docs/handoff/current.md`, `docs/00-project-overview/PROJECT-STATUS.md`, `do
 ## Final exact-head evidence transfer — 2026-12-27
 
 The exact-head CI evidence for `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a` is complete: Web #52011375856 SUCCESS; Browser #52011375913 SUCCESS (29 passed / 4 expected skips; axe WCAG 2.2 AA and responsive reflow checks); Docs #52011375984 SUCCESS. Artifact #17937295095 contains browser screenshots/evidence. See `docs/handoff/current.md` for the authoritative gates. G4 remains IN PROGRESS; Issue #42 and #33 remain open; PR #79 remains Draft/unmerged. No merge, backend, deployment or hosting mutation occurred.
+
+
+## Implementation transfer — 2026-12-29
+
+The historical source-document register above is retained as provenance. Its old Section 6 statement that no application source exists is superseded by the verified candidate state below.
+
+| Artifact | Current implementation source | Evidence / status |
+|---|---|---|
+| Public frontend | PR #79, feature/79-original-blog-library | Draft/open/unmerged; exact-head Web, Browser and Docs evidence recorded in PR #79 |
+| API contract / OpenAPI 3.1 | PR #85 | 62 operationIds / 52 paths; Draft/open/unmerged |
+| Laravel backend | PR #86, feat/phase1-laravel-request-domain | Head e800ab0df305a25a7839db4c6ffe3127f2d990db; 67 tests / 2,272 assertions on PHP 8.4, SQLite and MySQL 8.0; exact-head Backend and Docs checks passed |
+| Admin console | PR #87, feat/phase1-admin-console | Head 7059fb4957698794d206f7bc43979c7008f5d0ea; 52 source tests; 59 browser tests passed / 4 expected skips; Web, Browser and Docs checks passed |
+| Public CMS integration | PR #88, feat/88-public-cms-integration | Server-side services/articles/portfolio reads, fail-closed default-off flag, dynamic sitemap and CMS route integration; exact-head CI pending |
+
+The integration contract is recorded in docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md. The eight existing articles remain Pending Technical Review; the CMS lifecycle does not enforce a separate qualified-review record. PUBLIC_CMS_CONTENT_ENABLED defaults to false. No customer intake, media delivery, SMS delivery, host runtime, Staging, Production, merge or DNS action is implied.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limits/session recovery, AzarOnline Node/Passenger/SSR and shared-host process/filesystem isolation, private media, worker/provider, backup/restore, manual G4, Staging and release evidence.
