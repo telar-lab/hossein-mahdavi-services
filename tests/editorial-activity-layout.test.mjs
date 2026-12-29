@@ -76,7 +76,7 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   assert.match(contact, /contact-direct-v2/);
   assert.match(contact, /contact-details-v2/);
   assert.match(portfolio, /portfolio-empty-v2/);
-  assert.match(portfolio, /پروژه‌ای برای انتشار تأیید نشده/);
+  assert.match(portfolio, /پروژه‌ای برای نمایش در دسترس نیست/);
   assert.match(blog, /journal-cover-v2/);
   assert.match(blog, /journal-library/);
   assert.match(blog, /journal-article-grid/);
