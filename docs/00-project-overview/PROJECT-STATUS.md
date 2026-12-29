@@ -768,7 +768,7 @@ This closes the previous CI-only MySQL integration evidence gap for the test sui
 | #86 | Laravel API/domain foundation | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS | Draft/open/unmerged |
 | #87 | Authenticated admin console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
 | #88 | Public CMS + global public settings | code/docs 9274a45b8159268afcab156661b43775f15c7d5a | Web 63 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS; Docs PASS | Draft/open/unmerged |
-| #89 | Notification outbox worker + Composer lock | code 20e08015607983848b5b1ce8e81720083832a52a; docs 050108174d525ddb16efe28db3863f62859fe98c | PHP 8.4.29 + MySQL 8.0.34: 77 tests / 2,324 assertions PASS on each; both Composer audits no advisories; Backend + Docs PASS | Draft/open/unmerged |
+| #89 | Notification outbox worker + Composer lock | code 20e08015607983848b5b1ce8e81720083832a52a; docs b102145a250c88ca29c2574d872d7bae074ba039 | PHP 8.4.29 + MySQL 8.0.34: 77 tests / 2,324 assertions PASS on each; both Composer audits no advisories; Backend #52511116167 + Docs #52511116151 PASS | Draft/open/unmerged |
 
 PR #89 now commits apps/api/composer.lock and uses composer install with the lockfile in both PHP and MySQL CI jobs. Worker recovery is bounded to 100 expired leases per pass with SKIP LOCKED on MySQL. Stale workers are fenced from overwriting a newer attempt/lease. Retry ceiling is four total attempts (initial + three retries) with 60/300/900-second retry backoff. These controls are covered by regression tests.
 
