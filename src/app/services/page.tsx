@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArticleArtwork } from "@/components/article-artwork";
-import { site } from "@/lib/site";
+import { getPublicSitePresentation } from "@/lib/public-content";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicServices, plainText } from "@/lib/public-content";
 
@@ -26,7 +26,7 @@ const preparation = [
 ];
 
 export default async function ServicesPage() {
-  const services = await getPublicServices();
+  const [services, siteInfo] = await Promise.all([getPublicServices(), getPublicSitePresentation()]);
 
   return (
     <div className="container page-wrap dg-services-page">
@@ -36,7 +36,7 @@ export default async function ServicesPage() {
         <h1>برای آسایش ساختمان، از کجا شروع کنیم؟</h1>
         <p>حوزه فعالیت دما گستر بر سیستم‌های سرمایش و گرمایش ساختمان و تجهیزات مکانیکی مرتبط متمرکز است. مسیر مناسب به نوع دستگاه، شرایط ساختمان و نیاز واقعی شما بستگی دارد.</p>
         <div className="dg-services-intro-actions">
-          <a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>
+          {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس برای هماهنگی</a> : null}
           <a className="dg-services-text-link" href="#service-paths">مشاهده خدمات منتشرشده <span aria-hidden="true">↓</span></a>
         </div>
       </header>
