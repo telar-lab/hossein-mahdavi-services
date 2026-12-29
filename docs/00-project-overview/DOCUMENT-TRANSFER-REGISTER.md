@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.22.0  
-**Status:** Public/Admin UX baseline established; frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; Phase 1 contract register on Draft PR #43; manual UX, client-content, contract and independent-review gates remain open  
-**Last reviewed:** 2026-12-25
+**Version:** 2.23.0  
+**Status:** Phase 1 implementation candidates are tracked in Draft/open/unmerged PRs #79, #85, #86, #87 and #88. Exact-head evidence and remaining gates are recorded in Project Status v2.9.7 and the current handoff. No merge or deployment has occurred.  
+**Last reviewed:** 2026-12-29
 
 ## 1. Purpose and provenance
 
