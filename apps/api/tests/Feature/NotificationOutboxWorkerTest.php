@@ -85,7 +85,7 @@ final class NotificationOutboxWorkerTest extends TestCase
         $this->assertSame('fake', $attempt->provider_key);
         $this->assertSame('fake-message-1', $attempt->provider_message_id);
         $this->assertCount(1, $provider->messages);
-        $this->assertSame('REQ-REFERENCE-001', $provider->messages[0]['destination']);
+        $this->assertSame('09xxxxxxxxx', $provider->messages[0]['destination']);
         $this->assertSame('کد پیگیری: ABC123', $provider->messages[0]['body']);
         $this->assertSame($notification->notification_key_hash, $provider->messages[0]['idempotency_key']);
     }
