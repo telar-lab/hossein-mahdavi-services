@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { adminApi, errorMessage } from "@/lib/admin-api";
 
-type NotificationSettings = { provider: string; connection_state: string; global_enabled: boolean; environment: string; event_rules: unknown[] };
+type NotificationSettings = { provider: string | null; connection_state: string; global_enabled: boolean; environment: string; event_rules: unknown[] };
 type Recipient = { id: string; label: string; masked_phone: string; verified: boolean; enabled: boolean; event_keys: string[] };
 type Notice = { id: string; event_key: string; request_reference: string; recipient_masked: string; status: string; attempt_count: number; created_at: string };
 
@@ -54,7 +54,7 @@ export default function AdminNotificationsPage() {
     {error ? <div className="admin-alert admin-alert-error" role="alert">{error}</div> : null}
     {status ? <div className="admin-alert" role="status">{status}</div> : null}
     <div className="admin-grid">
-      <div className="admin-stat"><span>ارائه‌دهنده</span><strong style={{ fontSize: 18 }}>{settings?.provider ?? "—"}</strong></div>
+      <div className="admin-stat"><span>ارائه‌دهنده</span><strong style={{ fontSize: 18 }}>{settings?.provider ?? "انتخاب نشده"}</strong></div>
       <div className="admin-stat"><span>وضعیت اتصال</span><strong style={{ fontSize: 18 }}>{settings?.connection_state ?? "—"}</strong></div>
       <div className="admin-stat"><span>ارسال سراسری</span><strong style={{ fontSize: 18 }}>{settings?.global_enabled ? "فعال" : "متوقف"}</strong></div>
       <div className="admin-stat"><span>محیط</span><strong style={{ fontSize: 18 }}>{settings?.environment ?? "—"}</strong></div>
