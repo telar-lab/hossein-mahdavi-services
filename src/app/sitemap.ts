@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublicPortfolio(),
   ]);
 
-  const routes = ["/", "/contact"];
+  const routes = ["/", "/contact", ...(services.length ? ["/services"] : []), ...(articles.length ? ["/blog"] : []), ...(projects.length ? ["/portfolio"] : [])];
   const staticEntries = routes.map((route) => ({
     url: new URL(route, origin).toString(),
     changeFrequency: route === "/" ? "weekly" as const : "monthly" as const,
