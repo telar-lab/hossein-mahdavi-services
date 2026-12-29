@@ -191,3 +191,8 @@ The product-code denominator is 80 points; the remaining 20 points are excluded 
 | **Total** | **80** |  | **60.75 / 80 = 75.9%** |
 
 Rounded product-code implementation estimate: **76%**. The estimates are engineering judgement based on verified candidate scope, not a LOC/test-count ratio. They will be revised after exact-head CI and acceptance evidence. The 20 excluded points are not silently treated as complete: they remain explicit release blockers in Sprints S2–S5. Release readiness is therefore **BLOCKED**, not 76%.
+
+
+## Final report link
+
+The full current checkpoint and exact candidate evidence are in docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md. This roadmap remains the detailed sprint/acceptance source of truth.
