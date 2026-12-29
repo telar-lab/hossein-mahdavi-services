@@ -29,7 +29,7 @@ test("public CMS resources are limited to published API collections and safe slu
   for (const route of ["/services?per_page=100", "/articles?per_page=100", "/portfolio?per_page=100"]) {
     assert.ok(helper.includes(route), route);
   }
-  assert.equal((helper.match(/\^\[a-z0-9\]\+/g) ?? []).length >= 3, true);
+  assert.ok(helper.split("^[a-z0-9]+").length - 1 >= 3);
   assert.match(helper, /encodeURIComponent\(slug\)/);
   assert.match(helper, /redirect_to/);
 });
