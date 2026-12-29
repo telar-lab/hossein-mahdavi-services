@@ -869,3 +869,12 @@ Recorded AzarOnline capabilities: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP me
 Issue #42 remains OPEN/BLOCKING for approved lawful basis/privacy notice/retention/deletion, field-level encryption and key management, explicit SMS consent, numeric rate limits/session recovery, host SSR and process/filesystem isolation, private media implementation, provider adapter/credentials, Composer Lock and locked install, backup/restore, Staging/rollback, manual G4, independent review and client acceptance. No PR merge, deployment, DNS mutation, SMS activation or customer intake activation occurred.
 
 **Technical implementation estimate:** approximately 75–80%. This is not a release-readiness percentage.
+
+
+## Continuation update — 2026-12-29 — CMS exact-head and redirect lifecycle audit
+
+PR #88 current head at this checkpoint is `9274a45b8159268afcab156661b43775f15c7d5a` (Draft/open/unmerged; base PR #87 head `c93f36ac1c4b08940fd1365947953bffda6f407e`). Exact-head Web Quality #52509249281 passed 63/63 source tests with zero dependency vulnerabilities, lint/typecheck/build; Browser Quality #52509249268 passed 59 tests with 4 expected skips and Chromium axe WCAG 2.2 AA; Documentation Integrity #52509249487 passed.
+
+A cross-branch audit against RED-005/RED-006 found that redirect lifecycle support is incomplete: Article and Portfolio have public redirect-read behavior, but Service slug changes do not create redirects; Article and Portfolio slug mutation paths do not demonstrate atomic resource+redirect transactions or complete collision/self-loop/cycle rejection. This remains an open implementation/acceptance gap, not a passed feature.
+
+CMS remains default-off. Live Laravel-to-Next integration, AzarOnline SSR, content approval, private media, privacy/security approvals, Staging, manual G4, merge and Production remain unverified or blocked. No external service or customer data collection was activated.
