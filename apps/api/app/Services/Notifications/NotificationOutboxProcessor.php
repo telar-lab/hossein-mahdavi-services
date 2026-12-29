@@ -194,7 +194,7 @@ final class NotificationOutboxProcessor
 
     private function eventRuleAllows(NotificationConfiguration $configuration, NotificationOutbox $notification, NotificationTemplate $template): bool
     {
-        if ($template->status !== 'approved' || trim((string) $template->provider_template_id) === '') {
+        if ($template->status !== 'approved' || $template->event_key !== $notification->event_key || trim((string) $template->provider_template_id) === '') {
             return false;
         }
 
