@@ -279,3 +279,19 @@ Exact-head evidence:
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots across 360/768/1440.
 - PR #79 remains Draft/unmerged. Issue #80 is closed after acceptance. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Current verified implementation addendum — 2026-12-29
+
+The initial 2026-12-12 repository/branch snapshot above is historical and is superseded by current GitHub PR metadata and the Project Status v2.9.6 baseline.
+
+- Approved architecture remains Modular Monolith: Next.js App Router + TypeScript SSR/SSG/ISR; Laravel 13 / PHP 8.4; MySQL 8; REST /api/v1; Sanctum.
+- PR #79: public frontend candidate; Draft/open/unmerged.
+- PR #85: OpenAPI 3.1 contract inventory; 62 operationIds / 52 paths; Draft/open/unmerged.
+- PR #86: Laravel backend candidate at e800ab0df305a25a7839db4c6ffe3127f2d990db; 67 tests / 2,272 assertions passed on PHP 8.4 with SQLite and MySQL 8.0 CI; Draft/open/unmerged.
+- PR #87: admin console candidate at 7059fb4957698794d206f7bc43979c7008f5d0ea; 52 source tests and 59 browser tests passed / 4 expected skips; Web, Browser and Docs exact-head checks passed; Draft/open/unmerged.
+- PR #88: server-side public CMS integration candidate; services/articles/portfolio routes and dynamic sitemap read only public Laravel endpoints behind PUBLIC_CMS_CONTENT_ENABLED=false; exact-head CI pending.
+- All existing eight educational articles remain Pending Technical Review. The CMS publication lifecycle has no separate technical-review approval record; no public publication is authorized by the integration code.
+- Owner-confirmed shared host: AzarOnline cPanel account/server used by Otragh. Node/Passenger/SSR and process/filesystem isolation remain unverified. Dama paths, DB, secrets and data remain separate. Domain/DNS are deferred to final release.
+- Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric rate limits/session recovery, host runtime/isolation, private media, worker/provider, backup/restore, manual G4, Staging and release authorization.
+- No merge, deployment, DNS mutation, provider activation or live customer intake occurred.
