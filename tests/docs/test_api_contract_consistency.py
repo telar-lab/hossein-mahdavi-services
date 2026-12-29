@@ -19,6 +19,20 @@ class ApiContractConsistencyTests(unittest.TestCase):
         cls.client_decision_pack = (ARCHITECTURE / "PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md").read_text(encoding="utf-8")
         cls.conflict_reconciliation = (ARCHITECTURE / "CONTRACT-CONFLICT-RECONCILIATION-2026-12-14.md").read_text(encoding="utf-8")
 
+
+    def test_contract_matrix_ids_are_unique_and_admin_request_suites_are_distinct(self):
+        import re
+
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        ids = re.findall(r"^\\|\\s*([A-Z]+(?:-[A-Z]+)?-\\d{3})\\s*\\|", matrix, flags=re.MULTILINE)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn("ADM-REQ-001", matrix)
+        self.assertIn("ADM-REQ-002", matrix)
+        self.assertIn("REQ-015", matrix)
+        self.assertIn("REQ-016", matrix)
+        self.assertIn("ADM-REQ-001", self.inventory)
+        self.assertIn("ADM-REQ-002", self.inventory)
+
     def test_admin_notes_are_resolved_as_out_of_scope_not_an_open_conflict(self):
         self.assertIn("Internal admin notes — resolved for the Phase 1 baseline", self.inventory)
         self.assertNotIn("Internal admin notes — unresolved conflict", self.inventory)
