@@ -12,6 +12,7 @@ use App\Models\NotificationAttempt;
 use App\Models\NotificationConfiguration;
 use App\Models\NotificationOutbox;
 use App\Models\NotificationTemplate;
+use App\Services\Notifications\FailClosedNotificationDeliveryGuard;
 use App\Services\Notifications\NotificationOutboxProcessor;
 use App\Services\Notifications\NotificationProviderRegistry;
 use App\Services\Notifications\NotificationTemplateRenderer;
@@ -22,6 +23,13 @@ use Tests\TestCase;
 final class NotificationOutboxWorkerTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_production_container_has_no_provider_adapter_and_uses_fail_closed_guard(): void
+    {
+        $this->assertInstanceOf(FailClosedNotificationDeliveryGuard::class, app(NotificationDeliveryGuard::class));
+        $this->assertNull(app(NotificationProviderRegistry::class)->get('fake'));
+        $this->assertInstanceOf(NotificationOutboxProcessor::class, app(NotificationOutboxProcessor::class));
+    }
 
     public function test_worker_does_not_claim_outbox_when_provider_is_not_selected(): void
     {
