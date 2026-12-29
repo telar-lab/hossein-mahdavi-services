@@ -775,3 +775,22 @@ PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Q
 
 ### Dependency graph
 PR #79 (public foundation) → PR #87 (admin console) → PR #88 (public CMS integration) is the frontend branch chain. PR #85 (OpenAPI/contract) → PR #86 (Laravel backend) is a separate stacked chain. Both backend and frontend candidates remain Draft/open/unmerged; PR #88's API contract mapping must be reconciled against PR #85 and PR #86 before any later integration/release.
+
+
+## Continuation checkpoint — exact-head CMS verification and redirect audit — 2026-12-29
+
+**Current public CMS branch:** `feat/88-public-cms-integration`  
+**PR:** #88 — Draft/open/unmerged  
+**Exact head at audit:** `9274a45b8159268afcab156661b43775f15c7d5a`  
+**Base:** PR #87 head `c93f36ac1c4b08940fd1365947953bffda6f407e`
+
+Exact-head evidence:
+- Web Quality #52509249281 / job #162453319672: 63/63 source tests, 0 dependency vulnerabilities, lint, TypeScript and production build PASS.
+- Browser Quality #52509249268 / job #162450596584: 59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA PASS; screenshots/traces uploaded.
+- Documentation Integrity #52509249487 / job #162450547531: PASS.
+
+**Important boundary:** CMS remains default-off. CI does not configure API_BASE_URL and does not perform live Laravel-to-Next requests. No Staging integration, real host SSR, publication, customer intake, SMS, merge or deployment is evidenced.
+
+**New cross-branch finding — RED-005 / RED-006:** Current Backend PR #86 supports public 301 redirect reads for articles and portfolio projects, but not services. Service slug updates do not persist redirects. Article and portfolio slug updates also do not yet demonstrate atomic resource+redirect persistence or the required collision/self-loop/cycle checks. Full redirect lifecycle acceptance is therefore OPEN. The finding is recorded in `docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md` and must be corrected and regression-tested in the Backend/Web dependency chain before S1 can be closed.
+
+The next safe engineering work remains contract/implementation reconciliation within the approved issue boundaries. Media upload/delivery remains blocked by owner-approved numeric policy and verified private-host storage. Issue #42 remains OPEN/BLOCKING.
