@@ -66,3 +66,11 @@ test("content managers expose explicit unpublish and archive lifecycle controls"
     assert.match(source, /بایگانی/);
   }
 });
+
+
+test("notification UI does not imply a provider selection before client approval", () => {
+  const page = read("src/app/admin/notifications/page.tsx");
+  assert.match(page, /provider: string \| null/);
+  assert.match(page, /انتخاب نشده/);
+  assert.doesNotMatch(page, /sms_ir|SMS\.ir/);
+});
