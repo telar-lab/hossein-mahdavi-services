@@ -19,7 +19,7 @@ use Throwable;
 
 final class NotificationOutboxProcessor
 {
-    private const MAX_ATTEMPTS = 3;
+    private const MAX_ATTEMPTS = 4;
     private const LEASE_MINUTES = 5;
     private const BACKOFF_SECONDS = [60, 300, 900];
 
@@ -95,12 +95,20 @@ final class NotificationOutboxProcessor
     {
         DB::transaction(function (): void {
             $now = now();
-            $expired = NotificationOutbox::query()
+            $expiredQuery = NotificationOutbox::query()
                 ->where('status', 'processing')
                 ->whereNotNull('lease_expires_at')
                 ->where('lease_expires_at', '<=', $now)
-                ->lockForUpdate()
-                ->get();
+                ->orderBy('lease_expires_at')
+                ->limit(100);
+
+            if (DB::getDriverName() === 'mysql') {
+                $expiredQuery->lock('FOR UPDATE SKIP LOCKED');
+            } else {
+                $expiredQuery->lockForUpdate();
+            }
+
+            $expired = $expiredQuery->get();
 
             foreach ($expired as $notification) {
                 $notification->attempts()
@@ -233,21 +241,38 @@ final class NotificationOutboxProcessor
             $body = $this->renderer->render($template, $payload);
 
             $result = $provider->send($destination, $body, $notification->notification_key_hash);
-            DB::transaction(function () use ($notification, $attempt, $result): void {
+            $completed = DB::transaction(function () use ($notification, $attempt, $result): bool {
                 $now = now();
-                $attempt->status = 'submitted';
-                $attempt->provider_message_id = $result->providerMessageId;
-                $attempt->safe_result_code = $result->safeResultCode;
-                $attempt->submitted_at = $now;
-                $attempt->completed_at = $now;
-                $attempt->save();
+                $current = NotificationOutbox::query()->lockForUpdate()->find($notification->id);
+                $currentAttempt = NotificationAttempt::query()->lockForUpdate()->find($attempt->id);
 
-                $notification->status = 'submitted';
-                $notification->lease_expires_at = null;
-                $notification->save();
+                if (
+                    $current === null
+                    || $currentAttempt === null
+                    || $current->status !== 'processing'
+                    || $current->lease_expires_at === null
+                    || $current->lease_expires_at->lessThanOrEqualTo($now)
+                    || (int) $current->attempts()->max('attempt_number') !== (int) $currentAttempt->attempt_number
+                    || $currentAttempt->status !== 'processing'
+                ) {
+                    return false;
+                }
+
+                $currentAttempt->status = 'submitted';
+                $currentAttempt->provider_message_id = $result->providerMessageId;
+                $currentAttempt->safe_result_code = $result->safeResultCode;
+                $currentAttempt->submitted_at = $now;
+                $currentAttempt->completed_at = $now;
+                $currentAttempt->save();
+
+                $current->status = 'submitted';
+                $current->lease_expires_at = null;
+                $current->save();
+
+                return true;
             });
 
-            return 'submitted';
+            return $completed ? 'submitted' : 'stale';
         } catch (NotificationProviderException $exception) {
             return $this->finishFailure($notification, $attempt, $exception->safeResultCode, $exception->retryable);
         } catch (InvalidArgumentException) {
@@ -261,21 +286,36 @@ final class NotificationOutboxProcessor
     {
         return DB::transaction(function () use ($notification, $attempt, $safeCode, $retryable): string {
             $now = now();
-            $canRetry = $retryable && $attempt->attempt_number < self::MAX_ATTEMPTS;
+            $current = NotificationOutbox::query()->lockForUpdate()->find($notification->id);
+            $currentAttempt = NotificationAttempt::query()->lockForUpdate()->find($attempt->id);
+
+            if (
+                $current === null
+                || $currentAttempt === null
+                || $current->status !== 'processing'
+                || $current->lease_expires_at === null
+                || $current->lease_expires_at->lessThanOrEqualTo($now)
+                || (int) $current->attempts()->max('attempt_number') !== (int) $currentAttempt->attempt_number
+                || $currentAttempt->status !== 'processing'
+            ) {
+                return 'stale';
+            }
+
+            $canRetry = $retryable && $currentAttempt->attempt_number < self::MAX_ATTEMPTS;
             $nextRetry = $canRetry
-                ? $now->copy()->addSeconds(self::BACKOFF_SECONDS[$attempt->attempt_number - 1] ?? 900)
+                ? $now->copy()->addSeconds(self::BACKOFF_SECONDS[$currentAttempt->attempt_number - 1] ?? 900)
                 : null;
 
-            $attempt->status = $canRetry ? 'retryable_failure' : 'permanent_failure';
-            $attempt->safe_result_code = $safeCode;
-            $attempt->completed_at = $now;
-            $attempt->next_retry_at = $nextRetry;
-            $attempt->save();
+            $currentAttempt->status = $canRetry ? 'retryable_failure' : 'permanent_failure';
+            $currentAttempt->safe_result_code = $safeCode;
+            $currentAttempt->completed_at = $now;
+            $currentAttempt->next_retry_at = $nextRetry;
+            $currentAttempt->save();
 
-            $notification->status = $canRetry ? 'pending' : 'permanent_failure';
-            if ($nextRetry !== null) $notification->available_at = $nextRetry;
-            $notification->lease_expires_at = null;
-            $notification->save();
+            $current->status = $canRetry ? 'pending' : 'permanent_failure';
+            if ($nextRetry !== null) $current->available_at = $nextRetry;
+            $current->lease_expires_at = null;
+            $current->save();
 
             return $canRetry ? 'retryable_failure' : 'permanent_failure';
         });
