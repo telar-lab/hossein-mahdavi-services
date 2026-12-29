@@ -47,9 +47,13 @@ The CMS currently has a publish/unpublish/archive lifecycle but does not yet enf
 
 This change does not enable customer request intake, media upload/delivery, SMS/worker/provider, public lookup, authentication changes, host runtime, database migration, deployment, DNS or Production indexing. The approved homepage composition and its source content are unchanged.
 
-## Verification required
 
-- Exact-head Web Quality: unit/source tests, lint, typecheck, dependency audit and production build.
-- Exact-head Browser Quality: public route rendering, empty states, responsive behavior, accessibility and navigation.
-- Exact-head Documentation Quality: document and OpenAPI validation.
-- Separate manual G4 visual review, technical/editorial content approval, live Laravel/Sanctum integration, AzarOnline Node/Passenger/SSR and process/filesystem isolation checks remain outstanding.
+## Exact-head verification — 2026-12-29
+
+Verified PR #88 code head: 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
+
+- Web Quality #52488384443: SUCCESS — 61/61 source tests; zero dependency vulnerabilities; ESLint, TypeScript and Next.js production build succeeded.
+- Browser Quality #52488384401: SUCCESS — 59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA checks passed; workflow uploaded screenshots/traces.
+- Documentation Integrity #52488384701: SUCCESS.
+
+The browser suite confirms the default-off behavior, 404 handling for the eight pending article fixtures, route metadata, responsive behavior and accessible empty states. It does not exercise a live Laravel API because PUBLIC_CMS_CONTENT_ENABLED remains false and API_BASE_URL is not configured in CI. Live API integration, manual G4 visual review, screen-reader/200% zoom checks, content-owner approval, technical review, AzarOnline Node/Passenger/SSR and process/filesystem isolation remain separate gates.
