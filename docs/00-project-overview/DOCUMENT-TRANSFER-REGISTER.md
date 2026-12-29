@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.12.0  
+**Version:** 2.13.0  
 **Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-08
 
@@ -264,7 +264,7 @@ Current candidate PRs:
 - #86 Laravel backend; exact head a7c0466e6f847b1041734198e624dcc8d822da14; PHP 8.4.29 + MySQL 8.0.46, 68 tests / 2,278 assertions PASS.
 - #87 admin console; exact head c93f36ac1c4b08940fd1365947953bffda6f407e; Web 53 PASS, Browser 59 PASS / 4 expected skips, Docs PASS.
 - #88 public CMS + public settings; code/docs head 9274a45b8159268afcab156661b43775f15c7d5a; Web 63 PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Chromium axe WCAG 2.2 AA PASS; Docs PASS.
-- #89 notification worker + Composer lock; code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head b102145a250c88ca29c2574d872d7bae074ba039; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both Composer audits no advisories; Backend Quality #52511116167 and Documentation Quality #52511116151 PASS.
+- #89 notification worker + Composer lock; code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head 05c27d145539194c6922e09ce0416bd258398a95; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both Composer audits no advisories; Backend Quality #52511116167 and Documentation Quality #52511116151 PASS.
 
 PR #89 commits apps/api/composer.lock; CI uses composer install and composer audit --locked. The previous missing-lock blocker is closed for the candidate branch.
 
