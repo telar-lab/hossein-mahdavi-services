@@ -5,12 +5,17 @@ import { getPublicPortfolio, plainText } from "@/lib/public-content";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "نمونه‌کارهای تأییدشده | دما گستر",
-  description: "نمونه‌کارهای واقعی و مجاز به انتشار دما گستر.",
-  robots: { index: isPublicIndexingEnabled(), follow: isPublicIndexingEnabled() },
-  alternates: getCanonicalUrl("/portfolio") ? { canonical: getCanonicalUrl("/portfolio") } : undefined,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const projects = await getPublicPortfolio();
+  const canonical = getCanonicalUrl("/portfolio");
+  const indexing = isPublicIndexingEnabled() && projects.length > 0;
+  return {
+    title: "نمونه‌کارهای تأییدشده | دما گستر",
+    description: "نمونه‌کارهای واقعی و مجاز به انتشار دما گستر.",
+    robots: { index: indexing, follow: indexing },
+    alternates: canonical ? { canonical } : undefined,
+  };
+}
 
 export default async function PortfolioPage() {
   const projects = await getPublicPortfolio();
