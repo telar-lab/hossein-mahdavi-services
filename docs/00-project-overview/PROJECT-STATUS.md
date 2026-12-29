@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.6  
+**Version:** 2.9.7  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -759,7 +759,7 @@ This closes the previous CI-only MySQL integration evidence gap for the test sui
 
 ## Public CMS integration — 2026-12-29 (PR #88)
 
-The public Next.js routes now have a server-side integration candidate for the Laravel public content endpoints. PR #88 is a new Draft candidate stacked on PR #87; its exact-head CI is pending until the branch is opened as a pull request.
+The public Next.js routes now have a server-side integration candidate for the Laravel public content endpoints. PR #88 is Draft/open/unmerged and stacked on PR #87. The latest base-sync merge commit is 5963c4c5fa6635ed0e9293a5696b98d07dfffa1c; exact-head CI is pending on this synchronized head.
 
 - Services listing/detail read only the Laravel public services endpoints (published and active records).
 - Blog listing/detail read only public article endpoints; the previous local eight-article fixture is no longer used by public routes.
@@ -772,3 +772,30 @@ The public Next.js routes now have a server-side integration candidate for the L
 **Editorial gate:** all eight existing educational articles remain Pending Technical Review in the article review register. The CMS publication lifecycle does not yet enforce a separate qualified technical-review record. Keep the public CMS flag off until approved content and the editorial gate are verified; do not treat admin publish capability as technical review or client approval. Portfolio evidence/permission and detailed service-catalogue approval remain required.
 
 This integration does not activate customer request intake, media, SMS, worker/provider, deployment, DNS, host runtime or Production indexing. The approved homepage composition is unchanged. PR #88 is Draft/open/unmerged and has no CI PASS claim until exact-head workflows complete.
+
+
+## Cross-PR contract and skills reconciliation — 2026-12-29
+
+### Exact current branch chain
+
+| PR | Branch head | Exact-head evidence | State |
+|---|---|---|---|
+| #79 | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser and Docs SUCCESS | Draft/open/unmerged |
+| #85 | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Documentation Integrity SUCCESS | Draft/open/unmerged |
+| #86 | e060a1ded5363154f65425bb74b0a9e9c377cbc3 | PHP 8.4 job SUCCESS; MySQL 8 integration running after base-sync | Draft/open/unmerged |
+| #87 | c93f36ac1c4b08940fd1365947953bffda6f407e | Web and Docs SUCCESS; Browser running | Draft/open/unmerged |
+| #88 | 5963c4c5fa6635ed0e9293a5696b98d07dfffa1c | New synchronized head; exact-head checks pending | Draft/open/unmerged |
+
+PR #86 security hardening before the provider-neutral correction passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,277 assertions on head 94ebab61090fb8c54d2dabe3d895726b064134be. The public article response now re-sanitizes rich text at the read boundary, with a legacy persisted unsafe-HTML regression test. The provider-neutral correction makes provider=null until client selection/approval; its newest synchronized head still requires exact-head CI.
+
+### Provider selection correction
+
+The SMS architecture is provider-neutral. SMS.ir is a preferred candidate/reference only, not a selected Dama Gostar provider. OpenAPI provider fields are nullable; Backend returns null for settings and delivery history; Admin UI displays «انتخاب نشده». No account, line, credentials, templates or live send are configured.
+
+### Company Skills governance
+
+Company Skills v2 candidate PR #42 is Draft/open/unmerged at caea7a23b4b7f8e1c84561516a280fcc038fa35c and contains 50 Skills. Issue #54 records Level A, B1 and B2 PASS; Level C model behavior remains BLOCKED/NOT RUN, with specialist review and fresh owner approval outstanding. Dama continues to use its nine pinned project-local pilot Skills; no unapproved v2 adoption occurred.
+
+### Public CMS gate
+
+PR #88 connects server-rendered services, articles and portfolio routes to the public API, with server-only no-store reads, dynamic sitemap and neutral unavailable states. PUBLIC_CMS_CONTENT_ENABLED remains false. The eight source-controlled articles remain Pending Technical Review; the CMS has no separate technical-review approval record. No public CMS content activation is authorized.
