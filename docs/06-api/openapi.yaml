@@ -2998,7 +2998,7 @@ components:
       type: object
       required: [provider, connection_state, global_enabled, event_rules]
       properties:
-        provider: { type: string, const: sms_ir }
+        provider: { type: [string, 'null'], description: 'Selected provider key; null until a client-controlled provider is selected and approved.' }
         connection_state:
           type: string
           enum: [not_configured, sandbox_connected, production_connected, error, paused]
@@ -3109,7 +3109,7 @@ components:
         recipient_masked: { type: string }
         template_key: { type: string }
         template_version: { type: integer, minimum: 1 }
-        provider: { type: string, const: sms_ir }
+        provider: { type: [string, 'null'], description: 'Selected provider key; null until a client-controlled provider is selected and approved.' }
         status: { $ref: '#/components/schemas/NotificationStatus' }
         attempt_count: { type: integer, minimum: 0 }
         segment_count: { type: [integer, 'null'], minimum: 0 }
