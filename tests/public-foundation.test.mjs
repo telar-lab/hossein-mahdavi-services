@@ -331,13 +331,13 @@ test("digital brand tokens follow the supplied Dama Gostar artwork palette", asy
 });
 
 
-test("portfolio detail route remains fail-closed until approved project records are available", async () => {
+test("portfolio detail route reads only published CMS records and fails closed on missing slugs", async () => {
   const portfolio = await read("../src/app/portfolio/[slug]/page.tsx");
-  assert.match(portfolio, /export const dynamicParams = false/);
-  assert.match(portfolio, /generateStaticParams\(\)[\s\S]*?return \[\]/);
-  assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
+  assert.match(portfolio, /dynamic = "force-dynamic"/);
+  assert.match(portfolio, /getPublicPortfolioItem/);
   assert.match(portfolio, /notFound\(\)/);
-  assert.match(portfolio, /No client-approved portfolio records are available yet/);
+  assert.match(portfolio, /redirect\("\/portfolio\/"/);
+  assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
 });
 
 
