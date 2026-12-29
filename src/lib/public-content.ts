@@ -1,10 +1,14 @@
 import "server-only";
-import type { PublicSettingsState, PublicSiteSettings } from "@/lib/site";
+import { getSitePresentation, type PublicSettingsState, type PublicSiteSettings, type SitePresentation } from "@/lib/site";
 
 export async function getPublicSettings(): Promise<PublicSettingsState> {
   if (!isPublicCmsEnabled()) return { status: "disabled" };
   const data = await publicApi<PublicSiteSettings>("/settings/public");
   return data ? { status: "ready", data } : { status: "unavailable" };
+}
+
+export async function getPublicSitePresentation(): Promise<SitePresentation> {
+  return getSitePresentation(await getPublicSettings());
 }
 
 export type PublicService = {
