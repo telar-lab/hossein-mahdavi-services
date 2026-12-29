@@ -34,12 +34,12 @@ test("confirmed primary contact number is consistent", async () => {
   const contact = await read("../src/app/contact/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   assert.match(site, /09054945338/);
-  assert.match(contact, /site\.phone/);
+  assert.match(contact, /siteInfo\.phone/);
   assert.doesNotMatch(contact, /serviceAreas|محدوده خدمات|شهرهای تحت پوشش/);
   const about = await read("../src/app/about/page.tsx");
   const footer = await read("../src/components/site-footer.tsx");
   for (const page of [about, footer]) assert.doesNotMatch(page, /serviceAreas|محدوده خدمات|محدوده ارائه خدمات/);
-  assert.match(request, /site\.phone/);
+  assert.match(request, /siteInfo\.phone/);
   assert.doesNotMatch(site, /0905\s+494\s+5338/);
 });
 
@@ -117,7 +117,7 @@ test("homepage uses confirmed service domains and a real contact-first conversio
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
   assert.match(home, /dg-home-systems\.svg/);
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
-  assert.match(home, /href={site\.phoneHref}/);
+  assert.match(home, /href={siteInfo\.phoneHref}/);
   assert.doesNotMatch(home, /services\.map/);
   assert.doesNotMatch(home, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|عیب‌یابی و تعمیرات مرتبط/);
 });
@@ -221,7 +221,7 @@ test("inactive request form is not used as a primary conversion action", async (
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
-  assert.match(services, /href={site\.phoneHref}/);
+  assert.match(services, /href={siteInfo\.phoneHref}/);
 });
 
 test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
@@ -251,9 +251,9 @@ test("confirmed contact facts are rendered from the single site configuration", 
   const request = await read("../src/app/request-service/page.tsx");
   const footer = await read("../src/components/site-footer.tsx");
   for (const page of [home, contact, request, footer]) {
-    assert.match(page, /site\.phone|site\.phoneHref/);
+    assert.match(page, /siteInfo\.phone|siteInfo\.phoneHref/);
   }
-  for (const page of [home, contact, footer]) assert.match(page, /site\.hours/);
+  for (const page of [home, contact, footer]) assert.match(page, /siteInfo\.hours/);
 });
 
 test("unapproved About and service catalog content is excluded from indexing and sitemap", async () => {
