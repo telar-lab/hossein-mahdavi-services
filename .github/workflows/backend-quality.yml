@@ -46,12 +46,12 @@ jobs:
         run: composer test
 
   mysql-integration:
-    name: MySQL 8 integration tests
+    name: MySQL 8.0.34 AzarOnline compatibility tests
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:8.0.34
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: dama_gostar_test
