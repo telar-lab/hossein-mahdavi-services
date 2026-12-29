@@ -9,6 +9,8 @@
 
 ## 1. Purpose and evidence boundary
 
+**Current scope override:** The final section titled “Phase 1 request-attachment exclusion and content-media boundary” is authoritative and supersedes all earlier candidate text in this historical proposal about request attachments, private request-file reads or request multipart uploads. Customer request-image uploads and all request-attachment delivery are excluded from Phase 1. Only admin shared content-media upload/gallery is in scope, and it remains policy/host-gated.
+
 This review closes the gap between the field-level contract and the candidate operation inventory for media acquisition, media attachment, private request files and published-slug redirects.
 
 It is a documentation-only contract proposal. It does not create endpoints, migrations, storage configuration, upload processing, test code, OpenAPI, or permission to collect live files. All methods and paths below remain candidates until the shared Issue #42 gates close.
