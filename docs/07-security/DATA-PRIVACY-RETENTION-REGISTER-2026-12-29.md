@@ -67,3 +67,8 @@ No numeric retention or rate-limit value is invented in this register. Values re
 - Shared AzarOnline hosting capability and isolation must be proven for Dama separately; Otragh paths, databases, credentials and runtime must not be reused.
 
 **Overall privacy posture:** PARTIAL / NOT RELEASE-READY. This register is a gap record, not evidence of legal compliance.
+
+
+## 6. Hosting and processor context
+
+The recorded AzarOnline host dossier (see [AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md](./AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md)) identifies cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git over HTTPS, File Manager, full/partial backups and a one-minute minimum cron interval. Dama-specific cron execution, backup restoration, private storage behavior, data location, support access, disk quota and Dama/Otragh process/filesystem/backup isolation remain unverified. The hosting contract, DPA/subprocessor terms and cross-border transfer assessment must be reviewed before personal-data intake is activated.
