@@ -304,3 +304,12 @@ Current candidate PR chain: #79, #85, #86, #87 and #88; all remain Draft/open/un
 Public CMS integration remains behind PUBLIC_CMS_CONTENT_ENABLED=false. Public request intake remains disabled. No SMS provider is selected; SMS.ir is a preferred candidate only. The eight articles remain Pending Technical Review, and no separate technical-review approval record is enforced by CMS. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
 
 Company Skills v2 candidate PR #42 has 50 Skills and remains Draft/unapproved; Issue #54 Level C, specialist review and fresh owner approval remain outstanding. Dama continues to use its nine pinned project-local pilot Skills without adopting the candidate.
+
+
+## Final CMS implementation snapshot — 2026-12-29
+
+The Phase 1 technical implementation estimate is approximately 75–80%, not a release-readiness estimate. PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e passed Web (61 tests, zero dependency vulnerabilities, lint/typecheck/build), Browser (59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA) and Documentation Quality. The current branch's later changes are documentation-only; docs-only head a90f225d025dabde17eeb4bac7868b9238c6092e awaits Documentation Integrity rerun.
+
+PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions plus Docs. PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e passed Web (53 tests), Browser (59 passed / 4 expected skips) and Docs. All PRs remain Draft/open/unmerged.
+
+Public CMS reads remain behind PUBLIC_CMS_CONTENT_ENABLED=false; no live Laravel-to-Next runtime integration is claimed. The eight articles remain Pending Technical Review; the CMS has no separate technical-review approval record. SMS provider is unselected; SMS.ir is only a preferred candidate. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
