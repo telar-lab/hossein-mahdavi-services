@@ -48,4 +48,4 @@ The default guard returns `DELIVERY_POLICY_NOT_APPROVED`; therefore no real cust
 
 ## Tests
 
-Fake-provider tests cover provider-not-selected, adapter-not-registered, default fail-closed guard, approved test-only dispatch and retry behavior. The fake adapter is test-only; no fake adapter is registered in the production service container. Exact-head PHP 8.4/MySQL 8/Docs CI is pending.
+Fake-provider tests cover provider-not-selected, adapter-not-registered, default fail-closed guard, approved test-only dispatch and retry behavior. The fake adapter is test-only; no fake adapter is registered in the production service container. Exact-head CI passed on 54139d5ddcaefb43aab944c10605df537f429e2e: PHP 8.4.29 passed 75 tests / 2,313 assertions; MySQL 8.0.46 passed 74 tests / 2,310 assertions; Documentation Integrity passed.
