@@ -71,7 +71,7 @@ export default async function BlogPage() {
               <div className="portfolio-empty-visual" aria-hidden="true"><span>DG</span><i /><b>EDITORIAL / REVIEW</b></div>
               <div className="portfolio-empty-copy">
                 <p className="eyebrow">کتابخانه محتوایی / در انتظار انتشار</p>
-                <h2>مقاله تأییدشده‌ای برای انتشار وجود ندارد.</h2>
+                <h2>در حال حاضر مقاله‌ای برای نمایش در دسترس نیست.</h2>
                 <p>مقاله‌ها پس از بررسی فنی، بازبینی تحریریه و تأیید محتوای نهایی در این بخش نمایش داده می‌شوند.</p>
                 <Link className="button button-secondary" href="/contact">ارتباط با دما گستر</Link>
               </div>
