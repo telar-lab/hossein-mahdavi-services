@@ -744,3 +744,10 @@ No retention durations, legal basis, jurisdiction, privacy notice, legal-hold au
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## Backend + MySQL 8 exact-head verification — 2026-12-29
+
+PR #86 head `201dd71acbb3537d918401270109b6179837dd47` completed Backend Quality run #52470912867 and Documentation Quality run #52470912805 with **SUCCESS**. The PHP 8.4 domain/feature suite passed **67 tests / 2,272 assertions** against both the SQLite test configuration and a real GitHub Actions MySQL 8.0 service container. Composer audit reported no security advisories for the dependency set resolved in that run. The new MySQL job executes the same feature and unit suite using the MySQL driver, including migrations and transactional workflows.
+
+This closes the previous CI-only MySQL integration evidence gap for the test suite. It does not prove compatibility with the specific AzarOnline MySQL 8.0.34 host, production data volume/query plans, concurrent production load, host isolation, backup restore, or SMS delivery. Composer constraints are still resolved per CI run; a reviewed committed `composer.lock` and `composer install --locked` remain mandatory before merge/release. PR #86 remains Draft/open/unmerged and Issue #42 remains OPEN/BLOCKING. No deployment, hosting, DNS, merge or provider activation occurred.

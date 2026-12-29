@@ -1,6 +1,6 @@
 # Phase 1 Backend Implementation Plan — HM-SERVICE-001
 
-**Status:** Backend implementation in progress on Draft PR #86. The transactional request workflow and admin session foundation are implemented; exact-head CI is green.  
+**Status:** Backend Phase 1 implementation is substantially implemented on Draft PR #86; exact-head PHP 8.4, SQLite and MySQL 8 CI are green.  
 **Architecture authority:** ADR-0001 (Laravel 13, PHP 8.4, MySQL 8, Sanctum, REST /api/v1).  
 **Scope authority:** PROJECT_RULES.md v1.1.0 and approved Phase 1 API/OpenAPI contract.
 
@@ -13,14 +13,14 @@
 
 ## 2. Next implementation slices
 
-5. **Content modules:** services/category CRUD, portfolio, articles, typed settings, publication lifecycle and slug redirects.
-6. **Content media:** private staging, server-side content inspection, association/publication rules and safe delivery only after approved host/media limits.
-7. **Notifications:** provider-neutral template approval, worker/outbox leasing, attempt/retry state machine, SMS.ir adapter and polling only after client-owned provider credentials/line/sandbox approval.
-8. **Operational hardening:** committed composer.lock, security/static analysis, rate-limit policy, retention/legal-hold policy, audit controls, backups/restore, runtime/host isolation and staging evidence.
+5. **Content modules — implemented:** service/category reads and service CRUD/lifecycle; article and portfolio CRUD/publication lifecycle; canonical slug redirects; typed settings with public visibility allowlist. Admin endpoints are backed by Laravel persistence and feature tests.
+6. **Content media — gated:** upload and gallery mutations deliberately fail closed (503). Private staging, MIME/size/dimension policy, server-side content inspection and safe delivery require owner-approved policy and verified private storage/host limits.
+7. **Notifications — admin controls implemented, delivery gated:** notification settings/templates/recipients/history and masked recipient views exist; recipient verification, retry, resend and test-send fail closed. Outbox intent is transactional and encrypted; worker leasing, provider adapter, SMS.ir credentials/line/template approval and actual delivery remain unimplemented/unapproved.
+8. **Operational hardening:** reviewed committed composer.lock/locked install, security/static analysis, approved rate-limit policy, retention/legal-hold policy, backups/restore, runtime/host isolation and staging evidence.
 
 ## 3. Current limits and hard gates
 
-- Exact-head CI is the source of truth. Latest green backend run validates 35 tests / 2,108 assertions on PHP 8.4 and Composer audit for that run; this is not MySQL 8, load, concurrency or Production evidence.
+- Exact-head CI is the source of truth. PR #86 head `201dd71acbb3537d918401270109b6179837dd47`: Backend Quality #52470912867 and Documentation Quality #52470912805 succeeded. PHP 8.4 suite: 67 tests / 2,272 assertions passed against both SQLite and MySQL 8.0 service container; Composer audit found no advisories for the resolved CI dependency set. This is not host-specific, production-load, concurrency, backup/restore or Production evidence.
 - CI currently resolves Composer constraints per run. A committed, reviewed `composer.lock` and clean `composer install --locked` verification are mandatory before merge/release.
 - HMAC key provisioning/rotation, canonical payload version lifecycle, phone normalization contract and numeric abuse thresholds must be finalized before Production.
 - Outbox records persist the approved `request.accepted.customer` event intent and encrypted recipient/payload snapshot. No worker/provider send is enabled; `template_version_id` remains null until an approved template version is created.
