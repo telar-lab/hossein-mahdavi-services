@@ -4,14 +4,20 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { site } from "@/lib/site";
 import { getCanonicalUrl } from "@/lib/site-origin";
 import { getPublicServices, plainText } from "@/lib/public-content";
+import { isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "خدمات دما گستر",
-  description: "خدمات منتشرشده و تأییدشده دما گستر در حوزه سیستم‌های مکانیکی ساختمان.",
-  alternates: getCanonicalUrl("/services") ? { canonical: getCanonicalUrl("/services") } : undefined,
-  robots: { index: false, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const publishedServices = await getPublicServices();
+  const indexing = isPublicIndexingEnabled() && publishedServices.length > 0;
+  const canonical = getCanonicalUrl("/services");
+  return {
+    title: "خدمات دما گستر",
+    description: "خدمات منتشرشده و تأییدشده دما گستر در حوزه سیستم‌های مکانیکی ساختمان.",
+    alternates: canonical ? { canonical } : undefined,
+    robots: { index: indexing, follow: indexing },
+  };
+}
 
 const preparation = [
   "نوع دستگاه یا سیستم و در صورت امکان مدل آن",
