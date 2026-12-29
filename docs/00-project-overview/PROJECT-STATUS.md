@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.8.0  
-**Status:** Public/Admin textual UX specifications established; quality-gate CI introduced in PR #37; visual design and application implementation remain in progress  
-**Last reviewed:** 2026-12-25  
+**Version:** 2.9.3  
+**Status:** Public frontend implementation candidate validated in PR #79; full Phase 1 HTTP API contract represented in PR #85; backend/admin runtime, production hosting and release remain unimplemented/gated  
+**Last reviewed:** 2026-12-28  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -39,11 +39,11 @@ Target audiences: household and commercial customers.
 
 Included: public Home, About, Services, Service Detail, Portfolio, Portfolio Detail, Blog, Article Detail, Contact, Service Request; admin Login, Dashboard, Requests/Details, Services, Portfolio, Blog, General Settings; server-validated request intake; content management; basic technical SEO; responsive implementation; Production deployment.
 
-Request fields: full name, phone, service, city, and area required; exact address, description, image, and preferred contact time optional.
+Request fields: full name, phone, service, city and area required; address, description and preferred contact time optional. Customer request-image uploads are excluded from Phase 1.
 
 Initial statuses: New, Reviewing, Contact Needed, In Progress, Completed, Cancelled.
 
-Excluded: full CRM, customer accounts, technician dispatch/work orders, scheduling, accounting, inventory, ecommerce, payments, automated SMS, automatic WhatsApp/call capture, mobile app, AI/advanced automation, ongoing SEO services, monthly content production, and advertising.
+Excluded: full CRM, customer accounts, technician dispatch/work orders, scheduling, accounting, inventory, ecommerce, payments, marketing/bulk SMS, inbound SMS capture, WhatsApp automation, customer request-image uploads, mobile app, AI/advanced automation, ongoing SEO services, monthly content production, and advertising. Transactional SMS is included under the owner-authorized Phase 1 scope.
 
 Calls and WhatsApp conversations are not automatically captured. Only website-submitted requests are stored.
 
@@ -61,7 +61,7 @@ Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
 - Select SEO-capable frontend rendering/deployment based on host evidence.
 - Finalize frontend/API cookie domain, CORS, CSRF, and Sanctum stateful-domain behavior.
-- Finalize private file serving, session policy, request retention/deletion, and preferred-contact-time representation.
+- Finalize shared content-media private/public delivery and approved file policy; request-image upload remains excluded. Preferred-contact-time enum is resolved.
 - Define production monitoring, log retention, backup/restore ownership, and incident/rollback procedure.
 
 ## 7. Client information pending
@@ -112,16 +112,20 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The inspected default branch contains project documentation and no confirmed application source tree or runnable application package manifests. No application feature implementation is confirmed.
+The public frontend source exists on the PR #79 integration candidate (Draft/open/unmerged), not yet on main. Its exact head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62 passed Web Quality (46 source tests, zero dependency vulnerabilities, lint, type-check and Next.js production build with 19 static pages), Browser Quality (37 passed, 4 expected cross-browser axe skips), and Documentation Quality. This is a validated frontend candidate, not an integrated or Production release.
 
-PR #37 introduces a documentation-integrity GitHub Actions workflow and unit tests for its validator. The workflow's successful run proves only validator unit tests and documentation checks passed, not application build/test coverage. Exact-head status must be verified on the current PR head before merge. Frontend, backend, database, API, browser, accessibility, SEO, and application security checks are not yet executable because application source/manifests are not present. No Staging or Production deployment is evidenced. GitHub branch protection for `main` was observed disabled; required checks are therefore not yet enforced as a repository merge gate.
+PR #85 now contains the full authorized Phase 1 HTTP API contract: 62 unique OpenAPI operationIds across 52 paths. Exact head d842ee0290c6ed2c955d5fca04443993a0b309ed passed Documentation Quality run #929 / 52155914768: 53 Python tests, pinned OpenAPI 3.1 validation and repository docs validation. PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING for runtime/evidence gates.
+
+No Laravel endpoint, MySQL migration, runtime auth/session, CMS/admin UI, media storage, redirect resolver, notification worker or live SMS has been implemented. Actual host/domain/runtime, staging, backup/restore and Production release remain unverified. G4/independent design and browser review, content approvals, SEO/security integration and end-to-end tests remain release gates. Main branch protection/required checks must be verified before merge.
 
 ## 12. Immediate next actions
 
-1. Complete PR #37 review and verify CI on its final exact head SHA.
-2. Reconcile all architecture, API, database, and security specifications with ADR-0001.
-3. Complete the visual design handoff for Portfolio listing/detail and Blog listing/article detail using the supplied artwork unchanged.
-4. Implement in small, reviewable increments with real frontend/backend tests, Staging, and explicit Production authorization.
+1. Complete independent review and safe integration of the public frontend candidate PR #79; do not merge until G4/content/security/release evidence is satisfied.
+2. Complete backend/API/database implementation against the now-frozen OpenAPI 3.1 contract, after host and privacy/security gates close.
+3. Implement Sanctum auth, request persistence/lifecycle, admin dashboard/CMS, shared content media, redirects and transactional notification outbox/worker.
+4. Obtain verified content/brand/service approvals and client-owned SMS.ir account/sender line/templates.
+5. Run runtime API/DB/security/sanitizer/media/redirect/browser/accessibility/SEO tests, Staging, backup/restore and client acceptance.
+6. Production only with verified host/domain and explicit owner authorization.
 
 ## 13. Release and truthfulness rules
 
@@ -134,7 +138,7 @@ Every change needs an Issue, testable acceptance criteria, appropriate tests, re
 - Still OPEN: status transition graph/terminal reopening/Persian labels; preferred-time representation; owner approval of provisional image type/count/size; total request-body limit and host feasibility; request/attachment retention and deletion; general admin-note policy; customer tracking-reference disclosure; Sanctum origin topology; OpenAPI schemas and executable contract tests.
 - Clarification: optional request_status_histories.note is event-scoped and append-only; it is not a general mutable admin_notes field. General admin notes remain excluded pending approval.
 - Client decision request docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md is an UNSENT draft, not client approval.
-- Hosting/server/domain were confirmed not purchased as of 2026-12-11. AzarOnline/cPanel is only the intended direction. Node runtime, PHP 8.4, MySQL 8, SSH/Composer, cron/workers, private storage, upload limits, SSL/DNS and backup/restore remain UNVERIFIED.
+- Owner confirmation 2026-12-28: Dama Gostar uses the exact same AzarOnline cPanel account/server as Otragh. The non-secret Otragh host dossier baseline is transferable. PHP 8.4/MySQL 8.0.34, cPanel capabilities, Cron (minimum one minute), 128 MB PHP memory, no usable SSH/Terminal and CI-based Composer/build are recorded. Node.js/Passenger/Next.js SSR, persistent worker and off-host restore remain UNVERIFIED. Domain purchase/DNS are deferred to final release.
 - Contract freeze remains BLOCKED. No backend, migrations, auth, request persistence, private uploads, merge or Production action is authorized by this reconciliation.
 - Exact-head documentation validation remains NOT VERIFIED: the latest reported Docs run on PR #43 failed before executable steps/logs (steps=null, logs_url=null). No validator/test PASS is claimed.
 - PR #43 and PR #48 remain Draft/open/unmerged. The current source reconciliation is not client acceptance and does not authorize implementation.
@@ -457,3 +461,286 @@ A previously resolved requirement is now made explicit across Database Design, A
 - Aligned Database Design, API Contract, OpenAPI Coverage, API Field Contract Register, Decision Register and Test Matrix; added REQ-015/016 and a regression test.
 - Latest PR #84 head 6379364f6013114343f00023d40963f1276e99de passed Documentation Quality run #52127273541 / job #161185627809 on GitHub-hosted Ubuntu 24.04. All 26 Python tests passed; repository documentation validation passed; all workflow steps succeeded.
 - This remains documentation/static test evidence only. PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING. No backend, migrations, auth implementation, request persistence, private uploads, merge or deployment occurred.
+
+## Owner-authorized transactional SMS scope addition — 2026-12-27
+
+Phase 1 product scope now includes provider-neutral transactional notifications with SMS as the first channel. The design covers customer request receipt/reference, customer-relevant status notices, verified internal new-request alerts, notification outbox/delivery tracking, provider adapter, template mapping, admin controls, test-send, retry/resend and global pause. Marketing, promotional/bulk sends, inbound SMS capture and WhatsApp automation remain excluded.
+
+Preferred first provider integration target: SMS.ir, because the Otragh project context records an existing SMS.ir integration and SMS.ir's official REST documentation describes service templates, delivery reports and a sandbox. This is a preferred target only; the client's own account, sender line, current plan, API credentials, costs and legal eligibility are not yet verified. No client credentials/account are to be shared with Otragh or Telar Otragh Lab.
+
+Design artifacts:
+- docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md
+- docs/02-ux/ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md
+
+Product decisions now resolved under owner delegation: status transition graph and terminal states, preferred callback-time Select windows, and request-reference disclosure in accepted response/success screen/SMS. No public reference lookup is included. Issue #42 remains OPEN/BLOCKING for OpenAPI freeze, privacy/retention, host/worker/webhook feasibility, auth/session topology, rate limits, backup/restore and Production security evidence. This PR remains documentation-only; no provider account, API credential, migration, backend, admin UI, live SMS or deployment has been created.
+
+## PR #85 documentation validation checkpoint — 2026-12-27
+
+- Exact tested head at this checkpoint: e74fec2bde68ec5457576984c3eea4488bf633ef.
+- GitHub Actions Documentation Quality run #52143041223 (run #821), job #161236203490: SUCCESS.
+- All 30 Python tests passed; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- Scope of evidence: documentation integrity and static contract consistency only. It does not validate OpenAPI syntax/runtime, Laravel/API behavior, MySQL migrations, queues/workers, SMS.ir account/line, carrier delivery, admin UI, hosting or Production readiness.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84. A subsequent handoff synchronization commit may change the head and must receive its own exact-head CI check before review/merge.
+
+
+## OpenAPI 3.1 contract slice — exact-head validation SUCCESS — 2026-12-27
+
+- Added `docs/06-api/openapi.yaml`, a deliberately scoped OpenAPI 3.1.0 working contract for public service-request intake and the transactional notification/SMS admin surface.
+- Represented operations include public request creation; notification settings read/update; provider connection test; canonical templates; verified internal recipients create/verify/update; paginated notification history/detail; test-send; distinct retry and resend actions.
+- The contract explicitly excludes customer request-image fields, forbids arbitrary message composition and secret-bearing provider configuration, requires cookie-session security and CSRF on admin mutations, masks recipients and distinguishes submitted from delivered.
+- SMS.ir initial delivery-state integration is scheduled message/pack report polling; no public provider callback route is assumed.
+- Callback-time enum values are frozen as `morning`, `midday`, `afternoon` for Asia/Tehran windows 08:00–12:00, 12:00–16:00 and 16:00–20:00.
+- PR #85 exact tested head: `17d3fb28998d03f353f209c54cbca8319a4349c2`.
+- Documentation Quality run #52144620431 (run #835), job #161241212760: SUCCESS. 36 Python tests passed; pinned `openapi-spec-validator==0.7.2` reported `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- Evidence boundary: this validates the represented OpenAPI subset and documentation integrity only. It does not validate runtime API, Laravel, MySQL/migrations, queues/workers, actual SMS.ir account/line, carrier delivery, admin UI, host or Production.
+- This OpenAPI artifact is partial, not the complete Phase 1 API. Public content, dashboard, full request administration/status/history, admin content CRUD, media and redirects remain in the operation inventory/coverage matrix.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84. Issue #42 remains OPEN/BLOCKING for complete API coverage, legal/privacy retention, provider account/line, host/worker feasibility, auth/session topology, rate limits, backup/restore and Production security evidence.
+- No backend, migrations, queues/workers, admin UI, provider purchase/activation, credentials, live templates, real SMS, merge or deployment occurred.
+
+
+## Latest continuity synchronization — 2026-12-27
+
+After syncing the OpenAPI 3.1 slice, operation inventory, owner-decision register and current handoff, the exact latest PR #85 head `9eb3ce6a94ad90c96e58a439365371223ea9234a` passed Documentation Quality run #52145035152 / #842, job #161242556501. All 36 Python tests passed; `openapi-spec-validator==0.7.2` returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+
+This is the latest exact-head evidence for the current branch checkpoint. It validates documentation and the represented OpenAPI subset only, not the complete Phase 1 API, runtime endpoints, backend, migrations, queues/workers, SMS provider account/line, carrier delivery, host or Production. PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING. No implementation, provider activation, live SMS, merge or deployment occurred.
+
+
+## Final exact-head validation after delegated-scope reconciliation — 2026-12-27
+
+- Latest PR #85 branch head: `3499147ea549877bdf336ccd1ea3bf718edd157b`.
+- Documentation Quality run #52146040340 / #859, job #161245784275: SUCCESS.
+- All 36 Python documentation/contract tests passed.
+- `openapi-spec-validator==0.7.2` returned `docs/06-api/openapi.yaml: OK`.
+- Repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded.
+- This exact-head evidence includes the final reconciliation that customer request-image uploads are excluded from Phase 1 (not a pending owner approval), the old client decision pack is marked SUPERSEDED / DO NOT SEND, and lifecycle/reference/actor/callback-time/SMS decisions are owner-delegated baselines.
+- Evidence boundary: documentation and the represented OpenAPI subset only; not complete Phase 1 API coverage, runtime endpoints, backend, migrations, queues/workers, actual SMS provider account/line, carrier delivery, admin UI, host or Production.
+- PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING for full API coverage and remaining legal/privacy/host/security/operational evidence.
+- No backend, migrations, queues/workers, admin UI, provider activation, credentials, live templates, real SMS, merge or deployment occurred.
+
+
+## Admin request lifecycle OpenAPI increment — 2026-12-27
+
+A new documentation-only increment extends `docs/06-api/openapi.yaml` with four authenticated admin request operations: list/search/filter/paginate, private detail, status transition, and separately paginated immutable history. The operation IDs are `listAdminServiceRequests`, `getAdminServiceRequest`, `changeAdminServiceRequestStatus`, and `listAdminServiceRequestHistory`.
+
+The request list now has a frozen allowlisted query contract (`page`, `per_page`, `search`, `status`, `service_id`, `created_from`, `created_to`, `sort_by`, `sort_direction`), UTC inclusive/exclusive date bounds, deterministic `created_at desc, id desc` default ordering, and name/normalized-phone-only search. Internal unsigned BIGINT identifiers are serialized as decimal strings. Private responses are no-store. Status mutation validates the owner-authorized transition graph and commits the status plus exactly one immutable history event atomically; invalid/stale transitions map to 409.
+
+The Field Contract Register, API Contract, OpenAPI Coverage Matrix and Operation Inventory are synchronized. Five additional OpenAPI tests cover operation presence, auth/CSRF/cache behavior, privacy DTO boundaries, query allowlists, read-only history, canonical status values and cross-document traceability. Exact-head CI is pending; do not report this increment validated until its own run succeeds.
+
+Scope remains documentation/schema/test-design only. No Laravel endpoint, MySQL migration/transaction, authorization policy, runtime query, rate limiter, worker, admin UI, provider activation, merge or deployment was implemented. The full Phase 1 API remains partial: public content, dashboard/auth bootstrap, admin content CRUD, media and redirects are not yet represented. Issue #42 remains OPEN/BLOCKING for full contract coverage and legal/privacy/host/security/operational evidence.
+
+
+## Exact-head admin request lifecycle OpenAPI validation — 2026-12-27
+
+Final PR #85 head for this increment: `63721e678003a0508eb3086938a6be1c2e5b7f6b`.
+
+Documentation Quality run #875 / run ID `52148983981`, job `161255228948`: SUCCESS.
+- All 42 Python documentation/contract tests passed.
+- Pinned `openapi-spec-validator==0.7.2` returned `docs/06-api/openapi.yaml: OK`.
+- Repository documentation validation passed (required files, UTF-8 and local links).
+- All workflow steps succeeded.
+
+A first intermediate run (#871) failed at YAML parsing because of a malformed schema-block insertion; the logs identified the exact parser location. The schema block was reconstructed safely, run #872 passed, the explicit allowed transition graph and normalized graph assertions were then added, and this final exact-head run #875 passed. No failure was hidden or treated as a pass.
+
+The final validated contract includes four admin request operations (list, detail, status transition, paginated history), decimal-string internal BIGINT IDs, allowlisted query semantics, private/no-store responses, CSRF on mutation, the complete owner-authorized transition graph, atomic history requirements and stable 409 handling. The related API Contract, Field Contract Register, Operation Inventory, Coverage Matrix and regression tests are synchronized.
+
+Evidence boundary: documentation, static contract tests and OpenAPI schema validation only. No Laravel endpoint, MySQL transaction/migration, authorization policy, runtime query/pagination, rate limiter, worker, admin UI, provider activation, real SMS, merge or deployment was implemented or validated. PR #85 remains Draft/open/unmerged and stacked on PR #84; both remain Draft/open/unmerged. Issue #42 remains OPEN/BLOCKING for the remaining Phase 1 API families and legal/privacy/host/security/operational evidence.
+
+
+## Admin session and CSRF OpenAPI increment — 2026-12-27
+
+The machine-readable OpenAPI contract now includes all four Phase 1 browser-session operations:
+- `GET /api/v1/auth/csrf-cookie` — framework-managed CSRF/session bootstrap, 204/no body; does not authenticate.
+- `POST /api/v1/auth/admin/login` — email-or-phone `identifier` + password, CSRF header, generic 401 without account enumeration, session rotation on success.
+- `GET /api/v1/auth/me` — minimal private/no-store identity (`id`, `name`, `email`, `role=admin`).
+- `POST /api/v1/auth/logout` — session + CSRF, server-side invalidation, 204/no body.
+
+The API Contract, Authentication/Security specification, Operation Inventory, OpenAPI Coverage Matrix and Contract Test Matrix are synchronized. Regression tests verify CSRF/session declarations, no bearer token or signup path, generic failure, minimal identity and cross-document traceability.
+
+Exact PR #85 code-bearing head for this auth slice: `a03f5b3fb78ddd29d80abee0510ed282ba2d21ab`. Documentation Quality run #889 / `52149655358`, job `161257348240`: SUCCESS; 46 Python tests passed; pinned OpenAPI validator returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links).
+
+Evidence is OpenAPI/schema/static-test only. Actual Sanctum/browser cookie/CSRF/CORS/origin behavior, trusted proxies, numeric login thresholds, session expiry/revocation and recovery are not runtime-validated and remain host/security gates. No backend, migrations, runtime auth, worker, admin UI, provider activation, live SMS, merge or deployment occurred. Issue #42 remains OPEN/BLOCKING and full Phase 1 API coverage remains incomplete.
+
+
+## Admin dashboard OpenAPI increment — 2026-12-27
+
+The Phase 1 dashboard now has a typed OpenAPI 3.1 operation: `GET /api/v1/admin/dashboard` (`getAdminDashboard`). It returns real non-deleted request counts for total/new/reviewing/in-progress/completed, up to ten newest minimized request rows, and a server-generated UTC `generated_at`. Total includes all statuses; cancelled/contact-needed are not extra KPI cards. Zero counts and an empty recent list are valid. No charts, revenue, trends, caller-controlled limits or auto-refresh are included. The UX open decisions for recent limit, freshness, KPI filter links and timezone are reconciled.
+
+The API Contract, Field Contract Register, Operation Inventory, OpenAPI Coverage Matrix, Dashboard UX specification and Contract Test Matrix are synchronized. Exact code-bearing head `344fbc7a2ac1673752d0516c78c4a8905353a0ca` passed Documentation Quality run #902 / `52150117606`, job `161258842875`: 48 Python tests passed; pinned OpenAPI validator returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links).
+
+Evidence is OpenAPI/schema/static-test only. No dashboard SQL/query snapshot, authorization middleware, query-plan optimization, runtime API or dashboard UI has been implemented or tested. No backend, migrations, worker, provider activation, live SMS, merge or deployment occurred. Issue #42 remains OPEN/BLOCKING; public content, admin content CRUD, content-media and redirects remain outside the current machine-readable slice.
+
+
+## 14. Current end-to-end delivery snapshot — 2026-12-27
+
+### Verified candidate branches
+- Public frontend PR #79: Draft/open/unmerged; head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62. Exact-head Web Quality run #473: 46 source tests passed, zero dependency vulnerabilities, lint/type-check and Next.js production build passed, 19 static pages generated. Browser Quality run #386: 37 passed, 4 expected skips (axe checks intentionally limited to Chromium). Documentation Quality run #754 passed. This does not imply integration to main or Production.
+- Contract PR #85: Draft/open/unmerged, stacked on PR #84. Head d842ee0290c6ed2c955d5fca04443993a0b309ed; Documentation Quality run #929 / 52155914768, job 161277459917: 53 Python tests passed, OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK, repository docs validation passed.
+- OpenAPI 3.1 contains 62 unique operationIds across 52 paths. It covers the authorized Phase 1 HTTP inventory, including public content/settings, admin CMS/lifecycle, request intake/admin lifecycle, dashboard, auth/session, notifications and shared content-media upload.
+
+### Still not implemented or released
+No Laravel runtime endpoint, database migration/query/transaction, Sanctum middleware, rich-text sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS UI, notification outbox/worker, live SMS, or production hosting integration is evidenced. Public content remains gated by source/permission approval; portfolio may remain empty; service detail routes remain fail-closed until verified catalogue records exist; request submission remains inactive until backend and operational gates close. PR #79 and PR #85 are not merged; no Staging/Production release is evidenced.
+
+### Weighted end-to-end progress estimate
+The current conservative estimate is **42%** of Phase 1 delivery. This is a weighted milestone estimate, not a count of documents, commits or lines of code:
+
+| Workstream | Weight | Completion estimate | Contribution |
+|---|---:|---:|---:|
+| Product discovery and architecture | 10% | 90% | 9.0% |
+| UX and interaction specifications | 15% | 85% | 12.75% |
+| Public frontend implementation | 20% | 65% | 13.0% |
+| Backend/API/database runtime | 25% | 15% | 3.75% |
+| Admin/CMS runtime | 10% | 5% | 0.5% |
+| Transactional notifications | 8% | 15% | 1.2% |
+| QA/security/SEO integration | 7% | 30% | 2.1% |
+| Hosting, staging and release | 5% | 0% | 0% |
+| **Total** | **100%** |  | **42.3% ≈ 42%** |
+
+This estimate gives substantial credit to the validated frontend candidate and completed contract/UX design, but does not count documentation as backend implementation. It will change after actual runtime implementation and integration evidence.
+
+### Immediate blockers
+1. Safe review/integration of PR #79 and G4/independent review; public content and editorial approvals.
+2. Verified AzarOnline/actual hosting plan, domain/DNS, Node/Next.js, PHP 8.4, MySQL 8, SSH/Composer, cron/worker, private storage, proxy/PHP request limits and SSL.
+3. Legal basis, privacy notice, retention/deletion/anonymization/legal hold and log retention.
+4. Sanctum origin/session/CSRF/CORS/trusted-proxy configuration, numeric rate limits, recovery path, backups/restore, RPO/RTO and incident ownership.
+5. Approved content-media MIME/size/dimension/body/cleanup/CDN policy and rich-text sanitizer implementation/tests.
+6. Client-owned SMS.ir account, sender line, plan/API key and approved live templates.
+7. Backend/database/admin UI/worker implementation, integration tests, Staging, client acceptance and Production authorization.
+
+Issue #42 remains OPEN/BLOCKING for these implementation and evidence gates. PR #84 and PR #85 remain Draft/open/unmerged. No backend, migrations, live SMS, merge or deployment occurred.
+
+
+## Final content contract refinement checkpoint — 2026-12-27
+
+OpenAPI 3.1 still contains 62 unique operationIds across 52 paths. The final refinements make content list sorting resource-specific (services: display_order/title/updated_at; portfolio: display_order/project_date/title/updated_at; articles: published_at/title/updated_at); category lookups are unpaginated and have no query parameters. Admin settings and public settings expose typed opening hours/social links with Asia/Tehran timezone. Admin media output distinguishes effective private/public visibility from the upload response, which is a separate staged-media DTO fixed to private. Service activation returns the updated AdminService DTO, including is_active.
+
+A regression test caught and corrected a service-activation response mismatch. Exact code-bearing head cae334d60a091d794988137cca0547a1dfb2e056 then passed Documentation Quality run #944 / 52156851424: 56 Python tests passed, OpenAPI validator OK and repository documentation validation passed. Subsequent documentation-only cleanup removed superseded request-attachment candidates from the operation inventory; latest exact-head CI must be checked before release/reporting.
+
+Current public frontend candidate remains PR #79 Draft/open/unmerged at b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62: Web Quality 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build and 19 static pages; Browser Quality 37 passed / 4 expected skips; Documentation Quality passed. It is not integrated to main or Production.
+
+End-to-end Phase 1 progress estimate remains 42% on the weighted milestone model documented above. Backend/runtime endpoints, DB migrations/transactions, Sanctum, sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS UI, notification outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. PR #84/#85 remain Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING.
+
+
+## Exact-head final verification record — 2026-12-27
+
+Latest synchronized PR #85 branch head: f2016be17b265bd3418a2683aff8a73d4d41db72. Documentation Quality run #947 / 52157015794, job 161280924629: SUCCESS; 56 Python tests passed; pinned OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK; repository documentation validation passed (required files, UTF-8 and local links); all workflow steps succeeded. This is the latest exact-head evidence for the 62-operation/52-path Phase 1 HTTP contract and the continuity documents.
+
+PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. PR #79 frontend candidate remains Draft/open/unmerged with exact-head Web Quality #473, Browser Quality #386 and Documentation Quality #754 passing as recorded above. No merge, backend implementation, migrations, runtime auth, admin CMS, worker, live SMS, Staging or Production release occurred. Overall weighted Phase 1 estimate remains 42%.
+
+ 
+## Exact-head public frontend accessibility fix and delivery checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged. Its current exact head is `18bec060496a00a011261c17d426b1487b19be28`. Two bounded commits address the WebKit skip-to-content finding:
+- `cd2105059e1f15404a293852daa94ea686bcb78a`: explicitly reveal the skip link on `:focus-visible`.
+- `18bec060496a00a011261c17d426b1487b19be28`: assert that the focused skip link is fully inside the viewport, rather than relying on browser-specific computed transform serialization. The keyboard and focus-indicator checks remain active.
+
+All three exact-head workflows passed:
+- Web Quality #52266272022 / job 161631972814: 46/46 source tests, zero dependency vulnerabilities, ESLint, TypeScript and production build; 19 static pages.
+- Browser Quality #52266271961 / job 161631972516: 38 passed / 4 documented skips across Chromium, Firefox and WebKit. The skip-link test passed in WebKit on its first attempt; no flaky retry.
+- Documentation Quality #52266272072 / job 161631973439: validator and repository documentation integrity checks passed.
+- Browser artifact #18036573964; SHA-256 `628d026207a5e6eac134fbfafbdb74491c9aa063878ecbf4833c74cc7610acb1`.
+
+Vercel deployment history returned zero deployments created since 2026-12-28 00:00 UTC, including after these branch commits. No Preview URL is asserted for this exact head. No merge, alias/DNS change or Production release occurred.
+
+G4 remains IN PROGRESS: automated browser success does not replace manual screen-reader review, 200% zoom/reflow, independent design review or client/owner acceptance. Editorial and public-content approvals remain open.
+
+### Hosting evidence recheck
+
+Owner confirmation on 2026-12-28 supersedes the earlier search-based assumption: Dama uses the exact same AzarOnline cPanel account/server as Otragh. The non-secret shared-host baseline is documented in Implementation Readiness. Node.js/Passenger and persistent Next.js SSR remain unverified; domain purchase/DNS are intentionally deferred to final release. No cPanel provisioning, DNS, deployment or hosting mutation was performed.
+
+No Laravel runtime manifest/entry point (`composer.json`, `artisan`, `backend/composer.json` or `apps/api/composer.json`) was found at the inspected current `main` tree paths. This is consistent with the documented runtime gap; no Backend implementation is claimed.
+
+The weighted Phase 1 estimate remains **42.3% (≈42%)**. The accessibility correction improves verified frontend quality but does not materially change the weighted workstream completion. Backend/runtime, DB migrations, Sanctum, sanitizer, media storage/delivery, redirect resolver, admin dashboard/CMS, notification outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
+
+ 
+## Final exact-head UX, reflow and hosting-evidence checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged at `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. Its latest bounded UX/QA changes:
+- Contact page disabled-intake CTA now says `اطلاع از وضعیت فعال‌سازی فرم`, not `وضعیت درخواست آنلاین`; the latter could imply the explicitly excluded public request-reference lookup.
+- Contact wireframe distinguishes the disabled availability label from the active-intake CTA `ثبت درخواست خدمات`.
+- Shared-shell wireframe now shows the global request CTA only when online intake is active and can persist a request. While disabled, the header omits it and retains the verified phone action.
+- Regression tests cover the disabled Contact CTA and the global header's fail-closed state.
+- Responsive overflow/reflow test now includes 320 CSS px through 1440 CSS px.
+
+Exact-head CI:
+- Web Quality #52268556471 / job 161639522789: SUCCESS — 46/46 source tests, zero dependency vulnerabilities, ESLint, TypeScript, production build; 19 static pages.
+- Browser Quality #52268556443 / job 161639522373: SUCCESS — 44 passed / 4 documented skips across Chromium, Firefox and WebKit. Skip-link, Contact CTA and global-header CTA tests passed; 320–1440px reflow checks passed; no flaky retry.
+- Documentation Quality #52268556448 / job 161639522181: SUCCESS.
+- Browser artifact #18038482956; SHA-256 `282515c76c9f3679d5be5455bf36fd51a07648e720180be2131a518ee93e09b5`.
+
+The Dama project rules explicitly require GitHub-hosted `ubuntu-24.04` for authoritative CI and prohibit self-hosted/Mac/MSI/UTM/WSL runners for this repository. These exact-head workflows followed that project-specific policy.
+
+Vercel deployment history returned zero deployments since 2026-12-28 00:00 UTC after the PR #79 branch commits. No Preview URL is asserted for this exact head; no merge, alias/DNS change or Production release occurred.
+
+### Hosting evidence and project isolation
+
+Owner confirmation on 2026-12-28 establishes that Dama uses the same AzarOnline cPanel account/server as Otragh; the non-secret technical baseline from that shared-host dossier is transferable. Keep all Otragh application resources/secrets isolated. Node.js/Passenger/Next.js SSR remain unverified. Domain purchase and DNS are deferred to final release.
+
+G4 remains IN PROGRESS pending manual screen-reader and real 200% zoom/reflow review, independent design review and client/owner acceptance. Editorial and public-content approvals remain open. Backend/runtime, DB migrations, Sanctum, sanitizer, media delivery, Redirect runtime, admin CMS, outbox/worker, live SMS, Staging and Production remain unimplemented/unverified. Issue #42 remains OPEN/BLOCKING.
+
+Weighted Phase 1 progress remains **42.3% (≈42%)**. The UX/accessibility corrections and 320px automated reflow coverage improve verified quality but do not close a weighted product milestone or justify inflating the estimate.
+
+
+## Governance scope reconciliation — CHG-001 — 2026-12-28
+
+The root `PROJECT_RULES.md` is now version 1.1.0. Its earlier blanket automated-SMS exclusion is superseded by the owner-authorized 2026-12-27 Phase 1 transactional-notification decision. Phase 1 includes provider-neutral transactional request/customer-status SMS and restricted internal operational alerts; marketing/promotional/bulk SMS and inbound SMS remain excluded. Customer request-image uploads remain excluded, while shared admin content-media remains a separate approved capability under host/security gates.
+
+The amendment records cost/schedule treatment without implying a commercial change: the 30,000,000 toman and 18–28 working-day baselines remain recorded, third-party provider charges remain separate, and no additional fee or unchanged delivery promise is authorized by the technical decision. Provider/runtime/legal/security dependencies remain under Issue #42. This is documentation/governance alignment only; no provider procurement, live sends, backend/worker implementation, merge or deployment occurred.
+
+
+## Latest exact-head frontend and scope-documentation checkpoint — 2026-12-28
+
+PR #79 remains Draft/open/unmerged at `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b`. This is a documentation-only update to `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`, reconciling the later owner-authorized transactional-notification scope decision. No application source or runtime behavior changed.
+
+Exact-head GitHub-hosted CI:
+- Web Quality #52272415486: SUCCESS.
+- Browser Quality #52272415400: SUCCESS across Chromium, Firefox and WebKit; responsive/accessibility/browser checks completed and screenshot artifact uploaded.
+- Documentation Quality #52272415424: SUCCESS.
+- Browser evidence artifact #18041591075; SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`.
+
+The amendment does not alter the accepted homepage visual baseline. G4 remains IN PROGRESS pending manual screen-reader, real browser 200% zoom/reflow, remaining interaction/focus review, independent design review and client/owner acceptance. Editorial/public-content approvals remain open. No admin UI, backend, migrations, runtime auth, worker, live SMS, merge, Vercel deployment, Staging or Production work is claimed. Weighted end-to-end Phase 1 progress remains 42.3%.
+
+
+## Main-branch integration control status — 2026-12-28
+
+A fresh read-only GitHub check confirms the default branch is currently unprotected:
+- `branches/main`: `protected=false`, `protection.enabled=false`.
+- Required status checks: `enforcement_level=off`, with no required contexts/checks.
+- Repository rulesets endpoint: empty array (`[]`).
+- Direct branch-protection endpoint: HTTP 403 to the connected integration; no settings were changed.
+
+Issue #33 is OPEN with this evidence and requires owner/admin configuration plus read-back. Until resolved, passing PR workflows are evidence but are not an enforced merge gate. PR #79 and PR #85 remain Draft/open/unmerged. No paid-plan upgrade or repository settings mutation is proposed or performed. This governance blocker is separate from Issue #42's runtime/host/privacy/security gates.
+
+## Owner-confirmed hosting and deferred domain decision — 2026-12-28
+
+**Owner confirmation:** Dama Gostar uses the exact same AzarOnline cPanel hosting account/server as Otragh. This is a confirmed infrastructure fact, not merely an intended provider direction. The non-secret capabilities and constraints recorded in the Otragh cPanel dossier are the transferable baseline for this shared host; this does not authorize reuse of Otragh application resources or secrets.
+
+**Transferable host baseline from the shared server dossier:** cPanel 136.0.28; PHP 8.4 with Laravel-required extensions; MySQL 8.0.34; no usable Terminal/SSH; cPanel Application Manager, Cron Jobs, Git Version Control, File Manager and dashboard deployment controls; cron minimum interval one minute; PHP memory limit 128 MB; AutoSSL and custom document roots; full/partial cPanel backups; HTTPS GitHub clone works while outbound SSH port 22 is blocked. Composer and frontend compilation must run in CI, not on the host. Do not assume a persistent worker. Off-host backup retention/restore target is not approved.
+
+**Still unverified on this shared host:** Node.js runtime availability/version, Passenger support and version, and whether this account can run Next.js SSR/standalone persistently with the required routing. cPanel Application Manager alone is not proof of working Next.js SSR. These checks remain a Gate 0 deployment-architecture dependency; do not silently change the approved Next.js + Laravel architecture.
+
+**Resource isolation:** Dama must use its own domain when purchased, DNS records, document root/app paths, database and DB user, environment variables/secrets, deployment branch/configuration and production data. Never reuse Otragh's domain, database identifiers, credentials, repository paths, deploy configuration or data. The shared server does not mean shared application state.
+
+**Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
+
+**Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## Data lifecycle/privacy control decomposition — 2026-12-28
+
+A dedicated [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md) document now inventories Phase 1 data classes, purposes, access boundaries, retention/deletion triggers, legal holds, backup/restore consistency and client/legal evidence requirements. The API Contract Test Matrix now defines PRIV-001–PRIV-011.
+
+This is design/documentation progress only. Controller identity/jurisdiction, lawful basis, privacy notice, retention durations, deletion triggers, legal-hold authority, backup expiry/RPO/RTO, admin session expiry/recovery and numeric abuse limits remain unresolved. No retention values were invented and no destructive cleanup/deletion scheduler was implemented. Issue #42 remains OPEN/BLOCKING; overall weighted Phase 1 progress is unchanged by this documentation work.
+
+
+## Privacy and threat-model checkpoint — exact-head validation — 2026-12-28
+
+Added and cross-linked two security artifacts: Data Lifecycle and Privacy Controls (data inventory, classification, purpose/access boundaries, retention/deletion/legal-hold and backup/restore reconciliation) and the preliminary Phase 1 STRIDE Threat Model (18 threats). The Contract Test Matrix now includes PRIV-001–PRIV-011. The threat model highlights shared-host lateral access: separate DB names/users and document roots do not prove Dama/Otragh process/filesystem isolation if both apps share a Unix/cPanel identity; provider evidence is required before Production.
+
+PR #85 exact head: `9e8cb337e4de1508dcea84a876a4f416e6784e85`. Documentation Quality run #52277946663 / run #986, job #161670773689: SUCCESS. All 66 documentation tests passed; OpenAPI 3.1 validator returned `docs/06-api/openapi.yaml: OK`; repository documentation validation passed (required files, UTF-8 and local links). This validates documentation, represented OpenAPI and static controls only—not runtime/backend, penetration testing, host isolation, Node/Passenger, SMS delivery, Staging or Production.
+
+No retention durations, legal basis, jurisdiction, privacy notice, legal-hold authority or RPO/RTO were invented. No destructive retention/deletion scheduler, backend runtime, merge or deployment was implemented. Issue #42 remains OPEN/BLOCKING; overall weighted Phase 1 progress remains unchanged by this documentation work.
+
+
+## Exact-head Documentation Quality validation — 2026-12-28
+
+PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.

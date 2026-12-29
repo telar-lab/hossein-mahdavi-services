@@ -1,31 +1,35 @@
 # Implementation Readiness and Hosting Verification Gates
 
 **Project:** HM-SERVICE-001  
-**Version:** 1.0.0  
+**Version:** 1.2.0  
 **Status:** UX design baseline complete; application implementation is gated on hosting and architecture verification  
-**Last reviewed:** 2026-12-07
+**Last reviewed:** 2026-12-28
 
 ## 1. Current verified state
 
 - Public UX specifications 10.4–10.8 are merged.
 - Admin UX specifications for Login, Shell, Dashboard, Requests, Services, Portfolio, Blog, and General Settings are merged.
 - Core project requirements, logical database design, API contract, security baseline, design system, and engineering delivery baseline are present.
-- The repository is currently documentation-first. No application source tree, runnable app package manifests, CI workflow, application test suite, Staging environment, or deployment evidence has been confirmed.
-- No application build, automated application test, Staging deployment, or Production deployment is claimed.
+- A Next.js App Router/TypeScript frontend candidate exists on PR #79 (`feature/79-original-blog-library`) with root `package.json`, `src/` application source, source tests, Browser Quality and frontend CI. PR #79 remains Draft/open/unmerged and is not integrated into `main`.
+- Exact-head frontend evidence on 2026-12-28: PR #79 head `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861` passed 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build, 19 static pages, and 44 browser tests with 4 documented skips. The browser suite includes 320–1440 CSS px reflow/overflow checks and fail-closed request CTA regression tests. This is candidate-branch evidence, not main integration or release.
+- No Laravel backend source, migrations, runtime API, admin CMS, notification worker or live SMS implementation is evidenced. Root/backend `composer.json`, `artisan`, and `apps/api` manifests were not found at the inspected paths.
+- Documentation Quality and frontend Web/Browser CI workflows are active. A backend-specific CI workflow is not present/evidenced.
+- No Staging or Production deployment is claimed.
 
-The next phase is application architecture and environment readiness, followed by code scaffolding and vertical-slice implementation.
+The current phase is G4 acceptance and Phase 1 product/contract closure. The owner has confirmed the exact shared AzarOnline cPanel account/server used by Otragh; its non-secret technical baseline is recorded below. Node.js/Passenger and persistent Next.js SSR remain unverified. Laravel runtime work remains gated by the approved privacy/security and operational contracts. Domain purchase is deferred to final release and is not a current development blocker.
 
 ## 2. Architecture candidates
 
-### 2.1 Preferred direction when the host supports Node and PHP
+### 2.1 Approved Phase 1 application baseline; deployment remains host-gated
 
-- Frontend: Next.js App Router with TypeScript and server rendering for crawlable public pages.
-- Backend: Laravel 13.x API with Sanctum session authentication.
-- Database: MySQL, with exact supported version confirmed from host.
-- Public pages: server-rendered/ISR strategy chosen according to content freshness and host capabilities.
-- Admin: authenticated Next.js application consuming protected Laravel APIs.
-- Media: controlled storage and authorized delivery for private request attachments; public delivery for approved published media.
-- Deployment: frontend and API may share a domain/subdomains or be deployed together; cookie, CORS, CSRF, and Sanctum stateful domains must match the final topology.
+- Product architecture: Modular Monolith.
+- Frontend: Next.js App Router + TypeScript; the public frontend candidate is implemented under the repository-root `src/` tree on PR #79.
+- Backend: Laravel 13 + PHP 8.4 target, REST JSON API under `/api/v1`, with Sanctum SPA/session authentication. Runtime implementation has not started.
+- Database: MySQL 8 target; exact provider-supported version and limits remain unverified.
+- Public pages: server-rendered/ISR behavior and cache revalidation must be finalized against verified host capabilities.
+- Admin: authenticated Next.js application consuming protected Laravel APIs; admin runtime UI and API integration are not implemented.
+- Media: private staged content media and relation/publication-aware public delivery for approved content. Customer request-image uploads and request-attachment delivery are explicitly excluded from Phase 1.
+- Deployment: frontend/API origin topology, cookie, CORS, CSRF, Sanctum stateful domains and trusted proxy must match the actual verified host/domain.
 
 Evidence: Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, and MySQL configuration were verified in the Otragh project. This is a useful team baseline, not proof that the target host supports the same stack.
 
@@ -110,28 +114,28 @@ Before locking topology:
 
 ## 5. Proposed repository/application structure
 
-Keep project documentation at repository root and add applications only after the stack decision.
+Keep project documentation at repository root. Current repository layout is not the earlier proposed `apps/web` layout:
+- `src/` + root `package.json` — current Next.js public frontend candidate on PR #79.
+- `apps/api` — potential Laravel 13 API location after Gate 0 and the approved host/security gates; no backend scaffold currently exists.
+- `docs/` — product, UX, architecture, database, API, security, operations and handoff records.
+- `.github/workflows/` — documentation and frontend quality workflows are present; backend/integration workflows must be added with the backend scaffold.
 
-Preferred monorepo candidate:
-- apps/web — Next.js public website and admin UI.
-- apps/api — Laravel API.
-- docs — product, UX, architecture, database, API, security, operations.
-- .github/workflows — docs, frontend, backend, and integration CI.
-
-Benefits: one reviewable project history, coordinated API/UI changes, shared Issues/PRs, and consistent release records.
+Do not move the existing frontend into `apps/web` or create a separate repository without a documented architecture decision.
 
 If hosting/deployment ownership or release cadence requires separate repositories, split only through a documented decision; do not create duplicate sources of truth.
 
 ## 6. Implementation order
 
 ### Gate 0 — Environment and architecture
-- Verify hosting plan and domain.
+- Use the owner-confirmed shared AzarOnline cPanel host baseline; verify only remaining runtime capabilities (especially Node.js/Passenger/Next.js SSR), private storage, worker feasibility, upload/proxy limits and restore procedure.
+- Defer Dama domain purchase, DNS mapping and final canonical origin to the final release checklist.
 - Select deployment topology.
 - Record Architecture Decision Records.
 - Confirm supported runtime versions and operational constraints.
 
 ### Gate 1 — Repository and application scaffolding
-- Add Next.js/Laravel application structure or the approved alternative.
+- Next.js frontend scaffold exists at repository root on PR #79; it remains a Draft candidate and is not merged into `main`.
+- After Gate 0, add the Laravel 13 API scaffold in the approved location; do not assume `apps/api` until the repository/ADR decision is recorded.
 - Pin supported runtime versions.
 - Commit lockfiles.
 - Add environment variable examples without secrets.
@@ -179,7 +183,7 @@ Each slice includes UI, API, database, validation, authorization, tests, accessi
 
 ## 7. CI baseline
 
-No CI workflow is currently confirmed. The first application PR must introduce workflows appropriate to the final stack.
+Documentation Quality and frontend Web/Browser Quality workflows are present and have exact-head successful evidence on the current PR branches. The frontend workflow runs source tests, dependency audit, ESLint, TypeScript, Next.js production build and Playwright browser checks. No Laravel/backend/database integration workflow is evidenced; the first backend code PR must introduce it.
 
 Minimum PR checks:
 - Formatting/lint.
@@ -242,16 +246,18 @@ Do not claim backups are working until a restore test has been completed.
 
 | Item | Status | Owner/action |
 |---|---|---|
-| Exact hosting provider/plan | Unknown | Client/project owner to provide |
-| Domain/DNS | Unknown | Confirm ownership and access |
-| Node persistent-process support | Unknown | Verify with provider |
-| PHP/Composer/MySQL versions | Unknown | Verify with provider |
-| SSH/deploy access | Unknown | Verify plan and safe access method |
+| Shared hosting provider/account | Confirmed: same AzarOnline cPanel account/server as Otragh; transferable non-secret baseline documented below | Preserve strict Dama resource isolation |
+| Domain/DNS | Deferred by owner until final release | No domain purchase or DNS work during development |
+| Node.js/Passenger/Next.js SSR | Unverified | Verify runtime/version and persistent process support before choosing deploy mode |
+| PHP/MySQL baseline | PHP 8.4 and MySQL 8.0.34 recorded from shared-host dossier | Recheck only if account state/provider plan changes |
+| SSH/Terminal | No usable Terminal/SSH in account-specific dossier; HTTPS Git clone works; outbound SSH 22 blocked | CI handles Composer/build; verify any later account change |
+| Cron/worker | Cron minimum one minute; persistent worker not confirmed | Design bounded scheduled jobs; do not assume daemon |
+| Backups | cPanel full/partial backups available; off-host restore target unapproved | Define retention/RPO/RTO and test restore before Production |
 | Staging environment | Not provisioned/verified | Decide after hosting gate |
-| Frontend rendering architecture | Candidate only | ADR after host verification |
+| Frontend rendering architecture | Next.js App Router implementation candidate exists on PR #79; SSR/ISR/cache topology remains host-gated | Finalize deployment mode after host verification |
 | API origin/cookie topology | Open | ADR after domain/host verification |
-| CI workflow | Not present/verified | Add with app scaffold |
-| Application code/tests | Not present/verified | Start after Gate 0 |
+| CI workflow | Documentation and frontend workflows present; backend CI absent | Add Laravel/database/security/integration workflow with backend scaffold |
+| Application code/tests | Frontend candidate exists on PR #79; no backend runtime code/tests | Continue frontend QA; backend scaffold after Gate 0 |
 | Production monitoring/backups | Not configured/verified | Select after host decision |
 
 ## 11. Production authorization
@@ -260,4 +266,68 @@ Production deployment, DNS cutover, data migration, destructive operations, or p
 
 ## 12. Immediate next action
 
-Obtain the exact hosting provider and plan (or confirm that hosting has not yet been purchased). With that evidence, choose the final frontend/backend deployment architecture and create the first application scaffold.
+The owner has confirmed the shared AzarOnline cPanel account/server; do not ask again for provider/server identity or purchase evidence. Use the transferable non-secret baseline documented in the owner-confirmed section below. The next hosting verification is limited to account-specific Node.js/Passenger versions, persistent Next.js SSR/routing, private storage and worker feasibility; do not infer these from Application Manager presence. Domain purchase/DNS/canonical origin are deferred until final release and are not Gate 0 blockers for development. Continue G4 and contract closure; keep Staging/Production, DNS and release fail-closed.
+
+
+### Cross-project hosting evidence isolation — 2026-12-28
+
+A Library search surfaced the cPanel dossier under Otragh project records, but the owner has since explicitly confirmed that Dama Gostar uses the exact same AzarOnline cPanel hosting account/server. Therefore its non-secret account/server capabilities and constraints are transferable to Dama as a shared-host baseline. Otragh application resources remain isolated and must never be copied: domain, DB identifiers/users, app paths, credentials, repository/deployment paths, configuration and production data. Node.js/Passenger/Next.js SSR remain unverified; domain purchase/DNS are deferred to final release.
+
+ 
+### Exact-head UX and host-evidence update — 2026-12-28
+
+PR #79 current head: `c670e9d9c2456cfd6cbfaaceb9fa00948e4a9861`. Exact-head frontend evidence is now 46/46 source tests, zero dependency vulnerabilities, lint/type-check/build and 19 static pages; Browser Quality is 44 passed / 4 documented skips across Chromium, Firefox and WebKit, including 320 CSS px reflow/overflow coverage and fail-closed Contact/global-header CTA regression checks. Documentation Quality passed. See the current Project Status and Handoff for run IDs and artifact.
+
+Dama's project-specific CI rule requires GitHub-hosted `ubuntu-24.04` and explicitly prohibits self-hosted/Mac/MSI/UTM/WSL runners for authoritative checks. The current workflows follow that rule.
+
+Vercel's project read endpoint does not expose `previewDeploymentsDisabled`; after the 2026-12-28 branch commits, the deployment-history query returned zero records since 00:00 UTC. This is observed suppression evidence for those commits, not an independent read-back of the setting. No deployment, alias, DNS or Production action was performed.
+
+The shared AzarOnline cPanel host/server is owner-confirmed. The Otragh dossier is transferable only for non-secret host capabilities/constraints; Otragh application resources and secrets remain excluded. Dama's Node.js/Passenger/Next.js SSR capability is still unverified. Domain purchase/DNS are intentionally deferred to final release.
+
+
+## Latest exact-head frontend and governance checkpoint — 2026-12-28
+
+PR #79 head `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b` contains only the scope-documentation amendment in `OWNER-ACCEPTED-HOMEPAGE-BASELINE.md`; no frontend application code changed. Exact-head Web Quality #52272415486, Browser Quality #52272415400 and Documentation Quality #52272415424 all completed SUCCESS. Browser artifact #18041591075 (SHA-256 `18e7649fd0f3d562c0eacf73cef529faee0d74eb0084edb32891fafe52903cf3`).
+
+PR #85's governance/API documentation branch had exact-head Documentation Quality #52272926850 SUCCESS on head `0aedb0ee83eacc0f7788a4f227fe8081fb8c162b` when this checkpoint was prepared. This validates documentation/OpenAPI/static checks only.
+
+No backend runtime, migrations, admin UI, worker, provider procurement/activation, live SMS, host/domain changes, Staging, Production, merge or release occurred. Issue #42 remains OPEN/BLOCKING. G4 remains IN PROGRESS; automated CI does not replace manual screen-reader/200% zoom, interaction-state review or client/owner acceptance.
+
+## Owner-confirmed hosting and deferred domain decision — 2026-12-28
+
+**Owner confirmation:** Dama Gostar uses the exact same AzarOnline cPanel hosting account/server as Otragh. This is a confirmed infrastructure fact, not merely an intended provider direction. The non-secret capabilities and constraints recorded in the Otragh cPanel dossier are the transferable baseline for this shared host; this does not authorize reuse of Otragh application resources or secrets.
+
+**Transferable host baseline from the shared server dossier:** cPanel 136.0.28; PHP 8.4 with Laravel-required extensions; MySQL 8.0.34; no usable Terminal/SSH; cPanel Application Manager, Cron Jobs, Git Version Control, File Manager and dashboard deployment controls; cron minimum interval one minute; PHP memory limit 128 MB; AutoSSL and custom document roots; full/partial cPanel backups; HTTPS GitHub clone works while outbound SSH port 22 is blocked. Composer and frontend compilation must run in CI, not on the host. Do not assume a persistent worker. Off-host backup retention/restore target is not approved.
+
+**Still unverified on this shared host:** Node.js runtime availability/version, Passenger support and version, and whether this account can run Next.js SSR/standalone persistently with the required routing. cPanel Application Manager alone is not proof of working Next.js SSR. These checks remain a Gate 0 deployment-architecture dependency; do not silently change the approved Next.js + Laravel architecture.
+
+**Resource isolation:** Dama must use its own domain when purchased, DNS records, document root/app paths, database and DB user, environment variables/secrets, deployment branch/configuration and production data. Never reuse Otragh's domain, database identifiers, credentials, repository paths, deploy configuration or data. The shared server does not mean shared application state.
+
+**Domain decision:** The owner explicitly deferred purchasing the Dama Gostar domain until the final release/launch stage. Domain purchase, DNS mapping, final canonical origin, SSL hostname binding and production callback/origin values are therefore NOT current development blockers. Keep them as a final-release checklist. Continue implementation planning and non-domain-dependent work now; use local/CI environments and temporary non-production test origins where appropriate. Do not invent or reserve a domain.
+
+**Execution boundary:** This correction does not itself verify the live cPanel account during this session, establish Node/Passenger capability, provision a Dama database/app, authorize credential changes, DNS changes, Staging/Production deployment, merge or release. Issue #42 remains OPEN/BLOCKING until the remaining host/runtime, privacy/legal, security, provider and operational evidence is complete.
+
+
+## 9. Privacy/data lifecycle implementation gate — 2026-12-28
+
+The Phase 1 data inventory and control design is now centralized in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md), with explicit test IDs PRIV-001–PRIV-011 in the Contract Test Matrix.
+
+Gate 0/3 must distinguish engineering-safe work from policy-dependent work:
+
+- Engineering may proceed with data minimization, server-side authorization, safe DTO boundaries, secret/log redaction, append-only audit design and non-destructive test scaffolding.
+- Do not set retention periods, legal basis, jurisdiction, controller identity, public privacy wording, legal-hold authority, backup expiry, RPO/RTO or incident reporting deadlines by assumption.
+- Do not implement destructive retention/deletion jobs or automatic cleanup schedules until their policy triggers and durations are approved.
+- Before Production, prove that deletion/anonymization covers linked request history and notification/provider metadata and that backup restore cannot silently reintroduce deleted records.
+- The client/controller and appropriate legal reviewer must approve the jurisdiction-specific processing and telecom/privacy terms. The user's current physical location is not evidence of the project's operating jurisdiction.
+
+This refinement does not close Issue #42 or authorize Production processing. Legal/privacy decisions and operational evidence remain blocking gates.
+
+
+## 10. Shared-host security isolation gate — 2026-12-28
+
+The owner-confirmed shared AzarOnline cPanel account/server creates a cross-project trust boundary. Follow the [Phase 1 Threat Model](../07-security/PHASE-1-THREAT-MODEL.md), especially TH-13. Before Production, verify whether Dama and Otragh have distinct OS/process identities or equivalent enforced isolation, whether one app can read the other's source/env/log/backup files, and whether DB grants, cron/app entries, writable paths and resource limits are isolated. Separate DB names/users and document roots are necessary but do not alone prove process/filesystem isolation. If the provider cannot demonstrate adequate isolation, Production remains blocked pending an approved separate hosting identity/account or another deployment boundary. Any cost/scope impact requires owner review; no hosting change is authorized here.
+
+
+## Exact-head Documentation Quality validation — 2026-12-28
+
+PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.

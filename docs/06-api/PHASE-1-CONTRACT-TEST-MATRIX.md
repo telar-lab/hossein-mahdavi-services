@@ -9,15 +9,15 @@
 
 This matrix converts documented requirements into testable acceptance criteria. It creates no API, migration, test suite, OpenAPI file or test execution. A row is complete only when an automated test exists, runs on the exact PR head, and its result is inspected. A written expected result is not a PASS.
 
-Gate labels: **Implementation** = requires application code; **Decision** = requires owner/client approval; **Host** = requires purchased-plan evidence; **Contract** = requires schema/error mapping to be frozen.
+Gate labels: **Implementation** = requires application code; **Decision** = requires a legal/privacy/owner approval not delegated to engineering; **Host** = requires purchased-plan evidence; **Contract** = requires schema/error mapping to be frozen.
 
 ## 2. Shared invariants
 
 - API base path `/api/v1`; HTTPS outside local development.
 - Request creation requires full name, phone, service, city and area. Service must be active/published.
-- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select and means time, not channel; options and persisted representation remain undecided. Customer attachments are excluded unless explicitly owner-approved.
+- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select of fixed callback windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist an enum, not a booking datetime. Null means no preference. Customer attachments are excluded unless explicitly owner-approved.
 - Initial status is `new`; request and initial history insertion are atomic.
-- Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; transition edges and reopening remain unapproved.
+- Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; owner-authorized Phase 1 transitions are new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled are terminal and cannot be reopened.
 - `Idempotency-Key` UUID per logical submission; persist SHA-256 key hash plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload using server-side secret. Same key/same fingerprint replays; different fingerprint returns `409 IDEMPOTENCY_CONFLICT`; concurrent requests converge on one request/history event. Never log key, secret, fingerprint or payload. Key lifetime follows request retention unless a separate tombstone policy is approved.
 - Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private and every read requires authorization. No file type/count/size limit or transport is selected until separate owner approval and verified host/private-storage evidence.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
@@ -44,8 +44,8 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-012 | Same key, different payload | `409 IDEMPOTENCY_CONFLICT`; original record unchanged | Implementation |
 | REQ-013 | Concurrent same-key submissions | Exactly one logical request; retries resolve to same result | DB + implementation |
 | REQ-014 | Key reuse after retention/deletion boundary | Follow approved request/key lifecycle; no independent TTL inferred | Decision |
-| REQ-015 | Accepted request reference generation | Every committed request has a unique CSPRNG-generated opaque reference with at least 128 bits of entropy, independent of internal primary key | DB + implementation |
-| REQ-016 | Customer reference disclosure | Reference is not returned publicly and no lookup endpoint exists until owner/client approves disclosure and data/access policy | Owner/client decision |
+| REQ-015 | Accepted request reference generation | Every committed request has a unique 22-character Base58 CSPRNG-generated opaque reference encoding at least 128 bits of entropy, independent of internal primary key; value fits provider template parameter limits | DB + implementation |
+| REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Implementation |
 
 ### 3.2 Uploads and private media
 
@@ -119,7 +119,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | OPS-003 | Admin recovery | Verified monitored channel; no assumed email/SMS | Owner |
 | OPS-004 | Rate limit | Named buckets and safe 429; numeric thresholds after abuse/load review | Security |
 | OPS-005 | Logs | No passwords, session values, tokens, private content or unnecessary customer data | Implementation |
-| OPS-006 | Public tracking reference | No reference/lookup until disclosure decision; never sequential DB ID as token | Decision |
+| OPS-006 | Public tracking reference | Reference is disclosed only to submitting customer; no public lookup, and reference is never an authorization token | Implementation |
 | OPS-007 | Public request-create abuse bucket | Exceeding approved bucket returns safe 429 and creates no second/partial request; numeric threshold remains open | Security + implementation |
 | OPS-008 | Admin login abuse bucket | Safe 429 without account enumeration or attacker-triggered permanent account lockout | Security + implementation |
 | OPS-009 | Sensitive idempotency diagnostics | Raw key, HMAC secret, payload fingerprint and request body are absent from application/security logs | Security + implementation |
@@ -135,7 +135,7 @@ Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must ref
 2. Preferred-time representation or explicit omission.
 3. Upload approval/exclusion and verified host body-size/storage capabilities.
 4. Approved request/attachment retention, deletion/anonymization and backup-expiry policy.
-5. Customer tracking-reference disclosure decision.
+5. Implement accepted-response/success-screen/SMS reference disclosure with no public lookup.
 6. Verified hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS and runtime.
 7. Complete the remaining request/response DTOs, field allowlists, stable error/status mapping and machine-readable OpenAPI 3.1 schemas. The 50-row operation inventory is now mapped to test IDs or explicit decision gates; do not repeat that decomposition as unfinished work.
 8. Executable contract/security tests and exact-head CI evidence.
@@ -271,7 +271,7 @@ The following cases close operation-level gaps between the candidate inventory a
 | REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
 | REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
 | DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
-| ST-009 | Status history ordering and server attribution | History is returned in deterministic chronological order; timestamp is server-derived; initial event has null old_status; actor type/identity and system-vs-admin attribution remain unresolved; existing events cannot be edited/deleted. | Contract + implementation |
+| ST-009 | Status history ordering and server attribution | History is chronological and immutable; server timestamp; initial new event actor_type=system; admin transitions actor_type=admin with nullable actor_user_id FK SET NULL and non-PII actor_label_snapshot; no hard-delete on deactivation. | Implementation |
 | SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
 | SVC-010 | Create service defaults and required fields | New service is draft and inactive; required title/slug/description validated; invalid/unknown fields rejected; no public exposure. | Implementation |
 | SVC-011 | Read service in any admin lifecycle state | Authorized admin can read draft/published/archived service; unknown ID returns safe 404; public routes still hide non-published/inactive records. | Implementation |
@@ -357,6 +357,141 @@ The following scenarios extend the design matrix; they are test requirements, no
 | ST-011 | Same-state status mutation | No duplicate history event; response behavior is defined in OpenAPI | Contract + implementation |
 | ST-012 | Missing/stale expected status or version | Stable conflict; neither status nor history changes | Contract + implementation |
 | HIST-011 | History read after actor account deactivation | Historical event remains readable to currently authorized admins; actor identity is not rewritten | DB + implementation |
-| HIST-012 | Initial event actor attribution | Explicit actor type is recorded; proposed system actor remains pending contract/schema freeze | Owner review + DB |
+| HIST-012 | Initial event actor attribution | Initial event has actor_type=system; admin transitions use actor_type=admin; actor_user_id may be null after FK SET NULL and immutable non-PII actor_label_snapshot preserves the historical role label | DB + implementation |
 
 See ../04-architecture/PHASE-1-LIFECYCLE-IDEMPOTENCY-AUDIT-2026-12-27.md for the recommended transition graph, actor model, idempotency lifecycle and open decisions. These cases are planning requirements only.
+
+### 3.9 Transactional notifications and SMS
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| SMS-001 | Request accepted with SMS enabled | One customer receipt outbox item is committed atomically with request and initial history | Implementation |
+| SMS-002 | Internal alert configured with verified staff recipient | Exactly one internal alert intent; no customer PII in content | Implementation + configuration |
+| SMS-003 | Request transaction rolls back | No notification intent or provider send | Implementation |
+| SMS-004 | Duplicate request idempotency replay | No duplicate notification intent | Implementation |
+| SMS-005 | Duplicate domain event/worker delivery | Unique notification key prevents duplicate logical notification | Implementation |
+| SMS-006 | Two workers claim the same item | Lease/locking prevents concurrent duplicate send | Implementation |
+| SMS-007 | Provider accepts send | State becomes submitted, not delivered | Provider integration |
+| SMS-008 | Authenticated delivery receipt | State becomes delivered with provider reference and timestamp | Provider integration |
+| SMS-009 | Invalid signature or replayed provider callback (when supported) | Reject/ignore safely; no delivery-state mutation | Provider integration |
+| SMS-010 | Provider callback or polled report arrives out of order | State cannot be downgraded or incorrectly overwritten | Provider integration |
+| SMS-011 | Transient provider/network error | Bounded backoff retry with jitter; request remains successful | Implementation |
+| SMS-012 | Permanent rejection (invalid destination/template/balance/line) | No automatic retry; actionable admin failure | Provider integration |
+| SMS-013 | Provider timeout after possible acceptance | Reconcile by provider idempotency/reference; do not blindly resend | Provider capability |
+| SMS-014 | Global SMS pause | No new provider submissions; outbox remains safely queued | Implementation |
+| SMS-015 | Manual retry of eligible failure | Authorized, confirmed, actor/reason audited; same logical notification | Implementation |
+| SMS-016 | Manual resend of delivered message | Separate explicit audited action with duplicate warning | Implementation |
+| SMS-017 | Customer notification body inspection | Only opaque request reference and approved event copy; no name, phone, address, description or admin note | Security/privacy |
+| SMS-018 | Customer status transition | Only approved customer-relevant transitions send; reviewing/no-op/invalid transitions do not | Decision + implementation |
+| SMS-019 | Provider secret inspection | Secret absent from DB plaintext, API responses, logs, traces and source control | Security |
+| SMS-020 | SMS outage during request submission | Request commits and success is returned; failure is visible separately in admin | Implementation |
+| SMS-021 | Marketing/bulk-send attempt | No Phase 1 operation or permission exists; service phone is not marketing consent | Scope/security |
+| SMS-022 | Persian template rendering and segmentation | Approved variables render correctly; provider segment count/cost is verified on test line | Provider integration |
+| SMS-023 | Retention/deletion/anonymization | Notification metadata, protected snapshots, provider receipts and backups follow the approved lifecycle | Privacy/host |
+| SMS-024 | Test-send action | Only verified admin recipient and approved template can be used; event is audited | Implementation |
+| SMS-025 | Provider credential rotation/revocation | Old credential stops working; new secret is never exposed in UI/logs | Operations |
+| SMS-026 | Queue backlog or balance threshold | Admin alert/health state is visible; no recursive SMS failure alert storm | Operations |
+
+| SMS-027 | Provider has no delivery webhook (SMS.ir documented baseline) | Scheduled authenticated message/pack report polling updates delivery state without assuming callbacks | Provider integration |
+
+
+### 3.10 OpenAPI 3.1 machine-readable contract
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| OAS-001 | OpenAPI document parse | YAML parses without duplicate mapping keys | CI |
+| OAS-002 | OpenAPI 3.1 structural validation | Validator accepts the document as OpenAPI 3.1 | CI |
+| OAS-003 | Local schema references | Every local `$ref` resolves; no dangling component references | CI |
+| OAS-004 | Operation identifiers | Every operationId is unique and stable | CI |
+| OAS-005 | Scope boundary | Partial OpenAPI document does not claim unrepresented content/admin operations are implemented or fully covered | CI + review |
+| OAS-006 | Public request contract | Required fields, optional enum, idempotency header, response reference and errors match API/PRD | CI + review |
+| OAS-007 | Notification contract | Admin auth, masked PII, event allowlists, safe retry/resend and no secret-bearing configuration fields | CI + review |
+
+
+## 14. Admin session OpenAPI contract linkage — 2026-12-27
+
+The machine-readable browser-session operations are linked to the existing auth acceptance cases:
+- `AUTH-005`: `GET /api/v1/auth/csrf-cookie` initializes framework-managed CSRF/session context; host/origin cookie behavior remains unverified.
+- `AUTH-003/004`: `POST /api/v1/auth/admin/login` accepts email-or-phone `identifier` + password, requires CSRF, returns generic invalid-credential failure and rotates the server session on success. Numeric throttling is not frozen.
+- `AUTH-001/007`: `GET /api/v1/auth/me` requires session auth and returns a minimal private/no-store identity.
+- `AUTH-005/006`: `POST /api/v1/auth/logout` requires session + CSRF and invalidates the server-side session (204).
+
+The OpenAPI/static tests validate operation presence, CSRF/session declarations, response semantics, generic failure and minimal identity fields. They do not execute Laravel Sanctum, browser cookie exchange, CSRF enforcement, CORS/origin policy, login throttling, session expiry/revocation or account recovery. Those require runtime tests and verified host/domain evidence.
+
+
+## 15. Admin dashboard contract linkage — 2026-12-27
+
+`DASH-001` is represented by `GET /api/v1/admin/dashboard` (`getAdminDashboard`). Static OpenAPI tests verify the session-protected route, private/no-store response, exact five count fields, at-most-ten recent rows, shared minimized request DTO and UTC `generated_at`.
+
+Runtime acceptance remains:
+- [ ] Counts match independent DB queries over non-deleted requests; total includes all statuses.
+- [ ] Each status count matches its canonical status; cancelled/contact_needed are not extra KPI cards.
+- [ ] Recent requests are the ten newest at most, with stable deterministic ordering and no address/description/attachments/history notes.
+- [ ] Counts and recent rows are read from a consistent snapshot where supported.
+- [ ] Zero requests produce zero counts and an empty array, never sample data.
+- [ ] 401/403, database failure and partial failure render safe states.
+- [ ] Response is private/no-store and inaccessible without an admin session.
+
+The current OpenAPI/static tests do not execute SQL, authorization middleware, query plans, database snapshot isolation or dashboard UI. These require application implementation and runtime/browser tests.
+
+
+## 16. Full Phase 1 content API operation-to-runtime acceptance — 2026-12-27
+
+The OpenAPI 3.1 contract now represents the authorized public/admin content operation inventory. The following runtime/browser acceptance evidence is still required before implementation-ready or release-ready status:
+
+### 16.1 Public content and settings
+- [ ] Public lists return only published, non-deleted content; services additionally require is_active=true.
+- [ ] Draft, archived, inactive and unpublished slugs return safe 404; they are excluded from sitemap and public cache.
+- [ ] Empty portfolio/article/service/category collections return valid empty arrays and pagination metadata; no seed/fabricated records appear.
+- [ ] Public DTOs contain no internal IDs, admin fields, uploader IDs, private storage paths, private URLs, secrets or unpublished metadata.
+- [ ] Public settings expose only verified/approved enabled contacts; private address is absent from API, HTML, structured data and cache; public visibility change triggers safe revalidation.
+- [ ] Public category DTOs expose name/slug only; no internal category ID is required by public consumers.
+
+### 16.2 Admin services, portfolio and articles
+- [ ] Every admin content route and API operation enforces server-side session authorization; all mutations enforce CSRF.
+- [ ] Create defaults: service draft+inactive; portfolio/article draft. Save and publish validation follow the exact resource rules.
+- [ ] Publish/unpublish/archive are explicit, audited transitions. Service activation is independent from publication.
+- [ ] Slug uniqueness and reserved-word/normalization policy are validated server-side; conflict preserves entered content.
+- [ ] Published slug mutation writes old-path redirect and resource slug atomically; failed transaction writes neither; loops/chains/collisions are rejected; cache revalidation happens after commit.
+- [ ] Portfolio only publishes owner-approved real work. Gallery attach/update/detach validates relation ownership; detach never purges the shared file.
+- [ ] Article category is zero-or-one under the current DB model; no many-to-many behavior or category CRUD is introduced.
+
+### 16.3 Rich-text security
+- [ ] Sanitizer is applied server-side on writes and safe rendering boundary; no raw unsafe HTML is persisted/rendered.
+- [ ] Adversarial XSS suite covers script tags, event handlers, javascript/data/vbscript URLs, SVG payloads, malformed nesting, unsafe embeds/iframes, CSS injection and pasted HTML.
+- [ ] Safe semantic formatting survives round-trip; links use approved schemes and external-target policy.
+- [ ] Validation/network failures preserve editor content and do not publish partial writes.
+
+### 16.4 Shared content media
+- [ ] Only authenticated admin can upload; CSRF and named upload rate limit are enforced.
+- [ ] Server-side signature/decoder validation rejects spoofed extension/MIME and malformed files; resource relation validates content-media class.
+- [ ] No numeric MIME/size/dimension/total-body limits are assumed until approved media policy and host/proxy/PHP evidence are attached.
+- [ ] Staged uploads remain private; only eligible published relations receive public delivery; draft/unattached/private media never leaks.
+- [ ] Public delivery does not expose storage keys or private URLs; private metadata responses are private/no-store.
+- [ ] Failed DB relation writes trigger safe orphan handling; cleanup is idempotent/audited and follows approved retention/backup/legal-hold policy.
+- [ ] Gallery detach does not delete media; physical purge requires zero references, retention expiry, backup expiry/legal hold checks and auditable approval.
+- [ ] Customer request-image uploads and request attachment delivery remain absent from routes, schema, DB, UI and migrations.
+
+### 16.5 Test evidence boundary
+These are acceptance scenarios, not passed runtime tests. The current CI executes documentation/schema consistency tests and OpenAPI validation only. Laravel auth/policies, SQL/transactions, sanitizer, file decoder/storage, redirect resolution, public cache, Next.js browser behavior and real host topology require implementation and separate test jobs.
+
+
+## 8. Data lifecycle and privacy test suite — 2026-12-28
+
+The normative data inventory and policy gates are defined in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). The following are test-design cases only; no runtime behavior or policy duration is implied.
+
+| ID | Scenario | Expected result | Gate |
+|---|---|---|---|
+| PRIV-001 | Public/admin DTO field inventory | Only approved fields are returned; no internal IDs, storage paths, secrets, private URLs or unnecessary personal metadata | Contract + implementation |
+| PRIV-002 | Request phone used for messaging | Phone is used only for approved transactional service notices; no marketing/bulk route and no inferred marketing consent | Scope + implementation |
+| PRIV-003 | Request deletion/anonymization | Approved request fields and linked history/notification data follow the approved policy; required non-PII accountability evidence is preserved as approved | Decision + implementation |
+| PRIV-004 | Legal hold active | Deletion is suspended only for the documented scope and authorized hold; access is restricted and release is auditable | Legal decision + implementation |
+| PRIV-005 | Retention scheduler | No record is deleted before its approved trigger/period; no destructive scheduler is enabled while policy values are unresolved | Decision + implementation |
+| PRIV-006 | Backup expiry and restore | Backup lifecycle follows approved schedule; restore reconciliation reapplies completed deletion/anonymization actions | Host + owner + implementation |
+| PRIV-007 | Notification lifecycle | Recipient/payload/attempt/provider metadata follows approved retention and request-linkage policy; rendered message bodies are not retained by default | Decision + provider + implementation |
+| PRIV-008 | Sensitive log redaction | Passwords, tokens, cookies, provider credentials, raw idempotency keys, HMAC fingerprints, request bodies and unnecessary PII are absent | Security + implementation |
+| PRIV-009 | Administrator disablement | Active sessions are revoked and disabled accounts cannot read private records | Implementation |
+| PRIV-010 | Media orphan cleanup | Referenced assets are never deleted; only eligible unreferenced media is cleaned under an approved policy | Media policy + implementation |
+| PRIV-011 | Privacy request workflow | Access/correction/deletion request handling follows the approved jurisdictional process and verifies requester identity | Legal decision + implementation |
+
+These tests become executable only after their corresponding policy/contract gates close. Do not mark the matrix rows passed from documentation alone.

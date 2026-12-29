@@ -307,3 +307,14 @@ Target WCAG 2.2 AA:
 | Draft preview | Not assumed | Secure preview decision if required |
 | Service title snapshot | Open | Reconcile historical relation semantics |
 | Soft-delete retention | Open | Define with data retention policy |
+
+
+## 15. OpenAPI contract reconciliation — 2026-12-27
+
+The Phase 1 portfolio module is represented by GET/POST /api/v1/admin/portfolio, GET/PATCH /api/v1/admin/portfolio/{id}, explicit publish/unpublish/archive actions, and gallery POST/PATCH/DELETE relations under /images. Public reads are GET /api/v1/portfolio and /api/v1/portfolio/{slug}.
+
+The gallery is a relation, not a general media library. Attach validates shared content-media eligibility and writes alt text, optional caption and display order. Update changes relation metadata only. Detach removes only the relation and never purges the shared file. Public gallery DTOs omit internal media IDs, uploader fields and storage paths.
+
+Only real, owner-approved projects and permitted media may be published. Customer names, logos, dates, locations, brands, metrics, warranties, testimonials and outcomes must never be invented. The public list may validly be empty. Published slug changes persist a same-site redirect atomically with the resource mutation; Next.js resolves the redirect after commit. No manual redirect CRUD or media purge console is included.
+
+This is OpenAPI/UX contract coverage only; actual content approvals, media decoder/security validation, storage, transactions and browser implementation remain outstanding.

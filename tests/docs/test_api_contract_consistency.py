@@ -33,7 +33,7 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("admin notes remain disabled pending explicit approval", self.decision_register)
 
     def test_inventory_has_no_orphaned_duplicate_contract_gate(self):
-        self.assertEqual(self.inventory.count("7. Exact OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable contract tests."), 1)
+        self.assertEqual(self.inventory.count("7. Remaining Phase 1 OpenAPI response/error schemas, endpoint-specific HTTP mapping and executable runtime contract tests."), 1)
         self.assertNotIn("\n9. Exact OpenAPI response/error schemas and executable contract tests.", self.inventory)
 
     def test_success_and_pagination_conventions_match_across_contract_documents(self):
@@ -71,46 +71,46 @@ class ApiContractConsistencyTests(unittest.TestCase):
         )
 
 
-    def test_customer_request_attachments_remain_conditional_across_contracts(self):
-        self.assertIn("only if the owner explicitly approves customer image uploads", self.database)
-        self.assertIn("Customer image attachments are excluded from the Phase 1 request contract unless the owner explicitly approves them", self.api_contract)
-        self.assertIn("unless owner-approved", self.openapi)
-        self.assertIn("excluded unless separately owner-approved", self.field_contract)
-        self.assertIn("Customer request attachments remain excluded from the Phase 1 baseline unless explicitly owner-approved", self.openapi)
+    def test_customer_request_attachments_are_excluded_from_phase1_across_contracts(self):
+        self.assertIn("Customer request attachments are excluded from Phase 1", self.database)
+        self.assertIn("Customer request-image attachments are excluded from Phase 1", self.api_contract)
+        self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
+        self.assertIn("Customer request attachments are excluded from Phase 1", self.field_contract)
+        self.assertNotIn("- `attachments[]`", self.field_contract.split("### 3.3 Admin request detail DTO", 1)[1].split("### 3.4", 1)[0])
 
     def test_decision_register_does_not_reintroduce_request_upload_defaults(self):
-        self.assertIn("customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved", self.decision_register)
-        self.assertIn("Upload tests apply only to separately approved and enabled upload operations", self.decision_register)
+        self.assertIn("Customer request-image uploads are excluded from Phase 1", self.decision_register)
+        self.assertIn("Any future reintroduction requires a formal phase/scope change", self.decision_register)
         self.assertNotIn("shared provisional upload policy", self.decision_register)
         self.assertNotIn("Public confirmation of the provisional image upload limits", self.decision_register)
 
     def test_openapi_upload_tests_are_conditional_on_approved_enabled_operations(self):
-        self.assertIn("only for upload operations explicitly approved, enabled and backed by verified host/private-storage evidence", self.openapi)
-        self.assertIn("customer request-image uploads remain excluded by default", self.openapi)
+        self.assertIn("only for enabled admin/content-media upload operations backed by verified host/private-storage evidence", self.openapi)
+        self.assertIn("customer request-image uploads are excluded from Phase 1", self.openapi)
 
     def test_multipart_transport_is_not_implied_for_customer_request_images(self):
         self.assertIn("Multipart/form-data is scoped to explicitly approved upload operations", self.openapi)
-        self.assertIn("no transport is selected for them before host/private-storage evidence", self.openapi)
+        self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
         self.assertNotIn("multipart/form-data is the current preferred initial upload proposal", self.openapi)
         self.assertNotIn("direct multipart as the initial preferred path", self.openapi)
-        self.assertIn("POST `/admin/media`", self.openapi)
+        self.assertIn("POST `/api/v1/admin/media`", self.openapi)
         self.assertIn("request attachments excluded", self.openapi)
 
     def test_upload_decision_register_and_database_acceptance_do_not_assume_uploads(self):
-        self.assertIn("No request-image transport or file limits are selected before owner approval", self.decision_register)
-        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are proposals only", self.decision_register)
+        self.assertIn("Customer request-image uploads are excluded from Phase 1", self.decision_register)
+        self.assertIn("Historical JPEG/PNG/WebP, 5 MB/image and max-three values are unapproved proposals only", self.decision_register)
         self.assertNotIn("direct multipart preference", self.decision_register)
         self.assertNotIn("direct multipart as preferred initial upload transport", self.decision_register)
-        self.assertIn("if private request attachments are separately owner-approved", self.database)
-        self.assertNotIn("private attachments are protected;", self.database)
+        self.assertIn("Customer request attachments are excluded from Phase 1", self.database)
+        self.assertNotIn("if private request attachments are separately owner-approved", self.database)
 
     def test_openapi_and_api_contract_have_no_stale_request_upload_defaults(self):
         self.assertNotIn("API now prefers direct multipart", self.openapi)
         self.assertNotIn("shared provisional JPEG/PNG/WebP", self.openapi)
         self.assertIn("Customer request-image upload scope/limits", self.openapi)
-        self.assertIn("Excluded from Phase 1 unless explicitly owner-approved", self.openapi)
-        self.assertIn("No request-image transport or file limits are selected before owner approval", self.openapi)
-        self.assertIn("private request-attachment operations are excluded unless separately owner-approved", self.api_contract)
+        self.assertIn("Excluded from Phase 1", self.openapi)
+        self.assertIn("No request-image transport, fields or file limits exist in Phase 1", self.openapi)
+        self.assertIn("private request-attachment operations are excluded from Phase 1", self.api_contract)
         self.assertNotIn("media supports scoped content upload/attach/delivery and private request attachment reads", self.api_contract)
 
     def test_client_decision_pack_does_not_present_stale_upload_proposal(self):
@@ -122,17 +122,19 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("Current shared PRD/Security proposal", self.client_decision_pack)
 
     def test_history_actor_and_atomic_concurrency_invariants_are_not_overstated(self):
-        self.assertIn("actor identity/type (exact representation unresolved)", self.database)
-        self.assertIn("system vs administrator", self.database)
+        self.assertIn("actor_type enum(system, admin) NOT NULL", self.database)
+        self.assertIn("Initial new event actor_type=system", self.database)
         self.assertIn("stale updates cannot overwrite newer status", self.database)
         self.assertIn("history-write failure rolls back the status change", self.api_contract)
-        self.assertIn("ST-010", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
-        self.assertIn("actor type/identity and system-vs-admin attribution remain unresolved", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("ST-010", matrix)
+        self.assertIn("actor_type=system", matrix)
+        self.assertIn("actor_user_id FK SET NULL", matrix)
 
 
     def test_api_contract_does_not_publish_unapproved_customer_upload_limits_or_transport(self):
         attachments = self.api_contract.split("### Attachments — conditional scope", 1)[1].split("\n## 6.", 1)[0]
-        self.assertIn("excluded from the Phase 1 baseline unless explicitly approved by the owner", attachments)
+        self.assertIn("excluded from Phase 1", attachments)
         self.assertIn("No customer-request file type, count, per-file limit, total-body limit or transport is selected", attachments)
         self.assertIn("unapproved proposals only", attachments)
         self.assertNotIn("Direct multipart may be selected", attachments)
@@ -155,16 +157,17 @@ class ApiContractConsistencyTests(unittest.TestCase):
 
     def test_handoff_does_not_keep_superseded_upload_or_admin_notes_decisions(self):
         current = (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8")
-        self.assertIn("Customer request-image uploads are excluded from the Phase 1 baseline unless explicitly owner-approved", current)
+        self.assertIn("Customer request-image uploads are excluded from Phase 1", current)
         self.assertIn("General mutable admin notes are resolved as excluded from Phase 1", current)
         self.assertNotIn("Direct multipart is preferred only if host request-size constraints support it.", current)
         self.assertNotIn("General admin-note inclusion and, if included", current)
+        self.assertIn("Any future reintroduction is a formal phase/scope change", current)
 
     def test_history_actor_foreign_key_preserves_events_after_account_deactivation(self):
         fk = (ROOT / "docs" / "05-database" / "FOREIGN-KEY-AND-DELETE-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("request_status_histories.actor_user_id", fk)
-        self.assertIn("SET NULL with a minimal immutable actor-label snapshot", fk)
-        self.assertIn("history remains readable after deactivation", fk)
+        self.assertIn("SET NULL; preserve a non-PII actor_type and immutable role-label snapshot", fk)
+        self.assertIn("Deactivation revokes sessions but preserves the user row/history", fk)
 
 
     def test_field_contract_and_test_matrix_keep_hmac_and_upload_boundary_aligned(self):
@@ -185,15 +188,61 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("all active sessions must be revoked", security)
 
 
-    def test_non_guessable_request_reference_generation_is_required_but_disclosure_is_gated(self):
+    def test_non_guessable_request_reference_generation_and_disclosure_are_consistent(self):
         self.assertIn("request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference", self.database)
         self.assertIn("for every accepted request", self.api_contract)
         self.assertIn("at least 128 bits of entropy", self.api_contract)
-        self.assertIn("Do not include it in the public success response", self.api_contract)
-        self.assertIn("Resolved engineering requirement", self.openapi)
+        self.assertIn("opaque reference is returned to the submitting customer", self.api_contract)
+        self.assertIn("public lookup endpoint in Phase 1", self.api_contract)
         self.assertIn("Generate and persist a unique, cryptographically random non-guessable reference", self.openapi)
-        self.assertIn("REQ-015", (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8"))
-        self.assertIn("Generation is resolved; customer disclosure", self.decision_register)
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("REQ-015", matrix)
+        self.assertIn("accepted response/success screen and acceptance SMS", matrix)
+        self.assertIn("Generation and customer disclosure are resolved", self.decision_register)
+
+    def test_transactional_sms_architecture_is_reconciled_across_product_api_security_and_ux(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        ux = (ROOT / "docs" / "02-ux" / "ADMIN-NOTIFICATIONS-SMS-UX-SPECIFICATION.md").read_text(encoding="utf-8")
+        prd = (ROOT / "docs" / "01-product" / "PRD-BASELINE.md").read_text(encoding="utf-8")
+        security = (ROOT / "docs" / "07-security" / "AUTHENTICATION-AND-SECURITY.md").read_text(encoding="utf-8")
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("request.accepted.customer", architecture)
+        self.assertIn("notification_outbox", architecture)
+        self.assertIn("SMS.ir", architecture)
+        self.assertIn("scheduled report polling", architecture)
+        self.assertIn("DG-SMS-001", architecture)
+        self.assertIn("marketing", architecture.lower())
+        self.assertIn("transactional notification subsystem", prd)
+        self.assertIn("Notifications & SMS", ux)
+        self.assertIn("provider api credentials", security.lower())
+        self.assertIn("SMS-027", matrix)
+        self.assertIn("adminNotificationRetry", self.inventory)
+        self.assertIn("notification_outbox", self.database)
+
+    def test_sms_ir_is_a_preferred_target_not_a_claim_of_live_account_or_webhook(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        self.assertIn("Preferred first integration target: SMS.ir", architecture)
+        self.assertIn("not proof of a client account", architecture)
+        self.assertIn("does not establish a delivery webhook", architecture)
+        self.assertIn("No client account, sender line, plan or credentials are verified", (ROOT / "docs" / "handoff" / "current.md").read_text(encoding="utf-8"))
+
+    def test_sms_templates_fit_provider_parameter_limit_and_avoid_unbounded_variables(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        template_pack = architecture.split("## 10. Persian provider-panel template pack", 1)[1].split("## 11.", 1)[0]
+        for template_id in ("DG-SMS-001", "DG-SMS-002", "DG-SMS-003", "DG-SMS-004", "DG-SMS-005", "DG-SMS-006", "DG-SMS-007"):
+            self.assertIn(template_id, template_pack)
+        self.assertIn("22-character Base58 request reference", template_pack)
+        self.assertIn("at or below 25 characters for SMS.ir", template_pack)
+        self.assertNotIn("{service}", template_pack)
+        self.assertNotIn("{event}", template_pack)
+
+    def test_sms_ir_delivery_is_polled_and_not_misrepresented_as_webhook_supported(self):
+        architecture = (ARCHITECTURE / "PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md").read_text(encoding="utf-8")
+        self.assertIn("GET /v1/send/{messageId}", architecture)
+        self.assertIn("GET /v1/send/pack/{packId}", architecture)
+        self.assertIn("Sandbox API key", architecture)
+        self.assertIn("does not establish a delivery webhook", architecture)
+        self.assertIn("deliveryState", architecture)
 
 
 if __name__ == "__main__":

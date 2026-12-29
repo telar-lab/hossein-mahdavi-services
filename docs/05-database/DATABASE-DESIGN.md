@@ -1,7 +1,7 @@
 # Database Design — HM-SERVICE-001
 
-**Version:** 1.0.0 — reconciled baseline  
-**Status:** Logical model; migrations must wait for architecture and retention decisions.
+**Version:** 1.0.1 — reconciled logical model  
+**Status:** Logical model aligned with accepted ADR-0001 and Phase 1 data contracts; schema implementation may proceed for the defined Phase 1 entities. Policy-dependent retention/deletion automation remains blocked until retention, legal-hold and backup-expiry decisions are approved; no durations or destructive cleanup behavior may be inferred.
 
 ## 1. Design principles
 
@@ -25,15 +25,15 @@ id, category_id nullable, title, slug, summary, description, featured_media_id n
 Status and activation are independent. Only active + published records are public and selectable in the request form.
 
 ### service_requests
-id, request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference with at least 128 bits of entropy; independent of internal id), full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (optional Select; stored representation pending), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), idempotency_payload_fingerprint (HMAC-SHA-256 of canonical normalized allowlisted payload), idempotency_fingerprint_version (canonicalization/key version), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline; reintroduction requires formal owner-approved scope/data-model change.
+id, request_reference (NOT NULL, unique, server-generated cryptographically random opaque reference with at least 128 bits of entropy; fixed 22-character Base58 encoding; independent of internal id), full_name, normalized_phone, service_id (NOT NULL), city, area, address nullable, description nullable, preferred_contact_time nullable (stable enum: morning, midday, afternoon; respectively 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran), idempotency_key_hash (unique, required for public create; SHA-256 of client UUID key), idempotency_payload_fingerprint (HMAC-SHA-256 of canonical normalized allowlisted payload), idempotency_fingerprint_version (canonicalization/key version), status, timestamps, deleted_at. Freeform admin notes are excluded from the Phase 1 schema baseline; reintroduction requires formal owner-approved scope/data-model change.
 
-City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. The UI preference is an optional Select; its choices and persisted representation (absolute datetime vs time window) remain open and must not be guessed. Every accepted request must receive a server-generated, unique, cryptographically random non-guessable `request_reference` with at least 128 bits of entropy, independent of the internal primary key. Generation and persistence are required; customer-facing disclosure and public lookup are not approved. Never expose sequential primary keys or treat the reference alone as authorization. The logical field name `request_reference` is established; physical column naming is finalized with the schema freeze. The idempotency key hash is unique and inserted atomically with the request; store no raw key. The payload fingerprint is an HMAC-SHA-256 using a server-side secret, not an unkeyed hash of low-entropy customer fields. Store its canonicalization/key version with it; never store the secret or log the fingerprint. Retain the matching verification key for the idempotency-record lifetime. These fields let concurrent/retried same-key submissions distinguish a replay from a payload conflict. Exact canonicalization and key-rotation rules must be frozen before implementation.
+City, area and service are required for every submitted request. Generic/no-service requests are excluded from the Phase 1 PRD baseline. service_id must reference a service that is active and published at submission time; preserve historical service linkage and do not cascade-delete requests when content is archived. Address, description and preferred contact time are nullable. The UI preference is an optional Select with stable wire/database enum values `morning`, `midday`, `afternoon`, respectively representing 08:00–12:00, 12:00–16:00, 16:00–20:00 Asia/Tehran; persist the enum, not a date/time booking. Null means no preference. The selection is not an appointment or callback guarantee. Every accepted request must receive a server-generated, unique, cryptographically random non-guessable `request_reference` with at least 128 bits of entropy, encoded as a fixed 22-character Base58 value, independent of the internal primary key. Generation and persistence are required; customer-facing disclosure is approved in the acceptance response/success screen and transactional SMS; no public lookup endpoint is included, and the reference alone is never authorization. Never expose sequential primary keys or treat the reference alone as authorization. The logical field name `request_reference` is established; physical column naming is finalized with the schema freeze. The idempotency key hash is unique and inserted atomically with the request; store no raw key. The payload fingerprint is an HMAC-SHA-256 using a server-side secret, not an unkeyed hash of low-entropy customer fields. Store its canonicalization/key version with it; never store the secret or log the fingerprint. Retain the matching verification key for the idempotency-record lifetime. These fields let concurrent/retried same-key submissions distinguish a replay from a payload conflict. Exact canonicalization and key-rotation rules must be frozen before implementation.
 
-### service_request_attachments — conditional, not in the approved baseline
-This relation and table exist only if the owner explicitly approves customer image uploads for Phase 1. Until then, do not create the table, attachment columns, upload endpoint, storage objects or migrations. If approved, the candidate relation is id, service_request_id, media_file_id, display_order, created_at; FK behavior, private delivery, retention and orphan cleanup must be frozen from verified host capabilities before implementation.
+### service_request_attachments — excluded from Phase 1
+Customer request attachments are excluded from Phase 1. Do not create a request-attachment table, attachment columns, upload endpoint, storage objects or migrations. Reintroduction is a future formal scope/phase change only; it requires verified host/proxy/PHP/total-body/private-storage evidence and a separately reviewed data lifecycle/authorization contract.
 
 ### request_status_histories
-id, service_request_id, actor identity/type (exact representation unresolved), old_status, new_status, note nullable, created_at. Immutable history. Do not treat nullable `changed_by_user_id` alone as a complete actor model. Initial `new` event actor (system vs administrator) remains unresolved; define how actor attribution survives administrator deactivation before freezing schema. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert request + initial `new` event atomically. Each approved status transition and exactly one immutable history event must commit in one transaction; history-write failure rolls back the status change. Use concurrency control so stale updates cannot overwrite newer status.
+id, service_request_id, actor_type enum(system, admin) NOT NULL, actor_user_id nullable FK to administrator users with ON DELETE SET NULL, actor_label_snapshot (short non-PII label), old_status, new_status, note nullable, created_at. Immutable history. Initial new event actor_type=system with actor label «سامانه»; admin-driven transitions actor_type=admin with actor_user_id and label «مدیر». Administrator deactivation revokes sessions but preserves the account/history. If controlled account erasure is required, SET NULL preserves the event and the non-PII role label; no history cascade or hard-delete endpoint. The optional note is scoped to the specific status-change event and is not a general admin-notes field. Insert request + initial `new` event atomically. Each approved status transition and exactly one immutable history event must commit in one transaction; history-write failure rolls back the status change. Use concurrency control so stale updates cannot overwrite newer status.
 
 ### portfolio_projects
 id, title, slug, summary, description, service_id nullable, featured_media_id nullable, project_date nullable, status, display_order, SEO fields, timestamps, deleted_at.
@@ -53,6 +53,18 @@ id, original_name, stored_name, disk, path, MIME type, extension, size_bytes, vi
 ### business_settings
 Singleton configuration for business/display name, owner name, introduction, description, phone numbers, WhatsApp, email, address, city, service areas, hours, coordinates where verified, logo/media references, social links, timestamps. Use structured validated fields; JSON only where it provides clear value.
 
+### notification_templates
+id, event_key, channel, locale, version, canonical template body, nullable provider_template_id, approval/status metadata, timestamps. Unique event_key + channel + locale + version. Provider template IDs are adapter configuration; template changes create a new version and require provider approval where applicable.
+
+### notification_outbox
+id, stable event_key, aggregate_type/id, unique notification_key_hash, recipient_type, protected recipient reference, template_version_id, minimized/encrypted payload snapshot where necessary, delivery status, available_at, lease_expires_at, timestamps. Insert notification intents in the same transaction as the business event; workers deliver asynchronously. Never store provider credentials or unnecessary request PII.
+
+### notification_attempts
+id, notification_id, attempt_number, provider_key, nullable provider_message_id, sanitized provider status/result class, submitted/completed/next_retry timestamps. Unique notification_id + attempt_number. Provider attempts are children of one logical notification; no blind duplicate send after ambiguous provider timeout.
+
+### notification_preferences / suppression
+Phase 1 stores only the suppression/configuration state required for transactional notices. Marketing consent is excluded and must remain a separate future opt-in with purpose, channel, source, timestamp, policy version and revocation history.
+
 ### redirects
 id, source_path, destination_path, status_code (301/302), is_active, timestamps. Unique source path, loop prevention, and safe redirect validation.
 
@@ -60,17 +72,17 @@ id, source_path, destination_path, status_code (301/302), is_active, timestamps.
 
 - Service category → services.
 - Service → service requests and portfolio projects.
-- Service request → status history; attachments only if image-upload scope is explicitly approved.
+- Service request → status history. No request-attachment relation exists in Phase 1.
 - Portfolio project → portfolio images.
 - Article category → articles.
-- Media → content and attachment relations.
+- Media → approved content and gallery relations only. Customer request-attachment relations are excluded from Phase 1.
 - User → content author/uploader and request status history.
 
-Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations; attachment transactions apply only if uploads are approved. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
+Use soft deletion for content where recovery/history matters. Never cascade-delete historical requests because a service is removed. Preserve request status history. Physically delete a media file only when no records reference it and retention rules permit it. Use transactions for multi-record status operations. No customer request-attachment transaction exists in Phase 1. Status updates must use a concurrency-safe conditional update/locking strategy so stale writers cannot overwrite newer state.
 
 ## 4. Data standards
 
-Use unsigned BIGINT or equivalent stable identifiers where supported. Use DECIMAL for future monetary values; do not use floating-point for money. Normalize phone numbers consistently. Store timestamps consistently (UTC recommended) and convert for Persian/Iran display. Use only the canonical PRD status values: new, reviewing, contact_needed, in_progress, completed, cancelled. Validate values and transitions in application logic; the transition graph and reopen rules remain pending owner/client approval. Use JSON only for bounded, evolving settings that do not need relational querying.
+Use unsigned BIGINT or equivalent stable identifiers where supported. Use DECIMAL for future monetary values; do not use floating-point for money. Normalize phone numbers consistently. Store timestamps consistently (UTC recommended) and convert for Persian/Iran display. Use only the canonical PRD status values: new, reviewing, contact_needed, in_progress, completed, cancelled. Validate values and transitions in application logic; the owner-authorized Phase 1 transition graph is: new → reviewing/cancelled; reviewing → contact_needed/in_progress/cancelled; contact_needed → reviewing/in_progress/cancelled; in_progress → contact_needed/completed/cancelled; completed and cancelled are terminal by default. Reopening is not allowed in Phase 1. Use JSON only for bounded, evolving settings that do not need relational querying.
 
 ## 5. Indexes
 
@@ -78,12 +90,43 @@ At minimum review indexes for unique slugs, the eventual unique non-guessable re
 
 ## 6. Privacy and retention
 
-Request data and attachments are private. Define retention period, deletion/anonymization workflow, access logging, and backup retention before Production. Do not log full request payloads or unnecessary personal data. Backups must be access-controlled.
+Request data, notification metadata and audit history are private. Define lawful basis, retention period, deletion/anonymization workflow, access logging and backup retention before Production. Customer request attachments are excluded from Phase 1. Do not log full request payloads or unnecessary personal data. Backups must be access-controlled.
 
 ## 7. Future entities — not Phase 1
 
-Customers/accounts, technicians, appointments, work orders, invoices, payments, products, inventory, equipment, expenses, and notifications are future concepts only. Do not create speculative production tables until separately scoped.
+Customers/accounts, technicians, appointments, work orders, invoices, payments, products, inventory, equipment and expenses remain future concepts only. Transactional notifications are now a Phase 1 product capability with a provider-neutral logical model defined in PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md; implement only after the broader contract/host gates and exact schema/API/test design are complete. Do not create speculative CRM, marketing-campaign or customer-preference tables beyond that bounded notification scope.
 
 ## 8. Acceptance criteria for implementation
 
-Schema supports all agreed Phase 1 journeys; required/optional fields match PRD; FK and delete behavior are explicit; if private request attachments are separately owner-approved, their authorization and lifecycle are protected; status history is immutable and transactional; indexes match queries; migrations run and rollback in tests; no unconfirmed client data is seeded into Production.
+Schema supports all agreed Phase 1 journeys; required/optional fields match PRD; FK and delete behavior are explicit; customer request attachments are excluded from Phase 1; status history is immutable and transactional; indexes match queries; migrations run and rollback in tests; no unconfirmed client data is seeded into Production.
+
+
+## 9. Notification data safeguards
+
+The Phase 1 transactional notification model is specified in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md. Keep outbox intent atomic with the originating request/status transaction; provider delivery remains asynchronous and must never roll back the business transaction. Encrypt/minimize recipient and payload snapshots, avoid storing rendered SMS bodies by default, protect provider credentials outside the database, and define retention/deletion across notification metadata, receipts and backups before Production. This logical addition is a design baseline, not a migration or schema freeze.
+
+
+## 10. Content API field and lifecycle reconciliation — 2026-12-27
+
+The Phase 1 API field contract is represented by OpenAPI 3.1 (62 unique operationIds across 52 paths). This addendum clarifies physical-model boundaries; it does not authorize migrations before host/evidence gates.
+
+- Service lifecycle remains status (draft/published/archived) plus independent is_active. Only published + active rows are publicly visible/selectable. Category is nullable. Service slug changes on published rows require an atomic redirect record.
+- Portfolio projects have optional service relation and project_date, plus featured_media_id. portfolio_images is a relation with media_file_id, alt_text, caption and display_order. Detach deletes only the relation; it never deletes the media_files row/file.
+- Articles have one nullable category_id, not a many-to-many junction. Do not add tags, author account management or multi-category fields in Phase 1.
+- business_settings is a singleton with structured validated fields for business identity, contact methods, address/public visibility, service areas, weekly hours, official social links, logo/Open Graph media and SEO defaults. Avoid an opaque unvalidated settings blob. Verification/approval state is server-controlled and not writable through public/admin settings DTOs.
+- Rich-text description/content fields are stored as content strings only after strict server-side semantic sanitization. Storage alone is not a security boundary; rendering must use sanitized canonical output.
+- media_files rows created by admin content upload are private by default. A staged upload is a private media row with no content relation; no extra staging-purpose/status column is assumed. MIME/decoder, byte/dimension/body limits, processing, orphan cleanup and retention require approved media policy and verified host/proxy/PHP limits. No request attachments.
+- Public media visibility is derived from approved published content relations; a client cannot set a media row public directly. Public URL/cache/CDN delivery remains host-gated. Storage paths, disk names and stored filenames are never API fields.
+- Redirect rows are supporting records for published slug changes. Insert/update the redirect and content slug in one transaction; reject collisions, self-loops and prohibited cycles/chains. Draft-only slug edits do not create public redirects. Next.js resolves redirects; no standalone admin redirect CRUD is in scope.
+
+Customer request-image upload and request-attachment delivery remain excluded: no table, relation, field, endpoint, storage object, UI or migration. The old JPEG/PNG/WebP/5 MB/max-three proposal is unapproved and superseded.
+
+
+## 11. Data lifecycle and privacy alignment — 2026-12-28
+
+The logical entities and relationships in this document must be implemented against the data classification and lifecycle controls in [Data Lifecycle and Privacy Controls](../07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). In particular:
+
+- Request personal fields, status-history notes, idempotency metadata, notification recipients/payload snapshots/attempts, administrator sessions, media metadata, logs and backups have distinct purposes and access boundaries.
+- Request retention, history retention/redaction, idempotency expiry/tombstone behavior, notification/provider receipt retention, legal holds, log retention and backup expiry remain unapproved. No numeric duration or indefinite-retention default is authorized.
+- A future deletion/anonymization workflow must cover linked request history and notification data according to the approved policy. Backup restore must include a tested reconciliation process so previously completed deletions are not silently undone.
+- Do not implement destructive cleanup jobs or automatic retention schedulers until policy values/triggers are approved. This section does not freeze migrations or claim runtime behavior.

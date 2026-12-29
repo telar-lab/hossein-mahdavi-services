@@ -308,3 +308,14 @@ Target WCAG 2.2 AA:
 | Draft preview | Optional, not baseline | Security design required before implementation |
 | Author identity | Not in current scope | Do not invent author profiles |
 | Soft-delete retention | Open | Define data/media retention policy |
+
+
+## 16. OpenAPI contract reconciliation — 2026-12-27
+
+The Phase 1 article module is represented by GET/POST /api/v1/admin/articles, GET/PATCH /api/v1/admin/articles/{id}, explicit publish/unpublish/archive actions and GET /api/v1/admin/article-categories. Public reads are GET /api/v1/articles and /api/v1/articles/{slug}; public category lookup is GET /api/v1/article-categories. Browser presentation remains /blog and /blog/{slug}; /articles is not a public browser route.
+
+The current database model supports one nullable category_id per article. The API and UX must therefore use a single optional category selector, not multi-select chips or category arrays. Adding many-to-many categories requires a formal schema/phase change.
+
+Content is accepted as a string but must be sanitized server-side using the strict semantic allowlist: headings, paragraphs, ordered/unordered lists, safe links, blockquotes, supported tables and approved content-media references. Scripts, inline event handlers, unsafe URL schemes, arbitrary iframes/embeds and raw untrusted HTML are prohibited. Publication requires approved title, slug, summary and content. No fabricated authors, credentials, dates, statistics, quotes, images or claims.
+
+Published slug changes persist redirects atomically; the Next.js server layer resolves them. No author profiles, comments, tags, canonical override, newsletter, auto-posting or AI publishing fields are included. Runtime sanitizer and browser tests remain required.

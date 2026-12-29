@@ -198,3 +198,16 @@ Issue #42 remains open. The client decision request is not sent and no owner app
 - Migrations/application code changed: No.
 - Host/Production accessed: No.
 - Exact-head CI PASS: Not claimed.
+
+
+## 10. Superseding owner-authorized Phase 1 boundary — 2026-12-27
+
+This section supersedes any earlier candidate language in this document that discusses optional customer request attachments, direct multipart request submission, temporary request-upload tokens, private request-attachment delivery or request attachment acceptance as a Phase 1 possibility.
+
+Customer request-image uploads and all request attachment delivery are excluded from Phase 1. Do not create request attachment fields, relation/table, migration, endpoint, storage object, UI control, temporary-upload token, or admin attachment read route. Historical JPEG/PNG/WebP, 5 MB/file and maximum-three proposals are not approved and must not be encoded as limits. Reintroduction requires a formal phase/scope change and a separate privacy, security, database, host and retention review.
+
+The only media upload operation in this phase is POST /api/v1/admin/media for shared content media used by services, portfolio, articles and approved settings assets. It is authenticated + CSRF-protected, private by default, server-inspected and returns safe metadata only. MIME allowlist, byte/dimension/body limits, processing, storage provider, orphan cleanup and retention remain gated by approved content-media policy and verified host/proxy/PHP evidence.
+
+Public media delivery is relation/publication-aware and cannot expose staged/private assets. The exact public URL/cache/CDN route remains host-gated. No standalone media library/purge screen exists. Gallery detach removes only the relation, not the underlying file.
+
+Redirect behavior is a supporting side effect of published service/portfolio/article slug changes: old-path reservation and redirect persistence occur in the same DB transaction as the slug change; collision, self-loop or prohibited chain/cycle rejects the whole mutation; revalidation occurs only after commit. Next.js resolves the path. Manual redirect CRUD remains excluded.

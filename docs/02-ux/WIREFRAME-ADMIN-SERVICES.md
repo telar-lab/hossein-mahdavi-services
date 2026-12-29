@@ -313,3 +313,19 @@ Target WCAG 2.2 AA:
 | Service title snapshot for historical requests | Open | Database/domain decision |
 | Status transition to Archived | Open | Define API/domain rules |
 | Hard delete | Not baseline | Prefer archive/deactivate; separate approval if required |
+
+
+## 15. OpenAPI contract reconciliation — 2026-12-27
+
+The Phase 1 service module is represented by these machine-readable operations:
+- GET/POST /api/v1/admin/services; GET/PATCH /api/v1/admin/services/{id}.
+- POST /api/v1/admin/services/{id}/publish, /unpublish and /archive.
+- PATCH /api/v1/admin/services/{id}/activation.
+- GET /api/v1/admin/service-categories.
+- Public reads: GET /api/v1/services, /api/v1/services/{slug} and /api/v1/service-categories.
+
+The API uses the exact admin allowlist: title, slug, optional category, nullable summary, description, optional featured media, display order and SEO fields. Server-owned status, is_active, IDs and timestamps are not writable through the general content form. New services are draft and inactive. Publication and activation remain separate; only published AND active services are public/selectable. List search is title/slug only; full rich-text content is not searched. Unknown query keys are rejected.
+
+Rich text is a string at the wire boundary but must be server-sanitized against the strict semantic allowlist recorded in the API Field Contract Register. No scripts, inline event handlers, unsafe protocols, arbitrary iframes/embeds or raw untrusted HTML. Slug uniqueness is enforced server-side; changing a published slug persists a redirect atomically with the resource update. The redirect resolver is a Next.js server-layer behavior, not a standalone admin CRUD screen.
+
+No hard-delete flow, category CRUD screen, fake analytics or fabricated service content is introduced. This is contract alignment; runtime API, sanitizer, redirect transaction and UI implementation remain separate work.
