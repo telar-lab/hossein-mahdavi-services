@@ -15,3 +15,12 @@ The nine project-local pilot Skills were read in full for this release continuat
 - Central PR #27 is still Draft and is not an approved/released Skill source. Do not sync its moving contents into this repository.
 - The local Skills are workflow guidance only. They do not override AGENTS.md, PROJECT_RULES.md, project contracts, POL-19 hosted-runner policy, security boundaries or explicit release authorization.
 - Release-specific application: exact-SHA evidence is required; PASS/FAIL/BLOCKED/NOT RUN must remain distinct; no test weakening; rendered visual/accessibility evidence is separate from build evidence; Production publication requires an authorized target, explicit approval, staging and rollback readiness.
+
+
+## Central Skill inventory recheck — 2026-12-29
+
+The immutable company baseline at SHA 66d6cc02784a8145c165dcae26908dd74da2dedc and its governing standards were re-read for this CMS integration. The relevant standards are product-management, ux-ui-engineering, software-architecture, frontend-engineering, backend-engineering, quality-engineering, security-engineering, documentation-engineering and release-management, together with the company policies for design/UX, QA, privacy/security, documentation and release gates.
+
+A read-only inventory check of the current central main tree found 13 SKILL.md files, while docs/17-skills-governance.md catalogues 12; the additional agent-operating-protocol skill is not listed in that catalogue. Central PR #27's expanded 15-Skill catalogue remains Draft and is not an approved source. This discrepancy is recorded for central Skills governance follow-up; it does not authorize project-local synchronization.
+
+Dama Gostar continues to use its nine project-local pilot Skills pinned to 75b163b47a2a2ab358ecffee4de447a2992a29cb. Their role in PR #88 is workflow guidance only: product design preflight, UX/content integrity, design-system consistency, SSR/typed frontend, visual QA, risk-based testing, security review, documentation traceability and release gates. No skill grants permission to publish content, enable customer intake, activate providers, deploy, merge or accept residual risk.
