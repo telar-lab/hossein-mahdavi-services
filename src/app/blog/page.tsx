@@ -5,20 +5,22 @@ import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { formatPublishedDate, getPublicArticles, estimateReadingMinutes } from "@/lib/public-content";
 
 export const dynamic = "force-dynamic";
-const canonical = getCanonicalUrl("/blog");
-const indexingEnabled = isPublicIndexingEnabled();
-
-export const metadata: Metadata = {
-  title: "دانش و راهنمای تأسیسات ساختمان",
-  description: "راهنماهای منتشرشده و بازبینی‌شده درباره سیستم‌های مکانیکی ساختمان.",
-  alternates: canonical ? { canonical } : undefined,
-  robots: { index: indexingEnabled, follow: indexingEnabled },
-  openGraph: {
-    type: "website",
-    title: "دانش و راهنمای تأسیسات ساختمان | دما گستر",
-    description: "راهنماهای کاربردی برای شناخت بهتر سیستم‌های سرمایش، گرمایش و تأسیسات ساختمان.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const articles = await getPublicArticles();
+  const canonical = getCanonicalUrl("/blog");
+  const indexing = isPublicIndexingEnabled() && articles.length > 0;
+  return {
+    title: "دانش و راهنمای تأسیسات ساختمان",
+    description: "راهنماهای منتشرشده و بازبینی‌شده درباره سیستم‌های مکانیکی ساختمان.",
+    alternates: canonical ? { canonical } : undefined,
+    robots: { index: indexing, follow: indexing },
+    openGraph: {
+      type: "website",
+      title: "دانش و راهنمای تأسیسات ساختمان | دما گستر",
+      description: "راهنماهای کاربردی برای شناخت بهتر سیستم‌های سرمایش، گرمایش و تأسیسات ساختمان.",
+    },
+  };
+}
 
 export default async function BlogPage() {
   const articles = await getPublicArticles();
