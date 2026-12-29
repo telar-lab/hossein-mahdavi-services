@@ -131,7 +131,9 @@ export function getSitePresentation(state: PublicSettingsState): SitePresentatio
     socialLinks: data.social_links.filter((link) => {
       try {
         const url = new URL(link.url);
-        return url.protocol === "https:" && Boolean(link.platform.trim());
+        const hostname = url.hostname.toLowerCase();
+        const localHost = hostname === "localhost" || hostname.endsWith(".localhost") || hostname.endsWith(".local") || hostname.endsWith(".internal");
+        return url.protocol === "https:" && !url.username && !url.password && !localHost && hostname.includes(".") && Boolean(link.platform.trim());
       } catch {
         return false;
       }
