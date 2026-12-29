@@ -4,7 +4,11 @@
 **Review date:** 2026-12-29  
 **Scope:** Phase 1 media upload, storage, administration, public gallery delivery and deletion.
 
-## 1. Current implementation state
+## 1. Phase 1 scope boundary
+
+This architecture covers **admin content media only** for approved services, articles, settings and portfolio galleries. Customer request-image uploads and request-attachment delivery are explicitly excluded from Phase 1. Do not create request-attachment fields, tables, endpoints, storage objects, tests or UI. This document does not reopen that exclusion.
+
+## 2. Current implementation state
 
 - Laravel `MediaController::upload` returns HTTP 503 with `Cache-Control: private, no-store`.
 - The current endpoint does not read, store, transform or expose uploaded bytes.
@@ -12,7 +16,7 @@
 - Service/article/portfolio models contain future-facing media references, but these do not constitute a working secure media pipeline.
 - Public CMS routes must not expose direct storage paths or infer a public URL from an unverified disk.
 
-## 2. Required security boundary
+## 3. Required security boundary
 
 The media pipeline must use a private storage disk outside the web document root. Public access must be mediated by an application route that resolves an approved media record by opaque ID; direct filesystem paths, original filenames and storage URLs must never be exposed.
 
@@ -31,7 +35,7 @@ Required upload controls:
 11. Implement deletion/revocation and backup-expiry behavior; deleting a CMS reference must not leave an unintended public file.
 12. Never log file bytes, original names, private paths, EXIF data or user-supplied content.
 
-## 3. Required media state machine
+## 4. Required media state machine
 
 `quarantined → scanned_clean → review_approved → published`
 
@@ -43,7 +47,7 @@ Terminal or blocked states: `rejected`, `revoked`, `deleted`, `scan_unavailable`
 - A public media item must be referenced by an active published service/article/portfolio record and pass the media publication gate.
 - No state may be changed to public by a direct client-supplied boolean.
 
-## 4. Storage and hosting gates
+## 5. Storage and hosting gates
 
 Before choosing a disk or enabling upload, apply the recorded host capability register at [AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md](./AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md). The host dossier records cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git over HTTPS, File Manager and full/partial backups. It records a one-minute minimum cron interval but does not prove Dama-specific command execution. Persistent workers are not assumed. The following still must be verified on the actual Dama cPanel account:
 
@@ -58,7 +62,7 @@ Before choosing a disk or enabling upload, apply the recorded host capability re
 
 No exact path, disk driver, file-size limit or host capability is assumed.
 
-## 5. Gallery and public delivery
+## 6. Gallery and public delivery
 
 - Admin gallery lists only Dama media records and shows status, usage references and review state.
 - Public services/articles/portfolio may receive only media records in `published` state.
@@ -67,7 +71,7 @@ No exact path, disk driver, file-size limit or host capability is assumed.
 - Unavailable, revoked, unscanned or unreviewed media returns a neutral 404/410 response.
 - Public CMS feature flag remains off until the complete media and content gates are proven.
 
-## 6. Implementation sequence
+## 7. Implementation sequence
 
 1. Approve MIME, byte-size, pixel-dimension, rate-limit and retention values.
 2. Verify private storage and host isolation on AzarOnline; record exact non-secret capability evidence.
@@ -78,6 +82,6 @@ No exact path, disk driver, file-size limit or host capability is assumed.
 7. Implement gallery UI and accessibility checks.
 8. Prove backup/restore, deletion, revocation, Staging and manual G4.
 
-## 7. Release boundary
+## 8. Release boundary
 
 Until the above gates are satisfied, media upload and delivery remain unavailable. This design document does not authorize file uploads, public image URLs, storage provisioning or production activation.
