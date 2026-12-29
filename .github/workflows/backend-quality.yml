@@ -40,7 +40,7 @@ jobs:
         run: composer validate --no-check-publish
       - name: Install locked dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Audit resolved dependencies
+      - name: Audit locked dependencies
         run: composer audit --locked
       - name: Run domain unit tests
         run: composer test
@@ -74,9 +74,9 @@ jobs:
           php-version: "8.4"
           extensions: mbstring, pdo_mysql, xml, curl, fileinfo
           coverage: none
-      - name: Resolve declared dependencies for this CI run
-        run: composer update --no-interaction --prefer-dist --no-progress
-      - name: Audit resolved dependencies
+      - name: Install locked dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Audit locked dependencies
         run: composer audit --locked
       - name: Run feature and unit tests against MySQL 8
         env:
