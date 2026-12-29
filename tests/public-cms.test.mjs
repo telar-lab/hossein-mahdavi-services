@@ -55,9 +55,9 @@ test("public listings use CMS data and retain honest empty states", async () => 
   assert.match(services, /getPublicServices/);
   assert.match(services, /جزئیات خدمات در حال آماده‌سازی است/);
   assert.match(blog, /getPublicArticles/);
-  assert.match(blog, /مقاله تأییدشده‌ای برای انتشار وجود ندارد/);
+  assert.match(blog, /در حال حاضر مقاله‌ای برای نمایش در دسترس نیست/);
   assert.match(portfolio, /getPublicPortfolio/);
-  assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
+  assert.match(portfolio, /در حال حاضر پروژه‌ای برای نمایش در دسترس نیست/);
   for (const page of [services, blog, portfolio]) assert.match(page, /dynamic = "force-dynamic"/);
 });
 
