@@ -163,7 +163,8 @@ test("footer provides a responsive brand, navigation and verified contact hierar
 });
 
 test("public indexing is gated and empty or inactive routes are not indexable", async () => {
-  const layout = await read("../src/app/layout.tsx");
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
   const origin = await read("../src/lib/site-origin.ts");
   const robots = await read("../src/app/robots.ts");
   const sitemap = await read("../src/app/sitemap.ts");
@@ -171,7 +172,8 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   const blog = await read("../src/app/blog/page.tsx");
   const services = await read("../src/app/services/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(layout, /isPublicIndexingEnabled\(\)/);
+  assert.match(home, /isPublicIndexingEnabled\(\)/);
+  assert.match(contact, /isPublicIndexingEnabled\(\)/);
   assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
