@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { estimateReadingMinutes, formatPublishedDate, getPublicArticle, getPublicArticles } from "@/lib/public-content";
-import { site } from "@/lib/site";
+import { getPublicSitePresentation } from "@/lib/public-content";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.title,
       description: article.summary,
       publishedTime: article.published_at ? new Date(article.published_at).toISOString() : undefined,
-      siteName: site.name,
+      siteName: (await getPublicSitePresentation()).name,
       locale: "fa_IR",
     },
     twitter: { card: "summary", title: article.title, description: article.summary },
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [article, allArticles] = await Promise.all([getPublicArticle(slug), getPublicArticles()]);
+  const [article, allArticles, siteInfo] = await Promise.all([getPublicArticle(slug), getPublicArticles(), getPublicSitePresentation()]);
   if (!article) notFound();
   if ("redirect_to" in article) redirect("/blog/" + article.redirect_to);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
@@ -97,7 +97,7 @@ export default async function ArticleDetailPage({ params }: Props) {
       <section className="article-contact-band">
         <div className="container">
           <div><p className="eyebrow">A QUESTION ABOUT YOUR BUILDING?</p><h2>برای بررسی نیاز ساختمان، گفت‌وگو را از اطلاعات واقعی شروع کنید.</h2><p>شرح نشانه‌ها و نوع سیستم، به شروع یک گفت‌وگوی دقیق‌تر کمک می‌کند.</p></div>
-          <a className="button button-light" href={site.phoneHref}>تماس با دما گستر</a>
+          {siteInfo.phoneHref ? <a className="button button-light" href={siteInfo.phoneHref}>تماس با دما گستر</a> : null}
         </div>
       </section>
     </>
