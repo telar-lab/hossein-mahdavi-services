@@ -9,6 +9,7 @@ import { navigation, site } from "@/lib/site";
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const requestIntakeEnabled = process.env.NEXT_PUBLIC_REQUEST_INTAKE_ENABLED === "true";
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
+          {requestIntakeEnabled ? <Link className="header-request" href="/request-service">ثبت درخواست خدمات</Link> : null}
           <a className="header-call" href={site.phoneHref} aria-label={"تماس مستقیم با " + site.name}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 8.2 4l2 4.5-2.1 1.7a15 15 0 0 0 5.7 5.7l1.7-2.1 4.5 2-.5 3.2a2 2 0 0 1-2.2 1.7A16.5 16.5 0 0 1 3.3 6.7 2 2 0 0 1 5 4.5Z" /></svg>
             <span>تماس</span>
