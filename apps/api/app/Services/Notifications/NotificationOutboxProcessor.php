@@ -131,6 +131,9 @@ final class NotificationOutboxProcessor
                 ->where('status', 'pending')
                 ->where('available_at', '<=', $now)
                 ->whereNotNull('template_version_id')
+                ->where(function ($query) use ($now): void {
+                    $query->whereNull('lease_expires_at')->orWhere('lease_expires_at', '<=', $now);
+                })
                 ->orderBy('id')
                 ->limit($limit * 10);
 
