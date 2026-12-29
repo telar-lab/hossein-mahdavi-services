@@ -236,3 +236,12 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #88's later branch commits are documentation-only. Documentation-only head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a passed Web, Browser and Documentation Integrity. No product code changed after the verified code head.
 - CMS API runtime integration remains unverified because the public flag is false and no API_BASE_URL is configured in CI. Live API/Staging evidence remains required.
 - Estimated technical implementation is now approximately 75–80%; release readiness remains materially lower. Issue #42 stays OPEN/BLOCKING.
+
+
+## Consolidated worker/privacy/host checkpoint — 2026-12-29
+
+- PR #89 verified product-code head 50da136c9b332c7ebdb4f32ed864db071447c8e5: PHP 8.4.29 and MySQL 8.0.34 each passed 75 tests / 2,313 assertions; Documentation Integrity passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5.
+- MySQL 8.0.34 is pinned to match the recorded AzarOnline host version. The worker remains manual and fail-closed; provider registry empty, delivery guard denies all sends, no cron/persistent worker.
+- PR #88 current docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity; code head remains 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
+- New privacy, private-media and host-capability registers document actual data and remaining controls. Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced.
+- Host dossier: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups, one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and isolation remain unverified.
