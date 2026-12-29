@@ -308,3 +308,12 @@ These references support general privacy/security and provider-integration desig
 - Provider version drift: pin the tested API contract and record date/version evidence. Re-check the official documentation before implementation and whenever provider behavior changes. SMS.ir's documented parameter-value limit is 25 characters; this is why request_reference is encoded as 22 Base58 characters and free-form service labels are not template variables.
 
 Official source: https://sms.ir/rest-api/ (service-line Verify, X-API-KEY, report endpoints, Sandbox, and provider/delivery status codes).
+
+
+## Worker-core implementation update — 2026-12-29
+
+Draft PR #89 adds a provider-neutral outbox processor and manual Artisan command. It uses bounded batches, MySQL row locking with SKIP LOCKED, five-minute leases, expired-lease recovery, three attempts and 60/300/900-second retry backoff. It requires a registered idempotent provider adapter, verified sandbox/production connection, enabled and approved event rule, approved template/provider-template mapping, and an explicit delivery guard.
+
+The production provider registry is empty. The production delivery guard is fail-closed and denies all sends until consent, privacy/retention and numeric rate-limit controls are approved and implemented. Customer outbox records currently do not contain explicit SMS consent, so they remain ineligible. No real provider adapter, credentials, sender line, scheduler/cron or live send is present. The command is manual only; scheduling remains blocked pending AzarOnline host execution verification.
+
+Exact-head PHP 8.4/MySQL 8 and Documentation CI for PR #89 are pending. This is worker infrastructure foundation, not provider readiness or release authorization.
