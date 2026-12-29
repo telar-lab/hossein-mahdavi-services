@@ -102,14 +102,14 @@ Acceptance:
 **Goal:** Complete provider integration in sandbox while keeping real delivery disabled until exact authorization.
 
 Tasks:
-1. Verify current official SMS.ir API contract, account ownership, commercial plan, sender line, credentials and provider terms, including explicit confirmation of provider-side idempotency support and ambiguous-timeout behavior. The worker contract requires idempotent dispatch; do not assume the provider supports an idempotency key.
+1. Verify the client-selected provider's current official API contract (SMS.ir only if the client confirms it), account ownership, commercial plan, sender line, credentials and provider terms, including explicit confirmation of provider-side idempotency support and ambiguous-timeout behavior. The worker contract requires idempotent dispatch; do not assume any provider supports an idempotency key.
 2. Confirm Persian template content, provider template IDs, variable restrictions and approval state.
 3. Implement the SMS.ir adapter with bounded timeouts, safe error mapping, provider-side idempotency and report polling.
 4. Implement verified internal recipient workflow and explicit customer consent mapping.
 5. Add sandbox connection checks and test sends only to explicitly verified test recipients after exact approval.
 6. Verify Dama-specific cron execution, PHP binary, environment, working directory, output, overlap and schedule behavior on Staging; do not assume persistent workers.
 7. Keep provider registry empty and delivery guard deny-all until legal/privacy/rate-limit and provider gates pass.
-8. Record retry/reconciliation behavior for ambiguous provider timeouts and provider report polling. If SMS.ir cannot guarantee provider-side idempotency, do not register it in the current worker registry; redesign the adapter/worker policy to park ambiguous outcomes for manual reconciliation rather than blind resend.
+8. Record retry/reconciliation behavior for ambiguous provider timeouts and provider report polling. If the selected provider cannot guarantee provider-side idempotency, do not register it in the current worker registry; redesign the adapter/worker policy to park ambiguous outcomes for manual reconciliation rather than blind resend.
 
 Acceptance:
 - Adapter contract, idempotency, template mapping and failure modes are tested.
