@@ -88,3 +88,34 @@ test("CMS server origin cannot fall back to a browser-visible API variable", asy
   assert.doesNotMatch(helper, /NEXT_PUBLIC_API_BASE_URL/);
   assert.match(helper, /if \(!isPublicCmsEnabled\(\)\) return null/);
 });
+
+
+test("public business settings are fetched only on the server and use the explicit CMS gate", async () => {
+  const helper = await read("../src/lib/public-content.ts");
+  const site = await read("../src/lib/site.ts");
+  const layout = await read("../src/app/layout.tsx");
+  assert.match(helper, /getPublicSettings/);
+  assert.match(helper, /\/settings\/public/);
+  assert.match(helper, /status: "disabled"/);
+  assert.match(helper, /status: "unavailable"/);
+  assert.match(helper, /getPublicSitePresentation/);
+  assert.match(layout, /getPublicSitePresentation/);
+  assert.match(site, /safePhoneHref/);
+  assert.match(site, /safeWhatsAppUrl/);
+  assert.match(site, /url\.protocol === "https:"/);
+  assert.match(site, /state\.status === "unavailable"/);
+});
+
+test("global shell and public contact surfaces use approved CMS settings without unsafe links", async () => {
+  const frame = await read("../src/components/site-frame.tsx");
+  const header = await read("../src/components/site-header.tsx");
+  const footer = await read("../src/components/site-footer.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
+  const home = await read("../src/app/page.tsx");
+  for (const file of [frame, header, footer, contact, home]) assert.match(file, /siteInfo/);
+  assert.match(header, /siteInfo\.phoneHref/);
+  assert.match(footer, /siteInfo\.phoneHref/);
+  assert.match(contact, /siteInfo\.socialLinks/);
+  assert.match(contact, /rel="noopener noreferrer"/);
+  assert.match(home, /getPublicSitePresentation/);
+});
