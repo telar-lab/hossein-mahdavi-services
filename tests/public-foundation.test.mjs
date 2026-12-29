@@ -357,7 +357,7 @@ test("shared brand and social metadata use the approved cooling/heating scope", 
   assert.ok(header.includes('aria-label={siteInfo.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}'));
   assert.doesNotMatch(header, /خدمات تأسیسات ساختمانی/);
   assert.ok(layout.includes("twitter: {"));
-  assert.ok(layout.includes('const title = siteInfo.name + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
+  assert.ok(layout.includes('const title = siteInfo.siteTitle + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
   assert.doesNotMatch(layout, /خدمات تأسیسات ساختمان/);
   assert.ok(services.includes("دما گستر / سیستم‌های مکانیکی ساختمان"));
   assert.ok(!services.includes("دما گستر / خدمات ساختمانی"));
