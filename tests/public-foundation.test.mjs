@@ -25,7 +25,7 @@ test("root document declares Persian language and RTL direction", async () => {
   const layout = await read("../src/app/layout.tsx");
   const frame = await read("../src/components/site-frame.tsx");
   assert.match(layout, /<html lang="fa" dir="rtl">/);
-  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(layout, /<SiteFrame siteInfo=\{siteInfo\}>\{children\}<\/SiteFrame>/);
   assert.match(frame, /<main id="main-content"/);
 });
 
@@ -134,7 +134,7 @@ test("navigation exposes the current route and uses an accessible controlled mob
   assert.match(header, /useRef<HTMLButtonElement>\(null\)/);
   assert.match(header, /ref=\{menuToggleRef\}/);
   assert.match(header, /menuToggleRef\.current\?\.focus\(\)/);
-  assert.match(header, /href=\{site\.phoneHref\}/);
+  assert.match(header, /href=\{siteInfo\.phoneHref\}/);
   assert.match(css, /\.mobile-menu-panel nav a\[aria-current=page\]/);
 });
 
@@ -156,8 +156,8 @@ test("footer provides a responsive brand, navigation and verified contact hierar
   assert.match(footer, /footer-primary-contact/);
   assert.match(footer, /footer-navigation/);
   assert.match(footer, /footer-contact/);
-  assert.match(footer, /site\.phone/);
-  assert.match(footer, /site\.hours/);
+  assert.match(footer, /siteInfo\.phone/);
+  assert.match(footer, /siteInfo\.hours/);
   assert.match(css, /\.footer-main/);
   assert.match(css, /@media\(max-width:640px\)/);
 });
