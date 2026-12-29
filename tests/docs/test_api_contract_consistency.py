@@ -76,6 +76,11 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertIn("Customer request-image attachments are excluded from Phase 1", self.api_contract)
         self.assertIn("Customer request-image attachments are excluded from Phase 1", self.openapi)
         self.assertIn("Customer request attachments are excluded from Phase 1", self.field_contract)
+        matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
+        self.assertIn("MED-001–009 are retired historical IDs", matrix)
+        self.assertIn("Customer request-image uploads and all request-attachment delivery are excluded from Phase 1", matrix)
+        self.assertNotIn("unless explicitly owner-approved", matrix)
+        self.assertNotIn("unless owner-approved", matrix)
         self.assertNotIn("- `attachments[]`", self.field_contract.split("### 3.3 Admin request detail DTO", 1)[1].split("### 3.4", 1)[0])
 
     def test_decision_register_does_not_reintroduce_request_upload_defaults(self):
@@ -177,7 +182,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
         self.assertNotIn("max 5 MB each, max 3 remain provisional", self.field_contract)
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("versioned HMAC-SHA-256 fingerprint", matrix)
-        self.assertIn("No file type/count/size limit or transport is selected", matrix)
+        self.assertIn("Customer request-image uploads and all request-attachment delivery are excluded from Phase 1", matrix)
+        self.assertIn("MED-001–009 are retired historical IDs", matrix)
 
     def test_security_and_operations_matrix_cover_deactivation_recovery_and_sensitive_idempotency_logs(self):
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
@@ -208,7 +214,8 @@ class ApiContractConsistencyTests(unittest.TestCase):
         matrix = (DOCS / "PHASE-1-CONTRACT-TEST-MATRIX.md").read_text(encoding="utf-8")
         self.assertIn("request.accepted.customer", architecture)
         self.assertIn("notification_outbox", architecture)
-        self.assertIn("SMS.ir", architecture)
+        self.assertIn("No vendor is selected by this document", architecture)
+        self.assertIn("SMS.ir is the preferred first integration target", architecture)
         self.assertIn("scheduled report polling", architecture)
         self.assertIn("DG-SMS-001", architecture)
         self.assertIn("marketing", architecture.lower())
