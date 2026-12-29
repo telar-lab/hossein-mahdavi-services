@@ -201,3 +201,15 @@ This addendum supersedes only the dated evidence notes above; it does not mark u
 - PR #88 adds server-side CMS integration behind PUBLIC_CMS_CONTENT_ENABLED=false. Its exact-head CI is pending; no new control is marked Verified. Editorial review remains a content governance gate and is not yet enforced by a dedicated CMS approval record.
 
 Overall conformance remains PARTIAL. No Production readiness claim is made.
+
+
+## Exact-head control recheck — 2026-12-29
+
+- DEV-03 / QA-02: PR #86 prior exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions on PHP 8.4.29 and MySQL 8.0.46, including read-boundary HTML sanitization regression. Current synchronized PR #86 head e060a1ded5363154f65425bb74b0a9e9c377cbc3 has PHP 8.4 SUCCESS and MySQL 8 integration running; do not mark current head fully Verified yet.
+- PR #87 current head c93f36ac1c4b08940fd1365947953bffda6f407e: Web and Docs SUCCESS; Browser running. PR #88 current head 39c735be31492f590dd38accc106ff2c63f3bfc0: exact-head checks pending. Earlier PR #88 head a72299209e662d3b649f3b6129297886bf3baf6b passed Web Quality (59 tests, zero dependency vulnerabilities, lint/typecheck/build) and Docs; Browser was cancelled after subsequent synchronization.
+- SEC-01/SEC-03/OPS-02/OPS-03/OPS-05 remain open for lawful basis/privacy/retention, numeric abuse limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
+- Notification provider is unselected; API provider fields are nullable and Admin UI displays «انتخاب نشده». SMS.ir is a preferred candidate only. No account/line/credentials/approved template or live delivery.
+- Content governance remains open: eight L2 articles are Pending Technical Review and CMS schema has no independent qualified-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains false.
+- Company Skills v2 PR #42 contains 50 Skills but remains Draft; Issue #54 Level C and specialist/owner approvals remain open. Project adoption remains pinned to the nine-skill pilot.
+
+Overall conformance remains PARTIAL. No Production readiness claim is made.
