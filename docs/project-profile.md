@@ -295,3 +295,12 @@ The initial 2026-12-12 repository/branch snapshot above is historical and is sup
 - Owner-confirmed shared host: AzarOnline cPanel account/server used by Otragh. Node/Passenger/SSR and process/filesystem isolation remain unverified. Dama paths, DB, secrets and data remain separate. Domain/DNS are deferred to final release.
 - Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric rate limits/session recovery, host runtime/isolation, private media, worker/provider, backup/restore, manual G4, Staging and release authorization.
 - No merge, deployment, DNS mutation, provider activation or live customer intake occurred.
+
+
+## Current continuation snapshot — 2026-12-29
+
+Current candidate PR chain: #79, #85, #86, #87 and #88; all remain Draft/open/unmerged. Latest exact-head status is in docs/00-project-overview/PROJECT-STATUS.md v2.9.7 and docs/handoff/current.md. PR #86's prior exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions; the later provider-neutral/base-synchronized head e060a1ded5363154f65425bb74b0a9e9c377cbc3 has PHP 8.4 PASS and MySQL integration running. PR #87 Web/Docs passed and Browser is running. PR #88's latest head 39c735be31492f590dd38accc106ff2c63f3bfc0 awaits exact-head CI.
+
+Public CMS integration remains behind PUBLIC_CMS_CONTENT_ENABLED=false. Public request intake remains disabled. No SMS provider is selected; SMS.ir is a preferred candidate only. The eight articles remain Pending Technical Review, and no separate technical-review approval record is enforced by CMS. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
+
+Company Skills v2 candidate PR #42 has 50 Skills and remains Draft/unapproved; Issue #54 Level C, specialist review and fresh owner approval remain outstanding. Dama continues to use its nine pinned project-local pilot Skills without adopting the candidate.
