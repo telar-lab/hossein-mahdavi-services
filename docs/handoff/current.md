@@ -42,10 +42,10 @@ The central Company Skills v2 candidate is PR #42 at caea7a23b4b7f8e1c84561516a2
 
 ### Current next actions
 
-1. Complete Documentation Integrity on the final docs-only PR #88 head and reconcile the latest head in status/Notion.
-2. Update Issue #42 and Notion with exact final evidence.
-3. Continue the safe worker/media design and implementation slices only where provider, privacy, host and storage gates permit; do not activate real services.
-4. Keep Issue #42 open until legal/privacy/retention, numeric rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock, backup/restore, Staging and manual G4 are evidenced.
+1. Continue worker-core validation in Draft PR #89; keep the provider registry empty and delivery guard fail-closed.
+2. Update Issue #42 and Notion with the PR #89 exact-head evidence after CI completes.
+3. Continue the safe private-media design only where privacy, host and storage gates permit; do not activate real services.
+4. Keep Issue #42 open until legal/privacy/retention, numeric rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, provider adapter, Composer Lock, backup/restore, Staging and manual G4 are evidenced.
 
 ## 2. Phase 1 product boundary
 
