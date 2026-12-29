@@ -5,7 +5,6 @@ import { ArticleArtwork } from "@/components/article-artwork";
 import { site } from "@/lib/site";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicServices, plainText } from "@/lib/public-content";
-import { isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
