@@ -127,3 +127,19 @@ This profile is not a client acceptance record, production readiness declaration
 - It does **not** authorize speculative modules/tables/screens, microservices, queues, integrations or future workflows. It requires modular-monolith boundaries, stable/versioned contracts, data/history preservation, migration compatibility, centralized authorization, provider adapters when needed, and an evolution checklist for every material Phase 1 design.
 - Database Design principles now explicitly require future-phase-safe schema evolution (commit `f8781fa0be98032e1fead8346fd52b29e33906b0`).
 - This is a design standard, not evidence that the current application already conforms. Backend implementation remains blocked by contract, hosting, security/privacy, G4 and CI evidence gates.
+
+
+## Current implementation evidence — 2026-12-29
+
+The initial 2026-12-12 repository snapshot above is historical. Current candidate branches now include:
+- Public Next.js website PR #79.
+- API contract PR #85 and Laravel 13/PHP 8.4/MySQL backend PR #86.
+- Admin console PR #87.
+- Public CMS reads PR #88; a later exact-head update also connects public business settings to the server-rendered global shell and contact surfaces.
+- Provider-neutral notification worker and committed Composer lock PR #89.
+
+PR #89 exact code head 20e08015607983848b5b1ce8e81720083832a52a passed PHP 8.4.29 and MySQL 8.0.34 with 77 tests / 2,324 assertions each; Composer audits reported no advisories. Documentation Integrity passed on docs-only head 249b948c45f3b4c0b8eff0b97bc837a0339bbab0. All listed PRs remain Draft/open/unmerged.
+
+The worker has no real provider adapter; the production registry is empty and default delivery guard denies all sends. Customer request intake and public CMS are default-off. Customer request attachments remain excluded. Admin content-media is not implemented. Host SSR, cron, private storage, restore and Dama/Otragh isolation remain unverified. Legal basis, consent, retention, deletion, field encryption, numeric abuse limits, Staging, manual G4 and client acceptance remain open.
+
+See the dated Project Status, Current Handoff and docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md for current tasks. No merge or deployment is claimed.
