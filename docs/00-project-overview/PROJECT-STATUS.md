@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.9  
+**Version:** 3.0.0  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -831,3 +831,41 @@ Issue #42 remains OPEN/BLOCKING for: approved lawful basis/privacy notice/retent
 ## Documentation-only branch head verification — 2026-12-29
 
 After the verified CMS code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e, documentation-only updates advanced PR #88 to head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a. Exact-head Web Quality, Browser Quality and Documentation Integrity all passed on 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a. No product code changed after the verified code head. PR #88 remains Draft/open/unmerged.
+
+
+## Consolidated Phase 1 and security checkpoint — 2026-12-29
+
+### Exact-head PR state
+
+| PR | Verified code head | Validation | Current state |
+|---|---|---|---|
+| #79 | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser, Docs PASS | Draft/open/unmerged |
+| #85 | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs PASS | Draft/open/unmerged |
+| #86 | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS | Draft/open/unmerged |
+| #87 | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+| #88 | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 | Web 61 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+| #89 | code 50da136c9b332c7ebdb4f32ed864db071447c8e5; docs 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5 | PHP 8.4.29 + MySQL 8.0.34: 75 tests / 2,313 assertions PASS on both; Docs PASS | Draft/open/unmerged |
+
+PR #88's code and docs checks prove the public CMS's fail-closed behavior, SSR build, route handling, empty states and browser UX; no live Laravel-to-Next Staging integration is claimed. PR #89's MySQL CI is pinned to 8.0.34, matching the recorded AzarOnline host version.
+
+### Notification worker boundary
+
+PR #89 adds a provider-neutral worker core: bounded batch claims, MySQL SKIP LOCKED, five-minute leases, expired-lease recovery, three attempts and 60/300/900-second backoff. It requires a registered idempotent provider, verified connection, approved event/template mapping and delivery guard. Production registry is empty and default guard denies every real send. The command is manual; no cron entry or persistent worker is registered. No provider, credentials, sender line or live SMS.
+
+### Privacy and media findings
+
+- New data privacy/retention register documents actual data fields and unresolved legal basis, consent, encryption, retention, deletion, processor and backup gaps.
+- Service-request identity/contact fields are ordinary database columns; application-level field encryption is not evidenced. Database encryption at rest is not verified. Do not claim these fields are encrypted.
+- Public request intake remains disabled by default; SMS consent is not collected. No real customer intake is authorized.
+- Private media security architecture is documented; upload/delivery remains unavailable pending private storage, scanning, review, host path and deletion evidence.
+- Eight educational articles remain Pending Technical Review; the CMS does not yet enforce a separate qualified-review approval record.
+
+### Host capability register
+
+Recorded AzarOnline capabilities: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git over HTTPS, File Manager, full/partial backups and a one-minute minimum cron interval. Dama-specific cron execution, Node.js/Passenger/Next SSR, private storage/symlinks, upload limits, image processing, backup restore, disk quota and Dama/Otragh process/filesystem/backup isolation remain unverified. Domain purchase and DNS finalization remain deferred.
+
+### Remaining release blockers
+
+Issue #42 remains OPEN/BLOCKING for approved lawful basis/privacy notice/retention/deletion, field-level encryption and key management, explicit SMS consent, numeric rate limits/session recovery, host SSR and process/filesystem isolation, private media implementation, provider adapter/credentials, Composer Lock and locked install, backup/restore, Staging/rollback, manual G4, independent review and client acceptance. No PR merge, deployment, DNS mutation, SMS activation or customer intake activation occurred.
+
+**Technical implementation estimate:** approximately 75–80%. This is not a release-readiness percentage.
