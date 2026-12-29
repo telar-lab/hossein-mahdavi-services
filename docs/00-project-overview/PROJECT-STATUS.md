@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.8  
+**Version:** 2.9.9  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -826,3 +826,8 @@ PR #88's Browser Quality run includes Chromium axe WCAG 2.2 AA success. The 4 sk
 ### Remaining release blockers
 
 Issue #42 remains OPEN/BLOCKING for: approved lawful basis/privacy notice/retention/deletion; numeric rate limits and session-recovery policy; AzarOnline Node.js/Passenger/Next SSR compatibility and process/filesystem isolation; private media upload/delivery and gallery access; worker core and provider adapter/credentials; Composer Lock and locked install; backup/restore; Staging and rollback; manual G4, independent review and client acceptance. No deployment, DNS change, live SMS, customer intake activation or PR merge occurred.
+
+
+## Documentation-only branch head verification — 2026-12-29
+
+After the verified CMS code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e, documentation-only updates advanced PR #88 to head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a. Exact-head Web Quality, Browser Quality and Documentation Integrity all passed on 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a. No product code changed after the verified code head. PR #88 remains Draft/open/unmerged.
