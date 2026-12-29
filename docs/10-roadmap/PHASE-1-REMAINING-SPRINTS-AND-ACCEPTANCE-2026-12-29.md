@@ -174,3 +174,18 @@ The final progress report must distinguish:
 - **External decisions:** tasks blocked on client/provider/host/legal evidence.
 
 A green mock-based CI suite is not proof of live backend/provider integration. A documented policy is not technical enforcement. A merged PR is not deployment or client acceptance.
+
+### Current weighted implementation estimate
+
+The product-code denominator is 80 points; the remaining 20 points are excluded from this percentage because they are host/legal/provider/release activation and acceptance gates, not implementation code.
+
+| Product-code workstream | Weight | Estimated implementation | Weighted contribution |
+|---|---:|---:|---:|
+| Public website, CMS and global settings | 20 | 90% | 18.0 |
+| Admin console and CMS workflows | 15 | 90% | 13.5 |
+| Laravel API and request domain | 25 | 85% | 21.25 |
+| Notification worker foundation | 10 | 70% | 7.0 |
+| Admin content-media and gallery | 10 | 10% | 1.0 |
+| **Total** | **80** |  | **60.75 / 80 = 75.9%** |
+
+Rounded product-code implementation estimate: **76%**. The estimates are engineering judgement based on verified candidate scope, not a LOC/test-count ratio. They will be revised after exact-head CI and acceptance evidence. The 20 excluded points are not silently treated as complete: they remain explicit release blockers in Sprints S2–S5. Release readiness is therefore **BLOCKED**, not 76%.
