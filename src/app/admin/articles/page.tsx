@@ -44,6 +44,12 @@ export default function AdminArticlesPage() {
     try { await adminApi("/admin/articles/" + id + "/publish", { method: "POST" }); await load(); }
     catch (reason) { setError(errorMessage(reason)); }
   }
+  async function lifecycle(id: string, action: "unpublish" | "archive") {
+    const message = action === "archive" ? "این مقاله بایگانی شود؟" : "این مقاله از انتشار خارج شود؟";
+    if (!window.confirm(message)) return;
+    try { await adminApi("/admin/articles/" + id + "/" + action, { method: "POST" }); await load(); }
+    catch (reason) { setError(errorMessage(reason)); }
+  }
   return <>
     <header className="admin-page-head"><div><h1>مقالات و راهنما</h1><p>مدیریت محتوای آموزشی و چرخه انتشار.</p></div></header>
     {error ? <div className="admin-alert admin-alert-error" role="alert">{error}</div> : null}
@@ -56,7 +62,7 @@ export default function AdminArticlesPage() {
       <div className="admin-field-full admin-actions"><button className="admin-button" disabled={saving}>{saving ? "در حال ذخیره…" : editingId ? "ذخیره تغییرات" : "ذخیره پیش‌نویس"}</button>{editingId ? <button className="admin-button admin-button-secondary" type="button" onClick={cancelEdit}>لغو ویرایش</button> : null}</div>
     </form></section>
     <section className="admin-card" style={{ marginTop: 18 }}><h2>فهرست مقالات</h2><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>عنوان</th><th>Slug</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
-      {items.map((item) => <tr key={item.id}><td>{item.title}</td><td dir="ltr">{item.slug}</td><td><span className="admin-badge">{item.status}</span></td><td><div className="admin-actions"><button className="admin-button admin-button-secondary" type="button" onClick={() => void edit(item.id)} aria-label={"ویرایش " + item.title}>ویرایش</button>{item.status === "draft" ? <button className="admin-button" type="button" onClick={() => void publish(item.id)}>انتشار</button> : null}</div></td></tr>)}
+      {items.map((item) => <tr key={item.id}><td>{item.title}</td><td dir="ltr">{item.slug}</td><td><span className="admin-badge">{item.status}</span></td><td><div className="admin-actions"><button className="admin-button admin-button-secondary" type="button" onClick={() => void edit(item.id)} aria-label={"ویرایش " + item.title}>ویرایش</button>{item.status === "draft" ? <button className="admin-button" type="button" onClick={() => void publish(item.id)}>انتشار</button> : null}{item.status === "published" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void lifecycle(item.id, "unpublish")}>لغو انتشار</button> : null}{item.status !== "archived" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void lifecycle(item.id, "archive")}>بایگانی</button> : null}</div></td></tr>)}
     </tbody></table>{items.length === 0 ? <div className="admin-empty">مقاله‌ای ثبت نشده است.</div> : null}</div></section>
   </>;
 }

@@ -52,3 +52,17 @@ test("service, article and portfolio editors load existing records and persist u
     assert.match(source, /aria-label=\{"ویرایش " \+ item\.title\}/);
   }
 });
+
+test("content managers expose explicit unpublish and archive lifecycle controls", () => {
+  for (const path of [
+    "src/app/admin/services/page.tsx",
+    "src/app/admin/articles/page.tsx",
+    "src/app/admin/portfolio/page.tsx",
+  ]) {
+    const source = read(path);
+    assert.match(source, /action: "unpublish" \| "archive"/);
+    assert.match(source, /window\.confirm/);
+    assert.match(source, /لغو انتشار/);
+    assert.match(source, /بایگانی/);
+  }
+});

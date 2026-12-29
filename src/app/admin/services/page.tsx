@@ -47,6 +47,12 @@ export default function AdminServicesPage() {
     try { await adminApi("/admin/services/" + id + "/publish", { method: "POST" }); await load(); }
     catch (reason) { setError(errorMessage(reason)); }
   }
+  async function lifecycle(id: string, action: "unpublish" | "archive") {
+    const message = action === "archive" ? "این مورد بایگانی شود؟" : "این مورد از انتشار خارج شود؟";
+    if (!window.confirm(message)) return;
+    try { await adminApi("/admin/services/" + id + "/" + action, { method: "POST" }); await load(); }
+    catch (reason) { setError(errorMessage(reason)); }
+  }
   async function activate(item: ServiceItem) {
     try { await adminApi("/admin/services/" + item.id + "/activation", { method: "PATCH", body: JSON.stringify({ is_active: !item.is_active }) }); await load(); }
     catch (reason) { setError(errorMessage(reason)); }
@@ -68,7 +74,7 @@ export default function AdminServicesPage() {
     </section>
     <section className="admin-card" style={{ marginTop: 18 }}><h2>فهرست خدمات</h2><div className="admin-table-wrap"><table className="admin-table">
       <thead><tr><th>عنوان</th><th>Slug</th><th>وضعیت</th><th>فعال</th><th>عملیات</th></tr></thead>
-      <tbody>{items.map((item) => <tr key={item.id}><td>{item.title}</td><td dir="ltr">{item.slug}</td><td><span className="admin-badge">{item.status}</span></td><td>{item.is_active ? "بله" : "خیر"}</td><td><div className="admin-actions"><button className="admin-button admin-button-secondary" type="button" onClick={() => void edit(item.id)} aria-label={"ویرایش " + item.title}>ویرایش</button>{item.status !== "published" && item.status !== "archived" ? <button className="admin-button" type="button" onClick={() => void publish(item.id)}>انتشار</button> : null}{item.status !== "archived" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void activate(item)}>{item.is_active ? "غیرفعال‌سازی" : "فعال‌سازی"}</button> : null}</div></td></tr>)}</tbody>
+      <tbody>{items.map((item) => <tr key={item.id}><td>{item.title}</td><td dir="ltr">{item.slug}</td><td><span className="admin-badge">{item.status}</span></td><td>{item.is_active ? "بله" : "خیر"}</td><td><div className="admin-actions"><button className="admin-button admin-button-secondary" type="button" onClick={() => void edit(item.id)} aria-label={"ویرایش " + item.title}>ویرایش</button>{item.status !== "published" && item.status !== "archived" ? <button className="admin-button" type="button" onClick={() => void publish(item.id)}>انتشار</button> : null}{item.status === "published" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void lifecycle(item.id, "unpublish")}>لغو انتشار</button> : null}{item.status !== "archived" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void lifecycle(item.id, "archive")}>بایگانی</button> : null}{item.status !== "archived" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void activate(item)}>{item.is_active ? "غیرفعال‌سازی" : "فعال‌سازی"}</button> : null}</div></td></tr>)}</tbody>
     </table>{items.length === 0 ? <div className="admin-empty">هنوز خدمتی ثبت نشده است.</div> : null}</div></section>
   </>;
 }

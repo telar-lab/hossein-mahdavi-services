@@ -112,3 +112,26 @@ test("admin service editor loads an existing record and saves an update", async 
   await expect(page.getByRole("status")).toContainText("تغییرات خدمت ذخیره شد.");
   expect(savedPayload).toMatchObject({ title: "خدمت نمونه ویرایش‌شده", slug: "sample-service", description: "<p>شرح فعلی</p>" });
 });
+
+test("admin service archive requires confirmation and updates the list", async ({ page }) => {
+  let status = "published";
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/services?per_page=50", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, data: [{ id: "10", title: "خدمت نمونه", slug: "sample-service", summary: "خلاصه", status, is_active: true }] }),
+    }),
+  );
+  await page.route("**/api/v1/admin/services/10/archive", (route) => {
+    status = "archived";
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: { id: "10", status } }) });
+  });
+  page.on("dialog", (dialog) => dialog.accept());
+
+  await page.goto("/admin/services");
+  await page.getByRole("button", { name: "بایگانی" }).click();
+  await expect(page.getByRole("row", { name: /خدمت نمونه/ })).toContainText("archived");
+});
