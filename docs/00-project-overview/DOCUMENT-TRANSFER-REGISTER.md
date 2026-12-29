@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.23.0  
+**Version:** 2.24.0  
 **Status:** Phase 1 implementation candidates are tracked in Draft/open/unmerged PRs #79, #85, #86, #87 and #88. Exact-head evidence and remaining gates are recorded in Project Status v2.9.7 and the current handoff. No merge or deployment has occurred.  
 **Last reviewed:** 2026-12-29
 
