@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { isPublicIndexingEnabled } from "@/lib/site-origin";
+
+export const metadata: Metadata = {
+  robots: { index: isPublicIndexingEnabled(), follow: isPublicIndexingEnabled() },
+};
 
 const needs = [
   { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services#cooling", tone: "cool" },
