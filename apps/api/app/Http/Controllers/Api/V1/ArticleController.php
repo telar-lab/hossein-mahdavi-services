@@ -226,7 +226,7 @@ final class ArticleController
     {
         return [
             'slug' => $article->slug, 'title' => $article->title, 'summary' => $article->summary ?? '',
-            'content' => $article->content ?? '',
+            'content' => $this->sanitizer->sanitize($article->content ?? ''),
             'category' => $article->category !== null && $article->category->is_active ? ['name' => $article->category->name, 'slug' => $article->category->slug] : null,
             'featured_media' => null, 'seo_title' => $article->seo_title, 'seo_description' => $article->seo_description,
             'published_at' => $article->published_at?->toISOString(),
