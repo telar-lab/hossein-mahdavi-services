@@ -485,3 +485,27 @@ Issue #33 now records this confirmed governance gap and remains OPEN for owner/a
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## Admin first-account provisioning — PR #93 — 2026-12-29
+
+Backend PR #93 adds the guarded interactive Artisan command `php artisan admin:create-first`, tracked by Issue #92 and stacked on PR #86.
+
+- Requires explicit `ADMIN_BOOTSTRAP_ENABLED=true`; default is false.
+- Explicitly forbidden when Laravel's detected environment is Production, even if the flag is accidentally enabled.
+- Requires exactly one unique email or phone identifier.
+- Password and confirmation are read through hidden interactive prompts; no password argument, environment variable, default credential or output is used. Minimum bootstrap password length is 12 characters and whitespace-only input is rejected.
+- Refuses to create or alter an account if any administrator already exists. MySQL serializes the first-admin precondition using a named lock and the command rechecks inside a transaction.
+- Database/query failures return a generic message without SQL/connection details.
+- Authentication/security and Backend README instructions describe the one-time process and immediate disabling of the opt-in flag.
+
+Final exact head: `326161352455c7d3f8b25afbe02d0088db084463`.
+- Backend Quality run #52554503460 — SUCCESS: PHP 8.4.29 **77 tests / 2,337 assertions** and MySQL 8 **77 tests / 2,337 assertions**.
+- Documentation Quality run #52554503470 — SUCCESS: documentation validator, OpenAPI 3.1 and repository documentation validation all passed.
+- Composer audit found no advisories for the dependency set resolved in this CI run.
+
+PR #93 remains Draft/open/unmerged; PR #86 remains its Draft base. This is code and CI evidence only. No account was created, reset or queried in a live database. No backend host, Vercel environment variable, database, DNS, Production deployment, or secret was changed.
+
+**Current admin access blocker:** Vercel Preview still has no configured Laravel API origin; its `GET /api/v1/auth/csrf-cookie` returned HTTP 404. The Vercel Preview is not Laravel Staging. Login also remains fail-closed until approved login-rate-limit settings are configured. Issue #42 remains OPEN/BLOCKING for actual non-production Laravel deployment, verified Sanctum cookie/CSRF/CORS/stateful-origin topology, approved rate-limit/session/recovery policy, host/runtime/isolation, privacy/legal and operational evidence.
+
+**Next safe sequence:** establish an approved non-production Laravel API runtime and isolated database; verify host/runtime and cookie/CSRF/CORS origin topology; approve and configure login-rate-limit values; apply migrations; then deliberately run the bootstrap command on that non-production database with the opt-in flag temporarily enabled, immediately disable it, and verify login from the matching Preview/Staging origin. No Production account operation is authorized.
