@@ -310,7 +310,7 @@ final class NotificationController
             'recipient_masked' => $this->maskEncryptedRecipient($notification->recipient_ref_encrypted),
             'template_key' => $template?->template_key ?? $event,
             'template_version' => $template?->version,
-            'provider' => 'sms_ir',
+            'provider' => null,
             'status' => $notification->status,
             'attempt_count' => (int) ($notification->attempts_count ?? $notification->attempts()->count()),
             'segment_count' => null,
