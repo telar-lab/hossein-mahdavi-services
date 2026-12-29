@@ -31,20 +31,20 @@ test("homepage presents building-services needs with original illustrative image
   assert.doesNotMatch(home, /services\.map/);
 });
 
-test("services overview uses the current editorial feature structure and honest service scope", async () => {
+test("services overview is CMS-backed and keeps the approved building-services boundary", async () => {
   const services = await read("../src/app/services/page.tsx");
   const css = await read("../src/app/globals.css");
   assert.match(services, /dg-services-intro/);
   assert.match(services, /dg-services-feature/);
   assert.match(services, /dg-services-index/);
-  assert.match(services, /حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است/);
-  assert.match(services, /پکیج و تجهیزات گرمایشی/);
-  assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
-  assert.match(services, /id: "maintenance-repair"/);
+  assert.match(services, /getPublicServices/);
+  assert.match(services, /جزئیات خدمات در حال آماده‌سازی است/);
   assert.match(services, /تماس برای هماهنگی/);
   assert.match(services, /لازم نیست از قبل علت مشکل را بدانید/);
-  assert.match(services, /فهرست دقیق خدمات، شرایط پذیرش، محدوده پوشش و جزئیات اجرایی تا زمان تأیید نهایی مجموعه منتشر نمی‌شوند/);
-  assert.match(services, /robots: \{ index: false, follow: true \}/);
+  assert.match(services, /انتشار محتوا به معنی پذیرش قطعی هر درخواست نیست/);
+  assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
+  assert.doesNotMatch(services, /id: "maintenance-repair"/);
+  assert.match(services, /robots: \{ index: indexing, follow: indexing \}/);
   assert.match(css, /\.dg-services-feature/);
   assert.match(css, /\.dg-services-process/);
   assert.match(css, /\.dg-services-disclaimer/);
@@ -95,36 +95,42 @@ test("public routes use distinct Art Direction v2 editorial compositions", async
   ]) assert.match(css, selector);
 });
 
-test("public information architecture avoids invented credentials and project proof", async () => {
+test("public information architecture avoids invented credentials and keeps editorial review boundaries", async () => {
   const about = await read("../src/app/about/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   const articles = await read("../src/lib/articles.ts");
+  const register = await read("../docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md");
   const articleDetail = await read("../src/app/blog/[slug]/page.tsx");
   assert.match(about, /شرح رسمی فعالیت، سوابق و اطلاعات تکمیلی پس از دریافت و تأیید نهایی/);
   assert.match(about, /جزئیات تأییدنشده‌ای درباره سابقه، تیم، مجوزها یا توان اجرایی منتشر نمی‌کند/);
   assert.doesNotMatch(about, /بیش از \d+ سال|پروژه‌های صنعتی|بزرگ‌ترین مجموعه|تیم متخصص و گسترده/);
   assert.match(portfolio, /مستند و مجاز به انتشار/);
-  assert.match(blog, /برای آشنایی عمومی تدوین شده‌اند/);
+  assert.match(blog, /مقاله تأییدشده‌ای برای انتشار وجود ندارد/);
+  assert.match(register, /Pending Technical Review/);
   assert.match(articleDetail, /راهنمای آموزشی/);
   assert.doesNotMatch(articles, /author:/);
 });
 
-test("unapproved pages remain outside search indexing and sitemap stays allow-listed", async () => {
+test("public CMS listings are indexed only when published records exist", async () => {
   const services = await read("../src/app/services/page.tsx");
   const about = await read("../src/app/about/page.tsx");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
-  assert.match(services, /robots: \{ index: false, follow: true \}/);
-  assert.match(about, /robots: \{ index: false, follow: true \}/);
-  assert.match(portfolio, /robots: \{ index: false, follow: true \}/);
-  assert.match(blog, /robots: \{ index: indexingEnabled, follow: indexingEnabled \}/);
-  assert.match(request, /robots: \{ index: false, follow: true \}/);
-  assert.match(sitemap, /const routes = \["\/", "\/contact", "\/blog"\]/);
-  assert.doesNotMatch(sitemap, /"\/services"|"\/about"|"\/portfolio"|"\/request-service"/);
-  assert.match(sitemap, /articles\.map/);
+  for (const page of [services, portfolio, blog]) {
+    assert.match(page, /generateMetadata/);
+    assert.match(page, /isPublicIndexingEnabled\(\)/);
+    assert.match(page, /length > 0/);
+  }
+  assert.match(about, /index: false/);
+  assert.match(request, /index: false/);
+  assert.match(sitemap, /getPublicServices/);
+  assert.match(sitemap, /getPublicArticles/);
+  assert.match(sitemap, /getPublicPortfolio/);
+  assert.match(sitemap, /projects.length/);
+  assert.doesNotMatch(sitemap, /request-service/);
 });
 
 test("public routes use the single main landmark provided by the shared site frame", async () => {
