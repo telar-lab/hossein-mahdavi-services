@@ -136,7 +136,7 @@ test("public CMS listings are indexed only when published records exist", async 
 test("public routes use the single main landmark provided by the shared site frame", async () => {
   const layout = await read("../src/app/layout.tsx");
   const frame = await read("../src/components/site-frame.tsx");
-  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(layout, /<SiteFrame siteInfo=\{siteInfo\}>\{children\}<\/SiteFrame>/);
   assert.match(frame, /<main id="main-content">/);
   for (const path of [
     "../src/app/services/page.tsx",
