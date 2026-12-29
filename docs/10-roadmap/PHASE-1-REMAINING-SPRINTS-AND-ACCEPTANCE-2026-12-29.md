@@ -18,7 +18,7 @@ No task in this plan authorizes merge, deployment, DNS mutation, Production data
 | Workstream | Candidate evidence | Current status |
 |---|---|---|
 | Public website and SEO | PR #79, Web/Browser/Docs exact-head PASS | Implemented candidate |
-| Public CMS content | PR #88, services/articles/portfolio reads, redirect handling, sitemap | Implemented candidate; latest CMS-backed global settings update awaits exact-head CI |
+| Public CMS content | PR #88, services/articles/portfolio reads, redirect handling, sitemap | Implemented candidate; CMS-backed global settings integration passed exact-head Web/Browser/Docs CI |
 | Admin console | PR #87, Web/Browser/Docs exact-head PASS | Implemented candidate; tests use API mocks |
 | Laravel API/domain | PR #86, PHP 8.4.29 + MySQL 8.0.46, 68 tests / 2,278 assertions | Implemented candidate |
 | Notification worker | PR #89, locked Composer dependencies, PHP 8.4.29 + MySQL 8.0.34, 77 tests / 2,324 assertions | Worker core implemented; production delivery fail-closed |
@@ -33,7 +33,7 @@ No task in this plan authorizes merge, deployment, DNS mutation, Production data
 **Goal:** Complete the public CMS read path without exposing unapproved or stale business data.
 
 Tasks:
-1. Complete PR #88 global public settings integration for root metadata, header/footer, home, services, contact, request-status and detail-page contact links.
+1. PR #88 global public settings integration for root metadata, header/footer, home, services, contact, request-status and detail-page contact links is implemented and exact-head CI verified; retain the default-off and no-live-API gates.
 2. Verify safe URL/phone handling, missing/disabled API behavior and empty states.
 3. Reconcile CMS API response types against PR #85 OpenAPI and PR #86 Laravel public endpoints.
 4. Keep `PUBLIC_CMS_CONTENT_ENABLED=false` by default; do not activate without content, host and privacy gates.
