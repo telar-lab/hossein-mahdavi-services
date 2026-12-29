@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicPortfolioItem, plainText } from "@/lib/public-content";
@@ -11,7 +11,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getPublicPortfolioItem(slug);
-  if (!project) return { title: "پروژه پیدا نشد", robots: { index: false, follow: false } };
+  if (!project || "redirect_to" in project) return { title: "پروژه پیدا نشد", robots: { index: false, follow: false } };
   const canonical = getCanonicalUrl("/portfolio/" + project.slug);
   const indexing = isPublicIndexingEnabled();
   return {
@@ -26,6 +26,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = await getPublicPortfolioItem(slug);
   if (!project) notFound();
+  if ("redirect_to" in project) redirect("/portfolio/" + project.redirect_to);
 
   return (
     <div className="container page-wrap portfolio-page-v2">
