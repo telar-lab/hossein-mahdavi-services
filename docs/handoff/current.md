@@ -3,18 +3,47 @@
 **Project:** Dama Gostar Service Platform  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Project ID:** HM-SERVICE-001  
-**Handoff date:** 2026-12-28  
+**Handoff date:** 2026-12-29  
 **Canonical brand:** «دما گستر»  
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
-**Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
+**Project-local Skills:** nine-skill provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released. Company Skills v2 candidate PR #42 contains 50 Skills but remains Draft/unapproved; no project adoption.
 
-## 1. Current repository and PR state — 2026-12-27
+## 1. Current repository and PR state — 2026-12-29
 
-- **PR #79 — public frontend integration candidate:** https://github.com/telar-lab/hossein-mahdavi-services/pull/79. Draft/open/unmerged. Exact head: b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62. Web Quality run #473 passed: 46 source tests, zero dependency vulnerabilities, lint, type-check and Next.js production build; 19 static pages generated. Browser Quality run #386 passed: 37 tests, 4 expected skips (cross-browser axe checks intentionally run in Chromium). Documentation Quality #754 passed. The frontend is a candidate branch, not integrated into main or Production. Public content and routes retain fail-closed gates where owner facts/approval are missing.
-- **PR #84 — lifecycle/idempotency baseline:** Draft/open/unmerged. Parent branch for PR #85; no merge or implementation authorization is implied.
-- **PR #85 — full Phase 1 API contract continuation:** https://github.com/telar-lab/hossein-mahdavi-services/pull/85. Draft/open/unmerged, stacked on PR #84. Exact head: d842ee0290c6ed2c955d5fca04443993a0b309ed. Documentation Quality #929 / 52155914768, job 161277459917: 53 Python tests passed, OpenAPI 3.1 validator returned docs/06-api/openapi.yaml: OK, repository docs validation passed.
-- **Issue #42:** OPEN/BLOCKING for implementation, legal/privacy, host/security and operational evidence gates. Its authorized HTTP contract coverage is now represented; it must remain open until runtime/evidence gates close.
-- No PR #79/#84/#85 is merged. No Staging/Production release is evidenced.
+All five implementation/contract PRs remain Draft/open/unmerged. No merge, Staging/Production deployment, DNS mutation or provider activation occurred.
+
+| PR | Branch | Current head | Exact-head checks |
+|---|---|---|---|
+| #79 | feature/79-original-blog-library | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser, Docs SUCCESS |
+| #85 | docs/phase-1-customer-notification-sms-architecture | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Documentation Integrity SUCCESS |
+| #86 | feat/phase1-laravel-request-domain | e060a1ded5363154f65425bb74b0a9e9c377cbc3 | PHP 8.4 SUCCESS; MySQL 8 integration running after base-sync |
+| #87 | feat/phase1-admin-console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web and Docs SUCCESS; Browser running |
+| #88 | feat/88-public-cms-integration | 9c58f6355e8240014d8a640b019696eeed703b1c | New synchronized head; exact-head checks pending |
+
+### Current implementation facts
+
+- Backend PR #86: previous exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,277 assertions. Public article HTML is sanitized again at the API read boundary. The newer provider-neutral correction sets provider=null until a client-approved provider is selected; exact-head CI for the synchronized head remains pending.
+- Admin PR #87: authenticated admin console, request lifecycle, CMS CRUD/publication, settings and notification views are implemented. The provider UI displays «انتخاب نشده» while provider is unselected.
+- Public CMS PR #88: server-only no-store reads for services/articles/portfolio; dynamic sitemap; neutral empty/unavailable states; safe slug validation/redirects. PUBLIC_CMS_CONTENT_ENABLED defaults false; no public CMS records are fetched while off. Exact-head Browser CI remains a gate.
+- Public request intake remains disabled by default (NEXT_PUBLIC_REQUEST_INTAKE_ENABLED=false). No real customer information is being collected by this code candidate.
+- The eight source-controlled educational articles remain Pending Technical Review. The CMS does not yet enforce a separate qualified technical-review approval record; no public article publication is authorized.
+- SMS provider is not selected. SMS.ir is only a preferred candidate/reference; API returns provider=null and the UI says «انتخاب نشده». No account, line, credentials, approved templates or real sends.
+- Media upload/delivery, gallery image serving, worker/provider delivery, backup/restore and host runtime remain gated.
+
+### Branch dependencies and synchronization
+
+PR #88 is stacked on PR #87; its branch was synchronized with the current PR #87 head through a two-parent branch-sync commit (not a PR merge). PR #86 was similarly synchronized with PR #85's current contract base. The PRs remain separate and unmerged. PR #85 contract uses nullable provider fields; PR #86 backend and PR #87 admin UI follow that contract.
+
+### Company Skills governance
+
+The central Company Skills v2 candidate is PR #42 at caea7a23b4b7f8e1c84561516a280fcc038fa35c (50 Skills). Issue #54 records Level A/B1/B2 PASS; Level C model behavior remains BLOCKED/NOT RUN, and specialist review plus fresh exact-snapshot owner approval remain outstanding. Dama continues to use its nine pinned project-local pilot Skills; v2 was inspected as reference only, not adopted.
+
+### Current next actions
+
+1. Complete exact-head Browser CI for PR #87 and #88; resolve any failure and rerun all affected checks on the final exact head.
+2. Update Project Status, PR bodies, Issue #42 and Notion with exact final evidence.
+3. Continue the safe worker/media design and implementation slices only where provider, privacy, host and storage gates permit; do not activate real services.
+4. Keep Issue #42 open until legal/privacy/retention, numeric rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock, backup/restore, Staging and manual G4 are evidenced.
 
 ## 2. Phase 1 product boundary
 
