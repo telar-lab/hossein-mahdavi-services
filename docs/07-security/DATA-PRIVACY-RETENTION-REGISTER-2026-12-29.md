@@ -16,7 +16,7 @@
 | Internal notification recipients | Label, encrypted phone, HMAC phone hash, masked phone, verification/enabled state and event keys | Encrypted phone plus HMAC lookup hash | Define purpose, consent, verification evidence and retention. |
 | CMS content | Service/article/portfolio copy, SEO metadata, publication state and timestamps | CMS database records | Editors must not place customer personal data in public content. Define moderation and removal workflow. |
 | Media | No approved private media asset table/storage/delivery pipeline evidenced | Upload/delivery remains unavailable | Do not upload or expose customer/site images until private storage, scanning, metadata, access and deletion controls are approved. |
-| Logs and diagnostics | Public request transaction failures now log a stable error code only; broader redaction and retention policy is not yet evidenced | Application logs / host logging behavior not verified | Review all logs, hosting access logs, backups and error telemetry for personal data and define retention. |
+| Logs and diagnostics | Draft PR #89 replaces raw exception reporting in the public request transaction catch with a stable error code only; PR #89 is not merged. Broader redaction and retention policy is not yet evidenced | Application logs / host logging behavior not verified | Review all logs, hosting access logs, backups and error telemetry for personal data and define retention. |
 
 ## 2. Current activation state
 
