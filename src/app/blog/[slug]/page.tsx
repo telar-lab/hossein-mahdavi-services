@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { estimateReadingMinutes, formatPublishedDate, getPublicArticle, getPublicArticles } from "@/lib/public-content";
@@ -12,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getPublicArticle(slug);
-  if (!article) return { title: "مطلب پیدا نشد", robots: { index: false, follow: false } };
+  if (!article || "redirect_to" in article) return { title: "مطلب پیدا نشد", robots: { index: false, follow: false } };
   const canonical = getCanonicalUrl("/blog/" + article.slug);
   const indexing = isPublicIndexingEnabled();
   return {
@@ -36,6 +36,7 @@ export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
   const [article, allArticles] = await Promise.all([getPublicArticle(slug), getPublicArticles()]);
   if (!article) notFound();
+  if ("redirect_to" in article) redirect("/blog/" + article.redirect_to);
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const readingMinutes = estimateReadingMinutes(article.content);
   const publishedDate = formatPublishedDate(article.published_at);
