@@ -131,10 +131,12 @@ Tasks:
 6. Complete independent R2 review and manual G4: responsive, keyboard, screen reader, 200% zoom, visual hierarchy, form errors, loading/empty/error states, SEO and content accuracy.
 7. Obtain client content approval and formal Phase 1 acceptance.
 8. Prepare release candidate with exact SHA, CI evidence, security/dependency status, backup/recovery, rollback, operator, approver and monitoring.
-9. Obtain exact Production authorization; domain purchase/DNS/AutoSSL finalization remains deferred to this release stage.
+9. Align CI runner execution with the currently approved company policy. Current exact-head evidence was produced on GitHub-hosted runners; the Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy. If the owner confirms the Mac + MSI self-hosted path, verify Docker/MySQL/Playwright capability and identical exact-SHA suites on both workstations. Do not assume a paid GitHub plan or hosted-runner billing path.
+10. Obtain exact Production authorization; domain purchase/DNS/AutoSSL finalization remains deferred to this release stage.
 
 Acceptance:
 - Approved architecture runs on the actual target host.
+- CI runner policy is approved and exact-SHA Web/Backend/Browser/Docs suites are reproducible on the approved execution fleet; if dual self-hosted Mac/MSI is selected, both machines prove parity.
 - Dama/Otragh isolation and restore are evidenced.
 - Staging smoke and rollback pass.
 - Manual G4 and client acceptance are recorded.
