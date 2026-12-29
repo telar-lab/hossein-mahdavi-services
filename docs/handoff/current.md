@@ -737,3 +737,6 @@ AzarOnline cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, 128 MB PHP memory, no usable 
 Legal basis, privacy notice, SMS consent, retention/deletion, encryption/key management, numeric abuse limits, session recovery, provider approval, backup/restore, Staging, manual G4, independent review and client acceptance remain open. No merge, deployment, DNS change, live SMS or real customer intake activation occurred.
 
 **Engineering estimate:** about 80% technical implementation; release readiness remains BLOCKED and is not represented by that percentage.
+
+
+Current remaining sprint plan: docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. Composer lock is now committed and locked installs/audits pass; it is no longer a blocker. The next code-level focus is CMS-backed public settings and the admin content-media pipeline, while host/legal/privacy activation remains gated.
