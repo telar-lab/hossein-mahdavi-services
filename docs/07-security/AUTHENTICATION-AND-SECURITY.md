@@ -11,6 +11,8 @@ Phase 1 has one Administrator account for Hossein. Public visitors do not authen
 
 Create the first administrator through a secure deployment command or controlled administrative process. Do not expose public signup and do not ship a fixed default password. Require a strong unique password. Account recovery must use a secure verified process; never reveal whether an account identifier exists.
 
+The first-account implementation is tracked in [Issue #92](https://github.com/telar-lab/hossein-mahdavi-services/issues/92). The planned operational command is `php artisan admin:create-first`. It must be interactive, require explicit temporary environment opt-in (`ADMIN_BOOTSTRAP_ENABLED=true`), accept exactly one unique login identifier (email or phone), collect and confirm the password through non-echoing prompts, enforce a minimum 12-character bootstrap password, and refuse to proceed if any administrator already exists. The password must never be accepted as an argument or environment variable, printed, logged, or committed. After the one-time command succeeds, immediately disable the bootstrap flag. The command does not create accounts by itself until an operator deliberately runs it against a configured database; no Production account creation is authorized by this documentation.
+
 Optional MFA is strongly recommended for the administrator and should be assessed before Production.
 
 ## 3. Session authentication
@@ -123,7 +125,6 @@ This section is aligned with Issue #42 and PR #82 head `acc8d86247dea02b8686b294
 - Numeric rate limits, recovery channel, retention/deletion/anonymization, backup/log retention, RPO/RTO and incident ownership remain open decisions/evidence.
 - This document is a security baseline, not a frozen security configuration, runtime proof, implementation authorization or Production approval. Issue #42 remains OPEN/BLOCKING.
 
-
 ## 17. Transactional SMS and notification security
 
 The provider-neutral notification architecture is defined in docs/04-architecture/PHASE-1-CUSTOMER-NOTIFICATIONS-SMS-ARCHITECTURE-2026-12-27.md.
@@ -139,11 +140,9 @@ The provider-neutral notification architecture is defined in docs/04-architectur
 - SMS failure must not block request acceptance or mutate the service-request lifecycle. Show notification state separately in the admin UI.
 - Provide a global provider pause switch and alert on queue backlog, repeated failure, abnormal volume and low balance. Do not send provider-failure alerts through the same failing channel by default.
 
-
 ## 18. Owner-delegated Phase 1 security/product decisions — 2026-12-27
 
 The owner delegated product/technical decisions. The following product defaults are resolved: request-reference disclosure to the submitting customer in the accepted response/success screen/receipt SMS (no public lookup); fixed callback-time enum windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; approved status transition graph with terminal completed/cancelled and no reopen; transactional SMS notices as specified in the notification architecture. These do not resolve jurisdiction-specific legal basis/telecom rules, data retention, provider account/line, host/worker capability, auth origin topology, numeric rate limits, backup/RPO/RTO or incident ownership. Those remain evidence gates before Production, not routine client preference questions.
-
 
 ## 12. Content API and shared-media security reconciliation — 2026-12-27
 
@@ -159,11 +158,9 @@ Published slug changes persist redirect records in the same DB transaction as co
 
 These are security contract requirements, not implemented middleware, sanitizer, storage, redirect runtime or browser evidence.
 
-
 ## 19. Data lifecycle and privacy control matrix — 2026-12-28
 
 The detailed Phase 1 inventory, purpose limitations, data classification, retention/deletion matrix, legal-hold controls, backup/restore deletion consistency, controller/legal evidence checklist and PRIV test gates are maintained in [Data Lifecycle and Privacy Controls](./DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md). That document is an engineering control design only; it does not assert a lawful basis, applicable jurisdiction, privacy notice approval or retention duration. No destructive retention/deletion scheduler may be implemented until the corresponding values and triggers are approved. Issue #42 remains OPEN/BLOCKING.
-
 
 ## 20. Phase 1 threat model — 2026-12-28
 
