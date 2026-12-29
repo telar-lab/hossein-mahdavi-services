@@ -35,13 +35,13 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "fa_IR",
       siteName: siteInfo.name,
       title,
-      description: siteInfo.description,
+      description: siteInfo.metaDescription,
       images: socialImageUrl ? [{ url: socialImageUrl, alt: siteInfo.name }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: siteInfo.description,
+      description: siteInfo.metaDescription,
       images: socialImageUrl ? [socialImageUrl] : undefined,
     },
   };
