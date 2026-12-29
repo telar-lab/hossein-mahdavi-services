@@ -188,3 +188,16 @@ Current overall result remains PARTIAL. Passing automated CI is not equivalent t
 | UX-08/UX-09 — design-to-code and critical UX | Partial / IN PROGRESS | Original client screenshot unavailable; remaining route/state review and explicit visual acceptance open. |
 
 Overall remains PARTIAL. Passing exact-head automation is not manual G4 acceptance, independent review, editorial approval, branch protection, hosting readiness or Production authorization.
+
+
+## Evidence addendum — 2026-12-29
+
+This addendum supersedes only the dated evidence notes above; it does not mark unverified controls complete.
+
+- DEV-03 / QA-02: PR #86 exact head e800ab0df305a25a7839db4c6ffe3127f2d990db passed Backend Quality #52474554763 and Documentation Quality #52474554716; 67 tests / 2,272 assertions passed on PHP 8.4 against SQLite and MySQL 8.0 CI. PR #87 exact head 7059fb4957698794d206f7bc43979c7008f5d0ea passed Web #52474067539, Browser #52474067510 and Docs #52474067645; 52 source tests, 59 browser tests passed / 4 expected skips.
+- DEV-02: independent review remains not evidenced. Open Draft PR status is not a review approval.
+- UX-05 / UX-06: automated cross-browser/axe evidence is available on PR #87; manual screen-reader, 200% zoom/reflow, contrast and G4 owner/client acceptance remain not verified.
+- SEC-01 / SEC-03 / OPS-02 / OPS-03 / OPS-05: remain open for lawful basis/privacy/retention, rate limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
+- PR #88 adds server-side CMS integration behind PUBLIC_CMS_CONTENT_ENABLED=false. Its exact-head CI is pending; no new control is marked Verified. Editorial review remains a content governance gate and is not yet enforced by a dedicated CMS approval record.
+
+Overall conformance remains PARTIAL. No Production readiness claim is made.
