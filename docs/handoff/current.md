@@ -745,3 +745,8 @@ Current remaining sprint plan: docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACC
 ### CI runner boundary — 2026-12-29
 
 The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
+
+
+## Final report and next-session entry point — 2026-12-29
+
+Read docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md first, then docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. This continuation closed the public-settings integration and worker/lockfile hardening. Product-code progress is 76%; release readiness remains BLOCKED. No PR was merged or deployed.
