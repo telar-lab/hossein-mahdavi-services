@@ -30,7 +30,7 @@ export default function AdminNotificationsPage() {
       setError("");
     } catch (reason) { setError(errorMessage(reason)); }
   }, []);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   async function addRecipient(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setStatus("");

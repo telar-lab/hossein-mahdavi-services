@@ -16,7 +16,7 @@ export default function AdminPortfolioPage() {
     try { const response = await adminApi<{ data: ProjectItem[] }>("/admin/portfolio?per_page=50"); setItems(response.data); }
     catch (reason) { setError(errorMessage(reason)); }
   }, []);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setSaving(true); setError("");
     try {

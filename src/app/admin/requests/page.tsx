@@ -14,7 +14,7 @@ export default function AdminRequestsPage() {
     try { const response = await adminApi<{ data: RequestRow[] }>("/admin/service-requests?per_page=50"); setItems(response.data); setError(""); }
     catch (reason) { setError(errorMessage(reason)); }
   }, []);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   async function changeStatus(id: string, status: string) {
     setBusy(id); setError("");
