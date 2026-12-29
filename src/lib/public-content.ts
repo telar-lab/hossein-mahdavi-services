@@ -1,4 +1,11 @@
 import "server-only";
+import type { PublicSettingsState, PublicSiteSettings } from "@/lib/site";
+
+export async function getPublicSettings(): Promise<PublicSettingsState> {
+  if (!isPublicCmsEnabled()) return { status: "disabled" };
+  const data = await publicApi<PublicSiteSettings>("/settings/public");
+  return data ? { status: "ready", data } : { status: "unavailable" };
+}
 
 export type PublicService = {
   slug: string;
