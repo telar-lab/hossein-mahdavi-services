@@ -31,6 +31,8 @@ export type SitePresentation = {
   phoneHref: string | null;
   hours: string;
   description: string;
+  siteTitle: string;
+  metaDescription: string;
   whatsappUrl: string | null;
   email: string | null;
   address: string | null;
@@ -93,6 +95,8 @@ export function getSitePresentation(state: PublicSettingsState): SitePresentatio
       phoneHref: site.phoneHref,
       hours: site.hours,
       description: site.description,
+      siteTitle: site.name,
+      metaDescription: site.description,
       whatsappUrl: null,
       email: null,
       address: null,
@@ -108,6 +112,8 @@ export function getSitePresentation(state: PublicSettingsState): SitePresentatio
       phoneHref: null,
       hours: "اطلاعات ساعات پاسخ‌گویی در دسترس نیست.",
       description: site.description,
+      siteTitle: site.name,
+      metaDescription: site.description,
       whatsappUrl: null,
       email: null,
       address: null,
@@ -124,6 +130,8 @@ export function getSitePresentation(state: PublicSettingsState): SitePresentatio
     phoneHref: safePhoneHref(phone),
     hours: formatHours(data.opening_hours),
     description: data.short_description?.trim() || site.description,
+    siteTitle: data.site_title?.trim() || data.business_name.trim() || site.name,
+    metaDescription: data.default_meta_description?.trim() || data.short_description?.trim() || site.description,
     whatsappUrl: safeWhatsAppUrl(data.whatsapp_url),
     email: data.email?.trim() || null,
     address: data.address?.trim() || null,
