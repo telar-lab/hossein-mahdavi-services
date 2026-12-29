@@ -48,6 +48,22 @@ final class NotificationOutboxWorkerTest extends TestCase
         $this->assertSame(0, NotificationAttempt::query()->count());
     }
 
+    public function test_worker_refuses_a_template_bound_to_a_different_event(): void
+    {
+        $this->configuredOutbox(providerKey: 'fake');
+        $template = NotificationTemplate::query()->firstOrFail();
+        $template->event_key = 'request.completed.customer';
+        $template->save();
+
+        $provider = new FakeNotificationProvider();
+        $result = $this->processor([$provider], new AllowNotificationDeliveryGuard())->process();
+
+        $this->assertSame(0, $result['claimed']);
+        $this->assertSame('pending', NotificationOutbox::query()->firstOrFail()->status);
+        $this->assertSame(0, NotificationAttempt::query()->count());
+        $this->assertSame([], $provider->messages);
+    }
+
     public function test_default_delivery_guard_keeps_real_outbox_items_pending(): void
     {
         $this->configuredOutbox(providerKey: 'fake');
