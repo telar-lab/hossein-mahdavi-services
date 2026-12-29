@@ -200,3 +200,14 @@ Do not conflate Preview with Staging or Production. The current article candidat
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
 - Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Dependency recheck — 2026-12-29
+
+- DEP-003 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limits/session recovery and final runtime/security evidence; it does not prevent the already owner-delegated non-production code candidates from remaining in Draft PRs.
+- DEP-005/009/013: PR #79, #86 and #87 have exact-head CI evidence as recorded in Project Status v2.9.6. PR #88's CMS integration CI is pending; do not extend earlier PASS evidence to its head.
+- DEP-007: shared AzarOnline cPanel is owner-confirmed; Node.js/Passenger/Next.js SSR, storage/worker feasibility and resource/process isolation remain unverified. Domain/DNS are deferred to final release, not current development blockers.
+- DEP-011: Laravel session auth and admin UI source are implemented in PR #86/#87, but live host integration, private media access and Staging evidence remain open.
+- DEP-012: backup/restore, monitoring, incident ownership and RPO/RTO remain open.
+- New content governance dependency: the eight existing L2 articles remain Pending Technical Review; the CMS has no separate technical-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains default-off until that gap and exact content approval are resolved.
+- New integration candidate: PR #88 connects public services/articles/portfolio to Laravel public endpoints server-side; exact-head CI is pending. No content is exposed while the flag is false.
