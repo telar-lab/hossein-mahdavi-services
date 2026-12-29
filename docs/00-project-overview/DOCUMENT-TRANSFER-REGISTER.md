@@ -271,3 +271,8 @@ PR #89 commits apps/api/composer.lock; CI uses composer install and composer aud
 New sprint plan: docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. It preserves the explicit customer request-attachment exclusion and separates implementation from host/legal/provider/release gates.
 
 All implementation PRs remain open/unmerged. No Staging/Production deployment, live SMS, public intake activation or DNS change occurred. Issue #42 remains OPEN/BLOCKING.
+
+
+### CI runner boundary — 2026-12-29
+
+The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
