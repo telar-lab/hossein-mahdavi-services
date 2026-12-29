@@ -21,6 +21,11 @@ final class CreateFirstAdmin extends Command
 
     public function handle(): int
     {
+        if (app()->environment('production')) {
+            $this->error('First-admin bootstrap is forbidden in Production. Use the separately approved production provisioning procedure.');
+            return self::FAILURE;
+        }
+
         if (! config('security.admin_bootstrap_enabled')) {
             $this->error('First-admin bootstrap is disabled for this environment.');
             return self::FAILURE;
@@ -68,7 +73,7 @@ final class CreateFirstAdmin extends Command
             return self::FAILURE;
         }
 
-        if (mb_strlen($password) < 12) {
+        if (trim($password) === '' || mb_strlen($password) < 12) {
             $this->error('The bootstrap password must contain at least 12 characters.');
             return self::FAILURE;
         }
