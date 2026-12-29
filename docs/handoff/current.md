@@ -10,7 +10,7 @@
 
 ## 1. Current repository and PR state — 2026-12-29
 
-All five implementation/contract PRs remain Draft/open/unmerged. All branches are clean/mergeable. No PR was merged, and no Staging/Production deployment, DNS mutation or provider activation occurred.
+All six implementation/contract PRs remain Draft/open/unmerged. All branches are clean/mergeable. No PR was merged, and no Staging/Production deployment, DNS mutation or provider activation occurred.
 
 | PR | Branch | Verified code head | Exact-head checks |
 |---|---|---|---|
@@ -21,7 +21,7 @@ All five implementation/contract PRs remain Draft/open/unmerged. All branches ar
 | #88 | feat/88-public-cms-integration | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 | Web: 61 tests PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
 | #89 | feat/89-notification-worker-core | code 50da136c9b332c7ebdb4f32ed864db071447c8e5; docs 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5 | PHP 8.4.29 + MySQL 8.0.34: 75 tests / 2,313 assertions PASS on both; Docs PASS |
 
-PR #88's code head 67211d3 is fully verified. Subsequent commits on the same branch update documentation only; the final documentation-only head is pending its Documentation Integrity rerun. No product code changed after the verified code head.
+PR #88's code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 is fully verified. Current documentation-only head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity. No product code changed after the verified code head.
 
 ### Current implementation facts
 
@@ -34,7 +34,7 @@ PR #88's code head 67211d3 is fully verified. Subsequent commits on the same bra
 - Private media security and AzarOnline host capability registers are added. Media upload/delivery remains unavailable.
 - The eight source-controlled educational articles remain Pending Technical Review. The CMS does not yet enforce a separate qualified technical-review approval record; no public article publication is authorized.
 - SMS provider is not selected. SMS.ir is only a preferred candidate/reference; API returns provider=null and the UI says «انتخاب نشده». No account, line, credentials, approved templates or real sends.
-- Media upload/delivery, gallery image serving, worker/provider delivery, backup/restore and host runtime remain gated.
+- Worker core is implemented in PR #89 but remains fail-closed; provider delivery is gated. Media upload/delivery, gallery image serving, backup/restore and host runtime remain gated.
 
 ### Host capability snapshot
 
@@ -42,7 +42,7 @@ Recorded AzarOnline cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128
 
 ### Branch dependencies and synchronization
 
-PR #88 is stacked on PR #87; its branch was synchronized with the current PR #87 head through a two-parent branch-sync commit (not a PR merge). PR #86 was similarly synchronized with PR #85's current contract base. The PRs remain separate and unmerged. PR #85 contract uses nullable provider fields; PR #86 backend and PR #87 admin UI follow that contract.
+PR #88 is stacked on PR #87; its branch was synchronized with the current PR #87 head through a two-parent branch-sync commit (not a PR merge). PR #86 was similarly synchronized with PR #85's current contract base. PR #89 is stacked on PR #86 and adds the provider-neutral worker foundation. The PRs remain separate and unmerged. PR #85 contract uses nullable provider fields; PR #86 backend and PR #87 admin UI follow that contract.
 
 ### Company Skills governance
 
