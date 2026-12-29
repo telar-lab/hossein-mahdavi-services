@@ -24,7 +24,7 @@ final class NotificationAdminTest extends TestCase
     {
         $this->actingAs($this->admin(), 'sanctum')->getJson('/api/v1/admin/notification-settings')
             ->assertOk()
-            ->assertJsonPath('data.provider', 'sms_ir')
+            ->assertJsonPath('data.provider', null)
             ->assertJsonPath('data.connection_state', 'not_configured')
             ->assertJsonPath('data.global_enabled', false)
             ->assertJsonPath('data.environment', 'unavailable')
