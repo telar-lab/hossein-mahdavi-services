@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Notifications;
 
+use App\Contracts\Notifications\NotificationDeliveryGuard;
 use App\Contracts\Notifications\NotificationProvider;
 use App\Exceptions\Notifications\NotificationProviderException;
 use App\Models\NotificationAttempt;
@@ -33,6 +34,7 @@ final class NotificationOutboxProcessor
     public function __construct(
         private readonly NotificationProviderRegistry $providers,
         private readonly NotificationTemplateRenderer $renderer,
+        private readonly NotificationDeliveryGuard $deliveryGuard,
     ) {}
 
     /**
@@ -64,6 +66,13 @@ final class NotificationOutboxProcessor
         }
         if (! $provider->supportsIdempotency()) {
             return $this->report('provider_idempotency_not_supported');
+        }
+        $connectionState = (string) $configuration->connection_state;
+        $environment = (string) $configuration->environment;
+        $connected = ($connectionState === 'sandbox_connected' && $environment === 'sandbox')
+            || ($connectionState === 'production_connected' && $environment === 'production');
+        if (! $connected || trim((string) $configuration->sender_line_masked) === '') {
+            return $this->report('provider_connection_not_verified');
         }
 
         $jobs = $this->claimEligible($configuration, $provider, $limit);
@@ -122,7 +131,7 @@ final class NotificationOutboxProcessor
                 ->where('available_at', '<=', $now)
                 ->whereNotNull('template_version_id')
                 ->orderBy('id')
-                ->limit($limit);
+                ->limit($limit * 10);
 
             if (DB::getDriverName() === 'mysql') {
                 $query->lock('FOR UPDATE SKIP LOCKED');
@@ -134,6 +143,16 @@ final class NotificationOutboxProcessor
             foreach ($query->get() as $notification) {
                 $template = NotificationTemplate::query()->find($notification->template_version_id);
                 if (! $template || ! $this->eventRuleAllows($configuration, $notification, $template)) {
+                    continue;
+                }
+
+                try {
+                    $destination = Crypt::decryptString($notification->recipient_ref_encrypted);
+                    $payload = json_decode(Crypt::decryptString($notification->payload_snapshot_encrypted), true, 32, JSON_THROW_ON_ERROR);
+                } catch (Throwable) {
+                    continue;
+                }
+                if (! is_array($payload) || $this->deliveryGuard->denialCode($notification, $destination, $payload) !== null) {
                     continue;
                 }
 
@@ -162,6 +181,7 @@ final class NotificationOutboxProcessor
                     'attempt_id' => (int) $attempt->id,
                     'attempt_number' => $attemptNumber,
                 ];
+                if (count($claimed) >= $limit) break;
             }
 
             return $claimed;
