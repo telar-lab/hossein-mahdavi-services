@@ -102,3 +102,6 @@
 ## Exact-head CI completed — 2026-12-27
 
 Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCESS; Browser #52011375913 SUCCESS (29 passed / 4 expected skips; axe WCAG 2.2 AA in Chromium; responsive reflow in Chromium/Firefox/WebKit); Docs #52011375984 SUCCESS. Browser artifact #17937295095 is available through 2027-01-09. Automated success does not close manual G4 gates: screen-reader, 200% zoom/reflow, remaining interaction/focus review, original customer screenshot comparison and explicit client/owner visual acceptance. G4 remains IN PROGRESS. Issue #42 and #33 remain open. PR #79 remains Draft/open/unmerged. No backend, merge, deployment, Production or hosting mutation.
+
+
+| 2026-12-29 | Public CMS integration | Connect public services, articles and portfolio routes to Laravel CMS | PR #88 | Branch feat/88-public-cms-integration; base PR #87 head 7059fb4957698794d206f7bc43979c7008f5d0ea | Added server-only public API client, published-only listing/detail routes, article/portfolio slug redirects, dynamic CMS sitemap, default-off PUBLIC_CMS_CONTENT_ENABLED gate and regression tests. | Implementation and documentation candidate only. CI pending until PR #88 is opened; no PASS claimed. Editorial technical review, host/runtime, media, SMS, intake, Staging, Production and merge remain gated. |
