@@ -3,15 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
-import { getPublicService, plainText } from "@/lib/public-content";
-import { getPublicSitePresentation } from "@/lib/public-content";
+import { getPublicService, getPublicSitePresentation, plainText } from "@/lib/public-content";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const [service, siteInfo] = await Promise.all([getPublicService(slug), getPublicSitePresentation()]);
+  const service = await getPublicService(slug);
   if (!service) return { title: "خدمت پیدا نشد", robots: { index: false, follow: false } };
   const canonical = getCanonicalUrl("/services/" + service.slug);
   const indexing = isPublicIndexingEnabled();
@@ -49,7 +48,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <p className="eyebrow">بررسی درخواست</p>
         <h2 id="service-detail-contact-title">شرایط هر درخواست جداگانه بررسی می‌شود.</h2>
         <p>انتشار این معرفی به معنی تضمین امکان ارائه خدمت در هر محل یا برای هر مدل دستگاه نیست. برای هماهنگی اولیه تماس بگیرید.</p>
-        <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>
+        {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس با دما گستر</a> : null}
       </section>
     </div>
   );
