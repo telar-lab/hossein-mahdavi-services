@@ -45,7 +45,7 @@ test("confirmed primary contact number is consistent", async () => {
 
 test("unapproved portfolio content remains unpublished", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
-  assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
+  assert.match(portfolio, /در حال حاضر پروژه‌ای برای نمایش در دسترس نیست/);
   assert.ok(portfolio.includes('href="/services"'));
   assert.ok(portfolio.includes('href="/contact"'));
   assert.match(portfolio, /<Breadcrumbs/);
