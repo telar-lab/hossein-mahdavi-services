@@ -32,7 +32,7 @@ final class NotificationController
         $configuration = NotificationConfiguration::query()->first();
 
         return $this->privateJson(['success' => true, 'data' => [
-            'provider' => null,
+            'provider' => $configuration?->provider_key,
             'connection_state' => $configuration?->connection_state ?? 'not_configured',
             'sender_line_masked' => $configuration?->sender_line_masked,
             'balance' => $configuration?->balance === null ? null : (float) $configuration->balance,
@@ -214,6 +214,7 @@ final class NotificationController
         ])->validate();
 
         $builder = NotificationOutbox::query()->withCount('attempts')
+            ->with('latestAttempt')
             ->where('aggregate_type', 'service_request')
             ->whereIn('aggregate_id', ServiceRequest::withTrashed()->select('id'));
 
@@ -310,7 +311,7 @@ final class NotificationController
             'recipient_masked' => $this->maskEncryptedRecipient($notification->recipient_ref_encrypted),
             'template_key' => $template?->template_key ?? $event,
             'template_version' => $template?->version,
-            'provider' => null,
+            'provider' => $notification->latestAttempt?->provider_key,
             'status' => $notification->status,
             'attempt_count' => (int) ($notification->attempts_count ?? $notification->attempts()->count()),
             'segment_count' => null,

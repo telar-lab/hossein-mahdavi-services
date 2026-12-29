@@ -1,7 +1,7 @@
 # Project Status and Baseline
 
-**Version:** 2.9.6  
-**Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
+**Version:** 3.5.0  
+**Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS + public business settings (PR #88) and provider-neutral notification worker foundation (PR #89) are implemented as Draft/open/unmerged candidates with exact-head automated evidence. Public CMS and request-intake gates remain default-off. Private media, live API/session integration, host runtime/isolation, legal/privacy approvals, provider activation, backup/restore, Staging, manual G4 and release approval remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
@@ -755,3 +755,49 @@ PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Q
 PR #86 head `201dd71acbb3537d918401270109b6179837dd47` completed Backend Quality run #52470912867 and Documentation Quality run #52470912805 with **SUCCESS**. The PHP 8.4 domain/feature suite passed **67 tests / 2,272 assertions** against both the SQLite test configuration and a real GitHub Actions MySQL 8.0 service container. Composer audit reported no security advisories for the dependency set resolved in that run. The new MySQL job executes the same feature and unit suite using the MySQL driver, including migrations and transactional workflows.
 
 This closes the previous CI-only MySQL integration evidence gap for the test suite. It does not prove compatibility with the specific AzarOnline MySQL 8.0.34 host, production data volume/query plans, concurrent production load, host isolation, backup restore, or SMS delivery. Composer constraints are still resolved per CI run; a reviewed committed `composer.lock` and `composer install --locked` remain mandatory before merge/release. PR #86 remains Draft/open/unmerged and Issue #42 remains OPEN/BLOCKING. No deployment, hosting, DNS, merge or provider activation occurred.
+
+
+## 2026-12-29 — Implementation and verification checkpoint (supersedes earlier status snapshots)
+
+### Current implementation PR chain
+
+| PR | Scope | Current exact head | Exact-head evidence | State |
+|---|---|---|---|---|
+| #79 | Public Next.js website foundation | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser, Docs PASS | Draft/open/unmerged |
+| #85 | Phase 1 HTTP contract inventory | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs PASS | Draft/open/unmerged |
+| #86 | Laravel API/domain foundation | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS | Draft/open/unmerged |
+| #87 | Authenticated admin console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+| #88 | Public CMS + global public settings | code/docs 9274a45b8159268afcab156661b43775f15c7d5a | Web 63 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS; Docs PASS | Draft/open/unmerged |
+| #89 | Notification outbox worker + Composer lock | code 20e08015607983848b5b1ce8e81720083832a52a; docs 05c27d145539194c6922e09ce0416bd258398a95 | PHP 8.4.29 + MySQL 8.0.34: 77 tests / 2,324 assertions PASS on each; both Composer audits no advisories; Backend #52511116167 + Docs #52511116151 PASS | Draft/open/unmerged |
+
+PR #89 now commits apps/api/composer.lock and uses composer install with the lockfile in both PHP and MySQL CI jobs. Worker recovery is bounded to 100 expired leases per pass with SKIP LOCKED on MySQL. Stale workers are fenced from overwriting a newer attempt/lease. Retry ceiling is four total attempts (initial + three retries) with 60/300/900-second retry backoff. These controls are covered by regression tests.
+
+PR #88 now includes server-side public business settings for metadata, global shell, homepage, services, contact, request-status and detail pages. The public CMS flag remains default-off; no live Laravel-to-Next Staging integration is claimed. Shared media remains unimplemented and host/policy-gated. Customer request intake remains disabled by default.
+
+### Privacy and media boundaries
+
+- Customer request-image uploads and request-attachment delivery are explicitly excluded from Phase 1. No request-attachment fields, tables, endpoints, storage, tests or UI may be added.
+- Admin shared content-media upload/gallery is a separate Phase 1 requirement and remains blocked in code until approved byte/MIME/decoder/dimension/body limits and verified private storage/host behavior exist.
+- Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced. Database encryption at rest is unverified.
+- Legal basis, privacy notice, consent, retention, deletion/anonymization, legal hold, backup expiry, session recovery and numeric abuse limits remain unresolved. No policy values are invented.
+- Worker production provider registry is empty and default delivery guard denies all sends. No live SMS, real credentials, sender line, schedule or persistent worker is configured.
+
+### Hosting and release boundary
+
+Recorded AzarOnline baseline: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, backup capability and one-minute minimum cron interval. Dama-specific cron execution, Node/Passenger/Next SSR, private storage/symlinks, upload limits, image processing, backup restore, disk quota and Dama/Otragh process/filesystem/backup isolation remain unverified.
+
+No PR has been merged. No Staging/Production deployment, DNS mutation, provider activation, live SMS or real customer intake has occurred. Issue #42 remains OPEN/BLOCKING. The project is not release-ready.
+
+### Progress estimate
+
+Implementation completion is estimated at **approximately 76%** of the Phase 1 technical scope, counting code and automated candidate verification but not external activation or release acceptance. Release readiness remains **BLOCKED**; the weighted code-scope calculation is documented in the Phase 1 remaining-sprints roadmap. This is a weighted engineering estimate, not a measured business KPI or an authorization to release.
+
+
+### CI runner boundary — 2026-12-29
+
+The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
+
+
+## Final continuation report — 2026-12-29
+
+The full Persian delivery report, weighted progress calculation, PR/CI evidence, security boundaries and DG-P1-S1 through S5 handoff are recorded in docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md. The project remains PARTIAL: product-code implementation estimate 76%; release readiness BLOCKED. No PR merge, deployment, DNS mutation, live SMS or real customer intake activation occurred.

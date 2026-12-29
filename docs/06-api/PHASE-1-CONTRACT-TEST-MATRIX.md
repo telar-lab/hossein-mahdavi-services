@@ -15,11 +15,11 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 - API base path `/api/v1`; HTTPS outside local development.
 - Request creation requires full name, phone, service, city and area. Service must be active/published.
-- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select of fixed callback windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist an enum, not a booking datetime. Null means no preference. Customer attachments are excluded unless explicitly owner-approved.
+- Optional fields: exact address, description and preferred-contact time. Preferred contact is an optional Select of fixed callback windows 08:00–12:00, 12:00–16:00 and 16:00–20:00 Asia/Tehran; persist an enum, not a booking datetime. Null means no preference. Customer request-image uploads and all request-attachment delivery are excluded from Phase 1; no attachment fields are accepted.
 - Initial status is `new`; request and initial history insertion are atomic.
 - Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; owner-authorized Phase 1 transitions are new→reviewing/cancelled; reviewing→contact_needed/in_progress/cancelled; contact_needed→reviewing/in_progress/cancelled; in_progress→contact_needed/completed/cancelled; completed/cancelled are terminal and cannot be reopened.
 - `Idempotency-Key` UUID per logical submission; persist SHA-256 key hash plus versioned HMAC-SHA-256 fingerprint of canonical normalized allowlisted payload using server-side secret. Same key/same fingerprint replays; different fingerprint returns `409 IDEMPOTENCY_CONFLICT`; concurrent requests converge on one request/history event. Never log key, secret, fingerprint or payload. Key lifetime follows request retention unless a separate tombstone policy is approved.
-- Request attachments have no Phase 1 testable endpoint or storage contract unless owner-approved. If enabled by formal scope decision, they are private and every read requires authorization. No file type/count/size limit or transport is selected until separate owner approval and verified host/private-storage evidence.
+- Customer request-image uploads and request-attachment delivery are excluded from Phase 1. Do not create request-attachment fields, tables, endpoints, storage, tests, controls or UI. Reintroduction requires a formal scope/phase change and separate privacy, security, database and host review.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
 - Pagination proposal: page default 1; per_page default 10, min 1, max 100; deterministic order includes unique tie-breaker. Unknown sort/filter keys rejected.
 - No success response before transaction commit. Never expose stack traces, SQL details, secrets, storage paths, session values or private attachment URLs.
@@ -47,21 +47,21 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-015 | Accepted request reference generation | Every committed request has a unique 22-character Base58 CSPRNG-generated opaque reference encoding at least 128 bits of entropy, independent of internal primary key; value fits provider template parameter limits | DB + implementation |
 | REQ-016 | Customer reference disclosure | Reference is returned to the submitting customer in the accepted response/success screen and acceptance SMS; no public lookup endpoint exists and reference alone is never authorization | Implementation |
 
-### 3.2 Uploads and private media
+### 3.2 Admin shared content-media
 
-**Conditional suite boundary:** MED-001–009 cover customer request attachments only. They are applicable/executable only if request-image uploads are explicitly approved for Phase 1 and host/private-storage gates close. If uploads are not approved, these cases remain out of Phase 1 and must not be interpreted as a commitment to implement request uploads. MED-010 onward covers separate admin/content-media behavior.
+**Current scope boundary:** Customer request-image uploads and all request-attachment delivery are excluded from Phase 1. MED-001–009 are retired historical IDs and must not be implemented or executed as Phase 1 requirements. MED-010 onward covers admin shared content-media only; it remains gated by approved content-media policy and verified host/private-storage evidence.
 
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
-| MED-001 | Valid customer request image within final limits | Applicable only if request-image upload is explicitly owner-approved; accept only after type/count/size and host limits are approved | Owner decision + Host |
-| MED-002 | Spoofed MIME/extension | Validate signature and decoded content; reject mismatch | Implementation |
-| MED-003 | Malformed or non-image payload | Reject safely; no public exposure | Implementation |
-| MED-004 | File/count/body limit exceeded | Stable 413/422; no partial request or orphan files | Decision + Host |
-| MED-005 | Request fails after file staging | Cleanup or deterministic orphan cleanup | Implementation |
-| MED-006 | Unauthenticated private-media read | Deny; no URL/metadata leakage | Auth + implementation |
-| MED-007 | Admin requests unrelated/nonexistent attachment | Deny under approved non-disclosure policy | Privacy + implementation |
-| MED-008 | Inspect storage identifier/path | Random storage name; no path in API response | Implementation |
-| MED-009 | Inspect private-media cache headers | `private, no-store`; never shared-cacheable | Implementation |
+| MED-001 | RETIRED — customer request image upload | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-002 | RETIRED — customer request attachment MIME validation | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-003 | RETIRED — customer request attachment malformed payload | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-004 | RETIRED — customer request attachment size/count/body limits | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-005 | RETIRED — customer request attachment staging cleanup | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-006 | RETIRED — customer request attachment private read | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-007 | RETIRED — customer request attachment authorization | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-008 | RETIRED — customer request attachment storage metadata | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
+| MED-009 | RETIRED — customer request attachment cache headers | Not applicable: customer request attachments are excluded from Phase 1; no endpoint/schema/storage/UI | Retired / excluded scope |
 
 ### 3.3 Status lifecycle and history
 
@@ -114,7 +114,7 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
-| OPS-001 | Request/attachment deletion or anonymization | Only under approved retention policy; preserve required audit/legal evidence | Decision |
+| OPS-001 | Request-data deletion or anonymization | Only under approved retention policy; preserve required audit/legal evidence; no attachment lifecycle exists | Decision |
 | OPS-002 | Backup restore | Demonstrate RPO/RTO and restore evidence before Production | Host + owner |
 | OPS-003 | Admin recovery | Verified monitored channel; no assumed email/SMS | Owner |
 | OPS-004 | Rate limit | Named buckets and safe 429; numeric thresholds after abuse/load review | Security |
@@ -133,8 +133,8 @@ Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must ref
 
 1. Owner/client approval of status transition edges, terminal/reopen behavior and Persian labels.
 2. Preferred-time representation or explicit omission.
-3. Upload approval/exclusion and verified host body-size/storage capabilities.
-4. Approved request/attachment retention, deletion/anonymization and backup-expiry policy.
+3. Admin content-media policy approval and verified host body-size/private-storage capabilities.
+4. Approved request-data retention, deletion/anonymization and backup-expiry policy; request attachments are excluded.
 5. Implement accepted-response/success-screen/SMS reference disclosure with no public lookup.
 6. Verified hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS and runtime.
 7. Complete the remaining request/response DTOs, field allowlists, stable error/status mapping and machine-readable OpenAPI 3.1 schemas. The 50-row operation inventory is now mapped to test IDs or explicit decision gates; do not repeat that decomposition as unfinished work.
@@ -153,10 +153,11 @@ Every candidate operation in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md` must ref
 ## 7. Validation record
 
 - Matrix authored: 2026-12-14.
-- Automated tests created: No.
-- Tests executed: No.
-- OpenAPI validation executed: No.
-- Exact-head CI PASS: No.
+- Test design exists: Yes; this matrix is not itself runtime evidence.
+- Documentation/schema consistency tests and OpenAPI validation execute in Documentation Quality CI.
+- Backend candidate tests execute on PHP 8.4.29 and MySQL 8.0.34 (PR #89 exact code head 20e08015607983848b5b1ce8e81720083832a52a: 77 tests / 2,324 assertions on each environment).
+- Web/Browser candidate CI exists for the frontend; exact current PR #88 settings integration evidence is tracked in PR #88 and the current handoff.
+- Full matrix coverage is NOT COMPLETE: media upload/storage, live Sanctum browser session, privacy/encryption, approved numeric rate limits, provider integration, host SSR/isolation, backup/restore and manual G4 remain NOT RUN or BLOCKED.
 - Implementation authorized: No.
 
 
@@ -246,14 +247,14 @@ The following are proposed additions after the existing MED-001–013 and RED-00
 |---|---|---|---|
 | MED-014 | Unauthenticated admin media upload | Reject; no file or media row persists | Implementation |
 | MED-015 | Upload with unsupported MIME type or invalid file signature | Reject; no public file is created | Owner media policy + implementation |
-| MED-016 | Attach a request-attachment file or otherwise incompatible media to a content relation | Reject; resource remains unchanged | Implementation |
+| MED-016 | Attach an incompatible or unapproved media reference to a content relation | Reject; resource remains unchanged | Implementation |
 | MED-017 | Attach staged media then save resource | Relation and resource update commit atomically | Implementation |
 | MED-018 | Resource save fails after upload | Staged object remains private and enters bounded idempotent cleanup | Host + retention policy |
 | MED-019 | Draft resource references uploaded media | Public media delivery denies access | Implementation |
 | MED-020 | Published resource references approved media | Public delivery succeeds without exposing storage metadata | Implementation |
-| MED-021 | Request attachment id supplied to content media endpoint | Reject cross-class access | Implementation |
-| MED-022 | Content media id supplied to request attachment relation | Reject cross-class access | Implementation |
-| MED-023 | Private attachment read without exact request authorization | Reject safely; no-store | Implementation |
+| MED-021 | RETIRED — request attachment id supplied to content media endpoint | Not applicable: request attachments are excluded from Phase 1 | Retired / excluded scope |
+| MED-022 | RETIRED — content media id supplied to request attachment relation | Not applicable: no request attachment relation exists in Phase 1 | Retired / excluded scope |
+| MED-023 | RETIRED — private request attachment read | Not applicable: no request attachment read route exists in Phase 1 | Retired / excluded scope |
 | MED-024 | Detach media used by another resource | Remove only target relation; keep file and other relation | Implementation |
 | RED-005 | Published service/article/portfolio slug changes | Resource and redirect commit atomically | Implementation |
 | RED-006 | Redirect source/new slug collision or self-loop/cycle | Reject entire mutation; no partial update | Implementation |
@@ -264,12 +265,12 @@ The existing MED-010–013 and RED-001–004 identifiers remain unchanged. Candi
 
 ## 12. Admin operation, query and public-category coverage — 2026-12-24
 
-The following cases close operation-level gaps between the candidate inventory and the earlier lifecycle-only suites. They are acceptance design only; no automated tests are created or run. Test IDs are unique additions and must be referenced by the corresponding operation row.
+The following cases close operation-level gaps between the candidate inventory and the earlier lifecycle-only suites. They are acceptance-design additions; executable coverage exists for selected operations, but each row remains a design requirement until linked to a test that actually exercises it on an exact candidate SHA.
 
 | ID | Scenario | Expected result | Gate |
 |---|---|---|---|
-| REQ-015 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only the documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, attachment URLs and history notes. | Contract + implementation |
-| REQ-016 | Admin request detail privacy allowlist | Admin detail returns only approved private fields and opaque attachment metadata; unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
+| ADM-REQ-001 | Admin request list query allowlist | Admin request search/filter/sort/pagination accepts only documented fields; unknown keys reject safely; deterministic order; response private/no-store and excludes address, description, request attachment data and history notes. | Contract + implementation |
+| ADM-REQ-002 | Admin request detail privacy allowlist | Admin detail returns only approved private fields; no request attachment fields or metadata exist in Phase 1. Unauthorized/nonexistent request access follows the approved non-disclosure behavior; response private/no-store. | Implementation + privacy |
 | DASH-001 | Admin dashboard authorization and data minimization | Unauthenticated access rejects; dashboard exposes only approved aggregate/recent-request fields, no address/description/private attachment data; response private/no-store. | Implementation; status aggregate semantics remain owner-gated |
 | ST-009 | Status history ordering and server attribution | History is chronological and immutable; server timestamp; initial new event actor_type=system; admin transitions actor_type=admin with nullable actor_user_id FK SET NULL and non-PII actor_label_snapshot; no hard-delete on deactivation. | Implementation |
 | SVC-009 | Admin service list query allowlist | Only allowlisted search/filter/sort/page/per_page keys are accepted; bounds and deterministic ordering enforced; unknown keys reject; response private/no-store. | Contract + implementation |
@@ -473,7 +474,7 @@ The OpenAPI 3.1 contract now represents the authorized public/admin content oper
 - [ ] Customer request-image uploads and request attachment delivery remain absent from routes, schema, DB, UI and migrations.
 
 ### 16.5 Test evidence boundary
-These are acceptance scenarios, not passed runtime tests. The current CI executes documentation/schema consistency tests and OpenAPI validation only. Laravel auth/policies, SQL/transactions, sanitizer, file decoder/storage, redirect resolution, public cache, Next.js browser behavior and real host topology require implementation and separate test jobs.
+These are acceptance scenarios, not blanket passed runtime tests. Selected Laravel domain/worker tests, Next.js source/lint/type/build/browser tests, documentation consistency tests and OpenAPI validation now execute on exact candidate SHAs. Media decoder/storage, full live auth/session, privacy/encryption, provider, real host topology, backup/restore and manual G4 still require implementation and separate evidence.
 
 
 ## 8. Data lifecycle and privacy test suite — 2026-12-28

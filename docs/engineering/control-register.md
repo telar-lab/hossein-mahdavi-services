@@ -390,3 +390,21 @@ PR #85 remains Draft/open/unmerged and stacked on PR #84; PR #84 remains Draft/o
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## 2026-12-29 — Current evidence reassessment
+
+| Control | Updated status | Evidence / remaining limitation |
+|---|---|---|
+| DEV-03 Exact-SHA CI | Verified (candidate branches) | PR #79 Web/Browser/Docs; PR #86 PHP/MySQL/Docs; PR #87 Web/Browser/Docs; PR #88 Web/Browser/Docs on earlier code head; PR #89 PHP/MySQL/Docs. All remain unmerged. |
+| DEV-05 Dependency integrity | Verified (candidate branches) | PR #79 npm lockfile and dependency audit; PR #88 dependency audit; PR #89 Composer lock committed, composer install and composer audit --locked with no advisories. |
+| QA-02 Critical regression coverage | Verified (automated candidate coverage) | Backend 77 tests / 2,324 assertions on PHP 8.4.29 and MySQL 8.0.34 for PR #89; browser suites on #79/#87/#88. Live integration and manual G4 remain open. |
+| SEC-01 Data lifecycle | Partial | Privacy register inventories data and unresolved lawful basis, retention, encryption, consent and deletion decisions. |
+| SEC-02 Admin auth/session | Partial | Backend/admin auth candidate and tests exist; actual origin, Sanctum cookies, CSRF/CORS, session expiry/recovery and numeric limits remain unverified. |
+| SEC-03 Threat review | Partial | Threat model and private media/host registers exist; mitigations, independent review and host evidence remain incomplete. |
+| OPS-01 Release provenance | Partial | Exact-head CI and lockfile evidence exist; no Staging/Production release candidate, approval or deployment. |
+| OPS-02 Backup/restore | Planned / blocked | cPanel backup capability is recorded; Dama restore and integrity test not performed. |
+| OPS-03 Monitoring/runbook | Planned / blocked | Host/runtime and operational telemetry not verified; support/incident owner remains unconfirmed. |
+| OPS-05 Operational readiness | Blocked | Node/Passenger/SSR, cron execution, private storage, Dama/Otragh isolation, backup restore and Staging remain unverified. |
+
+Overall project conformance remains PARTIAL. A successful CI workflow or documentation artifact does not close an operational/security control unless the control itself is tested and evidenced.

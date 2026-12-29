@@ -1,7 +1,7 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
+**Version:** 2.13.0  
 **Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
 **Last reviewed:** 2026-12-08
 
@@ -254,3 +254,30 @@ A previously resolved requirement is now made explicit across Database Design, A
 - The owner-accepted homepage baseline on PR #79 was amended to point to the later transactional-SMS scope decision without changing the approved visual baseline.
 - Provider procurement, credentials, sender-line activation, live sends, backend/worker implementation and release remain gated by Issue #42.
 - This is a documentation/governance reconciliation only; no runtime implementation, purchase, live SMS, merge or deployment occurred.
+
+
+## Phase 1 implementation transfer checkpoint — 2026-12-29
+
+Current candidate PRs:
+- #79 public frontend; exact head a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b; Web/Browser/Docs PASS.
+- #85 API contract; exact head c921b228abe0b6d0024f0e9e45775ed8a99cd1ee; Docs PASS.
+- #86 Laravel backend; exact head a7c0466e6f847b1041734198e624dcc8d822da14; PHP 8.4.29 + MySQL 8.0.46, 68 tests / 2,278 assertions PASS.
+- #87 admin console; exact head c93f36ac1c4b08940fd1365947953bffda6f407e; Web 53 PASS, Browser 59 PASS / 4 expected skips, Docs PASS.
+- #88 public CMS + public settings; code/docs head 9274a45b8159268afcab156661b43775f15c7d5a; Web 63 PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Chromium axe WCAG 2.2 AA PASS; Docs PASS.
+- #89 notification worker + Composer lock; code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head 05c27d145539194c6922e09ce0416bd258398a95; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both Composer audits no advisories; Backend Quality #52511116167 and Documentation Quality #52511116151 PASS.
+
+PR #89 commits apps/api/composer.lock; CI uses composer install and composer audit --locked. The previous missing-lock blocker is closed for the candidate branch.
+
+New sprint plan: docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. It preserves the explicit customer request-attachment exclusion and separates implementation from host/legal/provider/release gates.
+
+All implementation PRs remain open/unmerged. No Staging/Production deployment, live SMS, public intake activation or DNS change occurred. Issue #42 remains OPEN/BLOCKING.
+
+
+### CI runner boundary — 2026-12-29
+
+The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
+
+
+## Final continuation handoff — 2026-12-29
+
+See docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md for the full Persian report, exact PR/CI state, 76% weighted product-code estimate, explicit Phase 1 exclusions, release blockers and remaining sprint plan. The project remains PARTIAL / release BLOCKED.

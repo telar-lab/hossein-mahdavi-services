@@ -706,3 +706,47 @@ Current boundary: shared AzarOnline host/server is owner-confirmed; Dama domain/
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## Superseding handoff checkpoint — 2026-12-29 11:10 UTC
+
+The following exact live state supersedes older snapshots in this file:
+
+- PR #79 public frontend: a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b; Web/Browser/Docs PASS.
+- PR #85 API contract: c921b228abe0b6d0024f0e9e45775ed8a99cd1ee; Docs PASS.
+- PR #86 Laravel backend: a7c0466e6f847b1041734198e624dcc8d822da14; PHP 8.4.29 + MySQL 8.0.46, 68 tests / 2,278 assertions; Docs PASS.
+- PR #87 admin console: c93f36ac1c4b08940fd1365947953bffda6f407e; Web 53 PASS, Browser 59 PASS / 4 expected skips, Docs PASS.
+- PR #88 public CMS + settings: exact code/docs head 9274a45b8159268afcab156661b43775f15c7d5a; Web 63 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips with Chromium axe WCAG 2.2 AA PASS; Docs PASS. Public settings are server-rendered; CMS remains default-off and no live API integration is claimed.
+- PR #89 worker + lockfile: code head 20e08015607983848b5b1ce8e81720083832a52a; docs-only head 05c27d145539194c6922e09ce0416bd258398a95; PHP 8.4.29 and MySQL 8.0.34 each 77 tests / 2,324 assertions; both dependency audits show no advisories; Backend Quality #52511116167 and Documentation Quality #52511116151 PASS.
+
+All listed PRs remain Draft/open/unmerged. PR #89 is stacked on PR #86. PR #88 is stacked on PR #87; PR #87 is stacked on PR #79. These are candidate branches, not merged application state. PRs #82–#84 remain open in the contract-documentation dependency chain and Issue #42 remains OPEN/BLOCKING.
+
+### New worker correctness controls
+- Composer lock is committed at apps/api/composer.lock; CI installs locked dependencies with composer install and runs composer audit --locked.
+- Expired-lease recovery is bounded to 100 rows per invocation and uses SKIP LOCKED on MySQL.
+- Worker completion/failure is fenced against stale leases and newer attempts.
+- Four total attempts (initial + three retries), with 60/300/900-second retry backoff.
+- Production provider registry is empty and default delivery guard denies every real send. No cron/scheduler or persistent worker is configured.
+
+### Non-negotiable Phase 1 scope boundary
+Customer request-image uploads and request-attachment delivery are excluded. Do not add request-attachment fields, tables, endpoints, storage objects, tests or UI. Admin shared content-media is a separate included capability but upload/gallery implementation remains gated pending host and media-policy evidence.
+
+### Current host and privacy blockers
+AzarOnline cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, 128 MB PHP memory, no usable SSH/Terminal, Git HTTPS, File Manager, backup capability and one-minute cron minimum are recorded. Dama-specific cron execution, Node/Passenger/SSR, private storage, upload/proxy limits, restore and Dama/Otragh process/filesystem/backup isolation are not verified.
+
+Legal basis, privacy notice, SMS consent, retention/deletion, encryption/key management, numeric abuse limits, session recovery, provider approval, backup/restore, Staging, manual G4, independent review and client acceptance remain open. No merge, deployment, DNS change, live SMS or real customer intake activation occurred.
+
+**Engineering estimate:** about 76% technical implementation; release readiness remains BLOCKED and is not represented by that percentage.
+
+
+Current remaining sprint plan: docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. Composer lock is now committed and locked installs/audits pass; it is no longer a blocker. The next code-level focus is CMS-backed public settings and the admin content-media pipeline, while host/legal/privacy activation remains gated.
+
+
+### CI runner boundary — 2026-12-29
+
+The exact-head GitHub Actions evidence recorded above was produced on GitHub-hosted runners. The Telar Otragh Lab Dual Workstation Engineering Standard PR #45 in engineering-system was closed unmerged and is not an approved policy; Mac/MSI self-hosted CI parity remains NOT VERIFIED. Do not treat GitHub-hosted CI success as proof of the approved company execution fleet. Runner-policy reconciliation and Mac/MSI Docker/MySQL/Playwright parity belong to the separate engineering-system/operations workstream.
+
+
+## Final report and next-session entry point — 2026-12-29
+
+Read docs/10-roadmap/FINAL-CONTINUATION-REPORT-2026-12-29.md first, then docs/10-roadmap/PHASE-1-REMAINING-SPRINTS-AND-ACCEPTANCE-2026-12-29.md. This continuation closed the public-settings integration and worker/lockfile hardening. Product-code progress is 76%; release readiness remains BLOCKED. No PR was merged or deployed.

@@ -16,6 +16,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -149,8 +150,8 @@ final class PublicServiceRequestController
             $raced = ServiceRequest::query()->where('idempotency_key_hash', $keyHash)->first();
             if ($raced !== null) return $this->resolveReplay($raced, $payloadFingerprint);
             throw $exception;
-        } catch (Throwable $exception) {
-            report($exception);
+        } catch (Throwable) {
+            Log::warning('Public request transaction failed.', ['error_code' => 'REQUEST_TRANSACTION_FAILED']);
             return $this->error('Request intake is temporarily unavailable.', 'SERVICE_UNAVAILABLE', 503);
         }
 

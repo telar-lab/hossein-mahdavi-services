@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 final class NotificationOutbox extends Model
 {
@@ -25,5 +26,10 @@ final class NotificationOutbox extends Model
     public function attempts(): HasMany
     {
         return $this->hasMany(NotificationAttempt::class, 'notification_id');
+    }
+
+    public function latestAttempt(): HasOne
+    {
+        return $this->hasOne(NotificationAttempt::class, 'notification_id')->latestOfMany('attempt_number');
     }
 }
