@@ -18,7 +18,8 @@ All five implementation/contract PRs remain Draft/open/unmerged. All branches ar
 | #85 | docs/phase-1-customer-notification-sms-architecture | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Documentation Integrity SUCCESS |
 | #86 | feat/phase1-laravel-request-domain | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4 and MySQL 8: 68 tests / 2,278 assertions PASS; Docs PASS |
 | #87 | feat/phase1-admin-console | c93f36ac1c4b08940fd1365947953bffda6f407e | Web: 53 tests PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
-| #88 | feat/88-public-cms-integration | 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 | Web: 61 tests PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
+| #88 | feat/88-public-cms-integration | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 | Web: 61 tests PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser: 59 PASS / 4 expected skips; Docs PASS |
+| #89 | feat/89-notification-worker-core | code 50da136c9b332c7ebdb4f32ed864db071447c8e5; docs 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5 | PHP 8.4.29 + MySQL 8.0.34: 75 tests / 2,313 assertions PASS on both; Docs PASS |
 
 PR #88's code head 67211d3 is fully verified. Subsequent commits on the same branch update documentation only; the final documentation-only head is pending its Documentation Integrity rerun. No product code changed after the verified code head.
 
@@ -28,9 +29,16 @@ PR #88's code head 67211d3 is fully verified. Subsequent commits on the same bra
 - Admin PR #87: authenticated admin console, request lifecycle, CMS CRUD/publication, settings and notification views are implemented. The provider UI displays «انتخاب نشده» while provider is unselected.
 - Public CMS PR #88: server-only no-store reads for services/articles/portfolio; dynamic sitemap; neutral empty/unavailable states; safe slug validation/redirects. PUBLIC_CMS_CONTENT_ENABLED defaults false; no public CMS records are fetched while off. Web/Browser/Docs checks passed on the verified code head.
 - Public request intake remains disabled by default (NEXT_PUBLIC_REQUEST_INTAKE_ENABLED=false). No real customer information is being collected by this code candidate.
+- PR #89 adds a provider-neutral worker core with bounded claims, SKIP LOCKED, leases, retry/backoff and idempotency. Production provider registry is empty and the default delivery guard denies all real sends; no schedule or persistent worker is registered.
+- Privacy register confirms service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced and DB encryption at rest is unverified. SMS consent is not collected. No retention/legal values are assumed.
+- Private media security and AzarOnline host capability registers are added. Media upload/delivery remains unavailable.
 - The eight source-controlled educational articles remain Pending Technical Review. The CMS does not yet enforce a separate qualified technical-review approval record; no public article publication is authorized.
 - SMS provider is not selected. SMS.ir is only a preferred candidate/reference; API returns provider=null and the UI says «انتخاب نشده». No account, line, credentials, approved templates or real sends.
 - Media upload/delivery, gallery image serving, worker/provider delivery, backup/restore and host runtime remain gated.
+
+### Host capability snapshot
+
+Recorded AzarOnline cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, PHP memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups and a one-minute cron minimum. Dama-specific cron execution, Node/Passenger/Next SSR, private storage/symlinks, upload limits, image processing, backup restore, disk quota and Dama/Otragh isolation remain unverified. See the host capability register for the full evidence/gap matrix.
 
 ### Branch dependencies and synchronization
 
@@ -42,10 +50,10 @@ The central Company Skills v2 candidate is PR #42 at caea7a23b4b7f8e1c84561516a2
 
 ### Current next actions
 
-1. Continue worker-core validation in Draft PR #89; keep the provider registry empty and delivery guard fail-closed.
-2. Update Issue #42 and Notion with the PR #89 exact-head evidence after CI completes.
-3. Continue the safe private-media design only where privacy, host and storage gates permit; do not activate real services.
-4. Keep Issue #42 open until legal/privacy/retention, numeric rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, provider adapter, Composer Lock, backup/restore, Staging and manual G4 are evidenced.
+1. Keep PR #89 worker core fail-closed; do not register a provider or schedule cron until consent/privacy/rate-limit and Dama-specific host execution gates pass.
+2. Implement private media only after private path, scan/processing, size/dimension policy, backup and restore capabilities are verified.
+3. Complete legal/privacy/retention, field-level encryption, deletion and data-subject workflow decisions.
+4. Verify Node/Passenger/Next SSR, Dama/Otragh isolation, Composer Lock, backup/restore, Staging/rollback and manual G4 before any release.
 
 ## 2. Phase 1 product boundary
 
