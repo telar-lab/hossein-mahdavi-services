@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { getPublicPortfolio, plainText } from "@/lib/public-content";
+import { getPublicPortfolio } from "@/lib/public-content";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export const dynamic = "force-dynamic";
