@@ -335,3 +335,21 @@ These dependencies are not resolved by documentation. No durations, legal rules 
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## 2026-12-29 — Superseding dependency and blocker update
+
+| ID | Dependency / blocker | Status | Unblock evidence |
+|---|---|---|---|
+| DEP-042-01 | Public CMS reads for services/articles/portfolio | Implemented candidate; PR #88 Draft/open | Exact-head Web/Browser/Docs passed; live API origin/integration not tested; homepage and global public settings still not CMS-backed |
+| DEP-042-02 | Backend domain/API | Implemented candidate; PR #86 Draft/open | PHP/MySQL tests pass; live Sanctum session and host integration not verified |
+| DEP-042-03 | Admin console | Implemented candidate; PR #87 Draft/open | Web/Browser/Docs pass with API mocks; live backend integration remains unverified |
+| DEP-042-04 | Notification worker and deterministic dependencies | Implemented candidate; PR #89 Draft/open | Locked Composer install, audit and 77 tests/2,324 assertions pass on PHP 8.4.29 and MySQL 8.0.34; provider registry empty and guard denies all sends |
+| DEP-042-05 | Admin content media pipeline | Open/blocking | Approved file byte/MIME/decoder/dimension/body limits, private storage and cleanup, malware/decoder policy, public delivery/cache, backup and host isolation evidence |
+| DEP-042-06 | Legal/privacy/data lifecycle | Open/blocking | Client/legal reviewer approves lawful basis, privacy notice, consent, retention/deletion/anonymization, legal hold, processors and backup expiry |
+| DEP-042-07 | Auth/session/abuse policy | Open/blocking | Exact origin topology, Sanctum cookies/CSRF/CORS, session expiry/recovery, numeric rate limits and security tests |
+| DEP-042-08 | AzarOnline runtime/isolation | Open/blocking | Dama-specific Node/Passenger/SSR, cron execution, private storage/symlinks, resource limits, backup restore and Dama/Otragh process/filesystem/backup isolation evidence |
+| DEP-042-09 | SMS provider activation | Open/blocking | Client-owned SMS.ir account/plan/line/credentials/template approval, verified recipients, explicit consent/legal review, provider adapter, sandbox verification and exact authorization |
+| DEP-042-10 | Release operations | Open/blocking | Composer locked install now done; Staging, backup/restore, rollback, monitoring, manual G4, independent review, client acceptance and exact Production authorization remain |
+
+No dependency is considered closed merely because a document or mock test exists. No production action is authorized by this update.
