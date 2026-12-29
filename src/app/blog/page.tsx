@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ArticleArtwork } from "@/components/article-artwork";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { formatPublishedDate, getPublicArticles, estimateReadingMinutes } from "@/lib/public-content";
 
@@ -48,7 +49,7 @@ export default async function BlogPage() {
               {articles.map((article, index) => (
                 <article className="journal-article-card" key={article.slug}>
                   <Link className="journal-article-link" href={"/blog/" + article.slug}>
-                    <div className="article-artwork article-artwork-compact" aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span></div>
+                    <ArticleArtwork tone={article.category?.slug?.includes("cool") ? "cooling" : article.category?.slug?.includes("heat") ? "heating" : article.category?.slug?.includes("vent") ? "ventilation" : "maintenance"} index={String(index + 1).padStart(2, "0")} compact />
                     <div className="journal-article-copy">
                       <div className="journal-article-meta">
                         <span>{article.category?.name ?? "راهنمای فنی"}</span>
