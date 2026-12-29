@@ -324,7 +324,7 @@ No media purpose, MIME allowlist, file limit, retention period, cleanup schedule
 ## 16. Operation-to-test traceability — 2026-12-24
 
 The candidate API operation set and its stable operation IDs are maintained in `PHASE-1-ADMIN-API-OPERATION-INVENTORY.md`. Each operation row now references acceptance IDs in `PHASE-1-CONTRACT-TEST-MATRIX.md`, including:
-- Requests/dashboard/history: REQ-015/016, DASH-001, ST-009.
+- Requests/dashboard/history: ADM-REQ-001/002, DASH-001, ST-009.
 - Services: SVC-009–018.
 - Portfolio and gallery relations: PORT-008–017.
 - Articles and category lookup: ART-009–016.
