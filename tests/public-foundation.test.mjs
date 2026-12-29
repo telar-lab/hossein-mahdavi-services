@@ -23,8 +23,10 @@ test("all agreed initial public route entrypoints exist", async () => {
 
 test("root document declares Persian language and RTL direction", async () => {
   const layout = await read("../src/app/layout.tsx");
+  const frame = await read("../src/components/site-frame.tsx");
   assert.match(layout, /<html lang="fa" dir="rtl">/);
-  assert.match(layout, /id="main-content"/);
+  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(frame, /<main id="main-content"/);
 });
 
 test("confirmed primary contact number is consistent", async () => {
@@ -79,10 +81,15 @@ test("article routes use canonical metadata and the environment indexing gate", 
   assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
 });
 
-test("service request does not claim successful submission before API exists", async () => {
+test("public request intake is disabled by default and only rendered behind the explicit environment gate", async () => {
   const request = await read("../src/app/request-service/page.tsx");
+  const form = await read("../src/components/request-service-form.tsx");
+  assert.match(request, /NEXT_PUBLIC_REQUEST_INTAKE_ENABLED === "true"/);
   assert.match(request, /فرم دریافت اطلاعات هنوز فعال نیست/);
-  assert.doesNotMatch(request, /ثبت با موفقیت انجام شد/);
+  assert.match(request, /RequestServiceForm/);
+  assert.match(form, /Idempotency-Key/);
+  assert.match(form, /credentials: "omit"/);
+  assert.doesNotMatch(form, /localStorage|sessionStorage|type="file"/);
 });
 test("approved Dama Gostar emblem is present and used by the shared header", async () => {
   const header = await read("../src/components/site-header.tsx");

@@ -127,9 +127,11 @@ test("unapproved pages remain outside search indexing and sitemap stays allow-li
   assert.match(sitemap, /articles\.map/);
 });
 
-test("public routes use the single main landmark provided by the root layout", async () => {
+test("public routes use the single main landmark provided by the shared site frame", async () => {
   const layout = await read("../src/app/layout.tsx");
-  assert.match(layout, /<main id="main-content">/);
+  const frame = await read("../src/components/site-frame.tsx");
+  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(frame, /<main id="main-content">/);
   for (const path of [
     "../src/app/services/page.tsx",
     "../src/app/about/page.tsx",

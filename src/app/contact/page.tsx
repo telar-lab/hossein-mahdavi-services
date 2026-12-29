@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const intakeEnabled = process.env.NEXT_PUBLIC_REQUEST_INTAKE_ENABLED === "true";
   return (
     <div className="container page-wrap contact-page-v2">
       <Breadcrumbs items={[{ label: "خانه", href: "/" }, { label: "تماس با ما" }]} />
@@ -48,8 +49,8 @@ export default function ContactPage() {
 
       <section className="contact-request-v2">
         <div><p className="eyebrow">درخواست خدمات</p><h2>ترجیح می‌دهید موضوع را مکتوب مطرح کنید؟</h2></div>
-        <p>ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.</p>
-        <Link className="button button-secondary" href="/request-service">اطلاع از وضعیت فعال‌سازی فرم</Link>
+        <p>{intakeEnabled ? "می‌توانید اطلاعات اولیه درخواست را از طریق فرم امن ثبت کنید." : "ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست."}</p>
+        <Link className="button button-secondary" href="/request-service">{intakeEnabled ? "ثبت درخواست خدمات" : "اطلاع از وضعیت فعال‌سازی فرم"}</Link>
       </section>
     </div>
   );

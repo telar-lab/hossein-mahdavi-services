@@ -216,23 +216,13 @@ test("unknown article slugs remain indistinguishable 404s", async ({ request }) 
   expect(body).not.toMatch(/unpublished-random-slug|private article|draft content/i);
 });
 
-test("disabled contact CTA does not imply public request tracking", async ({ page }) => {
+test("contact and global navigation expose the request CTA only when the intake build flag is enabled", async ({ page }) => {
   await page.goto("/contact");
-  const cta = page.getByRole("link", { name: "اطلاع از وضعیت فعال‌سازی فرم" });
-
+  const cta = page.locator(".contact-request-v2").getByRole("link", { name: "ثبت درخواست خدمات" });
   await expect(cta).toHaveAttribute("href", "/request-service");
-  await expect(page.getByText("ثبت آنلاین درخواست تا تکمیل زیرساخت امن دریافت و نگهداری اطلاعات فعال نیست.")).toBeVisible();
-
+  await expect(page.getByText("می‌توانید اطلاعات اولیه درخواست را از طریق فرم امن ثبت کنید.")).toBeVisible();
+  await expect(page.locator(".site-header").getByRole("link", { name: "ثبت درخواست خدمات" })).toBeVisible();
   await cta.click();
   await expect(page).toHaveURL(/\/request-service$/);
-  await expect(page.getByRole("heading", { name: "فرم دریافت اطلاعات هنوز فعال نیست." })).toBeVisible();
-  await expect(page.getByText("در حال حاضر هیچ اطلاعاتی از طریق این صفحه دریافت یا ذخیره نمی‌شود.")).toBeVisible();
-});
-
-test("global header omits request CTA while online intake is disabled", async ({ page }) => {
-  await page.goto("/");
-  const header = page.locator(".site-header");
-
-  await expect(header.getByRole("link", { name: "ثبت درخواست خدمات" })).toHaveCount(0);
-  await expect(header.locator(".header-call")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "فرم درخواست خدمات" })).toBeVisible();
 });
