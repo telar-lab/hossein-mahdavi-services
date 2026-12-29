@@ -26,7 +26,7 @@ A notification timeline is also embedded in each request detail page, showing re
 ## 3. Overview panel
 
 Show:
-- Provider: SMS.ir (preferred integration target; display the actual configured provider).
+- Provider: display the actual client-approved configured provider; show «انتخاب نشده» while none is selected. SMS.ir is only a preferred candidate, not an approved client selection.
 - Connection status: Not configured / Sandbox connected / Production connected / Error / Paused.
 - Sender line: masked or partially displayed; show activation status.
 - Available balance and last checked time, only if provider API supports it.
