@@ -46,7 +46,7 @@ The signed/final agreement takes precedence over repository summaries. Scope cha
 
 ## 3. Capability tailoring and risk
 
-Applicable profiles: Corporate / content website; public lead and service-request intake; internal admin operations; file upload/private attachment handling (planned).
+Applicable profiles: Corporate / content website; public service-request intake; internal admin operations; admin shared content-media upload/gallery (planned). Customer request-image uploads and request-attachment delivery are excluded from Phase 1.
 
 Not applicable in Phase 1: ecommerce/payment, SaaS/multi-tenant, AI agent autonomy, accounting/inventory, automated customer messaging.
 
@@ -78,12 +78,12 @@ Repository implementation state at assessment:
 
 ## 5. Data, security and privacy
 
-Known planned request data: full name, phone, service, city, area; optional address, description, image and preferred contact time. Admin account/session data will also be processed. Treat request records and attachments as confidential personal data; do not copy real customer records into Git, test fixtures or central governance records.
+Known planned request data: full name, phone, service, city, area; optional address, description and preferred contact time. Customer request-image uploads and request-attachment delivery are excluded from Phase 1; no request attachment schema, API, storage or UI is permitted. Admin account/session data will also be processed. Treat request records and attachments as confidential personal data; do not copy real customer records into Git, test fixtures or central governance records.
 
 Data Owner: client/business owner, subject to signed agreement.
 Data custodian/processor responsibilities: confirm in agreement before live collection.
 Retention, deletion, anonymization, export, backup retention and incident-notification responsibilities: PENDING OWNER/CONTRACT DECISION.
-Admin auth, session topology, CSRF/CORS, cookies, rate limits, upload constraints, private attachment authorization and recovery: design/contract work remains open under Issue #42 / PR #43.
+Admin auth, session topology, CSRF/CORS, cookies, rate limits, admin content-media upload constraints, private storage and recovery: design/contract work remains open under Issue #42. Customer request attachment authorization is not applicable because request attachments are excluded.
 Secrets must remain in approved secret-management locations; record references and owners only, never values.
 No production personal data or secrets were inspected during this baseline audit.
 
