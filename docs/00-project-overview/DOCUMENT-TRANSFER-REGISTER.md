@@ -1,8 +1,8 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.24.0  
-**Status:** Phase 1 implementation candidates are tracked in Draft/open/unmerged PRs #79, #85, #86, #87 and #88. Exact-head evidence and remaining gates are recorded in Project Status v2.9.7 and the current handoff. No merge or deployment has occurred.  
+**Version:** 2.25.0  
+**Status:** Phase 1 implementation candidates are tracked in Draft/open/unmerged PRs #79, #85, #86, #87, #88 and #89. Exact-head evidence and remaining gates are recorded in Project Status v3.0.0 and the current handoff. No merge or deployment has occurred.  
 **Last reviewed:** 2026-12-29
 
 ## 1. Purpose and provenance
@@ -381,3 +381,26 @@ The historical source-document register above is retained as provenance. Its old
 The integration contract is recorded in docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md. The eight existing articles remain Pending Technical Review; the CMS lifecycle does not enforce a separate qualified-review record. PUBLIC_CMS_CONTENT_ENABLED defaults to false. No customer intake, media delivery, SMS delivery, host runtime, Staging, Production, merge or DNS action is implied.
 
 Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limits/session recovery, AzarOnline Node/Passenger/SSR and shared-host process/filesystem isolation, private media, worker/provider, backup/restore, manual G4, Staging and release evidence.
+
+
+## Consolidated transfer checkpoint — 2026-12-29
+
+| PR | Verified code head | Exact-head evidence |
+|---|---|---|
+| #79 | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser and Docs PASS |
+| #85 | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs PASS; nullable provider contract |
+| #86 | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS |
+| #87 | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS |
+| #88 | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 | Web 61 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Docs PASS |
+| #89 | code 50da136c9b332c7ebdb4f32ed864db071447c8e5; docs 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5 | PHP 8.4.29 + MySQL 8.0.34: 75 tests / 2,313 assertions PASS on both; Docs PASS |
+
+### New security and operations baselines
+
+- `docs/07-security/DATA-PRIVACY-RETENTION-REGISTER-2026-12-29.md`: actual data inventory and unresolved lawful basis, consent, encryption, retention, deletion, processor and backup gaps.
+- `docs/07-security/PRIVATE-MEDIA-SECURITY-ARCHITECTURE-2026-12-29.md`: private media storage, scanning, review, controlled delivery and deletion requirements; upload/delivery remain unavailable.
+- `docs/07-security/AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md`: documented cPanel/PHP/MySQL/cron/backup capabilities and unverified SSR, private storage, upload, restore and isolation constraints.
+- PR #89 worker core remains fail-closed: empty provider registry, default deny-all delivery guard, no real provider or schedule. No live SMS.
+- Public request intake remains disabled by default. Application-level field encryption for service-request identity/contact fields is not evidenced; DB encryption at rest is unverified.
+- No PR merge, deployment, DNS mutation, Staging activation or production customer intake occurred.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encryption, SMS consent, numeric rate limits, Node/Passenger/SSR, Dama/Otragh isolation, private media, provider activation, Composer Lock, backup/restore, Staging, manual G4 and release approval.
