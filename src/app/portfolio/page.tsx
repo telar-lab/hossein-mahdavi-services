@@ -32,7 +32,7 @@ export default async function PortfolioPage() {
             {projects.map((project) => (
               <article className="journal-article-card" key={project.slug}>
                 <Link className="journal-article-link" href={"/portfolio/" + project.slug}>
-                  <div className="article-artwork article-artwork-compact" aria-hidden="true"><span>DG</span></div>
+                  
                   <div className="journal-article-copy">
                     <div className="journal-article-meta"><span>{project.service?.title ?? "پروژه دما گستر"}</span></div>
                     <h2>{project.title}</h2><p>{project.summary}</p>
