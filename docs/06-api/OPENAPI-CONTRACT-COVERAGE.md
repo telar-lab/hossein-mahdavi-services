@@ -235,7 +235,7 @@ Until these decisions and exact-head validation are complete, OpenAPI remains a 
 
 ## 15. Operation-to-test traceability update — 2026-12-24
 
-The candidate operation inventory maps all 50 primary operation rows to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. Admin operation suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, REQ-015/016, DASH-001, ST-009 and PUB-010/011 plus shared response/error tests API-001–010 are acceptance design only; they are not executable tests.
+The candidate operation inventory maps all 50 primary operation rows to stable test IDs or an explicit owner/host gate. Supplemental media and redirect operations map to MED-014–024 and RED-005–008. Admin operation suites SVC-009–018, PORT-008–017, ART-009–016, SET-006–011, ADM-REQ-001/002, DASH-001, ST-009 and PUB-010/011 plus shared response/error tests API-001–010 are acceptance design only; they are not executable tests.
 
 The generic admin CRUD line in the earlier matrix is superseded by the UX-reconciled operation inventory: category APIs are lookup-only; media APIs are scoped; redirects are supporting behavior. OpenAPI remains blocked until owner/host decisions and exact field/error schemas are stable.
 
