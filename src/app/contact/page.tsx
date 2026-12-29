@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { site } from "@/lib/site";
-import { getCanonicalUrl } from "@/lib/site-origin";
+import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
   title: "تماس با دما گستر",
   alternates: getCanonicalUrl("/contact") ? { canonical: getCanonicalUrl("/contact") } : undefined,
+  robots: { index: isPublicIndexingEnabled(), follow: isPublicIndexingEnabled() },
 };
 
 export default function ContactPage() {
