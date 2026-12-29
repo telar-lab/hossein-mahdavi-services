@@ -78,8 +78,9 @@ function safeWhatsAppUrl(value: string | null): string | null {
 }
 
 function formatHours(hours: PublicSiteSettings["opening_hours"]): string {
-  if (!hours.length) return "ساعات پاسخ‌گویی اعلام نشده است.";
-  return hours.map((entry) => {
+  const validHours = hours.filter((entry) => entry && typeof entry.day === "string" && typeof entry.is_closed === "boolean");
+  if (!validHours.length) return "ساعات پاسخ‌گویی اعلام نشده است.";
+  return validHours.map((entry) => {
     const day = dayLabels[entry.day] ?? entry.day;
     if (entry.is_closed) return `${day}: تعطیل`;
     if (!entry.opens_at || !entry.closes_at) return null;
