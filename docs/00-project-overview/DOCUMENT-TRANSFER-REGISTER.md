@@ -404,3 +404,12 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limit
 - No PR merge, deployment, DNS mutation, Staging activation or production customer intake occurred.
 
 Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encryption, SMS consent, numeric rate limits, Node/Passenger/SSR, Dama/Otragh isolation, private media, provider activation, Composer Lock, backup/restore, Staging, manual G4 and release approval.
+
+
+## Continuation transfer — CMS exact-head and redirect audit — 2026-12-29
+
+- PR #88: `feat/88-public-cms-integration`, head `9274a45b8159268afcab156661b43775f15c7d5a`, base PR #87 head `c93f36ac1c4b08940fd1365947953bffda6f407e`, Draft/open/unmerged.
+- Exact-head Web #52509249281: 63/63 tests, zero dependency vulnerabilities, lint/typecheck/build PASS. Browser #52509249268: 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS. Docs #52509249487 PASS.
+- Live Laravel-to-Next integration is not tested; CMS remains default-off.
+- Redirect lifecycle audit found RED-005/RED-006 gaps: service slug redirects absent; article/portfolio mutation atomicity and collision/self-loop/cycle checks not evidenced. See the updated Public CMS Integration document and Current Handoff.
+- No merge, deployment, DNS change, live SMS, or public customer-intake activation.
