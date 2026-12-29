@@ -124,19 +124,22 @@ export function getSitePresentation(state: PublicSettingsState): SitePresentatio
 
   const data = state.data;
   const phone = typeof data.phone === "string" && data.phone.trim() ? data.phone.trim() : null;
+  const openingHours = Array.isArray(data.opening_hours) ? data.opening_hours : [];
+  const serviceAreas = Array.isArray(data.service_areas) ? data.service_areas : [];
+  const socialLinks = Array.isArray(data.social_links) ? data.social_links : [];
   return {
     name: data.business_name.trim() || site.name,
     phone,
     phoneHref: safePhoneHref(phone),
-    hours: formatHours(data.opening_hours),
+    hours: formatHours(openingHours),
     description: data.short_description?.trim() || site.description,
     siteTitle: data.site_title?.trim() || data.business_name.trim() || site.name,
     metaDescription: data.default_meta_description?.trim() || data.short_description?.trim() || site.description,
     whatsappUrl: safeWhatsAppUrl(data.whatsapp_url),
     email: data.email?.trim() || null,
     address: data.address?.trim() || null,
-    serviceAreas: data.service_areas.filter((area) => typeof area === "string" && area.trim() !== ""),
-    socialLinks: data.social_links.filter((link) => {
+    serviceAreas: serviceAreas.filter((area) => typeof area === "string" && area.trim() !== ""),
+    socialLinks: socialLinks.filter((link) => {
       try {
         const url = new URL(link.url);
         const hostname = url.hostname.toLowerCase();
