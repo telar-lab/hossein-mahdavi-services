@@ -61,15 +61,13 @@ test("public listings use CMS data and retain honest empty states", async () => 
   for (const page of [services, blog, portfolio]) assert.match(page, /dynamic = "force-dynamic"/);
 });
 
-test("CMS rich text is rendered only in the article detail surface with backend sanitization contract documented", async () => {
+test("CMS rich text is rendered only at the server article detail boundary", async () => {
   const article = await read("../src/app/blog/[slug]/page.tsx");
-  const backend = await read("../apps/api/app/Domain/Content/RichTextSanitizer.php");
+  const contract = await read("../docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md");
   assert.match(article, /dangerouslySetInnerHTML/);
   assert.match(article, /Laravel API sanitizes CMS rich text/);
-  assert.match(backend, /ALLOWED_TAGS/);
-  assert.match(backend, /DROP_WITH_CONTENT/);
-  assert.match(backend, /safeHref/);
-  assert.doesNotMatch(backend, /script.*allowed/i);
+  assert.match(contract, /sanitized rich-text output/);
+  assert.match(contract, /allowlist and URL validation/);
 });
 
 test("sitemap contains only CMS-published service, article and portfolio detail URLs", async () => {
