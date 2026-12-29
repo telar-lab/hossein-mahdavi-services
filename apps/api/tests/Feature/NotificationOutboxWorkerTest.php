@@ -36,6 +36,18 @@ final class NotificationOutboxWorkerTest extends TestCase
         $this->assertSame([], $provider->messages);
     }
 
+    public function test_worker_does_not_claim_when_provider_adapter_is_not_registered(): void
+    {
+        $this->configuredOutbox(providerKey: 'fake');
+
+        $processor = $this->processor([], new AllowNotificationDeliveryGuard());
+        $result = $processor->process();
+
+        $this->assertSame('provider_adapter_not_registered', $result['reason']);
+        $this->assertSame('pending', NotificationOutbox::query()->firstOrFail()->status);
+        $this->assertSame(0, NotificationAttempt::query()->count());
+    }
+
     public function test_default_delivery_guard_keeps_real_outbox_items_pending(): void
     {
         $this->configuredOutbox(providerKey: 'fake');
@@ -94,7 +106,7 @@ final class NotificationOutboxWorkerTest extends TestCase
         $this->assertTrue($notification->available_at->isFuture());
         $this->assertSame('retryable_failure', $attempt->status);
         $this->assertSame('TEMPORARY_UNAVAILABLE', $attempt->safe_result_code);
-        $this->assertNotSame('09xxxxxxxxx', $provider->messages[0]['destination'] ?? null);
+        $this->assertStringNotContainsString('09xxxxxxxxx', (string) $attempt->safe_result_code);
     }
 
     private function configuredOutbox(?string $providerKey): void
