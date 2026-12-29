@@ -51,34 +51,32 @@ test("unapproved portfolio content remains unpublished", async () => {
   assert.match(portfolio, /<Breadcrumbs/);
 });
 
-test("eight original editorial articles are available through the public blog", async () => {
+test("public blog is driven by published CMS records, not unreviewed local article fixtures", async () => {
   const articles = await read("../src/lib/articles.ts");
   const blog = await read("../src/app/blog/page.tsx");
   const detail = await read("../src/app/blog/[slug]/page.tsx");
-  const slugs = [...articles.matchAll(/slug:"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 8);
-  assert.equal(new Set(slugs).size, 8);
-  assert.match(blog, /articles\.map/);
-  assert.match(detail, /generateStaticParams/);
-  assert.match(detail, /getArticleBySlug/);
-  assert.match(detail, /notFound\(\)/);
-  assert.match(articles, /U\.S\. Department of Energy/);
-  assert.match(articles, /U\.S\. Environmental Protection Agency/);
-  assert.match(articles, /U\.S\. General Services Administration/);
-  assert.doesNotMatch(articles, /TODO|lorem ipsum|نمونه مقاله/);
+  const register = await read("../docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md").catch(() => "");
+  assert.match(blog, /getPublicArticles/);
+  assert.match(detail, /getPublicArticle/);
+  assert.match(detail, /dangerouslySetInnerHTML/);
+  assert.doesNotMatch(blog, /@\/lib\/articles/);
+  assert.doesNotMatch(detail, /getArticleBySlug|generateStaticParams/);
+  assert.match(articles, /building-systems-preventive-maintenance/);
+  if (register) assert.match(register, /Pending Technical Review/);
 });
 
-test("article routes use canonical metadata and the environment indexing gate", async () => {
+test("CMS article routes use canonical metadata and the public indexing gate", async () => {
   const blog = await read("../src/app/blog/page.tsx");
   const detail = await read("../src/app/blog/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [blog, detail]) {
     assert.match(page, /getCanonicalUrl/);
     assert.match(page, /isPublicIndexingEnabled/);
-    assert.match(page, /index: indexingEnabled/);
+    assert.match(page, /index: indexing/);
   }
-  assert.match(sitemap, /articles\.map/);
-  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
+  assert.match(sitemap, /getPublicArticles/);
+  assert.match(sitemap, /article\.slug/);
+  assert.doesNotMatch(sitemap, /articles\.map/);
 });
 
 test("public request intake is disabled by default and only rendered behind the explicit environment gate", async () => {
@@ -201,15 +199,16 @@ test("production browser security headers are configured", async () => {
   ]) assert.ok(config.includes(header), `Missing security header: ${header}`);
 });
 
-test("public pages declare canonical metadata and the empty request route is noindex", async () => {
+test("CMS detail routes are server-rendered and unavailable content fails closed", async () => {
   const about = await read("../src/app/about/page.tsx");
   const services = await read("../src/app/services/page.tsx");
   const contact = await read("../src/app/contact/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   for (const page of [about, services, contact]) assert.match(page, /canonical/);
   const detail = await read("../src/app/services/[slug]/page.tsx");
-  assert.match(detail, /dynamicParams = false/);
-  assert.match(detail, /index: false/);
+  assert.match(detail, /dynamic = "force-dynamic"/);
+  assert.match(detail, /getPublicService/);
+  assert.match(detail, /notFound\(\)/);
   assert.match(request, /index: false/);
 });
 
