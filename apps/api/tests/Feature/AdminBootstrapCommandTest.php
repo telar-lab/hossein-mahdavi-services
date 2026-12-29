@@ -27,10 +27,8 @@ final class AdminBootstrapCommandTest extends TestCase
 
     public function test_first_admin_bootstrap_is_forbidden_in_production_even_when_enabled(): void
     {
-        config([
-            'app.env' => 'production',
-            'security.admin_bootstrap_enabled' => true,
-        ]);
+        $this->app->detectEnvironment(fn (): string => 'production');
+        config(['security.admin_bootstrap_enabled' => true]);
 
         $this->artisan('admin:create-first')
             ->expectsOutputToContain('forbidden in Production')
