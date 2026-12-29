@@ -35,8 +35,8 @@ Inventory aliases remain stable traceability labels. OpenAPI operationIds and pa
 | adminSessionRead | GET `/api/v1/auth/me` | Minimal current admin identity | Admin session | AUTH-001/007; OpenAPI `getAdminSession` |
 | adminLogout | POST `/api/v1/auth/logout` | Invalidate session | Admin session + CSRF | AUTH-005/006; OpenAPI `logoutAdmin` |
 | adminDashboardRead | GET `/api/v1/admin/dashboard` | Real request KPI counts + latest ten requests | Admin session | DASH-001; AUTH-001/007; OpenAPI `getAdminDashboard` |
-| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | REQ-015; AUTH-001; OpenAPI `listAdminServiceRequests` |
-| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | REQ-016; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
+| adminRequestList | GET `/api/v1/admin/service-requests` | Search/filter/sort/paginate requests | Admin session | ADM-REQ-001; AUTH-001; OpenAPI `listAdminServiceRequests` |
+| adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | ADM-REQ-002; AUTH-001/002; OpenAPI `getAdminServiceRequest` |
 | adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–009; owner-authorized graph; OpenAPI `changeAdminServiceRequestStatus` |
 | adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007/009; OpenAPI `listAdminServiceRequestHistory` |
 | ~~adminRequestAttachmentRead~~ | Excluded — no Phase 1 request attachment endpoint | Customer request-image uploads and attachment delivery are excluded; historical proposals are superseded | No request-attachment schema, relation, storage, route or UI | No operationId; do not implement |
