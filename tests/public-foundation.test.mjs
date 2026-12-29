@@ -282,11 +282,14 @@ test("mobile header has compact 360px-safe layout rules", async () => {
 });
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
-  const layout = await read("../src/app/layout.tsx");
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
   const origin = await read("../src/lib/site-origin.ts");
-  assert.ok(layout.includes("isPublicIndexingEnabled()"));
+  assert.ok(home.includes("isPublicIndexingEnabled()"));
+  assert.ok(contact.includes("isPublicIndexingEnabled()"));
   assert.ok(origin.includes("PUBLIC_INDEXING_ENABLED"));
   assert.ok(origin.includes("getPublicSiteOrigin() !== null"));
+  const layout = await read("../src/app/layout.tsx");
   assert.ok(layout.includes('alternates: metadataBase ? { canonical: "/" } : undefined'));
 });
 
