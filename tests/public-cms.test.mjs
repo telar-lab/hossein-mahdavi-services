@@ -81,3 +81,10 @@ test("sitemap contains only CMS-published service, article and portfolio detail 
   assert.match(sitemap, /project\.slug/);
   assert.match(sitemap, /dynamic = "force-dynamic"/);
 });
+
+test("CMS server origin cannot fall back to a browser-visible API variable", async () => {
+  const helper = await read("../src/lib/public-content.ts");
+  assert.match(helper, /process\.env\.API_BASE_URL/);
+  assert.doesNotMatch(helper, /NEXT_PUBLIC_API_BASE_URL/);
+  assert.match(helper, /if \(!isPublicCmsEnabled\(\)\) return null/);
+});
