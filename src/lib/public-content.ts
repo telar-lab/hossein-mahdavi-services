@@ -67,6 +67,14 @@ async function publicApi<T>(path: string): Promise<T | null> {
       cache: "no-store",
       redirect: "manual",
     });
+    if (response.status === 301 || response.status === 308) {
+      const location = response.headers.get("location");
+      const target = location?.split("/").filter(Boolean).at(-1);
+      if (target && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(target)) {
+        return { redirect_to: target } as T;
+      }
+      return null;
+    }
     if (!response.ok) return null;
     const payload = (await response.json()) as Envelope<T>;
     return payload?.success === true ? payload.data : null;
@@ -94,10 +102,9 @@ export async function getPublicArticles(): Promise<PublicArticle[]> {
   return data && Array.isArray(data.data) ? data.data : [];
 }
 
-export async function getPublicArticle(slug: string): Promise<PublicArticle | null> {
+export async function getPublicArticle(slug: string): Promise<PublicArticle | { redirect_to: string } | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
-  const data = await publicApi<PublicArticle | { redirect_to?: string }>("/articles/" + encodeURIComponent(slug));
-  if (!data || "redirect_to" in data) return null;
+  const data = await publicApi<PublicArticle | { redirect_to: string }>("/articles/" + encodeURIComponent(slug));
   return data;
 }
 
@@ -107,10 +114,9 @@ export async function getPublicPortfolio(): Promise<PublicPortfolioItem[]> {
   return data && Array.isArray(data.data) ? data.data : [];
 }
 
-export async function getPublicPortfolioItem(slug: string): Promise<PublicPortfolioItem | null> {
+export async function getPublicPortfolioItem(slug: string): Promise<PublicPortfolioItem | { redirect_to: string } | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
-  const data = await publicApi<PublicPortfolioItem | { redirect_to?: string }>("/portfolio/" + encodeURIComponent(slug));
-  if (!data || "redirect_to" in data) return null;
+  const data = await publicApi<PublicPortfolioItem | { redirect_to: string }>("/portfolio/" + encodeURIComponent(slug));
   return data;
 }
 
