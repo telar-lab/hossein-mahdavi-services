@@ -211,3 +211,18 @@ Do not conflate Preview with Staging or Production. The current article candidat
 - DEP-012: backup/restore, monitoring, incident ownership and RPO/RTO remain open.
 - New content governance dependency: the eight existing L2 articles remain Pending Technical Review; the CMS has no separate technical-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains default-off until that gap and exact content approval are resolved.
 - New integration candidate: PR #88 connects public services/articles/portfolio to Laravel public endpoints server-side; exact-head CI is pending. No content is exposed while the flag is false.
+
+
+## Exact branch-chain recheck — 2026-12-29 (latest)
+
+- PR #79 head a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b: Web, Browser and Docs SUCCESS.
+- PR #85 head c921b228abe0b6d0024f0e9e45775ed8a99cd1ee: Documentation Integrity SUCCESS; provider schema nullable.
+- PR #86 head e060a1ded5363154f65425bb74b0a9e9c377cbc3: PHP 8.4 job SUCCESS; MySQL 8 integration is running after a two-parent base-sync commit. Previous exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions on PHP 8.4.29 and MySQL 8.0.46; do not extend that result to the synchronized head.
+- PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e: Web and Docs SUCCESS; Browser running.
+- PR #88 is stacked on PR #87; current head is 39c735be31492f590dd38accc106ff2c63f3bfc0 after branch sync and documentation refresh. Exact-head checks are pending. Previous head a72299209e662d3b649f3b6129297886bf3baf6b passed Web Quality (59 tests, zero dependency vulnerabilities, lint/typecheck/build success) and Documentation Integrity; Browser was cancelled by subsequent base synchronization and is not final evidence.
+
+The backend notification provider is now nullable and not selected. SMS.ir remains a preferred candidate only; client account, sender line, plan, templates and owner approval remain absent. The admin UI displays «انتخاب نشده». No live send is permitted.
+
+Company Skills v2 PR #42 remains Draft/open/unmerged at caea7a23b4b7f8e1c84561516a280fcc038fa35c (50 Skills). Issue #54: Level A/B1/B2 PASS; Level C NOT RUN/BLOCKED, specialist review and fresh owner approval outstanding. Dama's nine project-local pilot Skills remain pinned; no v2 adoption.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock/locked install, backup/restore, Staging, manual G4 and release approval.
