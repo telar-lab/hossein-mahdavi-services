@@ -1,6 +1,6 @@
 # Project Status and Baseline
 
-**Version:** 2.9.7  
+**Version:** 2.9.8  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
 **Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
@@ -799,3 +799,30 @@ Company Skills v2 candidate PR #42 is Draft/open/unmerged at caea7a23b4b7f8e1c84
 ### Public CMS gate
 
 PR #88 connects server-rendered services, articles and portfolio routes to the public API, with server-only no-store reads, dynamic sitemap and neutral unavailable states. PUBLIC_CMS_CONTENT_ENABLED remains false. The eight source-controlled articles remain Pending Technical Review; the CMS has no separate technical-review approval record. No public CMS content activation is authorized.
+
+
+## Final verification checkpoint — 2026-12-29
+
+**Current technical implementation estimate: approximately 75–80%. This is not a release-readiness percentage.** Public CMS route integration has moved through automated Web, Browser and Documentation validation, but live API integration, content governance, host/runtime, media, worker/provider, privacy, backup and Staging/G4 gates remain open.
+
+| PR | Verified head | Exact-head result | PR state |
+|---|---|---|---|
+| #79 | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser, Documentation SUCCESS | Draft/open/unmerged |
+| #85 | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Documentation Integrity SUCCESS; nullable provider contract | Draft/open/unmerged |
+| #86 | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 and MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Documentation Integrity SUCCESS | Draft/open/unmerged |
+| #87 | c93f36ac1c4b08940fd1365947953bffda6f407e | Web: 53 tests PASS; Browser: 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+| #88 | 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 | Web: 61 tests PASS, 0 dependency vulnerabilities, lint/typecheck/build PASS; Browser: 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged |
+
+PR #88's Browser Quality run includes Chromium axe WCAG 2.2 AA success. The 4 skips are workflow-expected; Firefox/WebKit axe scans are intentionally skipped. Screenshots/traces were uploaded by CI. The CMS flag is false and API_BASE_URL is not configured in CI; this is evidence for fail-closed route behavior and browser UX, not a live Laravel-to-Next runtime integration.
+
+### Security, content and provider boundaries
+
+- Backend public article responses re-sanitize rich text at the read boundary; legacy unsafe persisted HTML regression coverage is included.
+- SMS provider is unselected. OpenAPI provider fields are nullable; Backend returns null; Admin UI displays «انتخاب نشده». SMS.ir remains a preferred candidate/reference only.
+- PUBLIC_CMS_CONTENT_ENABLED=false remains the default. No public CMS records are fetched while disabled.
+- The eight educational articles remain Pending Technical Review. The CMS does not yet enforce a separate qualified-review approval record; no public publication is authorized.
+- Public request intake remains disabled by default. No real customer information is being collected by this code candidate.
+
+### Remaining release blockers
+
+Issue #42 remains OPEN/BLOCKING for: approved lawful basis/privacy notice/retention/deletion; numeric rate limits and session-recovery policy; AzarOnline Node.js/Passenger/Next SSR compatibility and process/filesystem isolation; private media upload/delivery and gallery access; worker core and provider adapter/credentials; Composer Lock and locked install; backup/restore; Staging and rollback; manual G4, independent review and client acceptance. No deployment, DNS change, live SMS, customer intake activation or PR merge occurred.
