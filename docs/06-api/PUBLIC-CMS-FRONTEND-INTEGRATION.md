@@ -43,6 +43,18 @@ The CMS currently has a publish/unpublish/archive lifecycle but does not yet enf
 2. Do not publish any of the eight pending articles or unapproved portfolio/service claims.
 3. Treat the CMS public read wiring as implemented code behind a default-off gate, not as permission to expose content.
 
+## Redirect coverage reconciliation — 2026-12-29
+
+A cross-branch review of the current PR #86 Backend candidate against the approved RED-005 contract found incomplete redirect behavior:
+
+- Article and portfolio public detail controllers resolve existing redirect records and return a 301 response for a published target.
+- Service public detail currently returns 404 for an old slug; service update does not create a redirect record when a published service slug changes.
+- Article and portfolio slug-update paths currently persist the redirect before saving the resource and do not demonstrate one encompassing database transaction or the RED-006 collision/self-loop/cycle rejection rules.
+
+Therefore the phrase “slug redirect handling” in this integration is limited to article and portfolio read behavior; it must not be interpreted as complete service/article/portfolio redirect lifecycle support. RED-005 and RED-006 remain OPEN. The current public service page safely returns 404 for an unavailable old slug, but this is not acceptance of the required redirect behavior.
+
+The implementation correction is tracked as a backend contract gap against Issue #42 / RED-005–RED-006. No claim of full redirect acceptance is made until the mutation and resolution behavior is corrected, tested and verified on the exact Backend and Web heads.
+
 ## Explicit non-goals
 
 This change does not enable customer request intake, media upload/delivery, SMS/worker/provider, public lookup, authentication changes, host runtime, database migration, deployment, DNS or Production indexing. The approved homepage composition and its source content are unchanged.
@@ -50,13 +62,13 @@ This change does not enable customer request intake, media upload/delivery, SMS/
 
 ## Exact-head verification — 2026-12-29
 
-Verified PR #88 code head: 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
+Verified current PR #88 head: `9274a45b8159268afcab156661b43775f15c7d5a` (Draft/open/unmerged; base PR #87 current head `c93f36ac1c4b08940fd1365947953bffda6f407e`).
 
-- Web Quality #52488384443: SUCCESS — 61/61 source tests; zero dependency vulnerabilities; ESLint, TypeScript and Next.js production build succeeded.
-- Browser Quality #52488384401: SUCCESS — 59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA checks passed; workflow uploaded screenshots/traces.
-- Documentation Integrity #52488384701: SUCCESS.
+- Web Quality run #52509249281, job #162453319672: SUCCESS — 63/63 source tests, zero dependency vulnerabilities, ESLint, TypeScript and Next.js production build succeeded.
+- Browser Quality run #52509249268, job #162450596584: SUCCESS — 59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA checks passed; screenshots/traces uploaded.
+- Documentation Integrity run #52509249487, job #162450547531: SUCCESS — documentation validator and repository documentation validation passed.
 
-The browser suite confirms the default-off behavior, 404 handling for the eight pending article fixtures, route metadata, responsive behavior and accessible empty states. It does not exercise a live Laravel API because PUBLIC_CMS_CONTENT_ENABLED remains false and API_BASE_URL is not configured in CI. Live API integration, manual G4 visual review, screen-reader/200% zoom checks, content-owner approval, technical review, AzarOnline Node/Passenger/SSR and process/filesystem isolation remain separate gates.
+All three results are tied to the exact head above. The browser suite verifies the default-off behavior, pending article fixture handling, route metadata, responsive behavior and accessible empty states. It does not exercise a live Laravel API because PUBLIC_CMS_CONTENT_ENABLED remains false and API_BASE_URL is not configured in CI. Live API integration, manual G4 visual review, screen-reader/200% zoom checks, content-owner approval, technical review, AzarOnline Node/Passenger/SSR and process/filesystem isolation remain separate gates.
 
 
 ## Public business settings integration — 2026-12-29
@@ -72,4 +84,4 @@ Fail-closed states:
 
 The settings endpoint's server-side response remains governed by `is_public` flags in Laravel. Address and WhatsApp visibility depend on their explicit settings flags. This integration does not make private settings public and does not activate the CMS flag.
 
-Exact-head verification for the settings integration is pending in the current branch run; no live Laravel API request was executed because CI keeps `PUBLIC_CMS_CONTENT_ENABLED=false` and does not configure `API_BASE_URL`.
+Exact-head verification for the settings integration is included in the successful PR #88 runs above. No live Laravel API request was executed because CI keeps `PUBLIC_CMS_CONTENT_ENABLED=false` and does not configure `API_BASE_URL`.
