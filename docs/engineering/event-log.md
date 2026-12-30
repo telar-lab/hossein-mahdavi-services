@@ -137,3 +137,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-30 | Responsive matrix runtime balancing | Replace oversized 14-width all-route loop with seven representative route widths while retaining denser shared-nav geometry | Issue #104 / PR #106 | Current head `06daad36442dc189718a328da34e20b9a32a9d7b` | Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS. | Previous 14-width all-route loop hit Playwright per-test timeout due to navigation volume; no layout assertion failure. Short-height fix had already passed on intermediate head. |
+
+
+| 2026-12-30 | Split admin responsive tests by route | Remove per-test timeout from combined admin route matrix without reducing width coverage | Issue #104 / PR #106 | Current head `388da5eef845d45a4f39e09d534a6a25acdf105e` | Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS. | Previous combined admin test timed out in Firefox at 30s during page.evaluate; no layout-bound assertion failure. Current per-route split preserves seven widths. |
