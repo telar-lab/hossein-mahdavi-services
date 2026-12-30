@@ -871,3 +871,8 @@ Vercel project readback reports SSO protection enabled for `all_except_custom_do
 - Includes the article syntax fix, explicit dynamic CMS route declarations, services disclaimer accessibility label, updated source-level contracts, robust metadata-format assertions, correct review-only About test, contact-first service-intake copy and an eight-article HTTPS-source regression test.
 - Static inspection: 8/8 source arrays closed and HTTPS-backed. Compare from last pushed HEAD `ab560fafe1388323aa84e9ec13f5f526ed609453`: 11 ahead / 0 behind / 23 files.
 - No local tests or exact-head CI have been run for this candidate. It remains unpushed. Obtain approval for this exact SHA before updating the branch. Keep PR #110 open/unmerged; no Production deployment or domain/alias action.
+
+
+## Baseline correction — 2026-12-31
+
+The actual last pushed feature-branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167f785789`, not `ab560fafe1388323aa84e9ec13f5f526ed609453`. The latter is the pre-content ancestor. The immediately prior candidate `cf2b4d7a23ed93cdb055a85b25c8b20bf4dbf242` was 9 commits ahead / 0 behind and changed 12 files relative to the actual pushed HEAD. Earlier 12-ahead / 23-file counts were calculated from the older ancestor and included already-pushed work. This correction is documentation-only; the current candidate SHA is the commit after this note. Do not push without approval for the exact latest SHA.

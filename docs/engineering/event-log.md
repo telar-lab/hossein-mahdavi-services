@@ -140,3 +140,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-31 | Remediation candidate refined | Continue development after CI/build failure; prevent follow-on assertion failures and add source provenance regression coverage | PR #110 / Issues #111–#112 | `a07614716bc01276faf0c8386119d41bcb3a4c7a` | Refined detached remediation: normalized metadata assertion formatting, verified About draft remains review-gated, aligned contact-first service copy, and added a regression test for eight labeled/attributed HTTPS source arrays. Static inspection confirms all eight article source arrays are closed and HTTPS-backed. | Candidate remains unpushed and untested by CI; exact SHA approval required. No merge or Production release. |
+
+
+| 2026-12-31 | Corrected candidate comparison baseline | Keep handoff and progress accounting aligned with the actual pushed feature branch HEAD | PR #110 | `d1ccd30c31cfd3dca3d05ef72b6db9167f785789` | Corrected documentation: `ab560f...` was the pre-content ancestor, while `d1ccd30...` is the actual last pushed HEAD. Candidate `cf2b4d...` was 9 commits ahead / 0 behind with 12 changed files relative to the pushed HEAD, not 12 ahead / 23 files. | Documentation correction only; no new feature-branch push. Latest candidate is the follow-on commit and requires exact SHA approval. |

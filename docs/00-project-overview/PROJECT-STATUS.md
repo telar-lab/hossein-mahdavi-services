@@ -948,3 +948,10 @@ Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, dir
 - Added a regression test requiring exactly eight editorial source arrays, each with a label, organization attribution and HTTPS URL. Static inspection confirms all eight arrays are closed and contain HTTPS references.
 - Compare against previous pushed HEAD `ab560fafe1388323aa84e9ec13f5f526ed609453`: 11 commits ahead, 0 behind, 23 changed files. This is a detached, unpushed candidate. No local or exact-head CI result exists for it; the fixes are not yet CI-verified.
 - Exact SHA approval is still required before pushing this candidate to `feat/109-admin-request-detail-history-filters`. No merge, Production deployment, DNS/domain/alias changes or operational activation.
+
+
+## Baseline correction — pushed HEAD confirmed 2026-12-31
+
+- The actual last pushed branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167f785789`, which was pushed after owner approval. Earlier references to `ab560fafe1388323aa84e9ec13f5f526ed609453` as the last pushed HEAD were inaccurate; that SHA is the pre-content ancestor.
+- The current remediation candidate immediately before this correction, `cf2b4d7a23ed93cdb055a85b25c8b20bf4dbf242`, compares to the actual pushed HEAD as 9 commits ahead, 0 behind, with 12 changed files. The 12-ahead / 23-file comparison was relative to the older pre-content ancestor and included the three commits already pushed in `d1ccd30...`.
+- This correction is documentation-only; the latest candidate SHA will change after this commit. No push to the feature branch has occurred after `d1ccd30...`.
