@@ -878,3 +878,8 @@ PR #88 current head at this checkpoint is `9274a45b8159268afcab156661b43775f15c7
 A cross-branch audit against RED-005/RED-006 found that redirect lifecycle support is incomplete: Article and Portfolio have public redirect-read behavior, but Service slug changes do not create redirects; Article and Portfolio slug mutation paths do not demonstrate atomic resource+redirect transactions or complete collision/self-loop/cycle rejection. This remains an open implementation/acceptance gap, not a passed feature.
 
 CMS remains default-off. Live Laravel-to-Next integration, AzarOnline SSR, content approval, private media, privacy/security approvals, Staging, manual G4, merge and Production remain unverified or blocked. No external service or customer data collection was activated.
+
+
+## Admin request management increment — 2026-12-30
+
+Issue #109 / PR #110 adds frontend request-list search/status/service/date filters, allowed sorting, bounded pagination and URL-restored state; private request detail; append-only status history; event-scoped notes; server-authoritative status changes; mobile cards and responsive detail/timeline. Contract and test scope: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md. Frontend uses API contract fixtures in Playwright only. Backend PR #86 remains separate/unmerged; no live integration or Production persistence is claimed. PR #110 exact-head Web/Browser/Docs CI pending.
