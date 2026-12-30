@@ -443,3 +443,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - PR #106 current head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
 - All public/admin routes are checked at seven representative widths; shared menu/admin nav item geometry remains at 10/12 widths.
 - The prior 14-width all-route loop exceeded the 30-second Playwright per-test timeout because of navigation volume, without a layout-bound assertion failure. The balanced exact-head Browser result is pending.
+
+
+## Latest per-route responsive transfer — 2026-12-30
+
+- PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS.
+- Admin route checks are split one route per test after the combined seven-width test hit the 30-second per-test timeout in Firefox; the same seven widths are preserved.
+- Previous short-height correction passed Browser Quality on intermediate head; latest exact-head Browser result remains pending.
