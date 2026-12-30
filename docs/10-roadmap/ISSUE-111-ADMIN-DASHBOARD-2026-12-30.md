@@ -27,4 +27,4 @@ No API, database, authentication, session, privacy, caching, backend or media ch
 - Manual visual QA, 200% zoom, assistive-technology review and client/owner G4 acceptance remain separate gates.
 
 ## Status
-Rebased implementation candidate prepared on `feat/109-admin-request-detail-history-filters` at base `ab560fafe1388323aa84e9ec13f5f526ed609453`; current exact candidate HEAD is `81003db4c53596e19406b675be9520a4d1e06427`. It is not pushed, merged, deployed or released. Issue #111 remains open pending exact-head validation and review.
+Rebased implementation candidate prepared on `feat/109-admin-request-detail-history-filters` at base `ab560fafe1388323aa84e9ec13f5f526ed609453`; current exact candidate HEAD is `8d935a241a273e4e076fe4a454249470dfee322d`. It is not pushed, merged, deployed or released. Issue #111 remains open pending exact-head validation and review.

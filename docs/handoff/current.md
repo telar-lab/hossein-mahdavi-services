@@ -834,7 +834,7 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Source of truth: `docs/02-ux/WIREFRAME-ADMIN-DASHBOARD.md` and PRD dashboard requirements.
 - Candidate scope: five linked KPI cards, request-detail links, Persian status mapping, Asia/Tehran date formatting, mobile request cards, zero/empty/loading/error/retry states.
 - API boundary is unchanged; do not add dashboard fields absent from the current DTO.
-- Candidate is based on `fix/94-admin-module-heading-regressions` at `fa634367fa52053fc4ce6d32e9de144da2d89c76`.
+- Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, based directly on active PR #110 branch `feat/109-admin-request-detail-history-filters` at `ab560fafe1388323aa84e9ec13f5f526ed609453`.
 - The rebased candidate commit is detached/unpushed pending exact-SHA approval. Hosted CI has not run. No merge, Preview/Production deployment, DNS or host mutation.
 - Other public page content gates remain: About copy approval; service catalogue approval; portfolio evidence/permission and secure media; article qualified technical review under #108; service request intake under #42.
 
@@ -849,3 +849,8 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Review mode is visibly marked as draft and noindex. Normal public service/blog routes continue to use active/published CMS API records only.
 - No service or article is automatically imported, activated or published. No historic article date is represented as a publication date in review mode.
 - Owner/client content approval and qualified technical review under #108 remain outstanding. Gas-related work, plumbing scope and all service capability boundaries require explicit confirmation.
+
+
+## Preview protection readback — 2026-12-30
+
+Vercel project readback reports SSO protection enabled for `all_except_custom_domains` and password protection disabled. Use only the default `.vercel.app` Preview hostname for owner/client content review; do not use a custom domain for draft review. The query-based review routes are noindex and not linked from public navigation. No new Preview deployment was created for candidate `8d935a241a273e4e076fe4a454249470dfee322d`.

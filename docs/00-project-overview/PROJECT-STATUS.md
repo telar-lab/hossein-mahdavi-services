@@ -925,3 +925,8 @@ Issue #111 records the next independently actionable increment under Sprint #94.
 - Historic article date fields are not presented as publication dates in review mode.
 - Source mapping includes ENERGY STAR, U.S. DOE, Daikin, EPA, ASHRAE and Iranian National Building Regulations. International sources are explanatory only.
 - Exact service capability, excluded work, safety qualifications, named technical review and exact-version owner/client approval remain outstanding. No content was published to public CMS or Production.
+
+
+## Active-branch candidate checkpoint — 2026-12-30
+
+Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, directly based on active PR #110 branch head `ab560fafe1388323aa84e9ec13f5f526ed609453`. It includes the dashboard conformance work, researched service proposals, review-mode About/services/eight articles, article source mapping, homepage service-link correction, and regression tests. Candidate remains unpushed; exact-head hosted CI, rendered visual QA and G4 acceptance are pending. No merge, Preview deployment, Production deployment, DNS or operational activation occurred.
