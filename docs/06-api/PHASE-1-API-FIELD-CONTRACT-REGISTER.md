@@ -73,6 +73,7 @@ The final OpenAPI must map these per operation and define which response codes h
 | `address` | string; optional | Highly private | Never public or included in list/dashboard DTOs |
 | `description` | string; optional | Private customer content | Untrusted text; exact length and sanitization/encoding policy required |
 | `preferred_contact_time` | optional; representation unresolved | Private customer data | Means time only, not channel. Do not select datetime, time range, or enumerated window without owner decision |
+| `attachments[]` | optional; proposed images only | Private media | Current shared proposal: JPEG/PNG/WebP, 5 MB each, max 3. Owner approval and host limits remain open |
 | `Idempotency-Key` | UUID header; required | Operational metadata | Same logical submission reuses same key; persist only its hash |
 
 No customer account, customer email, payment, appointment, technician, invoice, device, campaign-source, or customer-entered status field is part of this payload.
@@ -88,13 +89,14 @@ Candidate fields only:
 - `created_at`.
 - `status`.
 
-List responses must not include exact address, description, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in OpenAPI.
+List responses must not include exact address, description, attachment content/URLs, event notes, or unrelated personal data. Default order is newest first. Search is limited to name and normalized phone. Filters are status, service, and request creation date range. Exact query parameter names and date boundary semantics remain to be frozen in OpenAPI.
 
 ### 3.3 Admin request detail DTO
 
 Candidate fields:
 - All authorized list fields.
 - `address` (nullable), `description` (nullable), `preferred_contact_time` (nullable, only after representation decision).
+- `attachments[]`: opaque attachment/media reference plus safe metadata only; no storage path or public URL.
 - `status_history[]`: ordered event records.
 - Current `status`.
 
@@ -212,23 +214,25 @@ Only verified, explicitly public values:
 
 Never return private address, hidden contact methods, internal notes, credentials, operational settings, or unapproved coordinates. Hiding an address must remove it from HTML, structured data, public API and cache after revalidation.
 
-## 8. Shared content media
+## 8. Media and private attachments
 
-The media file and its content-media relation are distinct entities. Phase 1 media upload is limited to authenticated admin workflows for approved service, portfolio, article and settings imagery; it is not a customer file-upload facility.
+The media record and its attachment relation are distinct entities.
 
 ### 8.1 Safe metadata candidate
 - Opaque `id`/reference.
 - Original display filename only if safe to disclose.
-- Validated MIME type, file size and upload timestamp.
-- Visibility classification (public/private) for admin operations.
-- Alt text/caption belong to the specific content-media relation.
+- Validated MIME type, file size, and upload timestamp.
+- Visibility classification (public/private) where relevant to admin operations.
+- Alt text/caption belong to the content-media relation where context-specific.
 
-Never expose disk/filesystem paths, stored filenames, server locations, internal uploader identifiers, storage keys or private URLs. Unattached/staged content media remains private. Public delivery is permitted only through an eligible published content relation and approved delivery policy.
+Never expose disk, filesystem path, stored filename, server location, internal uploader identifiers, or a private URL. Private delivery must authorize the administrator against the owning request on every read and use private/no-store caching.
 
 ### 8.2 Lifecycle and transport gates
-- Customer request-image uploads and all request-attachment delivery are excluded from Phase 1; no request attachment fields, multipart submission, temporary-upload token, table, relation, endpoint, storage, UI or migration may be added.
-- Shared content-media uploads require an owner-approved MIME/signature/decoder policy and verified PHP/proxy/request-body/storage limits before activation.
-- Detach is not physical delete. Physical purge requires approved retention, zero remaining content references, backup-expiry/legal-hold checks and auditable cleanup.
+- Phase 1 request images are proposed JPEG/PNG/WebP, max 5 MB each, max 3; these values remain provisional pending owner approval and host capacity.
+- Direct multipart request submission is preferred only if PHP/proxy/request-body limits support it.
+- Temporary upload is not assumed; if required by verified host constraints, define a separate short-lived, random, single-use token contract and cleanup behavior.
+- Public content media can be served publicly only after approval/publication; customer attachments remain private.
+- Detach is not physical delete. Physical purge requires approved retention, zero remaining references, backup-expiry/legal-hold checks, and auditable cleanup.
 
 No standalone media-management screen is established in the current Admin UX scope.
 
@@ -254,7 +258,7 @@ Candidate fields: `source_path`, `destination_path`, `status_code` (301/302), `i
 |---|---|
 | Request required/optional fields and service eligibility | REQ-001–010 |
 | Request idempotency and transaction atomicity | REQ-009–014 |
-| Shared content-media upload, limits, cleanup, relation and public eligibility | MED-010–020, MED-024 (MED-001–009 retired from Phase 1) |
+| Upload content, limits, cleanup, private access/cache | MED-001–009 |
 | Status values, transitions, history immutability | ST-001–008 |
 | Admin auth/session/CSRF/private headers | AUTH-001–008 |
 | Public content visibility, pagination, query allowlists, errors | PUB-001–009 |
@@ -273,8 +277,9 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 |---|---|---|
 | Status transition graph, terminal/reopen policy, Persian labels | Project owner/client approval | Status mutation schemas and dashboard status aggregation |
 | Preferred contact time representation or explicit omission | Project owner/client approval | Request DTO, DB column type, form/API validation |
-| Shared content-media upload/body limits | Owner media policy + purchased host/proxy/PHP evidence | Admin content-media upload schema and implementation |
-| Request-data retention, deletion/anonymization, backup expiry/legal hold | Project owner/client approval | Request-data lifecycle and privacy; no request-file lifecycle exists in Phase 1 |
+| Request image policy and whether uploads remain in Phase 1 | Project owner/client approval | Multipart schema and UX behavior |
+| Total body limit and direct multipart feasibility | Purchased host/proxy/PHP evidence | Upload request schema and implementation |
+| Request/attachment retention, deletion/anonymization, backup expiry/legal hold | Project owner/client approval | DB lifecycle, cleanup, privacy and idempotency lifetime |
 | Tracking-reference customer disclosure | Project owner/client approval | Public create response and any lookup endpoint |
 | Sanctum origin, CSRF, CORS, cookies, trusted proxy, session expiry | Exact domain/host evidence plus security decision | Auth OpenAPI and runtime configuration |
 | Numeric rate limits and recovery channel | Security review and verified monitored channel | 429 contract and admin recovery |
@@ -285,7 +290,7 @@ A matrix row is a written acceptance scenario, not an executed test. Before Open
 
 ## 13. Phase boundary and future compatibility
 
-This contract intentionally keeps Phase 1 bounded. It preserves additive evolution through stable identifiers, immutable request history, historical service references, separation of media file and content-media relation, centralized authorization, typed public settings, and versioned API DTOs.
+This contract intentionally keeps Phase 1 bounded. It preserves additive evolution through stable identifiers, immutable request history, historical service references, separation of media file and attachment, centralized authorization, typed public settings, and versioned API DTOs.
 
 It does not implement or pre-create speculative CRM, customer accounts, technicians, appointments, work orders, invoices/payments, products/inventory, expenses, notifications, integrations, mobile app, AI automation, multi-tenancy, or event-bus infrastructure. Future capabilities must be introduced only through an approved phase/change record and their own lifecycle, privacy, ownership, migration, API and test contracts.
 
