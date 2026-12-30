@@ -245,3 +245,11 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #88 current docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity; code head remains 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
 - New privacy, private-media and host-capability registers document actual data and remaining controls. Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced.
 - Host dossier: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups, one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and isolation remain unverified.
+
+
+## Issue #109 request-management dependencies — 2026-12-30
+
+- Frontend request list/detail/history candidate: PR #110.
+- Backend list/detail/history/status endpoints: PR #86, separate and unmerged.
+- Request status transition graph is mirrored for UX but server remains authoritative; 409 must refresh detail/history.
+- No live integration, DB persistence, customer attachments, public tracking lookup or Production behavior is claimed. Exact-head Web/Browser/Docs CI pending.
