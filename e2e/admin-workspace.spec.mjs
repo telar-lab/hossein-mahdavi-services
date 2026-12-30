@@ -139,7 +139,7 @@ test("admin service archive requires confirmation and updates the list", async (
 
 async function mockAdminWorkspaceApi(page) {
   await page.route("**/api/v1/**", async (route) => {
-    const path = new URL(route.request().url()).pathname.replace(/^\\/api\\/v1/, "");
+    const path = new URL(route.request().url()).pathname.replace("/api/v1", "");
     const payloads = {
       "/auth/me": { success: true, data: adminIdentity },
       "/admin/dashboard": {
