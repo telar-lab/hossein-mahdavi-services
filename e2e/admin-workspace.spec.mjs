@@ -201,8 +201,8 @@ test("every authenticated admin module renders its initial state with isolated A
   const modules = [
     { path: "/admin", heading: "داشبورد", ready: "کل درخواست‌ها" },
     { path: "/admin/requests", heading: "درخواست‌های مشتریان", ready: "درخواستی برای نمایش وجود ندارد." },
-    { path: "/admin/services", heading: "خدمات", ready: "هنوز خدمتی ثبت نشده است." },
-    { path: "/admin/articles", heading: "مقالات", ready: "مقاله‌ای ثبت نشده است." },
+    { path: "/admin/services", heading: "مدیریت خدمات", ready: "هنوز خدمتی ثبت نشده است." },
+    { path: "/admin/articles", heading: "مقالات و راهنما", ready: "مقاله‌ای ثبت نشده است." },
     { path: "/admin/portfolio", heading: "نمونه‌کارها", ready: "نمونه‌کاری ثبت نشده است." },
     { path: "/admin/notifications", heading: "اعلان‌ها و پیامک", ready: "انتخاب نشده" },
     { path: "/admin/settings", heading: "تنظیمات کسب‌وکار", ready: "نام کسب‌وکار" },
