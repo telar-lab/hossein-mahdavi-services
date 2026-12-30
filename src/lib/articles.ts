@@ -22,7 +22,7 @@ sections:[
 {heading:"مرز کارهای روزمره و کار تخصصی را جدی بگیرید",paragraphs:["بهره‌بردار می‌تواند نشانه‌ها را مشاهده و گزارش کند، مسیرهای ورودی و خروجی هوای قابل دسترس را از نظر انسداد ظاهری بررسی کند و طبق راهنمای سازنده کارهای مجاز را انجام دهد. اما بازکردن محفظه‌های برقی، دست‌کاری مدار مبرد، تجهیزات احتراقی یا تغییر تنظیمات ایمنی کار عمومی و خانگی نیست.","اگر بوی سوختگی، دود، نشتی، صدای شدید یا عملکرد ناایمن مشاهده شد، ادامه استفاده را به امید برطرف‌شدن خودکار مشکل توجیه نکنید و از فرد متخصص کمک بگیرید."],callout:"نگهداری خوب یعنی ثبت واقعیت و پیگیری به‌موقع؛ نه انجام‌دادن کارهای فنی بدون دانش و ابزار مناسب."},
 {heading:"از کجا شروع کنیم؟",paragraphs:["برای یک ساختمان کوچک، شروع می‌تواند به‌اندازه تهیه فهرست تجهیزات، جمع‌آوری دفترچه‌ها و ایجاد یک جدول سوابق ساده باشد. در ساختمان‌های بزرگ‌تر، تجهیزات بر اساس اهمیت، میزان استفاده و پیامد توقف اولویت‌بندی می‌شوند. پس از چند دوره ثبت اطلاعات، برنامه را با شرایط واقعی ساختمان بازبینی کنید."]}
 ],
-sources:[{label:"HVAC Maintenance Checklist",organization:"ENERGY STAR",url:"https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist"},{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"}
+sources:[{label:"HVAC Maintenance Checklist",organization:"ENERGY STAR",url:"https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist"},{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"}]
 },
 {
 slug:"air-conditioner-running-not-cooling",
@@ -38,7 +38,7 @@ sections:[
 {heading:"چه زمانی دستگاه را متوقف کنیم؟",paragraphs:["اگر بوی سوختگی، دود، جرقه، صدای ضربه شدید یا نشتی آب در نزدیکی تجهیزات برقی وجود دارد، دستگاه را در صورت امکان ایمن متوقف کنید و از دست‌کاری اجزای داخلی خودداری کنید. در صورت وجود خطر فوری، فاصله بگیرید و از خدمات اضطراری مربوط کمک بگیرید.","اگر فقط سرمایش ضعیف است و نشانه خطر دیده نمی‌شود، اطلاعات عملکرد را ثبت کنید و برای بررسی متناسب با مدل و شرایط نصب هماهنگ شوید."]},
 {heading:"برای تماس فنی چه اطلاعاتی آماده باشد؟",paragraphs:["نوع دستگاه، برند و مدل در صورت دسترسی، زمان شروع مشکل، شرایطی که مشکل در آن شدیدتر می‌شود و هر صدای یا نشانه تازه را یادداشت کنید. عکس از برچسب مشخصات دستگاه را فقط در اختیار سرویس‌کار مجاز قرار دهید."]}
 ],
-sources:[{label:"Maintaining Your Air Conditioner",organization:"U.S. Department of Energy",url:"https://www.energy.gov/energysaver/maintaining-your-air-conditioner"},{label:"Troubleshooting — Air Conditioning and Refrigeration",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/troubleshooting"}
+sources:[{label:"Maintaining Your Air Conditioner",organization:"U.S. Department of Energy",url:"https://www.energy.gov/energysaver/maintaining-your-air-conditioner"},{label:"Troubleshooting — Air Conditioning and Refrigeration",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/troubleshooting"}]
 },
 {
 slug:"heating-system-cold-season-readiness",
@@ -54,7 +54,7 @@ sections:[
 {heading:"نشانه‌هایی که نباید پشت گوش انداخت",paragraphs:["بوی غیرعادی، آثار دوده، خاموش‌شدن مکرر، نشتی، صدای تازه یا هشدارهای ایمنی را عادی فرض نکنید. اگر بوی گاز احساس می‌شود، از ایجاد شعله یا کار با کلیدهای برق خودداری کنید، محل را ترک کنید و از فاصله امن با خدمات اضطراری یا مرجع مجاز گاز تماس بگیرید. برای رفع نشتی یا راه‌اندازی دوباره اقدام شخصی نکنید."],callout:"در تجهیزات گرمایشی، ایمنی مقدم بر گرم‌شدن سریع فضاست. هرگز سامانه ایمنی را دور نزنید."},
 {heading:"چک‌لیست نهایی مدیر ساختمان",paragraphs:["پیش از شروع فصل، مسئول پیگیری را تعیین کنید، سوابق سرویس قبلی را جمع‌آوری کنید، نشانه‌های گزارش‌شده توسط ساکنان را ثبت کنید و برای بررسی تخصصی تجهیزات مهم زمان بگذارید. پس از سرویس نیز گزارش اقدام‌ها و موارد باقی‌مانده را نگه دارید تا تصمیم‌های فصل بعد بر پایه اطلاعات واقعی باشد."]}
 ],
-sources:[{label:"مبحث بیست و دوم — مراقبت و نگهداری از ساختمان‌ها",organization:"دفتر مقررات ملی ساختمان (نسخه منتشرشده ۱۳۹۲)",url:"https://minagar.ir/wp-content/uploads/2023/10/mabhas-22-1392_minagar.ir_.pdf"},{label:"مبحث هفدهم — سامانه گاز طبیعی در ساختمان، ویرایش پنجم ۱۴۰۳",organization:"دفتر مقررات ملی و کنترل ساختمان",url:"https://inbr.ir/?p=6070"}
+sources:[{label:"مبحث بیست و دوم — مراقبت و نگهداری از ساختمان‌ها",organization:"دفتر مقررات ملی ساختمان (نسخه منتشرشده ۱۳۹۲)",url:"https://minagar.ir/wp-content/uploads/2023/10/mabhas-22-1392_minagar.ir_.pdf"},{label:"مبحث هفدهم — سامانه گاز طبیعی در ساختمان، ویرایش پنجم ۱۴۰۳",organization:"دفتر مقررات ملی و کنترل ساختمان",url:"https://inbr.ir/?p=6070"}]
 },
 {
 slug:"ventilation-is-not-the-same-as-cooling",
@@ -69,7 +69,7 @@ sections:[
 {heading:"هوای بیرون همیشه بدون هزینه وارد نمی‌شود",paragraphs:["ورود هوای بیرون می‌تواند بار سرمایش یا گرمایش را افزایش دهد؛ به‌خصوص وقتی اختلاف دمای داخل و خارج زیاد است. در ساختمان‌های مجهز، سامانه‌های بازیافت انرژی یا کنترل هوشمند تهویه می‌توانند بخشی از این بار را مدیریت کنند، اما انتخاب آن‌ها به طراحی، اقلیم، بودجه و شرایط بهره‌برداری وابسته است.","بازگذاشتن پنجره در هر شرایطی نسخه عمومی نیست. کیفیت هوای بیرون، آلودگی، رطوبت، امنیت و شرایط آب‌وهوایی باید در نظر گرفته شوند. بهتر است راهکار تهویه برای هر ساختمان بر اساس وضعیت واقعی آن تعیین شود."]},
 {heading:"چه زمانی باید موضوع را تخصصی‌تر بررسی کرد؟",paragraphs:["اگر بو یا رطوبت ماندگار است، روی شیشه‌ها یا سطوح میعان غیرعادی دیده می‌شود، کاربران از ناراحتی مکرر شکایت دارند یا فن‌ها صدای غیرعادی دارند، صرفاً دمای ترموستات را تغییر ندهید. مسیر ورود و خروج هوا، تخلیه موضعی، فیلترها و کنترل‌ها باید در کنار هم بررسی شوند.","در محیط‌های کاری، آموزشی یا پرتردد، تعداد افراد و الگوی حضور نیز بر نیاز تهویه اثر می‌گذارد. برای فضاهای خاص، طراحی و ارزیابی باید با استانداردها و مقررات مربوط به همان کاربری انجام شود."],callout:"تهویه بیشتر همیشه بهتر نیست؛ تهویه باید کافی، کنترل‌شده و متناسب با منبع آلودگی و نوع فضا باشد."}
 ],
-sources:[{label:"Improving Indoor Air Quality",organization:"U.S. Environmental Protection Agency",url:"https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality"}
+sources:[{label:"Improving Indoor Air Quality",organization:"U.S. Environmental Protection Agency",url:"https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality"}]
 },
 {
 slug:"choosing-hvac-air-filter-correctly",
@@ -84,7 +84,7 @@ sections:[
 {heading:"چه زمانی فیلتر را بررسی کنیم؟",paragraphs:["فاصله زمانی واحدی برای تمام فیلترها وجود ندارد. گردوغبار محیط، تعداد ساعات کار، حضور حیوانات، فعالیت‌های داخل ساختمان و نوع فیلتر بر سرعت آلودگی اثر می‌گذارند. برخی فیلترها قابل شست‌وشو هستند و برخی باید تعویض شوند؛ این دو را نباید به‌جای هم استفاده کرد.","تقویم سازنده را مبنا قرار دهید و در محیط‌های پرگردوغبار، وضعیت واقعی فیلتر را با فاصله مناسب بررسی کنید. اگر فیلتر سریع‌تر از انتظار کثیف می‌شود، ممکن است لازم باشد منبع گردوغبار، مسیر هوا یا شرایط بهره‌برداری نیز بررسی شود."],bullets:["ابعاد و جهت نصب فیلتر را کنترل کنید.","فیلتر یک‌بارمصرف را نشویید و فیلتر قابل شست‌وشو را طبق راهنمای سازنده تمیز کنید.","پس از نصب، از بسته‌شدن درست درپوش و نبود فاصله اطراف فیلتر مطمئن شوید."]},
 {heading:"فیلتر چه کاری نمی‌تواند انجام دهد؟",paragraphs:["فیلتر معمولی جایگزین تهویه مناسب، کنترل منبع آلاینده یا نگهداری کل سیستم نیست. همچنین همه فیلترها برای حذف بو، گازها یا همه آلاینده‌های شیمیایی طراحی نشده‌اند. برای نیازهای خاص، باید نوع آلاینده و فناوری مناسب به‌صورت جداگانه بررسی شود.","اگر پس از تعویض فیلتر، جریان هوا کم شده یا صدای فن تغییر کرده است، احتمال ناسازگاری، نصب اشتباه یا مشکل دیگری وجود دارد. به‌جای انتخاب فیلتر قوی‌تر، مشخصات سیستم را دوباره بررسی کنید."]}
 ],
-sources:[{label:"Chapter 1 — Residential Space Conditioning",organization:"ASHRAE Handbook",url:"https://handbook.ashrae.org/handbooks/A23/IP/a23_ch01/a23_ch01_ip.aspx"},{label:"Maintenance Tips — Split / Multi-Split Air Conditioners",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/maintenance_tips"}
+sources:[{label:"Chapter 1 — Residential Space Conditioning",organization:"ASHRAE Handbook",url:"https://handbook.ashrae.org/handbooks/A23/IP/a23_ch01/a23_ch01_ip.aspx"},{label:"Maintenance Tips — Split / Multi-Split Air Conditioners",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/maintenance_tips"}]
 },
 {
 slug:"why-one-room-is-always-warmer",
@@ -99,7 +99,7 @@ sections:[
 {heading:"ساختمان هم بخشی از سیستم کنترل دماست",paragraphs:["پنجره‌های بدون سایه‌بان، درزهای نفوذ هوا، سقف یا دیوار با عایق متفاوت و تابش مستقیم می‌توانند بار حرارتی اتاق‌ها را تغییر دهند. اتاقی که پنجره بزرگ رو به آفتاب دارد، در ساعت مشخصی از روز ممکن است گرمای بیشتری دریافت کند؛ حتی اگر دستگاه در همه فضاها یکسان کار کند.","در چنین شرایطی، راهکار ممکن است ترکیبی از اصلاح سایه‌اندازی، درزبندی مناسب، بهبود عایق یا تنظیم کنترل باشد. انتخاب راهکار باید بر اساس علت واقعی و بدون ایجاد مشکل رطوبت یا تهویه انجام شود."],bullets:["محل پنجره‌ها و ساعات تابش مستقیم را ثبت کنید.","درزهای قابل مشاهده و وضعیت سایه‌بان‌ها را بررسی کنید.","محل ترموستات را از نظر نزدیکی به آفتاب، دریچه یا منبع گرما ارزیابی کنید."]},
 {heading:"چه اطلاعاتی برای بررسی تخصصی مفید است؟",paragraphs:["نقشه یا طرح ساده اتاق‌ها، محل دستگاه و دریچه‌ها، دمای ثبت‌شده، ساعات بروز مشکل و تغییراتی که قبلاً انجام شده‌اند را آماده کنید. اگر مشکل در یک طبقه یا سمت ساختمان متمرکز است، این الگو را هم ذکر کنید.","پس از بررسی، ممکن است نیاز به تنظیم جریان هوا، بررسی کانال‌ها، ارزیابی عایق یا بازبینی کنترل‌ها باشد. انتخاب دستگاه بزرگ‌تر بدون محاسبه بار حرارتی و بررسی توزیع، می‌تواند هزینه را بالا ببرد بی‌آنکه آسایش را بهتر کند."],callout:"وقتی یک اتاق مشکل دارد، قبل از تعویض کل سیستم، همان اتاق و مسیر رسیدن گرما یا سرما به آن را دقیق‌تر بررسی کنید."}
 ],
-sources:[{label:"Facility Energy Checklist",organization:"U.S. Department of Energy",url:"https://www.energy.gov/cmei/femp/facility-energy-checklist"},{label:"Chapter 1 — Residential Space Conditioning",organization:"ASHRAE Handbook",url:"https://handbook.ashrae.org/handbooks/A23/IP/a23_ch01/a23_ch01_ip.aspx"}
+sources:[{label:"Facility Energy Checklist",organization:"U.S. Department of Energy",url:"https://www.energy.gov/cmei/femp/facility-energy-checklist"},{label:"Chapter 1 — Residential Space Conditioning",organization:"ASHRAE Handbook",url:"https://handbook.ashrae.org/handbooks/A23/IP/a23_ch01/a23_ch01_ip.aspx"}]
 },
 {
 slug:"hvac-noise-vibration-warning-signs",
@@ -114,7 +114,7 @@ sections:[
 {heading:"چه زمانی استفاده را متوقف کنیم؟",paragraphs:["بوی سوختگی، دود، جرقه، صدای ضربه شدید یا لرزش ناگهانی و غیرعادی را با ادامه کار آزمایش نکنید. اگر توقف دستگاه بدون نزدیک‌شدن به خطر ممکن است، آن را متوقف کنید و برای بررسی کمک تخصصی بگیرید. در صورت خطر فوری، از محل فاصله بگیرید و با خدمات اضطراری مربوط تماس بگیرید.","برای شنیدن بهتر صدا، دست یا ابزار را به فن، تسمه، قطعات متحرک یا بخش‌های برقی نزدیک نکنید. هیچ حفاظی را برای آزمایش باز یا غیرفعال نکنید."],callout:"صدای غیرعادی یک نشانه است، نه تشخیص. ایمنی را فدای پیدا کردن منشأ صدا نکنید."},
 {heading:"اطلاعاتی که بررسی را سریع‌تر می‌کند",paragraphs:["نوع دستگاه، مدل در صورت دسترسی، زمان شروع صدا، شرایط بروز آن و نشانه‌های همراه را آماده کنید. بگویید آیا اخیراً دستگاه جابه‌جا شده، سرویس شده یا تغییری در اطراف آن ایجاد شده است. این جزئیات به محدودکردن مسیر بررسی کمک می‌کنند؛ بدون آنکه لازم باشد خودتان قطعه‌ای را باز کنید."]}
 ],
-sources:[{label:"Troubleshooting — Air Conditioning and Refrigeration",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/troubleshooting"},{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"}
+sources:[{label:"Troubleshooting — Air Conditioning and Refrigeration",organization:"Daikin Global",url:"https://www.daikin.com/products/ac/services/troubleshooting"},{label:"Operations & Maintenance Best Practices Guide",organization:"U.S. Department of Energy",url:"https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf"}]
 },
 {
 slug:"building-energy-use-operating-schedule",
@@ -130,7 +130,7 @@ sections:[
 {heading:"قبل و بعد را منصفانه مقایسه کنید",paragraphs:["اگر پس از تغییر برنامه، مصرف کمتر شد، بررسی کنید که شرایط مقایسه مشابه بوده باشد. آب‌وهوای متفاوت، تغییر تعداد افراد، تعطیلی بخشی از ساختمان یا تغییر ساعات فعالیت می‌تواند نتیجه را جابه‌جا کند. ثبت هم‌زمان مصرف، دمای بیرون و ساعت کار کمک می‌کند برداشت دقیق‌تری داشته باشید.","به‌جای وعده درصد مشخص صرفه‌جویی، هدف را تعریف کنید: کاهش کارکرد غیرضروری، ثبات آسایش، شناسایی نقاط پرت مصرف و تصمیم‌گیری بر پایه داده. میزان نتیجه به ساختمان و شرایط واقعی آن وابسته است."],callout:"پیش از خرید دستگاه جدید، مطمئن شوید تجهیزات موجود درست و در زمان مناسب کار می‌کنند."},
 {heading:"یک اقدام کوچک برای شروع",paragraphs:["برای یک هفته، زمان روشن‌بودن سیستم، ساعت حضور افراد و شکایت‌های مربوط به گرما یا سرما را ثبت کنید. سپس ببینید کدام ساعت‌ها یا فضاها بیشترین ناهماهنگی را دارند. همین تصویر اولیه می‌تواند موضوع بررسی بعدی را روشن کند و از تغییرات پرهزینه و بدون تشخیص جلوگیری کند."]}
 ],
-sources:[{label:"Facility Energy Checklist",organization:"U.S. Department of Energy",url:"https://www.energy.gov/cmei/femp/facility-energy-checklist"},{label:"مبحث نوزدهم — مدیریت انرژی در ساختمان، ویرایش پنجم ۱۴۰۴",organization:"مرکز تحقیقات راه، مسکن و شهرسازی",url:"https://static0.irceo.ir/servev2/OGNkNAT8Ewpf/lgax4Op8x6k5CUTWbZszXbbJmCHlw5ISu1nbqwkXWZy6TtQwfVyWBCMwERybPv4CM9_AR0Jt85wcIyAAhsJNNA%2C%2C/file.pdf"}
+sources:[{label:"Facility Energy Checklist",organization:"U.S. Department of Energy",url:"https://www.energy.gov/cmei/femp/facility-energy-checklist"},{label:"مبحث نوزدهم — مدیریت انرژی در ساختمان، ویرایش پنجم ۱۴۰۴",organization:"مرکز تحقیقات راه، مسکن و شهرسازی",url:"https://static0.irceo.ir/servev2/OGNkNAT8Ewpf/lgax4Op8x6k5CUTWbZszXbbJmCHlw5ISu1nbqwkXWZy6TtQwfVyWBCMwERybPv4CM9_AR0Jt85wcIyAAhsJNNA%2C%2C/file.pdf"}]
 }
 ] as const satisfies readonly Article[];
 
