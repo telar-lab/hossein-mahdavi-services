@@ -244,3 +244,45 @@ test("admin modules remain within the viewport at mobile, tablet and desktop wid
     }
   }
 });
+
+
+test("admin navigation items remain fully readable inside the responsive nav at all key widths", async ({ page }) => {
+  await mockAdminWorkspaceApi(page);
+  const widths = [320, 360, 375, 390, 414, 430, 640, 768, 820, 900, 1024, 1280];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/admin");
+    const nav = page.getByRole("navigation", { name: "ناوبری مدیریت" });
+    await expect(nav).toBeVisible();
+
+    const geometry = await nav.evaluate((element) => {
+      const navRect = element.getBoundingClientRect();
+      return [...element.querySelectorAll("a")].map((link) => {
+        const rect = link.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const textRect = range.getBoundingClientRect();
+        return {
+          navLeft: navRect.left,
+          navRight: navRect.right,
+          left: rect.left,
+          right: rect.right,
+          textLeft: textRect.left,
+          textRight: textRect.right,
+          scrollWidth: link.scrollWidth,
+          clientWidth: link.clientWidth,
+        };
+      });
+    });
+
+    expect(geometry).toHaveLength(7);
+    for (const [index, item] of geometry.entries()) {
+      expect(item.left, `Admin nav item ${index} left edge at ${width}px`).toBeGreaterThanOrEqual(item.navLeft - 1);
+      expect(item.right, `Admin nav item ${index} right edge at ${width}px`).toBeLessThanOrEqual(item.navRight + 1);
+      expect(item.textLeft, `Admin nav text ${index} left edge at ${width}px`).toBeGreaterThanOrEqual(item.left - 1);
+      expect(item.textRight, `Admin nav text ${index} right edge at ${width}px`).toBeLessThanOrEqual(item.right + 1);
+      expect(item.scrollWidth, `Admin nav item ${index} horizontal clipping at ${width}px`).toBeLessThanOrEqual(item.clientWidth + 1);
+    }
+  }
+});
