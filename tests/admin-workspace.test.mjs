@@ -74,3 +74,16 @@ test("notification UI does not imply a provider selection before client approval
   assert.match(page, /انتخاب نشده/);
   assert.doesNotMatch(page, /sms_ir|SMS\.ir/);
 });
+
+test("nested minimatch tooling dependencies stay on patched releases", () => {
+  const lock = JSON.parse(read("package-lock.json"));
+  assert.equal(
+    lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"]?.version,
+    "11.0.31",
+  );
+  assert.equal(
+    lock.packages["node_modules/@isaacs/nonrecursive-glob-match"]?.version,
+    "1.1.14",
+  );
+  assert.equal(lock.packages["node_modules/minimatch"]?.version, "3.1.5");
+});

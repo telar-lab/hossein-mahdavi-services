@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { adminApi, errorMessage } from "@/lib/admin-api";
 
 type DashboardStatus = "new" | "reviewing" | "contact_needed" | "in_progress" | "completed" | "cancelled";
@@ -61,15 +61,19 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
+  const requestVersion = useRef(0);
+
   const load = useCallback(async () => {
+    const version = ++requestVersion.current;
     try {
       const response = await adminApi<{ data: Dashboard }>("/admin/dashboard");
+      if (version !== requestVersion.current) return;
       setData(response.data);
       setError("");
     } catch (reason) {
-      setError(errorMessage(reason));
+      if (version === requestVersion.current) setError(errorMessage(reason));
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
   }, []);
 
@@ -80,8 +84,28 @@ export default function AdminDashboardPage() {
   }, [load]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    const version = ++requestVersion.current;
+
+    void Promise.resolve()
+      .then(() => adminApi<{ data: Dashboard }>("/admin/dashboard"))
+      .then((response) => {
+        if (!active || version !== requestVersion.current) return;
+        setData(response.data);
+        setError("");
+      })
+      .catch((reason: unknown) => {
+        if (active && version === requestVersion.current) setError(errorMessage(reason));
+      })
+      .finally(() => {
+        if (active && version === requestVersion.current) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+      requestVersion.current += 1;
+    };
+  }, []);
 
   const summary = data?.summary ?? {};
   const metrics = [
