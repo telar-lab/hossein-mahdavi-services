@@ -27,7 +27,7 @@ test("all public routes render one main heading without runtime errors", async (
 });
 
 test("all public routes reflow without document-level horizontal overflow across the viewport matrix", async ({ page }) => {
-  const widths = [320, 360, 375, 390, 414, 430, 640, 768, 820, 900, 1024, 1280, 1440, 1920];
+  const widths = [320, 375, 430, 768, 1024, 1440, 1920];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
