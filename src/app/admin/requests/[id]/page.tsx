@@ -90,7 +90,7 @@ export default function AdminRequestDetailPage() {
     }
   }, [loadDetail, loadHistory]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   async function saveStatus() {
     if (!detail || !selectedStatus || !allowedTransitions[detail.status].includes(selectedStatus)) return;
