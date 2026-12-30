@@ -225,11 +225,12 @@ test("every authenticated admin module renders its initial state with isolated A
   expect(pageErrors).toEqual([]);
 });
 
-test("admin modules remain within the viewport at mobile, tablet and desktop widths", async ({ page }) => {
+test("all admin routes remain within the viewport across mobile, tablet and desktop widths", async ({ page }) => {
   await mockAdminWorkspaceApi(page);
-  const routes = ["/admin", "/admin/requests", "/admin/services", "/admin/articles", "/admin/portfolio", "/admin/notifications", "/admin/settings"];
+  const routes = ["/admin/login", "/admin", "/admin/requests", "/admin/services", "/admin/articles", "/admin/portfolio", "/admin/notifications", "/admin/settings"];
+  const widths = [320, 360, 375, 390, 414, 430, 640, 768, 820, 900, 1024, 1280, 1440, 1920];
 
-  for (const width of [360, 768, 1280]) {
+  for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
       await page.goto(route);
