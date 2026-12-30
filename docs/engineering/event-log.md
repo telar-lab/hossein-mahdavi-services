@@ -175,3 +175,15 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 - Compared with pushed baseline `3571ccf945145812d607e066418450c3e8ba8f07`, this candidate is 5 commits ahead / 0 behind. Exact-head CI has not been run on this candidate; no PASS is claimed.
 - The previous exact-SHA Vercel Preview for `3571ccf...` remains ERROR and is not a reviewable site. No Preview was created for the new candidate.
 - Branch HEAD remains the pushed `3571ccf...`. The new candidate remains unpushed and requires explicit approval for its exact SHA before push/Preview. PR #110 remains open/unmerged; no Production, merge, DNS/domain/alias or operational activation.
+
+
+## Exact-head CI follow-up and test-contract corrections — 2026-12-31
+
+- Owner-approved SHA `61385c9dc3e9e3fb3a430c8cfa4ed4cceffc03bf` was pushed to `feat/109-admin-request-detail-history-filters`; branch HEAD was verified at that SHA.
+- Documentation Quality #52846563731: SUCCESS.
+- Web Quality #52846563715: FAILURE in source tests, 63/65 passed. Two assertions were stale/incorrect: (1) the HTTPS regex expected three slash characters after the scheme instead of two; corrected to match `https://` while allowing whitespace after `url:`; (2) a test prohibited `getArticleBySlug` in the detail route, conflicting with the intended explicit `review=1` noindex-only draft path. Updated the assertion to require the public CMS lookup and separately verify the review-mode draft branch.
+- Dependency audit completed before the source-test failure. Lint, typecheck and production build were skipped by workflow fail-fast after the test failure; no pass is claimed for them on this SHA.
+- Browser Quality #52846563655 had completed dependency installation and was still installing Chromium/Firefox/WebKit at the latest check; Playwright had not started. No Browser PASS is claimed.
+- Prepared detached follow-up commit `3f10b863344cc6f75748e99e89db792c9cbda9f9` containing only the two source-test contract corrections. Static readback verifies both revised assertions. This candidate is unpushed and has no CI result.
+- Compared with pushed baseline `61385c9...`: 1 commit ahead / 0 behind / 2 changed files. Latest branch HEAD remains `61385c9...`.
+- No exact-SHA Preview exists for `61385c9...`; no Preview was created for the unpushed follow-up. PR #110 remains open/Draft/unmerged. No Production deployment, merge, domain/DNS/alias change or operational activation. Exact-SHA approval is required before push or Preview for the follow-up candidate.
