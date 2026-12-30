@@ -883,3 +883,14 @@ CMS remains default-off. Live Laravel-to-Next integration, AzarOnline SSR, conte
 ## Admin request management increment — 2026-12-30
 
 Issue #109 / PR #110 adds frontend request-list search/status/service/date filters, allowed sorting, bounded pagination and URL-restored state; private request detail; append-only status history; event-scoped notes; server-authoritative status changes; mobile cards and responsive detail/timeline. Contract and test scope: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md. Frontend uses API contract fixtures in Playwright only. Backend PR #86 remains separate/unmerged; no live integration or Production persistence is claimed. PR #110 exact-head Web/Browser/Docs CI pending.
+
+
+## Continuation checkpoint — retry test correction and progress reporting — 2026-12-30
+
+- PR #110 implementation commit `83668c10a280d17f55472b5de9f4c2cc1ceda274` is pushed to `feat/109-admin-request-detail-history-filters`.
+- Exact-head Documentation Quality and Web Quality passed; Browser Quality failed because the three new retry tests used a non-unique alert locator. The application retry behavior is not yet proven by passing browser tests.
+- Follow-up candidate `b1106a4f6648c7433ca32bf6e82a8fcdbbec2b1c` scopes each retry assertion to the alert containing its expected failure text and corrects stale handoff/roadmap statements that incorrectly said the implementation commit was unpushed.
+- This candidate is unreferenced and has not been pushed. Exact-head CI has not run for it; no local test execution is claimed.
+- **Progress reporting:** the last explicit weighted Phase 1 estimate in this document is 42.3% (approximately 42%). It predates the latest #106/#110 frontend increments and has not been recalculated using an approved updated milestone model. Therefore 42.3% is a historical weighted baseline, not a defensible current exact percentage. The 2026-12-29 technical implementation estimate of 75–80% is a separate measure and explicitly excludes release readiness. Do not combine or present either number as current release readiness.
+- Remaining critical gates include backend/runtime and DB integration, Composer lockfile reproducibility, host SSR/process isolation, privacy/security/retention approvals, media and redirect lifecycle, notification worker/provider activation, backup/restore, Staging, manual G4/client acceptance, branch protection and safe dependency-chain integration.
+- PR #110 remains Draft/open/unmerged; Sprint #94 remains OPEN / NOT ACCEPTED. No merge, Production deployment, DNS/domain mutation or operational activation occurred.
