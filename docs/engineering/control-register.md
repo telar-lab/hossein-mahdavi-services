@@ -236,3 +236,12 @@ Overall conformance remains PARTIAL. No Production readiness claim is made.
 - Private media remains unavailable until private path, scan, processing, publication, retention and restore gates pass.
 
 SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
+
+
+## Admin request workflow — 2026-12-30
+
+- ADM-REQ-01: request list search/status/service/date filters and pagination follow the API allowlist; created_to is an exclusive API boundary while the UI presents inclusive end dates.
+- ADM-REQ-02: detail/history remain authenticated admin-only and private/no-store.
+- ADM-REQ-03: event notes are scoped to one append-only history event; general admin notes remain excluded.
+- ADM-REQ-04: status options mirror the current transition policy; server 409 remains authoritative and forces a data refresh.
+- PR #110 exact-head CI pending. PR #86 backend remains unmerged; fixtures do not prove integration.
