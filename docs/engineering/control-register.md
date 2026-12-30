@@ -287,3 +287,9 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - UX-NAV: PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` passed Web #52788386794 and Browser #52788386787 (95 passed / 4 expected skips).
 - Open-navigation artifact #18256133459 contains public 360px, public 320×360 and admin 360px screenshots across Chromium, Firefox and WebKit. Selected Chromium/WebKit samples visually inspected with no tested item clipping.
 - Issue #104 remains open for exact owner-device reproduction, real-device Safari/Chrome and 200% zoom/reflow.
+
+## Request workflow candidate acceptance — 2026-12-30
+
+- Matrix request-management gap is now tracked in Issue #109 / PR #110.
+- Frontend candidate includes list search/filter/pagination, private detail, append-only history, event-scoped notes and 409-aware status transitions.
+- Do not set implementation/integration accepted until Browser Quality passes on exact head, PR review/merge, backend PR #86 integration and controlled end-to-end persistence evidence.
