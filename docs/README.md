@@ -59,3 +59,8 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 
 
 - [Phase 1 Media and Redirect Operation Coverage](06-api/PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md) — candidate shared-media upload, public/private lifecycle and atomic slug-redirect operation contract; proposal only, not implementation authorization.
+
+
+### Issue #55 — media and redirect operation coverage
+
+PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md is a contract proposal for shared admin content-media and atomic published-slug redirects. Customer request-image uploads and request-attachment delivery are excluded from Phase 1; the public request API is JSON-only. The related test matrix reserves retired IDs MED-001–009 and MED-021–023 and uses MED-010–020/MED-024 for shared content media. No endpoint, migration, executable test or storage behavior is implied.
