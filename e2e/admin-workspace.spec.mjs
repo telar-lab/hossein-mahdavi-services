@@ -225,14 +225,14 @@ test("every authenticated admin module renders its initial state with isolated A
     { path: "/admin/settings", heading: "تنظیمات کسب‌وکار", ready: "نام کسب‌وکار" },
   ];
 
-  for (const module of modules) {
-    await page.goto(module.path);
+  for (const adminModule of modules) {
+    await page.goto(adminModule.path);
     await expect(page.locator("main.admin-root")).toBeVisible();
-    await expect(page.getByRole("heading", { name: module.heading, exact: true })).toBeVisible();
-    if (module.path === "/admin/settings") {
-      await expect(page.getByLabel(module.ready)).toHaveValue("Dama Gostar");
+    await expect(page.getByRole("heading", { name: adminModule.heading, exact: true })).toBeVisible();
+    if (adminModule.path === "/admin/settings") {
+      await expect(page.getByLabel(adminModule.ready)).toHaveValue("Dama Gostar");
     } else {
-      await expect(page.getByText(module.ready, { exact: false }).first()).toBeVisible();
+      await expect(page.getByText(adminModule.ready, { exact: false }).first()).toBeVisible();
     }
     await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
     await expect(page.locator(".site-header, .site-footer")).toHaveCount(0);
