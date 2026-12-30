@@ -512,3 +512,175 @@ test("failed older-history pagination preserves loaded events and retries the sa
   await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
   expect(historyAttempts).toBe(3);
 });
+
+test("dashboard shows all five PRD KPIs with canonical request filters and detail links", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: { total_requests: 12, new_requests: 3, reviewing_requests: 2, in_progress_requests: 4, completed_requests: 3 },
+          recent_requests: [{
+            id: "123",
+            request_reference: "DG-2026-00123",
+            full_name: "کاربر آزمایشی",
+            service_title: "سرویس سامانه سرمایش",
+            status: "reviewing",
+            created_at: "2026-12-30T08:30:00Z",
+          }],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      }),
+    }),
+  );
+
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /کل درخواست‌ها/ })).toHaveAttribute("href", "/admin/requests");
+  await expect(page.getByRole("link", { name: /جدید/ })).toHaveAttribute("href", "/admin/requests?status=new");
+  await expect(page.getByRole("link", { name: /در حال بررسی/ })).toHaveAttribute("href", "/admin/requests?status=reviewing");
+  await expect(page.getByRole("link", { name: /در حال انجام/ })).toHaveAttribute("href", "/admin/requests?status=in_progress");
+  await expect(page.getByRole("link", { name: /تکمیل‌شده/ })).toHaveAttribute("href", "/admin/requests?status=completed");
+  await expect(page.getByRole("link", { name: "مشاهده جزئیات درخواست DG-2026-00123" })).toHaveAttribute("href", "/admin/requests/123");
+  await expect(page.getByText("در حال بررسی").last()).toBeVisible();
+});
+
+test("dashboard preserves real zero counts and shows a useful empty state on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: { total_requests: 0, new_requests: 0, reviewing_requests: 0, in_progress_requests: 0, completed_requests: 0 },
+          recent_requests: [],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      }),
+    }),
+  );
+
+  await page.goto("/admin");
+  await expect(page.getByRole("link", { name: /کل درخواست‌ها: ۰/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /جدید: ۰/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /در حال بررسی: ۰/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /در حال انجام: ۰/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /تکمیل‌شده: ۰/ })).toBeVisible();
+  await expect(page.getByText("هنوز درخواستی ثبت نشده است.")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+test("dashboard exposes a retry action after an API failure and recovers", async ({ page }) => {
+  let attempts = 0;
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) => {
+    attempts += 1;
+    if (attempts === 1) {
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ success: false, message: "Temporarily unavailable." }) });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: { total_requests: 1, new_requests: 1, reviewing_requests: 0, in_progress_requests: 0, completed_requests: 0 },
+          recent_requests: [],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      }),
+    });
+  });
+
+  await page.goto("/admin");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.getByRole("button", { name: "تلاش دوباره" }).click();
+  await expect(page.getByRole("link", { name: /کل درخواست‌ها/ })).toBeVisible();
+  expect(attempts).toBe(2);
+});
+
+
+test("dashboard uses stacked request cards on narrow mobile screens", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: { total_requests: 1, new_requests: 0, reviewing_requests: 0, in_progress_requests: 1, completed_requests: 0 },
+          recent_requests: [{
+            id: "987",
+            request_reference: "DG-2026-00987",
+            full_name: "نام طولانی کاربر آزمایشی برای بررسی شکست متن در موبایل",
+            service_title: "خدمت نمونه",
+            status: "unrecognized-status",
+            created_at: "2026-12-30T08:30:00Z",
+          }],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      }),
+    }),
+  );
+
+  await page.goto("/admin");
+  await expect(page.locator(".admin-dashboard-mobile")).toBeVisible();
+  await expect(page.locator(".admin-dashboard-desktop")).toBeHidden();
+  await expect(page.locator(".admin-dashboard-mobile").getByText("وضعیت نامشخص")).toBeVisible();
+  await expect(page.getByRole("link", { name: "مشاهده جزئیات درخواست DG-2026-00987" })).toHaveAttribute("href", "/admin/requests/987");
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+
+test("dashboard distinguishes no requests from an empty recent-request result", async ({ page }) => {
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: { total_requests: 8, new_requests: 1, reviewing_requests: 2, in_progress_requests: 3, completed_requests: 2 },
+          recent_requests: [],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      }),
+    }),
+  );
+
+  await page.goto("/admin");
+  await expect(page.getByText("در حال حاضر درخواست اخیری برای نمایش در دسترس نیست.")).toBeVisible();
+  await expect(page.getByText("هنوز درخواستی ثبت نشده است.")).toHaveCount(0);
+});

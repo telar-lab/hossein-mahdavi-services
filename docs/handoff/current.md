@@ -826,3 +826,26 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Vercel read-only queries for exact SHA and branch returned zero Preview deployments; no Preview URL exists for this candidate in current deployment records. This does not prove Preview is disabled; `previewDeploymentsDisabled` remains unverified.
 - PR #110 remains OPEN / DRAFT / UNMERGED; Issue #109 and Sprint #94 remain OPEN / NOT ACCEPTED. Browser/API fixtures do not establish live Laravel/MySQL integration or Production persistence. No local test run is claimed.
 - No merge, Production deployment, DNS/domain/alias change or operational activation occurred. Keep Issue #42 runtime/privacy/security/hosting/backup/Staging gates, Issue #104 owner-device iOS Safari acceptance, Issue #108 reviewer-policy gate and Issue #33 branch-protection governance open until independently evidenced.
+
+
+## Continuation checkpoint — Admin dashboard conformance candidate — 2026-12-30
+
+- New tracking issue: #111, child of Sprint #94.
+- Source of truth: `docs/02-ux/WIREFRAME-ADMIN-DASHBOARD.md` and PRD dashboard requirements.
+- Candidate scope: five linked KPI cards, request-detail links, Persian status mapping, Asia/Tehran date formatting, mobile request cards, zero/empty/loading/error/retry states.
+- API boundary is unchanged; do not add dashboard fields absent from the current DTO.
+- Candidate is based on `fix/94-admin-module-heading-regressions` at `fa634367fa52053fc4ce6d32e9de144da2d89c76`.
+- The candidate commit is detached/unpushed pending exact-SHA approval. Hosted CI has not run. No merge, Preview/Production deployment, DNS or host mutation.
+- Other public page content gates remain: About copy approval; service catalogue approval; portfolio evidence/permission and secure media; article qualified technical review under #108; service request intake under #42.
+
+
+## Content proposals and review routes — 2026-12-30
+
+- Proposed service catalogue: `docs/01-product/DAMA-GOSTAR-PROPOSED-SERVICE-CATALOGUE-2026-12-30.md`.
+- Six detailed service drafts are stored in `src/lib/services.ts`.
+- Service review index: `/services?review=1`; detail pages link from that index.
+- Proposed About copy: `/about?review=1`.
+- Eight existing articles from `src/lib/articles.ts` are rendered in review-only mode at `/blog?review=1` and `/blog/[slug]?review=1`.
+- Review mode is visibly marked as draft and noindex. Normal public service/blog routes continue to use active/published CMS API records only.
+- No service or article is automatically imported, activated or published. No historic article date is represented as a publication date in review mode.
+- Owner/client content approval and qualified technical review under #108 remain outstanding. Gas-related work, plumbing scope and all service capability boundaries require explicit confirmation.

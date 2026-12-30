@@ -909,3 +909,19 @@ Browser evidence artifact #18267816931 (`dama-gostar-browser-evidence`) is 4,750
 Vercel read-only lookup returned zero Preview deployments for this exact SHA and branch; no Preview URL currently exists. This does not prove Preview is disabled, and `previewDeploymentsDisabled` remains unverified.
 
 PR #110 remains OPEN / DRAFT / UNMERGED; Issue #109 and Sprint #94 remain OPEN / NOT ACCEPTED. The tests use isolated API interception and do not prove live Laravel/MySQL integration or Production persistence. No local test execution, merge, Production deployment, DNS/domain/alias mutation or operational activation is claimed. Historical 42.3% weighted and 75–80% technical estimates are not recalculated by this checkpoint and must not be presented as current exact progress or release readiness.
+
+
+## Admin dashboard conformance candidate — 2026-12-30
+
+Issue #111 records the next independently actionable increment under Sprint #94. The dashboard implementation candidate restores the five PRD KPI summaries, canonical request-list filters, request-detail links, Persian status labels, Asia/Tehran date display, explicit zero/empty/loading/error/retry behavior and a mobile card layout. It deliberately retains the current API DTO and does not add fields or backend behavior. Candidate is not pushed; exact-head hosted CI, manual visual QA and G4 remain pending. No merge, deployment, DNS or operational activation occurred.
+
+
+## Content review mode and researched service proposals — 2026-12-30
+
+- Added six service proposals based on the initial business introduction and owner clarification: split/window AC installation; AC maintenance; AC troubleshooting/repair; evaporative water-cooler maintenance; package/heating-system service; building mechanical installations/plumbing.
+- Added review-only routes `/services?review=1` and service details. Normal public service routes remain CMS-only; proposed services are not automatically published or selectable in request intake.
+- Added proposed About copy at `/about?review=1`; ordinary About route remains in pre-approval state.
+- Connected the eight existing local article drafts to review-only routes `/blog?review=1` and `/blog/[slug]?review=1`. Review mode uses structured sections and sources and is noindex.
+- Historic article date fields are not presented as publication dates in review mode.
+- Source mapping includes ENERGY STAR, U.S. DOE, Daikin, EPA, ASHRAE and Iranian National Building Regulations. International sources are explanatory only.
+- Exact service capability, excluded work, safety qualifications, named technical review and exact-version owner/client approval remain outstanding. No content was published to public CMS or Production.
