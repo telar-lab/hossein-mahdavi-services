@@ -26,13 +26,12 @@ test("all public routes render one main heading without runtime errors", async (
   expect(pageErrors).toEqual([]);
 });
 
-test("homepage and primary routes reflow without horizontal overflow", async ({ page }) => {
-  const widths = [320, 360, 390, 768, 1024, 1280, 1440];
-  const routes = ["/", "/services", "/contact", "/blog"];
+test("all public routes reflow without document-level horizontal overflow across the viewport matrix", async ({ page }) => {
+  const widths = [320, 360, 375, 390, 414, 430, 640, 768, 820, 900, 1024, 1280, 1440, 1920];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of routes) {
+    for (const route of publicRoutes) {
       await page.goto(route);
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
