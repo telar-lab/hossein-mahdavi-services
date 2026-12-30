@@ -285,3 +285,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - Current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality SUCCESS; Browser Quality running.
 - The combined admin route loop exceeded its per-test timeout in Firefox; it is now split into one test per admin route while preserving seven representative widths.
 - The 320×360 short-height CSS correction passed on an intermediate head; exact latest Browser validation remains required.
+
+
+## Responsive screenshot evidence dependency — 2026-12-30
+
+- PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web and Browser Quality passed; Browser 95 passed / 4 expected skips.
+- Current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds explicit screenshots for open public navigation at 360px, short-height public navigation at 320×360, and admin navigation at 360px. Web Quality passed; Browser Quality remains in progress.
+- Remaining human gate: visual inspection of those open-menu states, real iOS Safari/Android Chrome and owner-device reproduction. Keep Issue #104 open.
