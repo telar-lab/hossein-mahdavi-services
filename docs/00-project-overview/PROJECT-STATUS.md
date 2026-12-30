@@ -878,3 +878,22 @@ PR #88 current head at this checkpoint is `9274a45b8159268afcab156661b43775f15c7
 A cross-branch audit against RED-005/RED-006 found that redirect lifecycle support is incomplete: Article and Portfolio have public redirect-read behavior, but Service slug changes do not create redirects; Article and Portfolio slug mutation paths do not demonstrate atomic resource+redirect transactions or complete collision/self-loop/cycle rejection. This remains an open implementation/acceptance gap, not a passed feature.
 
 CMS remains default-off. Live Laravel-to-Next integration, AzarOnline SSR, content approval, private media, privacy/security approvals, Staging, manual G4, merge and Production remain unverified or blocked. No external service or customer data collection was activated.
+
+
+## Requirement-to-implementation reconciliation — 2026-12-30 (Issue #105)
+
+A 28-row Phase 1 requirement-to-implementation matrix is now recorded at `docs/10-roadmap/PHASE-1-REQUIREMENT-IMPLEMENTATION-MATRIX-2026-12-30.md`. It traces public routes, request intake/lifecycle, all admin modules, notifications, media, redirects, UX/SEO, security, hosting and governance to source paths, candidate PRs, tests and remaining acceptance gates.
+
+Key corrections:
+- The public frontend/admin candidate chain (#79 → #87 → #88 → #91/#102) and Laravel API candidate chain (#85 → #86 → #89) are separate, open and unmerged. Passing tests on each branch do not establish live frontend-to-Laravel integration.
+- Public CMS reads remain disabled by default; no API_BASE_URL is configured in CI. Public request intake remains disabled by default.
+- Backend PR #86 is a real, separately tested Laravel candidate (68 tests / 2,278 assertions on PHP 8.4.29 + MySQL 8.0.46), not an absent backend; it is not integrated into the frontend branch.
+- PR #89 contains a provider-neutral outbox worker core but has an empty provider registry, deny-all delivery guard, no schedule and no live SMS.
+- The eight educational articles remain Pending Technical Review; the CMS does not enforce a separate qualified-review approval record.
+- Request-image uploads are excluded by the later owner decision; transactional SMS is included only within the CHG-001 gated scope.
+- Redirect lifecycle remains incomplete: service slug redirect creation is absent; Article/Portfolio slug+redirect atomicity and complete collision/self-loop/cycle handling are not evidenced.
+- The matrix assesses 28/28 requirement rows for traceability. This is 100% assessment coverage, not 100% implementation or acceptance. No Production-accepted row is claimed by this assessment.
+
+The prior technical implementation estimate of approximately 75–80% is retained as a historical engineering estimate, not recalculated and not equivalent to release readiness. Issue #42 remains OPEN/BLOCKING. All implementation PRs remain Draft/open/unmerged; no Staging/Production release, customer intake activation or live SMS occurred.
+
+Tracking: [Issue #105](https://github.com/telar-lab/hossein-mahdavi-services/issues/105) · [Matrix PR](https://github.com/telar-lab/hossein-mahdavi-services/pull/107).
