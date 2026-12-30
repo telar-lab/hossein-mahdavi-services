@@ -897,3 +897,14 @@ Key corrections:
 The prior technical implementation estimate of approximately 75–80% is retained as a historical engineering estimate, not recalculated and not equivalent to release readiness. Issue #42 remains OPEN/BLOCKING. All implementation PRs remain Draft/open/unmerged; no Staging/Production release, customer intake activation or live SMS occurred.
 
 Tracking: [Issue #105](https://github.com/telar-lab/hossein-mahdavi-services/issues/105) · [Matrix PR](https://github.com/telar-lab/hossein-mahdavi-services/pull/107).
+
+
+## Exact-head responsive follow-up and article publication gate — 2026-12-30
+
+PR #106 current head is `5230777409807522e8e4222fb89b87c91820ecb4`. Its first Browser Quality run #52783166681 reproduced the short-viewport defect at 320×360 in Chromium, Firefox and WebKit (71 passed, 3 failed, 4 expected skips); the panel bottom reached 400px. The item-level width and admin-nav geometry assertions passed. CSS correction commit `703f53d8fbff119d9b1c37545642c260f26d8fa4` adds a dynamic viewport max-height, internal scrolling, scroll containment and sticky heading/close control. A subsequent lint finding in the existing admin E2E suite was corrected by renaming the reserved `module` loop variable. On current head, Web Quality #52784630901 is SUCCESS; Browser Quality #52784630832 is IN PROGRESS. No corrected Browser pass is claimed yet.
+
+The owner's exact horizontal clipping report remains not reproduced without the original device/browser/viewport/screenshot. Manual G4 and real-device review remain open.
+
+Issue #108 now tracks the missing revision-bound qualified technical-review gate before article publication. All eight educational articles remain Pending Technical Review; public publication must remain blocked until qualified technical review and separate editorial approval are recorded. Issue #108 is linked to Issue #76 and the Phase 1 traceability matrix.
+
+Issue #105 matrix PR #107 is Draft/open/unmerged. Its 28/28 figure means traceability assessment coverage only. No Production acceptance or release-readiness percentage is implied. Issue #42 remains OPEN/BLOCKING.
