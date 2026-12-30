@@ -134,3 +134,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-30 | All-route responsive regression expansion | Extend page-level reflow coverage to every public and admin route at 14 viewport widths | Issue #104 / PR #106 | Current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` | Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. | Previous short-height correction passed on intermediate head (74 passed / 4 expected skips); expanded all-route Browser result pending. PR #103 closed as superseded. |
+
+
+| 2026-12-30 | Responsive matrix runtime balancing | Replace oversized 14-width all-route loop with seven representative route widths while retaining denser shared-nav geometry | Issue #104 / PR #106 | Current head `06daad36442dc189718a328da34e20b9a32a9d7b` | Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS. | Previous 14-width all-route loop hit Playwright per-test timeout due to navigation volume; no layout assertion failure. Short-height fix had already passed on intermediate head. |
