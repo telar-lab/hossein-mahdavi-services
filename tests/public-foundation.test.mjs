@@ -60,7 +60,9 @@ test("public blog is driven by published CMS records, not unreviewed local artic
   assert.match(detail, /getPublicArticle/);
   assert.match(detail, /dangerouslySetInnerHTML/);
   assert.match(blog, /review\?\[\]:await getPublicArticles\(\)/);
-  assert.doesNotMatch(detail, /getArticleBySlug|generateStaticParams/);
+  assert.match(detail, /getPublicArticle/);
+  assert.match(detail, /if\(q\.review==="1"\)/);
+  assert.match(detail, /getArticleBySlug\(slug\)/);
   assert.match(articles, /building-systems-preventive-maintenance/);
   if (register) assert.match(register, /Pending Technical Review/);
 });

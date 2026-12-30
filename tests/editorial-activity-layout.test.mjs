@@ -120,7 +120,7 @@ test("each editorial draft includes traceable HTTPS source references", async ()
   for (const [index, match] of sourceBlocks.entries()) {
     assert.match(match[1], /label:/, `Article ${index + 1} is missing a source label`);
     assert.match(match[1], /organization:/, `Article ${index + 1} is missing source attribution`);
-    assert.match(match[1], /url:\s*"https:\/\/\//, `Article ${index + 1} must use an HTTPS source URL`);
+    assert.match(match[1], /url:\s*"https:\/\//, `Article ${index + 1} must use an HTTPS source URL`);
   }
 });
 
