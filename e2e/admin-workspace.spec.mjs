@@ -136,3 +136,111 @@ test("admin service archive requires confirmation and updates the list", async (
   await page.getByRole("button", { name: "بایگانی" }).click();
   await expect(page.getByRole("row", { name: /خدمت نمونه/ })).toContainText("archived");
 });
+
+async function mockAdminWorkspaceApi(page) {
+  await page.route("**/api/v1/**", async (route) => {
+    const path = new URL(route.request().url()).pathname.replace("/api/v1", "");
+    const payloads = {
+      "/auth/me": { success: true, data: adminIdentity },
+      "/admin/dashboard": {
+        success: true,
+        data: {
+          summary: { total_requests: 0, new_requests: 0, reviewing_requests: 0, in_progress_requests: 0, completed_requests: 0 },
+          recent_requests: [],
+          generated_at: "2026-12-30T09:00:00Z",
+        },
+      },
+      "/admin/services": { success: true, data: [] },
+      "/admin/articles": { success: true, data: [] },
+      "/admin/portfolio": { success: true, data: [] },
+      "/admin/service-requests": { success: true, data: [] },
+      "/admin/notification-settings": {
+        success: true,
+        data: { provider: null, connection_state: "not_configured", global_enabled: false, environment: "local", event_rules: [] },
+      },
+      "/admin/notification-recipients": { success: true, data: [] },
+      "/admin/notifications": { success: true, data: [] },
+      "/admin/settings": {
+        success: true,
+        data: {
+          business_name: "Dama Gostar",
+          short_description: "",
+          primary_phone: "",
+          business_email: "",
+          address: "",
+          address_city: "",
+          address_is_public: false,
+          whatsapp_enabled: false,
+          whatsapp_phone: "",
+        },
+      },
+    };
+    const payload = payloads[path];
+    if (!payload) {
+      await route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({ success: false, message: "Unexpected test API request." }),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(payload),
+    });
+  });
+}
+
+test("every authenticated admin module renders its initial state with isolated API fixtures", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockAdminWorkspaceApi(page);
+
+  const modules = [
+    { path: "/admin", heading: "داشبورد", ready: "کل درخواست‌ها" },
+    { path: "/admin/requests", heading: "درخواست‌های مشتریان", ready: "درخواستی برای نمایش وجود ندارد." },
+    { path: "/admin/services", heading: "خدمات", ready: "هنوز خدمتی ثبت نشده است." },
+    { path: "/admin/articles", heading: "مقالات", ready: "مقاله‌ای ثبت نشده است." },
+    { path: "/admin/portfolio", heading: "نمونه‌کارها", ready: "نمونه‌کاری ثبت نشده است." },
+    { path: "/admin/notifications", heading: "اعلان‌ها و پیامک", ready: "انتخاب نشده" },
+    { path: "/admin/settings", heading: "تنظیمات کسب‌وکار", ready: "نام کسب‌وکار" },
+  ];
+
+  for (const module of modules) {
+    await page.goto(module.path);
+    await expect(page.locator("main.admin-root")).toBeVisible();
+    await expect(page.getByRole("heading", { name: module.heading, exact: true })).toBeVisible();
+    if (module.path === "/admin/settings") {
+      await expect(page.getByLabel(module.ready)).toHaveValue("Dama Gostar");
+    } else {
+      await expect(page.getByText(module.ready, { exact: false }).first()).toBeVisible();
+    }
+    await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
+    await expect(page.locator(".site-header, .site-footer")).toHaveCount(0);
+    await expect(page.locator('[role="alert"]').filter({ hasText: /\S/ })).toHaveCount(0);
+  }
+
+  expect(pageErrors).toEqual([]);
+});
+
+test("admin modules remain within the viewport at mobile, tablet and desktop widths", async ({ page }) => {
+  await mockAdminWorkspaceApi(page);
+  const routes = ["/admin", "/admin/requests", "/admin/services", "/admin/articles", "/admin/portfolio", "/admin/notifications", "/admin/settings"];
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator("main.admin-root")).toBeVisible();
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      expect(dimensions.document, `Admin document overflow at ${width}px on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
+      expect(dimensions.body, `Admin body overflow at ${width}px on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
+    }
+  }
+});
