@@ -77,14 +77,14 @@ All identities and data in these tests are synthetic and intercepted in-browser.
 
 - PR #98 Browser Quality run #486 completed with **62 passed, 4 skipped, 3 failed** across Chromium, Firefox and WebKit. The failures were in the new all-module smoke test, not in the existing public-route suite.
 - PR #99 attempted to refine the alert assertion, but Browser Quality run #487 confirmed that the admin shell exposes one visible, empty `role="alert"` live-region. It is not a user-facing error message; the page snapshot shows the dashboard fixture and navigation rendered successfully.
-- The assertion is now being corrected to reject only alert regions containing non-whitespace text, while preserving the live-region for accessibility. PR #100 will carry this correction and the accurate CI record. No application runtime code has changed.
+- PR #100 corrected the alert assertion, but exact-head Browser Quality run #491 still failed in all three engines at the same next assertion: the test expected the generic headings «خدمات» and «مقالات», while the rendered pages correctly expose «مدیریت خدمات» and «مقالات و راهنما». This is a test-fixture expectation mismatch, not evidence of an application rendering failure. The follow-up PR #102 updates the expected headings to match the current UI without changing product code or weakening assertions.
 
 ## Acceptance and status
 
 - [x] Source route inventory recorded.
 - [x] Existing local startup commands confirmed from README and package manifest.
 - [x] Admin all-module synthetic browser coverage implemented in PR #98.
-- [ ] Browser Quality must pass on the final exact PR #100 head.
+- [ ] Browser Quality must pass on the exact follow-up head after correcting the two evidenced heading expectations (PR #102).
 - [ ] Inspect the actual Local app in the user's browser and record visual findings/screenshots.
 - [ ] Fix confirmed visual/interaction defects in targeted changes.
 - [ ] Complete final manual acceptance after the remaining frontend modules are inspected.
