@@ -256,3 +256,11 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #106 corrects the reproducible 320×360 mobile menu overflow; exact-head Browser/Web checks are pending. Manual visual/device review and the owner's exact horizontal-overflow evidence remain separate.
 - Article technical-review approval is not enforced by the CMS; all eight articles remain Pending Technical Review. Track a dedicated approval gate before publication.
 - Redirect lifecycle remains incomplete under Issue #55. Issue #42 continues to block runtime/host/privacy/security/media/provider/Staging/release acceptance.
+
+
+## 2026-12-30 — latest CI and content approval dependencies
+
+- PR #106 head `5230777409807522e8e4222fb89b87c91820ecb4`: Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 still in progress. The preceding Browser run established the 320×360 defect; CSS fix and lint cleanup are in the current branch.
+- Do not close Issue #104 until exact-head Browser Quality passes and manual device/screenshot review covers the owner's reported horizontal issue.
+- Issue #108 is the publication gate dependency for all eight Pending Technical Review articles; it requires a revision-bound technical review approval and separate editorial approval before publish.
+- Issue #108 does not authorize public CMS activation; CMS remains disabled by default.
