@@ -143,3 +143,15 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-31 | Corrected candidate comparison baseline | Keep handoff and progress accounting aligned with the actual pushed feature branch HEAD | PR #110 | `d1ccd30c31cfd3dca3d05ef72b6db9167f785789` | Corrected documentation: `ab560f...` was the pre-content ancestor, while `d1ccd30...` is the actual last pushed HEAD. Candidate `cf2b4d...` was 9 commits ahead / 0 behind with 12 changed files relative to the pushed HEAD, not 12 ahead / 23 files. | Documentation correction only; no new feature-branch push. Latest candidate is the follow-on commit and requires exact SHA approval. |
+
+
+## Exact-head validation checkpoint — 2026-12-31
+
+- Owner-approved candidate `3571ccf945145812d607e066418450c3e8ba8f07` was pushed to `feat/109-admin-request-detail-history-filters`; branch HEAD was verified at that exact SHA.
+- Documentation Quality run #52843292072 passed.
+- Web Quality run #52843292227 failed at source tests: 64/65 passed. The only failure is the newly added editorial-source URL assertion, whose regex requires `url:"` without allowing whitespace between the key and value. The eight source arrays contain HTTPS URLs; this is a brittle test matcher, not a missing source URL.
+- Prepared detached follow-up candidate `3c73b57da131584f5b137d05e71756093147b61a`, changing the assertion to tolerate whitespace (`url:\\s*"`). This candidate is unpushed and has no CI result.
+- Browser Quality #52843292221 was still installing Chromium/Firefox/WebKit at the latest check; its browser tests had not started. Do not claim Browser Quality passed.
+- No exact-SHA Vercel Preview was found for `3571ccf...`; because Web Quality failed and the follow-up candidate is untested, no Preview was created for the new candidate.
+- Last pushed HEAD remains `3571ccf945145812d607e066418450c3e8ba8f07`. Follow-up candidate `3c73b57...` is not pushed. A new exact-SHA approval is required before any push or Preview creation for it.
+- PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation.

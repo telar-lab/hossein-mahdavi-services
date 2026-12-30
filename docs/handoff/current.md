@@ -876,3 +876,15 @@ Vercel project readback reports SSO protection enabled for `all_except_custom_do
 ## Baseline correction — 2026-12-31
 
 The actual last pushed feature-branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167f785789`, not `ab560fafe1388323aa84e9ec13f5f526ed609453`. The latter is the pre-content ancestor. The immediately prior candidate `cf2b4d7a23ed93cdb055a85b25c8b20bf4dbf242` was 9 commits ahead / 0 behind and changed 12 files relative to the actual pushed HEAD. Earlier 12-ahead / 23-file counts were calculated from the older ancestor and included already-pushed work. This correction is documentation-only; the current candidate SHA is the commit after this note. Do not push without approval for the exact latest SHA.
+
+
+## Exact-head validation checkpoint — 2026-12-31
+
+- Owner-approved candidate `3571ccf945145812d607e066418450c3e8ba8f07` was pushed to `feat/109-admin-request-detail-history-filters`; branch HEAD was verified at that exact SHA.
+- Documentation Quality run #52843292072 passed.
+- Web Quality run #52843292227 failed at source tests: 64/65 passed. The only failure is the newly added editorial-source URL assertion, whose regex requires `url:"` without allowing whitespace between the key and value. The eight source arrays contain HTTPS URLs; this is a brittle test matcher, not a missing source URL.
+- Prepared detached follow-up candidate `3c73b57da131584f5b137d05e71756093147b61a`, changing the assertion to tolerate whitespace (`url:\\s*"`). This candidate is unpushed and has no CI result.
+- Browser Quality #52843292221 was still installing Chromium/Firefox/WebKit at the latest check; its browser tests had not started. Do not claim Browser Quality passed.
+- No exact-SHA Vercel Preview was found for `3571ccf...`; because Web Quality failed and the follow-up candidate is untested, no Preview was created for the new candidate.
+- Last pushed HEAD remains `3571ccf945145812d607e066418450c3e8ba8f07`. Follow-up candidate `3c73b57...` is not pushed. A new exact-SHA approval is required before any push or Preview creation for it.
+- PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation.
