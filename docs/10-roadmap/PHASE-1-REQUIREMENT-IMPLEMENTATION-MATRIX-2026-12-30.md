@@ -1,0 +1,113 @@
+# Phase 1 Requirement-to-Implementation Matrix — 2026-12-30
+
+**Project:** HM-SERVICE-001 — Dama Gostar Service Platform  
+**Tracking:** [Issue #105](https://github.com/telar-lab/hossein-mahdavi-services/issues/105)  
+**Sprint:** [Issue #94](https://github.com/telar-lab/hossein-mahdavi-services/issues/94)  
+**Baseline reviewed:** PR #102 head `fa634367fa52053fc4ce6d32e9de144da2d89c76`, plus the separately maintained backend/contract candidates PR #85, #86 and #89.  
+**Assessment type:** Source, contract, PR, and exact-head CI traceability. This is not manual client acceptance, a live integrated-system test, or a release approval.
+
+## 1. Authority and precedence
+
+Apply the following order when sources differ:
+
+1. Executed/final client agreement and explicit owner-authorized change records.
+2. Current approved `PROJECT_RULES.md`, ADRs, and the Phase 1 Contract Decision Register.
+3. Current PRD and API/database/security contracts after reconciliation with later decisions.
+4. UX specifications and implementation plans.
+5. Current source code and automated test evidence.
+6. Exploratory prototypes, old status snapshots, and unapproved proposals.
+
+Important later decisions that supersede older baseline wording:
+
+- **CHG-001 (2026-12-28):** Phase 1 includes provider-neutral transactional notifications/SMS; marketing, promotional, bulk SMS and inbound SMS remain excluded.
+- **Owner-delegated request/SMS decisions (2026-12-27):** customer request-image uploads and general mutable admin notes are excluded; only an optional status-history event note remains. Accepted requests receive a 22-character Base58 CSPRNG reference; no public reference lookup is allowed. Preferred callback time is a bounded time-window enum, not an appointment.
+- **Provider activation is not approved:** SMS.ir is a preferred candidate only. Client-owned account, sender line, plan, API credentials and approved live templates are still required. No Otragh/Telar credentials may be reused.
+
+The PRD v1.0 still contains older wording about optional customer image attachments and excluded automated SMS. Those statements must be read as superseded by the later decisions above; this matrix records the precedence rather than silently treating the older PRD text as current.
+
+## 2. Status vocabulary
+
+- **Implemented candidate:** source exists on an open, unmerged branch and has relevant tests.
+- **UI/API client only:** frontend renders and calls an API contract, but the backend is not integrated into the same tested branch/environment.
+- **Fail-closed / disabled:** deliberately unavailable by default until the required approval, configuration or security gate is met.
+- **Partial:** a subset exists; one or more required behaviors are missing.
+- **Missing / not evidenced:** no source, test or acceptance evidence was found in the reviewed snapshot.
+- **Verified CI:** the cited workflow passed on the exact commit stated. It does not imply manual QA, client approval, Production operation or cross-branch integration.
+
+## 3. Requirement-to-implementation matrix
+
+| ID | Phase 1 requirement / source | Current implementation and source location | Behavior / evidence | Gap, dependency and next action |
+|---|---|---|---|---|
+| PUB-01 | Home page; PRD §3; approved Home baseline | `src/app/page.tsx`, `src/components/site-frame.tsx`, `src/components/site-header.tsx`, `src/components/site-footer.tsx`, `src/app/globals.css` on PR #79 → #88 → #91/#102 ancestry | **Implemented candidate.** PR #79 and PR #88 Web/Browser/Docs checks passed. | Preserve the previously accepted Home composition. G4, manual visual review, final content approval and client acceptance remain open. No broad redesign is authorized by this matrix. |
+| PUB-02 | About page | `src/app/about/page.tsx` and shared public shell | **Implemented candidate.** Included in public route smoke/accessibility/screenshot coverage. | Confirm final About copy and provenance with the client; manual visual and content acceptance remain pending. |
+| PUB-03 | Services index; only active + published services public | `src/app/services/page.tsx`, `src/lib/public-content.ts`; backend candidate `apps/api/app/Http/Controllers/Api/V1/ServiceController.php` in PR #86 | **Partial / fail-closed.** Public CMS reads are server-only/no-store and gated by `PUBLIC_CMS_CONTENT_ENABLED`; default is false. PR #88 tests disabled/unavailable states. | Live Laravel-to-Next integration is not evidenced. Confirm real approved service catalogue, enablement policy, API origin and Staging before activation. |
+| PUB-04 | Service detail and valid/invalid slug behavior | `src/app/services/[slug]/page.tsx`, `src/lib/public-content.ts`; ServiceController in PR #86 | **Partial / fail-closed.** Unknown/unapproved slugs return 404 in browser tests. | Verify approved content, canonical slug behavior, and transactional redirects on slug changes. Service slug changes currently lack complete redirect creation. |
+| PUB-05 | Portfolio index; only real owner-approved projects | `src/app/portfolio/page.tsx`, `src/lib/public-content.ts`; PortfolioController in PR #86 | **Partial / fail-closed.** CMS flag defaults off; empty state is tested. | No client-approved project records or publication evidence. Do not seed illustrative/fabricated work as real portfolio. |
+| PUB-06 | Portfolio detail and media/gallery behavior | `src/app/portfolio/[slug]/page.tsx`; PortfolioController and MediaController in PR #86 | **Partial.** Public detail and redirect-read paths exist in candidate branches. | Admin media/gallery UI and private-media upload/delivery are not accepted as complete. Redirect mutation atomicity, collision/self-loop/cycle handling need completion under Issue #55 / #42. |
+| PUB-07 | Blog index; draft content excluded publicly | `src/app/blog/page.tsx`, `src/lib/public-content.ts`; ArticleController in PR #86 | **Partial / fail-closed.** CMS flag defaults off; empty state and no-public-content behavior are tested. | Eight source-controlled educational articles remain Pending Technical Review. Do not publish until qualified technical review and editorial approval are evidenced. |
+| PUB-08 | Article detail, sanitization and publication controls | `src/app/blog/[slug]/page.tsx`; ArticleController and `RichTextSanitizer.php` in PR #86 | **Partial.** Backend re-sanitizes rich text at the read boundary; legacy unsafe-HTML regression coverage is recorded. PR #88 tests unreviewed/unknown slug 404 behavior. | CMS does not yet enforce a separate qualified technical-review approval record. Article/Portfolio slug changes are not proven atomic with redirect creation. |
+| PUB-09 | Contact page and verified contact actions | `src/app/contact/page.tsx`, shared site presentation in `src/lib/site.ts` | **Implemented candidate, content approval pending.** Contact route and CTA behavior have browser coverage. | Confirm every public phone/WhatsApp/address/hour/social value and CTA destination. Calls and WhatsApp conversations are not automatically captured. |
+| REQ-01 | Service request route and form fields; PRD §4, later decisions | `src/app/request-service/page.tsx`, `src/components/request-service-form.tsx` | **UI implemented; fail-closed by default.** `NEXT_PUBLIC_REQUEST_INTAKE_ENABLED` defaults false. The form component has client validation/submission logic; browser tests use isolated API interception. | Keep disabled until integrated backend, security/privacy, rate-limit, retention, host and G4 gates pass. Mocked browser success is not persistence evidence. |
+| REQ-02 | Server validation, persistence, duplicate protection and status initialization | `apps/api/app/Http/Controllers/Api/V1/PublicServiceRequestController.php`, request domain/models/migrations in PR #86 | **Backend candidate implemented and tested on a separate branch.** Transaction writes request + initial immutable history + encrypted receipt-outbox intent; idempotency key/payload conflict behavior is implemented. PR #86 Backend Quality passed on PHP 8.4.29 + MySQL 8.0.46 (68 tests / 2,278 assertions). | PR #86 remains Draft/open/unmerged and is not integrated with the frontend candidate. No live end-to-end Laravel-to-Next request submission or real customer collection is authorized. |
+| REQ-03 | Request reference, status lifecycle and customer privacy | `RequestReferenceGenerator.php`, `RequestTransitionPolicy.php`, `AdminServiceRequestController.php`, request migration/tests in PR #86 | **Backend candidate implemented.** Non-guessable reference and six-state transition graph have tests; history is append-only and status mutation is transactional. | No public reference lookup. Customer image uploads are excluded. Verify encryption, retention, deletion, audit access and operational privacy controls before Production. |
+| ADM-01 | Single-admin login, session and protected routes | `src/app/admin/login/page.tsx`, `src/components/admin/admin-route.tsx`, `src/lib/admin-api.ts`; Laravel `AuthController.php` in PR #86 | **Frontend and backend candidates exist on separate PR chains.** PR #87 Browser/Web/Docs checks passed; PR #86 includes Sanctum session/CSRF/login/logout endpoints and tests. | No integrated live browser-session test against the Laravel candidate. First-admin provisioning remains separately tracked by Issue #92. Login remains fail-closed until approved numeric rate limits are configured. |
+| ADM-02 | Dashboard with real request counts and recent requests | `src/app/admin/page.tsx`; backend `AdminServiceRequestController::dashboard` in PR #86 | **UI/API client + backend candidate; integration unverified.** Browser tests use synthetic fixtures; backend endpoint is present and tested in its own branch. | Connect and verify against integrated API/DB; confirm query snapshot/performance and real data behavior. Do not count fixture data as production data. |
+| ADM-03 | Requests list, search/filter, detail, status and history | `src/app/admin/requests/page.tsx`; backend `AdminServiceRequestController.php` in PR #86 | **Partial.** UI currently loads a bounded list and exposes status changes. Backend candidate includes list/search/filter, detail, status and paginated history. | Frontend detail/history views and full search/filter UX are not evidenced in the current frontend route. Integrate and test all API operations; preserve allowed status transitions and private no-store behavior. |
+| ADM-04 | Services create/edit/activate/publish/archive | `src/app/admin/services/page.tsx`; ServiceController in PR #86 | **UI/API client and backend candidates exist.** PR #87 tests cover admin flows; PR #86 backend tests cover service behavior. | Current browser tests rely on mocked API responses. Verify integrated CRUD, authorization, validation, publication, activation and historical-request integrity. |
+| ADM-05 | Portfolio create/edit/publish/archive/gallery | `src/app/admin/portfolio/page.tsx`; PortfolioController/MediaController in PR #86 | **Partial.** Basic project CRUD/lifecycle UI and backend candidate exist. | Gallery/media selection and secure private media lifecycle are not demonstrated end-to-end. Client project permissions and real project content are required. |
+| ADM-06 | Blog create/edit/publish/archive | `src/app/admin/articles/page.tsx`; ArticleController in PR #86 | **Partial.** Basic CRUD/publication UI and backend candidate exist. | A separate qualified technical-review approval gate is missing from CMS workflow. Publishing must remain operationally blocked until review governance is implemented or a documented controlled process is approved. |
+| ADM-07 | General business settings | `src/app/admin/settings/page.tsx`; SettingsController in PR #86 | **Partial.** UI and typed settings API candidate exist. | UI coverage does not demonstrate every approved setting field, field allowlists, privacy visibility or public cache revalidation. Verify integrated settings and only publish confirmed values. |
+| ADM-08 | Transactional notification administration | `src/app/admin/notifications/page.tsx`; NotificationController in PR #86; worker core in PR #89 | **Partial / fail-closed.** Admin UI and API candidate exist. PR #89 adds provider-neutral outbox processing with tests. | No provider adapter, registered production provider, client account/line/API key, approved templates, cron or persistent worker. Default delivery guard denies real sends. No live SMS. |
+| UX-01 | Persian RTL and responsive layouts across public/admin routes | `src/app/globals.css`, `src/components/site-header.tsx`, `src/components/admin/admin-route.tsx`, admin pages | **Partial.** Existing page-level reflow checks and admin synthetic tests exist. PR #103 only checked public Home menu panel bounds; PR #106 adds item-level and short-viewport tests (CI pending at matrix authoring time). | Issue #104 remains open. Test every item and relevant component, all intermediate widths, short heights, 200% zoom/reflow, touch, keyboard and focus. Manual screenshot review is still required. |
+| UX-02 | Navigation, forms, tables, filters, states and accessibility | Public/admin E2E files under `e2e/`; Axe in `e2e/public-quality.spec.mjs` | **Partial.** Public route/keyboard/axe and admin module synthetic checks exist; PR #88 reports Chromium axe WCAG 2.2 AA and browser matrix success. | CI screenshot capture is not independent visual acceptance. Manual screen-reader, zoom/reflow, focus, target size, table overflow and real data-state QA remain open under #35/#76/#94/#104. |
+| SEO-01 | Crawlable public HTML, metadata, canonical, sitemap, robots, 404 | `src/app/layout.tsx`, route metadata, `src/app/sitemap.ts`, browser tests | **Implemented candidate, release configuration pending.** Next.js static build and metadata/404 tests passed on candidate branches. CI intentionally uses noindex/disabled indexing. | Confirm production canonical origin, content approval, indexability, sitemap contents and host SSR/SSG behavior after deployment architecture is verified. |
+| SEC-01 | Server-side authorization, CSRF, safe validation, rate limits and secrets | `apps/api/routes/api.php`, auth middleware/controllers/config in PR #86; frontend `admin-api.ts` | **Backend candidate partial.** Sanctum, active-admin middleware, CSRF flow, audit middleware and generic auth failures exist. | Numeric login thresholds are unset; login returns 503 until configured. Legal basis, privacy notice, field-level encryption/key management, retention/deletion, backup restore, trusted proxy/origin configuration and host process/filesystem isolation remain open under #42. |
+| MED-01 | Shared admin content-media upload and protected delivery | MediaController, media models/migrations and `apps/api/storage/app/private` in PR #86; media security architecture | **Fail-closed / incomplete.** API route and backend candidate exist; private media architecture is documented. | No verified upload/scan/processing/delivery, private path, size/dimension policy, restore or host isolation. Customer request-image uploads remain excluded. Issue #55 and #42. |
+| RED-01 | Safe slug redirects for Services, Portfolio and Articles | `SlugRedirect` model/controller candidate and public redirect-read behavior | **Partial.** Article/Portfolio public redirect-read behavior exists in the frontend candidate. | Cross-branch audit found Service slug changes do not create redirects and Article/Portfolio mutation paths do not prove atomic resource+redirect commits or complete collision/self-loop/cycle rejection. Issue #55. |
+| OPS-01 | Verified target hosting, staging, backup/restore, rollback and production release | Hosting/security registers and deployment controls | **Not release-ready.** AzarOnline cPanel baseline is recorded; PHP 8.4/MySQL 8.0.34 and no usable SSH/Terminal are documented. | Node/Passenger/Next SSR, worker/cron, private storage, Dama/Otragh process/filesystem isolation, backup restore, RPO/RTO, staging and rollback are unverified. Domain/DNS is deferred to final release. No deployment or merge is evidenced. |
+| GOV-01 | Engineering governance, exact-head CI, G4 and client acceptance | `PROJECT_RULES.md`, `docs/handoff/current.md`, `docs/engineering/*`, PR/Issue history | **Partial.** Candidate PRs have exact-head Web/Browser/Backend/Docs checks recorded. | All implementation PRs remain Draft/open/unmerged. Main branch protection/required checks were previously observed disabled (Issue #33). Manual G4, independent review, editorial/client approvals and owner release authorization remain outstanding. |
+
+## 4. Explicit Phase 1 exclusions
+
+Do not treat the following as missing Phase 1 features or add them without a formal change record: full CRM, customer accounts, technician dispatch/work orders, appointment scheduling, accounting, inventory, ecommerce/storefront sales, payment gateway, marketing/bulk SMS, inbound SMS capture, WhatsApp/call ingestion or automation, mobile app, AI/advanced automation, advanced analytics, and customer request-image uploads.
+
+Transactional request/status SMS is included only within the later owner-authorized Phase 1 boundary and remains fail-closed until all provider, consent/privacy, security, host and operational gates are satisfied.
+
+## 5. Evidence ledger and limitations
+
+| Candidate | Exact head / branch | Latest recorded evidence | Integration boundary |
+|---|---|---|---|
+| PR #79 — public site | `a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b` | Web, Browser and Documentation Quality SUCCESS | Draft/open/unmerged; not Production. |
+| PR #85 — API/contract/privacy baseline | `c921b228abe0b6d0024f0e9e45775ed8a99cd1ee` | Documentation Quality SUCCESS | Separate contract branch; does not prove runtime integration. |
+| PR #86 — Laravel request/API candidate | `a7c0466e6f847b1041734198e624dcc8d822da14` | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS | Draft/open/unmerged; separate from frontend PR chain. |
+| PR #87 — admin frontend | `c93f36ac1c4b08940fd1365947953bffda6f407e` | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS | Draft/open/unmerged; uses API client and test fixtures. |
+| PR #88 — public CMS integration | current head `a015529bb161a47bab7feb62c1326887c6bc4ac7` | Web, Browser and Documentation Quality SUCCESS | CMS disabled by default; API_BASE_URL not configured in CI; not live integration. |
+| PR #89 — notification worker core | `ada3c53796141b111486c953905949a0bb6b2949` | Backend Quality and Documentation Quality SUCCESS | Provider registry empty; delivery guard denies real sends; no schedule. |
+| PR #102 — Sprint 1 browser baseline | `fa634367fa52053fc4ce6d32e9de144da2d89c76` | Documentation Quality SUCCESS; Browser Quality SUCCESS (64 passed / 4 expected skips; one request-intake WebKit retry was flaky before passing) | Draft/open/unmerged; no manual Local browser acceptance. |
+| PR #106 — Issue #104 responsive geometry | head at matrix authoring: `b40e376a6d4dc19301f45d3b8cf06ce90d86e7d5` | Browser Quality run #52783166681 was still in progress | Test-only at this point; no runtime CSS fix claimed. |
+
+CI validates only the exact candidate commit and workflow scope. Mocked frontend tests do not prove Laravel integration or database persistence. Backend tests do not prove browser integration. Documentation/OpenAPI tests do not prove runtime endpoints. Screenshot capture does not prove visual review. None of these candidates has been merged or deployed to Staging/Production.
+
+## 6. Coverage accounting
+
+- **Requirements assessed:** 28/28 rows in this matrix (100% traceability assessment coverage).
+- **Requirements fully accepted for Production:** 0/28 evidenced by this assessment.
+- **Partially implemented / candidate / gated:** 28/28 contain at least one integration, approval, operational, content, UX or release limitation.
+- **Manual client G4 acceptance:** NOT DONE / NOT EVIDENCED.
+- **Live frontend-to-Laravel integration:** NOT VERIFIED.
+- **Production deployment:** NOT DONE.
+
+The 100% figure above is only the proportion of identified requirement rows that have been assessed and assigned an evidence/status boundary. It is not a feature-completion percentage.
+
+## 7. Next actions (dependency ordered)
+
+1. Complete Issue #104 with exact-head item geometry tests, short-height scroll behavior, confirmed runtime fixes, cross-browser evidence and screenshot/manual review. Preserve the accepted Home composition.
+2. Reconcile and integrate the separate frontend and backend candidate chains through reviewed PR dependencies; run real browser/API/DB tests against the same commit/environment.
+3. Complete request detail/history/search/filter UX; complete admin media/gallery controls only after media security and host gates close.
+4. Implement qualified editorial review/approval controls before enabling article publication; retain all eight articles as Pending Technical Review.
+5. Close redirect mutation atomicity/collision/cycle handling (Issue #55).
+6. Close Issue #42: lawful basis/privacy/retention/deletion, encryption/key management, numeric rate limits, first-admin provisioning, host SSR/process isolation, media, worker/provider, backup/restore, Staging/rollback.
+7. Complete independent design/accessibility review, manual G4, client content approval and written acceptance.
+8. Update Project Status, Handoff, Event Log, Dependencies, Control Register and Notion from the final exact PR heads. No merge, provider activation, DNS mutation or Production release without the required explicit authorization.
+
+**Assessment conclusion:** The repository contains substantial, separately validated public frontend, admin frontend, Laravel API and notification-worker candidates. They are not yet one integrated, client-accepted, release-ready Phase 1 product. The previously recorded technical implementation estimate of approximately 75–80% is retained as a historical engineering estimate, not recalculated by this traceability matrix and not equivalent to Production readiness.
