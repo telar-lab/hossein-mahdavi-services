@@ -138,16 +138,18 @@ export default function AdminRequestsPage() {
   const skipHistoryPush = useRef(false);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const initial = readFilters(params);
-    const initialPage = Math.max(1, Number(params.get("page")) || 1);
-    const requestedPerPage = Number(params.get("per_page")) || 10;
-    const initialPerPage = [10, 25, 50].includes(requestedPerPage) ? requestedPerPage : 10;
-    setFilters(initial);
-    setDraftFilters(initial);
-    setPage(initialPage);
-    setPerPage(initialPerPage);
-    setReady(true);
+    void Promise.resolve().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      const initial = readFilters(params);
+      const initialPage = Math.max(1, Number(params.get("page")) || 1);
+      const requestedPerPage = Number(params.get("per_page")) || 10;
+      const initialPerPage = [10, 25, 50].includes(requestedPerPage) ? requestedPerPage : 10;
+      setFilters(initial);
+      setDraftFilters(initial);
+      setPage(initialPage);
+      setPerPage(initialPerPage);
+      setReady(true);
+    });
   }, []);
 
   const load = useCallback(async () => {
@@ -170,7 +172,7 @@ export default function AdminRequestsPage() {
   }, [filters, page, perPage]);
 
   useEffect(() => {
-    if (ready) void load();
+    if (ready) void Promise.resolve().then(load);
   }, [ready, load]);
 
   useEffect(() => {
