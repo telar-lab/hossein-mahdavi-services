@@ -271,3 +271,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21`: all public/admin route reflow checks expanded to 14 widths; Web Quality SUCCESS, Browser Quality still running.
 - The 320×360 short-height fix already passed on the preceding intermediate head; exact all-route Browser result remains the final automation dependency before manual visual/device review.
 - PR #103 is closed as superseded. Keep PR #106 Draft until the latest Browser run and remaining visual acceptance gates are resolved.
+
+
+## 2026-12-30 — responsive test runtime balance
+
+- PR #106 head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality SUCCESS; Browser Quality still running.
+- All public/admin routes now use seven representative widths; public menu item geometry retains 10 widths and admin navigation geometry retains 12 widths.
+- The earlier 14-width per-route loop timed out at the Playwright test limit due to navigation volume, not a reported layout assertion. Do not increase test timeout to mask the issue; keep the balanced matrix and rerun.
