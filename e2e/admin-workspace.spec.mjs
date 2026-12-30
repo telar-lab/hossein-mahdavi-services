@@ -217,7 +217,7 @@ test("every authenticated admin module renders its initial state with isolated A
 
   const modules = [
     { path: "/admin", heading: "داشبورد", ready: "کل درخواست‌ها" },
-    { path: "/admin/requests", heading: "درخواست‌های مشتریان", ready: "درخواستی برای نمایش وجود ندارد." },
+    { path: "/admin/requests", heading: "درخواست‌های مشتریان", ready: "درخواستی با این مشخصات پیدا نشد." },
     { path: "/admin/services", heading: "مدیریت خدمات", ready: "هنوز خدمتی ثبت نشده است." },
     { path: "/admin/articles", heading: "مقالات و راهنما", ready: "مقاله‌ای ثبت نشده است." },
     { path: "/admin/portfolio", heading: "نمونه‌کارها", ready: "نمونه‌کاری ثبت نشده است." },
@@ -295,7 +295,7 @@ test("admin request filters use the documented query contract and paginate serve
   await page.goto("/admin/requests");
   await expect(page.getByRole("heading", { name: "درخواست‌های مشتریان" })).toBeVisible();
   await page.getByLabel("جست‌وجوی نام یا شماره تلفن").fill("۰۹۱۲۱۲۳۴۵۶۷");
-  await page.getByLabel("وضعیت").selectOption("reviewing");
+  await page.locator("#request-status-filter").selectOption("reviewing");
   await page.getByLabel("خدمت").selectOption("10");
   await page.getByLabel("از تاریخ").fill("2026-12-01");
   await page.getByLabel("تا تاریخ (شامل)").fill("2026-12-05");
@@ -372,7 +372,7 @@ test("admin request detail shows private fields and immutable event history; ser
   await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
   await expect(page.getByText("خیابان نمونه، پلاک ۱۲")).toBeVisible();
   await expect(page.getByText("دستگاه روشن می‌شود اما خنک نمی‌کند.")).toBeVisible();
-  await expect(page.getByText("سامانه")).toBeVisible();
+  await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
   await expect(page.getByText("ثبت اولیه ← جدید")).toBeVisible();
 
   await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
