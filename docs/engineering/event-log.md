@@ -140,3 +140,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-30 | Split admin responsive tests by route | Remove per-test timeout from combined admin route matrix without reducing width coverage | Issue #104 / PR #106 | Current head `388da5eef845d45a4f39e09d534a6a25acdf105e` | Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS. | Previous combined admin test timed out in Firefox at 30s during page.evaluate; no layout-bound assertion failure. Current per-route split preserves seven widths. |
+
+
+| 2026-12-30 | Responsive route matrix and navigation screenshot evidence | Verify all public/admin route reflow and capture open public/admin navigation states | Issue #104 / PR #106 | Validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`; current `15e87d6495f9c0300c482293ed05ec22fd4b4940` | Validated head Web+Browser SUCCESS (95 passed / 4 expected skips). Current head Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS. Owner-device visual acceptance remains open. |
