@@ -70,7 +70,7 @@ The existing logical `media_files` model records `visibility` as public/private 
 | `adminPortfolioImageDetach` | Existing DELETE gallery relation | Admin session + CSRF | Remove one relation only; do not delete the media file. |
 | `adminArticleCreate` / `adminArticleUpdate` | Existing resource operations | Admin session + CSRF | Accept optional `featured_media_id`; validate media class and publication eligibility. |
 | `adminSettingsUpdate` | Existing settings PATCH | Admin session + CSRF | Accept logo/Open Graph media references only through the typed settings allowlist; validate media class and public eligibility. |
-| `publicMediaRead` | Public delivery layer; exact URL strategy pending | Public read only for published/eligible references | Serve approved public media only. Must not expose staged media, private request attachments, drafts or unapproved assets. Exact path/cache/CDN policy depends on host evidence. |
+| `publicMediaRead` | Public delivery layer; exact URL strategy pending | Public read only for published/eligible references | Serve approved public content media only. Must not expose staged media, drafts or unapproved assets; customer request-file delivery is excluded from Phase 1. Exact path/cache/CDN policy depends on host evidence. |
 | `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + required idempotency | JSON-only request submission for the approved Phase 1 fields; no multipart body, attachment field, upload token or customer file storage. |
 
 ### 3.1 Upload response boundary
