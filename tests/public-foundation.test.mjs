@@ -221,7 +221,7 @@ test("inactive request form is not used as a primary conversion action", async (
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
-  assert.match(services, /href={siteInfo\.phoneHref}/);
+  assert.match(services, /href={site\.phoneHref}/);
 });
 
 test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
