@@ -748,3 +748,22 @@
 @media(max-width:1100px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shell{grid-template-columns:220px minmax(0,1fr)}}
 @media(max-width:760px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:relative;height:auto;gap:16px;padding:16px}.admin-brand{padding-bottom:14px}.admin-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.admin-nav a{justify-content:center;padding:9px 5px;font-size:10px;text-align:center}.admin-sidebar-footer{display:none}.admin-workspace{padding:22px 14px 40px}.admin-topbar{margin-bottom:22px}.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{padding:13px}.admin-stat strong{font-size:22px}.admin-card{padding:16px}.admin-form{grid-template-columns:1fr}.admin-page-head{display:block}.admin-page-head .admin-actions{margin-top:14px}}
 @media(max-width:390px){.admin-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr 1fr}.admin-stat strong{font-size:19px}}
+
+/* Keep the mobile navigation usable when the available viewport height is short. */
+.mobile-menu-panel {
+  max-block-size: calc(100vh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 58px;
+}
+@supports (height: 100dvh) {
+  .mobile-menu-panel {
+    max-block-size: calc(100dvh - 100px);
+  }
+}
+.mobile-menu-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #fff;
+}
