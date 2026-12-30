@@ -1,11 +1,11 @@
 # Project Status and Baseline
 
-**Version:** 2.9.6  
+**Version:** 2.10.0  
 **Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
-**Last reviewed:** 2026-12-29  
+**Last reviewed:** 2026-12-30  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab
+**Delivery team:** Telar Otragh Lab
 
 ## 1. Purpose
 
@@ -779,3 +779,14 @@ PR #93 remains Draft/open/unmerged; PR #86 remains its Draft base. This is code 
 **Current admin access blocker:** Vercel Preview still has no configured Laravel API origin; its `GET /api/v1/auth/csrf-cookie` returned HTTP 404. The Vercel Preview is not Laravel Staging. Login also remains fail-closed until approved login-rate-limit settings are configured. Issue #42 remains OPEN/BLOCKING for actual non-production Laravel deployment, verified Sanctum cookie/CSRF/CORS/stateful-origin topology, approved rate-limit/session/recovery policy, host/runtime/isolation, privacy/legal and operational evidence.
 
 **Next safe sequence:** establish an approved non-production Laravel API runtime and isolated database; verify host/runtime and cookie/CSRF/CORS origin topology; approve and configure login-rate-limit values; apply migrations; then deliberately run the bootstrap command on that non-production database with the opt-in flag temporarily enabled, immediately disable it, and verify login from the matching Preview/Staging origin. No Production account operation is authorized.
+
+## Local-first frontend execution decision — 2026-12-30
+
+Owner decision: continue product development by running and inspecting the existing Next.js application locally at `http://localhost:3000`. Do not wait for domain purchase, hosting, DNS or Laravel Staging to complete independent frontend work. No replacement architecture or broad redesign is authorized solely to enable Local inspection.
+
+- Tracking: Issue #94 — Local-first public site and admin UI inspection sprint.
+- Sprint 1 is the next active sprint: verify local startup, inventory existing public/admin routes, inspect them in a browser, and record a route/visual/interaction baseline. Sprint 2 covers public-site UX completion; Sprint 3 admin-workspace UX completion; Sprint 4 frontend regression/integration readiness; Sprint 5 Staging/hosting/release remains final-stage gated work.
+- Existing PR candidates #79, #85, #86, #87, #88, #89, #91 and #93 remain Draft/open/unmerged. Exact-head workflow evidence and current limitations are consolidated in `docs/10-roadmap/LOCAL-FIRST-FRONTEND-EXECUTION-PLAN-2026-12-30.md`.
+- CI green is not manual Local browser acceptance. Local route inspection is not yet claimed complete. PR #93 has 77 tests / 2,337 assertions passing on PHP 8.4 and MySQL 8; its Documentation Quality passed on the immediately preceding documentation-bearing head, with only a README wording update afterward.
+- No overall weighted Phase 1 percentage is recalculated. Issue #42 remains OPEN/BLOCKING for its actual backend/runtime, security/privacy, host/isolation, Staging and release scope, but it no longer blocks independent Local frontend development.
+- No Production/Preview deployment, merge, DNS/host mutation, real SMS, public content activation, live intake or live administrator-account operation is authorized by this sequencing decision.

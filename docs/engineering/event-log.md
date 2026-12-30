@@ -509,3 +509,13 @@ PR #93 remains Draft/open/unmerged; PR #86 remains its Draft base. This is code 
 **Current admin access blocker:** Vercel Preview still has no configured Laravel API origin; its `GET /api/v1/auth/csrf-cookie` returned HTTP 404. The Vercel Preview is not Laravel Staging. Login also remains fail-closed until approved login-rate-limit settings are configured. Issue #42 remains OPEN/BLOCKING for actual non-production Laravel deployment, verified Sanctum cookie/CSRF/CORS/stateful-origin topology, approved rate-limit/session/recovery policy, host/runtime/isolation, privacy/legal and operational evidence.
 
 **Next safe sequence:** establish an approved non-production Laravel API runtime and isolated database; verify host/runtime and cookie/CSRF/CORS origin topology; approve and configure login-rate-limit values; apply migrations; then deliberately run the bootstrap command on that non-production database with the opt-in flag temporarily enabled, immediately disable it, and verify login from the matching Preview/Staging origin. No Production account operation is authorized.
+
+## 2026-12-30 — owner decision: Local-first frontend completion
+
+- Recorded the decision to continue the existing Next.js frontend locally at `http://localhost:3000`, without waiting for hosting, domain, DNS or Laravel Staging.
+- Created Issue #94 for Local startup, public/admin route inventory, browser inspection, responsive/accessibility regression baseline and targeted frontend completion.
+- Established Sprint 1 (Local execution + route/browser inventory), Sprint 2 (public UX), Sprint 3 (admin UX), Sprint 4 (frontend regression/integration readiness), Sprint 5 (Staging/hosting/release, deferred to final stage).
+- Consolidated exact-head CI evidence for PRs #79, #87, #88, #91 and #93 and Backend regression evidence for #89/#93 in `docs/10-roadmap/LOCAL-FIRST-FRONTEND-EXECUTION-PLAN-2026-12-30.md`.
+- Manual Local browser inspection remains pending; CI success is not presented as manual acceptance. No overall weighted progress percentage was recalculated.
+- Issue #42 remains OPEN/BLOCKING for backend/runtime, privacy/security, host/isolation, Staging and release gates, but no longer blocks independent Local frontend development.
+- No merge, Preview/Production deployment, DNS/host mutation, real SMS, public intake/content activation or live administrator account operation occurred.
