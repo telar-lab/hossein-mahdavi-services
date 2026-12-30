@@ -75,3 +75,34 @@ Dependency audit finding: minimatch 11.0.0–11.0.24, GHSA-p9q2-3w37-w9wr, MODER
 ## 6. Handoff rule
 
 A future agent must first read this file, Project Status, Current Handoff, Event Log, Control Register, Dependencies, Issues #94/#109/#111/#112/#104/#42/#105/#108 and PR #110. Verify live branch HEAD and exact-head CI before acting. Never infer current state from old comments or previous CI runs. Any push/ref update or deployment-triggering action requires explicit approval for the exact SHA.
+
+## 7. Verified PR dependency graph and branch governance — 2026-12-31
+
+### Current PR stack readback
+
+| PR | Purpose | Base branch | Head branch / exact SHA | Exact-head CI | State |
+|---|---|---|---|---|---|
+| #79 | Public frontend | main | feature/79-original-blog-library / a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web #52272415486, Browser #52272415400, Docs #52272415424 PASS | Draft/open |
+| #87 | Admin console | PR #79 branch | feat/phase1-admin-console / c93f36ac1c4b08940fd1365947953bffda6f407e | Web #52486605582, Browser #52486605672, Docs #52486605595 PASS | Draft/open |
+| #88 | Public CMS integration | PR #87 branch | feat/88-public-cms-integration / a015529bb161a47bab7feb62c1326887c6bc4ac7 | Web #52533719918, Browser #52533719898, Docs #52533719905 PASS | Draft/open |
+| #85 | API contract | docs/42-lifecycle-idempotency-audit | docs/phase-1-customer-notification-sms-architecture / c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs #52486574061 PASS | Draft/open |
+| #86 | Laravel backend | PR #85 branch | feat/phase1-laravel-request-domain / a7c0466e6f847b1041734198e624dcc8d822da14 | Backend #52487859290, Docs #52487859446 PASS | Draft/open |
+| #89 | Notification worker | PR #86 branch | feat/89-notification-worker-core / ada3c53796141b111486c953905949a0bb6b2949 | Backend #52511728530, Docs #52511728516 PASS | Draft/open |
+| #106 | Responsive/navigation fix | shared #94 base | fix/104-responsive-navigation-regression / 15e87d6495f9c0300c482293ed05ec22fd4b4940 | Web #52788386794, Browser #52788386787 PASS | Draft/open |
+| #107 | Requirement matrix | shared #94 base | docs/105-phase1-requirement-implementation-matrix / 2df0bd3b9b4c6ae379c4b0d342252ed58caa6646 | Docs #52794646536 PASS | Draft/open |
+| #110 | Admin request workflow/dashboard increment | shared #94 base | feat/109-admin-request-detail-history-filters / e78a2cf21cbb3192fdf4f5925c27103fa2e2e862 | Docs #52849963732 PASS; Browser #52849963773 PASS; Web #52849963736 FAIL | Draft/open |
+
+The first stack is #79 → #87 → #88. The backend stack is #85 → #86 → #89. The independent Sprint #94 delivery branches #106/#107/#110 target shared base fix/94-admin-module-heading-regressions. Do not merge a child before its parent. After any authorized merge, reconcile each child base/merge-base and rerun exact-head checks.
+
+### Branch protection readback
+
+As of this check, GitHub API reports protected=false and required status checks enforcement off for:
+- main — a03d92bcb0641ef04a9918cb415603df199d483a
+- fix/94-admin-module-heading-regressions — fa634367fa52053fc4ce6d32e9de144da2d89c76
+- feat/109-admin-request-detail-history-filters — e78a2cf21cbb3192fdf4f5925c27103fa2e2e862
+
+Issue #33 remains the governance task. Do not claim CI is enforced by branch protection; current checks are workflow evidence, not protected-branch enforcement. Any settings change requires repository-owner/admin authorization and is outside this sprint's code scope.
+
+### Integration caution
+
+All listed PRs remain Draft/open/unmerged. Their green workflows validate only their recorded exact heads and their own scope; they do not prove integrated stack behavior or live hosting. PR #86 still has the committed composer.lock / deterministic install merge gate. #42, G4, manual acceptance, privacy/security, host/isolation and release authorization remain independent blockers.
