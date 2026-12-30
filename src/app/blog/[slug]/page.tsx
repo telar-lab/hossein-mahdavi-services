@@ -5,22 +5,26 @@ import {Breadcrumbs} from "@/components/breadcrumbs";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {estimateReadingMinutes,formatPublishedDate,getPublicArticle,getPublicArticles} from "@/lib/public-content";
 import {getPublicSitePresentation} from "@/lib/public-content";
-import {articles} from "@/lib/articles";
+import {getArticleBySlug} from "@/lib/articles";
 export const dynamic = "force-dynamic";
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{review?:string}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
- const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1"; const draft=review?articles.find(x=>x.slug===slug):null; const item=review?null:await getPublicArticle(slug);
- if(review&&!draft)return {title:"مقاله پیدا نشد",robots:{index:false,follow:false}};
- if(!review&&(!item||"redirect_to" in item))return {title:"مطلب پیدا نشد",robots:{index:false,follow:false}};
+ const [{slug},q]=await Promise.all([params,searchParams]);
  const canonical=getCanonicalUrl("/blog/"+slug);
- if(draft)return {title:draft.title,description:draft.excerpt,alternates:canonical?{canonical}:undefined,robots:{index:false,follow:false}};
+ if(q.review==="1"){
+  const draft=getArticleBySlug(slug);
+  if(!draft)return {title:"مقاله پیدا نشد",robots:{index:false,follow:false}};
+  return {title:draft.title,description:draft.excerpt,alternates:canonical?{canonical}:undefined,robots:{index:false,follow:false}};
+ }
+ const item=await getPublicArticle(slug);
+ if(!item||"redirect_to" in item)return {title:"مطلب پیدا نشد",robots:{index:false,follow:false}};
  const indexing=isPublicIndexingEnabled();
- return {title:item!.seo_title||item!.title,description:item!.seo_description||item!.summary,alternates:canonical?{canonical}:undefined,robots:{index:indexing,follow:indexing},openGraph:{type:"article",title:item!.title,description:item!.summary,publishedTime:item!.published_at?new Date(item!.published_at).toISOString():undefined,siteName:(await getPublicSitePresentation()).name,locale:"fa_IR"},twitter:{card:"summary",title:item!.title,description:item!.summary}};
+ return {title:item.seo_title||item.title,description:item.seo_description||item.summary,alternates:canonical?{canonical}:undefined,robots:{index:indexing,follow:indexing},openGraph:{type:"article",title:item.title,description:item.summary,publishedTime:item.published_at?new Date(item.published_at).toISOString():undefined,siteName:(await getPublicSitePresentation()).name,locale:"fa_IR"},twitter:{card:"summary",title:item.title,description:item.summary}};
 }
 export default async function ArticleDetailPage({params,searchParams}:Props){
  const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1";
  if(review){
-  const draft=articles.find(x=>x.slug===slug); if(!draft)notFound();
+  const draft=getArticleBySlug(slug); if(!draft)notFound();
   return <div className="container page-wrap article-page"><Breadcrumbs items={[{label:"خانه",href:"/"},{label:"دانش و راهنما",href:"/blog?review=1"},{label:draft.title}]}/>
    <div className="content-review-banner" role="note"><strong>پیش‌نویس مقاله برای بررسی</strong><span>تاریخ انتشار یا تأیید فنی برای این نسخه ثبت نشده است.</span></div>
    <header className="article-cover"><div className="article-cover-copy"><p className="eyebrow">DAMA GOSTAR / EDITORIAL DRAFT</p><span className="article-category">{draft.category}</span><h1>{draft.title}</h1><p className="article-lead">{draft.excerpt}</p><div className="article-byline"><span>پیش‌نویس پیشنهادی</span><span aria-hidden="true">•</span><span>{draft.readingMinutes.toLocaleString("fa-IR")} دقیقه مطالعه</span></div></div><div className="article-artwork" aria-hidden="true"><span>DG</span></div></header>

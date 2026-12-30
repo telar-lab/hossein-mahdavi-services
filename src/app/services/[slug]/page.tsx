@@ -21,11 +21,12 @@ export default async function ServiceDetailPage({params,searchParams}:Props){
  const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1";
  const [service,site]=await Promise.all([review?Promise.resolve(serviceDrafts.find(x=>x.slug===slug)??null):getPublicService(slug),getPublicSitePresentation()]);
  if(!service)notFound();
+ const isDraft=isServiceDraft(service);
  return <div className="container page-wrap dg-services-page">
   <Breadcrumbs items={[{label:"خانه",href:"/"},{label:"خدمات",href:review?"/services?review=1":"/services"},{label:service.title}]}/>
-  {review?<div className="content-review-banner" role="note"><strong>پیش‌نویس پیشنهادی خدمت</strong><span>متن و دامنه این خدمت نیازمند بررسی و تأیید مالک و مشتری است.</span></div>:null}
+  {isDraft?<div className="content-review-banner" role="note"><strong>پیش‌نویس پیشنهادی خدمت</strong><span>متن و دامنه این خدمت نیازمند بررسی و تأیید مالک و مشتری است.</span></div>:null}
   <header className="dg-services-intro"><p className="eyebrow">{typeof service.category==="string"?service.category:service.category?.name??"خدمات دما گستر"}</p><h1>{service.title}</h1><p>{service.summary}</p><div className="dg-services-intro-actions">{site.phoneHref?<a className="button button-primary" href={site.phoneHref}>تماس برای هماهنگی</a>:null}<Link className="dg-services-text-link" href={review?"/services?review=1":"/services"}>بازگشت به فهرست خدمات</Link></div></header>
-  {review?<><article className="article-body dg-service-detail-content">
+  {isDraft?<><article className="article-body dg-service-detail-content">
    <section className="article-section"><h2>شرح خدمت</h2><p>{service.intro}</p></section>
    <section className="article-section"><h2>این خدمت برای چه نیازهایی مطرح می‌شود؟</h2><ul>{service.suitableFor.map(x=><li key={x}>{x}</li>)}</ul></section>
    <section className="article-section"><h2>دامنه پیشنهادی</h2><ul>{service.proposedScope.map(x=><li key={x}>{x}</li>)}</ul></section>
@@ -33,6 +34,6 @@ export default async function ServiceDetailPage({params,searchParams}:Props){
    <section className="article-section"><h2>برای شروع گفت‌وگو چه اطلاعاتی آماده کنیم؟</h2><ul>{service.preparation.map(x=><li key={x}>{x}</li>)}</ul></section>
    <section className="article-section"><h2>پرسش‌های متداول</h2>{service.faqs.map(x=><div className="dg-service-faq" key={x.question}><h3>{x.question}</h3><p>{x.answer}</p></div>)}</section>
   </article><section className="dg-services-disclaimer"><p className="eyebrow">پیشنهاد تحریریه</p><h2>این متن پس از تأیید دامنه واقعی خدمت نهایی می‌شود.</h2><p>هیچ قیمت، زمان پاسخ، ضمانت، برند یا محدوده جغرافیایی تأییدنشده‌ای در این معرفی فرض نشده است.</p></section></>:service.description?<article className="article-body dg-service-detail-content"><div className="article-section"><h2>درباره این خدمت</h2><p>{plainText(service.description)}</p></div></article>:null}
-  {!review?<section className="dg-services-disclaimer"><p className="eyebrow">بررسی درخواست</p><h2>شرایط هر درخواست جداگانه بررسی می‌شود.</h2><p>انتشار این معرفی به معنی تضمین امکان ارائه خدمت در هر محل یا برای هر مدل دستگاه نیست. برای هماهنگی اولیه تماس بگیرید.</p>{site.phoneHref?<a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>:null}</section>:null}
+  {!isDraft?<section className="dg-services-disclaimer"><p className="eyebrow">بررسی درخواست</p><h2>شرایط هر درخواست جداگانه بررسی می‌شود.</h2><p>انتشار این معرفی به معنی تضمین امکان ارائه خدمت در هر محل یا برای هر مدل دستگاه نیست. برای هماهنگی اولیه تماس بگیرید.</p>{site.phoneHref?<a className="button button-primary" href={site.phoneHref}>تماس با دما گستر</a>:null}</section>:null}
  </div>;
 }
