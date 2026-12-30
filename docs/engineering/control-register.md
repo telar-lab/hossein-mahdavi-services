@@ -267,3 +267,9 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - UX-NAV-04: 14-width all-route test loop exceeded Playwright's per-test timeout due to sequential navigation volume. No layout-bound assertion failure was reported. It has been reduced to seven representative widths for all public/admin routes, while menu/admin item geometry retains 10/12 widths.
 - PR #106 current head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
 - Keep Issue #104 OPEN until exact-head Browser completes and manual device/screenshot acceptance is addressed.
+
+
+## Per-route responsive validation — 2026-12-30
+
+- UX-NAV-05: combined seven-width admin route test timed out in Firefox at 30 seconds during page.evaluate (73 passed / 1 failed / 4 expected skips); no layout-bound assertion failure. Split into one test per route without increasing timeout or reducing widths.
+- PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS.
