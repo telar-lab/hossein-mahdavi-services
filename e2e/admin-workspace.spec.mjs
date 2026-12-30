@@ -301,7 +301,7 @@ test("admin request filters use the documented query contract and paginate serve
   await page.getByLabel("تا تاریخ (شامل)").fill("2026-12-05");
   await page.getByRole("button", { name: "اعمال فیلترها" }).click();
 
-  await expect(page.getByText("DG-26000123")).toBeVisible();
+  await expect(page.locator(".admin-request-mobile-card").getByText("DG-26000123")).toBeVisible();
   await expect(page.locator(".admin-request-mobile-card")).toBeVisible();
   await expect.poll(() => seenQueries.some((query) =>
     query.get("search") === "09121234567" &&
