@@ -272,3 +272,8 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - Detached lock candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` updates the nested graph to minimatch 11.0.31, nonrecursive-glob-match 1.1.14 and brace-expansion 5.1.6 with matching npm integrity strings and compatible dependency ranges. A test guards these versions.
 - Advisory research: GHSA-p9q2-3w37-w9wr is fixed from minimatch 11.0.25; the separate GHSA-j45f-28x4-x885 requires minimatch 11.0.31 or later. The related nonrecursive matcher advisory requires 1.1.11 or later; 1.1.14 is selected. References: GitHub Advisory Database / OSV and upstream package metadata.
 - npm ci, npm ls, npm audit and CI remain NOT RUN on this candidate. Do not mark DEP-ADMIN-002 resolved until exact-head workflow evidence confirms the complete dependency graph and audit.
+
+
+## Candidate lockfile correction — 2026-12-31
+
+A final readback found that the previous detached docs synchronization tree had retained the earlier brace-expansion 5.1.4 entry despite the prior lock-correction commit in its parent chain. This has now been corrected in the new detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa`: minimatch 11.0.31 requires `@isaacs/nonrecursive-glob-match@^1.1.14` and `brace-expansion@^5.1.6`; the lockfile now pins matcher 1.1.14 and brace-expansion 5.1.6 with matching registry integrity values. Root minimatch 3.1.5 remains unchanged. The regression test now asserts both exact versions and dependency ranges. JSON/static readback confirms the candidate tree; npm ci/audit and all CI remain NOT RUN.

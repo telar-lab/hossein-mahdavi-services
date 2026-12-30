@@ -5,7 +5,7 @@
 **Parent Issue:** #94 — OPEN / NOT ACCEPTED  
 **Current active PR:** #110 — OPEN / DRAFT / UNMERGED  
 **Exact pushed/tested baseline head:** `4e2d32d1da4d9693e1ad59e0453392537f95b293`  
-**Detached P0 candidate (not tested):** `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`
+**Detached P0 candidate (not tested):** `d3f11774b081063e713fcb88f1d38357f0b229aa`
 
 ## 1. Sprint purpose and boundary
 
@@ -62,7 +62,7 @@ Dependency audit on the preceding Web run identified the nested minimatch 11.0.1
 
 ### Detached candidate — not a test result
 
-Candidate SHA: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` (parent `4e2d32d1da4d9693e1ad59e0453392537f95b293`).
+Candidate SHA: `d3f11774b081063e713fcb88f1d38357f0b229aa` (parent `4e2d32d1da4d9693e1ad59e0453392537f95b293`).
 
 - Dashboard initial load is deferred through a Promise chain; refresh/retry remains explicit; stale/unmounted responses are ignored.
 - Dependency lock entries and a regression assertion are updated.
@@ -116,3 +116,7 @@ Issue #33 remains the governance task. Do not claim CI is enforced by branch pro
 ### Integration caution
 
 All listed PRs remain Draft/open/unmerged. Their green workflows validate only their recorded exact heads and their own scope; they do not prove integrated stack behavior or live hosting. PR #86 still has the committed composer.lock / deterministic install merge gate. #42, G4, manual acceptance, privacy/security, host/isolation and release authorization remain independent blockers.
+
+## Candidate lockfile correction — 2026-12-31
+
+A final readback found that the previous detached docs synchronization tree had retained the earlier brace-expansion 5.1.4 entry despite the prior lock-correction commit in its parent chain. This has now been corrected in the new detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa`: minimatch 11.0.31 requires `@isaacs/nonrecursive-glob-match@^1.1.14` and `brace-expansion@^5.1.6`; the lockfile now pins matcher 1.1.14 and brace-expansion 5.1.6 with matching registry integrity values. Root minimatch 3.1.5 remains unchanged. The regression test now asserts both exact versions and dependency ranges. JSON/static readback confirms the candidate tree; npm ci/audit and all CI remain NOT RUN.

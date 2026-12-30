@@ -33,6 +33,11 @@ Rebased implementation candidate prepared on `feat/109-admin-request-detail-hist
 ## Authoritative continuation — 2026-12-31
 
 - Current pushed baseline: `4e2d32d1da4d9693e1ad59e0453392537f95b293`. Docs #52853803641 PASS; Browser #52853803582 PASS; Web #52853803606 FAIL at `react-hooks/set-state-in-effect` in dashboard initial-load effect; TypeScript/build skipped.
-- Detached candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` contains the dashboard async-effect correction, stale-response guards, dependency lock remediation and a dependency regression assertion. It is not pushed or CI-verified.
+- Detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa` contains the dashboard async-effect correction, stale-response guards, dependency lock remediation and a dependency regression assertion. It is not pushed or CI-verified.
 - Dependency target: minimatch 11.0.31, nonrecursive matcher 1.1.14, brace-expansion 5.1.6; unaffected root minimatch 3.1.5 unchanged.
 - Issue #111 remains OPEN. Exact-head Web/Browser/Docs, manual rendered review, 200% zoom, assistive-technology and client/owner G4 acceptance remain required.
+
+
+## Candidate lockfile correction — 2026-12-31
+
+A final readback found that the previous detached docs synchronization tree had retained the earlier brace-expansion 5.1.4 entry despite the prior lock-correction commit in its parent chain. This has now been corrected in the new detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa`: minimatch 11.0.31 requires `@isaacs/nonrecursive-glob-match@^1.1.14` and `brace-expansion@^5.1.6`; the lockfile now pins matcher 1.1.14 and brace-expansion 5.1.6 with matching registry integrity values. Root minimatch 3.1.5 remains unchanged. The regression test now asserts both exact versions and dependency ranges. JSON/static readback confirms the candidate tree; npm ci/audit and all CI remain NOT RUN.

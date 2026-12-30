@@ -85,6 +85,11 @@ A successful Browser Quality run proves these frontend flows against fixtures on
 ## Authoritative continuation — 2026-12-31
 
 - Pushed baseline: `4e2d32d1da4d9693e1ad59e0453392537f95b293`; PR #110 remains OPEN/DRAFT/UNMERGED. Exact-head Docs #52853803641 PASS, Browser #52853803582 PASS, Web #52853803606 FAIL at dashboard effect lint; typecheck/build skipped.
-- Detached candidate: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`. It moves initial dashboard fetch state updates into deferred Promise continuations, adds request-version/unmount guards, and keeps explicit refresh/retry behavior. No lint suppression.
+- Detached candidate: `d3f11774b081063e713fcb88f1d38357f0b229aa`. It moves initial dashboard fetch state updates into deferred Promise continuations, adds request-version/unmount guards, and keeps explicit refresh/retry behavior. No lint suppression.
 - Dependency candidate updates minimatch 11.0.12 → 11.0.31, nonrecursive-glob-match 1.1.0 → 1.1.14, brace-expansion 5.1.4 → 5.1.6; root minimatch 3.1.5 unchanged. A source regression test checks the lock entries.
 - Candidate is not pushed and has no test result. JSON parsing/static dependency metadata review only. Do not close Issue #109 until exact-head CI, source review and acceptance pass.
+
+
+## Candidate lockfile correction — 2026-12-31
+
+A final readback found that the previous detached docs synchronization tree had retained the earlier brace-expansion 5.1.4 entry despite the prior lock-correction commit in its parent chain. This has now been corrected in the new detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa`: minimatch 11.0.31 requires `@isaacs/nonrecursive-glob-match@^1.1.14` and `brace-expansion@^5.1.6`; the lockfile now pins matcher 1.1.14 and brace-expansion 5.1.6 with matching registry integrity values. Root minimatch 3.1.5 remains unchanged. The regression test now asserts both exact versions and dependency ranges. JSON/static readback confirms the candidate tree; npm ci/audit and all CI remain NOT RUN.

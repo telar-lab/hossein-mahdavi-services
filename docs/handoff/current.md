@@ -1,10 +1,10 @@
-## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31 (post-documentation push)
+## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31 (latest detached candidate)
 
 **Current pushed branch:** `feat/109-admin-request-detail-history-filters`  
 **Exact pushed HEAD:** `4e2d32d1da4d9693e1ad59e0453392537f95b293`  
 **PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
 **Sprint #94:** OPEN / NOT ACCEPTED.  
-**Detached implementation candidate:** `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` (parent `a222a91e432509892e139ee40b0df665acaceb77`); NOT pushed.  
+**Latest detached candidate:** `d3f11774b081063e713fcb88f1d38357f0b229aa` (parent `ecc919f8727e3f1eee26dceaadf438ac9028422c`); NOT pushed.  
 **No merge, Preview/Production deployment, DNS/domain/alias change, host mutation or operational activation occurred.**
 
 ### Exact-head CI — pushed SHA `4e2d32d1da4d9693e1ad59e0453392537f95b293`
@@ -14,33 +14,29 @@
 | Browser Quality | #52853803582 | PASS |
 | Web Quality | #52853803606 | FAIL — 65 source tests passed; ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`; TypeScript and production build skipped |
 
-The Browser and Documentation passes validate this exact docs-only continuation SHA. They do not cancel the Web failure or prove backend integration. The current PR candidate is not CI-green.
-
-### P0 remediation candidate — not yet executed by CI
-- Dashboard effect: the candidate moves initial API loading into a deferred Promise chain, guards stale/unmounted responses with a request-version ref, and keeps loading/error resets in explicit refresh/retry handlers. No lint suppression or rule weakening.
-- Dependency audit: exact lockfile inspection found nested `minimatch@11.0.12`, `@isaacs/nonrecursive-glob-match@1.1.0`, and `brace-expansion@5.1.4`. Candidate updates these to `minimatch@11.0.31`, `@isaacs/nonrecursive-glob-match@1.1.14`, and `brace-expansion@5.1.6`, with registry integrity values and dependency ranges aligned. The unaffected root `minimatch@3.1.5` is unchanged. A source-level regression test asserts the pinned dependency graph.
-- Candidate source commit: `a222a91e432509892e139ee40b0df665acaceb77`; dependency-lock correction commit: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`.
-- GitHub CI has NOT run on the detached candidate. No local npm ci, lint, typecheck, build or Playwright run is claimed. JSON parse and static lockfile/reference checks only were performed.
-- Do not push this candidate until exact-SHA approval is obtained and the Vercel Preview-suppression gate is independently satisfied. The Vercel project read endpoint previously did not expose the suppression flag.
+### Detached P0 remediation candidate — NOT CI-VERIFIED
+- Dashboard initial fetch is moved to deferred Promise continuations; explicit refresh/retry keeps loading/error resets; request-version and unmount guards prevent stale writes. No lint suppression.
+- Dependency graph: nested `minimatch@11.0.31`, `@isaacs/nonrecursive-glob-match@1.1.14`, and nested `brace-expansion@5.1.6`; dependency ranges in minimatch are `^1.1.14` and `^5.1.6`. Root `minimatch@3.1.5` is unchanged. A source regression test checks all versions and ranges.
+- Source commit: `a222a91e432509892e139ee40b0df665acaceb77`; lock correction: `d3f11774b081063e713fcb88f1d38357f0b229aa`; prior docs sync in chain: `ecc919f8727e3f1eee26dceaadf438ac9028422c`.
+- Candidate has no local npm ci, lint, typecheck, build, Playwright, or GitHub Actions result. JSON parsing and static lockfile/reference checks only.
+- Do not push until exact-SHA approval is obtained and Vercel Preview-suppression is independently verified. Vercel project readback does not expose `previewDeploymentsDisabled`.
 
 ### Other active work
-- #109 request workflow and #111 dashboard: implementation candidate is in PR #110; browser suite is green on the pushed SHA, but Web Quality fails and independent review/acceptance remain open. API interception is not live Laravel/MySQL/Sanctum integration.
-- #104: owner iPhone 13 Pro issue remains NOT REPRODUCED / NOT ACCEPTED pending browser/version, orientation, viewport and screenshot/recording.
-- #112: public/admin conformance, content/editor/redirect/media and manual G4 remain open.
-- #42: P0 release blocker for privacy/security/runtime/host/isolation/private-media/worker/backup/Staging evidence.
-- #105: 28-row traceability inventory requires evidence-level review; row count is not completion.
-- #108: eight L2 articles remain Pending Technical Review and non-public.
+- #109/#111 remain open pending Web Quality, source review and independent acceptance; browser mocks are not live Laravel/MySQL/Sanctum integration.
+- #104 remains open pending owner iPhone 13 Pro browser/version, orientation, viewport and screenshot evidence.
+- #112 public/admin conformance and manual G4 remain open.
+- #42 is P0 release blocker for privacy/security/runtime/host/isolation/private-media/worker/backup/Staging evidence.
+- #105 requires evidence-level review of the 28-row traceability matrix.
+- #108 eight L2 articles remain non-public pending qualified, revision-bound technical review.
 
-### Provisional progress model
-Nine equal-weight maturity estimates remain approximately **64%** overall; separate release readiness remains **25%**. These are provisional management maturity indices, not accepted feature coverage or release readiness.
+Provisional development maturity remains approximately **64%**; release readiness remains **25%**. These are management estimates, not accepted feature coverage or release readiness.
 
 ### Ordered next actions
-1. Obtain exact-SHA push approval for `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` and verify Vercel Preview suppression before any push.
-2. Run Web, Browser and Documentation Quality on the exact candidate SHA; require lint, typecheck, production build and complete browser results.
-3. Review CI artifacts and dependency audit; fix any new failures in a fresh detached candidate.
-4. Continue #109/#111 source review and independent acceptance.
-5. Obtain owner-device evidence for #104; continue #112/#42 gates.
-6. Keep PRs Draft and Sprint #94 open until all applicable acceptance, review and dependency-safe integration gates pass.
+1. Obtain exact-SHA push approval for the final candidate and independently verify Vercel Preview suppression.
+2. Run Web, Browser and Documentation Quality on the exact candidate SHA; require lint, typecheck, production build and complete Playwright results.
+3. Review CI artifacts and full dependency audit; fix any new failures in a fresh detached candidate.
+4. Continue #109/#111 independent review and acceptance; then #104/#112/#42/#105/#108 in priority order.
+5. Keep PR #110 Draft and Sprint #94 open until all applicable acceptance, review and integration gates pass.
 
 
 # Current Engineering Handoff — HM-SERVICE-001
