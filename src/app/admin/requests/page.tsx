@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { adminApi, errorMessage } from "@/lib/admin-api";
 
@@ -125,6 +125,8 @@ export default function AdminRequestsPage() {
   const [success, setSuccess] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const historyInitialized = useRef(false);
+  const skipHistoryPush = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -165,8 +167,31 @@ export default function AdminRequestsPage() {
   useEffect(() => {
     if (!ready) return;
     const query = urlQuery(filters, page, perPage);
-    window.history.replaceState(null, "", window.location.pathname + "?" + query);
+    const nextUrl = window.location.pathname + "?" + query;
+    if (!historyInitialized.current || skipHistoryPush.current) {
+      window.history.replaceState(null, "", nextUrl);
+      historyInitialized.current = true;
+      skipHistoryPush.current = false;
+      return;
+    }
+    window.history.pushState(null, "", nextUrl);
   }, [ready, filters, page, perPage]);
+
+  useEffect(() => {
+    function restoreFromHistory() {
+      const params = new URLSearchParams(window.location.search);
+      const restored = readFilters(params);
+      const requestedPage = Math.max(1, Number(params.get("page")) || 1);
+      const requestedPerPage = Number(params.get("per_page")) || 10;
+      skipHistoryPush.current = true;
+      setFilters(restored);
+      setDraftFilters(restored);
+      setPage(requestedPage);
+      setPerPage([10, 25, 50].includes(requestedPerPage) ? requestedPerPage : 10);
+    }
+    window.addEventListener("popstate", restoreFromHistory);
+    return () => window.removeEventListener("popstate", restoreFromHistory);
+  }, []);
 
   useEffect(() => {
     adminApi<{ data: ServiceOption[] }>("/admin/services?per_page=100")
