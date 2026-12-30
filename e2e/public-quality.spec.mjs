@@ -71,7 +71,7 @@ test("mobile navigation opens by keyboard, closes on Escape and follows links", 
 });
 
 
-test("mobile navigation keeps every item inside the panel across intermediate widths", async ({ page }) => {
+test("mobile navigation keeps every item inside the panel across intermediate widths", async ({ page }, testInfo) => {
   for (const width of [320, 360, 375, 390, 414, 430, 640, 768, 820, 900]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -80,6 +80,9 @@ test("mobile navigation keeps every item inside the panel across intermediate wi
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(panel).toBeVisible();
+    if (width === 360) {
+      await page.screenshot({ path: testInfo.outputPath("public-mobile-menu-open-360.png"), fullPage: false });
+    }
 
     const geometry = await panel.evaluate((element) => {
       const panelRect = element.getBoundingClientRect();
@@ -120,13 +123,14 @@ test("mobile navigation keeps every item inside the panel across intermediate wi
   }
 });
 
-test("mobile navigation remains usable in a short viewport with an internally scrollable panel", async ({ page }) => {
+test("mobile navigation remains usable in a short viewport with an internally scrollable panel", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 360 });
   await page.goto("/");
   const toggle = page.locator(".mobile-menu-toggle");
   const panel = page.locator("#mobile-primary-navigation");
   await toggle.click();
   await expect(panel).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("public-mobile-menu-short-320x360.png"), fullPage: false });
 
   const metrics = await panel.evaluate((element) => {
     const rect = element.getBoundingClientRect();
