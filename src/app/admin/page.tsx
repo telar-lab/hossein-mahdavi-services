@@ -62,17 +62,22 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
     try {
       const response = await adminApi<{ data: Dashboard }>("/admin/dashboard");
       setData(response.data);
+      setError("");
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const refresh = useCallback(() => {
+    setLoading(true);
+    setError("");
+    void load();
+  }, [load]);
 
   useEffect(() => {
     void load();
@@ -96,7 +101,7 @@ export default function AdminDashboardPage() {
           <p>نمای کلی درخواست‌های ثبت‌شده و وضعیت جاری آن‌ها.</p>
           {data?.generated_at ? <small className="admin-dashboard-updated">آخرین به‌روزرسانی: {formatDateTime(data.generated_at)}</small> : null}
         </div>
-        <button className="admin-button admin-button-secondary" type="button" onClick={() => void load()} disabled={loading}>
+        <button className="admin-button admin-button-secondary" type="button" onClick={refresh} disabled={loading}>
           {loading ? "در حال دریافت…" : "به‌روزرسانی"}
         </button>
       </header>
@@ -104,7 +109,7 @@ export default function AdminDashboardPage() {
       {error ? (
         <div className="admin-alert admin-alert-error admin-dashboard-error" role="alert">
           <span>{error}</span>
-          <button className="admin-button admin-button-secondary" type="button" onClick={() => void load()} disabled={loading}>
+          <button className="admin-button admin-button-secondary" type="button" onClick={refresh} disabled={loading}>
             {loading ? "در حال تلاش دوباره…" : "تلاش دوباره"}
           </button>
         </div>

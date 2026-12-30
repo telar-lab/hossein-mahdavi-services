@@ -548,7 +548,7 @@ test("dashboard shows all five PRD KPIs with canonical request filters and detai
   await expect(page.getByRole("link", { name: /در حال انجام/ })).toHaveAttribute("href", "/admin/requests?status=in_progress");
   await expect(page.getByRole("link", { name: /تکمیل‌شده/ })).toHaveAttribute("href", "/admin/requests?status=completed");
   await expect(page.getByRole("link", { name: "مشاهده جزئیات درخواست DG-2026-00123" })).toHaveAttribute("href", "/admin/requests/123");
-  await expect(page.getByText("در حال بررسی").last()).toBeVisible();
+  await expect(page.locator(".admin-dashboard-desktop .admin-badge", { hasText: "در حال بررسی" })).toBeVisible();
 });
 
 test("dashboard preserves real zero counts and shows a useful empty state on mobile", async ({ page }) => {
@@ -612,7 +612,7 @@ test("dashboard exposes a retry action after an API failure and recovers", async
   });
 
   await page.goto("/admin");
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator(".admin-dashboard-error[role='alert']")).toBeVisible();
   await page.getByRole("button", { name: "تلاش دوباره" }).click();
   await expect(page.getByRole("link", { name: /کل درخواست‌ها/ })).toBeVisible();
   expect(attempts).toBe(2);
