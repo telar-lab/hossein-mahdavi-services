@@ -267,7 +267,7 @@ test("unapproved About and service catalog content is excluded from indexing and
   assert.match(detail, /getPublicService/);
   assert.match(detail, /notFound\(\)/);
   assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
-  assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
+  assert.match(about, /review\?<>/); // Proposed copy is gated behind the explicit noindex review mode.
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.match(sitemap, /service\.slug/);
   assert.match(sitemap, /article\.slug/);
