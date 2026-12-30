@@ -851,3 +851,13 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Shared public menu item geometry remains at 10 widths; admin navigation item geometry remains at 12 widths.
 - Current PR #106 head: `06daad36442dc189718a328da34e20b9a32a9d7b`. Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
 - The short-height fix passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips). Latest balanced route matrix still needs exact-head Browser completion.
+
+
+## Latest responsive continuation — 2026-12-30
+
+- PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`.
+- Web Quality #52787167306: SUCCESS. Browser Quality #52787167050: IN PROGRESS.
+- The combined seven-width admin route test timed out in Firefox after 73 passed / 1 failed / 4 expected skips; it failed at the 30-second test timeout during a trivial page.evaluate, not a layout assertion. Admin route checks have been split into one test per route, preserving all seven widths.
+- Public route reflow tests passed in the previous balanced run; shared menu geometry remains 10 widths and admin navigation geometry 12 widths.
+- Short-height CSS correction passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips).
+- Keep Issue #104 open until current exact-head Browser passes and manual device/screenshot review addresses the owner's reported horizontal clipping.
