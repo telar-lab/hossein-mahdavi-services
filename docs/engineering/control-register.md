@@ -273,3 +273,10 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 
 - UX-NAV-05: combined seven-width admin route test timed out in Firefox at 30 seconds during page.evaluate (73 passed / 1 failed / 4 expected skips); no layout-bound assertion failure. Split into one test per route without increasing timeout or reducing widths.
 - PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS.
+
+
+## Responsive exact-head evidence — 2026-12-30
+
+- UX-NAV: PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e` passed Web #52787167306 and Browser #52787167050 (95 passed / 4 expected skips).
+- Current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds open-navigation screenshot captures; Web #52788386794 passed; Browser #52788386787 remains in progress.
+- Issue #104 remains open until latest Browser completes and manual screenshot/device/zoom review is recorded.
