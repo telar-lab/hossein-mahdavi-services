@@ -115,12 +115,12 @@ test("public information architecture avoids invented credentials and keeps edit
 
 test("each editorial draft includes traceable HTTPS source references", async () => {
   const articles = await read("../src/lib/articles.ts");
-  const sourceBlocks = [...articles.matchAll(/sources:\\[([\\s\\S]*?)\\]/g)];
+  const sourceBlocks = [...articles.matchAll(/sources:\[([\s\S]*?)\]/g)];
   assert.equal(sourceBlocks.length, 8, "all eight editorial drafts must declare a sources array");
   for (const [index, match] of sourceBlocks.entries()) {
     assert.match(match[1], /label:/, `Article ${index + 1} is missing a source label`);
     assert.match(match[1], /organization:/, `Article ${index + 1} is missing source attribution`);
-    assert.match(match[1], /url:"https:\\/\\//, `Article ${index + 1} must use an HTTPS source URL`);
+    assert.match(match[1], /url:"https:\/\/\//, `Article ${index + 1} must use an HTTPS source URL`);
   }
 });
 
