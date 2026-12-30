@@ -26,13 +26,12 @@ test("all public routes render one main heading without runtime errors", async (
   expect(pageErrors).toEqual([]);
 });
 
-test("homepage and primary routes reflow without horizontal overflow", async ({ page }) => {
-  const widths = [320, 360, 390, 768, 1024, 1280, 1440];
-  const routes = ["/", "/services", "/contact", "/blog"];
+test("all public routes reflow without document-level horizontal overflow across the viewport matrix", async ({ page }) => {
+  const widths = [320, 375, 430, 768, 1024, 1440, 1920];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of routes) {
+    for (const route of publicRoutes) {
       await page.goto(route);
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
@@ -69,6 +68,92 @@ test("mobile navigation opens by keyboard, closes on Escape and follows links", 
   await panel.getByRole("link", { name: "خدمات" }).click();
   await expect(page).toHaveURL((url) => url.pathname === "/services");
   await expect(panel).toBeHidden();
+});
+
+
+test("mobile navigation keeps every item inside the panel across intermediate widths", async ({ page }, testInfo) => {
+  for (const width of [320, 360, 375, 390, 414, 430, 640, 768, 820, 900]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const toggle = page.locator(".mobile-menu-toggle");
+    const panel = page.locator("#mobile-primary-navigation");
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(panel).toBeVisible();
+    if (width === 360) {
+      await page.screenshot({ path: testInfo.outputPath("public-mobile-menu-open-360.png"), fullPage: false });
+    }
+
+    const geometry = await panel.evaluate((element) => {
+      const panelRect = element.getBoundingClientRect();
+      const links = [...element.querySelectorAll("nav a")].map((link) => {
+        const rect = link.getBoundingClientRect();
+        const label = link.querySelector("span:first-child");
+        const labelRect = label?.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          scrollWidth: link.scrollWidth,
+          clientWidth: link.clientWidth,
+          labelLeft: labelRect?.left ?? rect.left,
+          labelRight: labelRect?.right ?? rect.right,
+          labelScrollWidth: label?.scrollWidth ?? 0,
+          labelClientWidth: label?.clientWidth ?? 0,
+        };
+      });
+      return {
+        panelLeft: panelRect.left,
+        panelRight: panelRect.right,
+        viewport: document.documentElement.clientWidth,
+        links,
+      };
+    });
+
+    expect(geometry.panelLeft, `Panel left edge at ${width}px`).toBeGreaterThanOrEqual(0);
+    expect(geometry.panelRight, `Panel right edge at ${width}px`).toBeLessThanOrEqual(geometry.viewport);
+    expect(geometry.links.length).toBeGreaterThan(0);
+    for (const [index, link] of geometry.links.entries()) {
+      expect(link.left, `Navigation item ${index} left edge at ${width}px`).toBeGreaterThanOrEqual(geometry.panelLeft);
+      expect(link.right, `Navigation item ${index} right edge at ${width}px`).toBeLessThanOrEqual(geometry.panelRight);
+      expect(link.scrollWidth, `Navigation item ${index} horizontal clipping at ${width}px`).toBeLessThanOrEqual(link.clientWidth + 1);
+      expect(link.labelLeft, `Navigation label ${index} left edge at ${width}px`).toBeGreaterThanOrEqual(link.left - 1);
+      expect(link.labelRight, `Navigation label ${index} right edge at ${width}px`).toBeLessThanOrEqual(link.right + 1);
+      expect(link.labelScrollWidth, `Navigation label ${index} clipping at ${width}px`).toBeLessThanOrEqual(link.labelClientWidth + 1);
+    }
+  }
+});
+
+test("mobile navigation remains usable in a short viewport with an internally scrollable panel", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 360 });
+  await page.goto("/");
+  const toggle = page.locator(".mobile-menu-toggle");
+  const panel = page.locator("#mobile-primary-navigation");
+  await toggle.click();
+  await expect(panel).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("public-mobile-menu-short-320x360.png"), fullPage: false });
+
+  const metrics = await panel.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      top: rect.top,
+      bottom: rect.bottom,
+      viewportHeight: document.documentElement.clientHeight,
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+      overflowY: style.overflowY,
+    };
+  });
+
+  expect(metrics.top).toBeGreaterThanOrEqual(0);
+  expect(metrics.bottom).toBeLessThanOrEqual(metrics.viewportHeight - 8);
+  expect(["auto", "scroll"]).toContain(metrics.overflowY);
+  expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+
+  await panel.locator("nav a").last().scrollIntoViewIfNeeded();
+  await expect(panel.locator(".mobile-menu-close")).toBeInViewport();
+  await panel.locator(".mobile-menu-close").click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
 test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, testInfo) => {
