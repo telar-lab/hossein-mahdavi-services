@@ -15,14 +15,14 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 
 - API base path `/api/v1`; HTTPS outside local development.
 - Request creation requires full name, phone, service, city and area. Service must be active/published.
-- Optional fields: exact address, description, attachment(s), preferred-contact time. Preferred contact means time, not channel; exact representation remains undecided.
+- Optional fields: exact address, description and preferred-contact time. Preferred contact means time, not channel; exact representation remains undecided. Customer request attachments are excluded from Phase 1.
 - Initial status is `new`; request and initial history insertion are atomic.
 - Canonical statuses are exactly `new`, `reviewing`, `contact_needed`, `in_progress`, `completed`, `cancelled`; transition edges and reopening remain unapproved.
 - `Idempotency-Key` UUID per logical submission; same key/same normalized payload replays original success; different payload returns `409 IDEMPOTENCY_CONFLICT`; persist only a hash with a unique constraint. Key lifetime follows request retention.
-- Attachments, if enabled, are private and every read requires authorization. Proposed type/count/size limits are provisional pending approval and host evidence.
+- Public request creation is JSON-only. No customer attachment field, multipart upload, temporary-upload token, attachment table/relation, storage or delivery route exists in Phase 1.
 - Admin/session/request/private-media responses use `Cache-Control: private, no-store`. Public endpoints expose active/published content only.
 - Pagination proposal: page default 1; per_page default 10, min 1, max 100; deterministic order includes unique tie-breaker. Unknown sort/filter keys rejected.
-- No success response before transaction commit. Never expose stack traces, SQL details, secrets, storage paths, session values or private attachment URLs.
+- No success response before transaction commit. Never expose stack traces, SQL details, secrets, storage paths, session values or private URLs.
 
 ## 3. Test matrix
 
@@ -45,19 +45,9 @@ Gate labels: **Implementation** = requires application code; **Decision** = requ
 | REQ-013 | Concurrent same-key submissions | Exactly one logical request; retries resolve to same result | DB + implementation |
 | REQ-014 | Key reuse after retention/deletion boundary | Follow approved request/key lifecycle; no independent TTL inferred | Decision |
 
-### 3.2 Uploads and private media
+### 3.2 Customer request attachments — retired from Phase 1
 
-| ID | Scenario | Expected result | Gate |
-|---|---|---|---|
-| MED-001 | Valid image within final limits | Accept only after types/count/size and host limits approved | Decision + Host |
-| MED-002 | Spoofed MIME/extension | Validate signature and decoded content; reject mismatch | Implementation |
-| MED-003 | Malformed or non-image payload | Reject safely; no public exposure | Implementation |
-| MED-004 | File/count/body limit exceeded | Stable 413/422; no partial request or orphan files | Decision + Host |
-| MED-005 | Request fails after file staging | Cleanup or deterministic orphan cleanup | Implementation |
-| MED-006 | Unauthenticated private-media read | Deny; no URL/metadata leakage | Auth + implementation |
-| MED-007 | Admin requests unrelated/nonexistent attachment | Deny under approved non-disclosure policy | Privacy + implementation |
-| MED-008 | Inspect storage identifier/path | Random storage name; no path in API response | Implementation |
-| MED-009 | Inspect private-media cache headers | `private, no-store`; never shared-cacheable | Implementation |
+MED-001–009 were designed for customer-uploaded request files and private attachment delivery. The later owner decision explicitly excludes customer request-image uploads and all request-attachment delivery from Phase 1. These IDs are RETIRED and reserved; they are not executable acceptance criteria for this release. Do not add request fields, multipart submission, temporary-upload tokens, tables, relations, endpoints, storage, UI, tests or migrations.
 
 ### 3.3 Status lifecycle and history
 
@@ -118,8 +108,8 @@ Every operation in `OPENAPI-CONTRACT-COVERAGE.md` must reference applicable test
 
 1. Owner/client approval of status transition edges, terminal/reopen behavior and Persian labels.
 2. Preferred-time representation or explicit omission.
-3. Upload approval/exclusion and verified host body-size/storage capabilities.
-4. Approved request/attachment retention, deletion/anonymization and backup-expiry policy.
+3. Owner-approved shared content-media policy and verified host body-size/storage capabilities.
+4. Approved request-data retention, deletion/anonymization and backup-expiry policy (there is no request-file lifecycle in Phase 1).
 5. Customer tracking-reference disclosure decision.
 6. Verified hosting/domain evidence for Sanctum origin, cookies, CSRF, CORS and runtime.
 7. Complete CMS/admin endpoint inventory and machine-readable OpenAPI 3.1 schemas.
