@@ -225,14 +225,14 @@ test("every authenticated admin module renders its initial state with isolated A
   expect(pageErrors).toEqual([]);
 });
 
-test("all admin routes remain within the viewport across mobile, tablet and desktop widths", async ({ page }) => {
-  await mockAdminWorkspaceApi(page);
-  const routes = ["/admin/login", "/admin", "/admin/requests", "/admin/services", "/admin/articles", "/admin/portfolio", "/admin/notifications", "/admin/settings"];
-  const widths = [320, 375, 430, 768, 1024, 1440, 1920];
+const responsiveAdminRoutes = ["/admin/login", "/admin", "/admin/requests", "/admin/services", "/admin/articles", "/admin/portfolio", "/admin/notifications", "/admin/settings"];
+const responsiveAdminWidths = [320, 375, 430, 768, 1024, 1440, 1920];
 
-  for (const width of widths) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const route of routes) {
+for (const route of responsiveAdminRoutes) {
+  test(`admin route ${route} remains within the viewport across representative widths`, async ({ page }) => {
+    await mockAdminWorkspaceApi(page);
+    for (const width of responsiveAdminWidths) {
+      await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
       await expect(page.locator("main.admin-root")).toBeVisible();
       const dimensions = await page.evaluate(() => ({
@@ -243,8 +243,8 @@ test("all admin routes remain within the viewport across mobile, tablet and desk
       expect(dimensions.document, `Admin document overflow at ${width}px on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
       expect(dimensions.body, `Admin body overflow at ${width}px on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
     }
-  }
-});
+  });
+}
 
 
 test("admin navigation items remain fully readable inside the responsive nav at all key widths", async ({ page }) => {
