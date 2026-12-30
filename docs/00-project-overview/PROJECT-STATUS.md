@@ -923,3 +923,8 @@ The 14-width all-route Playwright loop on PR #106 head `c02d13785ff0a5b7d5837d08
 ## Latest responsive exact-head checkpoint — 2026-12-30
 
 PR #106 current head is `388da5eef845d45a4f39e09d534a6a25acdf105e`. Web Quality #52787167306 is SUCCESS. Browser Quality #52787167050 is IN PROGRESS. The prior combined seven-width admin route test timed out in Firefox after 73 passed / 1 failed / 4 expected skips; the failure was a 30-second per-test timeout during `page.evaluate`, not a layout assertion. Admin route checks are now split into one bounded test per route while retaining seven representative widths. The earlier 320×360 short-height correction already passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips). Do not close Issue #104 until latest exact-head Browser passes and manual device/screenshot acceptance is addressed.
+
+
+## Responsive matrix exact-head evidence — 2026-12-30
+
+PR #106 head `388da5eef845d45a4f39e09d534a6a25acdf105e` passed Web Quality #52787167306 and Browser Quality #52787167050 (**95 passed / 4 expected skips** across Chromium, Firefox and WebKit). The browser artifact contains full-page captures of Home, Services, About, Contact, Portfolio and Blog at 360px, 768px and 1440px. A further PR #106 commit `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds open-menu screenshots for public 360px, public 320×360 and admin 360px; Web Quality #52788386794 passed, Browser Quality #52788386787 is still running at this checkpoint. Issue #104 remains open for current-head Browser completion, manual screenshot review, 200% zoom/reflow and reproduction of the owner's exact device/browser clipping report.
