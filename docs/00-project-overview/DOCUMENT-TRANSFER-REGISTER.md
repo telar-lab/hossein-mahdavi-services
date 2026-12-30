@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Status:** Public/Admin UX design baseline merged; Dama Gostar client content baseline added in PR #31; implementation readiness gates in PR #29  
-**Last reviewed:** 2026-12-08
+**Last reviewed:** 2026-12-30
 
 ## 1. Purpose and provenance
 
@@ -278,3 +278,11 @@ PR #93 remains Draft/open/unmerged; PR #86 remains its Draft base. This is code 
 **Current admin access blocker:** Vercel Preview still has no configured Laravel API origin; its `GET /api/v1/auth/csrf-cookie` returned HTTP 404. The Vercel Preview is not Laravel Staging. Login also remains fail-closed until approved login-rate-limit settings are configured. Issue #42 remains OPEN/BLOCKING for actual non-production Laravel deployment, verified Sanctum cookie/CSRF/CORS/stateful-origin topology, approved rate-limit/session/recovery policy, host/runtime/isolation, privacy/legal and operational evidence.
 
 **Next safe sequence:** establish an approved non-production Laravel API runtime and isolated database; verify host/runtime and cookie/CSRF/CORS origin topology; approve and configure login-rate-limit values; apply migrations; then deliberately run the bootstrap command on that non-production database with the opt-in flag temporarily enabled, immediately disable it, and verify login from the matching Preview/Staging origin. No Production account operation is authorized.
+
+## Local-first frontend execution transfer — 2026-12-30
+
+The owner-approved development sequence now prioritizes Local frontend completion before infrastructure and domain work. Existing Next.js app inspection runs at `http://localhost:3000`; no new architecture or hosting project is required to begin. Issue #94 tracks Local startup, public/admin route inventory, browser review, responsive/accessibility regression baseline and targeted UI completion.
+
+Sprint order: S1 Local startup + route/browser inventory; S2 public website UX; S3 admin workspace UX; S4 frontend regression/integration readiness; S5 Staging/hosting/domain/Production release as final gated stage. Exact-head PR and regression evidence, blockers and acceptance boundaries are in `docs/10-roadmap/LOCAL-FIRST-FRONTEND-EXECUTION-PLAN-2026-12-30.md`.
+
+Manual Local inspection is pending and must not be inferred from CI. No overall weighted Phase 1 percentage is recalculated. Issue #42 remains OPEN/BLOCKING for runtime/security/privacy/host/isolation/Staging/release, but does not block independent frontend work. All PRs remain Draft/open/unmerged; no deployment, DNS, hosting, account or provider mutation is implied.
