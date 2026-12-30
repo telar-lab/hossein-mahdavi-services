@@ -436,3 +436,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - PR #103 closed as superseded by PR #106.
 - PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` now tests every public route and all eight admin routes at 14 viewport widths (320–1920 CSS px), plus menu/admin item geometry and short-height scrolling.
 - Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. The short-height fix passed on an intermediate head (74 passed / 4 expected skips); latest all-route Browser validation remains pending.
+
+
+## Balanced responsive matrix transfer — 2026-12-30
+
+- PR #106 current head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
+- All public/admin routes are checked at seven representative widths; shared menu/admin nav item geometry remains at 10/12 widths.
+- The prior 14-width all-route loop exceeded the 30-second Playwright per-test timeout because of navigation volume, without a layout-bound assertion failure. The balanced exact-head Browser result is pending.
