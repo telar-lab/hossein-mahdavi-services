@@ -292,3 +292,11 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web and Browser Quality passed; Browser 95 passed / 4 expected skips.
 - Current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds explicit screenshots for open public navigation at 360px, short-height public navigation at 320×360, and admin navigation at 360px. Web Quality passed; Browser Quality remains in progress.
 - Remaining human gate: visual inspection of those open-menu states, real iOS Safari/Android Chrome and owner-device reproduction. Keep Issue #104 open.
+
+
+## Open-navigation visual evidence — 2026-12-30
+
+- PR #106 current head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web + Browser Quality SUCCESS; Browser 95 passed / 4 expected skips.
+- Artifact #18256133459 provides public menu (360px), short-height public menu (320×360), and admin navigation (360px) captures in Chromium, Firefox and WebKit.
+- Selected screenshots visually inspected; all tested items/actions remain within panel bounds. Lower short-height content is internally scrollable; close remains at the top.
+- Still outstanding: reproduce the exact owner-device report; real iOS Safari/Android Chrome; 200% zoom/reflow; manual G4.
