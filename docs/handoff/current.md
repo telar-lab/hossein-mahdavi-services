@@ -861,3 +861,11 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Public route reflow tests passed in the previous balanced run; shared menu geometry remains 10 widths and admin navigation geometry 12 widths.
 - Short-height CSS correction passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips).
 - Keep Issue #104 open until current exact-head Browser passes and manual device/screenshot review addresses the owner's reported horizontal clipping.
+
+
+## Responsive evidence checkpoint — 2026-12-30
+
+- PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web #52787167306 SUCCESS; Browser #52787167050 SUCCESS (**95 passed / 4 expected skips** across Chromium, Firefox and WebKit).
+- Artifact includes public Home, Services, About, Contact, Portfolio and Blog full-page screenshots at mobile 360, tablet 768 and desktop 1440.
+- Current PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds screenshots of open public menu at 360px, open short-height menu at 320×360 and admin navigation at 360px. Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS at this checkpoint.
+- Do not close Issue #104 until current-head Browser succeeds, open-menu screenshots receive visual review, and owner-device reproduction/manual 200% zoom/reflow are addressed.
