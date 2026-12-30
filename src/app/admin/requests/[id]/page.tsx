@@ -37,6 +37,11 @@ function formatDate(value: string | null): string {
 function statusLabel(status: RequestStatus | null): string {
   return status ? statusLabels[status] : "ثبت اولیه";
 }
+function preferredTimeLabel(value: string | null): string {
+  if (!value) return "ثبت نشده";
+  const labels: Record<string, string> = { morning: "صبح", midday: "ظهر", afternoon: "عصر" };
+  return labels[value] ?? "ثبت نشده";
+}
 
 export default function AdminRequestDetailPage() {
   const params = useParams<{ id: string }>();
@@ -143,7 +148,7 @@ export default function AdminRequestDetailPage() {
           <div><dt>منطقه</dt><dd>{detail.area || "ثبت نشده"}</dd></div>
           <div><dt>تاریخ ثبت</dt><dd>{formatDate(detail.created_at)}</dd></div>
           <div><dt>نشانی دقیق</dt><dd>{detail.address || "ثبت نشده"}</dd></div>
-          <div><dt>زمان تماس ترجیحی</dt><dd>{detail.preferred_contact_time || "ثبت نشده"}</dd></div>
+          <div><dt>زمان تماس ترجیحی</dt><dd>{preferredTimeLabel(detail.preferred_contact_time)}</dd></div>
           <div className="admin-request-detail-full"><dt>توضیحات مشتری</dt><dd className="admin-request-description">{detail.description || "توضیحی ثبت نشده است."}</dd></div>
         </dl>
       </section>
