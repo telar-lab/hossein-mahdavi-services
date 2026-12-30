@@ -226,9 +226,9 @@ The following are proposed additions after the existing MED-001–013 and RED-00
 | MED-018 | Resource save fails after upload | Staged object remains private and enters bounded idempotent cleanup | Host + retention policy |
 | MED-019 | Draft resource references uploaded media | Public media delivery denies access | Implementation |
 | MED-020 | Published resource references approved media | Public delivery succeeds without exposing storage metadata | Implementation |
-| MED-021 | Request attachment id supplied to content media endpoint | Reject cross-class access | Implementation |
-| MED-022 | Content media id supplied to request attachment relation | Reject cross-class access | Implementation |
-| MED-023 | Private attachment read without exact request authorization | Reject safely; no-store | Implementation |
+| MED-021 | Retired: request attachment id supplied to content media endpoint | Not applicable; customer request attachments are excluded from Phase 1 | Retired |
+| MED-022 | Retired: content media id supplied to request attachment relation | Not applicable; no request attachment relation exists in Phase 1 | Retired |
+| MED-023 | Retired: private request attachment read | Not applicable; no request attachment delivery route exists in Phase 1 | Retired |
 | MED-024 | Detach media used by another resource | Remove only target relation; keep file and other relation | Implementation |
 | RED-005 | Published service/article/portfolio slug changes | Resource and redirect commit atomically | Implementation |
 | RED-006 | Redirect source/new slug collision or self-loop/cycle | Reject entire mutation; no partial update | Implementation |
