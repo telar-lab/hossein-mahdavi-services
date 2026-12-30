@@ -146,3 +146,5 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-30 | Open navigation screenshot verification | Capture and visually inspect public/admin open-navigation states, including 320×360 short viewport | Issue #104 / PR #106 | Head `15e87d6495f9c0300c482293ed05ec22fd4b4940` | Web #52788386794 SUCCESS; Browser #52788386787 SUCCESS (95 passed / 4 expected skips). Artifact #18256133459. Selected Chromium and WebKit screenshots visually inspected; panel content stays within bounds. Owner-device issue and manual mobile/zoom acceptance remain open. |
+
+| 2026-12-30 | Traceability matrix follow-up for admin requests | Link request list/detail/history implementation candidate and preserve frontend/backend integration boundary | Issue #105 / Issue #109 / PR #110 | Head 75a88493fc0f6fbfcf00116c6bd4561e47dc08bb | Web + Docs Quality SUCCESS; Browser Quality IN PROGRESS. Frontend fixture tests only; backend PR #86 unmerged. |
