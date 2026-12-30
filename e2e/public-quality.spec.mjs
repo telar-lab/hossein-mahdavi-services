@@ -234,3 +234,15 @@ test("editorial review routes expose six service drafts and eight article drafts
   await expect(page.getByRole("heading", { name: "منابع و مطالعه بیشتر" })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
+
+
+test("homepage service discovery links do not point to missing category anchors", async ({ page }) => {
+  await page.goto("/");
+  const links = page.locator('a[href^="/services"]');
+  const count = await links.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i += 1) {
+    const href = await links.nth(i).getAttribute("href");
+    expect(href).toBe("/services");
+  }
+});

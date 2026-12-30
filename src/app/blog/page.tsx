@@ -7,8 +7,8 @@ import {formatPublishedDate,getPublicArticles,estimateReadingMinutes} from "@/li
 import {articles} from "@/lib/articles";
 type Props={searchParams:Promise<{review?:string}>};
 export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
- const review=(await searchParams).review==="1"; const list=review?[]:await getPublicArticles(); const canonical=getCanonicalUrl("/blog");
- return {title:review?"پیش‌نویس مقاله‌ها | دما گستر":"دانش و راهنمای تأسیسات ساختمان",description:"راهنماهای کاربردی برای شناخت بهتر عملکرد تجهیزات، نگهداری مسئولانه و انتخاب مسیر درست پیش از هر اقدام فنی.",alternates:canonical?{canonical}:undefined,robots:{index:!review&&isPublicIndexingEnabled()&&list.length>0,follow:false},openGraph:{type:"website",title:"دانش و راهنمای تأسیسات ساختمان | دما گستر",description:"راهنماهای کاربردی برای شناخت بهتر سیستم‌های سرمایش، گرمایش و تأسیسات ساختمان."}};
+ const review=(await searchParams).review==="1"; const list=review?[]:await getPublicArticles(); const canonical=getCanonicalUrl("/blog"); const indexing=!review&&isPublicIndexingEnabled()&&list.length>0;
+ return {title:review?"پیش‌نویس مقاله‌ها | دما گستر":"دانش و راهنمای تأسیسات ساختمان",description:"راهنماهای کاربردی برای شناخت بهتر عملکرد تجهیزات، نگهداری مسئولانه و انتخاب مسیر درست پیش از هر اقدام فنی.",alternates:canonical?{canonical}:undefined,robots:{index:indexing,follow:indexing},openGraph:{type:"website",title:"دانش و راهنمای تأسیسات ساختمان | دما گستر",description:"راهنماهای کاربردی برای شناخت بهتر سیستم‌های سرمایش، گرمایش و تأسیسات ساختمان."}};
 }
 export default async function BlogPage({searchParams}:Props){
  const review=(await searchParams).review==="1"; const list=review?[]:await getPublicArticles(); const count=review?articles.length:list.length;

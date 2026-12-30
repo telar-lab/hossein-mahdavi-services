@@ -835,7 +835,7 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Candidate scope: five linked KPI cards, request-detail links, Persian status mapping, Asia/Tehran date formatting, mobile request cards, zero/empty/loading/error/retry states.
 - API boundary is unchanged; do not add dashboard fields absent from the current DTO.
 - Candidate is based on `fix/94-admin-module-heading-regressions` at `fa634367fa52053fc4ce6d32e9de144da2d89c76`.
-- The candidate commit is detached/unpushed pending exact-SHA approval. Hosted CI has not run. No merge, Preview/Production deployment, DNS or host mutation.
+- The rebased candidate commit is detached/unpushed pending exact-SHA approval. Hosted CI has not run. No merge, Preview/Production deployment, DNS or host mutation.
 - Other public page content gates remain: About copy approval; service catalogue approval; portfolio evidence/permission and secure media; article qualified technical review under #108; service request intake under #42.
 
 
