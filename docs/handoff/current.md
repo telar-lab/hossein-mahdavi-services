@@ -820,3 +820,16 @@ The next safe engineering work remains contract/implementation reconciliation wi
 ### Non-negotiable boundaries
 
 No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake activation or live admin-account operation is implied. Preserve the client-reviewed Home composition. Keep PRs Draft until exact-head CI, cross-branch integration, G4 and client acceptance gates are satisfied.
+
+
+## Latest exact-head update — PR #106 and content publication gate — 2026-12-30
+
+- PR #106 current head: `5230777409807522e8e4222fb89b87c91820ecb4`.
+- First Browser Quality run #52783166681 reproduced the 320×360 menu panel overflow in Chromium, Firefox and WebKit: panel bottom 400px; 71 passed / 3 failed / 4 expected skips. Item-width and admin-nav geometry assertions passed.
+- CSS fix commit `703f53d8fbff119d9b1c37545642c260f26d8fa4` constrains panel height using 100dvh (100vh fallback), enables internal scrolling, contains scroll chaining and keeps the heading/close action sticky.
+- Web Quality #52784630901 on current head: SUCCESS. Browser Quality #52784630832: IN PROGRESS. Do not report the corrected behavior as passed until Browser Quality finishes on this exact head.
+- A lint issue in the existing admin test suite (reserved `module` variable) was corrected; current exact-head Web Quality is green.
+- The owner-reported horizontal overflow on the owner's own device is still not reproduced; obtain device/browser/viewport/orientation/screenshot for final confirmation. Manual visual review, real iOS Safari/Android Chrome and 200% zoom/reflow remain open.
+- PR #107 contains the 28-row Phase 1 requirement matrix; 28/28 is traceability coverage, not implementation completion.
+- Issue #108 tracks the missing revision-bound qualified technical-review approval gate. All eight articles remain Pending Technical Review; keep publication blocked until qualified technical and separate editorial approvals are evidenced.
+- Frontend/backend candidate chains remain separate, open and unmerged. CMS/intake default-off; no Staging/Production, DNS, live SMS or customer collection.
