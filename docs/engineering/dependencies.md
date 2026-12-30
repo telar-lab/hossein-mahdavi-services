@@ -264,3 +264,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - Do not close Issue #104 until exact-head Browser Quality passes and manual device/screenshot review covers the owner's reported horizontal issue.
 - Issue #108 is the publication gate dependency for all eight Pending Technical Review articles; it requires a revision-bound technical review approval and separate editorial approval before publish.
 - Issue #108 does not authorize public CMS activation; CMS remains disabled by default.
+
+
+## Latest all-route CI dependency — 2026-12-30
+
+- PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21`: all public/admin route reflow checks expanded to 14 widths; Web Quality SUCCESS, Browser Quality still running.
+- The 320×360 short-height fix already passed on the preceding intermediate head; exact all-route Browser result remains the final automation dependency before manual visual/device review.
+- PR #103 is closed as superseded. Keep PR #106 Draft until the latest Browser run and remaining visual acceptance gates are resolved.
