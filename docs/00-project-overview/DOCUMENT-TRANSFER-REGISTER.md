@@ -450,3 +450,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS.
 - Admin route checks are split one route per test after the combined seven-width test hit the 30-second per-test timeout in Firefox; the same seven widths are preserved.
 - Previous short-height correction passed Browser Quality on intermediate head; latest exact-head Browser result remains pending.
+
+
+## Responsive visual evidence handoff — 2026-12-30
+
+- Validated PR #106 head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web + Browser Quality SUCCESS; Browser 95 passed / 4 expected skips. Artifact #18255204464 includes six public pages at mobile/tablet/desktop.
+- Current PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds explicit open-menu screenshots (public 360px, public 320×360, admin 360px). Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS.
+- Manual review and exact owner-device clipping reproduction remain outstanding; do not treat screenshot generation as visual approval.
