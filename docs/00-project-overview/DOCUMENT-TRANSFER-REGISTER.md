@@ -422,3 +422,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - Public frontend/admin and Laravel backend are separate Draft/open/unmerged PR chains. API-client/UI tests and backend tests do not establish live integration.
 - Issue #104 / PR #106: first Browser Quality run #52783166681 reproduced the short-viewport menu overflow across Chromium/Firefox/WebKit (320×360 viewport; panel bottom 400px). Fix committed at `703f53d8fbff119d9b1c37545642c260f26d8fa4`; exact-head Browser/Web validation pending.
 - Preserve the accepted Home composition; manual G4 and client acceptance remain open. No merge, Staging/Production, DNS, customer intake or live SMS.
+
+
+## Exact-head follow-up transfer — 2026-12-30
+
+- PR #106 current head `5230777409807522e8e4222fb89b87c91820ecb4`: Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. The earlier Browser run reproduced 320×360 menu overflow across Chromium, Firefox and WebKit; CSS fix and lint cleanup are committed. Do not report Browser success until the current run completes.
+- Issue #108 tracks the missing qualified technical-review gate for the eight Pending Technical Review articles. No publication is authorized until revision-bound technical review and separate editorial approval exist.
+- PR #107 contains the 28-row traceability matrix. Assessment coverage is not feature completion or release acceptance.
