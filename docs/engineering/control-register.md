@@ -246,3 +246,10 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - GOV-CONTENT-01: qualified technical-review approval is not enforced in the CMS; all eight educational articles remain Pending Technical Review. No public publication is authorized until a controlled approval gate is in place.
 - DEV-INTEGRATION-01: frontend and Laravel backend candidate branches are separate/unmerged; no live frontend-to-API integration claim. CMS and public intake remain disabled by default.
 - SEC/PRIV/OPS controls remain PARTIAL under Issue #42; no Production readiness claim.
+
+
+## Latest exact-head control evidence — 2026-12-30
+
+- UX-NAV-01: PR #106 current head `5230777409807522e8e4222fb89b87c91820ecb4`; Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. The previous Browser run reproduced the short-height overflow in all three engines; the correction is committed but not yet Browser-verified.
+- GOV-CONTENT-02: Issue #108 created for a revision-bound, qualified technical-review approval gate before article publication. All eight educational articles remain Pending Technical Review; no publication is authorized.
+- GOV-TRACE-01: Issue #105 matrix is in PR #107. 28/28 means every identified row was assessed, not that any row is fully accepted for Production.
