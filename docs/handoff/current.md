@@ -842,3 +842,12 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Web Quality #52785306798: SUCCESS on exact head.
 - Browser Quality #52785306818: IN PROGRESS at this checkpoint.
 - The short-height fix passed Browser Quality on the previous intermediate head (74 passed / 4 expected skips); expanded route matrix still requires exact-head Browser completion.
+
+
+## Responsive matrix runtime correction — 2026-12-30
+
+- The 14-width/all-route run on PR #106 head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` exceeded Playwright's 30-second per-test timeout due to sequential navigation volume; it did not report a layout-bound assertion failure.
+- Route-level checks now cover all public routes and all eight admin routes at seven representative widths: 320, 375, 430, 768, 1024, 1440 and 1920 CSS px.
+- Shared public menu item geometry remains at 10 widths; admin navigation item geometry remains at 12 widths.
+- Current PR #106 head: `06daad36442dc189718a328da34e20b9a32a9d7b`. Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
+- The short-height fix passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips). Latest balanced route matrix still needs exact-head Browser completion.
