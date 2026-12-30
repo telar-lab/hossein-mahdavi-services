@@ -869,3 +869,11 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Artifact includes public Home, Services, About, Contact, Portfolio and Blog full-page screenshots at mobile 360, tablet 768 and desktop 1440.
 - Current PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds screenshots of open public menu at 360px, open short-height menu at 320×360 and admin navigation at 360px. Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS at this checkpoint.
 - Do not close Issue #104 until current-head Browser succeeds, open-menu screenshots receive visual review, and owner-device reproduction/manual 200% zoom/reflow are addressed.
+
+
+## Final open-navigation screenshot CI — 2026-12-30
+
+- PR #106 exact head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web #52788386794 SUCCESS; Browser #52788386787 SUCCESS (**95 passed / 4 expected skips**).
+- Artifact #18256133459 contains three open-navigation screenshot states across Chromium, Firefox and WebKit: public menu 360px, public menu 320×360, admin navigation 360px.
+- Manually inspected Chromium public 360px, Chromium 320×360, Chromium admin 360px and WebKit 320×360: visible navigation items/actions remain inside panel bounds. At short height the lower contact action is reachable by internal panel scroll while the close control stays at the top.
+- This is not a reproduction of the owner's exact device issue. Issue #104 remains open for owner-device/browser confirmation, real iOS Safari/Android Chrome and 200% zoom/reflow/manual G4.
