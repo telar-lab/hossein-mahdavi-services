@@ -833,3 +833,12 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - PR #107 contains the 28-row Phase 1 requirement matrix; 28/28 is traceability coverage, not implementation completion.
 - Issue #108 tracks the missing revision-bound qualified technical-review approval gate. All eight articles remain Pending Technical Review; keep publication blocked until qualified technical and separate editorial approvals are evidenced.
 - Frontend/backend candidate chains remain separate, open and unmerged. CMS/intake default-off; no Staging/Production, DNS, live SMS or customer collection.
+
+
+## All-route responsive matrix — exact head pending Browser completion
+
+- Stale PR #103 was closed as superseded by PR #106.
+- PR #106 head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` expands page-level reflow checks to every public route and all eight admin routes across 14 widths (320–1920 CSS px), while retaining mobile menu item geometry, admin navigation geometry and the 320×360 short-height regression.
+- Web Quality #52785306798: SUCCESS on exact head.
+- Browser Quality #52785306818: IN PROGRESS at this checkpoint.
+- The short-height fix passed Browser Quality on the previous intermediate head (74 passed / 4 expected skips); expanded route matrix still requires exact-head Browser completion.
