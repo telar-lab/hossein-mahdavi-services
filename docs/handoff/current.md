@@ -3,7 +3,7 @@
 **Project:** Dama Gostar Service Platform  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Project ID:** HM-SERVICE-001  
-**Handoff date:** 2026-12-28  
+**Handoff date:** 2026-12-30  
 **Canonical brand:** «دما گستر»  
 **Central Engineering System baseline:** v1.0.0 — 66d6cc02784a8145c165dcae26908dd74da2dedc (approved immutable baseline)  
 **Project-local Skills:** provisional pilot pinned to central PR #27 commit 75b163b47a2a2ab358ecffee4de447a2992a29cb; not central-approved/released.
@@ -730,3 +730,15 @@ PR #93 remains Draft/open/unmerged; PR #86 remains its Draft base. This is code 
 **Current admin access blocker:** Vercel Preview still has no configured Laravel API origin; its `GET /api/v1/auth/csrf-cookie` returned HTTP 404. The Vercel Preview is not Laravel Staging. Login also remains fail-closed until approved login-rate-limit settings are configured. Issue #42 remains OPEN/BLOCKING for actual non-production Laravel deployment, verified Sanctum cookie/CSRF/CORS/stateful-origin topology, approved rate-limit/session/recovery policy, host/runtime/isolation, privacy/legal and operational evidence.
 
 **Next safe sequence:** establish an approved non-production Laravel API runtime and isolated database; verify host/runtime and cookie/CSRF/CORS origin topology; approve and configure login-rate-limit values; apply migrations; then deliberately run the bootstrap command on that non-production database with the opt-in flag temporarily enabled, immediately disable it, and verify login from the matching Preview/Staging origin. No Production account operation is authorized.
+
+## Continuation handoff — Local-first frontend sprint — 2026-12-30
+
+**Current direction:** work on the existing frontend locally first; defer hosting, domain, DNS and Staging to final integration/release. Run Next.js on `http://localhost:3000` using the repository's existing setup. Do not create a new frontend or rebuild architecture just to inspect the UI.
+
+**Tracking:** Issue #94. Sprint 1 is local startup + full route inventory + browser inspection for public and admin routes. Then Sprint 2 public UX completion, Sprint 3 admin UX completion, Sprint 4 frontend regression/integration readiness, Sprint 5 Staging/hosting/release.
+
+**Candidate PR state:** #79, #85, #86, #87, #88, #89, #91 and #93 are Draft/open/unmerged. Current exact-head CI evidence, test counts and caveats are recorded in `docs/10-roadmap/LOCAL-FIRST-FRONTEND-EXECUTION-PLAN-2026-12-30.md`. PR #93 current head is `693237837b65f1a368c7ee0c5ff3311b207d217d`; Backend Quality passed PHP 8.4.29 and MySQL 8 at 77 tests / 2,337 assertions each. Docs Quality passed on the immediately preceding documentation-bearing head; the final change was README wording only.
+
+**Do next:** verify the existing Local startup instructions and environment defaults; start the app; inspect and enumerate every current public/admin route; record browser evidence and defects before making targeted UI changes. No manual Local verification is claimed until actually performed.
+
+**Boundaries:** no credentials should be invented; PR #93 has not created an admin account. Vercel Preview is not Laravel Staging and currently has no Laravel API origin. Issue #42 stays OPEN/BLOCKING for backend runtime/security/host/isolation/Staging/release but does not block independent frontend work. No merge, deployment, DNS/host mutation, live SMS, public intake/content activation or live DB account operation.
