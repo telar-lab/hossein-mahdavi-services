@@ -429,3 +429,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - PR #106 current head `5230777409807522e8e4222fb89b87c91820ecb4`: Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. The earlier Browser run reproduced 320×360 menu overflow across Chromium, Firefox and WebKit; CSS fix and lint cleanup are committed. Do not report Browser success until the current run completes.
 - Issue #108 tracks the missing qualified technical-review gate for the eight Pending Technical Review articles. No publication is authorized until revision-bound technical review and separate editorial approval exist.
 - PR #107 contains the 28-row traceability matrix. Assessment coverage is not feature completion or release acceptance.
+
+
+## Expanded responsive matrix transfer — 2026-12-30
+
+- PR #103 closed as superseded by PR #106.
+- PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` now tests every public route and all eight admin routes at 14 viewport widths (320–1920 CSS px), plus menu/admin item geometry and short-height scrolling.
+- Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. The short-height fix passed on an intermediate head (74 passed / 4 expected skips); latest all-route Browser validation remains pending.
