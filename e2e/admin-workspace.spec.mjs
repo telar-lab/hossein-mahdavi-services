@@ -314,6 +314,9 @@ test("admin request filters use the documented query contract and paginate serve
   await page.getByRole("button", { name: "بعدی" }).click();
   await expect.poll(() => seenQueries.some((query) => query.get("page") === "2" && query.get("search") === "09121234567")).toBe(true);
   await expect(page).toHaveURL(/page=2/);
+  await page.goBack();
+  await expect(page).toHaveURL(/page=1/);
+  await expect(page.getByLabel("جست‌وجوی نام یا شماره تلفن")).toHaveValue("09121234567");
 });
 
 test("admin request detail shows private fields and immutable event history; server conflict wins", async ({ page }) => {
