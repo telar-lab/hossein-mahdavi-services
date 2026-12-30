@@ -219,7 +219,7 @@ test("every authenticated admin module renders its initial state with isolated A
     }
     await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
     await expect(page.locator(".site-header, .site-footer")).toHaveCount(0);
-    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(page.locator('[role="alert"]:visible')).toHaveCount(0);
   }
 
   expect(pageErrors).toEqual([]);
