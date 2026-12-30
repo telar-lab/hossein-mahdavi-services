@@ -57,7 +57,7 @@ The route inventory is source-based. It does not claim that every route has been
 
 ## New regression work
 
-PR #97 adds browser tests using Playwright's in-browser route interception; it does not add a mock server or modify application runtime code.
+PR #98 adds browser tests using Playwright's in-browser route interception; it does not add a mock server or modify application runtime code.
 
 1. Authenticate a synthetic test identity by intercepting `/api/v1/auth/me`.
 2. Provide isolated fixture responses for dashboard, services, articles, portfolio, requests, notification settings/recipients/history and business settings.
@@ -73,12 +73,18 @@ PR #97 adds browser tests using Playwright's in-browser route interception; it d
 
 All identities and data in these tests are synthetic and intercepted in-browser. They are not real credentials, customer records or persisted data.
 
+## CI execution record — 2026-12-30
+
+- PR #98 Browser Quality run #486 completed with **62 passed, 4 skipped, 3 failed** across Chromium, Firefox and WebKit. The failures were in the new all-module smoke test, not in the existing public-route suite.
+- PR #99 attempted to refine the alert assertion, but Browser Quality run #487 confirmed that the admin shell exposes one visible, empty `role="alert"` live-region. It is not a user-facing error message; the page snapshot shows the dashboard fixture and navigation rendered successfully.
+- The assertion is now being corrected to reject only alert regions containing non-whitespace text, while preserving the live-region for accessibility. PR #100 will carry this correction and the accurate CI record. No application runtime code has changed.
+
 ## Acceptance and status
 
 - [x] Source route inventory recorded.
 - [x] Existing local startup commands confirmed from README and package manifest.
-- [x] Admin all-module synthetic browser coverage implemented in PR #97.
-- [ ] Browser Quality must pass on the final exact PR #97 head.
+- [x] Admin all-module synthetic browser coverage implemented in PR #98.
+- [ ] Browser Quality must pass on the final exact PR #100 head.
 - [ ] Inspect the actual Local app in the user's browser and record visual findings/screenshots.
 - [ ] Fix confirmed visual/interaction defects in targeted changes.
 - [ ] Complete final manual acceptance after the remaining frontend modules are inspected.
