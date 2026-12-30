@@ -378,7 +378,7 @@ test("admin request detail shows private fields and immutable event history; ser
   await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
   await page.getByLabel("یادداشت این رویداد (اختیاری)").fill("تماس اولیه انجام شد.");
   await page.getByRole("button", { name: "ثبت تغییر وضعیت" }).click();
-  await expect(page.getByRole("alert")).toContainText("The requested status transition is not allowed.");
+  await expect(page.locator(".admin-alert-error")).toContainText("The requested status transition is not allowed.");
   await expect(page.locator(".admin-request-detail-heading .admin-badge")).toContainText("جدید");
 
   await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
