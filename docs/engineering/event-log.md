@@ -165,3 +165,13 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 - This candidate includes the previous source-test regex correction in its ancestry. It is not pushed and has no exact-head CI result. The Vercel error is tied only to `3571ccf...`; do not infer the new candidate is buildable until its own tests run.
 - Relative to the pushed branch baseline `3571ccf...`, the current candidate is 3 commits ahead / 0 behind with 6 changed files. No push has occurred after `3571ccf...`.
 - PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation. Exact-SHA approval is required before pushing this candidate or creating its Preview.
+
+
+## Follow-on service catalogue type-narrowing correction — 2026-12-31
+
+- A complete review of the Vercel TypeScript diagnostics found a further union-narrowing defect in the Services listing: its `review` query flag was being used to infer whether each mapped item was a `ServiceDraft` or `PublicService`. The compiler correctly rejected direct access to `description` on the draft variant.
+- Added an explicit structural type guard (`"description" in item`) before reading CMS-only description fields. This is included in detached code commit `48c8a9029f0c4293abd07f9e35d60a15396d5b69`.
+- The current detached candidate is now `48c8a9029f0c4293abd07f9e35d60a15396d5b69`; it includes article metadata/draft type narrowing, service detail type narrowing, Services listing type narrowing, and the whitespace-tolerant editorial HTTPS test.
+- Compared with pushed baseline `3571ccf945145812d607e066418450c3e8ba8f07`, this candidate is 5 commits ahead / 0 behind. Exact-head CI has not been run on this candidate; no PASS is claimed.
+- The previous exact-SHA Vercel Preview for `3571ccf...` remains ERROR and is not a reviewable site. No Preview was created for the new candidate.
+- Branch HEAD remains the pushed `3571ccf...`. The new candidate remains unpushed and requires explicit approval for its exact SHA before push/Preview. PR #110 remains open/unmerged; no Production, merge, DNS/domain/alias or operational activation.
