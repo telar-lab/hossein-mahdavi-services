@@ -814,3 +814,15 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Implementation commit `83668c10a280d17f55472b5de9f4c2cc1ceda274` is pushed to `feat/109-admin-request-detail-history-filters` and is the PR #110 head at this checkpoint.
 - Exact-head Documentation Quality and Web Quality passed. Browser Quality failed because the three new retry tests used a non-unique `getByRole('alert')` locator while multiple alerts may be rendered. This is a test-selector defect to correct; retry behavior is not yet proven.
 - Local test execution was unavailable in this session. PR #110 remains Draft/open/unmerged; no Preview or Production deployment was triggered. Issue #109 and Sprint #94 remain open pending exact-head CI and review.
+
+
+## Exact-head retry acceptance and Preview readback — 2026-12-30
+
+- PR #110 branch `feat/109-admin-request-detail-history-filters`, exact head `a4a0cbd276c96016c368dad31d9fc0bd3bda6cb2`.
+- Documentation Quality #52809327845: PASS; Web Quality #52809327765: PASS (dependency audit, source tests, lint, TypeScript check and production build all completed); Browser Quality #52809327746: PASS.
+- Browser run executed 87 tests with 3 workers: 83 passed, 4 skipped, 0 failed. The four skips are intentional project guards: WCAG 2.2 AA axe scan and reference screenshot capture execute once in Chromium, not again in Firefox/WebKit. The three retry/recovery scenarios passed in Chromium, Firefox and WebKit.
+- Browser artifact #18267816931 (`dama-gostar-browser-evidence`): 4,750,979 bytes; SHA-256 `9d406661a64f0eadf878672d41a668ef4dfab47de6f77696567b14ce2609d521`; expires 2027-01-13 18:36 UTC. [Open artifact](https://github.com/telar-lab/hossein-mahdavi-services/actions/runs/52809327746/artifacts/18267816931).
+- Focused source review of `src/app/admin/requests/[id]/page.tsx` confirmed separate detail/history retry state, exact failed-page/append-mode retention, preservation of already rendered events on failed pagination, and disabled native retry buttons during requests. No additional defect was identified in these retry transitions.
+- Vercel read-only queries for exact SHA and branch returned zero Preview deployments; no Preview URL exists for this candidate in current deployment records. This does not prove Preview is disabled; `previewDeploymentsDisabled` remains unverified.
+- PR #110 remains OPEN / DRAFT / UNMERGED; Issue #109 and Sprint #94 remain OPEN / NOT ACCEPTED. Browser/API fixtures do not establish live Laravel/MySQL integration or Production persistence. No local test run is claimed.
+- No merge, Production deployment, DNS/domain/alias change or operational activation occurred. Keep Issue #42 runtime/privacy/security/hosting/backup/Staging gates, Issue #104 owner-device iOS Safari acceptance, Issue #108 reviewer-policy gate and Issue #33 branch-protection governance open until independently evidenced.

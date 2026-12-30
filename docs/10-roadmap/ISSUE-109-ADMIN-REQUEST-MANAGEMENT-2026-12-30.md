@@ -68,3 +68,15 @@ A successful Browser Quality run proves these frontend flows against fixtures on
 - Implementation commit `83668c10a280d17f55472b5de9f4c2cc1ceda274` is pushed to `feat/109-admin-request-detail-history-filters` and is the PR #110 head at this checkpoint.
 - Exact-head Documentation Quality and Web Quality passed. Browser Quality failed because the three new retry tests used a non-unique `getByRole('alert')` locator while multiple alerts may be rendered. This is a test-selector defect to correct; retry behavior is not yet proven.
 - Local test execution was unavailable in this session. PR #110 remains Draft/open/unmerged; no Preview or Production deployment was triggered. Issue #109 and Sprint #94 remain open pending exact-head CI and review.
+
+
+## Exact-head retry acceptance — 2026-12-30
+
+- Exact PR #110 head: `a4a0cbd276c96016c368dad31d9fc0bd3bda6cb2` on `feat/109-admin-request-detail-history-filters`.
+- Documentation Quality #52809327845, Web Quality #52809327765 and Browser Quality #52809327746 all completed SUCCESS on this exact SHA.
+- Web Quality completed dependency audit, source-level tests, lint, TypeScript check and production build successfully.
+- Browser Quality executed 87 tests with 3 workers: 83 passed, 4 skipped, 0 failed. Four intentional skips are Chromium-only guards for the WCAG 2.2 AA axe scan and reference screenshot capture. All three new retry/recovery tests passed on Chromium, Firefox and WebKit.
+- Evidence artifact #18267816931: 4,750,979 bytes; SHA-256 `9d406661a64f0eadf878672d41a668ef4dfab47de6f77696567b14ce2609d521`; expires 2027-01-13 18:36 UTC.
+- Focused retry source review found no additional defect: detail/history retry are independent; failed pagination retains the exact page and append mode; previously loaded events are only changed after a successful response.
+- Vercel read-only checks returned zero Preview deployments for both exact SHA and branch; no Preview URL currently exists. The project Preview-disable setting remains unverified.
+- PR #110 remains Draft/open/unmerged. Issue #109 remains OPEN pending broader review/acceptance and dependency reconciliation. Playwright fixtures do not establish live Laravel/MySQL integration or Production persistence. No local test execution, merge, Production deployment, DNS/domain mutation or operational activation is claimed.
