@@ -247,7 +247,7 @@ for (const route of responsiveAdminRoutes) {
 }
 
 
-test("admin navigation items remain fully readable inside the responsive nav at all key widths", async ({ page }) => {
+test("admin navigation items remain fully readable inside the responsive nav at all key widths", async ({ page }, testInfo) => {
   await mockAdminWorkspaceApi(page);
   const widths = [320, 360, 375, 390, 414, 430, 640, 768, 820, 900, 1024, 1280];
 
@@ -256,6 +256,9 @@ test("admin navigation items remain fully readable inside the responsive nav at 
     await page.goto("/admin");
     const nav = page.getByRole("navigation", { name: "ناوبری مدیریت" });
     await expect(nav).toBeVisible();
+    if (width === 360) {
+      await page.screenshot({ path: testInfo.outputPath("admin-navigation-mobile-360.png"), fullPage: false });
+    }
 
     const geometry = await nav.evaluate((element) => {
       const navRect = element.getBoundingClientRect();
