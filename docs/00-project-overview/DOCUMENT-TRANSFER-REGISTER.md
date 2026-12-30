@@ -140,3 +140,11 @@ All project records must remain consistent with the fixed Modular Monolith archi
 ## PR #53 contract reconciliation incorporated — 2026-12-25
 
 Current PR #53 field-level contract register head `ca02940ecf06408430737e0f0eec296d139cf290` is now an explicit parent of this PR #56 branch. Its correction is carried into this branch's API operation inventory: general mutable `admin_notes` are excluded from Phase 1; only the optional append-only status-history event note remains. This is a documentation reconciliation, not client approval or implementation authorization. PR #53 exact-head Documentation Quality run #51778357638 passed (validator and repository docs validation). Issue #42 remains open.
+
+
+## Issue #55 owner-decision reconciliation — 2026-12-30
+
+- PR #56 branch now reflects the explicit Phase 1 exclusion of customer request-image uploads and all request-attachment delivery. Request API is JSON-only.
+- Retired/reserved test IDs MED-001–009 and MED-021–023; shared content-media scenarios are MED-010–020 and MED-024.
+- Shared admin content-media and published-slug redirect mutation remain contract proposals only. No endpoint, migration, executable test, storage or host behavior is claimed.
+- Exact-head Documentation Quality must be rerun after these changes; PR #56 remains Draft/open/unmerged, Issue #42 remains OPEN/BLOCKING.
