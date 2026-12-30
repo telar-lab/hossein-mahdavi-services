@@ -280,3 +280,10 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - UX-NAV: PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e` passed Web #52787167306 and Browser #52787167050 (95 passed / 4 expected skips).
 - Current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds open-navigation screenshot captures; Web #52788386794 passed; Browser #52788386787 remains in progress.
 - Issue #104 remains open until latest Browser completes and manual screenshot/device/zoom review is recorded.
+
+
+## Responsive screenshot evidence — final CI checkpoint 2026-12-30
+
+- UX-NAV: PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` passed Web #52788386794 and Browser #52788386787 (95 passed / 4 expected skips).
+- Open-navigation artifact #18256133459 contains public 360px, public 320×360 and admin 360px screenshots across Chromium, Firefox and WebKit. Selected Chromium/WebKit samples visually inspected with no tested item clipping.
+- Issue #104 remains open for exact owner-device reproduction, real-device Safari/Chrome and 200% zoom/reflow.
