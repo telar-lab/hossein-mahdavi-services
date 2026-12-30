@@ -920,3 +920,31 @@ The actual last pushed feature-branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167
 - Prepared detached follow-up commit `3f10b863344cc6f75748e99e89db792c9cbda9f9` containing only the two source-test contract corrections. Static readback verifies both revised assertions. This candidate is unpushed and has no CI result.
 - Compared with pushed baseline `61385c9...`: 1 commit ahead / 0 behind / 2 changed files. Latest branch HEAD remains `61385c9...`.
 - No exact-SHA Preview exists for `61385c9...`; no Preview was created for the unpushed follow-up. PR #110 remains open/Draft/unmerged. No Production deployment, merge, domain/DNS/alias change or operational activation. Exact-SHA approval is required before push or Preview for the follow-up candidate.
+
+
+## Current continuation checkpoint — 2026-12-31
+
+**Pushed branch HEAD:** `e8ac960606f22a429afd8942e8f123d2410b9550`  
+**Latest detached candidate:** `14007f053a3187a9e33da26c64c7122f248f65b1` (1 commit ahead / 0 behind; 2 files changed).  
+**Branch:** `feat/109-admin-request-detail-history-filters`  
+**PR:** [#110](https://github.com/telar-lab/hossein-mahdavi-services/pull/110) — open, Draft, unmerged.
+
+### Exact-head CI on pushed SHA e8ac960
+
+- Documentation Quality #52847382339: SUCCESS.
+- Web Quality #52847382638: 65/65 source tests passed; dependency audit completed; ESLint failed at `src/app/admin/page.tsx:78` on `react-hooks/set-state-in-effect`. Type check and production build were skipped.
+- Browser Quality #52847382283: 100 passed / 4 skipped / 3 failed / 1 flaky. Three browser failures are the same KPI badge visibility assertion across Chromium, Firefox and WebKit: the locator selected a hidden responsive variant. The flaky Firefox retry test used a generic alert locator that also matched Next.js's route announcer.
+
+### Detached remediation candidate 14007f0
+
+- Updated `src/app/admin/page.tsx`: initial effect path now calls a loader that does not synchronously set state before awaiting the API; explicit refresh/retry actions own the loading/error reset.
+- Updated `e2e/admin-workspace.spec.mjs`: KPI badge assertion is scoped to the visible desktop table; retry assertion targets the dashboard's own error alert.
+- Static readback is complete. Candidate has not been run locally or through exact-head CI. No PASS is claimed.
+- Candidate remains unpushed; no Preview exists for it. Do not push or create a Preview until explicit approval of exact SHA `14007f053a3187a9e33da26c64c7122f248f65b1`.
+
+### Continuing work and constraints
+
+1. Re-run all three exact-head CI workflows after exact-SHA push approval; verify lint, typecheck, production build and complete Playwright results, not just source tests.
+2. If new failures appear, fix them in a detached candidate and synchronize this handoff/status/event log before requesting approval for the next exact SHA.
+3. Keep Issue #104 unchanged until the user supplies the required iPhone 13 Pro browser/orientation/viewport/screenshot evidence.
+4. No merge, Production deployment, DNS/domain/alias change or operational activation. Preview-only remains separately approval-gated.

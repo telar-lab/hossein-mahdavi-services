@@ -999,3 +999,14 @@ Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, dir
 - Prepared detached follow-up commit `3f10b863344cc6f75748e99e89db792c9cbda9f9` containing only the two source-test contract corrections. Static readback verifies both revised assertions. This candidate is unpushed and has no CI result.
 - Compared with pushed baseline `61385c9...`: 1 commit ahead / 0 behind / 2 changed files. Latest branch HEAD remains `61385c9...`.
 - No exact-SHA Preview exists for `61385c9...`; no Preview was created for the unpushed follow-up. PR #110 remains open/Draft/unmerged. No Production deployment, merge, domain/DNS/alias change or operational activation. Exact-SHA approval is required before push or Preview for the follow-up candidate.
+
+
+## Exact-head CI remediation — 2026-12-31
+
+- Owner-approved push SHA `e8ac960606f22a429afd8942e8f123d2410b9550` is the current branch head at the time of this checkpoint.
+- Documentation Quality #52847382339: SUCCESS.
+- Web Quality #52847382638: source tests 65/65 PASS and dependency audit completed; ESLint failed at `src/app/admin/page.tsx:78` because the initial dashboard effect called a loader that synchronously set loading state. Type check and production build were skipped after lint fail-fast.
+- Browser Quality #52847382283: 100 passed, 4 skipped, 3 failed and 1 flaky. The repeated KPI assertion selected the hidden responsive badge variant in Chromium/Firefox/WebKit. The retry test's generic `getByRole("alert")` matched both the dashboard error and Next.js route announcer, causing a strict-mode ambiguity in Firefox.
+- Prepared detached remediation commit `14007f053a3187a9e33da26c64c7122f248f65b1` (parent `e8ac960...`) with a focused fix: initial load no longer sets state synchronously before the awaited API response; explicit user refresh owns loading/error reset; KPI assertion scopes to the visible desktop table badge; retry assertion scopes to `.admin-dashboard-error[role='alert']`.
+- Static code review confirms the intended call paths and selectors. No local execution or exact-head CI exists for `14007f...`; do not claim the fixes pass until rerun.
+- Candidate is detached/unpushed. No Vercel Preview was created. PR #110 remains OPEN / DRAFT / UNMERGED. No merge, Production deployment, DNS/domain/alias change or operational activation. Exact-SHA approval is required before any push or deployment-triggering action.
