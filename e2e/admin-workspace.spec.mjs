@@ -154,6 +154,23 @@ async function mockAdminWorkspaceApi(page) {
       "/admin/articles": { success: true, data: [] },
       "/admin/portfolio": { success: true, data: [] },
       "/admin/service-requests": { success: true, data: [] },
+      "/admin/service-requests/123": {
+        success: true,
+        data: {
+          id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+          service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+          address: "خیابان نمونه، پلاک ۱۲", description: "دستگاه روشن می‌شود اما خنک نمی‌کند.",
+          preferred_contact_time: "عصر", status: "new", created_at: "2026-12-29T08:30:00Z",
+        },
+      },
+      "/admin/service-requests/123/history": {
+        success: true,
+        data: [{
+          id: "900", old_status: null, new_status: "new", actor_type: "system", actor_user_id: null,
+          actor_label_snapshot: "سامانه", note: null, created_at: "2026-12-29T08:30:00Z",
+        }],
+        meta: { pagination: { page: 1, per_page: 20, total: 1, last_page: 1 } },
+      },
       "/admin/notification-settings": {
         success: true,
         data: { provider: null, connection_state: "not_configured", global_enabled: false, environment: "local", event_rules: [] },
@@ -243,4 +260,146 @@ test("admin modules remain within the viewport at mobile, tablet and desktop wid
       expect(dimensions.body, `Admin body overflow at ${width}px on ${route}`).toBeLessThanOrEqual(dimensions.viewport);
     }
   }
+});
+
+
+test("admin request filters use the documented query contract and paginate server results", async ({ page }) => {
+  const seenQueries = [];
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/services?per_page=100", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: [{ id: "10", title: "تعمیر کولر گازی" }] }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests?*", async (route) => {
+    const url = new URL(route.request().url());
+    seenQueries.push(url.searchParams);
+    const filtered = url.searchParams.get("search") === "09121234567";
+    const pageNumber = Number(url.searchParams.get("page") || "1");
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: [{
+          id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+          service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+          status: "new", created_at: "2026-12-29T08:30:00Z",
+        }],
+        meta: { pagination: { page: pageNumber, per_page: 10, total: filtered ? 11 : 1, last_page: filtered ? 2 : 1 } },
+      }),
+    });
+  });
+
+  await page.goto("/admin/requests");
+  await expect(page.getByRole("heading", { name: "درخواست‌های مشتریان" })).toBeVisible();
+  await page.getByLabel("جست‌وجوی نام یا شماره تلفن").fill("09121234567");
+  await page.getByLabel("وضعیت").selectOption("reviewing");
+  await page.getByLabel("خدمت").selectOption("10");
+  await page.getByLabel("از تاریخ").fill("2026-12-01");
+  await page.getByLabel("تا تاریخ (شامل)").fill("2026-12-05");
+  await page.getByRole("button", { name: "اعمال فیلترها" }).click();
+
+  await expect(page.getByText("DG-26000123")).toBeVisible();
+  await expect.poll(() => seenQueries.some((query) =>
+    query.get("search") === "09121234567" &&
+    query.get("status") === "reviewing" &&
+    query.get("service_id") === "10" &&
+    query.get("created_from") === "2026-12-01" &&
+    query.get("created_to") === "2026-12-06"
+  )).toBe(true);
+  await expect(page).toHaveURL(/created_to=2026-12-05/);
+  await page.getByRole("button", { name: "بعدی" }).click();
+  await expect.poll(() => seenQueries.some((query) => query.get("page") === "2" && query.get("search") === "09121234567")).toBe(true);
+  await expect(page).toHaveURL(/page=2/);
+});
+
+test("admin request detail shows private fields and immutable event history; server conflict wins", async ({ page }) => {
+  let currentStatus = "new";
+  let patchAttempts = 0;
+  let events = [{
+    id: "900", old_status: null, new_status: "new", actor_type: "system", actor_user_id: null,
+    actor_label_snapshot: "سامانه", note: null, created_at: "2026-12-29T08:30:00Z",
+  }];
+
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+          service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+          address: "خیابان نمونه، پلاک ۱۲", description: "دستگاه روشن می‌شود اما خنک نمی‌کند.",
+          preferred_contact_time: "عصر", status: currentStatus, created_at: "2026-12-29T08:30:00Z",
+        },
+      }),
+    }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123/history**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, data: events, meta: { pagination: { page: 1, per_page: 20, total: events.length, last_page: 1 } } }),
+    }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123/status", async (route) => {
+    patchAttempts += 1;
+    if (patchAttempts === 1) {
+      await route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ success: false, code: "INVALID_STATUS_TRANSITION", message: "The requested status transition is not allowed." }) });
+      return;
+    }
+    const payload = route.request().postDataJSON();
+    currentStatus = payload.status;
+    events = [{
+      id: "901", old_status: "new", new_status: "reviewing", actor_type: "admin", actor_user_id: "1",
+      actor_label_snapshot: "مدیر", note: payload.note, created_at: "2026-12-30T10:00:00Z",
+    }, ...events];
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: { id: "123", status: currentStatus, history_event: events[0] } }) });
+  });
+
+  await page.setViewportSize({ width: 360, height: 844 });
+  await page.goto("/admin/requests/123");
+  await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
+  await expect(page.getByText("خیابان نمونه، پلاک ۱۲")).toBeVisible();
+  await expect(page.getByText("دستگاه روشن می‌شود اما خنک نمی‌کند.")).toBeVisible();
+  await expect(page.getByText("سامانه")).toBeVisible();
+  await expect(page.getByText("ثبت اولیه ← جدید")).toBeVisible();
+
+  await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
+  await page.getByLabel("یادداشت این رویداد (اختیاری)").fill("تماس اولیه انجام شد.");
+  await page.getByRole("button", { name: "ثبت تغییر وضعیت" }).click();
+  await expect(page.getByRole("alert")).toContainText("INVALID_STATUS_TRANSITION");
+  await expect(page.locator(".admin-request-detail-heading .admin-badge")).toContainText("جدید");
+
+  await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
+  await page.getByRole("button", { name: "ثبت تغییر وضعیت" }).click();
+  await expect(page.getByRole("status")).toContainText("با موفقیت ثبت شد");
+  await expect(page.locator(".admin-request-detail-heading .admin-badge")).toContainText("در حال بررسی");
+  await expect(page.getByText("تماس اولیه انجام شد.")).toBeVisible();
+  expect(patchAttempts).toBe(2);
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
+
+test("private request detail redirects an unauthenticated session to admin login", async ({ page }) => {
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ success: false, code: "UNAUTHENTICATED" }) }),
+  );
+  await page.goto("/admin/requests/123");
+  await expect(page).toHaveURL(/\\/admin\\/login$/);
+  await expect(page.getByRole("heading", { name: "ورود مدیر" })).toBeVisible();
 });
