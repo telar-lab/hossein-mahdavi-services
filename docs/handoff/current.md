@@ -863,3 +863,11 @@ Vercel project readback reports SSO protection enabled for `all_except_custom_do
 - Preview `dpl_Fes8fDzfxrdnhAE8Y5YFhbvxn4kP` failed its build for that parse error. Do not present it as a usable preview.
 - Remediation candidate: `eac13313c36f9045588a33bfc93e3438dd9821ac` (parent chain includes the exact pushed SHA). It includes the syntax correction, explicit dynamic rendering for CMS listing/detail routes, an accessible label for the services disclaimer, and updated source tests for the current implementation.
 - Candidate is unpushed and has not been tested by CI. Before pushing, obtain approval for this exact SHA. Do not merge, deploy to Production, change DNS/domains/aliases, or activate operational integrations.
+
+
+## Current remediation candidate — 2026-12-31
+
+- Latest unpushed candidate: `a07614716bc01276faf0c8386119d41bcb3a4c7a` (supersedes `3dc749b16a92aea9bd6ff14f4dcf02be66a0636d`).
+- Includes the article syntax fix, explicit dynamic CMS route declarations, services disclaimer accessibility label, updated source-level contracts, robust metadata-format assertions, correct review-only About test, contact-first service-intake copy and an eight-article HTTPS-source regression test.
+- Static inspection: 8/8 source arrays closed and HTTPS-backed. Compare from last pushed HEAD `ab560fafe1388323aa84e9ec13f5f526ed609453`: 11 ahead / 0 behind / 23 files.
+- No local tests or exact-head CI have been run for this candidate. It remains unpushed. Obtain approval for this exact SHA before updating the branch. Keep PR #110 open/unmerged; no Production deployment or domain/alias action.

@@ -939,3 +939,12 @@ Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, dir
 - Vercel Preview deployment `dpl_Fes8fDzfxrdnhAE8Y5YFhbvxn4kP` for that exact SHA ended in ERROR because `npm run build` exited 1 on the same TypeScript source parse error. It was Preview-only; no Production, merge, DNS or alias action occurred.
 - A detached remediation candidate is prepared at `eac13313c36f9045588a33bfc93e3438dd9821ac`. It closes all eight article source arrays, makes CMS pages explicitly dynamic, improves the services disclaimer accessible name, and aligns source-level tests with the current implementation/review-mode boundary.
 - This remediation candidate is not pushed. Exact-head CI and a fresh Preview remain pending explicit approval of this new SHA. No local tests are claimed.
+
+
+## Remediation follow-up — candidate refresh 2026-12-31
+
+- Latest detached candidate: `a07614716bc01276faf0c8386119d41bcb3a4c7a`; it supersedes the earlier unpushed remediation candidate `3dc749b16a92aea9bd6ff14f4dcf02be66a0636d`.
+- Follow-up review found additional assertions that would become visible after the first failing assertion was corrected. Updated metadata assertions to tolerate formatting, made the About test verify that proposed copy is gated behind explicit review mode rather than banning the text from source, and aligned the service intake copy with the established contact-first guidance.
+- Added a regression test requiring exactly eight editorial source arrays, each with a label, organization attribution and HTTPS URL. Static inspection confirms all eight arrays are closed and contain HTTPS references.
+- Compare against previous pushed HEAD `ab560fafe1388323aa84e9ec13f5f526ed609453`: 11 commits ahead, 0 behind, 23 changed files. This is a detached, unpushed candidate. No local or exact-head CI result exists for it; the fixes are not yet CI-verified.
+- Exact SHA approval is still required before pushing this candidate to `feat/109-admin-request-detail-history-filters`. No merge, Production deployment, DNS/domain/alias changes or operational activation.
