@@ -44,7 +44,7 @@ test("services overview is CMS-backed and keeps the approved building-services b
   assert.match(services, /انتشار این معرفی به معنی تضمین امکان ارائه خدمت/);
   assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
   assert.doesNotMatch(services, /id: "maintenance-repair"/);
-  assert.match(services, /robots: \{ index: indexing, follow: indexing \}/);
+  assert.match(services, /robots:\s*\{\s*index:\s*indexing,\s*follow:\s*indexing\s*\}/);
   assert.match(css, /\.dg-services-feature/);
   assert.match(css, /\.dg-services-process/);
   assert.match(css, /\.dg-services-disclaimer/);
@@ -136,8 +136,8 @@ test("public CMS listings are indexed only when published records exist", async 
     assert.match(page, /isPublicIndexingEnabled\(\)/);
     assert.match(page, /length\s*>\s*0/);
   }
-  assert.match(about, /index: false/);
-  assert.match(request, /index: false/);
+  assert.match(about, /index\s*:\s*false/);
+  assert.match(request, /index\s*:\s*false/);
   assert.match(sitemap, /getPublicServices/);
   assert.match(sitemap, /getPublicArticles/);
   assert.match(sitemap, /getPublicPortfolio/);

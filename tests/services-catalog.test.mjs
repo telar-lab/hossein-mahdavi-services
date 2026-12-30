@@ -10,7 +10,7 @@ test("service catalogue reads published CMS records and keeps unknown details un
   assert.match(route, /dynamic = "force-dynamic"/);
   assert.match(route, /getPublicService/);
   assert.match(route, /notFound\(\)/);
-  assert.match(route, /robots: \{ index: false, follow: false \}/);
+  assert.match(route, /robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
   assert.match(listing, /getPublicServices/);
   assert.match(listing, /published\.length\s*>\s*0/);
   assert.match(listing, /جزئیات خدمات در حال آماده‌سازی است/);
