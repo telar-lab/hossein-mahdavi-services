@@ -908,3 +908,8 @@ The owner's exact horizontal clipping report remains not reproduced without the 
 Issue #108 now tracks the missing revision-bound qualified technical-review gate before article publication. All eight educational articles remain Pending Technical Review; public publication must remain blocked until qualified technical review and separate editorial approval are recorded. Issue #108 is linked to Issue #76 and the Phase 1 traceability matrix.
 
 Issue #105 matrix PR #107 is Draft/open/unmerged. Its 28/28 figure means traceability assessment coverage only. No Production acceptance or release-readiness percentage is implied. Issue #42 remains OPEN/BLOCKING.
+
+
+## All-route responsive matrix checkpoint — 2026-12-30
+
+PR #103 has been closed as superseded by PR #106, which is based on the latest PR #102 Sprint 1 head. PR #106 current head is `c02d13785ff0a5b7d5837d0861d82e612ff26a21`; it expands reflow checks to every public route and all eight admin routes at 14 viewport widths (320–1920 CSS px), in addition to public menu item geometry, admin navigation geometry and the 320×360 short-height regression. Web Quality #52785306798 passed on this exact head. Browser Quality #52785306818 remains in progress. The earlier short-height correction passed Browser Quality on intermediate head `5230777409807522e8e4222fb89b87c91820ecb4` (74 passed / 4 expected skips). Do not report the expanded all-route Browser matrix as passed until #52785306818 completes.
