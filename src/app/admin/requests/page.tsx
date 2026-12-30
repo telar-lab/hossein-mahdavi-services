@@ -108,11 +108,11 @@ function readFilters(params: URLSearchParams): Filters {
   const sortDirection = params.get("sort_direction");
   const status = params.get("status") ?? "";
   const serviceId = params.get("service_id") ?? "";
-  const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
   return {
     search: params.get("search") ?? "",
     status: ["new", "reviewing", "contact_needed", "in_progress", "completed", "cancelled"].includes(status) ? status : "",
-    service_id: /^\\d+$/.test(serviceId) ? serviceId : "",
+    service_id: /^\d+$/.test(serviceId) ? serviceId : "",
     created_from: datePattern.test(params.get("created_from") ?? "") ? params.get("created_from") ?? "" : "",
     created_to: datePattern.test(params.get("created_to") ?? "") ? params.get("created_to") ?? "" : "",
     sort_by: sortBy === "full_name" || sortBy === "status" ? sortBy : "created_at",
