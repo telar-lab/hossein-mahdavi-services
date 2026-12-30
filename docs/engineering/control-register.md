@@ -253,3 +253,10 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - UX-NAV-01: PR #106 current head `5230777409807522e8e4222fb89b87c91820ecb4`; Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. The previous Browser run reproduced the short-height overflow in all three engines; the correction is committed but not yet Browser-verified.
 - GOV-CONTENT-02: Issue #108 created for a revision-bound, qualified technical-review approval gate before article publication. All eight educational articles remain Pending Technical Review; no publication is authorized.
 - GOV-TRACE-01: Issue #105 matrix is in PR #107. 28/28 means every identified row was assessed, not that any row is fully accepted for Production.
+
+
+## All-route reflow checkpoint — 2026-12-30
+
+- UX-NAV-03: PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` covers every public route and all eight admin routes across 14 widths from 320 to 1920 CSS px.
+- Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. The previous short-height correction passed on intermediate head, but this expanded run is not yet complete.
+- PR #103 is closed as superseded. Issue #104 remains OPEN pending exact-head Browser result, original owner-device reproduction and manual visual/device review.
