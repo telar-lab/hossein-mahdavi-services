@@ -260,3 +260,10 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - UX-NAV-03: PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` covers every public route and all eight admin routes across 14 widths from 320 to 1920 CSS px.
 - Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. The previous short-height correction passed on intermediate head, but this expanded run is not yet complete.
 - PR #103 is closed as superseded. Issue #104 remains OPEN pending exact-head Browser result, original owner-device reproduction and manual visual/device review.
+
+
+## Responsive matrix runtime checkpoint — 2026-12-30
+
+- UX-NAV-04: 14-width all-route test loop exceeded Playwright's per-test timeout due to sequential navigation volume. No layout-bound assertion failure was reported. It has been reduced to seven representative widths for all public/admin routes, while menu/admin item geometry retains 10/12 widths.
+- PR #106 current head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
+- Keep Issue #104 OPEN until exact-head Browser completes and manual device/screenshot acceptance is addressed.
