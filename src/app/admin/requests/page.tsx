@@ -57,6 +57,12 @@ const initialFilters: Filters = {
   sort_direction: "desc",
 };
 
+function normalizeSearchTerm(value: string): string {
+  return value.trim()
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 1632));
+}
+
 function nextDate(value: string): string {
   const [year, month, day] = value.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day + 1));
@@ -72,7 +78,7 @@ function apiQuery(filters: Filters, page: number, perPage: number): string {
   const params = new URLSearchParams();
   params.set("page", String(page));
   params.set("per_page", String(perPage));
-  if (filters.search.trim()) params.set("search", filters.search.trim());
+  if (filters.search.trim()) params.set("search", normalizeSearchTerm(filters.search));
   if (filters.status) params.set("status", filters.status);
   if (filters.service_id) params.set("service_id", filters.service_id);
   if (filters.created_from) params.set("created_from", filters.created_from);
@@ -100,12 +106,15 @@ function urlQuery(filters: Filters, page: number, perPage: number): string {
 function readFilters(params: URLSearchParams): Filters {
   const sortBy = params.get("sort_by");
   const sortDirection = params.get("sort_direction");
+  const status = params.get("status") ?? "";
+  const serviceId = params.get("service_id") ?? "";
+  const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
   return {
     search: params.get("search") ?? "",
-    status: params.get("status") ?? "",
-    service_id: params.get("service_id") ?? "",
-    created_from: params.get("created_from") ?? "",
-    created_to: params.get("created_to") ?? "",
+    status: ["new", "reviewing", "contact_needed", "in_progress", "completed", "cancelled"].includes(status) ? status : "",
+    service_id: /^\\d+$/.test(serviceId) ? serviceId : "",
+    created_from: datePattern.test(params.get("created_from") ?? "") ? params.get("created_from") ?? "" : "",
+    created_to: datePattern.test(params.get("created_to") ?? "") ? params.get("created_to") ?? "" : "",
     sort_by: sortBy === "full_name" || sortBy === "status" ? sortBy : "created_at",
     sort_direction: sortDirection === "asc" ? "asc" : "desc",
   };
