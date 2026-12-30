@@ -65,5 +65,6 @@ A successful Browser Quality run proves these frontend flows against fixtures on
 - Review finding on PR #110: detail and history failures had no independent in-page retry; failed older-history pagination needed to preserve already-rendered events.
 - Candidate source change separates detail/history errors, adds detail retry and history retry with the failed page/append mode retained. Existing history is only replaced/appended after a successful response.
 - Added Playwright cases for transient initial detail failure, transient initial history failure, and failed older-page load followed by retry while preserving the first page.
-- These changes are prepared as an unreferenced Git commit candidate from exact base 05cc4c7235a3a1df022302610a4181f2f4e6acff. They have **not** been pushed to the branch; no Preview/deployment has been triggered.
-- Local lint/typecheck/Playwright execution is unavailable in this session. Exact-head CI and source review remain mandatory before acceptance; do not mark Issue #109 or Sprint #94 complete.
+- Implementation commit `83668c10a280d17f55472b5de9f4c2cc1ceda274` is pushed to `feat/109-admin-request-detail-history-filters` and is the PR #110 head at this checkpoint.
+- Exact-head Documentation Quality and Web Quality passed. Browser Quality failed because the three new retry tests used a non-unique `getByRole('alert')` locator while multiple alerts may be rendered. This is a test-selector defect to correct; retry behavior is not yet proven.
+- Local test execution was unavailable in this session. PR #110 remains Draft/open/unmerged; no Preview or Production deployment was triggered. Issue #109 and Sprint #94 remain open pending exact-head CI and review.

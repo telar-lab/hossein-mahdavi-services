@@ -435,7 +435,7 @@ test("admin request detail can retry after a transient initial detail failure", 
   );
 
   await page.goto("/admin/requests/123");
-  await expect(page.getByRole("alert")).toContainText("Temporary detail outage");
+  await expect(page.locator('[role="alert"]').filter({ hasText: "Temporary detail outage" })).toHaveCount(1);
   await page.getByRole("button", { name: "تلاش دوباره برای دریافت جزئیات" }).click();
   await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
   await expect(page.getByText("مشتری نمونه")).toBeVisible();
@@ -467,7 +467,7 @@ test("admin request history can retry its initial load independently", async ({ 
 
   await page.goto("/admin/requests/123");
   await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
-  await expect(page.getByRole("alert")).toContainText("Temporary history outage");
+  await expect(page.locator('[role="alert"]').filter({ hasText: "Temporary history outage" })).toHaveCount(1);
   await page.getByRole("button", { name: "تلاش دوباره برای دریافت تاریخچه" }).click();
   await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
   expect(historyAttempts).toBe(2);
@@ -504,7 +504,7 @@ test("failed older-history pagination preserves loaded events and retries the sa
   await page.goto("/admin/requests/123");
   await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "نمایش رویدادهای قدیمی‌تر" }).click();
-  await expect(page.getByRole("alert")).toContainText("Older history unavailable");
+  await expect(page.locator('[role="alert"]').filter({ hasText: "Older history unavailable" })).toHaveCount(1);
   await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
   await expect(page.getByText("مدیر", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "تلاش دوباره برای دریافت تاریخچه" }).click();
