@@ -253,3 +253,14 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - Backend list/detail/history/status endpoints: PR #86, separate and unmerged.
 - Request status transition graph is mirrored for UX but server remains authoritative; 409 must refresh detail/history.
 - No live integration, DB persistence, customer attachments, public tracking lookup or Production behavior is claimed. Exact-head Web/Browser/Docs CI pending.
+
+
+## Current dependency recheck — 2026-12-31
+
+- DEP-ADMIN-001: PR #110 / Issue #109 exact head `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`; Browser 104 passed / 4 skipped and Docs passed; Web blocked by dashboard effect ESLint rule. Resolve before any acceptance/merge.
+- DEP-ADMIN-002: npm audit MODERATE minimatch GHSA-p9q2-3w37-w9wr in nested @typescript-eslint/typescript-estree dependency. Investigate compatible upgrade/lockfile and rerun audit.
+- DEP-UX-001: #104 requires owner iPhone 13 Pro browser/version, orientation, viewport and screenshot; generic viewport automation does not close it.
+- DEP-CONTENT-001: #108 qualified reviewer policy and exact-revision approval; eight L2 articles remain non-public.
+- DEP-RELEASE-001: #42 privacy/security/runtime/host/isolation/private-media/worker/backup/Staging/manual-G4 remains P0 blocking.
+- DEP-TRACE-001: #105 28-row requirement matrix needs review against current source paths, test IDs, exact SHA and manual/client evidence; row count is not feature completion.
+- Sprint #94 remains OPEN/NOT ACCEPTED. No Preview was created for `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862` because Web Quality failed; no merge/Production/DNS/host activation.

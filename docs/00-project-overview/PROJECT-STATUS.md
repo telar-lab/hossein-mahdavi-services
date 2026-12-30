@@ -1,11 +1,50 @@
+## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31
+
+**Current frontend/admin branch:** `feat/109-admin-request-detail-history-filters`  
+**Exact pushed HEAD:** `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`  
+**PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
+**Sprint #94:** OPEN / NOT ACCEPTED.  
+**No merge, Preview, Production deployment, DNS/domain/alias change, host mutation or operational activation occurred.**
+
+### Exact-head CI matrix — e78a2cf21cbb3192fdf4f5925c27103fa2e2e862
+| Workflow | Run | Result | Evidence |
+|---|---:|---|---|
+| Documentation Quality | #52849963732 | PASS | exact SHA |
+| Browser Quality | #52849963773 | PASS | 108 executed; 104 passed; 4 skipped; 0 failed; Chromium axe WCAG 2.2 AA passed; artifact #18282380875 |
+| Web Quality | #52849963736 | FAIL | 65 source tests passed; ESLint failed at `src/app/admin/page.tsx:83`; TypeScript and production build skipped |
+
+Web Quality also reported one MODERATE dependency advisory: minimatch 11.0.0–11.0.24 nested under @typescript-eslint/typescript-estree, GHSA-p9q2-3w37-w9wr. Audit did not itself fail the workflow (threshold is high); investigate and remediate deliberately.
+
+### Current work status
+- #109 request workflow: implementation candidate exists in PR #110; automated Browser suite green, but Web Quality lint gate and independent acceptance remain open. Frontend API interception is not live Laravel/MySQL/Sanctum integration.
+- #111 dashboard: current candidate includes dashboard loading-state and test-selector remediation; lint remains blocking. Verify five KPI, canonical filters, recent-request links and all states against wireframe/DTO.
+- #104 responsive: generic viewport automation is not a substitute for reproducing owner's original iPhone 13 Pro report; exact browser/orientation/viewport/screenshot remains missing.
+- #112 public/admin conformance: content/editor/redirect/media and manual G4 gaps remain.
+- #42 runtime/privacy/security/hosting/operations: P0 release blocker, independent of frontend progress.
+- #105 requirement matrix: 28-row traceability inventory exists; 28 rows assessed does not mean 28 features completed.
+- #108 article technical review: eight L2 articles remain Pending Technical Review and non-public.
+
+### Provisional progress model
+Nine equal-weight maturity estimates: requirements/architecture 90%; UX/UI specification 90%; public frontend 85%; Laravel API candidate 80%; admin frontend 70%; CMS/editor 60%; notification worker/provider 45%; runtime/hosting/privacy/security 30%; manual QA/G4/release 25%. Their simple mean is approximately **64%**. This is a provisional management maturity index, not feature coverage or accepted delivery. Separate release readiness estimate remains **25%**. Do not reuse stale 42.3% or 75–80% figures as current overall progress.
+
+### Ordered next actions
+1. P0: fix `react-hooks/set-state-in-effect` without disabling the rule; investigate minimatch advisory; rerun Web/Browser/Docs on one exact SHA.
+2. P1: complete #109 request workflow and #111 dashboard source review and acceptance.
+3. P1: obtain owner-device evidence for #104.
+4. P1: complete #112 route/wireframe/API/content/editor/redirect conformance and regression evidence.
+5. P0 release track: progress #42 gates with verified host/security/privacy/backup/Staging evidence.
+6. P2: finish #105 traceability review and #108 technical-review policy/gate.
+7. Keep PRs Draft until exact-head CI, independent review and dependency-safe integration are evidenced. Any new push or deployment-triggering action requires fresh approval for its exact SHA.
+
+
 # Project Status and Baseline
 
-**Version:** 3.0.0  
+**Version:** 3.1.0  
 **Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS integration (PR #88) and provider-neutral notification worker core (PR #89) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, privacy approval, private media, real SMS delivery, manual acceptance and release gates remain open.  
-**Last reviewed:** 2026-12-29  
+**Last reviewed:** 2026-12-31  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab
+**Delivery team:** Telar Otragh Lab
 
 ## 1. Purpose
 

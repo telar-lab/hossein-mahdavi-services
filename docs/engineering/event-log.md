@@ -190,3 +190,12 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-31 | Exact-head CI remediation | Admin dashboard lint and browser regression failures | PR #110 / Issue #109 | Pushed SHA `e8ac960606f22a429afd8942e8f123d2410b9550`; detached candidate `14007f053a3187a9e33da26c64c7122f248f65b1` | Docs #52847382339 PASS; Web #52847382638 source tests 65/65 PASS then ESLint failure at admin dashboard effect; Browser #52847382283 100 passed / 4 skipped / 3 failed / 1 flaky. Candidate fixes effect-state timing and two responsive/alert locators. | Candidate is unpushed and untested by CI; no Preview. PR #110 remains Draft/open/unmerged. Exact-SHA approval required before push/Preview; no Production, merge, DNS/domain/alias or operational activation. |
+
+
+## Exact-head dashboard regression and sprint baseline — 2026-12-31
+
+- Branch `feat/109-admin-request-detail-history-filters` exact pushed head `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`; PR #110 OPEN/DRAFT/UNMERGED; Sprint #94 OPEN/NOT ACCEPTED.
+- Docs #52849963732 PASS; Browser #52849963773 PASS (104 passed / 4 skipped, 108 executed, 0 failed; artifact #18282380875); Web #52849963736 FAIL after 65 source tests passed because ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`. Typecheck and production build were skipped.
+- npm audit reported MODERATE minimatch GHSA-p9q2-3w37-w9wr (11.0.0–11.0.24). Track separately from the ESLint blocking failure.
+- Browser regression evidence now validates the current request workflow retry and dashboard locator assertions on this SHA; it does not establish live Laravel/MySQL/Sanctum integration, manual iOS Safari, owner-device reproduction or G4 acceptance.
+- No Preview, merge, Production, DNS/domain/alias, host or operational activation. Further push/deployment action requires exact-SHA approval.

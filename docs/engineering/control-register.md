@@ -245,3 +245,14 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - ADM-REQ-03: event notes are scoped to one append-only history event; general admin notes remain excluded.
 - ADM-REQ-04: status options mirror the current transition policy; server 409 remains authoritative and forces a data refresh.
 - PR #110 exact-head CI pending. PR #86 backend remains unmerged; fixtures do not prove integration.
+
+
+## Current control recheck — 2026-12-31
+
+- QA/CI: Browser and Documentation pass on PR #110 exact SHA `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`; Web remains FAIL at `react-hooks/set-state-in-effect` in dashboard page. Typecheck/build skipped; no green full CI gate.
+- DEPENDENCY: npm audit reports MODERATE minimatch GHSA-p9q2-3w37-w9wr; remediation pending.
+- UX regression: automated viewport suite and Browser Quality pass do not equal owner-device acceptance. #104 remains open pending iPhone 13 Pro browser/orientation/viewport/screenshot.
+- ADMIN: #109/#111 remain open; mocked API E2E is not live backend integration.
+- PRIV/SEC/OPS: #42 remains OPEN/BLOCKING for privacy/retention, host SSR, Dama/Otragh isolation, private media, worker/provider, backup/restore, Staging, manual G4 and release approval.
+- CONTENT: #108 remains open; eight L2 articles remain non-public pending revision-bound qualified technical review and editorial approval.
+- Overall conformance remains PARTIAL. No merge or Production readiness claim.
