@@ -1,40 +1,46 @@
-## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31
+## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31 (post-documentation push)
 
-**Current frontend/admin branch:** `feat/109-admin-request-detail-history-filters`  
-**Exact pushed HEAD:** `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`  
+**Current pushed branch:** `feat/109-admin-request-detail-history-filters`  
+**Exact pushed HEAD:** `4e2d32d1da4d9693e1ad59e0453392537f95b293`  
 **PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
 **Sprint #94:** OPEN / NOT ACCEPTED.  
-**No merge, Preview, Production deployment, DNS/domain/alias change, host mutation or operational activation occurred.**
+**Detached implementation candidate:** `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` (parent `a222a91e432509892e139ee40b0df665acaceb77`); NOT pushed.  
+**No merge, Preview/Production deployment, DNS/domain/alias change, host mutation or operational activation occurred.**
 
-### Exact-head CI matrix — e78a2cf21cbb3192fdf4f5925c27103fa2e2e862
-| Workflow | Run | Result | Evidence |
-|---|---:|---|---|
-| Documentation Quality | #52849963732 | PASS | exact SHA |
-| Browser Quality | #52849963773 | PASS | 108 executed; 104 passed; 4 skipped; 0 failed; Chromium axe WCAG 2.2 AA passed; artifact #18282380875 |
-| Web Quality | #52849963736 | FAIL | 65 source tests passed; ESLint failed at `src/app/admin/page.tsx:83`; TypeScript and production build skipped |
+### Exact-head CI — pushed SHA `4e2d32d1da4d9693e1ad59e0453392537f95b293`
+| Workflow | Run | Result |
+|---|---:|---|
+| Documentation Quality | #52853803641 | PASS |
+| Browser Quality | #52853803582 | PASS |
+| Web Quality | #52853803606 | FAIL — 65 source tests passed; ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`; TypeScript and production build skipped |
 
-Web Quality also reported one MODERATE dependency advisory: minimatch 11.0.0–11.0.24 nested under @typescript-eslint/typescript-estree, GHSA-p9q2-3w37-w9wr. Audit did not itself fail the workflow (threshold is high); investigate and remediate deliberately.
+The Browser and Documentation passes validate this exact docs-only continuation SHA. They do not cancel the Web failure or prove backend integration. The current PR candidate is not CI-green.
 
-### Current work status
-- #109 request workflow: implementation candidate exists in PR #110; automated Browser suite green, but Web Quality lint gate and independent acceptance remain open. Frontend API interception is not live Laravel/MySQL/Sanctum integration.
-- #111 dashboard: current candidate includes dashboard loading-state and test-selector remediation; lint remains blocking. Verify five KPI, canonical filters, recent-request links and all states against wireframe/DTO.
-- #104 responsive: generic viewport automation is not a substitute for reproducing owner's original iPhone 13 Pro report; exact browser/orientation/viewport/screenshot remains missing.
-- #112 public/admin conformance: content/editor/redirect/media and manual G4 gaps remain.
-- #42 runtime/privacy/security/hosting/operations: P0 release blocker, independent of frontend progress.
-- #105 requirement matrix: 28-row traceability inventory exists; 28 rows assessed does not mean 28 features completed.
-- #108 article technical review: eight L2 articles remain Pending Technical Review and non-public.
+### P0 remediation candidate — not yet executed by CI
+- Dashboard effect: the candidate moves initial API loading into a deferred Promise chain, guards stale/unmounted responses with a request-version ref, and keeps loading/error resets in explicit refresh/retry handlers. No lint suppression or rule weakening.
+- Dependency audit: exact lockfile inspection found nested `minimatch@11.0.12`, `@isaacs/nonrecursive-glob-match@1.1.0`, and `brace-expansion@5.1.4`. Candidate updates these to `minimatch@11.0.31`, `@isaacs/nonrecursive-glob-match@1.1.14`, and `brace-expansion@5.1.6`, with registry integrity values and dependency ranges aligned. The unaffected root `minimatch@3.1.5` is unchanged. A source-level regression test asserts the pinned dependency graph.
+- Candidate source commit: `a222a91e432509892e139ee40b0df665acaceb77`; dependency-lock correction commit: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`.
+- GitHub CI has NOT run on the detached candidate. No local npm ci, lint, typecheck, build or Playwright run is claimed. JSON parse and static lockfile/reference checks only were performed.
+- Do not push this candidate until exact-SHA approval is obtained and the Vercel Preview-suppression gate is independently satisfied. The Vercel project read endpoint previously did not expose the suppression flag.
+
+### Other active work
+- #109 request workflow and #111 dashboard: implementation candidate is in PR #110; browser suite is green on the pushed SHA, but Web Quality fails and independent review/acceptance remain open. API interception is not live Laravel/MySQL/Sanctum integration.
+- #104: owner iPhone 13 Pro issue remains NOT REPRODUCED / NOT ACCEPTED pending browser/version, orientation, viewport and screenshot/recording.
+- #112: public/admin conformance, content/editor/redirect/media and manual G4 remain open.
+- #42: P0 release blocker for privacy/security/runtime/host/isolation/private-media/worker/backup/Staging evidence.
+- #105: 28-row traceability inventory requires evidence-level review; row count is not completion.
+- #108: eight L2 articles remain Pending Technical Review and non-public.
 
 ### Provisional progress model
-Nine equal-weight maturity estimates: requirements/architecture 90%; UX/UI specification 90%; public frontend 85%; Laravel API candidate 80%; admin frontend 70%; CMS/editor 60%; notification worker/provider 45%; runtime/hosting/privacy/security 30%; manual QA/G4/release 25%. Their simple mean is approximately **64%**. This is a provisional management maturity index, not feature coverage or accepted delivery. Separate release readiness estimate remains **25%**. Do not reuse stale 42.3% or 75–80% figures as current overall progress.
+Nine equal-weight maturity estimates remain approximately **64%** overall; separate release readiness remains **25%**. These are provisional management maturity indices, not accepted feature coverage or release readiness.
 
 ### Ordered next actions
-1. P0: fix `react-hooks/set-state-in-effect` without disabling the rule; investigate minimatch advisory; rerun Web/Browser/Docs on one exact SHA.
-2. P1: complete #109 request workflow and #111 dashboard source review and acceptance.
-3. P1: obtain owner-device evidence for #104.
-4. P1: complete #112 route/wireframe/API/content/editor/redirect conformance and regression evidence.
-5. P0 release track: progress #42 gates with verified host/security/privacy/backup/Staging evidence.
-6. P2: finish #105 traceability review and #108 technical-review policy/gate.
-7. Keep PRs Draft until exact-head CI, independent review and dependency-safe integration are evidenced. Any new push or deployment-triggering action requires fresh approval for its exact SHA.
+1. Obtain exact-SHA push approval for `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` and verify Vercel Preview suppression before any push.
+2. Run Web, Browser and Documentation Quality on the exact candidate SHA; require lint, typecheck, production build and complete browser results.
+3. Review CI artifacts and dependency audit; fix any new failures in a fresh detached candidate.
+4. Continue #109/#111 source review and independent acceptance.
+5. Obtain owner-device evidence for #104; continue #112/#42 gates.
+6. Keep PRs Draft and Sprint #94 open until all applicable acceptance, review and dependency-safe integration gates pass.
 
 
 # Current Engineering Handoff — HM-SERVICE-001

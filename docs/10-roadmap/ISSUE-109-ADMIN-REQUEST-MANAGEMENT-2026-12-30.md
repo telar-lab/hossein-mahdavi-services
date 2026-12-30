@@ -80,3 +80,11 @@ A successful Browser Quality run proves these frontend flows against fixtures on
 - Focused retry source review found no additional defect: detail/history retry are independent; failed pagination retains the exact page and append mode; previously loaded events are only changed after a successful response.
 - Vercel read-only checks returned zero Preview deployments for both exact SHA and branch; no Preview URL currently exists. The project Preview-disable setting remains unverified.
 - PR #110 remains Draft/open/unmerged. Issue #109 remains OPEN pending broader review/acceptance and dependency reconciliation. Playwright fixtures do not establish live Laravel/MySQL integration or Production persistence. No local test execution, merge, Production deployment, DNS/domain mutation or operational activation is claimed.
+
+
+## Authoritative continuation — 2026-12-31
+
+- Pushed baseline: `4e2d32d1da4d9693e1ad59e0453392537f95b293`; PR #110 remains OPEN/DRAFT/UNMERGED. Exact-head Docs #52853803641 PASS, Browser #52853803582 PASS, Web #52853803606 FAIL at dashboard effect lint; typecheck/build skipped.
+- Detached candidate: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`. It moves initial dashboard fetch state updates into deferred Promise continuations, adds request-version/unmount guards, and keeps explicit refresh/retry behavior. No lint suppression.
+- Dependency candidate updates minimatch 11.0.12 → 11.0.31, nonrecursive-glob-match 1.1.0 → 1.1.14, brace-expansion 5.1.4 → 5.1.6; root minimatch 3.1.5 unchanged. A source regression test checks the lock entries.
+- Candidate is not pushed and has no test result. JSON parsing/static dependency metadata review only. Do not close Issue #109 until exact-head CI, source review and acceptance pass.

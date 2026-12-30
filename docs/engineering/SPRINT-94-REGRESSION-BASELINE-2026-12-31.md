@@ -4,7 +4,8 @@
 **Repository:** telar-lab/hossein-mahdavi-services  
 **Parent Issue:** #94 — OPEN / NOT ACCEPTED  
 **Current active PR:** #110 — OPEN / DRAFT / UNMERGED  
-**Exact tested head:** `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`
+**Exact pushed/tested baseline head:** `4e2d32d1da4d9693e1ad59e0453392537f95b293`  
+**Detached P0 candidate (not tested):** `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0`
 
 ## 1. Sprint purpose and boundary
 
@@ -47,17 +48,26 @@ Mocks are allowed only as controlled test interception. Mock-backed browser test
 - Chromium axe WCAG 2.2 AA; Firefox/WebKit axe cases are configured as expected skips and must not be reported as passes.
 - Owner iPhone 13 Pro report is still NOT REPRODUCED until browser/version, orientation, viewport and screenshot/recording are supplied.
 
-## 4. Exact-head regression result
+## 4. Exact-head regression result — pushed baseline
 
-SHA: `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`
+SHA: `4e2d32d1da4d9693e1ad59e0453392537f95b293`
 
 | Workflow | Run | Outcome |
 |---|---:|---|
-| Documentation Quality | #52849963732 | PASS |
-| Browser Quality | #52849963773 | PASS — 104 passed / 4 skipped / 0 failed; 108 executed; artifact #18282380875 |
-| Web Quality | #52849963736 | FAIL — 65 source tests passed, then ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`; typecheck/build skipped |
+| Documentation Quality | #52853803641 | PASS |
+| Browser Quality | #52853803582 | PASS |
+| Web Quality | #52853803606 | FAIL — 65 source tests passed, then ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`; typecheck/build skipped |
 
-Dependency audit finding: minimatch 11.0.0–11.0.24, GHSA-p9q2-3w37-w9wr, MODERATE severity, nested under @typescript-eslint/typescript-estree. Investigate compatible upgrade and lockfile impact; do not ignore or blanket-force an update.
+Dependency audit on the preceding Web run identified the nested minimatch 11.0.12 advisory GHSA-p9q2-3w37-w9wr. Further advisory research also identified GHSA-j45f-28x4-x885, requiring minimatch 11.0.31 or later, and the related nonrecursive matcher dependency. The detached candidate updates minimatch to 11.0.31, @isaacs/nonrecursive-glob-match to 1.1.14 and brace-expansion to 5.1.6; the root minimatch 3.1.5 remains unchanged.
+
+### Detached candidate — not a test result
+
+Candidate SHA: `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` (parent `4e2d32d1da4d9693e1ad59e0453392537f95b293`).
+
+- Dashboard initial load is deferred through a Promise chain; refresh/retry remains explicit; stale/unmounted responses are ignored.
+- Dependency lock entries and a regression assertion are updated.
+- No local npm ci/tests or GitHub Actions run has been executed on the candidate. Treat all candidate checks as NOT RUN.
+- Exact-SHA push approval and Vercel Preview-suppression verification are required before pushing. Do not infer CI or Preview status from the previous SHA.
 
 ## 5. Definition of done for Sprint #94
 

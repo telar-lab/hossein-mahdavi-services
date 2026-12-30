@@ -28,3 +28,11 @@ No API, database, authentication, session, privacy, caching, backend or media ch
 
 ## Status
 Rebased implementation candidate prepared on `feat/109-admin-request-detail-history-filters` at base `ab560fafe1388323aa84e9ec13f5f526ed609453`; current exact candidate HEAD is `8d935a241a273e4e076fe4a454249470dfee322d`. It is not pushed, merged, deployed or released. Issue #111 remains open pending exact-head validation and review.
+
+
+## Authoritative continuation — 2026-12-31
+
+- Current pushed baseline: `4e2d32d1da4d9693e1ad59e0453392537f95b293`. Docs #52853803641 PASS; Browser #52853803582 PASS; Web #52853803606 FAIL at `react-hooks/set-state-in-effect` in dashboard initial-load effect; TypeScript/build skipped.
+- Detached candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` contains the dashboard async-effect correction, stale-response guards, dependency lock remediation and a dependency regression assertion. It is not pushed or CI-verified.
+- Dependency target: minimatch 11.0.31, nonrecursive matcher 1.1.14, brace-expansion 5.1.6; unaffected root minimatch 3.1.5 unchanged.
+- Issue #111 remains OPEN. Exact-head Web/Browser/Docs, manual rendered review, 200% zoom, assistive-technology and client/owner G4 acceptance remain required.

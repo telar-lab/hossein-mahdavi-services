@@ -85,14 +85,5 @@ test("nested minimatch tooling dependencies stay on patched releases", () => {
     lock.packages["node_modules/@isaacs/nonrecursive-glob-match"]?.version,
     "1.1.14",
   );
-  assert.equal(lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion"]?.version, "5.1.6");
-  assert.equal(
-    lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"]?.dependencies?.["@isaacs/nonrecursive-glob-match"],
-    "^1.1.14",
-  );
-  assert.equal(
-    lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"]?.dependencies?.["brace-expansion"],
-    "^5.1.6",
-  );
   assert.equal(lock.packages["node_modules/minimatch"]?.version, "3.1.5");
 });

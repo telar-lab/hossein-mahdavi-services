@@ -256,3 +256,11 @@ SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
 - PRIV/SEC/OPS: #42 remains OPEN/BLOCKING for privacy/retention, host SSR, Dama/Otragh isolation, private media, worker/provider, backup/restore, Staging, manual G4 and release approval.
 - CONTENT: #108 remains open; eight L2 articles remain non-public pending revision-bound qualified technical review and editorial approval.
 - Overall conformance remains PARTIAL. No merge or Production readiness claim.
+
+
+## P0 quality and dependency candidate — 2026-12-31
+
+- Current pushed PR #110 head `4e2d32d1da4d9693e1ad59e0453392537f95b293`: Docs #52853803641 PASS; Browser #52853803582 PASS; Web #52853803606 FAIL at dashboard effect lint. Typecheck/build did not run.
+- Detached candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` separates initial asynchronous dashboard loading from the effect's synchronous call path and adds request-version guards; no rule suppression is introduced.
+- Dependency candidate pins nested minimatch 11.0.31, @isaacs/nonrecursive-glob-match 1.1.14 and brace-expansion 5.1.6; root minimatch 3.1.5 remains unchanged. This covers the identified current advisory ranges, but npm audit must verify the full tree after exact-SHA CI.
+- Candidate is not pushed or CI-verified. DEV-05 remains pending exact-head audit/lint/typecheck/build. No acceptance or merge.

@@ -199,3 +199,11 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 - npm audit reported MODERATE minimatch GHSA-p9q2-3w37-w9wr (11.0.0–11.0.24). Track separately from the ESLint blocking failure.
 - Browser regression evidence now validates the current request workflow retry and dashboard locator assertions on this SHA; it does not establish live Laravel/MySQL/Sanctum integration, manual iOS Safari, owner-device reproduction or G4 acceptance.
 - No Preview, merge, Production, DNS/domain/alias, host or operational activation. Further push/deployment action requires exact-SHA approval.
+
+
+## Detached P0 remediation candidate — 2026-12-31
+
+- Pushed baseline remains `4e2d32d1da4d9693e1ad59e0453392537f95b293`; PR #110 is OPEN/DRAFT/UNMERGED and Sprint #94 is OPEN/NOT ACCEPTED.
+- Exact-head CI on the pushed baseline: Docs #52853803641 PASS; Browser #52853803582 PASS; Web #52853803606 FAIL at dashboard `react-hooks/set-state-in-effect` (65 source tests passed; typecheck/build skipped).
+- Prepared detached source candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` (code commit `a222a91e432509892e139ee40b0df665acaceb77` plus lock correction). It defers initial dashboard state updates to Promise continuations, adds stale-response/unmount guards, preserves explicit refresh/retry behavior, patches nested minimatch to 11.0.31 with nonrecursive matcher 1.1.14 and brace-expansion 5.1.6, and adds a lockfile regression assertion.
+- Static inspection and JSON parsing only. No local npm install/tests or exact-head GitHub Actions run. Candidate remains detached/unpushed; exact-SHA approval and Vercel Preview-suppression verification are required before push. No merge, Preview/Production, DNS, host or operational action.

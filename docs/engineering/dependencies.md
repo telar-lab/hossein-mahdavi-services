@@ -264,3 +264,11 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - DEP-RELEASE-001: #42 privacy/security/runtime/host/isolation/private-media/worker/backup/Staging/manual-G4 remains P0 blocking.
 - DEP-TRACE-001: #105 28-row requirement matrix needs review against current source paths, test IDs, exact SHA and manual/client evidence; row count is not feature completion.
 - Sprint #94 remains OPEN/NOT ACCEPTED. No Preview was created for `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862` because Web Quality failed; no merge/Production/DNS/host activation.
+
+
+## P0 dependency remediation — 2026-12-31
+
+- Current lock inspection on pushed SHA `4e2d32d1da4d9693e1ad59e0453392537f95b293` found `@typescript-eslint/typescript-estree/node_modules/minimatch@11.0.12`, `@isaacs/nonrecursive-glob-match@1.1.0` and nested `brace-expansion@5.1.4`. The top-level `minimatch@3.1.5` is a separate unaffected 3.x copy.
+- Detached lock candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` updates the nested graph to minimatch 11.0.31, nonrecursive-glob-match 1.1.14 and brace-expansion 5.1.6 with matching npm integrity strings and compatible dependency ranges. A test guards these versions.
+- Advisory research: GHSA-p9q2-3w37-w9wr is fixed from minimatch 11.0.25; the separate GHSA-j45f-28x4-x885 requires minimatch 11.0.31 or later. The related nonrecursive matcher advisory requires 1.1.11 or later; 1.1.14 is selected. References: GitHub Advisory Database / OSV and upstream package metadata.
+- npm ci, npm ls, npm audit and CI remain NOT RUN on this candidate. Do not mark DEP-ADMIN-002 resolved until exact-head workflow evidence confirms the complete dependency graph and audit.
