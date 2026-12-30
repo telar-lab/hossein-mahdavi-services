@@ -153,7 +153,7 @@ async function mockAdminWorkspaceApi(page) {
       "/admin/services": { success: true, data: [] },
       "/admin/articles": { success: true, data: [] },
       "/admin/portfolio": { success: true, data: [] },
-      "/admin/service-requests": { success: true, data: [] },
+      "/admin/service-requests": { success: true, data: [], meta: { pagination: { page: 1, per_page: 10, total: 0, last_page: 1 } } },
       "/admin/service-requests/123": {
         success: true,
         data: {
