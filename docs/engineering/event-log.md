@@ -123,3 +123,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-29 | CMS exact-head and redirect reconciliation | Verify current public CMS candidate and compare redirect lifecycle to RED-005/006 | PR #88 / PR #86 | PR #88 head 9274a45b8159268afcab156661b43775f15c7d5a; PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 | PR #88 Web #52509249281: 63/63 tests, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser #52509249268: 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS; Docs #52509249487 PASS. | Live Laravel-to-Next Staging integration is not tested. Redirect audit found article/portfolio read redirects only; service slug redirects absent; article/portfolio slug+redirect writes are not proven atomic and RED-006 cycle/collision checks are not evidenced. Full redirect acceptance remains OPEN. CMS default-off; no merge/deploy/public activation. |
+
+
+| 2026-12-30 | Admin request list/detail/history UI | Implement server-filtered request list, private detail, append-only status history, conflict-aware status transition and responsive states | Issue #109 / PR #110 | Branch feat/109-admin-request-detail-history-filters | Frontend-only candidate. API fixture tests are not live backend integration. PR #86 remains unmerged; exact-head CI pending. |
