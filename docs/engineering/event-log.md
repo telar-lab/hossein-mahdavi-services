@@ -131,3 +131,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 | 2026-12-30 | Responsive correction exact-head checkpoint | Verify PR #106 correction and current CI | Issue #104 / PR #106 | Head `5230777409807522e8e4222fb89b87c91820ecb4`; CSS fix `703f53d8fbff119d9b1c37545642c260f26d8fa4` | Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. | Initial run reproduced 320×360 overflow in all three engines; no corrected Browser pass claimed yet. |
 | 2026-12-30 | Article publication governance | Track missing qualified technical-review approval gate | Issue #108 / Issues #76, #105 | Eight current educational articles remain L2 / Pending Technical Review | CMS lacks separate qualified-review approval record; no article publication authorized. | Implement revision-bound review approval and keep public content gated. |
+
+
+| 2026-12-30 | All-route responsive regression expansion | Extend page-level reflow coverage to every public and admin route at 14 viewport widths | Issue #104 / PR #106 | Current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` | Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. | Previous short-height correction passed on intermediate head (74 passed / 4 expected skips); expanded all-route Browser result pending. PR #103 closed as superseded. |
