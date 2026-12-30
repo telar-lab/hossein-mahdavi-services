@@ -245,3 +245,14 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #88 current docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity; code head remains 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
 - New privacy, private-media and host-capability registers document actual data and remaining controls. Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced.
 - Host dossier: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups, one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and isolation remain unverified.
+
+
+## 2026-12-30 — frontend/backend integration and UX dependency update
+
+- Frontend chain: PR #79 → #87 → #88 → #91/#102; current Sprint 1 responsive work is PR #106 based on PR #102.
+- Backend/contract chain: PR #85 → #86 → #89, with first-admin bootstrap PR #93 as a separate backend continuation.
+- The two chains remain separate and unmerged. Do not treat API client code or backend feature tests as an integrated end-to-end journey.
+- CMS flag and public request-intake flag remain disabled by default. A verified API base URL, isolated non-production Laravel runtime, matching Sanctum origin/session/CSRF configuration and DB migrations are prerequisites for integration testing.
+- PR #106 corrects the reproducible 320×360 mobile menu overflow; exact-head Browser/Web checks are pending. Manual visual/device review and the owner's exact horizontal-overflow evidence remain separate.
+- Article technical-review approval is not enforced by the CMS; all eight articles remain Pending Technical Review. Track a dedicated approval gate before publication.
+- Redirect lifecycle remains incomplete under Issue #55. Issue #42 continues to block runtime/host/privacy/security/media/provider/Staging/release acceptance.
