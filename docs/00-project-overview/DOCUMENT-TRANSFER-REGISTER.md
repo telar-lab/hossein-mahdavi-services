@@ -413,3 +413,11 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - Live Laravel-to-Next integration is not tested; CMS remains default-off.
 - Redirect lifecycle audit found RED-005/RED-006 gaps: service slug redirects absent; article/portfolio mutation atomicity and collision/self-loop/cycle checks not evidenced. See the updated Public CMS Integration document and Current Handoff.
 - No merge, deployment, DNS change, live SMS, or public customer-intake activation.
+
+
+## Issue #109 admin request workflow transfer — 2026-12-30
+
+- Implementation candidate: PR #110, branch feat/109-admin-request-detail-history-filters.
+- Scope: server-filtered list, private detail, append-only history, event-scoped note, status transition conflict handling, mobile card/table layout and query-string navigation.
+- Detailed contract and limitations: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md.
+- Backend PR #86 remains separate/unmerged; no live integration or Production persistence claimed. Exact-head CI pending.
