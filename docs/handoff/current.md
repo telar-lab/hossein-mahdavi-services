@@ -854,3 +854,12 @@ The next safe engineering work remains contract/implementation reconciliation wi
 ## Preview protection readback — 2026-12-30
 
 Vercel project readback reports SSO protection enabled for `all_except_custom_domains` and password protection disabled. Use only the default `.vercel.app` Preview hostname for owner/client content review; do not use a custom domain for draft review. The query-based review routes are noindex and not linked from public navigation. No new Preview deployment was created for candidate `8d935a241a273e4e076fe4a454249470dfee322d`.
+
+
+## Latest exact-head validation handoff — 2026-12-30
+
+- Last pushed branch HEAD: `d1ccd30c31cfd3dca3d05ef72b6db9167f785789` on `feat/109-admin-request-detail-history-filters`.
+- Documentation Quality passed; Web Quality failed with 13 stale/contract-mismatched source assertions; Browser Quality failed because all eight article `sources` arrays in `src/lib/articles.ts` were missing their closing brackets, causing a Turbopack parse error at line 26.
+- Preview `dpl_Fes8fDzfxrdnhAE8Y5YFhbvxn4kP` failed its build for that parse error. Do not present it as a usable preview.
+- Remediation candidate: `eac13313c36f9045588a33bfc93e3438dd9821ac` (parent chain includes the exact pushed SHA). It includes the syntax correction, explicit dynamic rendering for CMS listing/detail routes, an accessible label for the services disclaimer, and updated source tests for the current implementation.
+- Candidate is unpushed and has not been tested by CI. Before pushing, obtain approval for this exact SHA. Do not merge, deploy to Production, change DNS/domains/aliases, or activate operational integrations.

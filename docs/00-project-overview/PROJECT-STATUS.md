@@ -930,3 +930,12 @@ Issue #111 records the next independently actionable increment under Sprint #94.
 ## Active-branch candidate checkpoint — 2026-12-30
 
 Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, directly based on active PR #110 branch head `ab560fafe1388323aa84e9ec13f5f526ed609453`. It includes the dashboard conformance work, researched service proposals, review-mode About/services/eight articles, article source mapping, homepage service-link correction, and regression tests. Candidate remains unpushed; exact-head hosted CI, rendered visual QA and G4 acceptance are pending. No merge, Preview deployment, Production deployment, DNS or operational activation occurred.
+
+
+## Exact-head CI and Preview outcome — 2026-12-30
+
+- Pushed SHA `d1ccd30c31cfd3dca3d05ef72b6db9167f785789` was verified as the branch HEAD.
+- Exact-head Documentation Quality passed. Web Quality failed at source-level tests (13 of 64 assertions failed); several assertions were stale against the current review-mode CMS routes and metadata shape. Browser Quality failed because `src/lib/articles.ts` had eight unclosed `sources` arrays; Next/Turbopack reported a parse error at line 26.
+- Vercel Preview deployment `dpl_Fes8fDzfxrdnhAE8Y5YFhbvxn4kP` for that exact SHA ended in ERROR because `npm run build` exited 1 on the same TypeScript source parse error. It was Preview-only; no Production, merge, DNS or alias action occurred.
+- A detached remediation candidate is prepared at `eac13313c36f9045588a33bfc93e3438dd9821ac`. It closes all eight article source arrays, makes CMS pages explicitly dynamic, improves the services disclaimer accessible name, and aligns source-level tests with the current implementation/review-mode boundary.
+- This remediation candidate is not pushed. Exact-head CI and a fresh Preview remain pending explicit approval of this new SHA. No local tests are claimed.
