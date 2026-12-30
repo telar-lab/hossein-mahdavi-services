@@ -11,7 +11,7 @@ The Admin UX Roadmap defines the actual Phase 1 admin navigation as Login, Dashb
 
 Therefore:
 - Core admin resources: requests, services, portfolio projects, articles, business settings.
-- Related embedded resources: service category lookup, article category lookup, portfolio image/gallery operations, shared content-media upload/attach/detach. Customer request attachments are excluded from Phase 1.
+- Related embedded resources: service category lookup, article category lookup, portfolio image/gallery operations, media upload/attach/detach, private request attachments.
 - Redirect persistence/creation is a supporting capability triggered by published slug changes; no standalone redirect-management screen is established in the current Admin UX scope.
 - Do not create separate category/media/redirect admin screens or broad CRUD APIs without an approved scope change.
 
@@ -39,6 +39,7 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | adminRequestRead | GET `/api/v1/admin/service-requests/{id}` | Request detail | Admin session | AUTH-001/002; private field allowlist |
 | adminRequestStatusChange | PATCH `/api/v1/admin/service-requests/{id}/status` | Controlled status transition + optional event note | Admin session + CSRF | ST-002–008; transition decision |
 | adminRequestHistoryRead | GET `/api/v1/admin/service-requests/{id}/history` | Append-only history | Admin session | ST-001/006/007 |
+| adminRequestAttachmentRead | GET `/api/v1/admin/service-requests/{id}/attachments/{attachmentId}` | Authenticated private attachment delivery | Admin session + per-record authorization | MED-006–009; upload/retention gates |
 | adminServiceList | GET `/api/v1/admin/services` | Search/filter/sort/paginate services | Admin session | AUTH-001; service lifecycle |
 | adminServiceCreate | POST `/api/v1/admin/services` | Create Draft/Inactive service | Admin session + CSRF | slug/content validation; publication rules |
 | adminServiceRead | GET `/api/v1/admin/services/{id}` | Read draft/published/archived service | Admin session | AUTH-001; safe 404 |
@@ -55,7 +56,7 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 | adminPortfolioPublish | POST `/api/v1/admin/portfolio/{id}/publish` | Publish only approved real work | Admin session + CSRF | publication approval + featured image/alt rules |
 | adminPortfolioUnpublish | POST `/api/v1/admin/portfolio/{id}/unpublish` | Unpublish project | Admin session + CSRF | remove public/sitemap/cache |
 | adminPortfolioArchive | POST `/api/v1/admin/portfolio/{id}/archive` | Archive project | Admin session + CSRF | retain relations/media |
-| adminPortfolioImageAttach | POST `/api/v1/admin/portfolio/{id}/images` | Attach approved shared content media with alt/caption/order | Admin session + CSRF | MED-014–020, MED-024; host/media policy |
+| adminPortfolioImageAttach | POST `/api/v1/admin/portfolio/{id}/images` | Attach approved media with alt/caption/order | Admin session + CSRF | MED-001–005 adapted; host/media policy |
 | adminPortfolioImageUpdate | PATCH `/api/v1/admin/portfolio/{id}/images/{imageId}` | Update alt/caption/order | Admin session + CSRF | ownership + ordering validation |
 | adminPortfolioImageDetach | DELETE `/api/v1/admin/portfolio/{id}/images/{imageId}` | Detach image relation, not unconditional file purge | Admin session + CSRF | reference checks; retention |
 | adminArticleList | GET `/api/v1/admin/articles` | Search/filter/sort/paginate articles | Admin session | AUTH-001; article publication |
@@ -106,7 +107,7 @@ Operation IDs below are proposed stable identifiers, not yet committed OpenAPI o
 
 - Media is selected/uploaded from service, portfolio, blog and settings workflows. UX documents do not define a standalone Media Library route or screen.
 - Media endpoints in Phase 1 should be scoped to upload/attach/update/detach required by those workflows. No general browse/search/purge media console is authorized by current scope.
-- Customer request-image uploads and all request-attachment delivery are excluded from Phase 1. Do not define request attachment endpoints, DTO fields, relations or storage.
+- Customer request attachments are a separate private-media class with stricter per-request authorization.
 
 ### 4.5 Redirects
 
