@@ -888,3 +888,13 @@ The actual last pushed feature-branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167
 - No exact-SHA Vercel Preview was found for `3571ccf...`; because Web Quality failed and the follow-up candidate is untested, no Preview was created for the new candidate.
 - Last pushed HEAD remains `3571ccf945145812d607e066418450c3e8ba8f07`. Follow-up candidate `3c73b57...` is not pushed. A new exact-SHA approval is required before any push or Preview creation for it.
 - PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation.
+
+
+## TypeScript detail-route correction — 2026-12-31
+
+- Exact-head Browser Quality #52843292221 completed with failure. Playwright did not begin: its configured `npm run build` failed during TypeScript checking.
+- The Vercel Preview for pushed SHA `3571ccf945145812d607e066418450c3e8ba8f07`, deployment `dpl_448x2QWpwLECxWTbjbnCTJXi72EA`, ended in ERROR (`lint_or_type_error`). The compiler identified two type-narrowing defects: article metadata treated `PublicArticle | { redirect_to: string }` as a published article after a compound conditional; service detail rendering treated `ServiceDraft | PublicService` as a draft based only on the separate `review` query flag. It also exposed narrow literal inference for editorial section arrays.
+- Prepared detached code candidate `5c5e22459ae1597ae54d0b3d563a51bcf66aede2`: article metadata now branches on review mode before loading/narrowing the CMS record; editorial drafts are read through typed `getArticleBySlug` returning the shared `Article` type; service detail uses the explicit `isServiceDraft` type guard for draft-only fields and rendering.
+- This candidate includes the previous source-test regex correction in its ancestry. It is not pushed and has no exact-head CI result. The Vercel error is tied only to `3571ccf...`; do not infer the new candidate is buildable until its own tests run.
+- Relative to the pushed branch baseline `3571ccf...`, the current candidate is 3 commits ahead / 0 behind with 6 changed files. No push has occurred after `3571ccf...`.
+- PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation. Exact-SHA approval is required before pushing this candidate or creating its Preview.
