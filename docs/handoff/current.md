@@ -877,3 +877,9 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Artifact #18256133459 contains three open-navigation screenshot states across Chromium, Firefox and WebKit: public menu 360px, public menu 320×360, admin navigation 360px.
 - Manually inspected Chromium public 360px, Chromium 320×360, Chromium admin 360px and WebKit 320×360: visible navigation items/actions remain inside panel bounds. At short height the lower contact action is reachable by internal panel scroll while the close control stays at the top.
 - This is not a reproduction of the owner's exact device issue. Issue #104 remains open for owner-device/browser confirmation, real iOS Safari/Android Chrome and 200% zoom/reflow/manual G4.
+
+## Request management frontend follow-up — 2026-12-30
+
+- Issue #109 / PR #110 adds list search/filter/pagination, private detail, status history, event-scoped note and conflict-aware transitions.
+- Frontend tests use fixtures only; backend PR #86 remains unmerged and live integration is not claimed.
+- Current PR #110 head 75a88493fc0f6fbfcf00116c6bd4561e47dc08bb: Web + Docs SUCCESS; Browser IN PROGRESS. See docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md on the PR #110 branch for full contract details.
