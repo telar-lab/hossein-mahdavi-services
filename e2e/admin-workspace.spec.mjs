@@ -291,6 +291,7 @@ test("admin request filters use the documented query contract and paginate serve
     });
   });
 
+  await page.setViewportSize({ width: 360, height: 844 });
   await page.goto("/admin/requests");
   await expect(page.getByRole("heading", { name: "درخواست‌های مشتریان" })).toBeVisible();
   await page.getByLabel("جست‌وجوی نام یا شماره تلفن").fill("09121234567");
@@ -301,6 +302,7 @@ test("admin request filters use the documented query contract and paginate serve
   await page.getByRole("button", { name: "اعمال فیلترها" }).click();
 
   await expect(page.getByText("DG-26000123")).toBeVisible();
+  await expect(page.locator(".admin-request-mobile-card")).toBeVisible();
   await expect.poll(() => seenQueries.some((query) =>
     query.get("search") === "09121234567" &&
     query.get("status") === "reviewing" &&
@@ -373,7 +375,7 @@ test("admin request detail shows private fields and immutable event history; ser
   await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
   await page.getByLabel("یادداشت این رویداد (اختیاری)").fill("تماس اولیه انجام شد.");
   await page.getByRole("button", { name: "ثبت تغییر وضعیت" }).click();
-  await expect(page.getByRole("alert")).toContainText("INVALID_STATUS_TRANSITION");
+  await expect(page.getByRole("alert")).toContainText("The requested status transition is not allowed.");
   await expect(page.locator(".admin-request-detail-heading .admin-badge")).toContainText("جدید");
 
   await page.getByLabel("وضعیت بعدی").selectOption("reviewing");
@@ -400,6 +402,6 @@ test("private request detail redirects an unauthenticated session to admin login
     route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ success: false, code: "UNAUTHENTICATED" }) }),
   );
   await page.goto("/admin/requests/123");
-  await expect(page).toHaveURL(/\\/admin\\/login$/);
+  await expect(page).toHaveURL(/\/admin\/login$/);
   await expect(page.getByRole("heading", { name: "ورود مدیر" })).toBeVisible();
 });
