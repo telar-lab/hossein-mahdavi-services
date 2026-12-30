@@ -5,6 +5,7 @@ import {ArticleArtwork} from "@/components/article-artwork";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {formatPublishedDate,getPublicArticles,estimateReadingMinutes} from "@/lib/public-content";
 import {articles} from "@/lib/articles";
+export const dynamic = "force-dynamic";
 type Props={searchParams:Promise<{review?:string}>};
 export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
  const review=(await searchParams).review==="1"; const list=review?[]:await getPublicArticles(); const canonical=getCanonicalUrl("/blog"); const indexing=!review&&isPublicIndexingEnabled()&&list.length>0;

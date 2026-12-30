@@ -6,6 +6,7 @@ import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {estimateReadingMinutes,formatPublishedDate,getPublicArticle,getPublicArticles} from "@/lib/public-content";
 import {getPublicSitePresentation} from "@/lib/public-content";
 import {articles} from "@/lib/articles";
+export const dynamic = "force-dynamic";
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{review?:string}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
  const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1"; const draft=review?articles.find(x=>x.slug===slug):null; const item=review?null:await getPublicArticle(slug);

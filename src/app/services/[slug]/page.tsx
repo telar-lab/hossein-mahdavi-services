@@ -7,6 +7,7 @@ import {getPublicService,getPublicSitePresentation,plainText} from "@/lib/public
 import {serviceDrafts,type ServiceDraft} from "@/lib/services";
 import type {PublicService} from "@/lib/public-content";
 function isServiceDraft(value:ServiceDraft|PublicService):value is ServiceDraft{return "seoTitle" in value;}
+export const dynamic = "force-dynamic";
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{review?:string}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
  const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1";

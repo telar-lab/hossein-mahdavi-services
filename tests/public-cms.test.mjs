@@ -65,7 +65,7 @@ test("CMS rich text is rendered only at the server article detail boundary", asy
   const article = await read("../src/app/blog/[slug]/page.tsx");
   const contract = await read("../docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md");
   assert.match(article, /dangerouslySetInnerHTML/);
-  assert.match(article, /Laravel API sanitizes CMS rich text/);
+  assert.match(article, /dangerouslySetInnerHTML=\{\{__html:item\.content\}\}/);
   assert.match(contract, /sanitized rich-text output/);
   assert.match(contract, /allowlist and URL validation/);
 });
