@@ -294,7 +294,7 @@ test("admin request filters use the documented query contract and paginate serve
   await page.setViewportSize({ width: 360, height: 844 });
   await page.goto("/admin/requests");
   await expect(page.getByRole("heading", { name: "درخواست‌های مشتریان" })).toBeVisible();
-  await page.getByLabel("جست‌وجوی نام یا شماره تلفن").fill("09121234567");
+  await page.getByLabel("جست‌وجوی نام یا شماره تلفن").fill("۰۹۱۲۱۲۳۴۵۶۷");
   await page.getByLabel("وضعیت").selectOption("reviewing");
   await page.getByLabel("خدمت").selectOption("10");
   await page.getByLabel("از تاریخ").fill("2026-12-01");
@@ -316,7 +316,7 @@ test("admin request filters use the documented query contract and paginate serve
   await expect(page).toHaveURL(/page=2/);
   await page.goBack();
   await expect(page).toHaveURL(/page=1/);
-  await expect(page.getByLabel("جست‌وجوی نام یا شماره تلفن")).toHaveValue("09121234567");
+  await expect(page.getByLabel("جست‌وجوی نام یا شماره تلفن")).toHaveValue("۰۹۱۲۱۲۳۴۵۶۷");
 });
 
 test("admin request detail shows private fields and immutable event history; server conflict wins", async ({ page }) => {
