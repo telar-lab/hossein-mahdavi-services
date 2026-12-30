@@ -794,3 +794,13 @@ Exact-head evidence:
 **New cross-branch finding — RED-005 / RED-006:** Current Backend PR #86 supports public 301 redirect reads for articles and portfolio projects, but not services. Service slug updates do not persist redirects. Article and portfolio slug updates also do not yet demonstrate atomic resource+redirect persistence or the required collision/self-loop/cycle checks. Full redirect lifecycle acceptance is therefore OPEN. The finding is recorded in `docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md` and must be corrected and regression-tested in the Backend/Web dependency chain before S1 can be closed.
 
 The next safe engineering work remains contract/implementation reconciliation within the approved issue boundaries. Media upload/delivery remains blocked by owner-approved numeric policy and verified private-host storage. Issue #42 remains OPEN/BLOCKING.
+
+
+## Issue #109 — admin request workflow continuation — 2026-12-30
+
+- Frontend PR #110 adds request search/filter/sort/pagination with query-string state, private detail route, status history and server-authoritative transitions.
+- Status graph mirrors backend candidate policy; 409 refreshes server detail/history. Event note is only a status-history note; no general admin notes.
+- Customer request attachments remain excluded; no public tracking lookup, CRM or technician/scheduling scope.
+- Backend contract endpoints exist in separate unmerged PR #86. Browser fixtures do not prove live integration/persistence.
+- Detailed scope and API boundary: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md.
+- Exact-head CI pending; keep PR #110 Draft until Web/Browser/Docs pass.
