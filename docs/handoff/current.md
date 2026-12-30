@@ -804,3 +804,12 @@ The next safe engineering work remains contract/implementation reconciliation wi
 - Backend contract endpoints exist in separate unmerged PR #86. Browser fixtures do not prove live integration/persistence.
 - Detailed scope and API boundary: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md.
 - Exact-head CI pending; keep PR #110 Draft until Web/Browser/Docs pass.
+
+
+## Retry acceptance remediation candidate — 2026-12-30
+
+- Review finding on PR #110: detail and history failures had no independent in-page retry; failed older-history pagination needed to preserve already-rendered events.
+- Candidate source change separates detail/history errors, adds detail retry and history retry with the failed page/append mode retained. Existing history is only replaced/appended after a successful response.
+- Added Playwright cases for transient initial detail failure, transient initial history failure, and failed older-page load followed by retry while preserving the first page.
+- These changes are prepared as an unreferenced Git commit candidate from exact base 05cc4c7235a3a1df022302610a4181f2f4e6acff. They have **not** been pushed to the branch; no Preview/deployment has been triggered.
+- Local lint/typecheck/Playwright execution is unavailable in this session. Exact-head CI and source review remain mandatory before acceptance; do not mark Issue #109 or Sprint #94 complete.

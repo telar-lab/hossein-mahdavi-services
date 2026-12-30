@@ -408,3 +408,107 @@ test("private request detail redirects an unauthenticated session to admin login
   await expect(page).toHaveURL(/\/admin\/login$/);
   await expect(page.getByRole("heading", { name: "ورود مدیر" })).toBeVisible();
 });
+
+
+test("admin request detail can retry after a transient initial detail failure", async ({ page }) => {
+  let detailAttempts = 0;
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123", (route) => {
+    detailAttempts += 1;
+    if (detailAttempts === 1) {
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ success: false, message: "Temporary detail outage" }) });
+    }
+    return route.fulfill({
+      status: 200, contentType: "application/json",
+      body: JSON.stringify({ success: true, data: {
+        id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+        service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+        address: "خیابان نمونه، پلاک ۱۲", description: "شرح درخواست", preferred_contact_time: null,
+        status: "new", created_at: "2026-12-29T08:30:00Z",
+      } }),
+    });
+  });
+  await page.route("**/api/v1/admin/service-requests/123/history**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: [], meta: { pagination: { page: 1, per_page: 20, total: 0, last_page: 1 } } }) }),
+  );
+
+  await page.goto("/admin/requests/123");
+  await expect(page.getByRole("alert")).toContainText("Temporary detail outage");
+  await page.getByRole("button", { name: "تلاش دوباره برای دریافت جزئیات" }).click();
+  await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
+  await expect(page.getByText("مشتری نمونه")).toBeVisible();
+  expect(detailAttempts).toBe(2);
+});
+
+test("admin request history can retry its initial load independently", async ({ page }) => {
+  let historyAttempts = 0;
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: {
+      id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+      service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+      address: null, description: null, preferred_contact_time: null, status: "new", created_at: "2026-12-29T08:30:00Z",
+    } }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123/history**", (route) => {
+    historyAttempts += 1;
+    if (historyAttempts === 1) {
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ success: false, message: "Temporary history outage" }) });
+    }
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
+      success: true, data: [{ id: "900", old_status: null, new_status: "new", actor_type: "system", actor_user_id: null, actor_label_snapshot: "سامانه", note: null, created_at: "2026-12-29T08:30:00Z" }],
+      meta: { pagination: { page: 1, per_page: 20, total: 1, last_page: 1 } },
+    }) });
+  });
+
+  await page.goto("/admin/requests/123");
+  await expect(page.getByRole("heading", { name: "جزئیات درخواست" })).toBeVisible();
+  await expect(page.getByRole("alert")).toContainText("Temporary history outage");
+  await page.getByRole("button", { name: "تلاش دوباره برای دریافت تاریخچه" }).click();
+  await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
+  expect(historyAttempts).toBe(2);
+});
+
+test("failed older-history pagination preserves loaded events and retries the same page", async ({ page }) => {
+  let historyAttempts = 0;
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: {
+      id: "123", request_reference: "DG-26000123", full_name: "مشتری نمونه", phone: "+989121234567",
+      service_id: "10", service_title: "تعمیر کولر گازی", city: "ساری", area: "مرکز",
+      address: null, description: null, preferred_contact_time: null, status: "new", created_at: "2026-12-29T08:30:00Z",
+    } }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests/123/history**", (route) => {
+    historyAttempts += 1;
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("page") === "2" && historyAttempts === 2) {
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ success: false, message: "Older history unavailable" }) });
+    }
+    const pageNumber = Number(url.searchParams.get("page") || "1");
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
+      success: true,
+      data: pageNumber === 1
+        ? [{ id: "900", old_status: null, new_status: "new", actor_type: "system", actor_user_id: null, actor_label_snapshot: "سامانه", note: null, created_at: "2026-12-29T08:30:00Z" }]
+        : [{ id: "899", old_status: "new", new_status: "reviewing", actor_type: "admin", actor_user_id: "1", actor_label_snapshot: "مدیر", note: null, created_at: "2026-12-28T08:30:00Z" }],
+      meta: { pagination: { page: pageNumber, per_page: 20, total: 2, last_page: 2 } },
+    }) });
+  });
+
+  await page.goto("/admin/requests/123");
+  await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "نمایش رویدادهای قدیمی‌تر" }).click();
+  await expect(page.getByRole("alert")).toContainText("Older history unavailable");
+  await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
+  await expect(page.getByText("مدیر", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "تلاش دوباره برای دریافت تاریخچه" }).click();
+  await expect(page.getByText("مدیر", { exact: true })).toBeVisible();
+  await expect(page.getByText("سامانه", { exact: true })).toBeVisible();
+  expect(historyAttempts).toBe(3);
+});

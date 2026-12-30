@@ -55,16 +55,29 @@ export default function AdminRequestDetailPage() {
   const [loadingHistory, setLoadingHistory] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [detailError, setDetailError] = useState("");
+  const [historyError, setHistoryError] = useState("");
+  const [historyRetry, setHistoryRetry] = useState<{ page: number; append: boolean } | null>(null);
   const [success, setSuccess] = useState("");
 
   const loadDetail = useCallback(async () => {
-    const response = await adminApi<{ data: RequestDetail }>("/admin/service-requests/" + encodeURIComponent(id));
-    setDetail(response.data);
-    setSelectedStatus("");
+    setLoading(true);
+    setDetailError("");
+    try {
+      const response = await adminApi<{ data: RequestDetail }>("/admin/service-requests/" + encodeURIComponent(id));
+      setDetail(response.data);
+      setSelectedStatus("");
+    } catch (reason) {
+      setDetailError(errorMessage(reason));
+    } finally {
+      setLoading(false);
+    }
   }, [id]);
 
   const loadHistory = useCallback(async (page = 1, append = false) => {
     setLoadingHistory(true);
+    setHistoryError("");
+    setHistoryRetry(null);
     try {
       const response = await adminApi<{ data: HistoryEvent[]; meta: { pagination: Pagination } }>(
         "/admin/service-requests/" + encodeURIComponent(id) + "/history?page=" + page + "&per_page=20",
@@ -72,22 +85,16 @@ export default function AdminRequestDetailPage() {
       setHistory((current) => append ? [...current, ...response.data] : response.data);
       setHistoryPagination(response.meta.pagination);
     } catch (reason) {
-      setError(errorMessage(reason));
+      setHistoryError(errorMessage(reason));
+      setHistoryRetry({ page, append });
     } finally {
       setLoadingHistory(false);
     }
   }, [id]);
 
   const load = useCallback(async () => {
-    setLoading(true);
     setError("");
-    try {
-      await Promise.all([loadDetail(), loadHistory(1, false)]);
-    } catch (reason) {
-      setError(errorMessage(reason));
-    } finally {
-      setLoading(false);
-    }
+    await Promise.all([loadDetail(), loadHistory(1, false)]);
   }, [loadDetail, loadHistory]);
 
   useEffect(() => { void Promise.resolve().then(load); }, [load]);
@@ -117,7 +124,8 @@ export default function AdminRequestDetailPage() {
   if (loading) return <section className="admin-card admin-empty" role="status">در حال دریافت جزئیات درخواست…</section>;
   if (!detail) return (
     <>
-      <div className="admin-alert admin-alert-error" role="alert">{error || "درخواست موردنظر پیدا نشد یا دسترسی به آن امکان‌پذیر نیست."}</div>
+      <div className="admin-alert admin-alert-error" role="alert">{detailError || "درخواست موردنظر پیدا نشد یا دسترسی به آن امکان‌پذیر نیست."}</div>
+      {detailError ? <button className="admin-button" type="button" onClick={() => void loadDetail()} disabled={loading}>{loading ? "در حال تلاش دوباره…" : "تلاش دوباره برای دریافت جزئیات"}</button> : null}
       <Link className="admin-button admin-button-secondary" href="/admin/requests">بازگشت به فهرست درخواست‌ها</Link>
     </>
   );
@@ -135,6 +143,14 @@ export default function AdminRequestDetailPage() {
       </header>
 
       {error ? <div className="admin-alert admin-alert-error" role="alert">{error}</div> : null}
+      {detailError ? (
+        <div className="admin-alert admin-alert-error" role="alert">
+          <p>{detailError}</p>
+          <button className="admin-button admin-button-secondary" type="button" onClick={() => void loadDetail()} disabled={loading}>
+            {loading ? "در حال تلاش دوباره…" : "تلاش دوباره برای دریافت جزئیات"}
+          </button>
+        </div>
+      ) : null}
       {success ? <div className="admin-alert admin-alert-success" role="status">{success}</div> : null}
 
       <section className="admin-card admin-request-detail-card">
@@ -176,7 +192,15 @@ export default function AdminRequestDetailPage() {
       <section className="admin-card admin-request-history-card">
         <div className="admin-request-results-head"><h2>تاریخچه تغییر وضعیت</h2><span className="admin-muted">{historyPagination.total} رویداد</span></div>
         {loadingHistory && history.length === 0 ? <div className="admin-empty" role="status">در حال دریافت تاریخچه…</div> : null}
-        {!loadingHistory && history.length === 0 ? <div className="admin-empty">رویدادی برای نمایش وجود ندارد.</div> : null}
+        {historyError ? (
+          <div className="admin-alert admin-alert-error" role="alert">
+            <p>{historyError}</p>
+            <button className="admin-button admin-button-secondary" type="button" onClick={() => historyRetry && void loadHistory(historyRetry.page, historyRetry.append)} disabled={loadingHistory || !historyRetry}>
+              {loadingHistory ? "در حال تلاش دوباره…" : "تلاش دوباره برای دریافت تاریخچه"}
+            </button>
+          </div>
+        ) : null}
+        {!loadingHistory && !historyError && history.length === 0 ? <div className="admin-empty">رویدادی برای نمایش وجود ندارد.</div> : null}
         {history.length > 0 ? (
           <ol className="admin-request-timeline">
             {history.map((event) => (
@@ -194,7 +218,7 @@ export default function AdminRequestDetailPage() {
             ))}
           </ol>
         ) : null}
-        {historyPagination.page < historyPagination.last_page ? (
+        {historyPagination.page < historyPagination.last_page && !historyError ? (
           <button className="admin-button admin-button-secondary" type="button" onClick={() => void loadHistory(historyPagination.page + 1, true)} disabled={loadingHistory}>
             {loadingHistory ? "در حال دریافت…" : "نمایش رویدادهای قدیمی‌تر"}
           </button>

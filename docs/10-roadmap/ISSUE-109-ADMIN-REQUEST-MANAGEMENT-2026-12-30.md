@@ -58,3 +58,12 @@ Event notes belong only to a status-history event. There is no general admin-not
 PR #110 tests server-side search/filter/date bounds/pagination, query-string restoration and browser back navigation, private detail fields/history, status conflict and successful event append, unauthenticated detail redirect, and responsive document/body width at mobile/tablet/desktop.
 
 A successful Browser Quality run proves these frontend flows against fixtures only. PR #86 remains a separate unmerged backend candidate. Do not claim integrated persistence until the backend branch is merged, deployed to a controlled environment and the same flows are tested end-to-end.
+
+
+## Retry acceptance remediation candidate — 2026-12-30
+
+- Review finding on PR #110: detail and history failures had no independent in-page retry; failed older-history pagination needed to preserve already-rendered events.
+- Candidate source change separates detail/history errors, adds detail retry and history retry with the failed page/append mode retained. Existing history is only replaced/appended after a successful response.
+- Added Playwright cases for transient initial detail failure, transient initial history failure, and failed older-page load followed by retry while preserving the first page.
+- These changes are prepared as an unreferenced Git commit candidate from exact base 05cc4c7235a3a1df022302610a4181f2f4e6acff. They have **not** been pushed to the branch; no Preview/deployment has been triggered.
+- Local lint/typecheck/Playwright execution is unavailable in this session. Exact-head CI and source review remain mandatory before acceptance; do not mark Issue #109 or Sprint #94 complete.
