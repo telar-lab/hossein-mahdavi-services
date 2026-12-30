@@ -236,3 +236,13 @@ Overall conformance remains PARTIAL. No Production readiness claim is made.
 - Private media remains unavailable until private path, scan, processing, publication, retention and restore gates pass.
 
 SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
+
+
+## Requirement traceability and mobile navigation — 2026-12-30
+
+- GOV-TRACE-01: 28/28 Phase 1 requirements are now mapped to source, candidate PR, evidence and next action in the Issue #105 matrix. This is traceability coverage only, not implementation completion.
+- UX-NAV-01: the initial PR #106 Browser Quality run reproduced a mobile menu short-height overflow at 320×360 in Chromium, Firefox and WebKit (panel bottom 400px). A bounded max-height/internal-scroll/sticky-heading fix is committed at `703f53d8fbff119d9b1c37545642c260f26d8fa4`; exact-head Browser/Web validation pending.
+- UX-NAV-02: horizontal item geometry checks and responsive admin navigation checks passed in the initial run, but the owner-reported horizontal clipping on their device remains not reproduced and requires device/browser/screenshot evidence.
+- GOV-CONTENT-01: qualified technical-review approval is not enforced in the CMS; all eight educational articles remain Pending Technical Review. No public publication is authorized until a controlled approval gate is in place.
+- DEV-INTEGRATION-01: frontend and Laravel backend candidate branches are separate/unmerged; no live frontend-to-API integration claim. CMS and public intake remain disabled by default.
+- SEC/PRIV/OPS controls remain PARTIAL under Issue #42; no Production readiness claim.
