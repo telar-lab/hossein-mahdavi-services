@@ -278,3 +278,10 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #106 head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality SUCCESS; Browser Quality still running.
 - All public/admin routes now use seven representative widths; public menu item geometry retains 10 widths and admin navigation geometry retains 12 widths.
 - The earlier 14-width per-route loop timed out at the Playwright test limit due to navigation volume, not a reported layout assertion. Do not increase test timeout to mask the issue; keep the balanced matrix and rerun.
+
+
+## PR #106 per-route responsive validation — 2026-12-30
+
+- Current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality SUCCESS; Browser Quality running.
+- The combined admin route loop exceeded its per-test timeout in Firefox; it is now split into one test per admin route while preserving seven representative widths.
+- The 320×360 short-height CSS correction passed on an intermediate head; exact latest Browser validation remains required.
