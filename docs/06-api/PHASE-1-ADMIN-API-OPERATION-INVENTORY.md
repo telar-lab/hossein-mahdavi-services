@@ -175,9 +175,9 @@ The field-level contract uses featured-media references across services, portfol
 | Candidate operation ID | Method / path or layer | Auth / protection | Coverage |
 |---|---|---|---|
 | `adminMediaUpload` | POST `/api/v1/admin/media` | Admin session + CSRF + approved upload rate/size limits | Uploads shared content media only; stores it private and returns opaque id plus safe metadata. Resource attachment validates relation compatibility. Request attachments are excluded. No media-library CRUD/purge screen. |
-| `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers public content media only; never staged files or private request attachments. |
+| `publicMediaRead` | Public delivery layer; exact URL strategy pending host review | Public read only when referenced by published/eligible content | Delivers approved public content media only; never staged or draft files. Customer request-file delivery is excluded from Phase 1. |
 | Resource create/update operations | Existing service, portfolio, article and settings operations | Admin session + CSRF | Validate media class/eligibility and attach the media reference transactionally with the resource mutation. |
-| `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | Request attachments remain a separate private class; direct multipart only if owner-approved and verified host limits allow it. Do not route through admin media upload. |
+| `publicServiceRequestCreate` | Existing POST `/api/v1/service-requests` | Public + rate limit + idempotency | JSON-only request submission for approved Phase 1 fields; no multipart body, customer attachment field, upload token or customer file storage. |
 | `publicRedirectResolve` | Next.js server/route layer | Public read | Resolve safe same-site redirects created atomically by published resource slug changes; not a Laravel CRUD endpoint by default. |
 
 Portfolio gallery attach/update/detach operations remain relation operations. Detach never means physical media deletion. The full lifecycle and candidate test additions are specified in `PHASE-1-MEDIA-AND-REDIRECT-OPERATION-COVERAGE.md`.
@@ -188,7 +188,7 @@ Redirect creation is a side effect of a published service/portfolio/article slug
 
 - Operation-to-field/test coverage supplement: documented in PR #56.
 - Shared admin content-media upload operation identified: candidate only.
-- Public media delivery and private request attachment boundaries clarified: proposal only.
+- Public content-media delivery is relation/publication-aware; customer request attachments are excluded from Phase 1.
 - Redirect mutation atomicity clarified: proposal only.
 - OpenAPI, endpoints, migrations, tests and host validation: not created or executed.
 - Owner/host approval: none implied.
