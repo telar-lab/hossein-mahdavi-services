@@ -71,6 +71,24 @@ test("mobile navigation opens by keyboard, closes on Escape and follows links", 
   await expect(panel).toBeHidden();
 });
 
+test("mobile navigation panel stays fully inside the viewport across narrow phone widths", async ({ page }) => {
+  for (const width of [320, 360, 375, 390, 414]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const toggle = page.locator(".mobile-menu-toggle");
+    const panel = page.locator("#mobile-primary-navigation");
+    await toggle.click();
+    await expect(panel).toBeVisible();
+
+    const bounds = await panel.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, width: rect.width, viewport: document.documentElement.clientWidth };
+    });
+    expect(bounds.left, `Mobile menu left edge at ${width}px`).toBeGreaterThanOrEqual(0);
+    expect(bounds.right, `Mobile menu right edge at ${width}px`).toBeLessThanOrEqual(bounds.viewport);
+  }
+});
+
 test("public routes meet automated WCAG 2.2 AA axe checks", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "Axe accessibility scan runs once in Chromium.");
   for (const route of publicRoutes) {
