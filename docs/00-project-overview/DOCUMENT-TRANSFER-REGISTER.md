@@ -413,3 +413,12 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - Live Laravel-to-Next integration is not tested; CMS remains default-off.
 - Redirect lifecycle audit found RED-005/RED-006 gaps: service slug redirects absent; article/portfolio mutation atomicity and collision/self-loop/cycle checks not evidenced. See the updated Public CMS Integration document and Current Handoff.
 - No merge, deployment, DNS change, live SMS, or public customer-intake activation.
+
+
+## Requirement matrix and responsive continuation transfer — 2026-12-30
+
+- New authoritative traceability artifact: `docs/10-roadmap/PHASE-1-REQUIREMENT-IMPLEMENTATION-MATRIX-2026-12-30.md`, tracked by Issue #105 / PR #107.
+- 28/28 requirement rows assessed; 0/28 evidenced as Production-accepted by this assessment. The 100% number means only that every identified requirement row has a status/evidence assessment.
+- Public frontend/admin and Laravel backend are separate Draft/open/unmerged PR chains. API-client/UI tests and backend tests do not establish live integration.
+- Issue #104 / PR #106: first Browser Quality run #52783166681 reproduced the short-viewport menu overflow across Chromium/Firefox/WebKit (320×360 viewport; panel bottom 400px). Fix committed at `703f53d8fbff119d9b1c37545642c260f26d8fa4`; exact-head Browser/Web validation pending.
+- Preserve the accepted Home composition; manual G4 and client acceptance remain open. No merge, Staging/Production, DNS, customer intake or live SMS.
