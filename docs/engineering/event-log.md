@@ -143,3 +143,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2026-12-30 | Responsive route matrix and navigation screenshot evidence | Verify all public/admin route reflow and capture open public/admin navigation states | Issue #104 / PR #106 | Validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`; current `15e87d6495f9c0300c482293ed05ec22fd4b4940` | Validated head Web+Browser SUCCESS (95 passed / 4 expected skips). Current head Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS. Owner-device visual acceptance remains open. |
+
+
+| 2026-12-30 | Open navigation screenshot verification | Capture and visually inspect public/admin open-navigation states, including 320×360 short viewport | Issue #104 / PR #106 | Head `15e87d6495f9c0300c482293ed05ec22fd4b4940` | Web #52788386794 SUCCESS; Browser #52788386787 SUCCESS (95 passed / 4 expected skips). Artifact #18256133459. Selected Chromium and WebKit screenshots visually inspected; panel content stays within bounds. Owner-device issue and manual mobile/zoom acceptance remain open. |
