@@ -199,19 +199,24 @@ test("every authenticated admin module renders its initial state with isolated A
   await mockAdminWorkspaceApi(page);
 
   const modules = [
-    { path: "/admin", heading: "داشبورد" },
-    { path: "/admin/requests", heading: "درخواست‌های مشتریان" },
-    { path: "/admin/services", heading: "خدمات" },
-    { path: "/admin/articles", heading: "مقالات" },
-    { path: "/admin/portfolio", heading: "نمونه‌کارها" },
-    { path: "/admin/notifications", heading: "اعلان‌ها و پیامک" },
-    { path: "/admin/settings", heading: "تنظیمات کسب‌وکار" },
+    { path: "/admin", heading: "داشبورد", ready: "کل درخواست‌ها" },
+    { path: "/admin/requests", heading: "درخواست‌های مشتریان", ready: "درخواستی برای نمایش وجود ندارد." },
+    { path: "/admin/services", heading: "خدمات", ready: "هنوز خدمتی ثبت نشده است." },
+    { path: "/admin/articles", heading: "مقالات", ready: "مقاله‌ای ثبت نشده است." },
+    { path: "/admin/portfolio", heading: "نمونه‌کارها", ready: "نمونه‌کاری ثبت نشده است." },
+    { path: "/admin/notifications", heading: "اعلان‌ها و پیامک", ready: "انتخاب نشده" },
+    { path: "/admin/settings", heading: "تنظیمات کسب‌وکار", ready: "نام کسب‌وکار" },
   ];
 
   for (const module of modules) {
     await page.goto(module.path);
     await expect(page.locator("main.admin-root")).toBeVisible();
     await expect(page.getByRole("heading", { name: module.heading, exact: true })).toBeVisible();
+    if (module.path === "/admin/settings") {
+      await expect(page.getByLabel(module.ready)).toHaveValue("Dama Gostar");
+    } else {
+      await expect(page.getByText(module.ready, { exact: false }).first()).toBeVisible();
+    }
     await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
     await expect(page.locator(".site-header, .site-footer")).toHaveCount(0);
     await expect(page.getByRole("alert")).toHaveCount(0);
