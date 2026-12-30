@@ -794,3 +794,29 @@ Exact-head evidence:
 **New cross-branch finding — RED-005 / RED-006:** Current Backend PR #86 supports public 301 redirect reads for articles and portfolio projects, but not services. Service slug updates do not persist redirects. Article and portfolio slug updates also do not yet demonstrate atomic resource+redirect persistence or the required collision/self-loop/cycle checks. Full redirect lifecycle acceptance is therefore OPEN. The finding is recorded in `docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md` and must be corrected and regression-tested in the Backend/Web dependency chain before S1 can be closed.
 
 The next safe engineering work remains contract/implementation reconciliation within the approved issue boundaries. Media upload/delivery remains blocked by owner-approved numeric policy and verified private-host storage. Issue #42 remains OPEN/BLOCKING.
+
+
+## Current continuation — requirement reconciliation and responsive navigation correction — 2026-12-30
+
+### Requirement traceability
+
+- New matrix: `docs/10-roadmap/PHASE-1-REQUIREMENT-IMPLEMENTATION-MATRIX-2026-12-30.md`.
+- Tracking: Issue #105; draft PR #107.
+- 28/28 requirement rows assessed for traceability (not completion). No Production-accepted feature or live integrated frontend-to-Laravel flow is claimed.
+- Public frontend/admin and Laravel backend remain separate Draft PR chains. CMS and public intake are fail-closed by default. PR #86 is a tested Laravel candidate, not an absent backend; it remains unmerged and unintegrated.
+- Transactional SMS is a later owner-authorized Phase 1 addition but still fail-closed. No provider/credentials/sender line/live send; worker PR #89 has empty provider registry and deny-all delivery guard.
+- Request-image attachments are excluded. The eight articles remain Pending Technical Review and CMS lacks an enforceable qualified-review approval record. Redirect lifecycle gaps remain open.
+- Historical technical estimate: approximately 75–80%; not a release-readiness metric.
+
+### Responsive navigation — Issue #104 / PR #106
+
+- PR #103 was a stale branch based on an earlier Sprint 1 snapshot and is not the base for new work.
+- PR #106 is based on the latest PR #102 exact head `fa634367fa52053fc4ce6d32e9de144da2d89c76`.
+- First Browser Quality run #52783166681 reproduced a short-height menu overflow in Chromium, Firefox and WebKit: at 320×360, panel bottom was 400px (40px outside viewport). Public item-width and admin-nav geometry checks passed.
+- CSS correction on PR #106 head `703f53d8fbff119d9b1c37545642c260f26d8fa4` adds dynamic viewport max-height, internal scroll, scroll containment and sticky heading/close control.
+- Corrected Browser Quality and Web Quality runs are in progress at this handoff. Do not claim the correction passed until exact-head workflows finish.
+- Owner's exact horizontal overflow report remains not reproduced pending device/browser/screenshot evidence. Manual visual review, real iOS Safari/Android Chrome and 200% zoom/reflow remain open.
+
+### Non-negotiable boundaries
+
+No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake activation or live admin-account operation is implied. Preserve the client-reviewed Home composition. Keep PRs Draft until exact-head CI, cross-branch integration, G4 and client acceptance gates are satisfied.
