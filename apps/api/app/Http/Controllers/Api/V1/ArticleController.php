@@ -23,6 +23,14 @@ final class ArticleController
 
     public function publicIndex(Request $request): JsonResponse
     {
+        if (! config('content_review.public_cms_enabled', false)) {
+            return response()->json([
+                'success' => true,
+                'data' => [],
+                'meta' => ['pagination' => ['page' => 1, 'per_page' => 10, 'total' => 0, 'last_page' => 1]],
+            ])->header('Cache-Control', 'no-store');
+        }
+
         $validated = $this->query($request, ['page', 'per_page', 'search', 'sort_by', 'sort_direction', 'category_id', 'published_from', 'published_to'], ['published_at', 'title', 'updated_at']);
         $builder = Article::query()->with('category')
             ->where('status', 'published')
@@ -45,6 +53,10 @@ final class ArticleController
 
     public function publicShow(string $slug): JsonResponse
     {
+        if (! config('content_review.public_cms_enabled', false)) {
+            return $this->error('Article not found.', 'NOT_FOUND', 404, false);
+        }
+
         $article = Article::query()->with('category')->where('slug', $slug)
             ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())
             ->whereNotNull('content_revision_hash')
@@ -74,6 +86,10 @@ final class ArticleController
 
     public function publicCategories(): JsonResponse
     {
+        if (! config('content_review.public_cms_enabled', false)) {
+            return response()->json(['success' => true, 'data' => []])->header('Cache-Control', 'no-store');
+        }
+
         $categories = ArticleCategory::query()->where('is_active', true)
             ->whereHas('articles', fn (Builder $query) => $query->where('status', 'published')
                 ->whereNotNull('published_at')->where('published_at', '<=', now())

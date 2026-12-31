@@ -197,6 +197,7 @@ final class ArticlePortfolioContentTest extends TestCase
 
     public function test_legacy_published_article_without_current_approvals_is_not_public(): void
     {
+        config(['content_review.public_cms_enabled' => true]);
         Article::query()->create([
             'title' => 'مقاله قدیمی بدون تأیید', 'slug' => 'legacy-unapproved',
             'summary' => 'خلاصه', 'content' => '<p>متن</p>',
@@ -205,6 +206,25 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $this->getJson('/api/v1/articles')->assertOk()->assertJsonCount(0, 'data');
         $this->getJson('/api/v1/articles/legacy-unapproved')->assertNotFound();
+    }
+
+    public function test_public_cms_api_is_disabled_by_default_even_for_approved_records(): void
+    {
+        config(['content_review.public_cms_enabled' => false]);
+        $article = Article::query()->create([
+            'title' => 'مقاله تأییدشده', 'slug' => 'cms-disabled',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
+        $article->forceFill([
+            'content_revision_hash' => $revision,
+            'technical_review_approved_revision_hash' => $revision,
+            'editorial_approved_revision_hash' => $revision,
+        ])->save();
+
+        $this->getJson('/api/v1/articles')->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/articles/cms-disabled')->assertNotFound();
     }
 
     public function test_review_policy_fails_closed_when_no_technical_reviewer_is_configured(): void
@@ -314,6 +334,7 @@ final class ArticlePortfolioContentTest extends TestCase
     private function configureReviewers(User $user): void
     {
         config([
+            'content_review.public_cms_enabled' => true,
             'content_review.technical_reviewer_user_ids' => [$user->id],
             'content_review.editorial_approver_user_ids' => [$user->id],
         ]);
@@ -321,6 +342,7 @@ final class ArticlePortfolioContentTest extends TestCase
 
     private function approveArticleForPublicRead(Article $article): void
     {
+        config(['content_review.public_cms_enabled' => true]);
         $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
         $article->forceFill([
             'content_revision_hash' => $revision,
