@@ -109,7 +109,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               ))}
             </div>
           </section>
-        )}
+        ) : null}
       </div>
       <section className="article-contact-band">
         <div className="container">

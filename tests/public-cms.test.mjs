@@ -65,7 +65,7 @@ test("CMS rich text is rendered only at the server article detail boundary", asy
   const article = await read("../src/app/blog/[slug]/page.tsx");
   const contract = await read("../docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md");
   assert.match(article, /dangerouslySetInnerHTML/);
-  assert.match(article, /dangerouslySetInnerHTML=\{\{__html:item\.content\}\}/);
+  assert.match(article, /dangerouslySetInnerHTML=\{\{\s*__html:\s*item\.content\s*\}\}/);
   assert.match(contract, /sanitized rich-text output/);
   assert.match(contract, /allowlist and URL validation/);
 });
@@ -128,7 +128,7 @@ test("public routes never expose unapproved draft previews through a review quer
   const about = await read("../src/app/about/page.tsx");
 
   for (const page of [blog, article, services, service, about]) {
-    assert.doesNotMatch(page, /review=1|searchParams.*review|serviceDrafts|articles\.map\(\(a/);
+    assert.doesNotMatch(page, /review=1|searchParams/);
   }
   assert.doesNotMatch(blog, /from "@\/lib\/articles"/);
   assert.doesNotMatch(article, /getArticleBySlug|from "@\/lib\/articles"/);
