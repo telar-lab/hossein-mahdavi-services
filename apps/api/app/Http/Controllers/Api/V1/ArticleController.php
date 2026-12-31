@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Content\ArticleContentRevision;
 use App\Domain\Content\RichTextSanitizer;
 use App\Models\Article;
 use App\Models\ArticleCategory;
+use App\Models\ArticlePublicationReview;
 use App\Models\SlugRedirect;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -21,7 +24,12 @@ final class ArticleController
     public function publicIndex(Request $request): JsonResponse
     {
         $validated = $this->query($request, ['page', 'per_page', 'search', 'sort_by', 'sort_direction', 'category_id', 'published_from', 'published_to'], ['published_at', 'title', 'updated_at']);
-        $builder = Article::query()->with('category')->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now());
+        $builder = Article::query()->with('category')
+            ->where('status', 'published')
+            ->whereNotNull('published_at')->where('published_at', '<=', now())
+            ->whereNotNull('content_revision_hash')
+            ->whereColumn('technical_review_approved_revision_hash', 'content_revision_hash')
+            ->whereColumn('editorial_approved_revision_hash', 'content_revision_hash');
         $this->applyFilters($builder, $validated, true);
 
         $page = $builder->orderBy($validated['sort_by'] ?? 'published_at', $validated['sort_direction'] ?? 'desc')
@@ -38,7 +46,11 @@ final class ArticleController
     public function publicShow(string $slug): JsonResponse
     {
         $article = Article::query()->with('category')->where('slug', $slug)
-            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->first();
+            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())
+            ->whereNotNull('content_revision_hash')
+            ->whereColumn('technical_review_approved_revision_hash', 'content_revision_hash')
+            ->whereColumn('editorial_approved_revision_hash', 'content_revision_hash')
+            ->first();
 
         if ($article === null) {
             $redirect = SlugRedirect::query()->where('resource_type', 'article')->where('old_slug', $slug)->first();
@@ -58,7 +70,11 @@ final class ArticleController
     public function publicCategories(): JsonResponse
     {
         $categories = ArticleCategory::query()->where('is_active', true)
-            ->whereHas('articles', fn (Builder $query) => $query->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now()))
+            ->whereHas('articles', fn (Builder $query) => $query->where('status', 'published')
+                ->whereNotNull('published_at')->where('published_at', '<=', now())
+                ->whereNotNull('content_revision_hash')
+                ->whereColumn('technical_review_approved_revision_hash', 'content_revision_hash')
+                ->whereColumn('editorial_approved_revision_hash', 'content_revision_hash'))
             ->orderBy('display_order')->orderBy('name')->get(['name', 'slug']);
 
         return response()->json(['success' => true, 'data' => $categories->values()]);
@@ -102,7 +118,12 @@ final class ArticleController
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $article = Article::query()->create([...$data, 'status' => 'draft', 'published_at' => null]);
+        $article = Article::query()->create([
+            ...$data,
+            'content_revision_hash' => ArticleContentRevision::hash($data),
+            'status' => 'draft',
+            'published_at' => null,
+        ]);
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->load('category'))], 201);
     }
 
@@ -114,29 +135,197 @@ final class ArticleController
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        if ($article->slug !== $data['slug']) {
-            SlugRedirect::query()->updateOrCreate(
-                ['resource_type' => 'article', 'old_slug' => $article->slug],
-                ['target_id' => $article->id, 'created_at' => now()],
-            );
-        }
+        $article = DB::transaction(function () use ($article, $data): Article {
+            $locked = Article::query()->lockForUpdate()->findOrFail($article->id);
+            $previousSlug = $locked->slug;
+            $revision = ArticleContentRevision::hash(array_merge(
+                $locked->only(ArticleContentRevision::FIELDS),
+                $data,
+            ));
 
-        $article->fill($data);
-        $article->save();
+            $locked->fill($data);
+            if ($locked->content_revision_hash !== $revision) {
+                $locked->content_revision_hash = $revision;
+                if ($locked->status === 'published') {
+                    $locked->status = 'draft';
+                    $locked->published_at = null;
+                }
+            }
+
+            if ($previousSlug !== $locked->slug) {
+                SlugRedirect::query()->updateOrCreate(
+                    ['resource_type' => 'article', 'old_slug' => $previousSlug],
+                    ['target_id' => $locked->id, 'created_at' => now()],
+                );
+            }
+
+            $locked->save();
+            return $locked;
+        });
+
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
     }
 
     public function publish(string $id): JsonResponse
     {
+        $result = DB::transaction(function () use ($id): Article|JsonResponse {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            if ($article->status === 'archived') return $this->error('Archived articles cannot be published.', 'CONFLICT', 409);
+            if (trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
+                return $this->error('Title, slug, summary and sanitized content are required for publication.', 'VALIDATION_ERROR', 422);
+            }
+
+            $revision = $this->ensureCurrentRevision($article);
+            if ($article->technical_review_approved_revision_hash !== $revision
+                || $article->editorial_approved_revision_hash !== $revision) {
+                return $this->error('Current technical review and separate editorial approval are required before publication.', 'PUBLICATION_APPROVAL_REQUIRED', 409);
+            }
+
+            $article->status = 'published';
+            $article->published_at = $article->published_at ?? now();
+            $article->save();
+            return $article;
+        });
+
+        if ($result instanceof JsonResponse) return $result;
+        return $this->privateJson(['success' => true, 'data' => ['id' => (string) $result->id, 'status' => $result->status, 'published_at' => $result->published_at?->toISOString()]]);
+    }
+
+    public function publicationReviews(string $id): JsonResponse
+    {
         $article = Article::query()->findOrFail($id);
-        if ($article->status === 'archived') return $this->error('Archived articles cannot be published.', 'CONFLICT', 409);
-        if (trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
-            return $this->error('Title, slug, summary and sanitized content are required for publication.', 'VALIDATION_ERROR', 422);
-        }
-        $article->status = 'published';
-        $article->published_at = $article->published_at ?? now();
-        $article->save();
-        return $this->privateJson(['success' => true, 'data' => ['id' => (string) $article->id, 'status' => $article->status, 'published_at' => $article->published_at->toISOString()]]);
+        $reviews = ArticlePublicationReview::query()->where('article_id', $article->id)->orderByDesc('id')->get();
+
+        return $this->privateJson([
+            'success' => true,
+            'data' => $reviews->map(fn (ArticlePublicationReview $review): array => $this->reviewItem($review))->values(),
+        ]);
+    }
+
+    public function technicalReview(Request $request, string $id): JsonResponse
+    {
+        $reviewerId = (int) $request->user()->getAuthIdentifier();
+        $allowedIds = array_values(array_unique(array_filter(array_map('intval', (array) config('content_review.technical_reviewer_user_ids', [])), fn (int $value): bool => $value > 0)));
+        if ($allowedIds === []) return $this->error('Technical reviewer policy is not configured.', 'REVIEW_POLICY_NOT_CONFIGURED', 503);
+        if (! in_array($reviewerId, $allowedIds, true)) return $this->error('The authenticated user is not an authorized technical reviewer.', 'FORBIDDEN', 403);
+
+        $data = Validator::make($request->json()->all(), [
+            'outcome' => ['required', Rule::in(['approved', 'changes_required'])],
+            'reviewer_qualification' => ['required', 'string', 'min:20', 'max:2000'],
+            'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
+        ])->validate();
+
+        $review = DB::transaction(function () use ($id, $reviewerId, $data): ArticlePublicationReview {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            $revision = $this->ensureCurrentRevision($article);
+            $review = ArticlePublicationReview::query()->create([
+                'article_id' => $article->id,
+                'reviewer_user_id' => $reviewerId,
+                'review_type' => 'technical',
+                'reviewed_revision_hash' => $revision,
+                'reviewer_qualification' => trim($data['reviewer_qualification']),
+                'outcome' => $data['outcome'],
+                'notes' => isset($data['notes']) ? trim((string) $data['notes']) : null,
+            ]);
+
+            if ($data['outcome'] === 'approved') {
+                $article->technical_review_approved_revision_hash = $revision;
+                $article->technical_review_approved_at = now();
+                $article->technical_review_approved_by = $reviewerId;
+            } else {
+                $article->technical_review_approved_revision_hash = null;
+                $article->technical_review_approved_at = null;
+                $article->technical_review_approved_by = null;
+            }
+            $article->save();
+            return $review;
+        });
+
+        return $this->privateJson(['success' => true, 'data' => $this->reviewItem($review)], 201);
+    }
+
+    public function withdrawTechnicalReview(Request $request, string $id, string $reviewId): JsonResponse
+    {
+        $reviewerId = (int) $request->user()->getAuthIdentifier();
+        $allowedIds = array_values(array_unique(array_filter(array_map('intval', (array) config('content_review.technical_reviewer_user_ids', [])), fn (int $value): bool => $value > 0)));
+        if ($allowedIds === []) return $this->error('Technical reviewer policy is not configured.', 'REVIEW_POLICY_NOT_CONFIGURED', 503);
+        if (! in_array($reviewerId, $allowedIds, true)) return $this->error('The authenticated user is not an authorized technical reviewer.', 'FORBIDDEN', 403);
+
+        $data = Validator::make($request->json()->all(), [
+            'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
+        ])->validate();
+
+        $withdrawal = DB::transaction(function () use ($id, $reviewId, $reviewerId, $data): ArticlePublicationReview|JsonResponse {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            $original = ArticlePublicationReview::query()->where('article_id', $article->id)
+                ->where('review_type', 'technical')->whereKey($reviewId)->lockForUpdate()->firstOrFail();
+
+            if ($original->outcome !== 'approved' || (int) $original->reviewer_user_id !== $reviewerId) {
+                return $this->error('Only the reviewer who issued this current approval may withdraw it.', 'FORBIDDEN', 403);
+            }
+            if ($article->technical_review_approved_revision_hash !== $original->reviewed_revision_hash) {
+                return $this->error('The approval is no longer current and cannot be withdrawn.', 'CONFLICT', 409);
+            }
+
+            $event = ArticlePublicationReview::query()->create([
+                'article_id' => $article->id,
+                'reviewer_user_id' => $reviewerId,
+                'review_type' => 'technical',
+                'reviewed_revision_hash' => $original->reviewed_revision_hash,
+                'reviewer_qualification' => $original->reviewer_qualification,
+                'outcome' => 'withdrawn',
+                'notes' => isset($data['notes']) ? trim((string) $data['notes']) : null,
+            ]);
+            $article->technical_review_approved_revision_hash = null;
+            $article->technical_review_approved_at = null;
+            $article->technical_review_approved_by = null;
+            $article->save();
+            return $event;
+        });
+
+        if ($withdrawal instanceof JsonResponse) return $withdrawal;
+        return $this->privateJson(['success' => true, 'data' => $this->reviewItem($withdrawal)], 201);
+    }
+
+    public function editorialApproval(Request $request, string $id): JsonResponse
+    {
+        $approverId = (int) $request->user()->getAuthIdentifier();
+        $allowedIds = array_values(array_unique(array_filter(array_map('intval', (array) config('content_review.editorial_approver_user_ids', [])), fn (int $value): bool => $value > 0)));
+        if ($allowedIds === []) return $this->error('Editorial approval policy is not configured.', 'REVIEW_POLICY_NOT_CONFIGURED', 503);
+        if (! in_array($approverId, $allowedIds, true)) return $this->error('The authenticated user is not an authorized editorial approver.', 'FORBIDDEN', 403);
+
+        $data = Validator::make($request->json()->all(), [
+            'outcome' => ['required', Rule::in(['approved', 'rejected'])],
+            'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
+        ])->validate();
+
+        $review = DB::transaction(function () use ($id, $approverId, $data): ArticlePublicationReview {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            $revision = $this->ensureCurrentRevision($article);
+            $review = ArticlePublicationReview::query()->create([
+                'article_id' => $article->id,
+                'reviewer_user_id' => $approverId,
+                'review_type' => 'editorial',
+                'reviewed_revision_hash' => $revision,
+                'reviewer_qualification' => null,
+                'outcome' => $data['outcome'],
+                'notes' => isset($data['notes']) ? trim((string) $data['notes']) : null,
+            ]);
+
+            if ($data['outcome'] === 'approved') {
+                $article->editorial_approved_revision_hash = $revision;
+                $article->editorial_approved_at = now();
+                $article->editorial_approved_by = $approverId;
+            } else {
+                $article->editorial_approved_revision_hash = null;
+                $article->editorial_approved_at = null;
+                $article->editorial_approved_by = null;
+            }
+            $article->save();
+            return $review;
+        });
+
+        return $this->privateJson(['success' => true, 'data' => $this->reviewItem($review)], 201);
     }
 
     public function unpublish(string $id): JsonResponse
@@ -155,6 +344,34 @@ final class ArticleController
         $article->status = 'archived';
         $article->save();
         return $this->privateJson(['success' => true, 'data' => ['id' => (string) $article->id, 'status' => 'archived', 'published_at' => $article->published_at?->toISOString()]]);
+    }
+
+    private function ensureCurrentRevision(Article $article): string
+    {
+        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
+        if ($article->content_revision_hash !== $revision) {
+            $article->content_revision_hash = $revision;
+            if ($article->status === 'published') {
+                $article->status = 'draft';
+                $article->published_at = null;
+            }
+            $article->save();
+        }
+        return $revision;
+    }
+
+    private function reviewItem(ArticlePublicationReview $review): array
+    {
+        return [
+            'id' => (string) $review->id,
+            'review_type' => $review->review_type,
+            'reviewer_user_id' => (string) $review->reviewer_user_id,
+            'reviewed_revision_hash' => $review->reviewed_revision_hash,
+            'reviewer_qualification' => $review->reviewer_qualification,
+            'outcome' => $review->outcome,
+            'notes' => $review->notes,
+            'created_at' => $review->created_at?->toISOString(),
+        ];
     }
 
     private function query(Request $request, array $allowed, array $sortValues): array
@@ -243,6 +460,11 @@ final class ArticleController
             'featured_media_id' => null, 'featured_media' => null, 'status' => $article->status,
             'seo_title' => $article->seo_title, 'seo_description' => $article->seo_description,
             'published_at' => $article->published_at?->toISOString(),
+            'publication_review' => [
+                'revision_hash' => $article->content_revision_hash,
+                'technical_approved_for_current_revision' => $article->content_revision_hash !== null && $article->technical_review_approved_revision_hash === $article->content_revision_hash,
+                'editorial_approved_for_current_revision' => $article->content_revision_hash !== null && $article->editorial_approved_revision_hash === $article->content_revision_hash,
+            ],
             'created_at' => $article->created_at->toISOString(), 'updated_at' => $article->updated_at->toISOString(),
         ];
     }

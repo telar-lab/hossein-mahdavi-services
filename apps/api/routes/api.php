@@ -64,6 +64,10 @@ Route::middleware(['auth:sanctum', 'active.admin', 'audit.admin.mutations'])->pr
     Route::post('/articles', [ArticleController::class, 'store']);
     Route::get('/articles/{id}', [ArticleController::class, 'adminShow'])->whereNumber('id');
     Route::patch('/articles/{id}', [ArticleController::class, 'update'])->whereNumber('id');
+    Route::get('/articles/{id}/publication-reviews', [ArticleController::class, 'publicationReviews'])->whereNumber('id');
+    Route::post('/articles/{id}/technical-review', [ArticleController::class, 'technicalReview'])->whereNumber('id');
+    Route::post('/articles/{id}/technical-review/{reviewId}/withdraw', [ArticleController::class, 'withdrawTechnicalReview'])->whereNumber('id')->whereNumber('reviewId');
+    Route::post('/articles/{id}/editorial-approval', [ArticleController::class, 'editorialApproval'])->whereNumber('id');
     Route::post('/articles/{id}/publish', [ArticleController::class, 'publish'])->whereNumber('id');
     Route::post('/articles/{id}/unpublish', [ArticleController::class, 'unpublish'])->whereNumber('id');
     Route::post('/articles/{id}/archive', [ArticleController::class, 'archive'])->whereNumber('id');
