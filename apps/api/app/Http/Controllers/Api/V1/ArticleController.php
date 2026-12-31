@@ -241,6 +241,10 @@ final class ArticleController
                 $article->technical_review_approved_revision_hash = null;
                 $article->technical_review_approved_at = null;
                 $article->technical_review_approved_by = null;
+                if ($article->status === 'published') {
+                    $article->status = 'draft';
+                    $article->published_at = null;
+                }
             }
             $article->save();
             return $review;
@@ -268,6 +272,13 @@ final class ArticleController
             if ($original->outcome !== 'approved' || (int) $original->reviewer_user_id !== $reviewerId) {
                 return $this->error('Only the reviewer who issued this current approval may withdraw it.', 'FORBIDDEN', 403);
             }
+            $latestTechnicalEvent = ArticlePublicationReview::query()->where('article_id', $article->id)
+                ->where('review_type', 'technical')
+                ->where('reviewed_revision_hash', $original->reviewed_revision_hash)
+                ->orderByDesc('id')->first();
+            if ($latestTechnicalEvent === null || (int) $latestTechnicalEvent->id !== (int) $original->id) {
+                return $this->error('Only the latest technical approval event may be withdrawn.', 'CONFLICT', 409);
+            }
             if ($article->technical_review_approved_revision_hash !== $original->reviewed_revision_hash) {
                 return $this->error('The approval is no longer current and cannot be withdrawn.', 'CONFLICT', 409);
             }
@@ -284,6 +295,10 @@ final class ArticleController
             $article->technical_review_approved_revision_hash = null;
             $article->technical_review_approved_at = null;
             $article->technical_review_approved_by = null;
+            if ($article->status === 'published') {
+                $article->status = 'draft';
+                $article->published_at = null;
+            }
             $article->save();
             return $event;
         });
@@ -325,6 +340,10 @@ final class ArticleController
                 $article->editorial_approved_revision_hash = null;
                 $article->editorial_approved_at = null;
                 $article->editorial_approved_by = null;
+                if ($article->status === 'published') {
+                    $article->status = 'draft';
+                    $article->published_at = null;
+                }
             }
             $article->save();
             return $review;

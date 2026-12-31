@@ -254,6 +254,34 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
     }
 
+    public function test_editorial_rejection_revokes_publication_and_hides_article(): void
+    {
+        $admin = $this->admin();
+        $this->configureReviewers($admin);
+        $article = Article::query()->create([
+            'title' => 'مقاله تأییدشده', 'slug' => 'editorial-rejected',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')->assertOk();
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'rejected',
+            'notes' => 'Client confirmation is still pending.',
+        ])->assertCreated();
+
+        $this->assertSame('draft', $article->fresh()->status);
+        $this->assertNull($article->fresh()->published_at);
+        $this->getJson('/api/v1/articles/editorial-rejected')->assertNotFound();
+    }
+
     public function test_technical_review_is_append_only_and_only_issuing_reviewer_can_withdraw(): void
     {
         $reviewer = $this->admin();
