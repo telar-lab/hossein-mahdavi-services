@@ -7,7 +7,7 @@ $parseIds = static fn (string $value): array => array_values(array_unique(array_
 
 return [
     // Backend public CMS API remains disabled until the separate owner-approved release gate.
-    'public_cms_enabled' => filter_var((string) env('PUBLIC_CMS_CONTENT_ENABLED', 'false'), FILTER_VALIDATE_BOOL),
+    'public_articles_enabled' => filter_var((string) env('PUBLIC_ARTICLES_ENABLED', 'false'), FILTER_VALIDATE_BOOL),
     // Empty by default. Populate only after owner approval of reviewer qualification and authority.
     'technical_reviewer_user_ids' => $parseIds((string) env('ARTICLE_TECHNICAL_REVIEWER_USER_IDS', '')),
     // Editorial authority is separate and also empty by default.

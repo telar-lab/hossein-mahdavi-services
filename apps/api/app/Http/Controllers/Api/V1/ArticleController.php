@@ -23,7 +23,7 @@ final class ArticleController
 
     public function publicIndex(Request $request): JsonResponse
     {
-        if (! config('content_review.public_cms_enabled', false)) {
+        if (! config('content_review.public_articles_enabled', false)) {
             return response()->json([
                 'success' => true,
                 'data' => [],
@@ -53,7 +53,7 @@ final class ArticleController
 
     public function publicShow(string $slug): JsonResponse
     {
-        if (! config('content_review.public_cms_enabled', false)) {
+        if (! config('content_review.public_articles_enabled', false)) {
             return $this->error('Article not found.', 'NOT_FOUND', 404, false);
         }
 
@@ -86,7 +86,7 @@ final class ArticleController
 
     public function publicCategories(): JsonResponse
     {
-        if (! config('content_review.public_cms_enabled', false)) {
+        if (! config('content_review.public_articles_enabled', false)) {
             return response()->json(['success' => true, 'data' => []])->header('Cache-Control', 'no-store');
         }
 

@@ -78,7 +78,7 @@ Server-side publish guard:
 Public visibility guard:
 - Public article listing, detail, category counts/lists, sitemap inputs and canonical/indexing output must include only published, currently scheduled articles for which both approval hashes match the current content revision hash.
 - Unapproved, stale, rejected, withdrawn, draft, archived and future-dated articles must be absent from public responses.
-- Keep `PUBLIC_CMS_CONTENT_ENABLED=false` until the separate Issue #42 runtime, privacy, security, host and owner/client release gates pass.
+- Keep frontend `PUBLIC_CMS_CONTENT_ENABLED=false` and backend `PUBLIC_ARTICLES_ENABLED=false` until the separate Issue #42 runtime, privacy, security, host and owner/client release gates pass.
 
 ## 6. Authorization and configuration
 
