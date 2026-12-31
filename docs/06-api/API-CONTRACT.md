@@ -195,3 +195,10 @@ All paginated content lists use page (default 1), per_page (default 10, minimum 
 - Unknown query keys or sort fields return 422 INVALID_QUERY_PARAMETER; invalid values for recognized parameters return 422 VALIDATION_ERROR. Never interpolate untrusted query input into SQL.
 
 Business opening hours are expressed in Asia/Tehran; the typed AdminSettings and PublicSettings DTOs expose opening_hours_timezone as the constant Asia/Tehran. Public opening hours and social links use typed DTOs rather than generic objects. Admin media DTO visibility may report private/public state, but upload returns a distinct StagedAdminMedia schema with visibility=private; the client cannot set visibility.
+
+
+## Revision-bound article publication approvals — Issue #108
+
+The `articles` row stores a canonical `content_revision_hash` and separate current technical/editorial approval revision hashes with actor/timestamp references. Any material edit changes the content hash; approvals remain tied to the old hash and no longer authorize public visibility. Published articles are returned to Draft on a material edit.
+
+The append-only `article_publication_reviews` table records technical/editorial decisions, reviewer identity, qualification statement (technical only), exact revision hash, outcome, notes and timestamps. Separate user-ID allowlists are empty by default and must only be configured after owner approval of the qualification/authority policy. Public list/detail/category queries require both approval hashes to equal the current content hash. See `docs/01-product/ARTICLE-PUBLICATION-REVIEW-GATE-2026-12-31.md`.

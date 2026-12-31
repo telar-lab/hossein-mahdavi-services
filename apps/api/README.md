@@ -35,3 +35,8 @@ PHP 8.3+ is required. Exact-head PR #86 CI at `201dd71acbb3537d918401270109b6179
 - Numeric login thresholds are deliberately unset in `.env.example`; sign-in returns 503 until the owner-approved values are configured.
 - Host process/filesystem isolation, Node/Passenger/worker feasibility, private storage, legal basis, retention/legal hold, RPO/RTO and restore evidence remain Issue #42 gates.
 - Customer request-image attachments, public reference lookup, marketing/bulk SMS and Production deployment remain excluded/prohibited.
+
+
+### Article publication review gate
+
+The technical reviewer and editorial approver allowlists are intentionally empty by default. Configure `ARTICLE_TECHNICAL_REVIEWER_USER_IDS` and `ARTICLE_EDITORIAL_APPROVER_USER_IDS` only after the project owner approves the relevant qualification/authority policies and identifies the authorized user IDs. Until then, review actions fail closed and articles cannot be published through the API. Never populate these values with guessed identities.
