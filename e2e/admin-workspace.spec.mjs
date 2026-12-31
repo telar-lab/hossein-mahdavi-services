@@ -684,3 +684,105 @@ test("dashboard distinguishes no requests from an empty recent-request result", 
   await expect(page.getByText("در حال حاضر درخواست اخیری برای نمایش در دسترس نیست.")).toBeVisible();
   await expect(page.getByText("هنوز درخواستی ثبت نشده است.")).toHaveCount(0);
 });
+
+
+test("article publication UI requires both revision approvals and exposes immutable review history", async ({ page }) => {
+  const article = {
+    id: "10",
+    title: "مقاله نمونه",
+    slug: "sample-article",
+    summary: "خلاصه مقاله",
+    content: "<p>متن مقاله</p>",
+    status: "draft",
+    published_at: null,
+    publication_review: {
+      revision_hash: "a".repeat(64),
+      technical_approved_for_current_revision: false,
+      editorial_approved_for_current_revision: false,
+    },
+  };
+  const history = [];
+  let nextReviewId = 1;
+
+  await page.route("**/api/v1/**", async (route) => {
+    const url = new URL(route.request().url());
+    const path = url.pathname.replace("/api/v1", "");
+    const method = route.request().method();
+
+    if (path === "/auth/me") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) });
+      return;
+    }
+    if (path === "/admin/articles" && method === "GET") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: [article] }) });
+      return;
+    }
+    if (path === "/admin/articles/10" && method === "GET") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: article }) });
+      return;
+    }
+    if (path === "/admin/articles/10/publication-reviews" && method === "GET") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: history }) });
+      return;
+    }
+    if (path === "/admin/articles/10/technical-review" && method === "POST") {
+      const body = route.request().postDataJSON();
+      history.unshift({
+        id: String(nextReviewId++), review_type: "technical", reviewer_user_id: adminIdentity.id,
+        reviewed_revision_hash: article.publication_review.revision_hash,
+        reviewer_qualification: body.reviewer_qualification, outcome: body.outcome,
+        notes: body.notes, created_at: new Date().toISOString(),
+      });
+      article.publication_review.technical_approved_for_current_revision = body.outcome === "approved";
+      await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ success: true, data: history[0] }) });
+      return;
+    }
+    if (path === "/admin/articles/10/editorial-approval" && method === "POST") {
+      const body = route.request().postDataJSON();
+      history.unshift({
+        id: String(nextReviewId++), review_type: "editorial", reviewer_user_id: adminIdentity.id,
+        reviewed_revision_hash: article.publication_review.revision_hash,
+        reviewer_qualification: null, outcome: body.outcome, notes: body.notes,
+        created_at: new Date().toISOString(),
+      });
+      article.publication_review.editorial_approved_for_current_revision = body.outcome === "approved";
+      await route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ success: true, data: history[0] }) });
+      return;
+    }
+    if (path === "/admin/articles/10/publish" && method === "POST") {
+      article.status = "published";
+      article.published_at = new Date().toISOString();
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: { id: article.id, status: article.status, published_at: article.published_at } }) });
+      return;
+    }
+    await route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ success: false, code: "NOT_FOUND" }) });
+  });
+
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto("/admin/articles");
+  const publishButton = page.getByRole("button", { name: "انتشار" });
+  await expect(publishButton).toBeDisabled();
+
+  await page.getByRole("button", { name: "کنترل انتشار" }).click();
+  await expect(page.getByRole("heading", { name: "کنترل انتشار و تاریخچه تأیید" })).toBeVisible();
+  await page.getByLabel("شرح صلاحیت فنی بازبین طبق سیاست مصوب").fill("Test qualification statement for the authorized reviewer in this isolated browser fixture.");
+  await page.getByRole("button", { name: "ثبت تصمیم فنی" }).click();
+  await expect(page.getByRole("button", { name: "پس‌گرفتن تأیید فنی من" })).toBeVisible();
+  await expect(publishButton).toBeDisabled();
+
+  await page.getByRole("button", { name: "ثبت تصمیم تحریریه" }).click();
+  await expect(publishButton).toBeEnabled();
+  await page.getByRole("button", { name: "انتشار" }).click();
+  await expect(page.getByRole("row", { name: /مقاله نمونه/ })).toContainText("published");
+
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});

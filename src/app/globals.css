@@ -845,3 +845,23 @@
 .dg-service-faq h3{margin:0 0 8px;font-size:16px}
 .dg-service-faq p{margin:0;line-height:2}
 .article-sources a{color:var(--color-primary,#1768a8);text-decoration:underline;text-underline-offset:3px}
+
+
+/* Revision-bound article publication review */
+.admin-review-summary{display:grid;gap:6px;margin:12px 0;padding:16px;border:1px solid #dfe7ed;border-radius:12px;background:#f8fafc}
+.admin-review-summary strong{color:#1d3041;font-size:15px}
+.admin-review-summary p{margin:0;color:#526373;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.admin-review-summary p[dir="ltr"]{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left}
+.admin-form>form{display:grid;align-content:start;gap:12px;min-width:0;padding:16px;border:1px solid #e1e7ec;border-radius:12px;background:#fbfcfd}
+.admin-form>form h3{margin:0;color:#26394b;font-size:14px;font-weight:850}
+.admin-review-history{display:grid;gap:12px;margin:16px 0;padding:0 22px 0 0}
+.admin-review-history li{min-width:0;padding:14px;border:1px solid #e2e8ed;border-radius:12px;background:#fff}
+.admin-review-history .admin-actions{align-items:center;justify-content:space-between}
+.admin-review-history p{margin:7px 0 0;color:#435362;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.admin-review-history time{color:#77848e;font-size:11px}
+@media(max-width:760px){
+ .admin-form>form{padding:13px}
+ .admin-review-summary{padding:13px}
+ .admin-review-history li{padding:12px}
+ .admin-review-history .admin-actions{align-items:flex-start;flex-direction:column}
+}
