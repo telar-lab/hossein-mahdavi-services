@@ -106,3 +106,12 @@ A final readback found that the previous detached docs synchronization tree had 
 - PR #110 remains OPEN/DRAFT/UNMERGED; Sprint #94 remains OPEN/NOT ACCEPTED. #109 is not accepted without live Laravel/MySQL/Sanctum integration and persistence evidence. #111/#112 still require manual rendered/accessibility/content review and owner/client G4. No merge or deployment.
 ### Acceptance update
 Exact-head frontend and repository CI are green, but Issue #109 remains OPEN / NOT ACCEPTED. The request list/detail/history behavior has automated browser coverage; API interception is not live Laravel/MySQL/Sanctum integration or persistence proof. Require source/API contract review, auth/role checks, conflict semantics, real backend integration and independent owner/client acceptance. PR #110 remains Draft/open/unmerged; Sprint #94 remains open/not accepted.
+
+
+## Current authoritative checkpoint — 2026-12-31
+
+- Current PR #110 branch head at this checkpoint: `64bdc37e8f1301f3529b98ca6ec07e568be6b132`.
+- Exact-head GitHub Actions: Web Quality #52935681234 SUCCESS; Browser Quality #52935681247 SUCCESS; Documentation Quality #52935681237 SUCCESS. All three jobs were read back for this exact SHA.
+- Backend PR #86 remains separate, Draft/open/unmerged. Its current head passed PHP 8.4/MySQL 8 and Documentation CI, but no committed `apps/api/composer.lock` exists and both CI jobs use `composer update`; deterministic locked installation is still a merge blocker.
+- Live Laravel/MySQL/Sanctum integration, simultaneous idempotency/status concurrency, runtime/session security, owner-device review and manual G4 remain open. Mocked Playwright interception is not live integration evidence.
+- PR #110 remains Draft/open/unmerged; Issue #109 and Sprint #94 remain open pending independent acceptance and integration evidence. No Staging activation or Production deployment.
