@@ -40,6 +40,13 @@ jobs:
         run: composer validate --no-check-publish
       - name: Resolve declared dependencies for this CI run
         run: composer update --no-interaction --prefer-dist --no-progress
+      - name: Export resolved lock file for deterministic-install review
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v4
+        with:
+          name: api-composer-lock-${{ github.sha }}
+          path: apps/api/composer.lock
+          if-no-files-found: error
+          retention-days: 7
       - name: Audit resolved dependencies
         run: composer audit --locked
       - name: Run domain unit tests
