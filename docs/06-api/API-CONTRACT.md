@@ -207,3 +207,6 @@ The append-only `article_publication_reviews` table records technical/editorial 
 ### Public article API release switch
 
 The backend public article endpoints have a separate `PUBLIC_ARTICLES_ENABLED=false` kill switch by default. When disabled, article list and category endpoints return empty data and article detail returns 404, even if approval hashes are present. When enabled, the server still requires both technical and editorial approval hashes to match the current revision. This backend switch is separate from the frontend-wide `PUBLIC_CMS_CONTENT_ENABLED` flag.
+
+
+See `SLUG-REDIRECT-LIFECYCLE.md` for the one-hop, resource-scoped redirect rules, atomic rename transaction, collision/reuse behavior and regression matrix.
