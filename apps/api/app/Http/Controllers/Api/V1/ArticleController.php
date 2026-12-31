@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Content\ArticleContentRevision;
 use App\Domain\Content\RichTextSanitizer;
+use App\Domain\Content\SlugRedirectConflict;
+use App\Domain\Content\SlugRedirectManager;
 use App\Models\Article;
 use App\Models\ArticleCategory;
 use App\Models\ArticlePublicationReview;
@@ -19,7 +21,10 @@ use Illuminate\Validation\Rule;
 
 final class ArticleController
 {
-    public function __construct(private readonly RichTextSanitizer $sanitizer) {}
+    public function __construct(
+        private readonly RichTextSanitizer $sanitizer,
+        private readonly SlugRedirectManager $redirects,
+    ) {}
 
     public function publicIndex(Request $request): JsonResponse
     {
@@ -139,12 +144,20 @@ final class ArticleController
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $article = Article::query()->create([
-            ...$data,
-            'content_revision_hash' => ArticleContentRevision::hash($data),
-            'status' => 'draft',
-            'published_at' => null,
-        ]);
+        try {
+            $article = DB::transaction(function () use ($data): Article {
+                $article = Article::query()->create([
+                    ...$data,
+                    'content_revision_hash' => ArticleContentRevision::hash($data),
+                    'status' => 'draft',
+                    'published_at' => null,
+                ]);
+                $this->redirects->assertSlugAvailable('article', $article->slug, (int) $article->id);
+                return $article;
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
+        }
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->load('category'))], 201);
     }
 
@@ -156,7 +169,8 @@ final class ArticleController
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $article = DB::transaction(function () use ($article, $data): Article {
+        try {
+            $article = DB::transaction(function () use ($article, $data): Article {
             $locked = Article::query()->lockForUpdate()->findOrFail($article->id);
             $previousSlug = $locked->slug;
             $revision = ArticleContentRevision::hash(array_merge(
@@ -174,15 +188,17 @@ final class ArticleController
             }
 
             if ($previousSlug !== $locked->slug) {
-                SlugRedirect::query()->updateOrCreate(
-                    ['resource_type' => 'article', 'old_slug' => $previousSlug],
-                    ['target_id' => $locked->id, 'created_at' => now()],
-                );
+                $this->redirects->recordRename('article', $previousSlug, $locked->slug, (int) $locked->id);
+            } else {
+                $this->redirects->assertSlugAvailable('article', $locked->slug, (int) $locked->id);
             }
 
             $locked->save();
             return $locked;
-        });
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
+        }
 
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
     }

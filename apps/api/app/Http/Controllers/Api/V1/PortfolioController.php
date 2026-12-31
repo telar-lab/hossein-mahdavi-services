@@ -5,18 +5,24 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Content\RichTextSanitizer;
+use App\Domain\Content\SlugRedirectConflict;
+use App\Domain\Content\SlugRedirectManager;
 use App\Models\PortfolioProject;
 use App\Models\Service;
 use App\Models\SlugRedirect;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 final class PortfolioController
 {
-    public function __construct(private readonly RichTextSanitizer $sanitizer) {}
+    public function __construct(
+        private readonly RichTextSanitizer $sanitizer,
+        private readonly SlugRedirectManager $redirects,
+    ) {}
 
     public function publicIndex(Request $request): JsonResponse
     {
@@ -80,27 +86,40 @@ final class PortfolioController
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $project = PortfolioProject::query()->create([...$data, 'status' => 'draft', 'published_at' => null]);
+        try {
+            $project = DB::transaction(function () use ($data): PortfolioProject {
+                $project = PortfolioProject::query()->create([...$data, 'status' => 'draft', 'published_at' => null]);
+                $this->redirects->assertSlugAvailable('portfolio', $project->slug, (int) $project->id);
+                return $project;
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
+        }
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($project->load('service'))], 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
     {
-        $project = PortfolioProject::query()->findOrFail($id);
-        $data = $this->writeData($request, $project->id);
+        $data = $this->writeData($request, (int) $id);
         if ($data instanceof JsonResponse) return $data;
         $data = $this->sanitizeData($data);
         if ($data instanceof JsonResponse) return $data;
 
-        if ($project->slug !== $data['slug']) {
-            SlugRedirect::query()->updateOrCreate(
-                ['resource_type' => 'portfolio', 'old_slug' => $project->slug],
-                ['target_id' => $project->id, 'created_at' => now()],
-            );
+        try {
+            $project = DB::transaction(function () use ($id, $data): PortfolioProject {
+                $locked = PortfolioProject::query()->lockForUpdate()->findOrFail($id);
+                if ($locked->slug !== $data['slug']) {
+                    $this->redirects->recordRename('portfolio', $locked->slug, $data['slug'], (int) $locked->id);
+                } else {
+                    $this->redirects->assertSlugAvailable('portfolio', $locked->slug, (int) $locked->id);
+                }
+                $locked->fill($data);
+                $locked->save();
+                return $locked;
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
         }
-
-        $project->fill($data);
-        $project->save();
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($project->fresh('service'))]);
     }
 
