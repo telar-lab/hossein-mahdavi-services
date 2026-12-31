@@ -202,3 +202,8 @@ Business opening hours are expressed in Asia/Tehran; the typed AdminSettings and
 The `articles` row stores a canonical `content_revision_hash` and separate current technical/editorial approval revision hashes with actor/timestamp references. Any material edit changes the content hash; approvals remain tied to the old hash and no longer authorize public visibility. Published articles are returned to Draft on a material edit.
 
 The append-only `article_publication_reviews` table records technical/editorial decisions, reviewer identity, qualification statement (technical only), exact revision hash, outcome, notes and timestamps. Separate user-ID allowlists are empty by default and must only be configured after owner approval of the qualification/authority policy. Public list/detail/category queries require both approval hashes to equal the current content hash. See `docs/01-product/ARTICLE-PUBLICATION-REVIEW-GATE-2026-12-31.md`.
+
+
+### Public article API release switch
+
+The backend public article endpoints have a separate `PUBLIC_ARTICLES_ENABLED=false` kill switch by default. When disabled, article list and category endpoints return empty data and article detail returns 404, even if approval hashes are present. When enabled, the server still requires both technical and editorial approval hashes to match the current revision. This backend switch is separate from the frontend-wide `PUBLIC_CMS_CONTENT_ENABLED` flag.

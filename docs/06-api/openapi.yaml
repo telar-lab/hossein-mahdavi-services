@@ -959,6 +959,7 @@ paths:
       tags: [Public Content]
       operationId: listPublicArticles
       summary: List published articles
+      description: When PUBLIC_ARTICLES_ENABLED is false, this endpoint returns an empty list. When enabled, only published articles with current technical and separate editorial approvals for the exact current revision are returned.
       security: []
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -988,6 +989,7 @@ paths:
       tags: [Public Content]
       operationId: getPublicArticle
       summary: Read a published article
+      description: Returns 404 while PUBLIC_ARTICLES_ENABLED is false or the article lacks current technical and separate editorial approvals for its exact current revision.
       security: []
       parameters:
         - $ref: '#/components/parameters/Slug'
@@ -1012,6 +1014,7 @@ paths:
       tags: [Public Content]
       operationId: listPublicArticleCategories
       summary: List active article categories
+      description: Returns an empty list while PUBLIC_ARTICLES_ENABLED is false. When enabled, only categories containing currently approved published articles are returned.
       security: []
       responses:
         '200':
