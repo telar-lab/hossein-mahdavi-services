@@ -39,9 +39,11 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->configureReviewers($admin);
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/technical-review', [
             'outcome' => 'approved',
-            'reviewer_qualification' => 'Owner-approved HVAC engineering qualification record for this technical review.',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
             'notes' => 'Technical claims checked against source material.',
         ])->assertCreated()->assertJsonPath('data.outcome', 'approved');
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/publish')
+            ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/editorial-approval', [
             'outcome' => 'approved',
             'notes' => 'Editorial content and publication rights approved.',
@@ -85,7 +87,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->configureReviewers($admin);
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
-            'reviewer_qualification' => 'Owner-approved HVAC engineering qualification record for this technical review.',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
             'outcome' => 'approved',
@@ -99,7 +101,7 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
-            'reviewer_qualification' => 'Owner-approved HVAC engineering qualification record for this technical review.',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
             'outcome' => 'approved',
@@ -193,6 +195,18 @@ final class ArticlePortfolioContentTest extends TestCase
     }
 
 
+    public function test_legacy_published_article_without_current_approvals_is_not_public(): void
+    {
+        Article::query()->create([
+            'title' => 'مقاله قدیمی بدون تأیید', 'slug' => 'legacy-unapproved',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+
+        $this->getJson('/api/v1/articles')->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/articles/legacy-unapproved')->assertNotFound();
+    }
+
     public function test_review_policy_fails_closed_when_no_technical_reviewer_is_configured(): void
     {
         $admin = $this->admin();
@@ -218,7 +232,7 @@ final class ArticlePortfolioContentTest extends TestCase
         ]);
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
-            'reviewer_qualification' => 'Owner-approved HVAC engineering qualification record for this technical review.',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
             'outcome' => 'approved',
@@ -255,7 +269,7 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $created = $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
-            'reviewer_qualification' => 'Owner-approved HVAC engineering qualification record for this technical review.',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
         $reviewId = (string) $created->json('data.id');
 

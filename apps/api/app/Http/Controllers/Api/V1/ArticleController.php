@@ -55,7 +55,12 @@ final class ArticleController
         if ($article === null) {
             $redirect = SlugRedirect::query()->where('resource_type', 'article')->where('old_slug', $slug)->first();
             if ($redirect !== null) {
-                $target = Article::query()->whereKey($redirect->target_id)->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->first();
+                $target = Article::query()->whereKey($redirect->target_id)
+                    ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())
+                    ->whereNotNull('content_revision_hash')
+                    ->whereColumn('technical_review_approved_revision_hash', 'content_revision_hash')
+                    ->whereColumn('editorial_approved_revision_hash', 'content_revision_hash')
+                    ->first();
                 if ($target !== null) {
                     return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)
                         ->header('Location', '/api/v1/articles/'.$target->slug);
