@@ -127,3 +127,10 @@ If the relevant allowlist is empty, the operation returns a non-success fail-clo
 6. Manual review and G4 remain separate from automated tests.
 
 This document is an implementation proposal and safety contract. It does not itself approve reviewer qualifications, approve any article, activate the CMS, authorize Staging or authorize Production.
+
+
+## Implementation candidate — 2026-12-31
+
+Backend implementation is now tracked in Draft PR [#113](https://github.com/telar-lab/hossein-mahdavi-services/pull/113), stacked on Backend PR #86. The candidate adds canonical revision hashing, immutable technical/editorial review events, separate empty-by-default reviewer/approver allowlists, publication guards, and public list/detail/category filters. Material edits reset a published article to Draft while retaining stale approval events for audit.
+
+The allowlists remain empty. No reviewer qualification/authority policy has been approved or configured, and no article has been approved or published by this implementation. Exact-head PHP/MySQL/Documentation CI and independent source review are still required; frontend review-state UI remains a separate follow-up. CMS stays disabled.
