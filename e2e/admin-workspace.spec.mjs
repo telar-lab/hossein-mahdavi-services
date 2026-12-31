@@ -709,6 +709,10 @@ test("article publication UI requires both revision approvals and exposes immuta
     const path = url.pathname.replace("/api/v1", "");
     const method = route.request().method();
 
+    if (path === "/auth/csrf-cookie") {
+      await route.fulfill({ status: 204 });
+      return;
+    }
     if (path === "/auth/me") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) });
       return;
