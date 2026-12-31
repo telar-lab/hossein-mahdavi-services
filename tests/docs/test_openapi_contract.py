@@ -345,7 +345,7 @@ class OpenApiContractTests(unittest.TestCase):
             "/api/v1/admin/articles/{id}/editorial-approval",
         ):
             self.assertIn(path, paths)
-        self.assertEqual(len(operation_ids), 62)
+        self.assertEqual(len(operation_ids), 66)
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
     def test_content_lists_use_resource_specific_sort_allowlists_and_lookup_categories_are_unpaged(self):
