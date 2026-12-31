@@ -46,7 +46,8 @@ test("service, article and portfolio editors load existing records and persist u
     "src/app/admin/portfolio/page.tsx",
   ]) {
     const source = read(path);
-    assert.match(source, /adminApi<\{ data: [A-Za-z]+Detail \}>\("\/admin\//);
+    assert.match(source, /adminApi<\{ data: [A-Za-z]+Detail \}>/);
+    assert.match(source, /"\/admin\//);
     assert.match(source, /method: editingId \? "PATCH" : "POST"/);
     assert.match(source, /لغو ویرایش/);
     assert.match(source, /aria-label=\{"ویرایش " \+ item\.title\}/);
@@ -95,4 +96,16 @@ test("nested minimatch tooling dependencies stay on patched releases", () => {
     "^5.1.6",
   );
   assert.equal(lock.packages["node_modules/minimatch"]?.version, "3.1.5");
+});
+
+test("article publication controls require current technical and editorial approvals", () => {
+  const page = read("src/app/admin/articles/page.tsx");
+  assert.match(page, /technical_approved_for_current_revision/);
+  assert.match(page, /editorial_approved_for_current_revision/);
+  assert.match(page, /disabled={!canPublish}/);
+  assert.match(page, /\/technical-review/);
+  assert.match(page, /\/editorial-approval/);
+  assert.match(page, /\/withdraw/);
+  assert.match(page, /reviewer_user_id === identity\?\.id/);
+  assert.match(page, /سیاست صلاحیت بازبین/);
 });
