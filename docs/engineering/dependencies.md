@@ -313,3 +313,15 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 | Runtime/privacy/hosting (#42) | Open/blocking; AzarOnline Node/Passenger/SSR, storage/worker, auth/session, privacy/retention, backups/restore and monitoring unverified. | Evidence and owner/client decisions per Issue #42; no inferred host capability. |
 
 Release guard: no Staging activation without explicit owner approval. Production requires successful Staging tests and separate explicit approval.
+
+
+## Content publication and redirect candidate dependency graph — 2026-12-31
+
+| Candidate | Depends on | Current exact head / checks | Integration boundary |
+|---|---|---|---|
+| PR #113 revision-bound article publication | PR #86 backend foundation | `084921ff18e88e92757d16d51bf4a34c59fa29c4`; Backend + Docs PASS | Draft/unmerged; allowlists and PUBLIC_ARTICLES_ENABLED remain false. |
+| PR #114 remove public draft preview | PR #110 frontend request/admin branch | `3460501a7b947eeb41fd5ff2c338de51b91dfb7c`; Web + Browser + Docs PASS | Draft/unmerged; no private preview UI is introduced. |
+| PR #115 admin publication review UI | PR #114 and PR #113 API contract | `bab6b9ae9d6c0ff68b73584208a136565bdb9bc2`; latest exact-head checks queued/pending | Draft/unmerged; integrated backend session/CSRF test still required. |
+| PR #116 atomic slug redirect lifecycle | PR #113 | `30f6388f08a1825251a007f792cb6fce1fb74c20`; Backend + Docs PASS | Draft/unmerged; independent review and merge sequencing required. |
+
+Release remains blocked by PR #86 composer.lock, Issue #42 runtime/security/operations gates, manual G4 and owner-approved publication authority. No Staging or Production action.

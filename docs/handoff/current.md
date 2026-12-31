@@ -896,3 +896,27 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 **Redirects:** RED-005/006 remain open for Service redirect creation and atomic Article/Portfolio resource+redirect mutation with collision/self-loop/cycle tests.
 
 **Release:** Issue #42 remains blocking. Public CMS and intake stay disabled. Do not activate Staging without explicit owner approval; Production needs successful Staging tests and separate explicit approval.
+
+
+## Exact-head content publication and redirect checkpoint — 2026-12-31
+
+### Current implementation candidates (all remain Draft / unmerged)
+
+- **Backend article publication gate — PR #113**, branch `feat/108-revision-bound-article-review`, head `084921ff18e88e92757d16d51bf4a34c59fa29c4`: Backend Quality and Documentation Quality PASS on this exact SHA. Implements SHA-256 revision-bound approval pointers, append-only technical/editorial review events, separate empty-by-default reviewer/approver allowlists, publish guard, invalidation on content edits, automatic unpublish on rejection/withdrawal, public list/detail/category filters, and backend `PUBLIC_ARTICLES_ENABLED=false` kill switch. PHP 8.4 and MySQL 8 integration suite passed. No real reviewer or approver has been designated.
+- **Public draft-preview closure — PR #114**, branch `fix/108-disable-public-article-review-preview`, head `3460501a7b947eeb41fd5ff2c338de51b91dfb7c`: Web, Browser and Documentation Quality PASS. Removed unauthenticated `?review=1` draft exposure from Blog, Services and About. Public routes now use only public CMS API readers; unapproved source drafts are not rendered by these routes.
+- **Admin publication-review UI — PR #115**, branch `feat/108-admin-publication-review-ui`, head `bab6b9ae9d6c0ff68b73584208a136565bdb9bc2`: separate technical/editorial forms, revision state, review history, issuer-only latest technical withdrawal, and Publish disabled until both approvals match current revision. Web and Docs passed on the prior UI head; Browser found a strict locator collision and CSRF mock omission, both corrected. Exact-head checks for this latest SHA are queued/pending; do not mark accepted yet. Depends on PR #114 and backend endpoints in PR #113.
+- **Atomic slug redirects — PR #116**, branch `feat/112-atomic-slug-redirect-lifecycle`, head `30f6388f08a1825251a007f792cb6fce1fb74c20`: Backend Quality (PHP 8.4 + MySQL 8 integration) and Documentation Quality PASS. Adds shared redirect manager, atomic rename+redirect transactions for Service/Article/Portfolio, direct target-ID one-hop resolution, collision 409, same-resource slug reclaim, and Service old-slug resolution. Depends on PR #113.
+- **Frontend request management — PR #110**, branch `feat/109-admin-request-detail-history-filters`, head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`: Web, Browser and Docs PASS. Its API fixtures are not live Laravel/MySQL/Sanctum integration.
+- **Backend foundation — PR #86**, branch `feat/phase1-laravel-request-domain`, head `a7c0466e6f847b1041734198e624dcc8d822da14`: Backend and Docs PASS. `apps/api/composer.lock` remains absent and CI resolves dependencies with `composer update`; locked deterministic installation remains a blocker.
+
+### Content publication governance
+
+All eight educational articles remain **Pending Technical Review / non-public**. Technical and editorial allowlists remain empty. Reviewer qualification, professional authority, identity and thresholds must be explicitly owner-approved before any user ID is configured. Frontend `PUBLIC_CMS_CONTENT_ENABLED=false` and backend `PUBLIC_ARTICLES_ENABLED=false` remain off. No article has been approved or published by these candidates.
+
+### Dependencies and release boundary
+
+- PR #113 stacks on PR #86; PR #116 stacks on PR #113.
+- PR #114 stacks on PR #110; PR #115 stacks on PR #114 and calls PR #113 APIs.
+- PR #107 remains Draft/open/unmerged. The 28/28 matrix count is traceability coverage only, not implementation acceptance.
+- Issue #42 remains release-blocking for privacy/retention, auth/session/CSRF/CORS, rate limits, sanitizer/media/storage, AzarOnline runtime/isolation, worker/provider, backup/restore, monitoring and rollback.
+- No Staging activation occurred. Staging requires explicit owner approval; Production requires successful final Staging tests and separate approval.
