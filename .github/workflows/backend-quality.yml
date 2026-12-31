@@ -13,7 +13,7 @@ on:
       - ".github/workflows/backend-quality.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: backend-quality-${{ github.workflow }}-${{ github.ref }}
@@ -28,8 +28,10 @@ jobs:
       run:
         working-directory: apps/api
     steps:
-      - name: Checkout exact commit
+      - name: Checkout PR head branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - name: Set up PHP 8.4
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
@@ -40,13 +42,20 @@ jobs:
         run: composer validate --no-check-publish
       - name: Resolve declared dependencies for this CI run
         run: composer update --no-interaction --prefer-dist --no-progress
-      - name: Export resolved lock file for deterministic-install review
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v4
-        with:
-          name: api-composer-lock-${{ github.sha }}
-          path: apps/api/composer.lock
-          if-no-files-found: error
-          retention-days: 7
+      - name: Commit generated Composer lock to same-repository PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git add apps/api/composer.lock
+          if git diff --cached --quiet; then
+            echo "Composer lock is already committed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(api): add resolved Composer lock file"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
       - name: Audit resolved dependencies
         run: composer audit --locked
       - name: Run domain unit tests
