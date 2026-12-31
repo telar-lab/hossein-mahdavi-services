@@ -211,28 +211,30 @@ test("contact and global navigation expose the request CTA only when the intake 
 });
 
 
-test("editorial review routes expose six service drafts and eight article drafts without indexing", async ({ page }) => {
-  await page.goto("/services?review=1");
-  await expect(page.getByRole("heading", { name: "حوزه‌های پیشنهادی فعالیت دما گستر" })).toBeVisible();
-  await expect(page.locator(".dg-services-feature")).toHaveCount(6);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await page.locator('a[href="/services/split-window-air-conditioner-installation?review=1"]').click();
-  await expect(page).toHaveURL(/\/services\/split-window-air-conditioner-installation\?review=1$/);
-  await expect(page.getByRole("heading", { name: "دامنه پیشنهادی" })).toBeVisible();
+test("public review query never exposes unapproved article, service or About drafts", async ({ page }) => {
+  const services = await page.goto("/services?review=1");
+  expect(services?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "جزئیات خدمات در حال آماده‌سازی است." })).toBeVisible();
+  await expect(page.locator(".dg-services-feature")).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
+  const serviceDetail = await page.goto("/services/split-window-air-conditioner-installation?review=1");
+  expect(serviceDetail?.status()).toBe(404);
+  await expect(page.locator("body")).not.toContainText("دامنه پیشنهادی");
+
   await page.goto("/about?review=1");
-  await expect(page.getByText("پیش‌نویس پیشنهادی برای بررسی مالک و مشتری")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "شناخت مسئله، پیش از انتخاب راهکار" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "اطلاعات معرفی مجموعه در حال تکمیل است." })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("پیش‌نویس پیشنهادی برای بررسی مالک و مشتری");
+  await expect(page.locator("body")).not.toContainText("شناخت مسئله، پیش از انتخاب راهکار");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
   await page.goto("/blog?review=1");
-  await expect(page.locator(".journal-article-card")).toHaveCount(8);
-  await expect(page.getByText("۸ مقاله پیشنهادی — نسخه بازبینی محتوا")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "در حال حاضر مقاله‌ای برای نمایش در دسترس نیست." })).toBeVisible();
+  await expect(page.locator(".journal-article-card")).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await page.getByRole("link", { name: /کولر روشن است اما فضا خنک نمی‌شود/ }).click();
-  await expect(page.getByRole("heading", { name: "منابع و مطالعه بیشتر" })).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+  const articleDetail = await page.goto("/blog/building-systems-preventive-maintenance?review=1");
+  expect(articleDetail?.status()).toBe(404);
 });
 
 
