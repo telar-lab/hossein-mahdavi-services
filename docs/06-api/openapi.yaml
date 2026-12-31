@@ -870,6 +870,7 @@ paths:
       tags: [Public Content]
       operationId: getPublicService
       summary: Read an active and published service
+      description: Current slug lookup takes precedence. An old slug returns a one-hop permanent redirect only when its target remains published and active.
       security: []
       parameters:
         - $ref: '#/components/parameters/Slug'
@@ -879,6 +880,23 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicServiceEnvelope' }
+        '301':
+          description: One-hop permanent redirect to the target service's current slug.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data:
+                    type: object
+                    required: [redirect_to]
+                    properties:
+                      redirect_to: { type: string }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
