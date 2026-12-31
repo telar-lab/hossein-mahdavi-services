@@ -760,7 +760,8 @@ test("article publication UI requires both revision approvals and exposes immuta
 
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto("/admin/articles");
-  const publishButton = page.getByRole("button", { name: "انتشار" });
+  const articleRow = page.getByRole("row", { name: /مقاله نمونه/ });
+  const publishButton = articleRow.getByRole("button", { name: "انتشار" });
   await expect(publishButton).toBeDisabled();
 
   await page.getByRole("button", { name: "کنترل انتشار" }).click();
@@ -772,7 +773,7 @@ test("article publication UI requires both revision approvals and exposes immuta
 
   await page.getByRole("button", { name: "ثبت تصمیم تحریریه" }).click();
   await expect(publishButton).toBeEnabled();
-  await page.getByRole("button", { name: "انتشار" }).click();
+  await publishButton.click();
   await expect(page.getByRole("row", { name: /مقاله نمونه/ })).toContainText("published");
 
   for (const width of [360, 768, 1280]) {
