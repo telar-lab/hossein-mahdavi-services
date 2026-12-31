@@ -123,3 +123,13 @@ Exact-head frontend and repository CI are green, but Issue #109 remains OPEN / N
 - The 64bd SHA had all three exact-head workflows successful (Web #52935681234, Browser #52935681247, Docs #52935681237). The later documentation-only commits `3ab81cd4597e39f717c0a9d8d447fdbb3ddcf903` and `d519de170ab6c1bcd12a30c6b8b85631aa54b8d6` have no workflow runs returned at latest readback. Do not attribute the 64bd CI results to d519.
 - #109 remains OPEN. Automated CI on 64bd is evidence for that SHA only; this newer documentation head has not yet been CI-validated. Manual acceptance and integration gates remain open.
 - PR #110 remains OPEN / DRAFT / UNMERGED; Sprint #94 remains OPEN / NOT ACCEPTED. No Staging or Production activation.
+
+
+## Exact-head CI completion — 2026-12-31
+
+- Exact PR #110 head verified: `e3dec0e3a4218d63caec6c533aa62b7eb836426a`.
+- GitHub Actions on this exact SHA completed successfully: Web Quality run `52941109639`, Browser Quality run `52941109790`, Documentation Quality run `52941109651`.
+- Browser Quality completed the Chromium, Firefox and WebKit installation, then the browser/responsive/accessibility checks and evidence upload; all job steps completed successfully.
+- Combined commit status API returned no legacy status contexts; the three completed workflow runs above are the CI evidence and must be cited as Actions runs, not as combined-status checks.
+- Frontend/API source comparison confirms the current request UI calls `/api/v1/admin/service-requests`, detail/history/status endpoints, `/api/v1/admin/services`, `/api/v1/admin/dashboard`, and `/api/v1/auth/admin/login`; these match the routes declared in the backend candidate. This is static contract alignment only, not a live integration test.
+- PR #110 remains OPEN/DRAFT/UNMERGED. Issue #109/#111 and Sprint #94 remain open/not accepted pending real Laravel/MySQL/Sanctum integration, manual visual/accessibility review and owner/client acceptance. No Staging or Production activation.
