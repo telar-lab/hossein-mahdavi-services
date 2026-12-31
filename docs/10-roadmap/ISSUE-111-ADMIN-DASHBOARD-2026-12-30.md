@@ -62,3 +62,11 @@ The dashboard lint correction and browser regression coverage are now validated 
 - Exact-head GitHub Actions: Web Quality #52935681234 SUCCESS; Browser Quality #52935681247 SUCCESS; Documentation Quality #52935681237 SUCCESS. All three jobs were read back for this exact SHA.
 - Automated success does not replace rendered manual review, 200% zoom, keyboard/screen-reader review, owner-device reproduction or owner/client G4.
 - PR #110 remains Draft/open/unmerged; Issue #111 and Sprint #94 remain open. No Staging activation or Production deployment.
+
+
+## Superseding repository checkpoint — 2026-12-31
+
+- Current PR #110 branch HEAD is `d519de170ab6c1bcd12a30c6b8b85631aa54b8d6`. This supersedes the earlier 64bd SHA recorded above.
+- The 64bd SHA had all three exact-head workflows successful (Web #52935681234, Browser #52935681247, Docs #52935681237). The later documentation-only commits `3ab81cd4597e39f717c0a9d8d447fdbb3ddcf903` and `d519de170ab6c1bcd12a30c6b8b85631aa54b8d6` have no workflow runs returned at latest readback. Do not attribute the 64bd CI results to d519.
+- #111 remains OPEN. Automated CI on 64bd is evidence for that SHA only; this newer documentation head has not yet been CI-validated. Manual acceptance and integration gates remain open.
+- PR #110 remains OPEN / DRAFT / UNMERGED; Sprint #94 remains OPEN / NOT ACCEPTED. No Staging or Production activation.
