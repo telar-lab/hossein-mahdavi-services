@@ -70,3 +70,12 @@ The dashboard lint correction and browser regression coverage are now validated 
 - The 64bd SHA had all three exact-head workflows successful (Web #52935681234, Browser #52935681247, Docs #52935681237). The later documentation-only commits `3ab81cd4597e39f717c0a9d8d447fdbb3ddcf903` and `d519de170ab6c1bcd12a30c6b8b85631aa54b8d6` have no workflow runs returned at latest readback. Do not attribute the 64bd CI results to d519.
 - #111 remains OPEN. Automated CI on 64bd is evidence for that SHA only; this newer documentation head has not yet been CI-validated. Manual acceptance and integration gates remain open.
 - PR #110 remains OPEN / DRAFT / UNMERGED; Sprint #94 remains OPEN / NOT ACCEPTED. No Staging or Production activation.
+
+
+## Exact-head CI completion — 2026-12-31
+
+- Exact PR #110 head verified: `e3dec0e3a4218d63caec6c533aa62b7eb836426a`.
+- Web Quality `52941109639`, Browser Quality `52941109790`, and Documentation Quality `52941109651` all completed successfully on this exact SHA.
+- Browser Quality's browser/responsive/accessibility test step and evidence upload completed successfully across the configured browser matrix.
+- The current frontend calls `/api/v1/admin/dashboard` and links to the request list/detail routes; the request list page calls the backend's `/admin/service-requests` and `/admin/services` routes. Static comparison against `apps/api/routes/api.php` confirms route path/method alignment for these Phase 1 screens and admin login. No live Laravel/MySQL/Sanctum integration is implied.
+- PR #110 remains OPEN/DRAFT/UNMERGED. Issue #111 and Sprint #94 remain open/not accepted pending manual rendered review, 200% zoom, keyboard/screen-reader review, real backend integration and owner/client G4. No Staging or Production activation.
