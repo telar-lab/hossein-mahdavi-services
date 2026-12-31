@@ -883,3 +883,16 @@ No merge, release, domain/DNS change, host mutation, real SMS, public CMS/intake
 - Issue #109 / PR #110 adds list search/filter/pagination, private detail, status history, event-scoped note and conflict-aware transitions.
 - Frontend tests use fixtures only; backend PR #86 remains unmerged and live integration is not claimed.
 - Current PR #110 head 75a88493fc0f6fbfcf00116c6bd4561e47dc08bb: Web + Docs SUCCESS; Browser IN PROGRESS. See docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md on the PR #110 branch for full contract details.
+
+
+## Current exact-head handoff — 2026-12-31
+
+**Frontend:** PR #110 head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`; Web #52941649839, Browser #52941649824 and Docs #52941649831 all SUCCESS on this exact SHA. Keep Draft/open/unmerged pending independent review, real Laravel integration/persistence, manual UX/accessibility and G4.
+
+**Backend:** PR #86 head `a7c0466e6f847b1041734198e624dcc8d822da14`; Backend #52487859290 and Docs #52487859446 SUCCESS. PHP 8.4.29/MySQL 8.0.46: 68 tests / 2,278 assertions. No `apps/api/composer.lock` exists; CI uses `composer update`, so locked deterministic installation remains unresolved.
+
+**Content:** Issue #108 is P1/open; all eight articles remain Pending Technical Review. No qualified-review policy is assumed. Require owner-approved reviewer qualification/authority, revision-bound technical approval, separate editorial approval, stale-approval invalidation and public listing/detail/sitemap exclusion before publication.
+
+**Redirects:** RED-005/006 remain open for Service redirect creation and atomic Article/Portfolio resource+redirect mutation with collision/self-loop/cycle tests.
+
+**Release:** Issue #42 remains blocking. Public CMS and intake stay disabled. Do not activate Staging without explicit owner approval; Production needs successful Staging tests and separate explicit approval.

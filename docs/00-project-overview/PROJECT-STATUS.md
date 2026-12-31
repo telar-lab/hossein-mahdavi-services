@@ -937,3 +937,23 @@ PR #106 current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` passed Web Quali
 ## Follow-up request-management implementation — 2026-12-30
 
 Issue #109 / PR #110 addresses the frontend request-management gap found by the 28-row matrix: filters/search/pagination, private detail, append-only history, event-scoped note, 409-aware status transitions and responsive mobile cards. It is a frontend-only candidate with Playwright API fixtures; backend endpoints remain in unmerged PR #86. Current PR #110 head 75a88493fc0f6fbfcf00116c6bd4561e47dc08bb: Web and Documentation Quality SUCCESS; Browser Quality IN PROGRESS. Do not count as integrated/persisted until backend integration and controlled E2E evidence.
+
+
+## Authoritative project checkpoint — 2026-12-31
+
+### Exact pushed implementation evidence
+
+- Frontend PR #110 / branch `feat/109-admin-request-detail-history-filters`: head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`; Web #52941649839 PASS, Browser #52941649824 PASS, Docs #52941649831 PASS. This exact SHA supersedes older failed/pending PR #110 notes. UI/API fixture coverage is not live Laravel integration or persistence proof.
+- Backend PR #86 / branch `feat/phase1-laravel-request-domain`: head `a7c0466e6f847b1041734198e624dcc8d822da14`; Backend #52487859290 PASS and Docs #52487859446 PASS. PHP 8.4.29 + MySQL 8.0.46 suite: 68 tests / 2,278 assertions. `apps/api/composer.lock` is absent and workflow runs `composer update`; locked deterministic installation remains a blocker.
+- Requirement matrix PR #107 remains Draft/open/unmerged; 28/28 rows are assessed for traceability only, not implemented/accepted.
+
+### Remaining P1 blockers
+
+1. PR #86: add reviewed `composer.lock`, require `composer install --locked`, and rerun exact-head Backend/Docs checks.
+2. PR #110: despite green exact-head CI, keep separate from backend until controlled live Laravel/MySQL/Sanctum integration and persistence tests are evidenced; independent review and G4 remain open.
+3. Issue #108: implement revision-bound technical review and distinct editorial approval. The eight articles remain Pending Technical Review; reviewer eligibility/qualification must follow an owner-approved policy, not an invented role.
+4. RED-005/RED-006: finish service/article/portfolio slug redirect lifecycle with atomic writes and collision/loop regression tests.
+5. Issue #42: close legal/privacy/retention, authentication/session/CSRF/CORS, numeric rate-limit, media/storage, host runtime/isolation, worker/provider, backup/restore, monitoring and rollback gates.
+6. Issue #104/#112: complete manual device/rendered, keyboard/screen-reader, 200% zoom/reflow, approved service content and G4 acceptance.
+
+Public CMS/request intake remain default-off. No Staging or Production activation occurred. Staging requires explicit owner approval; Production requires successful final Staging tests and separate approval.

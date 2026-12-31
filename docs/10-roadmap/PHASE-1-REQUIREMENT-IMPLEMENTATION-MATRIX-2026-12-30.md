@@ -117,3 +117,33 @@ The 100% figure above is only the proportion of identified requirement rows that
 The frontend request-management gaps identified in the matrix now have a separate implementation candidate: [Issue #109](https://github.com/telar-lab/hossein-mahdavi-services/issues/109) / [PR #110](https://github.com/telar-lab/hossein-mahdavi-services/pull/110). It adds server-side request search/status/service/date filtering, bounded pagination, query-string/back-forward state, responsive mobile cards, private detail, append-only status history and server-authoritative status transitions with 409 refresh. Persian/Arabic phone digits are normalized before API search; the UI's inclusive end date is mapped to the API's exclusive created_to boundary. Event notes remain scoped to status-history entries; general admin notes and customer attachments remain excluded.
 
 This is frontend-only candidate evidence using Playwright API fixtures. Backend list/detail/history/status endpoints remain in separate unmerged PR #86. Do not mark the matrix row fully implemented or integrated until PR #110 exact-head Web/Browser/Docs pass, review/merge, backend integration and controlled end-to-end persistence evidence exist. At this checkpoint PR #110 head 75a88493fc0f6fbfcf00116c6bd4561e47dc08bb: Web Quality SUCCESS, Documentation Quality SUCCESS, Browser Quality IN PROGRESS.
+
+
+## Exact-head continuation checkpoint — 2026-12-31
+
+This addendum supersedes older PR #110 validation notes in this matrix; historical entries remain as audit history.
+
+### Frontend request workflow — PR #110
+
+- Current pushed head: `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63` on `feat/109-admin-request-detail-history-filters`.
+- Web Quality #52941649839: SUCCESS; Browser Quality #52941649824: SUCCESS; Documentation Quality #52941649831: SUCCESS. All three runs are for this exact SHA.
+- The current frontend candidate covers request list/search/filter/sort/pagination, private detail/history, retry/recovery, server-authoritative status changes, and dashboard KPI/recent-request navigation. The browser suite uses isolated API interception; it is not live Laravel/MySQL/Sanctum integration.
+- PR #110 remains OPEN / DRAFT / UNMERGED. Issue #109, #111, #112 and Sprint #94 remain open pending independent review, live integration, manual rendered/accessibility review and owner/client G4 acceptance.
+
+### Backend request/CMS candidate — PR #86
+
+- Current pushed head: `a7c0466e6f847b1041734198e624dcc8d822da14` on `feat/phase1-laravel-request-domain`.
+- Backend Quality #52487859290: SUCCESS; Documentation Quality #52487859446: SUCCESS, both on this exact SHA.
+- Backend evidence: 68 tests / 2,278 assertions on PHP 8.4.29 and MySQL 8.0.46, including the rich-text read-boundary sanitizer regression. This is candidate-branch CI, not a live-host or integrated frontend/backend test.
+- `apps/api/composer.lock` is absent from the current branch; the workflow resolves dependencies with `composer update`. Therefore deterministic `composer install --locked` is NOT VERIFIED and remains a merge/release blocker. Do not equate the green backend suite with a reproducible locked install.
+
+### Content publication, redirects and release gates
+
+- Issue #108 remains P1 / OPEN. The eight educational articles remain L2 / Pending Technical Review. The backend CMS does not yet enforce a separate, revision-bound qualified technical-review record and separate editorial approval. Reviewer identity/qualification policy must not be invented; publication stays blocked until the policy is owner-approved and the guard is implemented/tested.
+- Redirect lifecycle remains incomplete: service slug changes lack redirect creation; Article/Portfolio slug+redirect writes are not yet proven atomic with collision/self-loop/cycle handling. Keep RED-005/RED-006 open.
+- Issue #42 remains OPEN/BLOCKING for privacy/retention, auth/session/CSRF/CORS, rate limits, sanitizer/media policy and storage, AzarOnline runtime/isolation, worker/provider, backup/restore, monitoring and Staging readiness.
+- Public CMS and request intake remain disabled by default. No Staging has been activated. Staging requires explicit owner approval; Production requires successful Staging verification and separate explicit approval.
+
+### Matrix interpretation
+
+The 28/28 figure remains traceability assessment coverage only. It is not feature completion, integration, manual acceptance, G4 or release readiness. No Production-accepted row is claimed.

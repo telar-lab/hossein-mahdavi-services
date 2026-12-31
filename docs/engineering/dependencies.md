@@ -300,3 +300,16 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - Artifact #18256133459 provides public menu (360px), short-height public menu (320×360), and admin navigation (360px) captures in Chromium, Firefox and WebKit.
 - Selected screenshots visually inspected; all tested items/actions remain within panel bounds. Lower short-height content is internally scrollable; close remains at the top.
 - Still outstanding: reproduce the exact owner-device report; real iOS Safari/Android Chrome; 200% zoom/reflow; manual G4.
+
+
+## Dependency register update — 2026-12-31
+
+| Dependency | Current verified state | Unblock condition |
+|---|---|---|
+| Frontend request/admin candidate (#110) | Exact head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`; Web/Browser/Docs all PASS. UI browser tests use API interception, not live integration. | Independent source/API review, integrated Laravel/MySQL/Sanctum browser/persistence evidence, manual UX/accessibility and G4. |
+| Backend candidate (#86) | Exact head `a7c0466e6f847b1041734198e624dcc8d822da14`; PHP 8.4/MySQL 8 suite 68 tests / 2,278 assertions; Backend/Docs PASS. No committed composer.lock. | Commit reviewed lockfile; require `composer install --locked`; rerun exact-head checks and review. |
+| Article publication gate (#108) | P1/open; eight articles Pending Technical Review; no revision-bound approval guard or approved reviewer qualification policy. | Owner-approved reviewer qualification/authority policy; technical review + separate editorial approval records; tests and public-route exclusion. |
+| Redirect lifecycle (RED-005/006) | Article/Portfolio read redirects exist; Service redirect absent; atomic mutation and collision/loop protections not evidenced. | Contract-aligned implementation and feature tests across all three resource types. |
+| Runtime/privacy/hosting (#42) | Open/blocking; AzarOnline Node/Passenger/SSR, storage/worker, auth/session, privacy/retention, backups/restore and monitoring unverified. | Evidence and owner/client decisions per Issue #42; no inferred host capability. |
+
+Release guard: no Staging activation without explicit owner approval. Production requires successful Staging tests and separate explicit approval.

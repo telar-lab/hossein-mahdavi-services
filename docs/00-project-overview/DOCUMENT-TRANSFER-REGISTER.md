@@ -464,3 +464,15 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web #52788386794 and Browser #52788386787 SUCCESS; 95 passed / 4 expected skips.
 - Artifact #18256133459 contains open public navigation 360px, public short-height 320×360, and admin navigation 360px screenshots across Chromium, Firefox and WebKit.
 - Selected screenshots manually inspected; tested menu items/actions fit within the panel, and short-height content is internally scrollable. Owner-specific device/browser reproduction and 200% zoom/reflow remain open.
+
+
+## Exact-head continuity update — 2026-12-31
+
+Current implementation candidates and evidence:
+- Frontend PR #110 head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`: Web #52941649839, Browser #52941649824 and Documentation #52941649831 SUCCESS.
+- Backend PR #86 head `a7c0466e6f847b1041734198e624dcc8d822da14`: Backend #52487859290 and Documentation #52487859446 SUCCESS; 68 tests / 2,278 assertions on PHP 8.4.29 and MySQL 8.0.46. No committed composer.lock; locked install remains unverified.
+- PR #107 matrix remains Draft/open/unmerged. The 28-row matrix is traceability, not completion.
+- Issue #108 remains P1/open; all eight articles remain Pending Technical Review. No article publication is authorized until reviewer qualification/authority is owner-approved and revision-bound technical plus separate editorial approval are enforced.
+- Redirect lifecycle and Issue #42 runtime/privacy/hosting gates remain open.
+
+No Staging activation occurred. Staging requires explicit owner approval; Production requires successful Staging verification and separate approval.
