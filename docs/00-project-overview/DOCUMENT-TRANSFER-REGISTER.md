@@ -518,3 +518,5 @@ PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based o
 
 
 PR #127 production admin session guard final exact-head validation: 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea; PHP 8.4 and MySQL 8 each 74 tests / 2,290 assertions; Backend and Docs Quality pass. See Current Handoff and Issue #42. This is source-level fail-closed behavior, not actual host evidence.
+
+PR #124 permanent service redirect refinement validated on exact head 90d8e0d2c6210ebb63021daf67da5a44a015ef15: Web/Browser/Docs pass; Browser 107 passed / 4 skipped. See Current Handoff and Issue #112. Live API/Staging integration remains open.
