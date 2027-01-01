@@ -160,4 +160,27 @@ final class AuthSessionTest extends TestCase
         ]);
     }
 
+
+    public function test_production_admin_auth_rejects_path_bearing_cors_origins(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        $this->configureProductionAdminSession();
+        config(['cors.allowed_origins' => ['https://admin.example.test/review']]);
+
+        $this->get('/api/v1/auth/csrf-cookie')
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'SECURITY_CONFIGURATION_REQUIRED');
+    }
+
+    public function test_production_admin_auth_rejects_localhost_stateful_domains(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        $this->configureProductionAdminSession();
+        config(['sanctum.stateful' => ['localhost']]);
+
+        $this->get('/api/v1/auth/csrf-cookie')
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'SECURITY_CONFIGURATION_REQUIRED');
+    }
+
 }
