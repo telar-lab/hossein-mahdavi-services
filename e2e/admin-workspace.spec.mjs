@@ -135,3 +135,78 @@ test("admin service archive requires confirmation and updates the list", async (
   await page.getByRole("button", { name: "بایگانی" }).click();
   await expect(page.getByRole("row", { name: /خدمت نمونه/ })).toContainText("archived");
 });
+
+test("article publication requires a revision-bound technical decision and separate editorial approval", async ({ page }) => {
+  let article = {
+    id: "10",
+    title: "مقاله فنی نمونه",
+    slug: "technical-article",
+    summary: "خلاصه",
+    content: "<p>متن فنی</p>",
+    status: "draft",
+    published_at: null,
+    technical_review: {
+      status: "draft",
+      current_approval: false,
+      editorial_approved_at: null,
+      editorial_approved_by_user_id: null,
+    },
+  };
+  let history = [];
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/articles?per_page=50", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: [article] }) }),
+  );
+  await page.route("**/api/v1/admin/articles/10", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: article }) }),
+  );
+  await page.route("**/api/v1/admin/articles/10/submit-for-technical-review", async (route) => {
+    article = { ...article, status: "pending_technical_review", technical_review: { ...article.technical_review, status: "pending_technical_review" } };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: article }) });
+  });
+  await page.route("**/api/v1/admin/articles/10/technical-reviews", async (route) => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: history }) });
+      return;
+    }
+    history = [{
+      id: "55",
+      reviewer: { id: "2", name: "بازبین فنی" },
+      qualification_snapshot: "کارشناس تأسیسات",
+      qualification_evidence_reference: "evidence:55",
+      qualification_policy_version: "article-review-v1",
+      owner_approval_reference: "owner-approval:55",
+      eligibility_approved_by_user_id: "1",
+      content_revision: "a".repeat(64),
+      outcome: "approved",
+      decision_notes: "ادعاهای فنی و شواهد پشتیبان بررسی شدند.",
+      decided_at: "2027-01-01T10:00:00Z",
+      revoked_at: null,
+      is_current: true,
+    }];
+    article = { ...article, status: "approved_for_publication", technical_review: { ...article.technical_review, status: "approved_for_publication", current_approval: true } };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: article }) });
+  });
+  await page.route("**/api/v1/admin/articles/10/editorial-approval", async (route) => {
+    article = { ...article, technical_review: { ...article.technical_review, editorial_approved_at: "2027-01-01T11:00:00Z", editorial_approved_by_user_id: "1" } };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: article }) });
+  });
+  await page.route("**/api/v1/admin/articles/10/publish", async (route) => {
+    article = { ...article, status: "published", published_at: "2027-01-01T12:00:00Z" };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: { id: article.id, status: article.status, published_at: article.published_at } }) });
+  });
+
+  await page.goto("/admin/articles");
+  await page.getByRole("button", { name: "ارسال برای بازبینی فنی" }).click();
+  await expect(page.getByText("در انتظار بازبینی فنی")).toBeVisible();
+  await page.getByRole("button", { name: "ثبت بازبینی فنی" }).click();
+  await page.getByLabel("دلایل و شواهد تصمیم (حداقل ۱۰ نویسه)").fill("ادعاهای فنی و شواهد پشتیبان بررسی شدند.");
+  await page.getByRole("button", { name: "ثبت تصمیم فنی" }).click();
+  await expect(page.getByText("آماده تأیید تحریریه")).toBeVisible();
+  await expect(page.getByText(/مرجع تأیید مالک/)).toBeVisible();
+  await page.getByRole("button", { name: "تأیید تحریریه" }).click();
+  await page.getByRole("button", { name: "انتشار" }).click();
+  await expect(page.getByRole("row", { name: /مقاله فنی نمونه/ })).toContainText("منتشرشده");
+});
