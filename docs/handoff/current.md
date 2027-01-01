@@ -1,3 +1,19 @@
+# Current CI and Governance Snapshot — 2027-01-01
+
+> This snapshot supersedes older CI routing notes below. Verify live GitHub state before any CI or release action.
+
+- Repository: `telar-lab/hossein-mahdavi-services`; main HEAD at audit: `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- Project policy and AGENTS.md require GitHub-hosted standard runners only under central POL-19 v1.1.0 / GHU-11.
+- Audit found `.github/workflows/docs-quality.yml` still configured with `self-hosted`, `linux-ci`, `hossein-mahdavi-services`; this contradicts policy.
+- Documentation Quality run #53159728984 for PR #120 remained QUEUED with runner_id=0; it is not a test result and provides no validation evidence.
+- Correction is proposed in PR #121: change only the runner to `ubuntu-24.04`; keep triggers, permissions, timeout, pinned actions and validation steps intact.
+- Project-local usage record: [docs/engineering/github-usage.md](../engineering/github-usage.md).
+- Issue #36 tracks the CI baseline; no paid plan, paid runner, local/self-hosted runner or visibility change is authorized.
+- PR #120 (POL-21 adoption) remains separate and must receive a fresh exact-head Documentation Quality run after the runner correction lands.
+- No Staging/Production, host, DNS, client, billing or permission change is part of this correction.
+
+---
+
 # Current Engineering Handoff — HM-SERVICE-001
 
 Project: Dama Gostar Service Platform
