@@ -69,3 +69,15 @@ Every PR must state:
 - Use async daily updates on the relevant Issue/PR (verified outcome, next action, blocker); weekly planning and a two-week iteration review are company defaults unless a more specific project plan supersedes them.
 - Client status reports must be derived from signed scope, current Issues/PRs and exact-SHA QA evidence. Do not infer completion from merged code, route existence or Issue closure. Do not publish a progress percentage without approved deliverable weights and evidence.
 - Scope, cost, dates, content publication, Staging/Production and client acceptance remain subject to existing project/client approval boundaries.
+
+
+## 9. Agent operating and continuous development — POL-20 v1.1.0 / ACDP-01
+
+- Central operating standard: [POL-20 v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md).
+- Central continuous-development protocol: [ACDP-01 v1.0.0](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md).
+- Mandatory agent instructions: [agent-operating-protocol Skill v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/skills/agent-operating-protocol/SKILL.md).
+- Before each task or continuation, read central and project instructions, Project Profile, current handoff, relevant Issues/PRs/ADRs and live CI state. Search existing records before asking the owner to repeat information.
+- After each completed or triaged Issue/PR/Sprint, refresh the live queue and continue with the next highest-priority Ready/unblocked item in approved scope. Do not stop after one item or ask for another “continue” prompt.
+- Continue independent work when one item is blocked. Avoid duplicate Issues/PRs and parallel task trackers; batch cohesive work into reviewable PRs.
+- At real session/tool limits, update the exact-SHA handoff with completed evidence, active work, prioritized queue, blockers, approvals and next safe action. Do not imply background or infinite execution.
+- Preserve all client scope, signed-contract, content-publication, privacy, security, hosting, Staging, Production, DNS, spend, secret, access and client-acceptance gates. ACDP grants no new authority.
