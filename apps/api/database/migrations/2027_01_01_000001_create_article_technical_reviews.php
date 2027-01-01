@@ -31,6 +31,9 @@ return new class extends Migration
             $table->foreignId('technical_reviewer_id')->constrained('article_technical_reviewers')->restrictOnDelete();
             $table->string('qualification_snapshot', 255);
             $table->string('qualification_evidence_reference', 2048);
+            $table->string('qualification_policy_version_snapshot', 64);
+            $table->string('owner_approval_reference_snapshot', 2048);
+            $table->foreignId('eligibility_approved_by_user_id')->constrained('users')->restrictOnDelete();
             $table->char('content_revision_hash', 64);
             $table->string('outcome', 24);
             $table->text('decision_notes');
