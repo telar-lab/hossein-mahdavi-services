@@ -4,11 +4,10 @@ import type { FormEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { adminApi, errorMessage } from "@/lib/admin-api";
 
-type ReviewSummary = {
-  status: string;
-  current_approval: boolean;
-  editorial_approved_at: string | null;
-  editorial_approved_by_user_id: string | null;
+type PublicationReviewSummary = {
+  revision_hash: string | null;
+  technical_approved_for_current_revision: boolean;
+  editorial_approved_for_current_revision: boolean;
 };
 type ArticleItem = {
   id: string;
@@ -16,37 +15,36 @@ type ArticleItem = {
   slug: string;
   status: string;
   published_at: string | null;
-  technical_review: ReviewSummary;
+  publication_review: PublicationReviewSummary;
 };
 type ArticleDetail = ArticleItem & { summary: string | null; content: string | null };
 type ReviewRecord = {
   id: string;
-  reviewer: { id: string; name: string | null };
-  qualification_snapshot: string;
-  qualification_evidence_reference: string;
-  qualification_policy_version: string;
-  owner_approval_reference: string;
-  eligibility_approved_by_user_id: string;
-  content_revision: string;
-  outcome: "approved" | "changes_required";
-  decision_notes: string;
-  decided_at: string;
-  revoked_at: string | null;
-  is_current: boolean;
+  review_type: "technical" | "editorial";
+  reviewer_user_id: string;
+  reviewed_revision_hash: string;
+  reviewer_qualification: string | null;
+  outcome: "approved" | "changes_required" | "rejected" | "withdrawn";
+  notes: string | null;
+  created_at: string;
 };
 type AdminIdentity = { id: string; name: string; email: string; role: "admin" };
 const empty = { title: "", slug: "", summary: "", content: "" };
 
-function statusLabel(status: string): string {
-  const labels: Record<string, string> = {
-    draft: "پیش‌نویس",
-    pending_technical_review: "در انتظار بازبینی فنی",
-    changes_required: "نیازمند اصلاح",
-    approved_for_publication: "آماده تأیید تحریریه",
-    published: "منتشرشده",
-    archived: "بایگانی‌شده",
-  };
-  return labels[status] ?? status;
+function statusLabel(item: ArticleItem): string {
+  if (item.status === "published") return "منتشرشده";
+  if (item.status === "archived") return "بایگانی‌شده";
+  if (item.publication_review.technical_approved_for_current_revision && item.publication_review.editorial_approved_for_current_revision) return "آماده انتشار";
+  if (item.publication_review.technical_approved_for_current_revision) return "در انتظار تأیید تحریریه";
+  return "در انتظار بازبینی فنی";
+}
+function reviewLabel(review: ReviewRecord): string {
+  if (review.review_type === "technical") {
+    if (review.outcome === "approved") return "تأیید فنی";
+    if (review.outcome === "changes_required") return "نیازمند اصلاح فنی";
+    return "انصراف از تأیید فنی";
+  }
+  return review.outcome === "approved" ? "تأیید تحریریه" : review.outcome === "rejected" ? "رد تحریریه" : "رویداد تحریریه";
 }
 
 export default function AdminArticlesPage() {
@@ -57,7 +55,9 @@ export default function AdminArticlesPage() {
   const [selectedArticle, setSelectedArticle] = useState<ArticleDetail | null>(null);
   const [reviewHistory, setReviewHistory] = useState<ReviewRecord[]>([]);
   const [reviewOutcome, setReviewOutcome] = useState<"approved" | "changes_required">("approved");
-  const [decisionNotes, setDecisionNotes] = useState("");
+  const [reviewerQualification, setReviewerQualification] = useState("");
+  const [reviewNotes, setReviewNotes] = useState("");
+  const [editorialNotes, setEditorialNotes] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [saving, setSaving] = useState(false);
@@ -115,7 +115,7 @@ export default function AdminArticlesPage() {
       setForm(empty);
       setEditingId(null);
       setSuccess(editingId
-        ? "تغییرات ذخیره شد. اگر محتوای مؤثر تغییر کرده باشد، تأییدهای قبلی باطل شده‌اند."
+        ? "تغییرات ذخیره شد. تغییر محتوای مؤثر، تأییدهای قبلی را برای نسخه جدید بی‌اعتبار می‌کند."
         : "مقاله به‌صورت پیش‌نویس ایجاد شد.");
       await load();
     } catch (reason) {
@@ -132,47 +132,37 @@ export default function AdminArticlesPage() {
     try {
       const [article, history] = await Promise.all([
         adminApi<{ data: ArticleDetail }>("/admin/articles/" + id),
-        adminApi<{ data: ReviewRecord[] }>("/admin/articles/" + id + "/technical-reviews"),
+        adminApi<{ data: ReviewRecord[] }>("/admin/articles/" + id + "/publication-reviews"),
       ]);
       setSelectedArticle(article.data);
       setReviewHistory(history.data);
-      setDecisionNotes("");
+      setReviewerQualification("");
+      setReviewNotes("");
+      setEditorialNotes("");
       setReviewOutcome("approved");
     } catch (reason) {
       setError(errorMessage(reason));
     }
   }
 
-  async function submitForReview(id: string) {
-    setReviewBusy(true);
-    setError("");
-    setSuccess("");
-    try {
-      await adminApi("/admin/articles/" + id + "/submit-for-technical-review", { method: "POST" });
-      await load();
-      await openReview(id);
-      setSuccess("نسخه مقاله برای بازبینی فنی ارسال شد.");
-    } catch (reason) {
-      setError(errorMessage(reason));
-    } finally {
-      setReviewBusy(false);
-    }
-  }
-
-  async function recordReview(event: FormEvent<HTMLFormElement>) {
+  async function recordTechnicalReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selectedArticle) return;
     setReviewBusy(true);
     setError("");
     setSuccess("");
     try {
-      await adminApi("/admin/articles/" + selectedArticle.id + "/technical-reviews", {
+      await adminApi("/admin/articles/" + selectedArticle.id + "/technical-review", {
         method: "POST",
-        body: JSON.stringify({ outcome: reviewOutcome, decision_notes: decisionNotes.trim() }),
+        body: JSON.stringify({
+          outcome: reviewOutcome,
+          reviewer_qualification: reviewerQualification.trim(),
+          notes: reviewNotes.trim() || null,
+        }),
       });
       await load();
       await openReview(selectedArticle.id);
-      setSuccess(reviewOutcome === "approved" ? "تصمیم تأیید فنی ثبت شد." : "درخواست اصلاح ثبت شد.");
+      setSuccess(reviewOutcome === "approved" ? "تأیید فنی نسخه جاری ثبت شد." : "نیاز به اصلاح فنی ثبت شد.");
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
@@ -180,15 +170,19 @@ export default function AdminArticlesPage() {
     }
   }
 
-  async function approveEditorial(id: string) {
+  async function recordEditorialDecision(outcome: "approved" | "rejected") {
+    if (!selectedArticle) return;
     setReviewBusy(true);
     setError("");
     setSuccess("");
     try {
-      await adminApi("/admin/articles/" + id + "/editorial-approval", { method: "POST" });
+      await adminApi("/admin/articles/" + selectedArticle.id + "/editorial-approval", {
+        method: "POST",
+        body: JSON.stringify({ outcome, notes: editorialNotes.trim() || null }),
+      });
       await load();
-      await openReview(id);
-      setSuccess("تأیید تحریریه به‌صورت مستقل ثبت شد.");
+      await openReview(selectedArticle.id);
+      setSuccess(outcome === "approved" ? "تأیید تحریریه به‌صورت مستقل ثبت شد." : "رد تحریریه ثبت شد و مقاله منتشر نخواهد شد.");
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
@@ -197,15 +191,18 @@ export default function AdminArticlesPage() {
   }
 
   async function withdrawReview(id: string, reviewId: string) {
-    if (!window.confirm("تصمیم فنی خودتان را پس بگیرید؟ سابقه تصمیم حفظ می‌شود و مقاله به پیش‌نویس برمی‌گردد.")) return;
+    if (!window.confirm("تأیید فنی خودتان را پس بگیرید؟ رویداد جدید ثبت می‌شود و سابقه حذف نخواهد شد.")) return;
     setReviewBusy(true);
     setError("");
     setSuccess("");
     try {
-      await adminApi("/admin/articles/" + id + "/technical-reviews/" + reviewId + "/withdraw", { method: "POST" });
+      await adminApi("/admin/articles/" + id + "/technical-review/" + reviewId + "/withdraw", {
+        method: "POST",
+        body: JSON.stringify({ notes: "Reviewer withdrew their current technical approval." }),
+      });
       await load();
       await openReview(id);
-      setSuccess("انصراف از تصمیم ثبت شد؛ سابقه بازبینی حذف نشده است.");
+      setSuccess("انصراف از تأیید فنی ثبت شد.");
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
@@ -241,8 +238,16 @@ export default function AdminArticlesPage() {
     }
   }
 
+  const currentRevision = selectedArticle?.publication_review.revision_hash;
+  const latestTechnical = currentRevision
+    ? reviewHistory.find((review) => review.review_type === "technical" && review.reviewed_revision_hash === currentRevision)
+    : undefined;
+  const technicalApproved = selectedArticle?.publication_review.technical_approved_for_current_revision === true;
+  const editorialApproved = selectedArticle?.publication_review.editorial_approved_for_current_revision === true;
+  const canApproveEditorial = technicalApproved && !editorialApproved && latestTechnical?.outcome === "approved" && latestTechnical.reviewer_user_id !== currentUserId;
+
   return <>
-    <header className="admin-page-head"><div><h1>مقالات و راهنما</h1><p>مدیریت محتوا با بازبینی فنی مستقل و تأیید تحریریه پیش از انتشار.</p></div></header>
+    <header className="admin-page-head"><div><h1>مقالات و راهنما</h1><p>انتشار فقط پس از بازبینی فنی مجاز و تأیید مستقل تحریریه امکان‌پذیر است.</p></div></header>
     {error ? <div className="admin-alert admin-alert-error" role="alert">{error}</div> : null}
     {success ? <div className="admin-alert admin-alert-success" role="status">{success}</div> : null}
     <section className="admin-card">
@@ -260,26 +265,17 @@ export default function AdminArticlesPage() {
       <h2>فهرست مقالات</h2>
       <div className="admin-table-wrap">
         <table className="admin-table">
-          <thead><tr><th>عنوان</th><th>Slug</th><th>وضعیت</th><th>وضعیت تأییدها</th><th>عملیات</th></tr></thead>
+          <thead><tr><th>عنوان</th><th>Slug</th><th>وضعیت</th><th>شواهد تأیید</th><th>عملیات</th></tr></thead>
           <tbody>
             {items.map((item) => <tr key={item.id}>
               <td>{item.title}</td>
               <td dir="ltr">{item.slug}</td>
-              <td><span className="admin-badge">{statusLabel(item.status)}</span></td>
-              <td>{item.technical_review.current_approval ? "تأیید فنی معتبر" : "فاقد تأیید فنی معتبر"}{item.technical_review.editorial_approved_at ? " · تأیید تحریریه ثبت شده" : ""}</td>
+              <td><span className="admin-badge">{statusLabel(item)}</span></td>
+              <td>{item.publication_review.technical_approved_for_current_revision ? "تأیید فنی معتبر" : "فاقد تأیید فنی معتبر"}{item.publication_review.editorial_approved_for_current_revision ? " · تأیید تحریریه معتبر" : ""}</td>
               <td><div className="admin-actions">
                 <button className="admin-button admin-button-secondary" type="button" onClick={() => void edit(item.id)} aria-label={"ویرایش " + item.title}>ویرایش</button>
-                <button className="admin-button admin-button-secondary" type="button" onClick={() => void openReview(item.id)}>تاریخچه بازبینی</button>
-                {item.status === "draft" || item.status === "changes_required"
-                  ? <button className="admin-button" type="button" disabled={reviewBusy} onClick={() => void submitForReview(item.id)}>ارسال برای بازبینی فنی</button>
-                  : null}
-                {item.status === "pending_technical_review"
-                  ? <button className="admin-button" type="button" disabled={reviewBusy} onClick={() => void openReview(item.id)}>ثبت بازبینی فنی</button>
-                  : null}
-                {item.status === "approved_for_publication" && item.technical_review.current_approval && !item.technical_review.editorial_approved_at
-                  ? <button className="admin-button" type="button" disabled={reviewBusy} onClick={() => void approveEditorial(item.id)}>تأیید تحریریه</button>
-                  : null}
-                {item.status === "approved_for_publication" && item.technical_review.current_approval && item.technical_review.editorial_approved_at
+                <button className="admin-button admin-button-secondary" type="button" onClick={() => void openReview(item.id)}>تاریخچه و تأییدها</button>
+                {item.status === "draft" && item.publication_review.technical_approved_for_current_revision && item.publication_review.editorial_approved_for_current_revision
                   ? <button className="admin-button" type="button" disabled={reviewBusy} onClick={() => void publish(item.id)}>انتشار</button>
                   : null}
                 {item.status === "published" ? <button className="admin-button admin-button-secondary" type="button" onClick={() => void lifecycle(item.id, "unpublish")}>لغو انتشار</button> : null}
@@ -293,28 +289,34 @@ export default function AdminArticlesPage() {
     </section>
 
     {selectedArticle ? <section className="admin-card" style={{ marginTop: 18 }} aria-labelledby="article-review-heading">
-      <div className="admin-page-head"><div><h2 id="article-review-heading">بازبینی مقاله: {selectedArticle.title}</h2><p>وضعیت: {statusLabel(selectedArticle.status)}</p></div><button className="admin-button admin-button-secondary" type="button" onClick={() => setSelectedArticle(null)}>بستن</button></div>
-      {selectedArticle.status === "pending_technical_review" ? <form className="admin-form" onSubmit={recordReview}>
+      <div className="admin-page-head"><div><h2 id="article-review-heading">تاریخچه و تأیید مقاله: {selectedArticle.title}</h2><p>وضعیت: {statusLabel(selectedArticle)} · نسخه: <code dir="ltr">{currentRevision?.slice(0, 16) ?? "ثبت‌نشده"}…</code></p></div><button className="admin-button admin-button-secondary" type="button" onClick={() => setSelectedArticle(null)}>بستن</button></div>
+      {!technicalApproved && selectedArticle.status !== "archived" ? <form className="admin-form" onSubmit={recordTechnicalReview}>
         <div className="admin-field"><label htmlFor="technical-review-outcome">نتیجه بازبینی فنی</label><select id="technical-review-outcome" className="admin-input" value={reviewOutcome} onChange={(e) => setReviewOutcome(e.target.value as "approved" | "changes_required")}><option value="approved">تأیید فنی</option><option value="changes_required">نیازمند اصلاح</option></select></div>
-        <div className="admin-field admin-field-full"><label htmlFor="technical-review-notes">دلایل و شواهد تصمیم (حداقل ۱۰ نویسه)</label><textarea id="technical-review-notes" className="admin-textarea" minLength={10} maxLength={5000} required value={decisionNotes} onChange={(e) => setDecisionNotes(e.target.value)} /></div>
-        <div className="admin-field-full admin-actions"><button className="admin-button" disabled={reviewBusy || decisionNotes.trim().length < 10}>{reviewBusy ? "در حال ثبت…" : "ثبت تصمیم فنی"}</button></div>
+        <div className="admin-field admin-field-full"><label htmlFor="technical-review-qualification">شرح صلاحیت مرتبط بازبین (حداقل ۲۰ نویسه)</label><textarea id="technical-review-qualification" className="admin-textarea" minLength={20} maxLength={2000} required value={reviewerQualification} onChange={(e) => setReviewerQualification(e.target.value)} /></div>
+        <div className="admin-field admin-field-full"><label htmlFor="technical-review-notes">دلایل و شواهد تصمیم</label><textarea id="technical-review-notes" className="admin-textarea" maxLength={5000} value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} /></div>
+        <div className="admin-field-full admin-actions"><button className="admin-button" disabled={reviewBusy || reviewerQualification.trim().length < 20}>{reviewBusy ? "در حال ثبت…" : "ثبت تصمیم فنی"}</button></div>
       </form> : null}
-      {selectedArticle.status === "approved_for_publication" && selectedArticle.technical_review.current_approval && !selectedArticle.technical_review.editorial_approved_at
-        ? <p>بازبینی فنی معتبر است. تأیید تحریریه باید توسط مدیر دیگری ثبت شود.</p>
-        : null}
-      <h3>تاریخچه تصمیم‌های فنی</h3>
-      {reviewHistory.length === 0 ? <div className="admin-empty">هنوز تصمیم فنی ثبت نشده است.</div> : <ol className="admin-review-history">
-        {reviewHistory.map((review) => <li key={review.id} className="admin-review-history-item">
-          <div><strong>{review.outcome === "approved" ? "تأیید فنی" : "نیازمند اصلاح"}</strong> · {review.reviewer.name ?? "مدیر بازبین"} · {new Date(review.decided_at).toLocaleString("fa-IR")}</div>
-          <p>صلاحیت: {review.qualification_snapshot} · نسخه سیاست: {review.qualification_policy_version}</p>
-          <p>مرجع تأیید مالک: <span dir="ltr">{review.owner_approval_reference}</span></p>
-          <p>نسخه محتوا: <code dir="ltr">{review.content_revision.slice(0, 16)}…</code> · {review.is_current ? "نسخه جاری" : "نسخه قدیمی"}</p>
-          <p>{review.decision_notes}</p>
-          {review.revoked_at ? <p>تصمیم پس گرفته شده: {new Date(review.revoked_at).toLocaleString("fa-IR")}</p> : null}
-          {!review.revoked_at && review.reviewer.id === currentUserId
-            ? <button className="admin-button admin-button-secondary" type="button" disabled={reviewBusy} onClick={() => void withdrawReview(selectedArticle.id, review.id)}>پس‌گرفتن تصمیم خودم</button>
-            : null}
-        </li>)}
+      {technicalApproved && !editorialApproved ? <div className="admin-card" style={{ marginTop: 12 }}>
+        <h3>تأیید تحریریه</h3>
+        {canApproveEditorial
+          ? <><label htmlFor="editorial-review-notes">یادداشت تحریریه (اختیاری)</label><textarea id="editorial-review-notes" className="admin-textarea" value={editorialNotes} onChange={(e) => setEditorialNotes(e.target.value)} /><div className="admin-actions"><button className="admin-button" type="button" disabled={reviewBusy} onClick={() => void recordEditorialDecision("approved")}>تأیید تحریریه</button><button className="admin-button admin-button-secondary" type="button" disabled={reviewBusy || editorialNotes.trim().length === 0} onClick={() => void recordEditorialDecision("rejected")}>رد تحریریه</button></div></>
+          : <p role="status">تأیید تحریریه باید توسط کاربری غیر از بازبین فنی ثبت شود.</p>}
+      </div> : null}
+      <h3>تاریخچه تصمیم‌ها</h3>
+      {reviewHistory.length === 0 ? <div className="admin-empty">هنوز تصمیمی ثبت نشده است.</div> : <ol className="admin-review-history">
+        {reviewHistory.map((review) => {
+          const isCurrent = review.reviewed_revision_hash === currentRevision;
+          const isLatestTechnical = review.review_type === "technical" && latestTechnical?.id === review.id;
+          return <li key={review.id} className="admin-review-history-item">
+            <div><strong>{reviewLabel(review)}</strong> · کاربر #{review.reviewer_user_id} · {new Date(review.created_at).toLocaleString("fa-IR")}</div>
+            {review.reviewer_qualification ? <p>شرح صلاحیت: {review.reviewer_qualification}</p> : null}
+            <p>نسخه محتوا: <code dir="ltr">{review.reviewed_revision_hash.slice(0, 16)}…</code> · {isCurrent ? "نسخه جاری" : "نسخه قدیمی"}</p>
+            {review.notes ? <p>{review.notes}</p> : null}
+            {isLatestTechnical && review.outcome === "approved" && review.reviewer_user_id === currentUserId
+              ? <button className="admin-button admin-button-secondary" type="button" disabled={reviewBusy} onClick={() => void withdrawReview(selectedArticle.id, review.id)}>پس‌گرفتن تأیید فنی خودم</button>
+              : null}
+          </li>;
+        })}
       </ol>}
     </section> : null}
   </>;
