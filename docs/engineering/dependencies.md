@@ -344,3 +344,19 @@ Release remains blocked by PR #86 composer.lock, Issue #42 runtime/security/oper
 - All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
 - No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
 - Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+## Superseding ACDP-01 dependency state — 2027-01-01 20:41 +03:30
+
+| Dependency | Current evidence | Remaining condition |
+|---|---|---|
+| Frontend request/admin (#110) | Exact head 54679100003e7db00b96a32b145d2e205eff5d48; Web/Browser/Docs PASS (66 source tests; 107 passed / 4 skipped) | Independent review, live Laravel/Sanctum integration and manual G4. |
+| Backend foundation (#86) | Exact head ab7fe13a5f031403a9dcd3722b57fd2440bc2471; Composer lock committed; PHP/MySQL 68 tests / 2,278 assertions; Backend/Docs PASS | Independent review, runtime/security/host evidence and integrated frontend validation. |
+| Article publication (#113/#115) | Backend 75 tests / 2,334 assertions per PHP/MySQL; frontend review UI 106 passed / 4 skipped; exact-head checks green | Owner-approved reviewer qualification policy; empty allowlists remain empty; integrated auth/session/CSRF; all eight articles remain non-public. |
+| Slug redirects (#119) | Current PR #113 base; PHP/MySQL 80 tests / 2,384 assertions; Docs PASS | Independent review and frontend/live API redirect integration. PR #116 superseded. |
+| Service route redirect/editorial preview (#124) | Web/Browser/Docs PASS; 66 source tests, 107 passed / 4 skipped; preview flag defaults false | Independent review; never enable draft preview without authenticated access control. |
+| First administrator bootstrap (#126) | PHP/MySQL 79 tests / 2,351 assertions; Docs PASS; default-off, non-Production only | Independent security review and Issue #42 prerequisites; no live account creation. |
+| Runtime/privacy/hosting (#42) | OPEN/P0; shared host direction confirmed, runtime/isolation/privacy controls not evidenced | Owner/client/host evidence for privacy/retention, Node/Passenger/SSR, Dama/Otragh isolation, session/CSRF/CORS/rate limits, private media, workers/providers, backups/restore, monitoring and rollback. |
+| Owner-device responsive (#104) | Automated PR #106 Browser 95 passed / 4 skipped | Exact device/browser/orientation/screenshot reproduction, iOS/Android and 200% zoom/reflow/manual G4. |
+
+No dependency above is accepted solely because a PR exists or CI is green. No Staging or Production state is inferred.
