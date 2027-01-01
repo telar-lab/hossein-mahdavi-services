@@ -64,7 +64,8 @@ final class ServiceController
                     ->where('is_active', true)->first();
                 if ($target !== null) {
                     return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)
-                        ->header('Location', '/api/v1/services/'.$target->slug);
+                        ->header('Location', '/api/v1/services/'.$target->slug)
+                        ->header('Cache-Control', 'no-store');
                 }
             }
             return $this->error('Service not found.', 'NOT_FOUND', 404, false);
