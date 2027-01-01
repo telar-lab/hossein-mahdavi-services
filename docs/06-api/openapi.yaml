@@ -8,7 +8,7 @@ info:
     public content/settings reads, admin session/authentication, dashboard, request
     administration, service/portfolio/article/settings administration, portfolio
     gallery relations, content-media upload and transactional notification controls.
-    Article publication requires revision-bound technical and separate editorial approvals. Redirect resolution is a Next.js server-layer behavior and provider status polling
+    Article publication requires revision-bound technical and separate editorial approvals. Slug redirect resolution is handled atomically by the API and Next.js public routes and provider status polling
     is an internal worker, not a public API operation. Customer request-image uploads,
     request attachment delivery, public reference lookup, media-library CRUD and manual
     redirect CRUD are excluded. OpenAPI completeness does not imply runtime implementation
@@ -870,6 +870,7 @@ paths:
       tags: [Public Content]
       operationId: getPublicService
       summary: Read an active and published service
+      description: Current slug lookup takes precedence. An old slug returns a one-hop permanent redirect only when its target remains published and active.
       security: []
       parameters:
         - $ref: '#/components/parameters/Slug'
@@ -879,6 +880,23 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicServiceEnvelope' }
+        '301':
+          description: One-hop permanent redirect to the target service's current slug.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data:
+                    type: object
+                    required: [redirect_to]
+                    properties:
+                      redirect_to: { type: string }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
