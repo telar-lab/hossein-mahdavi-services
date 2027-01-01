@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 final class ArticleTechnicalReviewer extends Model
 {
-    protected $fillable = ['user_id', 'qualification_name', 'evidence_reference', 'approved_by_user_id', 'approved_at', 'is_active'];
+    protected $fillable = ['user_id', 'qualification_name', 'evidence_reference', 'qualification_policy_version', 'owner_approval_reference', 'approved_by_user_id', 'approved_at', 'is_active'];
 
     protected function casts(): array
     {
