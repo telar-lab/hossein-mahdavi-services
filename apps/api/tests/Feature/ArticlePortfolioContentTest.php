@@ -454,7 +454,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
             'content' => '<p>متن اصلاح‌شده</p>',
         ])->assertOk();
-        $this->getJson('/api/v1/articles/article-old')->assertNotFound();
+        $this->getJson('/api/v1/articles/article-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
     }
 
     public function test_redirect_slug_collision_rolls_back_new_service_creation(): void
