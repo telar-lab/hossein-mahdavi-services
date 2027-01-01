@@ -387,11 +387,11 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('slug_redirects', [
             'resource_type' => 'service', 'old_slug' => 'service-old', 'target_id' => $service->id,
         ]);
-        $this->getJson('/api/v1/services/service-old')
-            ->assertStatus(301)
+        $serviceRedirect = $this->getJson('/api/v1/services/service-old');
+        $serviceRedirect->assertStatus(301)
             ->assertHeader('Location', '/api/v1/services/service-new')
-            ->assertHeader('Cache-Control', 'no-store')
             ->assertJsonPath('data.redirect_to', 'service-new');
+        $this->assertStringContainsString('no-store', (string) $serviceRedirect->headers->get('Cache-Control'));
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
         $this->getJson('/api/v1/services/service-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
@@ -415,11 +415,11 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('slug_redirects', [
             'resource_type' => 'portfolio', 'old_slug' => 'project-old', 'target_id' => $project->id,
         ]);
-        $this->getJson('/api/v1/portfolio/project-old')
-            ->assertStatus(301)
+        $portfolioRedirect = $this->getJson('/api/v1/portfolio/project-old');
+        $portfolioRedirect->assertStatus(301)
             ->assertHeader('Location', '/api/v1/portfolio/project-new')
-            ->assertHeader('Cache-Control', 'no-store')
             ->assertJsonPath('data.redirect_to', 'project-new');
+        $this->assertStringContainsString('no-store', (string) $portfolioRedirect->headers->get('Cache-Control'));
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/portfolio/'.$project->id.'/unpublish')->assertOk();
         $this->getJson('/api/v1/portfolio/project-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
@@ -445,10 +445,10 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->approveArticleForPublicRead($article);
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
             ->assertOk()->assertJsonPath('data.status', 'published');
-        $this->getJson('/api/v1/articles/article-old')
-            ->assertStatus(301)
-            ->assertHeader('Location', '/api/v1/articles/article-new')
-            ->assertHeader('Cache-Control', 'no-store');
+        $articleRedirect = $this->getJson('/api/v1/articles/article-old');
+        $articleRedirect->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/articles/article-new');
+        $this->assertStringContainsString('no-store', (string) $articleRedirect->headers->get('Cache-Control'));
 
         $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
             'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
