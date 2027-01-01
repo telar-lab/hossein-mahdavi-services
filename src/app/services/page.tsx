@@ -1,14 +1,17 @@
 import type {Metadata} from "next";
 import Link from "next/link";
+import {notFound} from "next/navigation";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {ArticleArtwork} from "@/components/article-artwork";
 import {getPublicSitePresentation,getPublicServices,plainText} from "@/lib/public-content";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {serviceDrafts} from "@/lib/services";
+import {isEditorialReviewPreviewEnabled} from "@/lib/editorial-preview";
 export const dynamic = "force-dynamic";
 type Props={searchParams:Promise<{review?:string}>};
 export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
- const review=(await searchParams).review==="1";
+ const reviewRequested=(await searchParams).review==="1"; const review=reviewRequested&&isEditorialReviewPreviewEnabled();
+ if(reviewRequested&&!review)return {title:"خدمات دما گستر",robots:{index:false,follow:false}};
  const published=review?[]:await getPublicServices();
  const indexing=!review&&isPublicIndexingEnabled()&&published.length>0;
  const canonical=getCanonicalUrl("/services");
@@ -16,7 +19,8 @@ export async function generateMetadata({searchParams}:Props):Promise<Metadata>{
 }
 const preparation=["نوع دستگاه یا سیستم و در صورت امکان مدل آن","شرح کوتاه نشانه یا کاری که مدنظر دارید","شهر و محدوده ساختمان"];
 export default async function ServicesPage({searchParams}:Props){
- const review=(await searchParams).review==="1";
+ const reviewRequested=(await searchParams).review==="1"; const review=reviewRequested&&isEditorialReviewPreviewEnabled();
+ if(reviewRequested&&!review)notFound();
  const [published,site]=await Promise.all([review?Promise.resolve([]):getPublicServices(),getPublicSitePresentation()]);
  const items=review?serviceDrafts:published;
  return <div className="container page-wrap dg-services-page">
