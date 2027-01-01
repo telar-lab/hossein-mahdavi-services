@@ -97,7 +97,7 @@ final class EnsureProductionAdminSessionConfigured
             if ($host === ''
                 || in_array($host, ['localhost', '127.0.0.1', '::1'], true)
                 || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
-                || ! in_array($parts['path'] ?? '', ['', '/'], true)
+                || ($parts['path'] ?? '') !== ''
                 || (isset($parts['port']) && ($parts['port'] < 1 || $parts['port'] > 65535))
                 || (filter_var($host, FILTER_VALIDATE_IP) === false
                     && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) === false)) {
