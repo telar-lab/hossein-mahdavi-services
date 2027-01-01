@@ -51,7 +51,7 @@ test("unapproved portfolio content remains unpublished", async () => {
   assert.match(portfolio, /<Breadcrumbs/);
 });
 
-test("public blog is driven by published CMS records, not unreviewed local article fixtures", async () => {
+test("public blog is driven only by published CMS records; local drafts are not imported by public routes", async () => {
   const articles = await read("../src/lib/articles.ts");
   const blog = await read("../src/app/blog/page.tsx");
   const detail = await read("../src/app/blog/[slug]/page.tsx");
@@ -59,10 +59,8 @@ test("public blog is driven by published CMS records, not unreviewed local artic
   assert.match(blog, /getPublicArticles/);
   assert.match(detail, /getPublicArticle/);
   assert.match(detail, /dangerouslySetInnerHTML/);
-  assert.match(blog, /review\?\[\]:await getPublicArticles\(\)/);
-  assert.match(detail, /getPublicArticle/);
-  assert.match(detail, /if\(q\.review==="1"\)/);
-  assert.match(detail, /getArticleBySlug\(slug\)/);
+  assert.doesNotMatch(blog, /review=1|searchParams|from "@\/lib\/articles"/);
+  assert.doesNotMatch(detail, /review=1|searchParams|getArticleBySlug|from "@\/lib\/articles"/);
   assert.match(articles, /building-systems-preventive-maintenance/);
   if (register) assert.match(register, /Pending Technical Review/);
 });
@@ -269,7 +267,9 @@ test("unapproved About and service catalog content is excluded from indexing and
   assert.match(detail, /getPublicService/);
   assert.match(detail, /notFound\(\)/);
   assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
-  assert.match(about, /review\?<>/); // Proposed copy is gated behind the explicit noindex review mode.
+  assert.doesNotMatch(about, /searchParams|review=1/);
+  assert.doesNotMatch(services, /serviceDrafts|searchParams|review=1/);
+  assert.doesNotMatch(detail, /serviceDrafts|searchParams|review=1/);
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.match(sitemap, /service\.slug/);
   assert.match(sitemap, /article\.slug/);

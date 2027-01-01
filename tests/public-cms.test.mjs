@@ -65,7 +65,7 @@ test("CMS rich text is rendered only at the server article detail boundary", asy
   const article = await read("../src/app/blog/[slug]/page.tsx");
   const contract = await read("../docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md");
   assert.match(article, /dangerouslySetInnerHTML/);
-  assert.match(article, /dangerouslySetInnerHTML=\{\{__html:item\.content\}\}/);
+  assert.match(article, /dangerouslySetInnerHTML=\{\{\s*__html:\s*item\.content\s*\}\}/);
   assert.match(contract, /sanitized rich-text output/);
   assert.match(contract, /allowlist and URL validation/);
 });
@@ -118,4 +118,24 @@ test("global shell and public contact surfaces use approved CMS settings without
   assert.match(contact, /siteInfo\.socialLinks/);
   assert.match(contact, /rel="noopener noreferrer"/);
   assert.match(home, /getPublicSitePresentation/);
+});
+
+test("public routes never expose unapproved draft previews through a review query", async () => {
+  const blog = await read("../src/app/blog/page.tsx");
+  const article = await read("../src/app/blog/[slug]/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
+  const service = await read("../src/app/services/[slug]/page.tsx");
+  const about = await read("../src/app/about/page.tsx");
+
+  for (const page of [blog, article, services, service, about]) {
+    assert.doesNotMatch(page, /review=1|searchParams/);
+  }
+  assert.doesNotMatch(blog, /from "@\/lib\/articles"/);
+  assert.doesNotMatch(article, /getArticleBySlug|from "@\/lib\/articles"/);
+  assert.doesNotMatch(services, /from "@\/lib\/services"/);
+  assert.doesNotMatch(service, /from "@\/lib\/services"/);
+  assert.match(blog, /getPublicArticles/);
+  assert.match(article, /getPublicArticle/);
+  assert.match(services, /getPublicServices/);
+  assert.match(service, /getPublicService/);
 });
