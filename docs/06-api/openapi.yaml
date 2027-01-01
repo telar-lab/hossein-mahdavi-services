@@ -1893,12 +1893,15 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [id, reviewer, qualification_snapshot, qualification_evidence_reference, content_revision, outcome, decision_notes, decided_at, is_current]
+                      required: [id, reviewer, qualification_snapshot, qualification_evidence_reference, qualification_policy_version, owner_approval_reference, eligibility_approved_by_user_id, content_revision, outcome, decision_notes, decided_at, is_current]
                       properties:
                         id: { type: string }
                         reviewer: { type: object, properties: { id: { type: string }, name: { type: [string, 'null'] } } }
                         qualification_snapshot: { type: string }
                         qualification_evidence_reference: { type: string }
+                        qualification_policy_version: { type: string }
+                        owner_approval_reference: { type: string }
+                        eligibility_approved_by_user_id: { type: string }
                         content_revision: { type: string, minLength: 64, maxLength: 64 }
                         outcome: { type: string, enum: [approved, changes_required] }
                         decision_notes: { type: string }
