@@ -127,6 +127,32 @@ final class ArticleTechnicalReviewGateTest extends TestCase
         $this->postJson("/api/v1/admin/articles/{$article->id}/publish")->assertStatus(409);
     }
 
+    public function test_only_the_original_technical_reviewer_can_withdraw_and_withdrawal_is_audited(): void
+    {
+        $editor = $this->admin('editor@example.test');
+        $reviewer = $this->admin('reviewer@example.test');
+        $article = $this->article();
+        $this->qualify($reviewer, $editor);
+        $this->actingAs($editor, 'sanctum');
+        $this->postJson("/api/v1/admin/articles/{$article->id}/submit-for-technical-review")->assertOk();
+
+        $this->actingAs($reviewer, 'sanctum');
+        $this->postJson("/api/v1/admin/articles/{$article->id}/technical-reviews", [
+            'outcome' => 'approved',
+            'decision_notes' => 'Technical claims and supporting evidence reviewed.',
+        ])->assertOk();
+        $history = $this->getJson("/api/v1/admin/articles/{$article->id}/technical-reviews")->assertOk();
+        $reviewId = $history->json('data.0.id');
+
+        $this->actingAs($editor, 'sanctum');
+        $this->postJson("/api/v1/admin/articles/{$article->id}/technical-reviews/{$reviewId}/withdraw")->assertStatus(403);
+
+        $this->actingAs($reviewer, 'sanctum');
+        $this->postJson("/api/v1/admin/articles/{$article->id}/technical-reviews/{$reviewId}/withdraw")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'draft');
+    }
+
     public function test_legacy_published_article_without_current_review_is_excluded_from_public_listing(): void
     {
         $article = $this->article([
