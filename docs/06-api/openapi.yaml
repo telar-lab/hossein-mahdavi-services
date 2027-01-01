@@ -3362,6 +3362,27 @@ components:
         '409': { $ref: '#/components/responses/Conflict' }
         '422': { $ref: '#/components/responses/ValidationError' }
 
+  /api/v1/admin/articles/{id}/technical-reviews/{reviewId}/withdraw:
+    post:
+      tags: [Admin Content]
+      operationId: withdrawAdminArticleTechnicalReview
+      summary: Withdraw a technical decision by its original reviewer
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - name: reviewId
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200': { description: Review withdrawn and article returned to draft., content: { application/json: { schema: { $ref: '#/components/schemas/AdminArticleEnvelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
   /api/v1/admin/articles/{id}/editorial-approval:
     post:
       tags: [Admin Content]
