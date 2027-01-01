@@ -205,7 +205,7 @@ test("article publication requires allowlisted technical review and a separate e
   await page.getByLabel("دلایل و شواهد تصمیم").fill("ادعاهای فنی و شواهد پشتیبان بررسی شدند.");
   await page.getByRole("button", { name: "ثبت تصمیم فنی" }).click();
   await expect(page.getByText("در انتظار تأیید تحریریه").first()).toBeVisible();
-  await expect(page.getByText(/شرح صلاحیت/)).toBeVisible();
+  await expect(page.getByText(/شرح صلاحیت:/).first()).toBeVisible();
   await page.getByRole("button", { name: "تأیید تحریریه" }).click();
   await expect(page.getByText("آماده انتشار").first()).toBeVisible();
   await page.getByRole("button", { name: "انتشار" }).click();
