@@ -8,7 +8,7 @@ info:
     public content/settings reads, admin session/authentication, dashboard, request
     administration, service/portfolio/article/settings administration, portfolio
     gallery relations, content-media upload and transactional notification controls.
-    Article publication requires revision-bound technical and separate editorial approvals. Slug redirect resolution is handled atomically by the API and Next.js public routes and provider status polling
+    Article publication requires revision-bound technical and separate editorial approvals. Redirect resolution is a Next.js server-layer behavior for public site routing; the API also provides one-hop 301 responses for resource slug aliases, and provider status polling
     is an internal worker, not a public API operation. Customer request-image uploads,
     request attachment delivery, public reference lookup, media-library CRUD and manual
     redirect CRUD are excluded. OpenAPI completeness does not imply runtime implementation
