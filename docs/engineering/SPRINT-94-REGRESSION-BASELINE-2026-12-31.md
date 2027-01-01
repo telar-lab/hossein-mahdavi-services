@@ -84,7 +84,7 @@ Candidate SHA: `d3f11774b081063e713fcb88f1d38357f0b229aa` (parent `4e2d32d1da4d9
 
 ## 6. Handoff rule
 
-A future agent must first read this file, Project Status, Current Handoff, Event Log, Control Register, Dependencies, Issues #94/#109/#111/#112/#104/#42/#105/#108 and PR #110. Verify live branch HEAD and exact-head CI before acting. Never infer current state from old comments or previous CI runs. Any push/ref update or deployment-triggering action requires explicit approval for the exact SHA.
+A future agent must first read this file, Project Status, Current Handoff, Event Log, Control Register, Dependencies, Issues #94/#109/#111/#112/#104/#42/#105/#108 and PR #110. Verify live branch HEAD and exact-head CI before acting. Never infer current state from old comments or previous CI runs. Pre-Production branch updates and Preview/eligible Staging actions are covered by the owner's 2027-01-01 standing authorization; explicit owner approval is reserved for Production-branch merge/release after Staging acceptance.
 
 ## 7. Verified PR dependency graph and branch governance — 2026-12-31
 
@@ -140,3 +140,38 @@ A final readback found that the previous detached docs synchronization tree had 
 | Documentation Quality | #52858085565 | PASS — 7 tests and docs validation |
 
 Browser artifact #18285182229 has 18 public screenshots at 1440/768/360 for six public routes; no admin screenshots or traces. Chromium axe WCAG 2.2 AA passed; Firefox/WebKit axe skipped. This matrix applies only to exact SHA `ded84461c3d0f2b1a645a56f995b93f4c7d13553`; it does not prove live backend integration, integrated PR stack, owner-device or G4 acceptance.
+
+
+
+## AUTHORITATIVE EXECUTION CHECKPOINT — 2027-01-01
+
+**Owner authorization:** ordinary engineering, non-Production branch/PR operations, GitHub-hosted CI, Preview and eligible Staging work are delegated. Explicit owner approval is reserved for Production-branch merge and Production release after Staging acceptance.
+
+**PR #110 current branch:** `feat/109-admin-request-detail-history-filters`  
+**Current branch HEAD:** `d5986a924ae9de93c0908dd12caf8f9d48eaad69`  
+**PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
+**Sprint #94:** OPEN / NOT ACCEPTED.
+
+### Implemented candidate increment
+- Fixes stale-response race in `src/app/admin/requests/page.tsx` using request-version guards for success/error/finally and unmount invalidation.
+- Adds Playwright regression that resolves the newer filtered result before the older request and asserts the visible desktop request table retains the new result.
+- Updates Issue #109 roadmap and PR #110 description with current behavior, limitations and release protocol.
+- Source commit: `10f3179e97a1d96a0ce85724f86e039cc026c5d5`.
+- Documentation/test refinement head before governance sync: `609ad7a4393fe4a9ec19aadee099d51bd46e26bd`.
+- Governance updates to Project Rules, Development Workflow and Vercel policy are now committed through `d5986a924ae9de93c0908dd12caf8f9d48eaad69`.
+
+### Validation truth
+- Previous exact-head green Web/Browser/Documentation results apply to `ded84461c3d0f2b1a645a56f995b93f4c7d13553` only.
+- GitHub reported zero workflow runs and zero check-runs for `609ad7a4393fe4a9ec19aadee099d51bd46e26bd`. The governance commits are newer still; exact-head CI must be rechecked and is not presumed green.
+- No local test execution is claimed for the new regression.
+- PR #110 remains Draft/open/unmerged. No Staging deployment or live backend integration has occurred.
+
+### Ordered next actions
+1. Resolve why the path-filtered PR workflows did not appear for the previous candidate; verify workflow dispatch/synchronization behavior and obtain Web, Browser and Documentation results on one exact current SHA.
+2. Inspect run jobs, logs and artifacts; fix any failures in a new commit and rerun all applicable checks.
+3. Continue #109/#111 manual admin UX/accessibility and API DTO review; complete #104 device reproduction, #112 content/editor/redirect conformance, #105 28-row evidence matrix and #108 qualified article-review control.
+4. Complete #86 committed Composer lockfile + locked-install reproducibility, then Issue #42 live API, privacy/security, host/runtime/isolation, private media, worker/provider and backup/restore controls.
+5. Only after applicable pre-Staging gates are evidenced, deploy isolated Staging with synthetic data and perform behavioral regression, independent review, rollback verification and final product acceptance.
+6. Present exact Production SHA and release/rollback plan for explicit owner approval. Keep the Production branch frozen until approval.
+
+Historical completion percentages are not current measured progress. Recalculate only from Issue #105 evidence and M0–M7 acceptance gates.
