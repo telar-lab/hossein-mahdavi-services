@@ -100,10 +100,9 @@ export async function getPublicServices(): Promise<PublicService[]> {
   return data && Array.isArray(data.data) ? data.data : [];
 }
 
-export async function getPublicService(slug: string): Promise<PublicService | null> {
+export async function getPublicService(slug: string): Promise<PublicService | { redirect_to: string } | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   const data = await publicApi<PublicService | { redirect_to: string }>("/services/" + encodeURIComponent(slug));
-  if (!data || "redirect_to" in data) return null;
   return data;
 }
 
