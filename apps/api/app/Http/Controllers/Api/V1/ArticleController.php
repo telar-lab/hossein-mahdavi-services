@@ -84,7 +84,7 @@ final class ArticleController
                         ->header('Cache-Control', 'no-store');
                 }
             }
-            return $this->error('Article not found.', 'NOT_FOUND', 404, false);
+            return $this->error('Article not found.', 'NOT_FOUND', 404, false)->header('Cache-Control', 'no-store');
         }
 
         return response()->json(['success' => true, 'data' => $this->publicItem($article)]);
