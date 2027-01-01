@@ -1044,3 +1044,8 @@ PR #127 exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 hea
 ## PR #127 final exact-head update — 2027-01-01
 
 PR #127 current head 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea (based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471) passed Backend Quality #53174008510: PHP 8.4 and MySQL 8 each 74 tests / 2,290 assertions. Documentation Quality #53174008506 passed. Additional tests cover path-bearing CORS origins and localhost Sanctum stateful domains. PR #127 remains Draft/open/unmerged pending independent security review; source-level guard does not establish actual-host configuration or close Issue #42.
+
+
+## PR #124 permanent service redirect — 2027-01-01
+
+PR #124 exact head 90d8e0d2c6210ebb63021daf67da5a44a015ef15 now uses Next.js permanentRedirect() for renamed service slugs, returning a permanent 308 rather than temporary 307. Web #53174121914 PASS (66/66 source tests, 0 audit advisories, lint/typecheck/build); Browser #53174121869 PASS (107 passed / 4 skipped); Docs #53174121935 PASS. Live Laravel/API Staging redirect integration remains unverified; PR #124 is Draft/open/unmerged.
