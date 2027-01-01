@@ -68,7 +68,7 @@ final class EnsureProductionAdminSessionConfigured
             $parts = parse_url($origin);
             if (! is_array($parts) || ($parts['scheme'] ?? null) !== 'https' || empty($parts['host'])
                 || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
-                || ! in_array($parts['path'] ?? '', ['', '/'], true)
+                || ($parts['path'] ?? '') !== ''
                 || (isset($parts['port']) && ($parts['port'] < 1 || $parts['port'] > 65535))) {
                 return false;
             }
