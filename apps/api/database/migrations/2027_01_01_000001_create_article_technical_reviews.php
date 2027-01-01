@@ -15,6 +15,8 @@ return new class extends Migration
             $table->foreignId('user_id')->unique()->constrained()->restrictOnDelete();
             $table->string('qualification_name', 255);
             $table->string('evidence_reference', 2048);
+            $table->string('qualification_policy_version', 64);
+            $table->string('owner_approval_reference', 2048);
             $table->foreignId('approved_by_user_id')->constrained('users')->restrictOnDelete();
             $table->timestamp('approved_at');
             $table->boolean('is_active')->default(true);
@@ -41,6 +43,7 @@ return new class extends Migration
         Schema::table('articles', function (Blueprint $table): void {
             $table->foreignId('editorial_approved_by_user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('editorial_approved_at')->nullable();
+            $table->char('current_revision_hash', 64)->nullable()->index();
         });
     }
 
@@ -48,7 +51,7 @@ return new class extends Migration
     {
         Schema::table('articles', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('editorial_approved_by_user_id');
-            $table->dropColumn('editorial_approved_at');
+            $table->dropColumn(['editorial_approved_at', 'current_revision_hash']);
         });
         Schema::dropIfExists('article_technical_reviews');
         Schema::dropIfExists('article_technical_reviewers');
