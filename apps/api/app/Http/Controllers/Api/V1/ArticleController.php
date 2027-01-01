@@ -142,15 +142,17 @@ final class ArticleController
 
     public function submitForTechnicalReview(string $id): JsonResponse
     {
-        $article = Article::query()->findOrFail($id);
-        if (!in_array($article->status, ['draft', 'changes_required'], true) || trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
-            return $this->error('A complete, non-archived article is required for technical review.', 'VALIDATION_ERROR', 422);
-        }
-        $article->status = 'pending_technical_review';
-        $article->editorial_approved_at = null;
-        $article->editorial_approved_by_user_id = null;
-        $article->save();
-        return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
+        return DB::transaction(function () use ($id): JsonResponse {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            if (!in_array($article->status, ['draft', 'changes_required'], true) || trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
+                return $this->error('A complete draft article is required for technical review.', 'VALIDATION_ERROR', 422);
+            }
+            $article->status = 'pending_technical_review';
+            $article->editorial_approved_at = null;
+            $article->editorial_approved_by_user_id = null;
+            $article->save();
+            return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
+        });
     }
 
     public function technicalReviewHistory(string $id): JsonResponse
@@ -181,12 +183,16 @@ final class ArticleController
             'decision_notes' => ['required', 'string', 'min:10', 'max:5000'],
         ])->validate();
         $reviewerId = (int) $request->user()->getAuthIdentifier();
-        $eligibility = ArticleTechnicalReviewer::query()->where('user_id', $reviewerId)->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')->first();
-        if ($eligibility === null) return $this->error('No owner-approved technical reviewer qualification is configured for this account.', 'FORBIDDEN', 403);
 
-        return DB::transaction(function () use ($id, $data, $reviewerId, $eligibility): JsonResponse {
+        return DB::transaction(function () use ($id, $data, $reviewerId): JsonResponse {
             $article = Article::query()->lockForUpdate()->findOrFail($id);
             if ($article->status !== 'pending_technical_review') return $this->error('Article is not awaiting technical review.', 'CONFLICT', 409);
+            $eligibility = ArticleTechnicalReviewer::query()->where('user_id', $reviewerId)
+                ->where('is_active', true)->whereNotNull('approved_at')
+                ->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')
+                ->lockForUpdate()->first();
+            if ($eligibility === null) return $this->error('No owner-approved technical reviewer qualification is configured for this account.', 'FORBIDDEN', 403);
+
             $hash = $this->revisionHash($article);
             $article->current_revision_hash = $hash;
             ArticleTechnicalReview::query()->create([
@@ -252,18 +258,20 @@ final class ArticleController
 
     public function publish(string $id): JsonResponse
     {
-        $article = Article::query()->findOrFail($id);
-        if ($article->status === 'archived') return $this->error('Archived articles cannot be published.', 'CONFLICT', 409);
-        if ($article->status !== 'approved_for_publication' || !$this->hasCurrentTechnicalApproval($article) || $article->editorial_approved_at === null) {
-            return $this->error('Publication requires a current qualified technical approval and a separate editorial approval.', 'CONFLICT', 409);
-        }
-        if (trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
-            return $this->error('Title, slug, summary and sanitized content are required for publication.', 'VALIDATION_ERROR', 422);
-        }
-        $article->status = 'published';
-        $article->published_at = $article->published_at ?? now();
-        $article->save();
-        return $this->privateJson(['success' => true, 'data' => ['id' => (string) $article->id, 'status' => $article->status, 'published_at' => $article->published_at->toISOString()]]);
+        return DB::transaction(function () use ($id): JsonResponse {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            if ($article->status === 'archived') return $this->error('Archived articles cannot be published.', 'CONFLICT', 409);
+            if ($article->status !== 'approved_for_publication' || !$this->hasCurrentTechnicalApproval($article) || $article->editorial_approved_at === null) {
+                return $this->error('Publication requires a current qualified technical approval and a separate editorial approval.', 'CONFLICT', 409);
+            }
+            if (trim($article->title) === '' || trim($article->slug) === '' || trim((string) $article->summary) === '' || trim((string) $article->content) === '') {
+                return $this->error('Title, slug, summary and sanitized content are required for publication.', 'VALIDATION_ERROR', 422);
+            }
+            $article->status = 'published';
+            $article->published_at = $article->published_at ?? now();
+            $article->save();
+            return $this->privateJson(['success' => true, 'data' => ['id' => (string) $article->id, 'status' => $article->status, 'published_at' => $article->published_at->toISOString()]]);
+        });
     }
 
     public function unpublish(string $id): JsonResponse
@@ -369,7 +377,7 @@ final class ArticleController
         return ArticleTechnicalReview::query()->where('article_id', $article->id)
             ->where('outcome', 'approved')->whereNull('revoked_at')
             ->where('content_revision_hash', $this->revisionHash($article))->where('content_revision_hash', $article->current_revision_hash)
-            ->whereHas('eligibility', fn (Builder $query) => $query->where('is_active', true)->whereNotNull('approved_at'))
+            ->whereHas('eligibility', fn (Builder $query) => $query->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version'))
             ->latest('id')->first();
     }
 
