@@ -83,6 +83,8 @@ final class ArticlePortfolioContentTest extends TestCase
     public function test_article_slug_change_records_redirect_and_old_slug_redirects(): void
     {
         $admin = $this->admin();
+        $reviewer = $this->admin('technical-reviewer-slug@example.test');
+        $this->configureReviewers($reviewer, $admin);
         $article = Article::query()->create([
             'title' => 'عنوان', 'slug' => 'old-slug', 'summary' => 'خلاصه',
             'content' => '<p>متن</p>', 'status' => 'draft',
