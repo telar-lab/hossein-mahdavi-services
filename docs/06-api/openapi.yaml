@@ -885,6 +885,8 @@ paths:
           headers:
             Location:
               schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
           content:
             application/json:
               schema:
@@ -967,6 +969,8 @@ paths:
           headers:
             Location:
               schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -1022,6 +1026,8 @@ paths:
           headers:
             Location:
               schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
