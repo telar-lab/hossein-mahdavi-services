@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\\Http\\Middleware;
+namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\\Http\\Request;
-use Symfony\\Component\\HttpFoundation\\Response;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 final class EnsureProductionAdminSessionConfigured
 {
@@ -89,8 +89,12 @@ final class EnsureProductionAdminSessionConfigured
             }
 
             $parts = parse_url('https://'.$domain);
+            if (! is_array($parts)) {
+                return false;
+            }
+
             $host = strtolower((string) ($parts['host'] ?? ''));
-            if (! is_array($parts) || $host === ''
+            if ($host === ''
                 || in_array($host, ['localhost', '127.0.0.1', '::1'], true)
                 || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
                 || ! in_array($parts['path'] ?? '', ['', '/'], true)
