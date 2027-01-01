@@ -244,3 +244,12 @@ This section supersedes earlier dated snapshots in this matrix wherever they con
 - Backend Quality #53173326273 SUCCESS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions. Committed Composer lock install and locked audit passed with no advisories. Documentation Quality #53173326289 SUCCESS.
 - Production CSRF/login/logout/identity/admin routes fail closed with generic 503 until secure session settings, explicit SameSite/lifetime, exact HTTPS CORS origins and explicit non-local Sanctum stateful domains are configured. The middleware does not choose topology-dependent values.
 - This is a source-level guard, not evidence that the actual AzarOnline host is configured. No host/env/database/account/deployment was changed. Independent security review and Issue #42 operational evidence remain open.
+
+
+## Production admin session security guard — exact-head validation — 2027-01-01
+
+- PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471, is Draft/open/unmerged.
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions. Committed Composer lock install and locked audit pass with no advisories.
+- Documentation Quality #53173326289 PASS.
+- Production administrator CSRF/login/logout/identity/protected routes fail closed until explicit secure session, HTTPS origin, CORS and Sanctum stateful-domain settings are valid. No topology-dependent values are selected by code.
+- No host, environment, database, account or deployment was changed. Independent security review and actual-host evidence remain open; Issue #42 stays OPEN/P0.
