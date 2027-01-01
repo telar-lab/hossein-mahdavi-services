@@ -360,3 +360,13 @@ Release remains blocked by PR #86 composer.lock, Issue #42 runtime/security/oper
 | Owner-device responsive (#104) | Automated PR #106 Browser 95 passed / 4 skipped | Exact device/browser/orientation/screenshot reproduction, iOS/Android and 200% zoom/reflow/manual G4. |
 
 No dependency above is accepted solely because a PR exists or CI is green. No Staging or Production state is inferred.
+
+
+## Production admin session security candidate — 2027-01-01
+
+PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471:
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions.
+- Documentation Quality #53173326289 PASS; Composer lock install and locked audit succeeded with no advisories.
+- Production admin CSRF/login/logout/identity/protected routes fail closed until HTTPS APP_URL, non-empty APP_KEY, APP_DEBUG=false, database-backed encrypted sessions, Secure cookie, explicit SameSite and positive explicit lifetime, exact HTTPS CORS origins, and explicit non-local Sanctum stateful domains are configured. Wildcard/path-bearing CORS origins and wildcard/localhost stateful domains are rejected.
+- The guard does not choose topology-dependent values. No host/env/database/account/deployment was changed. This is source-level behavior only; Issue #42 remains OPEN/P0 pending actual-host and privacy/isolation/operations evidence.
+- PR #127 remains Draft/open/unmerged pending independent security review.
