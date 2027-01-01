@@ -1,9 +1,9 @@
 # Document Transfer Register
 
 **Project:** HM-SERVICE-001  
-**Version:** 2.22.0  
-**Status:** Public/Admin UX baseline established; frontend foundation on Draft PR #45; last fully green code-bearing SHA 165ab6; latest code-bearing workflow-hardening SHA f44fdccf113e3d1061e6bb15b695727b46afadf9 pins browser tooling; last audited docs-only branch snapshot 79c8f8cda229eca856bfccad4db2ba7933eccb07 has a READY SSO-protected Preview; Web #180, Docs #204 and Browser #94 fail before executable steps; existing Vercel target=production deployment from feature branch is a BLOCKED R3 governance finding; Phase 1 contract register on Draft PR #43; manual UX, client-content, contract and independent-review gates remain open  
-**Last reviewed:** 2026-12-25
+**Version:** 2.25.0  
+**Status:** Phase 1 implementation candidates are tracked in Draft/open/unmerged PRs #79, #85, #86, #87, #88 and #89. Exact-head evidence and remaining gates are recorded in Project Status v3.0.0 and the current handoff. No merge or deployment has occurred.  
+**Last reviewed:** 2026-12-29
 
 ## 1. Purpose and provenance
 
@@ -364,3 +364,52 @@ Use `docs/handoff/current.md`, `docs/00-project-overview/PROJECT-STATUS.md`, `do
 ## Final exact-head evidence transfer — 2026-12-27
 
 The exact-head CI evidence for `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a` is complete: Web #52011375856 SUCCESS; Browser #52011375913 SUCCESS (29 passed / 4 expected skips; axe WCAG 2.2 AA and responsive reflow checks); Docs #52011375984 SUCCESS. Artifact #17937295095 contains browser screenshots/evidence. See `docs/handoff/current.md` for the authoritative gates. G4 remains IN PROGRESS; Issue #42 and #33 remain open; PR #79 remains Draft/unmerged. No merge, backend, deployment or hosting mutation occurred.
+
+
+## Implementation transfer — 2026-12-29
+
+The historical source-document register above is retained as provenance. Its old Section 6 statement that no application source exists is superseded by the verified candidate state below.
+
+| Artifact | Current implementation source | Evidence / status |
+|---|---|---|
+| Public frontend | PR #79, feature/79-original-blog-library | Draft/open/unmerged; exact-head Web, Browser and Docs evidence recorded in PR #79 |
+| API contract / OpenAPI 3.1 | PR #85 | 62 operationIds / 52 paths; Draft/open/unmerged |
+| Laravel backend | PR #86, feat/phase1-laravel-request-domain | Head e800ab0df305a25a7839db4c6ffe3127f2d990db; 67 tests / 2,272 assertions on PHP 8.4, SQLite and MySQL 8.0; exact-head Backend and Docs checks passed |
+| Admin console | PR #87, feat/phase1-admin-console | Head 7059fb4957698794d206f7bc43979c7008f5d0ea; 52 source tests; 59 browser tests passed / 4 expected skips; Web, Browser and Docs checks passed |
+| Public CMS integration | PR #88, feat/88-public-cms-integration | Server-side services/articles/portfolio reads, fail-closed default-off flag, dynamic sitemap and CMS route integration; exact-head CI pending |
+
+The integration contract is recorded in docs/06-api/PUBLIC-CMS-FRONTEND-INTEGRATION.md. The eight existing articles remain Pending Technical Review; the CMS lifecycle does not enforce a separate qualified-review record. PUBLIC_CMS_CONTENT_ENABLED defaults to false. No customer intake, media delivery, SMS delivery, host runtime, Staging, Production, merge or DNS action is implied.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limits/session recovery, AzarOnline Node/Passenger/SSR and shared-host process/filesystem isolation, private media, worker/provider, backup/restore, manual G4, Staging and release evidence.
+
+
+## Consolidated transfer checkpoint — 2026-12-29
+
+| PR | Verified code head | Exact-head evidence |
+|---|---|---|
+| #79 | a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b | Web, Browser and Docs PASS |
+| #85 | c921b228abe0b6d0024f0e9e45775ed8a99cd1ee | Docs PASS; nullable provider contract |
+| #86 | a7c0466e6f847b1041734198e624dcc8d822da14 | PHP 8.4.29 + MySQL 8.0.46: 68 tests / 2,278 assertions PASS; Docs PASS |
+| #87 | c93f36ac1c4b08940fd1365947953bffda6f407e | Web 53 PASS; Browser 59 PASS / 4 expected skips; Docs PASS |
+| #88 | code 67211d314cb6bc01f8b6dbae80ccb282223fb7e7; docs ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 | Web 61 PASS, zero dependency vulnerabilities, lint/typecheck/build PASS; Browser 59 PASS / 4 expected skips; Docs PASS |
+| #89 | code 50da136c9b332c7ebdb4f32ed864db071447c8e5; docs 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5 | PHP 8.4.29 + MySQL 8.0.34: 75 tests / 2,313 assertions PASS on both; Docs PASS |
+
+### New security and operations baselines
+
+- `docs/07-security/DATA-PRIVACY-RETENTION-REGISTER-2026-12-29.md`: actual data inventory and unresolved lawful basis, consent, encryption, retention, deletion, processor and backup gaps.
+- `docs/07-security/PRIVATE-MEDIA-SECURITY-ARCHITECTURE-2026-12-29.md`: private media storage, scanning, review, controlled delivery and deletion requirements; upload/delivery remain unavailable.
+- `docs/07-security/AZARONLINE-HOST-CAPABILITY-REGISTER-2026-12-29.md`: documented cPanel/PHP/MySQL/cron/backup capabilities and unverified SSR, private storage, upload, restore and isolation constraints.
+- PR #89 worker core remains fail-closed: empty provider registry, default deny-all delivery guard, no real provider or schedule. No live SMS.
+- Public request intake remains disabled by default. Application-level field encryption for service-request identity/contact fields is not evidenced; DB encryption at rest is unverified.
+- No PR merge, deployment, DNS mutation, Staging activation or production customer intake occurred.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encryption, SMS consent, numeric rate limits, Node/Passenger/SSR, Dama/Otragh isolation, private media, provider activation, Composer Lock, backup/restore, Staging, manual G4 and release approval.
+
+
+## Continuation transfer — CMS exact-head and redirect audit — 2026-12-29
+
+- PR #88: `feat/88-public-cms-integration`, head `9274a45b8159268afcab156661b43775f15c7d5a`, base PR #87 head `c93f36ac1c4b08940fd1365947953bffda6f407e`, Draft/open/unmerged.
+- Exact-head Web #52509249281: 63/63 tests, zero dependency vulnerabilities, lint/typecheck/build PASS. Browser #52509249268: 59 PASS / 4 expected skips, Chromium axe WCAG 2.2 AA PASS. Docs #52509249487 PASS.
+- Live Laravel-to-Next integration is not tested; CMS remains default-off.
+- Redirect lifecycle audit found RED-005/RED-006 gaps: service slug redirects absent; article/portfolio mutation atomicity and collision/self-loop/cycle checks not evidenced. See the updated Public CMS Integration document and Current Handoff.
+- No merge, deployment, DNS change, live SMS, or public customer-intake activation.

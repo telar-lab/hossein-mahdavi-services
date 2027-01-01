@@ -1,50 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArticleArtwork } from "@/components/article-artwork";
+import { notFound, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { articles, getArticleBySlug } from "@/lib/articles";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
-import { site } from "@/lib/site";
+import { estimateReadingMinutes, formatPublishedDate, getPublicArticle, getPublicArticles } from "@/lib/public-content";
+import { getPublicSitePresentation } from "@/lib/public-content";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.slug }));
-}
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ slug: string }> };
 
-type ArticlePageProps = { params: Promise<{ slug: string }> };
-
-export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
-  if (!article) return { title: "مطلب پیدا نشد", robots: { index: false, follow: false } };
-
+  const article = await getPublicArticle(slug);
+  if (!article || "redirect_to" in article) return { title: "مطلب پیدا نشد", robots: { index: false, follow: false } };
   const canonical = getCanonicalUrl("/blog/" + article.slug);
-  const indexingEnabled = isPublicIndexingEnabled();
+  const indexing = isPublicIndexingEnabled();
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: article.seo_title || article.title,
+    description: article.seo_description || article.summary,
     alternates: canonical ? { canonical } : undefined,
-    robots: { index: indexingEnabled, follow: indexingEnabled },
+    robots: { index: indexing, follow: indexing },
     openGraph: {
       type: "article",
       title: article.title,
-      description: article.excerpt,
-      publishedTime: new Date(article.publishedAtISO).toISOString(),
-      siteName: site.name,
+      description: article.summary,
+      publishedTime: article.published_at ? new Date(article.published_at).toISOString() : undefined,
+      siteName: (await getPublicSitePresentation()).name,
       locale: "fa_IR",
     },
-    twitter: { card: "summary", title: article.title, description: article.excerpt },
+    twitter: { card: "summary", title: article.title, description: article.summary },
   };
 }
 
-export default async function ArticleDetailPage({ params }: ArticlePageProps) {
+export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const [article, allArticles, siteInfo] = await Promise.all([getPublicArticle(slug), getPublicArticles(), getPublicSitePresentation()]);
   if (!article) notFound();
-
-  const index = articles.findIndex((item) => item.slug === article.slug);
-  const related = [...articles.slice(index + 1), ...articles.slice(0, index)].slice(0, 3);
+  if ("redirect_to" in article) redirect("/blog/" + article.redirect_to);
+  const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const readingMinutes = estimateReadingMinutes(article.content);
+  const publishedDate = formatPublishedDate(article.published_at);
 
   return (
     <>
@@ -52,75 +47,57 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <Breadcrumbs items={[
           { label: "خانه", href: "/" },
           { label: "دانش و راهنما", href: "/blog" },
-          { label: article.title }
+          { label: article.title },
         ]} />
         <header className="article-cover">
           <div className="article-cover-copy">
             <p className="eyebrow">DAMA GOSTAR / FIELD GUIDE</p>
-            <span className="article-category">{article.category}</span>
+            <span className="article-category">{article.category?.name ?? "راهنمای فنی"}</span>
             <h1>{article.title}</h1>
-            <p className="article-lead">{article.lead}</p>
+            <p className="article-lead">{article.summary}</p>
             <div className="article-byline">
-              <time dateTime={article.publishedAtISO}>{article.publishedAt}</time>
+              {publishedDate ? <time dateTime={article.published_at ?? undefined}>{publishedDate}</time> : null}
               <span aria-hidden="true">•</span>
-              <span>{article.readingMinutes.toLocaleString("fa-IR")} دقیقه مطالعه</span>
+              <span>{readingMinutes.toLocaleString("fa-IR")} دقیقه مطالعه</span>
               <span aria-hidden="true">•</span>
               <span>راهنمای آموزشی</span>
             </div>
           </div>
-          <ArticleArtwork tone={article.artwork} index={String(index + 1).padStart(2, "0")} />
+          <div className="article-artwork" aria-hidden="true"><span>DG</span></div>
         </header>
-
         <div className="article-reading-layout">
-          <aside className="article-takeaways" aria-labelledby="article-takeaways-title">
-            <p className="eyebrow">خلاصه کاربردی</p>
-            <h2 id="article-takeaways-title">آنچه بهتر است بدانید</h2>
-            <ul>{article.takeaways.map((item) => <li key={item}>{item}</li>)}</ul>
+          <aside className="article-takeaways" aria-labelledby="article-summary-title">
+            <p className="eyebrow">خلاصه مقاله</p>
+            <h2 id="article-summary-title">درباره این راهنما</h2>
+            <p>{article.summary}</p>
             <Link href="/contact" className="article-aside-link">پرسش درباره خدمات <span aria-hidden="true">←</span></Link>
           </aside>
-
           <article className="article-body">
-            {article.sections.map((section) => (
-              <section className="article-section" key={section.heading}>
-                <h2>{section.heading}</h2>
-                {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.bullets ? <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
-                {section.callout ? <blockquote className="article-callout">{section.callout}</blockquote> : null}
-              </section>
-            ))}
-            <section className="article-sources" aria-labelledby="article-sources-title">
-              <p className="eyebrow">مطالعه بیشتر</p>
-              <h2 id="article-sources-title">منابع و مراجع فنی</h2>
-              <p>برای تدوین این راهنما از منابع عمومی فنی زیر استفاده شده است. جزئیات اجرایی و الزامات هر پروژه باید با مشخصات سازنده و مقررات محل اجرا تطبیق داده شوند.</p>
-              <ul>
-                {article.sources.map((source) => (
-                  <li key={source.url}>
-                    <a href={source.url} target="_blank" rel="noreferrer">{source.label} <span>— {source.organization}</span></a>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {/* The Laravel API sanitizes CMS rich text against its explicit allowlist before persistence and again on writes. */}
+            <div className="article-section article-cms-content" dangerouslySetInnerHTML={{ __html: article.content }} />
           </article>
         </div>
-
-        <section className="article-related" aria-labelledby="article-related-title">
-          <div className="article-related-heading">
-            <div><p className="eyebrow">CONTINUE READING</p><h2 id="article-related-title">راهنماهای مرتبط</h2></div>
-            <Link href="/blog">همه مقاله‌ها <span aria-hidden="true">←</span></Link>
-          </div>
-          <div className="article-related-grid">
-            {related.map((item) => (
-              <Link className="article-related-card" href={"/blog/" + item.slug} key={item.slug}>
-                <span>{item.category}</span><h3>{item.title}</h3><small>{item.readingMinutes.toLocaleString("fa-IR")} دقیقه مطالعه</small>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {related.length > 0 ? (
+          <section className="article-related" aria-labelledby="article-related-title">
+            <div className="article-related-heading">
+              <div><p className="eyebrow">CONTINUE READING</p><h2 id="article-related-title">راهنماهای مرتبط</h2></div>
+              <Link href="/blog">همه مقاله‌ها <span aria-hidden="true">←</span></Link>
+            </div>
+            <div className="article-related-grid">
+              {related.map((item) => (
+                <Link className="article-related-card" href={"/blog/" + item.slug} key={item.slug}>
+                  <span>{item.category?.name ?? "راهنمای فنی"}</span><h3>{item.title}</h3>
+                  <small>{estimateReadingMinutes(item.content).toLocaleString("fa-IR")} دقیقه مطالعه</small>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
       <section className="article-contact-band">
         <div className="container">
           <div><p className="eyebrow">A QUESTION ABOUT YOUR BUILDING?</p><h2>برای بررسی نیاز ساختمان، گفت‌وگو را از اطلاعات واقعی شروع کنید.</h2><p>شرح نشانه‌ها و نوع سیستم، به شروع یک گفت‌وگوی دقیق‌تر کمک می‌کند.</p></div>
-          <a className="button button-light" href={site.phoneHref}>تماس با دما گستر</a>
+          {siteInfo.phoneHref ? <a className="button button-light" href={siteInfo.phoneHref}>تماس با دما گستر</a> : null}
         </div>
       </section>
     </>

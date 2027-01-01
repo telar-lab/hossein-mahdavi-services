@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { getPublicSitePresentation } from "@/lib/public-content";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { isPublicIndexingEnabled } from "@/lib/site-origin";
+
+export const metadata: Metadata = {
+  robots: { index: isPublicIndexingEnabled(), follow: isPublicIndexingEnabled() },
+};
 
 const needs = [
   { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services#cooling", tone: "cool" },
@@ -16,7 +22,8 @@ const steps = [
   { number: "03", title: "درباره ادامه کار هماهنگ می‌کنیم", text: "در صورت قرارگرفتن درخواست در محدوده خدمات، گام بعدی با شما هماهنگ خواهد شد." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const siteInfo = await getPublicSitePresentation();
   return (
     <>
       <section className="dg-cover" aria-labelledby="home-hero-title">
@@ -25,9 +32,9 @@ export default function HomePage() {
           <div className="dg-cover-copy">
             <p className="dg-kicker"><span /> سیستم‌های مکانیکی ساختمان</p>
             <h1 id="home-hero-title">آسایش خانه، از عملکرد درست سیستم‌های آن آغاز می‌شود.</h1>
-            <p className="dg-cover-description">{site.description}</p>
+            <p className="dg-cover-description">{siteInfo.description}</p>
             <div className="dg-cover-actions">
-              <a className="button button-primary" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a>
+              {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a> : null}
               <a className="dg-text-link" href="#choose-need">پیدا کردن خدمت موردنیاز</a>
             </div>
             <div className="dg-cover-proof">
@@ -149,7 +156,7 @@ export default function HomePage() {
               <p className="eyebrow">سرویس و بررسی تجهیزات <span>/ 06</span></p>
               <h2 id="symptom-title">گاهی یک نشانه کوچک، شروع یک بررسی دقیق‌تر است.</h2>
               <p>اگر عملکرد دستگاه مثل قبل نیست، شرح چیزی که مشاهده می‌کنید می‌تواند گفت‌وگوی اولیه را روشن‌تر کند. از روی یک نشانه به‌تنهایی نمی‌توان علت خرابی را مشخص کرد؛ بررسی دستگاه و شرایط آن اهمیت دارد.</p>
-              <a className="button button-primary" href={site.phoneHref}>برای بررسی موضوع تماس بگیرید <span aria-hidden="true">←</span></a>
+              {siteInfo.phoneHref ? <a className="button button-primary" href={siteInfo.phoneHref}>برای بررسی موضوع تماس بگیرید <span aria-hidden="true">←</span></a> : null}
             </div>
             <div className="dg-symptom-list" aria-label="نمونه نشانه‌هایی که می‌توانید هنگام تماس توضیح دهید">
               <div><span>01</span><strong>کاهش سرمایش یا گرمایش</strong><small>از چه زمانی و در چه شرایطی متوجه آن شده‌اید؟</small></div>
@@ -165,7 +172,7 @@ export default function HomePage() {
         <section className="dg-contact-close" aria-labelledby="contact-close-title">
           <div className="container dg-contact-close-inner">
             <div><p className="eyebrow">ارتباط مستقیم <span>/ 07</span></p><h2 id="contact-close-title">برای نیاز سرمایش، گرمایش یا بررسی تجهیزات، با ما صحبت کنید.</h2><p>موضوعتان را مطرح کنید تا درباره امکان ارائه خدمت و گام بعدی هماهنگ کنیم.</p></div>
-            <div className="dg-contact-close-action"><a className="button button-light" href={site.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a><strong dir="ltr">{site.phone}</strong><small>{site.hours}</small></div>
+            <div className="dg-contact-close-action">{siteInfo.phoneHref && siteInfo.phone ? <><a className="button button-light" href={siteInfo.phoneHref}>تماس با دما گستر <span aria-hidden="true">←</span></a><strong dir="ltr">{siteInfo.phone}</strong></> : <p>اطلاعات تماس در دسترس نیست.</p>}<small>{siteInfo.hours}</small></div>
           </div>
         </section>
       </ScrollReveal>

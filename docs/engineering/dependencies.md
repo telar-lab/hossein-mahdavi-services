@@ -200,3 +200,48 @@ Do not conflate Preview with Staging or Production. The current article candidat
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots at 360/768/1440.
 - Issue #80 is closed after acceptance. PR #79 remains Draft/unmerged. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Dependency recheck — 2026-12-29
+
+- DEP-003 remains OPEN/BLOCKING for legal/privacy/retention, numeric abuse limits/session recovery and final runtime/security evidence; it does not prevent the already owner-delegated non-production code candidates from remaining in Draft PRs.
+- DEP-005/009/013: PR #79, #86 and #87 have exact-head CI evidence as recorded in Project Status v2.9.6. PR #88's CMS integration CI is pending; do not extend earlier PASS evidence to its head.
+- DEP-007: shared AzarOnline cPanel is owner-confirmed; Node.js/Passenger/Next.js SSR, storage/worker feasibility and resource/process isolation remain unverified. Domain/DNS are deferred to final release, not current development blockers.
+- DEP-011: Laravel session auth and admin UI source are implemented in PR #86/#87, but live host integration, private media access and Staging evidence remain open.
+- DEP-012: backup/restore, monitoring, incident ownership and RPO/RTO remain open.
+- New content governance dependency: the eight existing L2 articles remain Pending Technical Review; the CMS has no separate technical-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains default-off until that gap and exact content approval are resolved.
+- New integration candidate: PR #88 connects public services/articles/portfolio to Laravel public endpoints server-side; exact-head CI is pending. No content is exposed while the flag is false.
+
+
+## Exact branch-chain recheck — 2026-12-29 (latest)
+
+- PR #79 head a11e28a87bfa237bd6dfc8cec3dd2931b00c3d4b: Web, Browser and Docs SUCCESS.
+- PR #85 head c921b228abe0b6d0024f0e9e45775ed8a99cd1ee: Documentation Integrity SUCCESS; provider schema nullable.
+- PR #86 head e060a1ded5363154f65425bb74b0a9e9c377cbc3: PHP 8.4 job SUCCESS; MySQL 8 integration is running after a two-parent base-sync commit. Previous exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions on PHP 8.4.29 and MySQL 8.0.46; do not extend that result to the synchronized head.
+- PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e: Web and Docs SUCCESS; Browser running.
+- PR #88 is stacked on PR #87; current head is 39c735be31492f590dd38accc106ff2c63f3bfc0 after branch sync and documentation refresh. Exact-head checks are pending. Previous head a72299209e662d3b649f3b6129297886bf3baf6b passed Web Quality (59 tests, zero dependency vulnerabilities, lint/typecheck/build success) and Documentation Integrity; Browser was cancelled by subsequent base synchronization and is not final evidence.
+
+The backend notification provider is now nullable and not selected. SMS.ir remains a preferred candidate only; client account, sender line, plan, templates and owner approval remain absent. The admin UI displays «انتخاب نشده». No live send is permitted.
+
+Company Skills v2 PR #42 remains Draft/open/unmerged at caea7a23b4b7f8e1c84561516a280fcc038fa35c (50 Skills). Issue #54: Level A/B1/B2 PASS; Level C NOT RUN/BLOCKED, specialist review and fresh owner approval outstanding. Dama's nine project-local pilot Skills remain pinned; no v2 adoption.
+
+Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session recovery, AzarOnline Node/Passenger/SSR and process/filesystem isolation, private media, worker/provider, Composer Lock/locked install, backup/restore, Staging, manual G4 and release approval.
+
+
+## Final code-head verification — 2026-12-29
+
+- PR #86 code head a7c0466e6f847b1041734198e624dcc8d822da14: PHP 8.4.29 and MySQL 8.0.46 both passed 68 tests / 2,278 assertions; Documentation Integrity passed.
+- PR #87 code head c93f36ac1c4b08940fd1365947953bffda6f407e: Web 53 tests passed; Browser 59 passed / 4 expected skips; Docs passed.
+- PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e7: Web 61 tests passed, zero dependency vulnerabilities, lint/typecheck/build passed; Browser 59 passed / 4 expected skips; Docs passed. Chromium axe WCAG 2.2 AA passed.
+- PR #88's later branch commits are documentation-only. Documentation-only head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a passed Web, Browser and Documentation Integrity. No product code changed after the verified code head.
+- CMS API runtime integration remains unverified because the public flag is false and no API_BASE_URL is configured in CI. Live API/Staging evidence remains required.
+- Estimated technical implementation is now approximately 75–80%; release readiness remains materially lower. Issue #42 stays OPEN/BLOCKING.
+
+
+## Consolidated worker/privacy/host checkpoint — 2026-12-29
+
+- PR #89 verified product-code head 50da136c9b332c7ebdb4f32ed864db071447c8e5: PHP 8.4.29 and MySQL 8.0.34 each passed 75 tests / 2,313 assertions; Documentation Integrity passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5.
+- MySQL 8.0.34 is pinned to match the recorded AzarOnline host version. The worker remains manual and fail-closed; provider registry empty, delivery guard denies all sends, no cron/persistent worker.
+- PR #88 current docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity; code head remains 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
+- New privacy, private-media and host-capability registers document actual data and remaining controls. Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced.
+- Host dossier: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups, one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and isolation remain unverified.

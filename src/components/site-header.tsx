@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, site } from "@/lib/site";
+import { navigation, type SitePresentation } from "@/lib/site";
 
-export function SiteHeader() {
+export function SiteHeader({ siteInfo }: Readonly<{ siteInfo: SitePresentation }>) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const requestIntakeEnabled = process.env.NEXT_PUBLIC_REQUEST_INTAKE_ENABLED === "true";
@@ -35,10 +35,10 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label={site.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}>
+        <Link className="brand" href="/" aria-label={siteInfo.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}>
           <Image className="brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={48} height={48} priority />
           <span className="brand-copy">
-            <strong>{site.name}</strong>
+            <strong>{siteInfo.name}</strong>
             <small>سیستم‌های سرمایش و گرمایش ساختمان</small>
           </span>
         </Link>
@@ -53,10 +53,10 @@ export function SiteHeader() {
 
         <div className="header-actions">
           {requestIntakeEnabled ? <Link className="header-request" href="/request-service">ثبت درخواست خدمات</Link> : null}
-          <a className="header-call" href={site.phoneHref} aria-label={"تماس مستقیم با " + site.name}>
+          {siteInfo.phoneHref ? <a className="header-call" href={siteInfo.phoneHref} aria-label={"تماس مستقیم با " + siteInfo.name}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 8.2 4l2 4.5-2.1 1.7a15 15 0 0 0 5.7 5.7l1.7-2.1 4.5 2-.5 3.2a2 2 0 0 1-2.2 1.7A16.5 16.5 0 0 1 3.3 6.7 2 2 0 0 1 5 4.5Z" /></svg>
             <span>تماس</span>
-          </a>
+          </a> : null}
           <div className="mobile-menu-wrap">
             <button
               ref={menuToggleRef}
@@ -99,7 +99,7 @@ export function SiteHeader() {
                 </nav>
                 <div className="mobile-menu-contact">
                   <span>برای ارتباط مستقیم</span>
-                  <a href={site.phoneHref} dir="ltr">{site.phone}</a>
+                  {siteInfo.phoneHref && siteInfo.phone ? <a href={siteInfo.phoneHref} dir="ltr">{siteInfo.phone}</a> : <span>راه ارتباطی تلفنی در دسترس نیست.</span>}
                 </div>
               </div>
           </div>

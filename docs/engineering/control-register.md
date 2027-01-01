@@ -188,3 +188,51 @@ Current overall result remains PARTIAL. Passing automated CI is not equivalent t
 | UX-08/UX-09 — design-to-code and critical UX | Partial / IN PROGRESS | Original client screenshot unavailable; remaining route/state review and explicit visual acceptance open. |
 
 Overall remains PARTIAL. Passing exact-head automation is not manual G4 acceptance, independent review, editorial approval, branch protection, hosting readiness or Production authorization.
+
+
+## Evidence addendum — 2026-12-29
+
+This addendum supersedes only the dated evidence notes above; it does not mark unverified controls complete.
+
+- DEV-03 / QA-02: PR #86 exact head e800ab0df305a25a7839db4c6ffe3127f2d990db passed Backend Quality #52474554763 and Documentation Quality #52474554716; 67 tests / 2,272 assertions passed on PHP 8.4 against SQLite and MySQL 8.0 CI. PR #87 exact head 7059fb4957698794d206f7bc43979c7008f5d0ea passed Web #52474067539, Browser #52474067510 and Docs #52474067645; 52 source tests, 59 browser tests passed / 4 expected skips.
+- DEV-02: independent review remains not evidenced. Open Draft PR status is not a review approval.
+- UX-05 / UX-06: automated cross-browser/axe evidence is available on PR #87; manual screen-reader, 200% zoom/reflow, contrast and G4 owner/client acceptance remain not verified.
+- SEC-01 / SEC-03 / OPS-02 / OPS-03 / OPS-05: remain open for lawful basis/privacy/retention, rate limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
+- PR #88 adds server-side CMS integration behind PUBLIC_CMS_CONTENT_ENABLED=false. Its exact-head CI is pending; no new control is marked Verified. Editorial review remains a content governance gate and is not yet enforced by a dedicated CMS approval record.
+
+Overall conformance remains PARTIAL. No Production readiness claim is made.
+
+
+## Exact-head control recheck — 2026-12-29
+
+- DEV-03 / QA-02: PR #86 prior exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions on PHP 8.4.29 and MySQL 8.0.46, including read-boundary HTML sanitization regression. Current synchronized PR #86 head e060a1ded5363154f65425bb74b0a9e9c377cbc3 has PHP 8.4 SUCCESS and MySQL 8 integration running; do not mark current head fully Verified yet.
+- PR #87 current head c93f36ac1c4b08940fd1365947953bffda6f407e: Web and Docs SUCCESS; Browser running. PR #88 current head 39c735be31492f590dd38accc106ff2c63f3bfc0: exact-head checks pending. Earlier PR #88 head a72299209e662d3b649f3b6129297886bf3baf6b passed Web Quality (59 tests, zero dependency vulnerabilities, lint/typecheck/build) and Docs; Browser was cancelled after subsequent synchronization.
+- SEC-01/SEC-03/OPS-02/OPS-03/OPS-05 remain open for lawful basis/privacy/retention, numeric abuse limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
+- Notification provider is unselected; API provider fields are nullable and Admin UI displays «انتخاب نشده». SMS.ir is a preferred candidate only. No account/line/credentials/approved template or live delivery.
+- Content governance remains open: eight L2 articles are Pending Technical Review and CMS schema has no independent qualified-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains false.
+- Company Skills v2 PR #42 contains 50 Skills but remains Draft; Issue #54 Level C and specialist/owner approvals remain open. Project adoption remains pinned to the nine-skill pilot.
+
+Overall conformance remains PARTIAL. No Production readiness claim is made.
+
+
+## Final code-head evidence — 2026-12-29
+
+- DEV-03 / QA-02: PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions; Documentation Integrity passed.
+- UX-05 / UX-06: PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e passed Web (53 tests), Browser (59 passed / 4 expected skips) and Docs. PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e7 passed Web (61 tests), Browser (59 passed / 4 expected skips) and Docs; Chromium axe WCAG 2.2 AA passed.
+- PR #88 documentation-only head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a passed Web, Browser and Documentation Integrity. No product code changed after the verified code head.
+- SEC-01/SEC-03/OPS-02/OPS-03/OPS-05 remain OPEN for lawful basis/privacy/retention, numeric abuse limits/session recovery, shared-host process/filesystem isolation, private media, worker/provider, backup/restore, monitoring, Staging and rollback.
+- CMS publication governance remains OPEN: eight L2 articles are Pending Technical Review and the CMS schema does not enforce a separate qualified-review approval record. PUBLIC_CMS_CONTENT_ENABLED remains false.
+- Company Skills v2 PR #42 remains Draft with 50 Skills; Issue #54 Level C, specialist review and owner approval remain outstanding. Dama's nine-skill pilot remains pinned.
+
+Overall conformance remains PARTIAL. No Production readiness claim is made.
+
+
+## Worker and hosting controls — 2026-12-29
+
+- PR #89 code head 50da136c9b332c7ebdb4f32ed864db071447c8e5 passed PHP 8.4.29 and MySQL 8.0.34 with 75 tests / 2,313 assertions each; Docs passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5.
+- Worker is fail-closed: empty provider registry, default deny-all delivery guard, idempotency requirement, approved event/template mapping and verified connection. No real provider or schedule.
+- Privacy register identifies plaintext-at-application-level service-request identity/contact columns; field-level encryption and DB-at-rest encryption remain unverified.
+- Host capability register records PHP 8.4/MySQL 8.0.34/cPanel 136.0.28, 128 MB memory, no usable SSH/Terminal, Git HTTPS, File Manager, backups and one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and Otragh isolation remain unverified.
+- Private media remains unavailable until private path, scan, processing, publication, retention and restore gates pass.
+
+SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.

@@ -25,7 +25,7 @@ test("root document declares Persian language and RTL direction", async () => {
   const layout = await read("../src/app/layout.tsx");
   const frame = await read("../src/components/site-frame.tsx");
   assert.match(layout, /<html lang="fa" dir="rtl">/);
-  assert.match(layout, /<SiteFrame>\{children\}<\/SiteFrame>/);
+  assert.match(layout, /<SiteFrame siteInfo=\{siteInfo\}>\{children\}<\/SiteFrame>/);
   assert.match(frame, /<main id="main-content"/);
 });
 
@@ -34,51 +34,49 @@ test("confirmed primary contact number is consistent", async () => {
   const contact = await read("../src/app/contact/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   assert.match(site, /09054945338/);
-  assert.match(contact, /site\.phone/);
-  assert.doesNotMatch(contact, /serviceAreas|محدوده خدمات|شهرهای تحت پوشش/);
+  assert.match(contact, /siteInfo\.phone/);
+  assert.match(contact, /siteInfo\.serviceAreas/);
   const about = await read("../src/app/about/page.tsx");
   const footer = await read("../src/components/site-footer.tsx");
   for (const page of [about, footer]) assert.doesNotMatch(page, /serviceAreas|محدوده خدمات|محدوده ارائه خدمات/);
-  assert.match(request, /site\.phone/);
+  assert.match(request, /siteInfo\.phone/);
   assert.doesNotMatch(site, /0905\s+494\s+5338/);
 });
 
 test("unapproved portfolio content remains unpublished", async () => {
   const portfolio = await read("../src/app/portfolio/page.tsx");
-  assert.match(portfolio, /هنوز پروژه‌ای برای انتشار تأیید نشده است/);
+  assert.match(portfolio, /در حال حاضر پروژه‌ای برای نمایش در دسترس نیست/);
   assert.ok(portfolio.includes('href="/services"'));
   assert.ok(portfolio.includes('href="/contact"'));
   assert.match(portfolio, /<Breadcrumbs/);
 });
 
-test("eight original editorial articles are available through the public blog", async () => {
+test("public blog is driven by published CMS records, not unreviewed local article fixtures", async () => {
   const articles = await read("../src/lib/articles.ts");
   const blog = await read("../src/app/blog/page.tsx");
   const detail = await read("../src/app/blog/[slug]/page.tsx");
-  const slugs = [...articles.matchAll(/slug:"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 8);
-  assert.equal(new Set(slugs).size, 8);
-  assert.match(blog, /articles\.map/);
-  assert.match(detail, /generateStaticParams/);
-  assert.match(detail, /getArticleBySlug/);
-  assert.match(detail, /notFound\(\)/);
-  assert.match(articles, /U\.S\. Department of Energy/);
-  assert.match(articles, /U\.S\. Environmental Protection Agency/);
-  assert.match(articles, /U\.S\. General Services Administration/);
-  assert.doesNotMatch(articles, /TODO|lorem ipsum|نمونه مقاله/);
+  const register = await read("../docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md").catch(() => "");
+  assert.match(blog, /getPublicArticles/);
+  assert.match(detail, /getPublicArticle/);
+  assert.match(detail, /dangerouslySetInnerHTML/);
+  assert.doesNotMatch(blog, /@\/lib\/articles/);
+  assert.doesNotMatch(detail, /getArticleBySlug|generateStaticParams/);
+  assert.match(articles, /building-systems-preventive-maintenance/);
+  if (register) assert.match(register, /Pending Technical Review/);
 });
 
-test("article routes use canonical metadata and the environment indexing gate", async () => {
+test("CMS article routes use canonical metadata and the public indexing gate", async () => {
   const blog = await read("../src/app/blog/page.tsx");
   const detail = await read("../src/app/blog/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
   for (const page of [blog, detail]) {
     assert.match(page, /getCanonicalUrl/);
     assert.match(page, /isPublicIndexingEnabled/);
-    assert.match(page, /index: indexingEnabled/);
+    assert.match(page, /index: indexing/);
   }
-  assert.match(sitemap, /articles\.map/);
-  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
+  assert.match(sitemap, /getPublicArticles/);
+  assert.match(sitemap, /article\.slug/);
+  assert.doesNotMatch(sitemap, /@\/lib\/articles/);
 });
 
 test("public request intake is disabled by default and only rendered behind the explicit environment gate", async () => {
@@ -119,7 +117,7 @@ test("homepage uses confirmed service domains and a real contact-first conversio
   await access(new URL("../public/brand/dama-gostar-emblem.jpeg", import.meta.url));
   assert.match(home, /dg-home-systems\.svg/);
   assert.doesNotMatch(home, /dama-gostar-banner\.jpeg/);
-  assert.match(home, /href={site\.phoneHref}/);
+  assert.match(home, /href={siteInfo\.phoneHref}/);
   assert.doesNotMatch(home, /services\.map/);
   assert.doesNotMatch(home, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|عیب‌یابی و تعمیرات مرتبط/);
 });
@@ -136,7 +134,7 @@ test("navigation exposes the current route and uses an accessible controlled mob
   assert.match(header, /useRef<HTMLButtonElement>\(null\)/);
   assert.match(header, /ref=\{menuToggleRef\}/);
   assert.match(header, /menuToggleRef\.current\?\.focus\(\)/);
-  assert.match(header, /href=\{site\.phoneHref\}/);
+  assert.match(header, /href=\{siteInfo\.phoneHref\}/);
   assert.match(css, /\.mobile-menu-panel nav a\[aria-current=page\]/);
 });
 
@@ -158,27 +156,30 @@ test("footer provides a responsive brand, navigation and verified contact hierar
   assert.match(footer, /footer-primary-contact/);
   assert.match(footer, /footer-navigation/);
   assert.match(footer, /footer-contact/);
-  assert.match(footer, /site\.phone/);
-  assert.match(footer, /site\.hours/);
+  assert.match(footer, /siteInfo\.phone/);
+  assert.match(footer, /siteInfo\.hours/);
   assert.match(css, /\.footer-main/);
   assert.match(css, /@media\(max-width:640px\)/);
 });
 
 test("public indexing is gated and empty or inactive routes are not indexable", async () => {
-  const layout = await read("../src/app/layout.tsx");
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
   const origin = await read("../src/lib/site-origin.ts");
   const robots = await read("../src/app/robots.ts");
   const sitemap = await read("../src/app/sitemap.ts");
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
+  const services = await read("../src/app/services/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
-  assert.match(layout, /isPublicIndexingEnabled\(\)/);
+  assert.match(home, /isPublicIndexingEnabled\(\)/);
+  assert.match(contact, /isPublicIndexingEnabled\(\)/);
   assert.match(origin, /PUBLIC_INDEXING_ENABLED/);
   assert.match(robots, /disallow: "\/"/);
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
-  assert.doesNotMatch(sitemap, /"\/portfolio"|"\/request-service"/);
-  for (const page of [portfolio, request]) assert.match(page, /index: false/);
-  assert.match(blog, /index: indexingEnabled/);
+  assert.match(sitemap, /projects\.length/);
+  assert.doesNotMatch(sitemap, /request-service/);
+  for (const page of [portfolio, blog, services, request]) assert.match(page, /index: false|index: indexing/);
 });
 
 test("shared metadata uses only broad verified business positioning", async () => {
@@ -201,15 +202,16 @@ test("production browser security headers are configured", async () => {
   ]) assert.ok(config.includes(header), `Missing security header: ${header}`);
 });
 
-test("public pages declare canonical metadata and the empty request route is noindex", async () => {
+test("CMS detail routes are server-rendered and unavailable content fails closed", async () => {
   const about = await read("../src/app/about/page.tsx");
   const services = await read("../src/app/services/page.tsx");
   const contact = await read("../src/app/contact/page.tsx");
   const request = await read("../src/app/request-service/page.tsx");
   for (const page of [about, services, contact]) assert.match(page, /canonical/);
   const detail = await read("../src/app/services/[slug]/page.tsx");
-  assert.match(detail, /dynamicParams = false/);
-  assert.match(detail, /index: false/);
+  assert.match(detail, /dynamic = "force-dynamic"/);
+  assert.match(detail, /getPublicService/);
+  assert.match(detail, /notFound\(\)/);
   assert.match(request, /index: false/);
 });
 
@@ -219,7 +221,7 @@ test("inactive request form is not used as a primary conversion action", async (
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
-  assert.match(services, /href={site\.phoneHref}/);
+  assert.match(services, /href={siteInfo\.phoneHref}/);
 });
 
 test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
@@ -249,9 +251,9 @@ test("confirmed contact facts are rendered from the single site configuration", 
   const request = await read("../src/app/request-service/page.tsx");
   const footer = await read("../src/components/site-footer.tsx");
   for (const page of [home, contact, request, footer]) {
-    assert.match(page, /site\.phone|site\.phoneHref/);
+    assert.match(page, /siteInfo\.phone|siteInfo\.phoneHref/);
   }
-  for (const page of [home, contact, footer]) assert.match(page, /site\.hours/);
+  for (const page of [home, contact, footer]) assert.match(page, /siteInfo\.hours/);
 });
 
 test("unapproved About and service catalog content is excluded from indexing and sitemap", async () => {
@@ -259,16 +261,17 @@ test("unapproved About and service catalog content is excluded from indexing and
   const services = await read("../src/app/services/page.tsx");
   const detail = await read("../src/app/services/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
-  for (const page of [about, services]) assert.match(page, /index: false/);
-  assert.match(detail, /dynamicParams = false/);
+  assert.match(about, /index: false/);
+  assert.match(services, /getPublicServices/);
+  assert.match(services, /publishedServices\.length > 0/);
+  assert.match(detail, /getPublicService/);
+  assert.match(detail, /notFound\(\)/);
   assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
   assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
-  assert.match(services, /شرح دقیق خدمات و شرایط پذیرش پس از تأیید فهرست نهایی منتشر می‌شود/);
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
-  assert.ok(sitemap.includes('const routes = ["/", "/contact", "/blog"]'));
-  assert.doesNotMatch(sitemap, /services|about|portfolio|request-service/);
-  assert.match(sitemap, /articles\.map/);
-  assert.match(sitemap, /new URL\("\/blog\/" \+ article\.slug/);
+  assert.match(sitemap, /service\.slug/);
+  assert.match(sitemap, /article\.slug/);
+  assert.match(sitemap, /project\.slug/);
 });
 
 test("mobile header has compact 360px-safe layout rules", async () => {
@@ -279,11 +282,14 @@ test("mobile header has compact 360px-safe layout rules", async () => {
 });
 
 test("indexing metadata is disabled unless production indexing and a valid canonical origin are both configured", async () => {
-  const layout = await read("../src/app/layout.tsx");
+  const home = await read("../src/app/page.tsx");
+  const contact = await read("../src/app/contact/page.tsx");
   const origin = await read("../src/lib/site-origin.ts");
-  assert.ok(layout.includes("isPublicIndexingEnabled()"));
+  assert.ok(home.includes("isPublicIndexingEnabled()"));
+  assert.ok(contact.includes("isPublicIndexingEnabled()"));
   assert.ok(origin.includes("PUBLIC_INDEXING_ENABLED"));
   assert.ok(origin.includes("getPublicSiteOrigin() !== null"));
+  const layout = await read("../src/app/layout.tsx");
   assert.ok(layout.includes('alternates: metadataBase ? { canonical: "/" } : undefined'));
 });
 
@@ -332,13 +338,13 @@ test("digital brand tokens follow the supplied Dama Gostar artwork palette", asy
 });
 
 
-test("portfolio detail route remains fail-closed until approved project records are available", async () => {
+test("portfolio detail route reads only published CMS records and fails closed on missing slugs", async () => {
   const portfolio = await read("../src/app/portfolio/[slug]/page.tsx");
-  assert.match(portfolio, /export const dynamicParams = false/);
-  assert.match(portfolio, /generateStaticParams\(\)[\s\S]*?return \[\]/);
-  assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
+  assert.match(portfolio, /dynamic = "force-dynamic"/);
+  assert.match(portfolio, /getPublicPortfolioItem/);
   assert.match(portfolio, /notFound\(\)/);
-  assert.match(portfolio, /No client-approved portfolio records are available yet/);
+  assert.match(portfolio, /redirect\("\/portfolio\/"/);
+  assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
 });
 
 
@@ -348,10 +354,10 @@ test("shared brand and social metadata use the approved cooling/heating scope", 
   const services = await read("../src/app/services/page.tsx");
 
   assert.match(header, /سیستم‌های سرمایش و گرمایش ساختمان/);
-  assert.ok(header.includes('aria-label={site.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}'));
+  assert.ok(header.includes('aria-label={siteInfo.name + "، سیستم‌های سرمایش و گرمایش ساختمان، صفحه اصلی"}'));
   assert.doesNotMatch(header, /خدمات تأسیسات ساختمانی/);
   assert.ok(layout.includes("twitter: {"));
-  assert.ok(layout.includes('title: site.name + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
+  assert.ok(layout.includes('const title = siteInfo.siteTitle + " | سیستم‌های سرمایش و گرمایش ساختمان"'));
   assert.doesNotMatch(layout, /خدمات تأسیسات ساختمان/);
   assert.ok(services.includes("دما گستر / سیستم‌های مکانیکی ساختمان"));
   assert.ok(!services.includes("دما گستر / خدمات ساختمانی"));

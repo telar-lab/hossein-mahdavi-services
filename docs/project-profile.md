@@ -279,3 +279,44 @@ Exact-head evidence:
 - Documentation Quality #51935746588 SUCCESS.
 - Screenshot artifact #17907196884 — 21 screenshots across 360/768/1440.
 - PR #79 remains Draft/unmerged. Issue #80 is closed after acceptance. No Vercel deployment, merge, alias/DNS change or Production release occurred.
+
+
+## Current verified implementation addendum — 2026-12-29
+
+The initial 2026-12-12 repository/branch snapshot above is historical and is superseded by current GitHub PR metadata and the Project Status v2.9.6 baseline.
+
+- Approved architecture remains Modular Monolith: Next.js App Router + TypeScript SSR/SSG/ISR; Laravel 13 / PHP 8.4; MySQL 8; REST /api/v1; Sanctum.
+- PR #79: public frontend candidate; Draft/open/unmerged.
+- PR #85: OpenAPI 3.1 contract inventory; 62 operationIds / 52 paths; Draft/open/unmerged.
+- PR #86: Laravel backend candidate at e800ab0df305a25a7839db4c6ffe3127f2d990db; 67 tests / 2,272 assertions passed on PHP 8.4 with SQLite and MySQL 8.0 CI; Draft/open/unmerged.
+- PR #87: admin console candidate at 7059fb4957698794d206f7bc43979c7008f5d0ea; 52 source tests and 59 browser tests passed / 4 expected skips; Web, Browser and Docs exact-head checks passed; Draft/open/unmerged.
+- PR #88: server-side public CMS integration candidate; services/articles/portfolio routes and dynamic sitemap read only public Laravel endpoints behind PUBLIC_CMS_CONTENT_ENABLED=false; exact-head CI pending.
+- All existing eight educational articles remain Pending Technical Review. The CMS publication lifecycle has no separate technical-review approval record; no public publication is authorized by the integration code.
+- Owner-confirmed shared host: AzarOnline cPanel account/server used by Otragh. Node/Passenger/SSR and process/filesystem isolation remain unverified. Dama paths, DB, secrets and data remain separate. Domain/DNS are deferred to final release.
+- Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, numeric rate limits/session recovery, host runtime/isolation, private media, worker/provider, backup/restore, manual G4, Staging and release authorization.
+- No merge, deployment, DNS mutation, provider activation or live customer intake occurred.
+
+
+## Current continuation snapshot — 2026-12-29
+
+Current candidate PR chain: #79, #85, #86, #87 and #88; all remain Draft/open/unmerged. Latest exact-head status is in docs/00-project-overview/PROJECT-STATUS.md v2.9.7 and docs/handoff/current.md. PR #86's prior exact head 94ebab61090fb8c54d2dabe3d895726b064134be passed 68 tests / 2,277 assertions; the later provider-neutral/base-synchronized head e060a1ded5363154f65425bb74b0a9e9c377cbc3 has PHP 8.4 PASS and MySQL integration running. PR #87 Web/Docs passed and Browser is running. PR #88's latest head 39c735be31492f590dd38accc106ff2c63f3bfc0 awaits exact-head CI.
+
+Public CMS integration remains behind PUBLIC_CMS_CONTENT_ENABLED=false. Public request intake remains disabled. No SMS provider is selected; SMS.ir is a preferred candidate only. The eight articles remain Pending Technical Review, and no separate technical-review approval record is enforced by CMS. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
+
+Company Skills v2 candidate PR #42 has 50 Skills and remains Draft/unapproved; Issue #54 Level C, specialist review and fresh owner approval remain outstanding. Dama continues to use its nine pinned project-local pilot Skills without adopting the candidate.
+
+
+## Final CMS implementation snapshot — 2026-12-29
+
+The Phase 1 technical implementation estimate is approximately 75–80%, not a release-readiness estimate. PR #88 code head 67211d314cb6bc01f8b6dbae80ccb282223fb7e passed Web (61 tests, zero dependency vulnerabilities, lint/typecheck/build), Browser (59 passed / 4 expected skips; Chromium axe WCAG 2.2 AA) and Documentation Quality. The current branch's later changes are documentation-only; docs-only head 7c0851ff1a3d0dbe5ef2f1ed2250d83b40a6b20a passed Web, Browser and Documentation Integrity.
+
+PR #86 head a7c0466e6f847b1041734198e624dcc8d822da14 passed PHP 8.4.29 and MySQL 8.0.46 with 68 tests / 2,278 assertions plus Docs. PR #87 head c93f36ac1c4b08940fd1365947953bffda6f407e passed Web (53 tests), Browser (59 passed / 4 expected skips) and Docs. All PRs remain Draft/open/unmerged.
+
+Public CMS reads remain behind PUBLIC_CMS_CONTENT_ENABLED=false; no live Laravel-to-Next runtime integration is claimed. The eight articles remain Pending Technical Review; the CMS has no separate technical-review approval record. SMS provider is unselected; SMS.ir is only a preferred candidate. Media, worker/provider delivery, privacy/retention, host SSR/isolation, backup/restore, Staging and manual G4 remain gates.
+
+
+## Worker and security baseline snapshot — 2026-12-29
+
+PR #89 adds a provider-neutral outbox worker foundation. Exact code head 50da136c9b332c7ebdb4f32ed864db071447c8e5 passed PHP 8.4.29 and MySQL 8.0.34 (recorded AzarOnline host version) with 75 tests / 2,313 assertions each; Docs passed on docs-only head 45c5760a7f3c92bf13cb50cda3ec7474e4f781b5. Provider registry remains empty and default delivery guard denies all sends; no schedule or live SMS.
+
+PR #88 docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Docs. Privacy, private-media and host capability registers were added. Service-request identity/contact fields are not evidenced as application-encrypted. Legal basis, consent, retention, deletion, numeric rate limits, private media, host SSR/isolation, backup restore, Staging and G4 remain open.
