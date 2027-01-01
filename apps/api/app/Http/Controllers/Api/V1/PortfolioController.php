@@ -48,7 +48,7 @@ final class PortfolioController
             $redirect = SlugRedirect::query()->where('resource_type', 'portfolio')->where('old_slug', $slug)->first();
             if ($redirect !== null) {
                 $target = PortfolioProject::query()->whereKey($redirect->target_id)->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->first();
-                if ($target !== null) return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)->header('Location', '/api/v1/portfolio/'.$target->slug);
+                if ($target !== null) return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)->header('Location', '/api/v1/portfolio/'.$target->slug)->header('Cache-Control', 'no-store');
             }
             return $this->error('Portfolio project not found.', 'NOT_FOUND', 404, false);
         }
