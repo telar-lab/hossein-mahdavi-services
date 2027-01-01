@@ -17,7 +17,7 @@ A generic `draft/published` status is not evidence of technical review. The eigh
 
 - No reviewer identity, qualification, credential, license, professional experience threshold, or authority role is inferred or invented.
 - Technical-review eligibility must come from an owner-approved qualification and authority policy.
-- Editorial approval authority is separate from technical review and must also be explicitly configured.
+- Editorial approval authority is separate from technical review, must be explicitly configured, and the actor must be different from the technical reviewer for the same revision.
 - The implementation must fail closed when either authorized-reviewer/approver configuration is empty or the actor is not in the approved list.
 - Empty configuration is the default. It must not be populated with guessed user IDs.
 - The review record stores the reviewer's identity, qualification statement, decision, exact revision hash, timestamp and notes. Storing a qualification statement is an audit record, not independent proof that the qualification is valid.
@@ -86,7 +86,7 @@ Use separate server-side allowlists for:
 - technical reviewers; and
 - editorial approvers.
 
-Both default to empty and are populated only after the owner has approved the applicable authority/qualification policy and supplied the authorized account IDs. The authenticated active admin session is still required. Technical reviewers must provide their qualification statement on each review event. A reviewer may withdraw only their own technical approval; withdrawal creates an immutable event and clears the current approval pointer. Editorial approval/rejection/withdrawal is recorded separately.
+Both default to empty and are populated only after the owner has approved the applicable authority/qualification policy and supplied the authorized account IDs. The authenticated active admin session is still required. Technical reviewers must provide their qualification statement on each review event. A reviewer may withdraw only their own technical approval; withdrawal creates an immutable event and clears the current approval pointer. Editorial approval/rejection is recorded separately and is rejected when the editorial actor is the same user as the technical reviewer for that revision.
 
 Do not create a generic `reviewer` role or grant authority to every admin by assumption.
 
