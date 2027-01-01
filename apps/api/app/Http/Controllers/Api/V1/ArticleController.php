@@ -341,7 +341,7 @@ final class ArticleController
             'notes' => ['sometimes', 'nullable', 'string', 'max:5000'],
         ])->validate();
 
-        $review = DB::transaction(function () use ($id, $approverId, $data): ArticlePublicationReview {
+        $review = DB::transaction(function () use ($id, $approverId, $data): ArticlePublicationReview|JsonResponse {
             $article = Article::query()->lockForUpdate()->findOrFail($id);
             $revision = $this->ensureCurrentRevision($article);
             if ($article->technical_review_approved_revision_hash !== $revision) {
@@ -377,6 +377,7 @@ final class ArticleController
             return $review;
         });
 
+        if ($review instanceof JsonResponse) return $review;
         return $this->privateJson(['success' => true, 'data' => $this->reviewItem($review)], 201);
     }
 
