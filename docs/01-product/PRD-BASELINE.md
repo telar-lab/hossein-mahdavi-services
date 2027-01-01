@@ -201,3 +201,8 @@ Content lifecycle baseline:
 - Published slug changes persist redirect records atomically with the content mutation; Next.js resolves the redirect after commit. No manual redirect CRUD is in Phase 1.
 
 The API contract is complete for the currently authorized HTTP operation inventory, but not implementation-complete. Runtime authorization, persistence, transactions, sanitizer, media decoder/storage, redirect resolution, admin UI, real content approvals and browser tests remain outstanding. Host/legal/provider/backup evidence gates remain release blockers.
+
+
+## Article technical-review governance — Issue #108
+
+Article publication requires two separate decisions: a qualified technical review tied to the exact current content revision, followed by editorial/content approval. Administrators are not automatically technical reviewers. Reviewer eligibility remains fail-closed until an explicit owner-approved qualification policy, reviewer qualification evidence and approval reference are registered. Editing material content invalidates prior approvals. Unreviewed legacy articles must not appear in public lists, details, categories, sitemap or canonical/indexing output. The existing eight educational articles remain non-public until each has its own evidence-backed review and editorial approval.
