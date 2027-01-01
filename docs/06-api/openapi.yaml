@@ -1,12 +1,12 @@
 openapi: 3.1.0
 info:
   title: Dama Gostar Service Platform API
-  version: 0.2.0
+  version: 0.3.0
   summary: Phase 1 public, administrator, request and notification API contract.
   description: |
     This document represents the Phase 1 HTTP API contract inventory, not the complete Phase 1 API implementation: public service requests,
     public content/settings reads, admin session/authentication, dashboard, request
-    administration, service/portfolio/article/settings administration, portfolio
+    administration, service/portfolio/article/settings administration, revision-bound technical review and editorial publication gates, portfolio
     gallery relations, content-media upload and transactional notification controls.
     Redirect resolution is a Next.js server-layer behavior and provider status polling
     is an internal worker, not a public API operation. Customer request-image uploads,
@@ -1844,6 +1844,1540 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+
+  /api/v1/admin/articles/{id}/submit-for-technical-review:
+    post:
+      tags: [Admin Content]
+      operationId: submitAdminArticleForTechnicalReview
+      summary: Submit an article revision for qualified technical review
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Article moved to pending technical review.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticleEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /api/v1/admin/articles/{id}/technical-reviews:
+    get:
+      tags: [Admin Content]
+      operationId: listAdminArticleTechnicalReviews
+      summary: Read the private append-only technical review history
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '200':
+          description: Private technical review history.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, reviewer, qualification_snapshot, qualification_evidence_reference, content_revision, outcome, decision_notes, decided_at, is_current]
+                      properties:
+                        id: { type: string }
+                        reviewer: { type: object, properties: { id: { type: string }, name: { type: [string, 'null'] } } }
+                        qualification_snapshot: { type: string }
+                        qualification_evidence_reference: { type: string }
+                        content_revision: { type: string, pattern: '^[a-f0-9]{64}    post:
+      tags: [Admin Content]
+      operationId: publishAdminArticle
+      summary: Publish an approved article
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Server-confirmed lifecycle transition.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentLifecycleEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
+  /api/v1/admin/articles/{id}/unpublish:
+    post:
+      tags: [Admin Content]
+      operationId: unpublishAdminArticle
+      summary: Return an article to private draft state
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Server-confirmed lifecycle transition.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentLifecycleEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
+  /api/v1/admin/articles/{id}/archive:
+    post:
+      tags: [Admin Content]
+      operationId: archiveAdminArticle
+      summary: Archive an article
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Server-confirmed lifecycle transition.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContentLifecycleEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
+  /api/v1/admin/article-categories:
+    get:
+      tags: [Admin Content]
+      operationId: listAdminArticleCategories
+      summary: List active article categories for the single-category selector
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Paginated administrator resource list.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminCategoryListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+
+  /api/v1/admin/settings:
+    get:
+      tags: [Admin Settings]
+      operationId: getAdminSettings
+      summary: Read typed business settings and visibility controls
+      security:
+        - adminSessionCookie: []
+      responses:
+        '200':
+          description: Private administrator settings.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminSettingsEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    patch:
+      tags: [Admin Content]
+      operationId: updateAdminSettings
+      summary: Update allowlisted identity, contact, coverage, hours, social and SEO settings
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AdminSettingsUpdate' }
+      responses:
+        '200':
+          description: Server-confirmed resource mutation.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminSettingsEnvelope' }
+        '400':
+          $ref: '#/components/responses/MalformedRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+
+  /api/v1/admin/media:
+    post:
+      tags: [Admin Media]
+      operationId: uploadAdminContentMedia
+      summary: Upload shared content media into private staging
+      description: |
+        This endpoint accepts only shared content media for services, portfolio,
+        articles, logo and Open Graph. It never accepts customer request attachments.
+        The server inspects decoded content, generates a random storage name and
+        stores the file privately. It returns opaque ID and safe metadata only.
+        MIME allowlist, byte/dimension limits, request-body limits and cleanup
+        policy remain blocked on approved media policy and verified host/proxy/PHP
+        evidence; this schema does not invent numeric limits. Staged means a private
+        media row with no content-media relation, not a persisted status.
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: Private staged media created; no URL or storage key returned.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MediaUploadEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/UploadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+
+components:
+  securitySchemes:
+    adminSessionCookie:
+      type: apiKey
+      in: header
+      name: Cookie
+      description: |
+        Browser session cookie transport. The concrete cookie name/domain/SameSite
+        attributes are deployment configuration and remain gated by verified host
+        and frontend/API origin topology. Browser clients must send credentials.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: UUID v4 per logical submission; reuse the same value only for retries of that submission.
+      schema: { type: string, format: uuid }
+    CsrfToken:
+      name: X-XSRF-TOKEN
+      in: header
+      required: true
+      description: CSRF token for cookie-authenticated state-changing browser requests.
+      schema: { type: string, minLength: 1 }
+    RecipientId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+    NotificationId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+    RequestId:
+      name: id
+      in: path
+      required: true
+      description: Internal unsigned BIGINT resource identifier serialized as a decimal string to avoid JavaScript integer precision loss. It is not a public reference or authorization token.
+      schema: { $ref: '#/components/schemas/AdminRequestId' }
+    RequestSearch:
+      name: search
+      in: query
+      description: Case-insensitive name or normalized-phone search only.
+      schema: { type: string, minLength: 1 }
+    RequestStatusFilter:
+      name: status
+      in: query
+      schema: { $ref: '#/components/schemas/RequestStatus' }
+    RequestServiceIdFilter:
+      name: service_id
+      in: query
+      schema: { $ref: '#/components/schemas/AdminRequestId' }
+    RequestCreatedFrom:
+      name: created_from
+      in: query
+      description: Inclusive UTC timestamp lower bound.
+      schema: { type: string, format: date-time }
+    RequestCreatedTo:
+      name: created_to
+      in: query
+      description: Exclusive UTC timestamp upper bound.
+      schema: { type: string, format: date-time }
+    RequestSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [created_at, full_name, status], default: created_at }
+    RequestSortDirection:
+      name: sort_direction
+      in: query
+      schema: { type: string, enum: [asc, desc], default: desc }
+    ContentId:
+      name: id
+      in: path
+      required: true
+      description: Internal unsigned BIGINT serialized as a decimal string.
+      schema: { type: string, pattern: '^[0-9]+$' }
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+      description: Canonical public slug; normalization and reserved-word rules follow the documented slug policy.
+    PortfolioImageId:
+      name: imageId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[0-9]+$' }
+    ContentSearch:
+      name: search
+      in: query
+      schema: { type: string }
+      description: Trimmed server-side search over title and slug only; never full rich-text content.
+    ContentStatusFilter:
+      name: status
+      in: query
+      schema: { type: string, enum: [draft, published, archived] }
+    ActiveFilter:
+      name: is_active
+      in: query
+      schema: { type: boolean }
+    CategoryIdFilter:
+      name: category_id
+      in: query
+      schema: { type: string, pattern: '^[0-9]+$' }
+    ServiceIdFilter:
+      name: service_id
+      in: query
+      schema: { type: string, pattern: '^[0-9]+$' }
+    PublishedFrom:
+      name: published_from
+      in: query
+      schema: { type: string, format: date }
+    PublishedTo:
+      name: published_to
+      in: query
+      schema: { type: string, format: date }
+    ServiceSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, title, updated_at] }
+    PortfolioSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, project_date, title, updated_at] }
+    ArticleSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [published_at, title, updated_at] }
+    ContentSortBy:
+      name: sort_by
+      in: query
+      schema: { type: string, enum: [display_order, updated_at, title, published_at, project_date] }
+      description: Each endpoint narrows the allowed sort fields; unsupported values return INVALID_QUERY_PARAMETER.
+    ContentSortDirection:
+      name: sort_direction
+      in: query
+      schema: { type: string, enum: [asc, desc], default: asc }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 10 }
+  schemas:
+    ServiceRequestCreate:
+      type: object
+      additionalProperties: false
+      required: [full_name, phone, service_id, city, area]
+      properties:
+        full_name: { type: string, minLength: 1, maxLength: 255 }
+        phone: { type: string, minLength: 1, maxLength: 255, description: Trimmed by the server; no country-specific number format is assumed. }
+        service_id: { type: integer, minimum: 1, description: Must identify an active and published service at submission time. }
+        city: { type: string, minLength: 1, maxLength: 255 }
+        area: { type: string, minLength: 1, maxLength: 255 }
+        address: { type: [string, 'null'] }
+        description: { type: [string, 'null'] }
+        preferred_contact_time:
+          type: [string, 'null']
+          enum: [morning, midday, afternoon, null]
+          description: Asia/Tehran windows; morning 08:00–12:00, midday 12:00–16:00, afternoon 16:00–20:00. Null means no preference and is not an appointment.
+    RequestReference:
+      type: string
+      minLength: 22
+      maxLength: 22
+      pattern: '^[1-9A-HJ-NP-Za-km-z]{22}$'
+      description: Fixed 22-character Base58 CSPRNG reference encoding at least 128 bits of entropy; not an authorization token.
+    RequestStatus:
+      type: string
+      enum: [new, reviewing, contact_needed, in_progress, completed, cancelled]
+    ServiceRequestAccepted:
+      type: object
+      additionalProperties: false
+      required: [request_reference, status, created_at]
+      properties:
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        created_at: { type: string, format: date-time, description: Server-generated UTC timestamp. }
+    ServiceRequestAcceptedEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success: { const: true }
+        message: { type: string }
+        data: { $ref: '#/components/schemas/ServiceRequestAccepted' }
+    SuccessEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success: { const: true }
+        message: { type: string }
+        data: {}
+        meta: { type: object, additionalProperties: true }
+    ErrorEnvelope:
+      type: object
+      required: [success, message, code]
+      properties:
+        success: { const: false }
+        message: { type: string }
+        code: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+    PaginationMeta:
+      type: object
+      required: [page, per_page, total, last_page]
+      properties:
+        page: { type: integer, minimum: 1 }
+        per_page: { type: integer, minimum: 1, maximum: 100 }
+        total: { type: integer, minimum: 0 }
+        last_page: { type: integer, minimum: 0 }
+    AdminDashboardSummary:
+      type: object
+      additionalProperties: false
+      required: [total_requests, new_requests, reviewing_requests, in_progress_requests, completed_requests]
+      properties:
+        total_requests: { type: integer, minimum: 0 }
+        new_requests: { type: integer, minimum: 0 }
+        reviewing_requests: { type: integer, minimum: 0 }
+        in_progress_requests: { type: integer, minimum: 0 }
+        completed_requests: { type: integer, minimum: 0 }
+    AdminDashboard:
+      type: object
+      additionalProperties: false
+      required: [summary, recent_requests, generated_at]
+      properties:
+        summary: { $ref: '#/components/schemas/AdminDashboardSummary' }
+        recent_requests:
+          type: array
+          maxItems: 10
+          items: { $ref: '#/components/schemas/AdminServiceRequestListItem' }
+        generated_at: { type: string, format: date-time, description: Server-generated UTC snapshot timestamp. }
+    AdminDashboardEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminDashboard' }
+    ContentCategory:
+      type: object
+      additionalProperties: false
+      required: [id, name, slug]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        name: { type: string }
+        slug: { type: string }
+    PublicCategory:
+      type: object
+      additionalProperties: false
+      required: [name, slug]
+      properties:
+        name: { type: string }
+        slug: { type: string }
+    PublicMedia:
+      type: object
+      additionalProperties: false
+      required: [mime_type, byte_size, alt_text]
+      properties:
+        mime_type: { type: string }
+        byte_size: { type: integer, minimum: 0 }
+        alt_text: { type: string }
+        caption: { type: [string, 'null'] }
+        public_url: { type: string, format: uri, description: Only eligible published media may receive a public URL. }
+    AdminMedia:
+      type: object
+      additionalProperties: false
+      required: [id, mime_type, byte_size, uploaded_at, visibility]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        display_filename: { type: [string, 'null'] }
+        mime_type: { type: string }
+        byte_size: { type: integer, minimum: 0 }
+        uploaded_at: { type: string, format: date-time }
+        visibility: { type: string, enum: [private, public] }
+    StagedAdminMedia:
+      type: object
+      additionalProperties: false
+      required: [id, mime_type, byte_size, uploaded_at, visibility]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        display_filename: { type: [string, 'null'] }
+        mime_type: { type: string }
+        byte_size: { type: integer, minimum: 0 }
+        uploaded_at: { type: string, format: date-time }
+        visibility: { type: string, const: private }
+    MediaUploadEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/StagedAdminMedia' }
+    ServiceActivationUpdate:
+      type: object
+      additionalProperties: false
+      required: [is_active]
+      properties:
+        is_active: { type: boolean }
+    AdminServiceWrite:
+      type: object
+      additionalProperties: false
+      required: [title, slug, description]
+      properties:
+        title: { type: string, minLength: 1 }
+        slug: { type: string, minLength: 1 }
+        category_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        summary: { type: [string, 'null'] }
+        description: { type: string, description: Rich text sanitized against a strict semantic allowlist; unsafe HTML and embeds are rejected or stripped. }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        display_order: { type: integer, minimum: 0 }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+    AdminService:
+      type: object
+      additionalProperties: false
+      required: [id, title, slug, description, status, is_active, display_order, published_at, created_at, updated_at]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        title: { type: string }
+        slug: { type: string }
+        category_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
+        summary: { type: [string, 'null'] }
+        description: { type: string }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+        status: { type: string, enum: [draft, pending_technical_review, changes_required, approved_for_publication, published, archived] }
+        technical_review:
+          type: object
+          required: [status, current_approval, editorial_approved_at, editorial_approved_by_user_id]
+          properties:
+            status: { type: string, enum: [draft, pending_technical_review, changes_required, approved_for_publication, published, archived] }
+            current_approval: { type: boolean }
+            editorial_approved_at: { type: [string, 'null'], format: date-time }
+            editorial_approved_by_user_id: { type: [string, 'null'] }
+        is_active: { type: boolean }
+        display_order: { type: integer, minimum: 0 }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+        published_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PublicService:
+      type: object
+      additionalProperties: false
+      required: [slug, title, summary, description, display_order]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        description: { type: string }
+        category: { oneOf: [{ $ref: '#/components/schemas/PublicCategory' }, { type: 'null' }] }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
+        display_order: { type: integer, minimum: 0 }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+    AdminPortfolioWrite:
+      type: object
+      additionalProperties: false
+      required: [title, slug]
+      properties:
+        title: { type: string, minLength: 1 }
+        slug: { type: string, minLength: 1 }
+        summary: { type: [string, 'null'] }
+        description: { type: [string, 'null'], description: Required for publication; safe rich-text representation. }
+        service_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        project_date: { type: [string, 'null'], format: date }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        display_order: { type: integer, minimum: 0 }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+    PortfolioImageAttach:
+      type: object
+      additionalProperties: false
+      required: [media_id, alt_text, display_order]
+      properties:
+        media_id: { type: string, pattern: '^[0-9]+$' }
+        alt_text: { type: string, minLength: 1 }
+        caption: { type: [string, 'null'] }
+        display_order: { type: integer, minimum: 0 }
+    PortfolioImageUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        alt_text: { type: string, minLength: 1 }
+        caption: { type: [string, 'null'] }
+        display_order: { type: integer, minimum: 0 }
+    AdminPortfolioImage:
+      type: object
+      additionalProperties: false
+      required: [id, media_id, alt_text, display_order]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        media_id: { type: string, pattern: '^[0-9]+$' }
+        alt_text: { type: string }
+        caption: { type: [string, 'null'] }
+        display_order: { type: integer, minimum: 0 }
+        media: { $ref: '#/components/schemas/AdminMedia' }
+    PublicPortfolioImage:
+      type: object
+      additionalProperties: false
+      required: [alt_text, display_order, media]
+      properties:
+        alt_text: { type: string }
+        caption: { type: [string, 'null'] }
+        display_order: { type: integer, minimum: 0 }
+        media: { $ref: '#/components/schemas/PublicMedia' }
+    AdminPortfolio:
+      type: object
+      additionalProperties: false
+      required: [id, title, slug, status, images, created_at, updated_at]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        title: { type: string }
+        slug: { type: string }
+        summary: { type: [string, 'null'] }
+        description: { type: [string, 'null'] }
+        service_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        project_date: { type: [string, 'null'], format: date }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+        status: { type: string, enum: [draft, published, archived] }
+        display_order: { type: integer, minimum: 0 }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+        images: { type: array, items: { $ref: '#/components/schemas/AdminPortfolioImage' } }
+        published_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PublicPortfolio:
+      type: object
+      additionalProperties: false
+      required: [slug, title, summary, description, images]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        description: { type: string }
+        service: { oneOf: [{ $ref: '#/components/schemas/PublicService' }, { type: 'null' }] }
+        project_date: { type: [string, 'null'], format: date }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
+        images: { type: array, items: { $ref: '#/components/schemas/PublicPortfolioImage' } }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+    AdminArticleWrite:
+      type: object
+      additionalProperties: false
+      required: [title, slug]
+      properties:
+        title: { type: string, minLength: 1 }
+        slug: { type: string, minLength: 1 }
+        summary: { type: [string, 'null'] }
+        content: { type: [string, 'null'], description: Required for publication; sanitized semantic rich text only. }
+        category_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+    AdminArticle:
+      type: object
+      additionalProperties: false
+      required: [id, title, slug, status, created_at, updated_at]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        title: { type: string }
+        slug: { type: string }
+        summary: { type: [string, 'null'] }
+        content: { type: [string, 'null'] }
+        category_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        category: { oneOf: [{ $ref: '#/components/schemas/ContentCategory' }, { type: 'null' }] }
+        featured_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+        status: { type: string, enum: [draft, published, archived] }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+        published_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PublicArticle:
+      type: object
+      additionalProperties: false
+      required: [slug, title, summary, content, published_at]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        content: { type: string }
+        category: { oneOf: [{ $ref: '#/components/schemas/PublicCategory' }, { type: 'null' }] }
+        featured_media: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
+        seo_title: { type: [string, 'null'] }
+        seo_description: { type: [string, 'null'] }
+        published_at: { type: string, format: date-time }
+    AdminSettings:
+      type: object
+      additionalProperties: false
+      required: [business_name, short_description, primary_phone, additional_phones, whatsapp_enabled, whatsapp_phone, business_email, address, address_city, address_postal_code, address_is_public, service_areas, opening_hours, opening_hours_timezone, social_links, site_title, default_meta_description, logo_media, default_og_media]
+      properties:
+        business_name: { type: string }
+        short_description: { type: [string, 'null'] }
+        primary_phone: { type: [string, 'null'] }
+        additional_phones: { type: array, items: { type: string } }
+        whatsapp_enabled: { type: boolean }
+        whatsapp_phone: { type: [string, 'null'] }
+        business_email: { type: [string, 'null'], format: email }
+        address: { type: [string, 'null'] }
+        address_city: { type: [string, 'null'] }
+        address_postal_code: { type: [string, 'null'] }
+        address_is_public: { type: boolean }
+        service_areas: { type: array, items: { type: string } }
+        opening_hours:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [day, is_closed]
+            properties:
+              day: { type: string, enum: [saturday, sunday, monday, tuesday, wednesday, thursday, friday] }
+              is_closed: { type: boolean }
+              opens_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+              closes_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        opening_hours_timezone: { type: string, const: 'Asia/Tehran' }
+        social_links:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [platform, url]
+            properties:
+              platform: { type: string }
+              url: { type: string, format: uri }
+        site_title: { type: [string, 'null'] }
+        default_meta_description: { type: [string, 'null'] }
+        logo_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+        default_og_media: { oneOf: [{ $ref: '#/components/schemas/AdminMedia' }, { type: 'null' }] }
+    AdminSettingsUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        business_name: { type: string, minLength: 1 }
+        short_description: { type: [string, 'null'] }
+        primary_phone: { type: [string, 'null'] }
+        additional_phones: { type: array, items: { type: string } }
+        whatsapp_enabled: { type: boolean }
+        whatsapp_phone: { type: [string, 'null'] }
+        business_email: { type: [string, 'null'], format: email }
+        address: { type: [string, 'null'] }
+        address_city: { type: [string, 'null'] }
+        address_postal_code: { type: [string, 'null'] }
+        address_is_public: { type: boolean }
+        service_areas: { type: array, items: { type: string } }
+        opening_hours:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [day, is_closed]
+            properties:
+              day: { type: string, enum: [saturday, sunday, monday, tuesday, wednesday, thursday, friday] }
+              is_closed: { type: boolean }
+              opens_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+              closes_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        social_links:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [platform, url]
+            properties:
+              platform: { type: string }
+              url: { type: string, format: uri }
+        site_title: { type: [string, 'null'] }
+        default_meta_description: { type: [string, 'null'] }
+        logo_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+        default_og_media_id: { type: [string, 'null'], pattern: '^[0-9]+$' }
+    PublicOpeningHour:
+      type: object
+      additionalProperties: false
+      required: [day, is_closed]
+      properties:
+        day: { type: string, enum: [saturday, sunday, monday, tuesday, wednesday, thursday, friday] }
+        is_closed: { type: boolean }
+        opens_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        closes_at: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+    PublicSocialLink:
+      type: object
+      additionalProperties: false
+      required: [platform, url]
+      properties:
+        platform: { type: string }
+        url: { type: string, format: uri }
+    PublicSettings:
+      type: object
+      additionalProperties: false
+      required: [business_name, short_description, phone, whatsapp_url, email, address, service_areas, opening_hours, opening_hours_timezone, social_links, site_title, default_meta_description, logo, default_og_image]
+      properties:
+        business_name: { type: string }
+        short_description: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        whatsapp_url: { type: [string, 'null'], format: uri }
+        email: { type: [string, 'null'], format: email }
+        address: { type: [string, 'null'], description: Null unless explicit public visibility is enabled and approved. }
+        service_areas: { type: array, items: { type: string } }
+        opening_hours: { type: array, items: { $ref: '#/components/schemas/PublicOpeningHour' } }
+        opening_hours_timezone: { type: string, const: 'Asia/Tehran' }
+        social_links: { type: array, items: { $ref: '#/components/schemas/PublicSocialLink' } }
+        site_title: { type: [string, 'null'] }
+        default_meta_description: { type: [string, 'null'] }
+        logo: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
+        default_og_image: { oneOf: [{ $ref: '#/components/schemas/PublicMedia' }, { type: 'null' }] }
+    ContentLifecycleResult:
+      type: object
+      additionalProperties: false
+      required: [id, status, published_at, updated_at]
+      properties:
+        id: { type: string, pattern: '^[0-9]+$' }
+        status: { type: string, enum: [draft, published, archived] }
+        published_at: { type: [string, 'null'], format: date-time }
+        updated_at: { type: string, format: date-time }
+    ContentLifecycleEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/ContentLifecycleResult' }
+    AdminServiceEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminService' }
+    PublicServiceEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/PublicService' }
+    AdminServiceListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/AdminService' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    PublicServiceListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/PublicService' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    PublicCategoryListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/PublicCategory' } }
+    AdminCategoryListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/ContentCategory' } }
+    AdminPortfolioEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminPortfolio' }
+    PublicPortfolioEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/PublicPortfolio' }
+    AdminPortfolioListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/AdminPortfolio' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    PublicPortfolioListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/PublicPortfolio' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminArticleEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminArticle' }
+    PublicArticleEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/PublicArticle' }
+    AdminArticleListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/AdminArticle' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    PublicArticleListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { type: array, items: { $ref: '#/components/schemas/PublicArticle' } }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminSettingsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminSettings' }
+    PublicSettingsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/PublicSettings' }
+    AdminLoginRequest:
+      type: object
+      additionalProperties: false
+      required: [identifier, password]
+      properties:
+        identifier:
+          type: string
+          minLength: 1
+          description: Administrator email address or phone number; normalized server-side.
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    AdminSessionIdentity:
+      type: object
+      additionalProperties: false
+      required: [id, name, email, role]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, const: admin }
+    AdminSessionEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminSessionIdentity' }
+    AdminRequestId:
+      type: string
+      pattern: '^[1-9][0-9]{0,19}$'
+      description: Internal unsigned BIGINT identifier serialized as a decimal string. Never use as a public tracking reference or authorization credential.
+    AdminServiceRequestListItem:
+      type: object
+      additionalProperties: false
+      required: [id, request_reference, full_name, phone, service_id, service_title, city, area, created_at, status]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        full_name: { type: string }
+        phone: { type: string, description: Normalized phone value; never included in public responses. }
+        service_id: { $ref: '#/components/schemas/AdminRequestId' }
+        service_title: { type: string, description: Safe historical service display label. }
+        city: { type: string }
+        area: { type: string }
+        created_at: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+    AdminServiceRequestDetail:
+      type: object
+      additionalProperties: false
+      required: [id, request_reference, full_name, phone, service_id, service_title, city, area, created_at, status, address, description, preferred_contact_time]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        full_name: { type: string }
+        phone: { type: string, description: Normalized phone value; never included in public responses. }
+        service_id: { $ref: '#/components/schemas/AdminRequestId' }
+        service_title: { type: string, description: Safe historical service display label. }
+        city: { type: string }
+        area: { type: string }
+        created_at: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        address: { type: [string, 'null'] }
+        description: { type: [string, 'null'] }
+        preferred_contact_time:
+          type: [string, 'null']
+          enum: [morning, midday, afternoon, null]
+          description: Asia/Tehran windows; not an appointment.
+    AdminServiceRequestHistoryEntry:
+      type: object
+      additionalProperties: false
+      required: [id, old_status, new_status, actor_type, actor_user_id, actor_label_snapshot, note, created_at]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        old_status:
+          oneOf:
+            - $ref: '#/components/schemas/RequestStatus'
+            - type: 'null'
+        new_status: { $ref: '#/components/schemas/RequestStatus' }
+        actor_type: { type: string, enum: [system, admin] }
+        actor_user_id:
+          oneOf:
+            - $ref: '#/components/schemas/AdminRequestId'
+            - type: 'null'
+        actor_label_snapshot:
+          type: string
+          description: Immutable non-PII role label, for example «سامانه» or «مدیر».
+        note: { type: [string, 'null'], description: Private note scoped to this event only. }
+        created_at: { type: string, format: date-time }
+    AdminServiceRequestStatusChange:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        note: { type: [string, 'null'], description: Optional append-only note for this transition only. }
+    AdminServiceRequestStatusChangeResult:
+      type: object
+      additionalProperties: false
+      required: [id, status, history_event]
+      properties:
+        id: { $ref: '#/components/schemas/AdminRequestId' }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        history_event: { $ref: '#/components/schemas/AdminServiceRequestHistoryEntry' }
+    AdminServiceRequestEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminServiceRequestDetail' }
+    AdminServiceRequestListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/AdminServiceRequestListItem' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminServiceRequestHistoryEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/AdminServiceRequestHistoryEntry' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    AdminServiceRequestStatusChangeEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/AdminServiceRequestStatusChangeResult' }
+    NotificationEvent:
+      type: string
+      enum: [customer_request_accepted, customer_contact_needed, customer_in_progress, customer_completed, customer_cancelled, internal_new_request]
+    NotificationStatus:
+      type: string
+      enum: [pending, processing, submitted, delivered, retryable_failure, permanent_failure, suppressed, cancelled]
+    TemplateApprovalState:
+      type: string
+      enum: [not_configured, pending, approved, rejected]
+    NotificationTemplate:
+      type: object
+      required: [template_key, event_key, version, text_fa, variables, approval_state]
+      properties:
+        template_key: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        version: { type: integer, minimum: 1 }
+        text_fa: { type: string }
+        variables:
+          type: array
+          items: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationTemplatesEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationTemplate' }
+    NotificationEventRule:
+      type: object
+      required: [event_key, enabled, template_key]
+      properties:
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        enabled: { type: boolean }
+        template_key: { type: string }
+        provider_template_id: { type: [string, 'null'] }
+        approval_state: { $ref: '#/components/schemas/TemplateApprovalState' }
+    NotificationSettings:
+      type: object
+      required: [provider, connection_state, global_enabled, event_rules]
+      properties:
+        provider: { type: [string, 'null'], description: 'Selected provider key; null until a client-controlled provider is selected and approved.' }
+        connection_state:
+          type: string
+          enum: [not_configured, sandbox_connected, production_connected, error, paused]
+        sender_line_masked: { type: [string, 'null'] }
+        balance: { type: [number, 'null'], minimum: 0 }
+        balance_checked_at: { type: [string, 'null'], format: date-time }
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items: { $ref: '#/components/schemas/NotificationEventRule' }
+        last_successful_test_at: { type: [string, 'null'], format: date-time }
+        environment: { type: string, enum: [sandbox, production, unavailable] }
+    NotificationSettingsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationSettings' }
+    NotificationSettingsUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        global_enabled: { type: boolean }
+        event_rules:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [event_key, enabled, template_key]
+            properties:
+              event_key: { $ref: '#/components/schemas/NotificationEvent' }
+              enabled: { type: boolean }
+              template_key: { type: string }
+              provider_template_id: { type: [string, 'null'] }
+    ProviderConnectionTest:
+      type: object
+      required: [connected, connection_state, checked_at]
+      properties:
+        connected: { type: boolean }
+        connection_state: { type: string, enum: [not_configured, sandbox_connected, production_connected, error] }
+        sender_line_masked: { type: [string, 'null'] }
+        checked_at: { type: string, format: date-time }
+        safe_error_code: { type: [string, 'null'] }
+    ProviderConnectionTestEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/ProviderConnectionTest' }
+    NotificationRecipient:
+      type: object
+      required: [id, label, masked_phone, verified, enabled, event_keys]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        masked_phone: { type: string }
+        verified: { type: boolean }
+        verified_at: { type: [string, 'null'], format: date-time }
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientCreate:
+      type: object
+      additionalProperties: false
+      required: [label, phone]
+      properties:
+        label: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 1 }
+    NotificationRecipientVerify:
+      type: object
+      additionalProperties: false
+      required: [verification_code]
+      properties:
+        verification_code: { type: string, minLength: 1 }
+    NotificationRecipientUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        enabled: { type: boolean }
+        event_keys:
+          type: array
+          uniqueItems: true
+          items: { type: string, enum: [internal_new_request] }
+    NotificationRecipientEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationRecipientsEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationRecipient' }
+    NotificationSummary:
+      type: object
+      required: [id, event_key, request_reference, recipient_masked, template_key, status, attempt_count, created_at, updated_at]
+      properties:
+        id: { type: string }
+        event_key: { $ref: '#/components/schemas/NotificationEvent' }
+        request_reference: { $ref: '#/components/schemas/RequestReference' }
+        recipient_masked: { type: string }
+        template_key: { type: string }
+        template_version: { type: [integer, 'null'], minimum: 1 }
+        provider: { type: [string, 'null'], description: 'Selected provider key; null until a client-controlled provider is selected and approved.' }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        attempt_count: { type: integer, minimum: 0 }
+        segment_count: { type: [integer, 'null'], minimum: 0 }
+        cost: { type: [number, 'null'], minimum: 0 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    NotificationAttempt:
+      type: object
+      required: [attempt_number, status, created_at]
+      properties:
+        attempt_number: { type: integer, minimum: 1 }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        provider_message_id: { type: [string, 'null'] }
+        safe_result_code: { type: [string, 'null'] }
+        next_retry_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+    NotificationDetail:
+      allOf:
+        - $ref: '#/components/schemas/NotificationSummary'
+        - type: object
+          required: [attempts]
+          properties:
+            attempts:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationAttempt' }
+    NotificationListEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data:
+              type: array
+              items: { $ref: '#/components/schemas/NotificationSummary' }
+            meta:
+              type: object
+              required: [pagination]
+              properties:
+                pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    NotificationDetailEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationDetail' }
+    NotificationAction:
+      type: object
+      additionalProperties: false
+      required: [reason, confirm]
+      properties:
+        reason: { type: string, minLength: 1 }
+        confirm: { type: boolean, const: true }
+    NotificationTestSend:
+      type: object
+      additionalProperties: false
+      required: [template_key, recipient_id, confirm]
+      properties:
+        template_key: { type: string }
+        recipient_id: { type: string }
+        confirm: { type: boolean, const: true }
+    NotificationActionResult:
+      type: object
+      required: [notification_id, status]
+      properties:
+        notification_id: { type: string }
+        status: { type: string, enum: [pending, processing] }
+    NotificationActionEnvelope:
+      allOf:
+        - $ref: '#/components/schemas/SuccessEnvelope'
+        - type: object
+          properties:
+            data: { $ref: '#/components/schemas/NotificationActionResult' }
+  responses:
+    UploadTooLarge:
+      description: Upload exceeds the verified deployment limit; numeric limit is host-gated.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    UnsupportedMediaType:
+      description: Uploaded content is not allowed by the approved media policy after server-side inspection.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    MalformedRequest:
+      description: Malformed or unreadable JSON request body.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthenticated:
+      description: An administrator session is required.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: The authenticated actor is not authorized.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Resource not found or not visible to this actor.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: Resource or notification state conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InvalidQuery:
+      description: Unknown or invalid query parameter.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: A named rate-limit bucket was exceeded.
+      headers:
+        Retry-After:
+          schema: { type: integer, minimum: 1 }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    InternalError:
+      description: Unexpected error; internal details are never exposed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ServiceUnavailable:
+      description: Temporary service or dependency unavailability.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+ }
+                        outcome: { type: string, enum: [approved, changes_required] }
+                        decision_notes: { type: string }
+                        decided_at: { type: string, format: date-time }
+                        revoked_at: { type: [string, 'null'], format: date-time }
+                        is_current: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+    post:
+      tags: [Admin Content]
+      operationId: recordAdminArticleTechnicalReview
+      summary: Record a qualified technical decision for the current article revision
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [outcome, decision_notes]
+              properties:
+                outcome: { type: string, enum: [approved, changes_required] }
+                decision_notes: { type: string, minLength: 10, maxLength: 5000 }
+      responses:
+        '200': { description: Review decision recorded; returns the private article representation., content: { application/json: { schema: { $ref: '#/components/schemas/AdminArticleEnvelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /api/v1/admin/articles/{id}/editorial-approval:
+    post:
+      tags: [Admin Content]
+      operationId: approveAdminArticleEditorially
+      summary: Record separate editorial approval after current technical approval
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200': { description: Editorial approval recorded., content: { application/json: { schema: { $ref: '#/components/schemas/AdminArticleEnvelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /api/v1/admin/articles/{id}/publish:
     post:
