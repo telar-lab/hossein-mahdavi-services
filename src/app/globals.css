@@ -845,3 +845,12 @@
 .dg-service-faq h3{margin:0 0 8px;font-size:16px}
 .dg-service-faq p{margin:0;line-height:2}
 .article-sources a{color:var(--color-primary,#1768a8);text-decoration:underline;text-underline-offset:3px}
+
+
+.admin-nav-toggle{display:none}
+@media(max-width:760px){
+  .admin-nav-toggle{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:40px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:9px;background:#1b2a39;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .admin-nav-toggle:focus-visible{outline:3px solid #f39a4a;outline-offset:3px}
+  .admin-nav{display:none}
+  .admin-nav.is-open{display:grid}
+}
