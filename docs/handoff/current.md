@@ -94,3 +94,14 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## ACDP-01 — Continuous development checkpoint
+
+The project follows [ACDP-01](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md) under [POL-20 v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md).
+
+- Reconcile current GitHub state before resuming; dated snapshots are not live truth.
+- After each completed or triaged item, select the next Ready/unblocked item in the approved queue. Do not stop after one Issue/PR/Sprint or wait for repeated “continue” instructions.
+- Continue independent work when another item is blocked; do not bypass dependencies or acceptance criteria.
+- At a real session limit, write a portable exact-SHA checkpoint with active work, completed evidence, prioritized queue, blockers, approvals and next safe action.
+- This is session-bounded execution, not background or infinite execution. Existing client, Staging and Production approval boundaries remain unchanged.
