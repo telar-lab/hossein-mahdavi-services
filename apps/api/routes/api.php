@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['web', 'admin.session.security'])->group(function (): void {
     Route::get('/auth/csrf-cookie', [AuthController::class, 'csrfCookie']);
     Route::post('/auth/admin/login', [AuthController::class, 'login']);
-    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['admin.session.security', 'auth:sanctum', 'active.admin', 'audit.admin.mutations']);
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.admin', 'audit.admin.mutations']);
 });
 
 Route::get('/services', [ServiceController::class, 'publicIndex']);
