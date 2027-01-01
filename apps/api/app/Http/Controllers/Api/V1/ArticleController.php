@@ -80,7 +80,8 @@ final class ArticleController
                     ->first();
                 if ($target !== null) {
                     return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)
-                        ->header('Location', '/api/v1/articles/'.$target->slug);
+                        ->header('Location', '/api/v1/articles/'.$target->slug)
+                        ->header('Cache-Control', 'no-store');
                 }
             }
             return $this->error('Article not found.', 'NOT_FOUND', 404, false);
