@@ -45,7 +45,7 @@ The public site must expose meaningful crawlable HTML. Client-only SPA rendering
 - Request form: server-rendered page with interactive client behavior as needed.
 - Admin: dynamic, authenticated, uncached private routes.
 
-The target hosting direction is AzarOnline cPanel. The selected Next.js architecture remains in force. Before deployment, verify the purchased plan's supported Node.js version, persistent process/application manager, resource limits, build/runtime behavior, and routing configuration. If an operational constraint is found, document a deployment adaptation that preserves the approved Next.js architecture and SEO requirements; do not silently replace the frontend stack.
+The final hosting provider and plan for Dama Gostar are not locked by the provider used for Otragh. The same provider company may be selected, or another provider may be chosen; in either case Dama must have an independently selected account/plan/server and isolated application resources. Otragh's architecture and operational experience are reference inputs only, not proof of Dama host capabilities. Before deployment, verify Dama's actual supported Node.js version, persistent process/application manager, resource limits, build/runtime behavior, and routing configuration. If an operational constraint is found, document a deployment adaptation that preserves the approved Next.js architecture and SEO requirements; do not silently replace the frontend stack.
 
 ## 5. API and authentication integration
 
@@ -84,4 +84,4 @@ Before finalizing deployment architecture, verify:
 
 ## 9. Decision status
 
-The approved Phase 1 architecture is **Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST API `/api/v1`; Laravel Sanctum**. Target hosting direction is **AzarOnline cPanel**. Architecture selection is closed. Remaining tasks are operational verification of the purchased plan, deployment topology/configuration, secrets, storage, backups, and release runbooks. See `ADR-0001-approved-phase-1-architecture.md`.
+The approved Phase 1 architecture is **Modular Monolith; Next.js App Router + TypeScript with SSR/SSG/ISR; Laravel 13 + PHP 8.4; MySQL 8; REST API `/api/v1`; Laravel Sanctum**. Hosting provider and plan are **to be independently selected for Dama Gostar**; the Otragh provider company may be reused as a vendor, but the same account/server/resources are not assumed. Architecture selection is closed. Remaining tasks are operational verification of the purchased plan, deployment topology/configuration, secrets, storage, backups, and release runbooks. See `ADR-0001-approved-phase-1-architecture.md`.
