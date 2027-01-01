@@ -345,7 +345,7 @@ test("portfolio detail route reads only published CMS records and fails closed o
   assert.match(portfolio, /dynamic = "force-dynamic"/);
   assert.match(portfolio, /getPublicPortfolioItem/);
   assert.match(portfolio, /notFound\(\)/);
-  assert.match(portfolio, /redirect\("\/portfolio\/"/);
+  assert.match(portfolio, /permanentRedirect\("\/portfolio\/"/);
   assert.match(portfolio, /robots: \{ index: false, follow: false \}/);
 });
 

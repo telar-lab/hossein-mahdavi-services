@@ -1,26 +1,30 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {notFound} from "next/navigation";
+import {notFound,permanentRedirect} from "next/navigation";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {getPublicService,getPublicSitePresentation,plainText} from "@/lib/public-content";
 import {serviceDrafts,type ServiceDraft} from "@/lib/services";
+import {isEditorialReviewPreviewEnabled} from "@/lib/editorial-preview";
 import type {PublicService} from "@/lib/public-content";
 function isServiceDraft(value:ServiceDraft|PublicService):value is ServiceDraft{return "seoTitle" in value;}
 export const dynamic = "force-dynamic";
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{review?:string}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{
- const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1";
+ const [{slug},q]=await Promise.all([params,searchParams]); const reviewRequested=q.review==="1"; const review=reviewRequested&&isEditorialReviewPreviewEnabled();
+ if(reviewRequested&&!review)return {title:"خدمت پیدا نشد",robots:{index:false,follow:false}};
  const service=review?serviceDrafts.find(x=>x.slug===slug):await getPublicService(slug);
- if(!service)return {title:"خدمت پیدا نشد",robots:{index:false,follow:false}};
+ if(!service||"redirect_to" in service)return {title:"خدمت پیدا نشد",robots:{index:false,follow:false}};
  const canonical=getCanonicalUrl("/services/"+slug);
  const indexing=!review&&isPublicIndexingEnabled();
  return {title:isServiceDraft(service)?service.seoTitle:service.seo_title||service.title,description:isServiceDraft(service)?service.seoDescription:service.seo_description||plainText(service.summary||service.description).slice(0,160),alternates:canonical?{canonical}:undefined,robots:{index:indexing,follow:indexing}};
 }
 export default async function ServiceDetailPage({params,searchParams}:Props){
- const [{slug},q]=await Promise.all([params,searchParams]); const review=q.review==="1";
+ const [{slug},q]=await Promise.all([params,searchParams]); const reviewRequested=q.review==="1"; const review=reviewRequested&&isEditorialReviewPreviewEnabled();
+ if(reviewRequested&&!review)notFound();
  const [service,site]=await Promise.all([review?Promise.resolve(serviceDrafts.find(x=>x.slug===slug)??null):getPublicService(slug),getPublicSitePresentation()]);
  if(!service)notFound();
+ if("redirect_to" in service)permanentRedirect("/services/"+service.redirect_to);
  const isDraft=isServiceDraft(service);
  return <div className="container page-wrap dg-services-page">
   <Breadcrumbs items={[{label:"خانه",href:"/"},{label:"خدمات",href:review?"/services?review=1":"/services"},{label:service.title}]}/>

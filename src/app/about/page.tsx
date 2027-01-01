@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {notFound} from "next/navigation";
+import {isEditorialReviewPreviewEnabled} from "@/lib/editorial-preview";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl } from "@/lib/site-origin";
 type Props={searchParams:Promise<{review?:string}>};
@@ -8,7 +10,8 @@ export async function generateMetadata():Promise<Metadata>{
  return {title:"درباره دما گستر",description:"معرفی پیشنهادی دما گستر در حوزه تأسیسات مکانیکی ساختمان و سیستم‌های سرمایشی و گرمایشی.",alternates:canonical?{canonical}:undefined,robots:{index:false,follow:false}};
 }
 export default async function AboutPage({searchParams}:Props){
- const review=(await searchParams).review==="1";
+ const reviewRequested=(await searchParams).review==="1"; const review=reviewRequested&&isEditorialReviewPreviewEnabled();
+ if(reviewRequested&&!review)notFound();
  return <div className="container page-wrap about-page-v2">
   <Breadcrumbs items={[{label:"خانه",href:"/"},{label:"درباره دما گستر"}]}/>
   {review?<>

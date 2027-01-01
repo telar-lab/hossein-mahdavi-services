@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getCanonicalUrl, isPublicIndexingEnabled } from "@/lib/site-origin";
 import { getPublicPortfolioItem, plainText } from "@/lib/public-content";
@@ -26,7 +26,7 @@ export default async function PortfolioDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = await getPublicPortfolioItem(slug);
   if (!project) notFound();
-  if ("redirect_to" in project) redirect("/portfolio/" + project.redirect_to);
+  if ("redirect_to" in project) permanentRedirect("/portfolio/" + project.redirect_to);
 
   return (
     <div className="container page-wrap portfolio-page-v2">

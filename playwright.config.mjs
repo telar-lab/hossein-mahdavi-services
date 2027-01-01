@@ -37,6 +37,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: "https://example.com",
       PUBLIC_INDEXING_ENABLED: "false",
       NEXT_PUBLIC_REQUEST_INTAKE_ENABLED: "true",
+      EDITORIAL_REVIEW_PREVIEW_ENABLED: "true",
     },
   },
 });
