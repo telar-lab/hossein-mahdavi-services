@@ -136,5 +136,5 @@ This profile is not a client acceptance record, production readiness declaration
 - POL-20 v1.1.0 file SHA: de2aa6a203c32404288ffc61fc7a0240ba5c7e67.
 - ACDP-01 v1.0.0 file SHA: bc8397f88542a980b5a0e93bc3b63091699a4067.
 - Mandatory agent-operating-protocol Skill v1.1.0 file SHA: 2618914b10374c71bfc020b2a96562df57b360f2.
-- Local adoption is proposed in the current project PR and is not complete until exact-head GitHub-hosted Documentation Quality, merge and post-merge verification succeed.
+- Local adoption merged via [PR #123](https://github.com/telar-lab/hossein-mahdavi-services/pull/123) to main at 69f6ad99eab9cff51542949d2a88eb9dc8f59f13. Exact-head Documentation Quality run #53161040864 and post-merge run #53161222662 both PASS on GitHub-hosted ubuntu-24.04. This confirms documentation adoption only; overall project conformance remains PARTIAL and requires independent control audit.
 - Immutable approved baseline v1.0.0 remains 66d6cc02784a8145c165dcae26908dd74da2dedc; the current main SHA above is a live operating reference, not a tagged release.
