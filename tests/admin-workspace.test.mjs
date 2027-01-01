@@ -74,3 +74,16 @@ test("notification UI does not imply a provider selection before client approval
   assert.match(page, /انتخاب نشده/);
   assert.doesNotMatch(page, /sms_ir|SMS\.ir/);
 });
+
+test("article manager enforces technical review and separate editorial publication gates", () => {
+  const page = read("src/app/admin/articles/page.tsx");
+  assert.match(page, /submit-for-technical-review/);
+  assert.match(page, /technical-reviews/);
+  assert.match(page, /editorial-approval/);
+  assert.match(page, /technical-reviews\/.*\/withdraw/);
+  assert.match(page, /pending_technical_review/);
+  assert.match(page, /approved_for_publication/);
+  assert.match(page, /current_approval/);
+  assert.match(page, /editorial_approved_at/);
+  assert.doesNotMatch(page, /item\.status === "draft" \? <button[^>]+>انتشار/);
+});
