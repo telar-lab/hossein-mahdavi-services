@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Article extends Model
@@ -19,7 +20,12 @@ final class Article extends Model
 
     protected function casts(): array
     {
-        return ['published_at' => 'datetime'];
+        return ['published_at' => 'datetime', 'editorial_approved_at' => 'datetime'];
+    }
+
+    public function technicalReviews(): HasMany
+    {
+        return $this->hasMany(ArticleTechnicalReview::class);
     }
 
     public function category(): BelongsTo
