@@ -68,7 +68,7 @@ final class ServiceController
                         ->header('Cache-Control', 'no-store');
                 }
             }
-            return $this->error('Service not found.', 'NOT_FOUND', 404, false);
+            return $this->error('Service not found.', 'NOT_FOUND', 404, false)->header('Cache-Control', 'no-store');
         }
 
         return response()->json(['success' => true, 'data' => $this->publicItem($service)]);
