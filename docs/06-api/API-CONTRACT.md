@@ -206,3 +206,6 @@ Technical reviewer eligibility is fail-closed. An eligible account requires an e
 Every technical review snapshots reviewer identity, qualification/evidence references, outcome, decision notes, timestamp and SHA-256 of canonical material content (title, slug, summary, sanitized body, category, media reference and SEO metadata). A material edit returns the article to draft, clears editorial approval and makes the old review stale. Technical and editorial approvals are separate decisions.
 
 The public API listing, detail, category lookup and redirect target resolution require a published record, editorial approval and a non-revoked technical review whose revision hash equals the article's persisted current revision hash. Legacy published records without that evidence are excluded. The public CMS remains separately feature-gated and no existing article is authorized for publication by this implementation.
+
+
+A technical reviewer may withdraw their own decision. Withdrawal is recorded with a timestamp and does not delete or rewrite the original decision. It returns the article to private draft state and clears editorial approval. A different administrator must perform editorial approval after a current, non-revoked technical approval exists.
