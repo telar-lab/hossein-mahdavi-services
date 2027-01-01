@@ -52,7 +52,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $article = Article::query()->create([
             'title' => 'محتوای قدیمی', 'slug' => 'legacy-rich-text', 'summary' => 'خلاصه',
             'content' => '<p onclick="alert(1)">متن <strong>مجاز</strong><script>alert(1)</script><a href="javascript:alert(1)">پیوند</a></p>',
-            'status' => 'published', 'published_at' => now(),
+            'status' => 'draft',
         ]);
 
         $this->publishArticleThroughReview($admin, $article);
@@ -70,7 +70,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $admin = $this->admin();
         $article = Article::query()->create([
             'title' => 'عنوان', 'slug' => 'old-slug', 'summary' => 'خلاصه',
-            'content' => '<p>متن</p>', 'status' => 'published', 'published_at' => now(),
+            'content' => '<p>متن</p>', 'status' => 'draft',
         ]);
 
         $this->publishArticleThroughReview($admin, $article);
@@ -155,7 +155,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $admin = $this->admin();
         $visibleArticle = Article::query()->create([
             'title' => 'منتشر', 'slug' => 'public-article', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
-            'category_id' => $visible->id, 'status' => 'published', 'published_at' => now(),
+            'category_id' => $visible->id, 'status' => 'draft',
         ]);
         $this->publishArticleThroughReview($admin, $visibleArticle);
         Article::query()->create([
