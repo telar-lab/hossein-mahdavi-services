@@ -136,7 +136,7 @@ final class AdminBootstrapCommandTest extends TestCase
         self::assertSame(0, User::query()->where('role', 'admin')->count());
     }
 
-    public function test_command_rejects_a_password_shorter_than_twelve_characters(): void
+    public function test_command_rejects_a_password_shorter_than_fourteen_characters(): void
     {
         config(['security.admin_bootstrap_enabled' => true]);
 
