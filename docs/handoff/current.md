@@ -939,3 +939,27 @@ All eight educational articles remain **Pending Technical Review / non-public**.
 - All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
 - No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
 - Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+# ACDP-01 authoritative continuation handoff — 2027-01-01 20:41 +03:30
+
+## Current refs and evidence
+- Main: 0b9c786190e78f665ab179c241b479ba5e3934c1.
+- Active traceability docs PR #107 branch docs/105-phase1-requirement-implementation-matrix has received matrix/status/handoff/register synchronization; new exact head and Documentation Quality must be verified before treating this docs refresh as validated.
+- Frontend PR #110 head 54679100003e7db00b96a32b145d2e205eff5d48: Web #53158933190, Browser #53158933137 (107 passed / 4 skipped), Docs #53158933209 PASS.
+- Backend PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471: Backend #52955864571, Docs #52955864581 PASS; PHP 8.4/MySQL 8 68 tests / 2,278 assertions; committed lock and locked install verified.
+- Article publication: PR #113 head 057d2233b3294ff9950854b5fdb9eefdfd31c18c Backend/Docs PASS (75 tests / 2,334 assertions per PHP/MySQL); PR #115 head c27c5abbd15444e47633b54fc0903b6976349a0d Web/Browser/Docs PASS (106 passed / 4 skipped); PR #114 preview closure head 3460501a7b947eeb41fd5ff2c338de51b91dfb7c Web/Browser/Docs PASS.
+- Redirects: canonical PR #119 head fa5cdba7860312f83100cd8f90ac65a5b588d7a2, Backend/Docs PASS (80 tests / 2,384 assertions per PHP/MySQL), based on PR #113. PR #116 superseded.
+- Service redirect + editorial preview guard: PR #124 head 061ab5b7bb0e6ff4eeb6bc20a122c8d2bd288f69, Web/Browser/Docs PASS (66 source tests; 107 passed / 4 skipped).
+- First-admin provisioning: PR #126 head 019062d76675c55dfe02208e9d2e8d3addfbf94e, Backend/Docs PASS (79 tests / 2,351 assertions per PHP/MySQL); no account created.
+- Public CMS integration PR #88 head 786db6628325e3f1b8415b148fce91ec7b8c2aaa, Web/Browser/Docs PASS (59 passed / 4 skipped); flags remain false.
+- Responsive PR #106 head 15e87d6495f9c0300c482293ed05ec22fd4b4940, Web/Browser PASS (95 passed / 4 skipped); exact owner-device reproduction remains outstanding.
+
+## Active blockers and exact next actions
+1. Verify the new PR #107 docs commit's exact-head Documentation Quality run; refresh its PR body and Issue #105 evidence once run is green.
+2. Obtain independent review on PR #110/#113/#115/#119/#124/#126 before any non-Production integration merge.
+3. Continue #112 route/wireframe/API/test conformance only where approved source/contracts support it; client content and media remain blocked.
+4. Continue #42 gate evidence; no Staging until actual privacy/security/runtime/isolation prerequisites are evidenced.
+5. Keep #94 OPEN/NOT ACCEPTED; no progress percentage without weighted evidence.
+
+All implementation PRs are Draft/open/unmerged. No live Laravel/Next session integration, public content activation, public intake, private media, provider activation, Staging or Production acceptance is claimed. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
