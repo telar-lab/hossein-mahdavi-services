@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\EnsureActiveAdmin;
+use App\Http\Middleware\EnsureProductionAdminSessionConfigured;
 use App\Http\Middleware\RecordAdminMutation;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->alias([
             'active.admin' => EnsureActiveAdmin::class,
+            'admin.session.security' => EnsureProductionAdminSessionConfigured::class,
             'audit.admin.mutations' => RecordAdminMutation::class,
         ]);
     })
