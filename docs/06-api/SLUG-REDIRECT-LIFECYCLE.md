@@ -33,7 +33,7 @@ For each resource type (service, article, portfolio):
 - If found, return the resource normally.
 - Otherwise query the redirect by resource type and old slug.
 - Resolve its target by ID under the same public eligibility constraints.
-- If the target is eligible, return 301 with a canonical Location for the target's current slug.
+- If the target is eligible, return 301 with a canonical Location for the target's current slug and `Cache-Control: no-store`; public eligibility can change after the response.
 - If no redirect or no eligible target exists, return a non-cacheable 404.
 - Never follow redirect rows recursively.
 
