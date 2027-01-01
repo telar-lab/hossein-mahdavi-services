@@ -1,11 +1,52 @@
+## AUTHORITATIVE PROJECT CHECKPOINT — 2026-12-31 (latest detached candidate)
+
+**Current pushed branch:** `feat/109-admin-request-detail-history-filters`  
+**Exact pushed HEAD:** `4e2d32d1da4d9693e1ad59e0453392537f95b293`  
+**PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
+**Sprint #94:** OPEN / NOT ACCEPTED.  
+**Latest detached candidate:** `d3f11774b081063e713fcb88f1d38357f0b229aa` (parent `ecc919f8727e3f1eee26dceaadf438ac9028422c`); NOT pushed.  
+**No merge, Preview/Production deployment, DNS/domain/alias change, host mutation or operational activation occurred.**
+
+### Exact-head CI — pushed SHA `4e2d32d1da4d9693e1ad59e0453392537f95b293`
+| Workflow | Run | Result |
+|---|---:|---|
+| Documentation Quality | #52853803641 | PASS |
+| Browser Quality | #52853803582 | PASS |
+| Web Quality | #52853803606 | FAIL — 65 source tests passed; ESLint `react-hooks/set-state-in-effect` at `src/app/admin/page.tsx:83`; TypeScript and production build skipped |
+
+### Detached P0 remediation candidate — NOT CI-VERIFIED
+- Dashboard initial fetch is moved to deferred Promise continuations; explicit refresh/retry keeps loading/error resets; request-version and unmount guards prevent stale writes. No lint suppression.
+- Dependency graph: nested `minimatch@11.0.31`, `@isaacs/nonrecursive-glob-match@1.1.14`, and nested `brace-expansion@5.1.6`; dependency ranges in minimatch are `^1.1.14` and `^5.1.6`. Root `minimatch@3.1.5` is unchanged. A source regression test checks all versions and ranges.
+- Source commit: `a222a91e432509892e139ee40b0df665acaceb77`; lock correction: `d3f11774b081063e713fcb88f1d38357f0b229aa`; prior docs sync in chain: `ecc919f8727e3f1eee26dceaadf438ac9028422c`.
+- Candidate has no local npm ci, lint, typecheck, build, Playwright, or GitHub Actions result. JSON parsing and static lockfile/reference checks only.
+- Do not push until exact-SHA approval is obtained and Vercel Preview-suppression is independently verified. Vercel project readback does not expose `previewDeploymentsDisabled`.
+
+### Other active work
+- #109/#111 remain open pending Web Quality, source review and independent acceptance; browser mocks are not live Laravel/MySQL/Sanctum integration.
+- #104 remains open pending owner iPhone 13 Pro browser/version, orientation, viewport and screenshot evidence.
+- #112 public/admin conformance and manual G4 remain open.
+- #42 is P0 release blocker for privacy/security/runtime/host/isolation/private-media/worker/backup/Staging evidence.
+- #105 requires evidence-level review of the 28-row traceability matrix.
+- #108 eight L2 articles remain non-public pending qualified, revision-bound technical review.
+
+Provisional development maturity remains approximately **64%**; release readiness remains **25%**. These are management estimates, not accepted feature coverage or release readiness.
+
+### Ordered next actions
+1. Obtain exact-SHA push approval for the final candidate and independently verify Vercel Preview suppression.
+2. Run Web, Browser and Documentation Quality on the exact candidate SHA; require lint, typecheck, production build and complete Playwright results.
+3. Review CI artifacts and full dependency audit; fix any new failures in a fresh detached candidate.
+4. Continue #109/#111 independent review and acceptance; then #104/#112/#42/#105/#108 in priority order.
+5. Keep PR #110 Draft and Sprint #94 open until all applicable acceptance, review and integration gates pass.
+
+
 # Project Status and Baseline
 
-**Version:** 3.0.0  
+**Version:** 3.1.0  
 **Status:** Public frontend (PR #79), Laravel API backend (PR #86), authenticated admin console (PR #87), public CMS integration (PR #88) and provider-neutral notification worker core (PR #89) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, privacy approval, private media, real SMS delivery, manual acceptance and release gates remain open.  
-**Last reviewed:** 2026-12-29  
+**Last reviewed:** 2026-12-31  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
-**Delivery team:** Telar Otagh Lab
+**Delivery team:** Telar Otragh Lab
 
 ## 1. Purpose
 
@@ -878,3 +919,240 @@ PR #88 current head at this checkpoint is `9274a45b8159268afcab156661b43775f15c7
 A cross-branch audit against RED-005/RED-006 found that redirect lifecycle support is incomplete: Article and Portfolio have public redirect-read behavior, but Service slug changes do not create redirects; Article and Portfolio slug mutation paths do not demonstrate atomic resource+redirect transactions or complete collision/self-loop/cycle rejection. This remains an open implementation/acceptance gap, not a passed feature.
 
 CMS remains default-off. Live Laravel-to-Next integration, AzarOnline SSR, content approval, private media, privacy/security approvals, Staging, manual G4, merge and Production remain unverified or blocked. No external service or customer data collection was activated.
+
+
+## Admin request management increment — 2026-12-30
+
+Issue #109 / PR #110 adds frontend request-list search/status/service/date filters, allowed sorting, bounded pagination and URL-restored state; private request detail; append-only status history; event-scoped notes; server-authoritative status changes; mobile cards and responsive detail/timeline. Contract and test scope: docs/10-roadmap/ISSUE-109-ADMIN-REQUEST-MANAGEMENT-2026-12-30.md. Frontend uses API contract fixtures in Playwright only. Backend PR #86 remains separate/unmerged; no live integration or Production persistence is claimed. PR #110 exact-head Web/Browser/Docs CI pending.
+
+
+## Continuation checkpoint — retry test correction and progress reporting — 2026-12-30
+
+- PR #110 implementation commit `83668c10a280d17f55472b5de9f4c2cc1ceda274` is pushed to `feat/109-admin-request-detail-history-filters`.
+- Exact-head Documentation Quality and Web Quality passed; Browser Quality failed because the three new retry tests used a non-unique alert locator. The application retry behavior is not yet proven by passing browser tests.
+- Follow-up candidate `b1106a4f6648c7433ca32bf6e82a8fcdbbec2b1c` scopes each retry assertion to the alert containing its expected failure text and corrects stale handoff/roadmap statements that incorrectly said the implementation commit was unpushed.
+- This candidate is unreferenced and has not been pushed. Exact-head CI has not run for it; no local test execution is claimed.
+- **Progress reporting:** the last explicit weighted Phase 1 estimate in this document is 42.3% (approximately 42%). It predates the latest #106/#110 frontend increments and has not been recalculated using an approved updated milestone model. Therefore 42.3% is a historical weighted baseline, not a defensible current exact percentage. The 2026-12-29 technical implementation estimate of 75–80% is a separate measure and explicitly excludes release readiness. Do not combine or present either number as current release readiness.
+- Remaining critical gates include backend/runtime and DB integration, Composer lockfile reproducibility, host SSR/process isolation, privacy/security/retention approvals, media and redirect lifecycle, notification worker/provider activation, backup/restore, Staging, manual G4/client acceptance, branch protection and safe dependency-chain integration.
+- PR #110 remains Draft/open/unmerged; Sprint #94 remains OPEN / NOT ACCEPTED. No merge, Production deployment, DNS/domain mutation or operational activation occurred.
+
+
+## Admin request workflow — exact-head retry validation — 2026-12-30
+
+PR #110 current exact head `a4a0cbd276c96016c368dad31d9fc0bd3bda6cb2` on `feat/109-admin-request-detail-history-filters` has passed all three GitHub Actions quality workflows:
+
+- Documentation Quality #52809327845: SUCCESS.
+- Web Quality #52809327765: SUCCESS — dependency audit, source-level tests, lint, TypeScript check and production build passed.
+- Browser Quality #52809327746: SUCCESS — 87 tests executed, 83 passed, 4 intentionally skipped, 0 failed. The two Chromium-only suites (axe WCAG 2.2 AA scan and reference screenshot capture) are deliberately skipped in Firefox/WebKit; the three new retry/recovery scenarios passed in all three engines.
+
+Browser evidence artifact #18267816931 (`dama-gostar-browser-evidence`) is 4,750,979 bytes, SHA-256 `9d406661a64f0eadf878672d41a668ef4dfab47de6f77696567b14ce2609d521`, and expires 2027-01-13 18:36 UTC. A focused source review verified independent detail/history retries and preservation of loaded events on failed older-page pagination; no additional defect was identified in the reviewed retry transitions.
+
+Vercel read-only lookup returned zero Preview deployments for this exact SHA and branch; no Preview URL currently exists. This does not prove Preview is disabled, and `previewDeploymentsDisabled` remains unverified.
+
+PR #110 remains OPEN / DRAFT / UNMERGED; Issue #109 and Sprint #94 remain OPEN / NOT ACCEPTED. The tests use isolated API interception and do not prove live Laravel/MySQL integration or Production persistence. No local test execution, merge, Production deployment, DNS/domain/alias mutation or operational activation is claimed. Historical 42.3% weighted and 75–80% technical estimates are not recalculated by this checkpoint and must not be presented as current exact progress or release readiness.
+
+
+## Admin dashboard conformance candidate — 2026-12-30
+
+Issue #111 records the next independently actionable increment under Sprint #94. The dashboard implementation candidate restores the five PRD KPI summaries, canonical request-list filters, request-detail links, Persian status labels, Asia/Tehran date display, explicit zero/empty/loading/error/retry behavior and a mobile card layout. It deliberately retains the current API DTO and does not add fields or backend behavior. Candidate is not pushed; exact-head hosted CI, manual visual QA and G4 remain pending. No merge, deployment, DNS or operational activation occurred.
+
+
+## Content review mode and researched service proposals — 2026-12-30
+
+- Added six service proposals based on the initial business introduction and owner clarification: split/window AC installation; AC maintenance; AC troubleshooting/repair; evaporative water-cooler maintenance; package/heating-system service; building mechanical installations/plumbing.
+- Added review-only routes `/services?review=1` and service details. Normal public service routes remain CMS-only; proposed services are not automatically published or selectable in request intake.
+- Added proposed About copy at `/about?review=1`; ordinary About route remains in pre-approval state.
+- Connected the eight existing local article drafts to review-only routes `/blog?review=1` and `/blog/[slug]?review=1`. Review mode uses structured sections and sources and is noindex.
+- Historic article date fields are not presented as publication dates in review mode.
+- Source mapping includes ENERGY STAR, U.S. DOE, Daikin, EPA, ASHRAE and Iranian National Building Regulations. International sources are explanatory only.
+- Exact service capability, excluded work, safety qualifications, named technical review and exact-version owner/client approval remain outstanding. No content was published to public CMS or Production.
+
+
+## Active-branch candidate checkpoint — 2026-12-30
+
+Current detached candidate HEAD: `8d935a241a273e4e076fe4a454249470dfee322d`, directly based on active PR #110 branch head `ab560fafe1388323aa84e9ec13f5f526ed609453`. It includes the dashboard conformance work, researched service proposals, review-mode About/services/eight articles, article source mapping, homepage service-link correction, and regression tests. Candidate remains unpushed; exact-head hosted CI, rendered visual QA and G4 acceptance are pending. No merge, Preview deployment, Production deployment, DNS or operational activation occurred.
+
+
+## Exact-head CI and Preview outcome — 2026-12-30
+
+- Pushed SHA `d1ccd30c31cfd3dca3d05ef72b6db9167f785789` was verified as the branch HEAD.
+- Exact-head Documentation Quality passed. Web Quality failed at source-level tests (13 of 64 assertions failed); several assertions were stale against the current review-mode CMS routes and metadata shape. Browser Quality failed because `src/lib/articles.ts` had eight unclosed `sources` arrays; Next/Turbopack reported a parse error at line 26.
+- Vercel Preview deployment `dpl_Fes8fDzfxrdnhAE8Y5YFhbvxn4kP` for that exact SHA ended in ERROR because `npm run build` exited 1 on the same TypeScript source parse error. It was Preview-only; no Production, merge, DNS or alias action occurred.
+- A detached remediation candidate is prepared at `eac13313c36f9045588a33bfc93e3438dd9821ac`. It closes all eight article source arrays, makes CMS pages explicitly dynamic, improves the services disclaimer accessible name, and aligns source-level tests with the current implementation/review-mode boundary.
+- This remediation candidate is not pushed. Exact-head CI and a fresh Preview remain pending explicit approval of this new SHA. No local tests are claimed.
+
+
+## Remediation follow-up — candidate refresh 2026-12-31
+
+- Latest detached candidate: `a07614716bc01276faf0c8386119d41bcb3a4c7a`; it supersedes the earlier unpushed remediation candidate `3dc749b16a92aea9bd6ff14f4dcf02be66a0636d`.
+- Follow-up review found additional assertions that would become visible after the first failing assertion was corrected. Updated metadata assertions to tolerate formatting, made the About test verify that proposed copy is gated behind explicit review mode rather than banning the text from source, and aligned the service intake copy with the established contact-first guidance.
+- Added a regression test requiring exactly eight editorial source arrays, each with a label, organization attribution and HTTPS URL. Static inspection confirms all eight arrays are closed and contain HTTPS references.
+- Compare against previous pushed HEAD `ab560fafe1388323aa84e9ec13f5f526ed609453`: 11 commits ahead, 0 behind, 23 changed files. This is a detached, unpushed candidate. No local or exact-head CI result exists for it; the fixes are not yet CI-verified.
+- Exact SHA approval is still required before pushing this candidate to `feat/109-admin-request-detail-history-filters`. No merge, Production deployment, DNS/domain/alias changes or operational activation.
+
+
+## Baseline correction — pushed HEAD confirmed 2026-12-31
+
+- The actual last pushed branch HEAD is `d1ccd30c31cfd3dca3d05ef72b6db9167f785789`, which was pushed after owner approval. Earlier references to `ab560fafe1388323aa84e9ec13f5f526ed609453` as the last pushed HEAD were inaccurate; that SHA is the pre-content ancestor.
+- The current remediation candidate immediately before this correction, `cf2b4d7a23ed93cdb055a85b25c8b20bf4dbf242`, compares to the actual pushed HEAD as 9 commits ahead, 0 behind, with 12 changed files. The 12-ahead / 23-file comparison was relative to the older pre-content ancestor and included the three commits already pushed in `d1ccd30...`.
+- This correction is documentation-only; the latest candidate SHA will change after this commit. No push to the feature branch has occurred after `d1ccd30...`.
+
+
+## Exact-head validation checkpoint — 2026-12-31
+
+- Owner-approved candidate `3571ccf945145812d607e066418450c3e8ba8f07` was pushed to `feat/109-admin-request-detail-history-filters`; branch HEAD was verified at that exact SHA.
+- Documentation Quality run #52843292072 passed.
+- Web Quality run #52843292227 failed at source tests: 64/65 passed. The only failure is the newly added editorial-source URL assertion, whose regex requires `url:"` without allowing whitespace between the key and value. The eight source arrays contain HTTPS URLs; this is a brittle test matcher, not a missing source URL.
+- Prepared detached follow-up candidate `3c73b57da131584f5b137d05e71756093147b61a`, changing the assertion to tolerate whitespace (`url:\\s*"`). This candidate is unpushed and has no CI result.
+- Browser Quality #52843292221 was still installing Chromium/Firefox/WebKit at the latest check; its browser tests had not started. Do not claim Browser Quality passed.
+- No exact-SHA Vercel Preview was found for `3571ccf...`; because Web Quality failed and the follow-up candidate is untested, no Preview was created for the new candidate.
+- Last pushed HEAD remains `3571ccf945145812d607e066418450c3e8ba8f07`. Follow-up candidate `3c73b57...` is not pushed. A new exact-SHA approval is required before any push or Preview creation for it.
+- PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation.
+
+
+## TypeScript detail-route correction — 2026-12-31
+
+- Exact-head Browser Quality #52843292221 completed with failure. Playwright did not begin: its configured `npm run build` failed during TypeScript checking.
+- The Vercel Preview for pushed SHA `3571ccf945145812d607e066418450c3e8ba8f07`, deployment `dpl_448x2QWpwLECxWTbjbnCTJXi72EA`, ended in ERROR (`lint_or_type_error`). The compiler identified two type-narrowing defects: article metadata treated `PublicArticle | { redirect_to: string }` as a published article after a compound conditional; service detail rendering treated `ServiceDraft | PublicService` as a draft based only on the separate `review` query flag. It also exposed narrow literal inference for editorial section arrays.
+- Prepared detached code candidate `5c5e22459ae1597ae54d0b3d563a51bcf66aede2`: article metadata now branches on review mode before loading/narrowing the CMS record; editorial drafts are read through typed `getArticleBySlug` returning the shared `Article` type; service detail uses the explicit `isServiceDraft` type guard for draft-only fields and rendering.
+- This candidate includes the previous source-test regex correction in its ancestry. It is not pushed and has no exact-head CI result. The Vercel error is tied only to `3571ccf...`; do not infer the new candidate is buildable until its own tests run.
+- Relative to the pushed branch baseline `3571ccf...`, the current candidate is 3 commits ahead / 0 behind with 6 changed files. No push has occurred after `3571ccf...`.
+- PR #110 remains open/unmerged. No Production deployment, domain/DNS/alias change, merge, or operational activation. Exact-SHA approval is required before pushing this candidate or creating its Preview.
+
+
+## Follow-on service catalogue type-narrowing correction — 2026-12-31
+
+- A complete review of the Vercel TypeScript diagnostics found a further union-narrowing defect in the Services listing: its `review` query flag was being used to infer whether each mapped item was a `ServiceDraft` or `PublicService`. The compiler correctly rejected direct access to `description` on the draft variant.
+- Added an explicit structural type guard (`"description" in item`) before reading CMS-only description fields. This is included in detached code commit `48c8a9029f0c4293abd07f9e35d60a15396d5b69`.
+- The current detached candidate is now `48c8a9029f0c4293abd07f9e35d60a15396d5b69`; it includes article metadata/draft type narrowing, service detail type narrowing, Services listing type narrowing, and the whitespace-tolerant editorial HTTPS test.
+- Compared with pushed baseline `3571ccf945145812d607e066418450c3e8ba8f07`, this candidate is 5 commits ahead / 0 behind. Exact-head CI has not been run on this candidate; no PASS is claimed.
+- The previous exact-SHA Vercel Preview for `3571ccf...` remains ERROR and is not a reviewable site. No Preview was created for the new candidate.
+- Branch HEAD remains the pushed `3571ccf...`. The new candidate remains unpushed and requires explicit approval for its exact SHA before push/Preview. PR #110 remains open/unmerged; no Production, merge, DNS/domain/alias or operational activation.
+
+
+## Exact-head CI follow-up and test-contract corrections — 2026-12-31
+
+- Owner-approved SHA `61385c9dc3e9e3fb3a430c8cfa4ed4cceffc03bf` was pushed to `feat/109-admin-request-detail-history-filters`; branch HEAD was verified at that SHA.
+- Documentation Quality #52846563731: SUCCESS.
+- Web Quality #52846563715: FAILURE in source tests, 63/65 passed. Two assertions were stale/incorrect: (1) the HTTPS regex expected three slash characters after the scheme instead of two; corrected to match `https://` while allowing whitespace after `url:`; (2) a test prohibited `getArticleBySlug` in the detail route, conflicting with the intended explicit `review=1` noindex-only draft path. Updated the assertion to require the public CMS lookup and separately verify the review-mode draft branch.
+- Dependency audit completed before the source-test failure. Lint, typecheck and production build were skipped by workflow fail-fast after the test failure; no pass is claimed for them on this SHA.
+- Browser Quality #52846563655 had completed dependency installation and was still installing Chromium/Firefox/WebKit at the latest check; Playwright had not started. No Browser PASS is claimed.
+- Prepared detached follow-up commit `3f10b863344cc6f75748e99e89db792c9cbda9f9` containing only the two source-test contract corrections. Static readback verifies both revised assertions. This candidate is unpushed and has no CI result.
+- Compared with pushed baseline `61385c9...`: 1 commit ahead / 0 behind / 2 changed files. Latest branch HEAD remains `61385c9...`.
+- No exact-SHA Preview exists for `61385c9...`; no Preview was created for the unpushed follow-up. PR #110 remains open/Draft/unmerged. No Production deployment, merge, domain/DNS/alias change or operational activation. Exact-SHA approval is required before push or Preview for the follow-up candidate.
+
+
+## Exact-head CI remediation — 2026-12-31
+
+- Owner-approved push SHA `e8ac960606f22a429afd8942e8f123d2410b9550` is the current branch head at the time of this checkpoint.
+- Documentation Quality #52847382339: SUCCESS.
+- Web Quality #52847382638: source tests 65/65 PASS and dependency audit completed; ESLint failed at `src/app/admin/page.tsx:78` because the initial dashboard effect called a loader that synchronously set loading state. Type check and production build were skipped after lint fail-fast.
+- Browser Quality #52847382283: 100 passed, 4 skipped, 3 failed and 1 flaky. The repeated KPI assertion selected the hidden responsive badge variant in Chromium/Firefox/WebKit. The retry test's generic `getByRole("alert")` matched both the dashboard error and Next.js route announcer, causing a strict-mode ambiguity in Firefox.
+- Prepared detached remediation commit `14007f053a3187a9e33da26c64c7122f248f65b1` (parent `e8ac960...`) with a focused fix: initial load no longer sets state synchronously before the awaited API response; explicit user refresh owns loading/error reset; KPI assertion scopes to the visible desktop table badge; retry assertion scopes to `.admin-dashboard-error[role='alert']`.
+- Static code review confirms the intended call paths and selectors. No local execution or exact-head CI exists for `14007f...`; do not claim the fixes pass until rerun.
+- Candidate is detached/unpushed. No Vercel Preview was created. PR #110 remains OPEN / DRAFT / UNMERGED. No merge, Production deployment, DNS/domain/alias change or operational activation. Exact-SHA approval is required before any push or deployment-triggering action.
+
+
+## Authoritative exact-head validation — 2026-12-31
+
+- Exact pushed branch and PR #110 head: `ded84461c3d0f2b1a645a56f995b93f4c7d13553`.
+- Web Quality #52858085613: SUCCESS — `npm audit --audit-level=high` found 0 vulnerabilities; 66/66 source-level tests passed; ESLint passed; TypeScript passed; Next.js production build passed.
+- Browser Quality #52858085596: SUCCESS — 108 Playwright tests across Chromium, Firefox and WebKit; 104 passed, 4 expected skips, 0 failed. Chromium axe WCAG 2.2 AA passed; Firefox/WebKit axe cases were expected skips.
+- Documentation Quality #52858085565: SUCCESS — 7 Python documentation/policy tests passed; required-file, UTF-8 and local-link validation passed.
+- Browser evidence artifact #18285182229 (`dama-gostar-browser-evidence`) is attached to this exact SHA. It contains 18 public screenshots (About, Blog, Contact, Home, Portfolio, Services at 1440/768/360 widths); no trace files or admin screenshots. The inspected Home, Services and Contact captures show coherent RTL responsive layout. Services intentionally remains in a prepared/pending-content state; proposed service content is not public until owner/client approval.
+- Non-blocking maintenance warnings: Node 20 action deprecation notices, runtime/dependency deprecations (`punycode`, `url.parse()`) and one npm cache reservation race. None failed CI.
+- PR #110 remains OPEN/DRAFT/UNMERGED; Sprint #94 remains OPEN/NOT ACCEPTED. #109 is not accepted without live Laravel/MySQL/Sanctum integration and persistence evidence. #111/#112 still require manual rendered/accessibility/content review and owner/client G4. No merge or deployment.
+- Progress estimates remain provisional: development maturity approximately 64%; release readiness approximately 25%. Do not increase these management estimates solely because CI is green; unresolved runtime/security, content, live integration and G4 gates remain.
+- Notion project profile and GitHub PR/Issue checkpoints have been synchronized. This commit is the repository continuity synchronization candidate; it is detached and unpushed pending exact-SHA approval.
+
+
+
+## AUTHORITATIVE EXECUTION CHECKPOINT — 2027-01-01
+
+**Owner authorization:** ordinary engineering, non-Production branch/PR operations, GitHub-hosted CI, Preview and eligible Staging work are delegated. Explicit owner approval is reserved for Production-branch merge and Production release after Staging acceptance.
+
+**PR #110 current branch:** `feat/109-admin-request-detail-history-filters`  
+**Current branch HEAD:** `d5986a924ae9de93c0908dd12caf8f9d48eaad69`  
+**PR #110:** OPEN / DRAFT / UNMERGED; base `fix/94-admin-module-heading-regressions`.  
+**Sprint #94:** OPEN / NOT ACCEPTED.
+
+### Implemented candidate increment
+- Fixes stale-response race in `src/app/admin/requests/page.tsx` using request-version guards for success/error/finally and unmount invalidation.
+- Adds Playwright regression that resolves the newer filtered result before the older request and asserts the visible desktop request table retains the new result.
+- Updates Issue #109 roadmap and PR #110 description with current behavior, limitations and release protocol.
+- Source commit: `10f3179e97a1d96a0ce85724f86e039cc026c5d5`.
+- Documentation/test refinement head before governance sync: `609ad7a4393fe4a9ec19aadee099d51bd46e26bd`.
+- Governance updates to Project Rules, Development Workflow and Vercel policy are now committed through `d5986a924ae9de93c0908dd12caf8f9d48eaad69`.
+
+### Validation truth
+- Previous exact-head green Web/Browser/Documentation results apply to `ded84461c3d0f2b1a645a56f995b93f4c7d13553` only.
+- GitHub reported zero workflow runs and zero check-runs for `609ad7a4393fe4a9ec19aadee099d51bd46e26bd`. The governance commits are newer still; exact-head CI must be rechecked and is not presumed green.
+- No local test execution is claimed for the new regression.
+- PR #110 remains Draft/open/unmerged. No Staging deployment or live backend integration has occurred.
+
+### Ordered next actions
+1. Resolve why the path-filtered PR workflows did not appear for the previous candidate; verify workflow dispatch/synchronization behavior and obtain Web, Browser and Documentation results on one exact current SHA.
+2. Inspect run jobs, logs and artifacts; fix any failures in a new commit and rerun all applicable checks.
+3. Continue #109/#111 manual admin UX/accessibility and API DTO review; complete #104 device reproduction, #112 content/editor/redirect conformance, #105 28-row evidence matrix and #108 qualified article-review control.
+4. Complete #86 committed Composer lockfile + locked-install reproducibility, then Issue #42 live API, privacy/security, host/runtime/isolation, private media, worker/provider and backup/restore controls.
+5. Only after applicable pre-Staging gates are evidenced, deploy isolated Staging with synthetic data and perform behavioral regression, independent review, rollback verification and final product acceptance.
+6. Present exact Production SHA and release/rollback plan for explicit owner approval. Keep the Production branch frozen until approval.
+
+Historical completion percentages are not current measured progress. Recalculate only from Issue #105 evidence and M0–M7 acceptance gates.
+
+
+## Authoritative continuation checkpoint — 2027-01-01
+
+### Current evidence
+- PR #110 `feat/109-admin-request-detail-history-filters`: code head `b08598d0eba8ea508993136eeb94bc51d60ab4ea` before this documentation synchronization. Web Quality #53145986531 SUCCESS (66/66 source tests, 0 npm audit vulnerabilities, ESLint, TypeScript and production build passed). Browser Quality #53145986435 SUCCESS: 107 passed / 4 skipped across Chromium, Firefox and WebKit; the stale-response race regression passed in all three engines. Browser evidence artifact #18403972376. Documentation Quality #53145986472 SUCCESS. PR #110 remains OPEN/DRAFT/UNMERGED; no Staging or live Laravel integration is claimed.
+- PR #86 backend candidate current head `ab7fe13a5f031403a9dcd3722b57fd2440bc2471`: committed `apps/api/composer.lock` is now present. Backend Quality #52955864571 SUCCESS; PHP 8.4 exact-head job ran `composer validate`, committed-lock check, `composer install`, `composer audit --locked` and 68 tests / 2,278 assertions. MySQL 8 merge-candidate job passed 68 tests / 2,278 assertions. Documentation Quality #52955864581 SUCCESS. The earlier missing-lockfile / composer-update blocker is superseded and closed for this candidate; PR #86 remains Draft/open/unmerged.
+- PR #106 Issue #104 responsive-navigation candidate head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web Quality #52788386794 SUCCESS; Browser Quality #52788386787 SUCCESS (95 passed / 4 expected skips across Chromium, Firefox and WebKit; artifact #18256133459). Automated short-viewport/menu geometry regressions passed. Owner-device clipping report is still not reproduced without the owner's device/browser/viewport evidence; PR #106 remains Draft.
+
+### Open gates and decisions
+- Issue #42 remains OPEN/BLOCKING. The Composer reproducibility sub-gate is closed for PR #86, but legal/privacy/retention, actual AzarOnline Node/Passenger/SSR and worker/private-storage capabilities, Dama/Otragh isolation, Sanctum/CSRF/CORS/session/rate limits, media policy, SMS provider/worker, backup/restore, monitoring/rollback, Staging and final acceptance remain open.
+- Issue #108 remains OPEN: eight educational articles stay non-public. A separate qualified technical-review record bound to exact content revision, eligibility policy, audit history and publication enforcement is still required. No reviewer identity or qualification is invented.
+- Issue #105's 28-row requirement/evidence matrix has not yet been fully reconciled. Do not publish a project completion percentage until implementation, integration, tests, Staging and acceptance evidence are mapped row by row against M0–M7.
+- PR #110, #86, #87, #88, #89 and #106 remain separate Draft/open candidates; no Production branch merge, Production deployment, domain/DNS/alias cutover, provider activation or live customer operation occurred.
+
+### Execution order
+1. Complete PR #110 and PR #106 independent/manual review without weakening tests; retain the owner-device reproduction boundary.
+2. Implement Issue #108 as a fail-closed technical-review gate across API, data model, admin UI and public listing/sitemap; keep all eight articles non-public until qualified review and separate editorial approval are recorded.
+3. Reconcile Issue #105's evidence matrix and M0–M7 dependencies; continue Issue #42 host/privacy/security/operations evidence in parallel.
+4. Only after all applicable Issue #42 pre-Staging prerequisites are evidenced, deploy an isolated Staging candidate with synthetic data and run behavioral regression, backup/restore, rollback and independent acceptance.
+5. Production branch merge/release remains frozen until Staging acceptance and explicit owner approval for the exact SHA and release plan.
+
+This checkpoint is a documentation synchronization, not a release or acceptance declaration. The final PR branch SHA after the documentation commits must receive fresh applicable exact-head GitHub-hosted CI; prior CI results do not carry forward to that new SHA.
+
+
+## Autonomous continuous development checkpoint — 2027-01-01
+
+### Exact current PR #110 evidence
+- Current branch head before this documentation commit: `314022d859983034087092a9921782656149638b` (includes the request list/detail/history, dashboard alignment for Issues #109/#111, stale-response race guard, governance and continuity updates).
+- Web Quality #53150361112 — SUCCESS: source tests **66/66**, dependency audit **0 vulnerabilities**, ESLint, TypeScript and Next.js production build all passed.
+- Browser Quality #53150361163 — SUCCESS: **107 passed / 4 skipped / 0 failed** across Chromium, Firefox and WebKit. Browser regression includes dashboard links/states, request list/detail/history, responsive behavior, accessibility and stale-response protection.
+- Documentation Quality #53150361127 — SUCCESS.
+- These runs validate the exact SHA above only. The new documentation commit will require fresh exact-head checks. PR #110 remains Draft/open/unmerged; browser tests use mocked API responses and do not establish live Laravel/MySQL/Sanctum integration.
+
+### Reconciled active work and dependencies
+- Issue #109 request management and Issue #111 dashboard have implementation candidates in PR #110; they remain open pending independent review, API contract/live integration evidence and manual G4.
+- Issue #108 publication gate is implemented as a backend candidate in PR #113 (PHP 8.4/MySQL 8 each 75 tests / 2,334 assertions; Docs pass) and admin UI candidate PR #115 (Browser 106 passed / 4 skipped; Web/Docs pass). Both reviewer allowlists and both public CMS switches remain empty/false; eight educational articles remain non-public.
+- PR #114 removes unauthenticated draft preview paths and passed exact-head Web/Browser/Docs; Browser 104 passed / 4 skipped.
+- PR #88 public CMS integration passed exact-head Web/Browser/Docs; Browser 59 passed / 4 skipped. Public sitemap is derived from filtered API content; CMS flags remain off.
+- PR #116 redirect lifecycle candidate has 5 commits / 10 files and passed PHP/MySQL (78 tests / 2,355 assertions) plus Docs on its old base. It is not rebased onto current PR #113 head `057d2233b3294ff9950854b5fdb9eefdfd31c18c`; it must be reconciled and revalidated before integration.
+- PR #86 committed Composer lock and locked install/audit have passed (PHP/MySQL 68 tests / 2,278 assertions each; Docs pass); it remains open/draft and requires independent review and downstream integration.
+- Issue #104 remains open because owner-device clipping cannot be reproduced without the owner's device/browser/orientation/viewport evidence; generic responsive CI is not a substitute.
+- Issue #105's 28 rows are traceability only, not 28 accepted features or a defensible completion percentage. Reconcile against current source, exact-SHA tests, live integration and G4 evidence before publishing progress.
+
+### Release boundaries
+- Issue #42 remains OPEN/BLOCKING for legal basis/privacy/retention, actual AzarOnline Node/Passenger/Next SSR and worker/private-storage capability, Dama/Otragh process/filesystem/database/secrets isolation, Sanctum/CSRF/CORS/session/rate limits, private media controls, provider/worker approvals, backup/restore, RPO/RTO, monitoring, incident response and rollback.
+- No Staging or Production deployment is claimed. Staging is delegated once Issue #42 pre-Staging prerequisites are evidenced, with isolated synthetic data only. Production branch merge/release remains frozen until Staging tests, manual acceptance and explicit owner approval for the exact SHA and release/rollback plan.
+- All open PRs remain unmerged; no public content, real customer intake, live SMS/provider, DNS or hosting activation occurred.
+
+### Next execution order
+1. Continue independent review and API-contract reconciliation of PR #110; keep #109/#111 open until accepted.
+2. Rebase/reconcile PR #116 redirect lifecycle onto current PR #113 without losing approval hardening; rerun PHP, MySQL and Documentation Quality on the exact new head.
+3. Integrate the PR #113/#115/#114/#88 content flow and prove live session/CSRF, empty-allowlist denial, stale-revision invalidation, public list/detail/category/sitemap exclusion, and redirect behavior in isolated Staging after #42 gates.
+4. Continue Issue #112 route-to-wireframe-to-data/API-to-test conformance and Issue #105 evidence mapping; preserve fail-closed behavior and approved scope.
+5. Close remaining Issue #42 operational/security gates with evidence before requesting Staging acceptance.
+
+This checkpoint records current evidence and does not declare Sprint #94, any PR, or the product accepted. No completion percentage is asserted because the weighted M0–M7 evidence denominator is not yet reconciled.

@@ -209,3 +209,40 @@ test("contact and global navigation expose the request CTA only when the intake 
   await expect(page).toHaveURL(/\/request-service$/);
   await expect(page.getByRole("heading", { name: "فرم درخواست خدمات" })).toBeVisible();
 });
+
+
+test("editorial review routes expose six service drafts and eight article drafts without indexing", async ({ page }) => {
+  await page.goto("/services?review=1");
+  await expect(page.getByRole("heading", { name: "حوزه‌های پیشنهادی فعالیت دما گستر" })).toBeVisible();
+  await expect(page.locator(".dg-services-feature")).toHaveCount(6);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await page.locator('a[href="/services/split-window-air-conditioner-installation?review=1"]').click();
+  await expect(page).toHaveURL(/\/services\/split-window-air-conditioner-installation\?review=1$/);
+  await expect(page.getByRole("heading", { name: "دامنه پیشنهادی" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+  await page.goto("/about?review=1");
+  await expect(page.getByText("پیش‌نویس پیشنهادی برای بررسی مالک و مشتری")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "شناخت مسئله، پیش از انتخاب راهکار" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+  await page.goto("/blog?review=1");
+  await expect(page.locator(".journal-article-card")).toHaveCount(8);
+  await expect(page.getByText("۸ مقاله پیشنهادی — نسخه بازبینی محتوا")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await page.getByRole("link", { name: /کولر روشن است اما فضا خنک نمی‌شود/ }).click();
+  await expect(page.getByRole("heading", { name: "منابع و مطالعه بیشتر" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+
+test("homepage service discovery links do not point to missing category anchors", async ({ page }) => {
+  await page.goto("/");
+  const links = page.locator('a[href^="/services"]');
+  const count = await links.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i += 1) {
+    const href = await links.nth(i).getAttribute("href");
+    expect(href).toBe("/services");
+  }
+});

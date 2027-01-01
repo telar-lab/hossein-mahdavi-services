@@ -41,10 +41,10 @@ test("services overview is CMS-backed and keeps the approved building-services b
   assert.match(services, /جزئیات خدمات در حال آماده‌سازی است/);
   assert.match(services, /تماس برای هماهنگی/);
   assert.match(services, /لازم نیست از قبل علت مشکل را بدانید/);
-  assert.match(services, /انتشار محتوا به معنی پذیرش قطعی هر درخواست نیست/);
+  assert.match(services, /انتشار این معرفی به معنی تضمین امکان ارائه خدمت/);
   assert.doesNotMatch(services, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
   assert.doesNotMatch(services, /id: "maintenance-repair"/);
-  assert.match(services, /robots: \{ index: indexing, follow: indexing \}/);
+  assert.match(services, /robots:\s*\{\s*index:\s*indexing,\s*follow:\s*indexing\s*\}/);
   assert.match(css, /\.dg-services-feature/);
   assert.match(css, /\.dg-services-process/);
   assert.match(css, /\.dg-services-disclaimer/);
@@ -112,6 +112,18 @@ test("public information architecture avoids invented credentials and keeps edit
   assert.doesNotMatch(articles, /author:/);
 });
 
+
+test("each editorial draft includes traceable HTTPS source references", async () => {
+  const articles = await read("../src/lib/articles.ts");
+  const sourceBlocks = [...articles.matchAll(/sources:\[([\s\S]*?)\]/g)];
+  assert.equal(sourceBlocks.length, 8, "all eight editorial drafts must declare a sources array");
+  for (const [index, match] of sourceBlocks.entries()) {
+    assert.match(match[1], /label:/, `Article ${index + 1} is missing a source label`);
+    assert.match(match[1], /organization:/, `Article ${index + 1} is missing source attribution`);
+    assert.match(match[1], /url:\s*"https:\/\//, `Article ${index + 1} must use an HTTPS source URL`);
+  }
+});
+
 test("public CMS listings are indexed only when published records exist", async () => {
   const services = await read("../src/app/services/page.tsx");
   const about = await read("../src/app/about/page.tsx");
@@ -122,10 +134,10 @@ test("public CMS listings are indexed only when published records exist", async 
   for (const page of [services, portfolio, blog]) {
     assert.match(page, /generateMetadata/);
     assert.match(page, /isPublicIndexingEnabled\(\)/);
-    assert.match(page, /length > 0/);
+    assert.match(page, /length\s*>\s*0/);
   }
-  assert.match(about, /index: false/);
-  assert.match(request, /index: false/);
+  assert.match(about, /index\s*:\s*false/);
+  assert.match(request, /index\s*:\s*false/);
   assert.match(sitemap, /getPublicServices/);
   assert.match(sitemap, /getPublicArticles/);
   assert.match(sitemap, /getPublicPortfolio/);

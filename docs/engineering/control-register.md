@@ -236,3 +236,121 @@ Overall conformance remains PARTIAL. No Production readiness claim is made.
 - Private media remains unavailable until private path, scan, processing, publication, retention and restore gates pass.
 
 SEC/PRIV/OPS controls remain PARTIAL. No release readiness claim is made.
+
+
+## Admin request workflow — 2026-12-30
+
+- ADM-REQ-01: request list search/status/service/date filters and pagination follow the API allowlist; created_to is an exclusive API boundary while the UI presents inclusive end dates.
+- ADM-REQ-02: detail/history remain authenticated admin-only and private/no-store.
+- ADM-REQ-03: event notes are scoped to one append-only history event; general admin notes remain excluded.
+- ADM-REQ-04: status options mirror the current transition policy; server 409 remains authoritative and forces a data refresh.
+- PR #110 exact-head CI pending. PR #86 backend remains unmerged; fixtures do not prove integration.
+
+
+## Current control recheck — 2026-12-31
+
+- QA/CI: Browser and Documentation pass on PR #110 exact SHA `e78a2cf21cbb3192fdf4f5925c27103fa2e2e862`; Web remains FAIL at `react-hooks/set-state-in-effect` in dashboard page. Typecheck/build skipped; no green full CI gate.
+- DEPENDENCY: npm audit reports MODERATE minimatch GHSA-p9q2-3w37-w9wr; remediation pending.
+- UX regression: automated viewport suite and Browser Quality pass do not equal owner-device acceptance. #104 remains open pending iPhone 13 Pro browser/orientation/viewport/screenshot.
+- ADMIN: #109/#111 remain open; mocked API E2E is not live backend integration.
+- PRIV/SEC/OPS: #42 remains OPEN/BLOCKING for privacy/retention, host SSR, Dama/Otragh isolation, private media, worker/provider, backup/restore, Staging, manual G4 and release approval.
+- CONTENT: #108 remains open; eight L2 articles remain non-public pending revision-bound qualified technical review and editorial approval.
+- Overall conformance remains PARTIAL. No merge or Production readiness claim.
+
+
+## P0 quality and dependency candidate — 2026-12-31
+
+- Current pushed PR #110 head `4e2d32d1da4d9693e1ad59e0453392537f95b293`: Docs #52853803641 PASS; Browser #52853803582 PASS; Web #52853803606 FAIL at dashboard effect lint. Typecheck/build did not run.
+- Detached candidate `aa4d868f022768d6c1b5e6f2426bc92e3810b3d0` separates initial asynchronous dashboard loading from the effect's synchronous call path and adds request-version guards; no rule suppression is introduced.
+- Dependency candidate pins nested minimatch 11.0.31, @isaacs/nonrecursive-glob-match 1.1.14 and brace-expansion 5.1.6; root minimatch 3.1.5 remains unchanged. This covers the identified current advisory ranges, but npm audit must verify the full tree after exact-SHA CI.
+- Candidate is not pushed or CI-verified. DEV-05 remains pending exact-head audit/lint/typecheck/build. No acceptance or merge.
+
+
+## Candidate lockfile correction — 2026-12-31
+
+A final readback found that the previous detached docs synchronization tree had retained the earlier brace-expansion 5.1.4 entry despite the prior lock-correction commit in its parent chain. This has now been corrected in the new detached candidate `d3f11774b081063e713fcb88f1d38357f0b229aa`: minimatch 11.0.31 requires `@isaacs/nonrecursive-glob-match@^1.1.14` and `brace-expansion@^5.1.6`; the lockfile now pins matcher 1.1.14 and brace-expansion 5.1.6 with matching registry integrity values. Root minimatch 3.1.5 remains unchanged. The regression test now asserts both exact versions and dependency ranges. JSON/static readback confirms the candidate tree; npm ci/audit and all CI remain NOT RUN.
+
+
+## Authoritative exact-head validation — 2026-12-31
+
+- Exact pushed branch and PR #110 head: `ded84461c3d0f2b1a645a56f995b93f4c7d13553`.
+- Web Quality #52858085613: SUCCESS — `npm audit --audit-level=high` found 0 vulnerabilities; 66/66 source-level tests passed; ESLint passed; TypeScript passed; Next.js production build passed.
+- Browser Quality #52858085596: SUCCESS — 108 Playwright tests across Chromium, Firefox and WebKit; 104 passed, 4 expected skips, 0 failed. Chromium axe WCAG 2.2 AA passed; Firefox/WebKit axe cases were expected skips.
+- Documentation Quality #52858085565: SUCCESS — 7 Python documentation/policy tests passed; required-file, UTF-8 and local-link validation passed.
+- Browser evidence artifact #18285182229 (`dama-gostar-browser-evidence`) is attached to this exact SHA. It contains 18 public screenshots (About, Blog, Contact, Home, Portfolio, Services at 1440/768/360 widths); no trace files or admin screenshots. The inspected Home, Services and Contact captures show coherent RTL responsive layout. Services intentionally remains in a prepared/pending-content state; proposed service content is not public until owner/client approval.
+- Non-blocking maintenance warnings: Node 20 action deprecation notices, runtime/dependency deprecations (`punycode`, `url.parse()`) and one npm cache reservation race. None failed CI.
+- PR #110 remains OPEN/DRAFT/UNMERGED; Sprint #94 remains OPEN/NOT ACCEPTED. #109 is not accepted without live Laravel/MySQL/Sanctum integration and persistence evidence. #111/#112 still require manual rendered/accessibility/content review and owner/client G4. No merge or deployment.
+### Control update
+- Dashboard initial-load lint blocker: RESOLVED on the exact tested SHA; no rule suppression or weakening.
+- Nested dependency advisory remediation: VALIDATED on the exact tested SHA; npm audit reports 0 vulnerabilities and the lockfile regression assertions passed within the source suite.
+- Browser evidence: automated suite passed, but manual accessibility, 200% zoom, assistive-technology and owner/client G4 controls remain OPEN.
+- Live integration: NOT PROVEN by intercepted browser fixtures; Laravel/MySQL/Sanctum and persisted state evidence remain required.
+- Release/operations: #42 remains P0 BLOCKING; no Preview was found for this SHA and no Production activation occurred.
+
+
+
+## Execution protocol adoption and current evidence — 2027-01-01
+
+- Owner authorization now covers ordinary engineering and all non-Production branch/PR, CI, Preview and eligible Staging actions when the technical agent judges them correct and compliant. Explicit owner approval remains mandatory for Production-branch merge and Production release after successful Staging validation, defect closure, independent review and final product acceptance.
+- Project Rules, Development Workflow and Vercel Deployment Policy were updated to supersede the 2026-12-26 per-SHA pre-Production push/Preview approval restriction.
+- PR #110 branch current head at the governance update: `d571b868f1595895c9dc84893b258a43c60b21a5`; PR remains OPEN/DRAFT/UNMERGED and Sprint #94 remains OPEN/NOT ACCEPTED.
+- New admin request-list stale-response guard and Playwright regression are included. Exact-head CI has not been observed for the new candidate chain; prior green checks belong to earlier SHA `ded84461c3d0f2b1a645a56f995b93f4c7d13553` only.
+- No local test, Staging or live Laravel/MySQL/Sanctum integration result is claimed. Do not accept #109/#110 or close Sprint #94 until current exact-head CI, independent review, manual UX/accessibility and live integration evidence are complete.
+- Execution path follows M0–M7: baseline/governance; frontend acceptance; backend contract/reproducibility; CMS/content; live integration; security/operations; isolated Staging and final acceptance; Production only after explicit owner approval.
+
+
+## Authoritative continuation checkpoint — 2027-01-01
+
+### Current evidence
+- PR #110 `feat/109-admin-request-detail-history-filters`: code head `b08598d0eba8ea508993136eeb94bc51d60ab4ea` before this documentation synchronization. Web Quality #53145986531 SUCCESS (66/66 source tests, 0 npm audit vulnerabilities, ESLint, TypeScript and production build passed). Browser Quality #53145986435 SUCCESS: 107 passed / 4 skipped across Chromium, Firefox and WebKit; the stale-response race regression passed in all three engines. Browser evidence artifact #18403972376. Documentation Quality #53145986472 SUCCESS. PR #110 remains OPEN/DRAFT/UNMERGED; no Staging or live Laravel integration is claimed.
+- PR #86 backend candidate current head `ab7fe13a5f031403a9dcd3722b57fd2440bc2471`: committed `apps/api/composer.lock` is now present. Backend Quality #52955864571 SUCCESS; PHP 8.4 exact-head job ran `composer validate`, committed-lock check, `composer install`, `composer audit --locked` and 68 tests / 2,278 assertions. MySQL 8 merge-candidate job passed 68 tests / 2,278 assertions. Documentation Quality #52955864581 SUCCESS. The earlier missing-lockfile / composer-update blocker is superseded and closed for this candidate; PR #86 remains Draft/open/unmerged.
+- PR #106 Issue #104 responsive-navigation candidate head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web Quality #52788386794 SUCCESS; Browser Quality #52788386787 SUCCESS (95 passed / 4 expected skips across Chromium, Firefox and WebKit; artifact #18256133459). Automated short-viewport/menu geometry regressions passed. Owner-device clipping report is still not reproduced without the owner's device/browser/viewport evidence; PR #106 remains Draft.
+
+### Open gates and decisions
+- Issue #42 remains OPEN/BLOCKING. The Composer reproducibility sub-gate is closed for PR #86, but legal/privacy/retention, actual AzarOnline Node/Passenger/SSR and worker/private-storage capabilities, Dama/Otragh isolation, Sanctum/CSRF/CORS/session/rate limits, media policy, SMS provider/worker, backup/restore, monitoring/rollback, Staging and final acceptance remain open.
+- Issue #108 remains OPEN: eight educational articles stay non-public. A separate qualified technical-review record bound to exact content revision, eligibility policy, audit history and publication enforcement is still required. No reviewer identity or qualification is invented.
+- Issue #105's 28-row requirement/evidence matrix has not yet been fully reconciled. Do not publish a project completion percentage until implementation, integration, tests, Staging and acceptance evidence are mapped row by row against M0–M7.
+- PR #110, #86, #87, #88, #89 and #106 remain separate Draft/open candidates; no Production branch merge, Production deployment, domain/DNS/alias cutover, provider activation or live customer operation occurred.
+
+### Execution order
+1. Complete PR #110 and PR #106 independent/manual review without weakening tests; retain the owner-device reproduction boundary.
+2. Implement Issue #108 as a fail-closed technical-review gate across API, data model, admin UI and public listing/sitemap; keep all eight articles non-public until qualified review and separate editorial approval are recorded.
+3. Reconcile Issue #105's evidence matrix and M0–M7 dependencies; continue Issue #42 host/privacy/security/operations evidence in parallel.
+4. Only after all applicable Issue #42 pre-Staging prerequisites are evidenced, deploy an isolated Staging candidate with synthetic data and run behavioral regression, backup/restore, rollback and independent acceptance.
+5. Production branch merge/release remains frozen until Staging acceptance and explicit owner approval for the exact SHA and release plan.
+
+This checkpoint is a documentation synchronization, not a release or acceptance declaration. The final PR branch SHA after the documentation commits must receive fresh applicable exact-head GitHub-hosted CI; prior CI results do not carry forward to that new SHA.
+
+
+## Autonomous continuous development checkpoint — 2027-01-01
+
+### Exact current PR #110 evidence
+- Current branch head before this documentation commit: `314022d859983034087092a9921782656149638b` (includes the request list/detail/history, dashboard alignment for Issues #109/#111, stale-response race guard, governance and continuity updates).
+- Web Quality #53150361112 — SUCCESS: source tests **66/66**, dependency audit **0 vulnerabilities**, ESLint, TypeScript and Next.js production build all passed.
+- Browser Quality #53150361163 — SUCCESS: **107 passed / 4 skipped / 0 failed** across Chromium, Firefox and WebKit. Browser regression includes dashboard links/states, request list/detail/history, responsive behavior, accessibility and stale-response protection.
+- Documentation Quality #53150361127 — SUCCESS.
+- These runs validate the exact SHA above only. The new documentation commit will require fresh exact-head checks. PR #110 remains Draft/open/unmerged; browser tests use mocked API responses and do not establish live Laravel/MySQL/Sanctum integration.
+
+### Reconciled active work and dependencies
+- Issue #109 request management and Issue #111 dashboard have implementation candidates in PR #110; they remain open pending independent review, API contract/live integration evidence and manual G4.
+- Issue #108 publication gate is implemented as a backend candidate in PR #113 (PHP 8.4/MySQL 8 each 75 tests / 2,334 assertions; Docs pass) and admin UI candidate PR #115 (Browser 106 passed / 4 skipped; Web/Docs pass). Both reviewer allowlists and both public CMS switches remain empty/false; eight educational articles remain non-public.
+- PR #114 removes unauthenticated draft preview paths and passed exact-head Web/Browser/Docs; Browser 104 passed / 4 skipped.
+- PR #88 public CMS integration passed exact-head Web/Browser/Docs; Browser 59 passed / 4 skipped. Public sitemap is derived from filtered API content; CMS flags remain off.
+- PR #116 redirect lifecycle candidate has 5 commits / 10 files and passed PHP/MySQL (78 tests / 2,355 assertions) plus Docs on its old base. It is not rebased onto current PR #113 head `057d2233b3294ff9950854b5fdb9eefdfd31c18c`; it must be reconciled and revalidated before integration.
+- PR #86 committed Composer lock and locked install/audit have passed (PHP/MySQL 68 tests / 2,278 assertions each; Docs pass); it remains open/draft and requires independent review and downstream integration.
+- Issue #104 remains open because owner-device clipping cannot be reproduced without the owner's device/browser/orientation/viewport evidence; generic responsive CI is not a substitute.
+- Issue #105's 28 rows are traceability only, not 28 accepted features or a defensible completion percentage. Reconcile against current source, exact-SHA tests, live integration and G4 evidence before publishing progress.
+
+### Release boundaries
+- Issue #42 remains OPEN/BLOCKING for legal basis/privacy/retention, actual AzarOnline Node/Passenger/Next SSR and worker/private-storage capability, Dama/Otragh process/filesystem/database/secrets isolation, Sanctum/CSRF/CORS/session/rate limits, private media controls, provider/worker approvals, backup/restore, RPO/RTO, monitoring, incident response and rollback.
+- No Staging or Production deployment is claimed. Staging is delegated once Issue #42 pre-Staging prerequisites are evidenced, with isolated synthetic data only. Production branch merge/release remains frozen until Staging tests, manual acceptance and explicit owner approval for the exact SHA and release/rollback plan.
+- All open PRs remain unmerged; no public content, real customer intake, live SMS/provider, DNS or hosting activation occurred.
+
+### Next execution order
+1. Continue independent review and API-contract reconciliation of PR #110; keep #109/#111 open until accepted.
+2. Rebase/reconcile PR #116 redirect lifecycle onto current PR #113 without losing approval hardening; rerun PHP, MySQL and Documentation Quality on the exact new head.
+3. Integrate the PR #113/#115/#114/#88 content flow and prove live session/CSRF, empty-allowlist denial, stale-revision invalidation, public list/detail/category/sitemap exclusion, and redirect behavior in isolated Staging after #42 gates.
+4. Continue Issue #112 route-to-wireframe-to-data/API-to-test conformance and Issue #105 evidence mapping; preserve fail-closed behavior and approved scope.
+5. Close remaining Issue #42 operational/security gates with evidence before requesting Staging acceptance.
+
+This checkpoint records current evidence and does not declare Sprint #94, any PR, or the product accepted. No completion percentage is asserted because the weighted M0–M7 evidence denominator is not yet reconciled.

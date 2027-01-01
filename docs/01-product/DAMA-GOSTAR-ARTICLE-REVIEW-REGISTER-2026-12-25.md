@@ -55,3 +55,24 @@ All eight articles remain **Pending Technical Review**. Automated Web/Browser/Do
 - The DOE/EPA/GSA sources remain supplementary explanatory material and must not be presented as Iranian law.
 
 Sources were added to improve traceability; all eight articles remain L2 / Pending Technical Review.
+
+
+## Research pass — 2026-12-30
+
+The eight existing drafts were inspected by title, structure, scope and current source list. Their subject matter remains relevant to Dama Gostar's building-services positioning. They are educational content and must not imply additional service lines such as IAQ testing, specialist filter sales, energy audits or building automation.
+
+Additional source mapping is now present in `src/lib/articles.ts`:
+- Article 01: ENERGY STAR HVAC maintenance checklist and DOE O&M guide.
+- Article 02: DOE air-conditioner maintenance and Daikin troubleshooting.
+- Article 03: Iranian Mبحث 22 maintenance reference and Mبحث 17 (1403) gas-system context.
+- Article 04: EPA indoor-air-quality guidance.
+- Article 05: ASHRAE residential space-conditioning/filter compatibility and Daikin maintenance guidance.
+- Article 06: DOE facility energy checklist and ASHRAE airflow/system context.
+- Article 07: Daikin troubleshooting and DOE O&M guide.
+- Article 08: DOE facility energy checklist and Iranian Mبحث 19 reference already recorded above.
+
+International sources are explanatory technical references, not Iranian legal requirements. The cited Iranian code editions must be checked for current applicability before compliance language is written. No exact numeric savings, universal maintenance interval, fault diagnosis or warranty claim is added.
+
+The local drafts are now rendered only through review mode `/blog?review=1` and `/blog/[slug]?review=1`; those pages explicitly label content as draft and emit noindex. The source file's historic date fields are not presented as publication dates in review mode.
+
+**Review state remains unchanged:** all eight articles require a named qualified human technical reviewer and exact-version owner/client approval under Issue #108. This research pass is not a substitute for that review.

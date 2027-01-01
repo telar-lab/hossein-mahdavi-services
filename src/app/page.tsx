@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 const needs = [
-  { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services#cooling", tone: "cool" },
-  { number: "02", title: "پکیج و گرمایش", text: "حوزه گرمایش ساختمان و تجهیزات مرتبط.", href: "/services#heating", tone: "warm" },
+  { number: "01", title: "کولر گازی و سرمایش", text: "حوزه سرمایش ساختمان و تجهیزات مرتبط.", href: "/services", tone: "cool" },
+  { number: "02", title: "پکیج و گرمایش", text: "حوزه گرمایش ساختمان و تجهیزات مرتبط.", href: "/services", tone: "warm" },
   { number: "03", title: "شناخت سیستم‌های ساختمان", text: "آشنایی با ارتباط سیستم‌های سرمایش و گرمایش و شرایط کلی ساختمان.", href: "/blog", tone: "systems" },
-  { number: "04", title: "سرویس و تعمیرات", text: "بررسی مشکل دستگاه و هماهنگی برای سرویس یا تعمیر.", href: "/services#maintenance-repair", tone: "service" },
+  { number: "04", title: "سرویس و تعمیرات", text: "بررسی مشکل دستگاه و هماهنگی برای سرویس یا تعمیر.", href: "/services", tone: "service" },
 ];
 
 const steps = [
@@ -88,7 +88,7 @@ export default async function HomePage() {
             <h2 id="cooling-title">هوای مطبوع، با شناخت درست از فضا شروع می‌شود.</h2>
             <p>حوزه سرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. نوع دستگاه و شرایط ساختمان در شناخت درخواست اهمیت دارد؛ جزئیات دقیق خدمات پس از تأیید فهرست نهایی منتشر می‌شود.</p>
             
-            <Link className="button button-primary" href="/services#cooling">اطلاعات خدمات سرمایش <span aria-hidden="true">←</span></Link>
+            <Link className="button button-primary" href="/services">اطلاعات خدمات سرمایش <span aria-hidden="true">←</span></Link>
           </div>
         </section>
       </ScrollReveal>
@@ -104,7 +104,7 @@ export default async function HomePage() {
             <h2 id="heating-title">گرمایش مناسب، باید با شرایط ساختمان هماهنگ باشد.</h2>
             <p>حوزه گرمایش ساختمان در اطلاعات اولیه مجموعه ثبت شده است. نوع سیستم و شرایط ساختمان در شناخت درخواست اهمیت دارد؛ جزئیات دقیق خدمات پس از تأیید فهرست نهایی منتشر می‌شود.</p>
             
-            <Link className="button button-primary" href="/services#heating">اطلاعات خدمات گرمایش <span aria-hidden="true">←</span></Link>
+            <Link className="button button-primary" href="/services">اطلاعات خدمات گرمایش <span aria-hidden="true">←</span></Link>
           </div>
         </section>
       </ScrollReveal>

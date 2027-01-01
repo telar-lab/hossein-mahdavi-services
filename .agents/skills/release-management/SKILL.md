@@ -6,22 +6,23 @@ owner: Technical Lead + Authorized System Owner
 reviewed: 2026-12-13
 ---
 # Release Management
+
 1. Confirm release scope, target environment, version/SHA and release owner.
-2. Verify acceptance criteria, review independence, CI and required tests.
+2. Verify acceptance criteria, review independence, exact-head CI and required tests.
 3. Review security, migrations, dependencies, configuration and operational readiness.
 4. Confirm monitoring, backup/restore, rollback and incident contact.
-5. Obtain explicit approvals for the exact target/environment/version/action.
-6. Execute only authorized steps; record operator, time and evidence.
-7. Verify smoke tests, key journeys, logs and health.
-8. Communicate outcome, known issues and rollback decision; close with evidence.
-**Guardrails:** A green build is not release approval. Never infer approval from a previous release. Do not publish, deploy, migrate data, send real messages or payments without current explicit authorization.
+5. For Preview and Staging, follow the standing owner-delegated non-Production execution authorization and applicable safety gates.
+6. Before Production, obtain explicit owner approval for the exact SHA, target, action, timing/operator, migration and rollback plan.
+7. Execute only authorized steps; record operator, time and evidence.
+8. Verify smoke tests, key journeys, logs and health.
+9. Communicate outcome, known issues and rollback decision; close with evidence.
 
+**Guardrails:** A green build is not release approval. Never infer approval from a previous release. Do not migrate Production data, send real messages/payments, activate a live provider or publish to Production without explicit owner approval. Preview/Staging must use isolated resources and synthetic data and must not expose unapproved content or customer intake.
 
-## 9. Vercel deployment approval gate — effective 2026-12-26
+## 10. Owner authorization and environment gates — effective 2027-01-01
 
-- No new Preview or Production deployment without explicit owner approval for the exact project, SHA, target and action.
-- A push or PR update on a Vercel-connected branch is deployment-affecting until automatic deployment suppression is verified. If uncertain, stop and request approval before pushing.
-- Read-only deployment/project inspection is allowed; it is not release approval.
-- Alias, DNS, domain, project settings, merge, promotion and Production release each remain separate approval gates.
-- GitHub Actions CI is not a Vercel deployment, Staging or release.
-- The owner's 2026-12-26 authorization was limited to requesting previewDeploymentsDisabled=true on hossein-mahdavi-services. The update API accepted the request, but the project read endpoint omits this field; do not claim independent verification. No deployment was created.
+- Normal engineering, feature-branch pushes, PR updates, GitHub-hosted CI, Preview and eligible Staging actions are delegated when judged correct and compliant.
+- Issue #42 privacy/security/runtime/isolation prerequisites must be evidenced before Staging uses connected application services.
+- Staging behavioral regression is required and cannot be replaced by local tests or CI.
+- Production branch merge and Production release require explicit owner approval only after Staging acceptance, defect closure, independent review and final product acceptance.
+- The 2026-12-26 exact-SHA approval requirement for each pre-Production push/Preview is superseded by the owner's 2027-01-01 standing authorization.

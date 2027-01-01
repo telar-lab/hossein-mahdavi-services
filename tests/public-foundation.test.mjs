@@ -59,8 +59,10 @@ test("public blog is driven by published CMS records, not unreviewed local artic
   assert.match(blog, /getPublicArticles/);
   assert.match(detail, /getPublicArticle/);
   assert.match(detail, /dangerouslySetInnerHTML/);
-  assert.doesNotMatch(blog, /@\/lib\/articles/);
-  assert.doesNotMatch(detail, /getArticleBySlug|generateStaticParams/);
+  assert.match(blog, /review\?\[\]:await getPublicArticles\(\)/);
+  assert.match(detail, /getPublicArticle/);
+  assert.match(detail, /if\(q\.review==="1"\)/);
+  assert.match(detail, /getArticleBySlug\(slug\)/);
   assert.match(articles, /building-systems-preventive-maintenance/);
   if (register) assert.match(register, /Pending Technical Review/);
 });
@@ -72,7 +74,7 @@ test("CMS article routes use canonical metadata and the public indexing gate", a
   for (const page of [blog, detail]) {
     assert.match(page, /getCanonicalUrl/);
     assert.match(page, /isPublicIndexingEnabled/);
-    assert.match(page, /index: indexing/);
+    assert.match(page, /index\s*:\s*indexing/);
   }
   assert.match(sitemap, /getPublicArticles/);
   assert.match(sitemap, /article\.slug/);
@@ -179,7 +181,7 @@ test("public indexing is gated and empty or inactive routes are not indexable", 
   assert.match(sitemap, /isPublicIndexingEnabled\(\)/);
   assert.match(sitemap, /projects\.length/);
   assert.doesNotMatch(sitemap, /request-service/);
-  for (const page of [portfolio, blog, services, request]) assert.match(page, /index: false|index: indexing/);
+  for (const page of [portfolio, blog, services, request]) assert.match(page, /index\s*:\s*(?:false|indexing)/);
 });
 
 test("shared metadata uses only broad verified business positioning", async () => {
@@ -221,7 +223,7 @@ test("inactive request form is not used as a primary conversion action", async (
   const portfolio = await read("../src/app/portfolio/page.tsx");
   const blog = await read("../src/app/blog/page.tsx");
   for (const page of [home, services, portfolio, blog]) assert.doesNotMatch(page, /href="\/request-service"/);
-  assert.match(services, /href={siteInfo\.phoneHref}/);
+  assert.match(services, /href={site\.phoneHref}/);
 });
 
 test("canonical public origin fails closed unless configured as a clean HTTPS origin", async () => {
@@ -261,13 +263,13 @@ test("unapproved About and service catalog content is excluded from indexing and
   const services = await read("../src/app/services/page.tsx");
   const detail = await read("../src/app/services/[slug]/page.tsx");
   const sitemap = await read("../src/app/sitemap.ts");
-  assert.match(about, /index: false/);
+  assert.match(about, /index\s*:\s*false/);
   assert.match(services, /getPublicServices/);
-  assert.match(services, /publishedServices\.length > 0/);
+  assert.match(services, /published\.length\s*>\s*0/);
   assert.match(detail, /getPublicService/);
   assert.match(detail, /notFound\(\)/);
   assert.match(about, /اطلاعات معرفی مجموعه در حال تکمیل است/);
-  assert.doesNotMatch(about, /مهندسی دمای مطلوب، آسایش پایدار/);
+  assert.match(about, /review\?<>/); // Proposed copy is gated behind the explicit noindex review mode.
   assert.doesNotMatch(services, /نصب و راه‌اندازی کولر گازی|نصب و راه‌اندازی پکیج|سرویس و نگهداری تجهیزات|تعمیرات مرتبط/);
   assert.match(sitemap, /service\.slug/);
   assert.match(sitemap, /article\.slug/);

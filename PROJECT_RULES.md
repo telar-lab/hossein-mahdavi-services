@@ -87,8 +87,26 @@ For any content/service/SEO change, read the current Content Baseline, Editorial
 The received service-area list is not yet approved for public display. Do not invent coverage, exact radius, dispatch time, licenses, credentials, years of experience, case studies, authorized brands, warranties, prices or performance outcomes.
 
 
-## 10. Vercel deployment approval gate — effective 2026-12-26
+## 10. Execution and release authorization protocol — effective 2027-01-01
 
-No new Vercel Preview or Production deployment may be initiated without explicit owner approval for the exact project, commit SHA, target environment and action. Treat Git pushes/PR updates to Vercel-connected branches as deployment-affecting if they may trigger automatic builds; verify suppression before pushing or stop and request approval. Read-only inspection is allowed and does not authorize deployment. Alias, DNS, domain, project-setting and Production-branch changes require separate approval. GitHub Actions CI is not a Vercel deployment or release.
+The project owner has delegated ordinary engineering and delivery execution to the technical agent whenever the action is judged correct, tested, secure, structured and compliant with the company Engineering System and applicable Skills. This standing authorization covers issue/branch/PR work, non-Production branch updates and merges, GitHub-hosted CI, Preview builds, documentation/Notion synchronization, and Staging preparation/deployment/validation once the relevant prerequisites are satisfied.
 
-The owner narrowly authorized disabling automatic Preview deployments on the existing hossein-mahdavi-services project on 2026-12-26. The API accepted previewDeploymentsDisabled=true; the available project read endpoint does not expose this field, so independent read-back is unavailable. No deployment, alias/DNS change, Production release or additional Vercel setting change is authorized by that narrow permission. See docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md.
+**Explicit owner approval is reserved for the Production release gate.** No merge into the Production branch, Production deployment/promotion, Production alias/domain/DNS cutover, production data migration, provider activation or other irreversible Production operation may occur until Staging validation, defect closure, independent review and final product acceptance are complete and the owner explicitly approves the exact release candidate and action.
+
+Execution sequence:
+1. Issue-first planning and baseline reconciliation.
+2. Feature/fix branch and PR; exact-head GitHub-hosted CI and regression.
+3. Review and merge into a non-Production integration branch only when dependency order and all applicable checks pass.
+4. Deploy the approved candidate to isolated Staging after privacy/security/runtime prerequisites are closed.
+5. Run behavioral regression with synthetic data, accessibility/SEO/security checks, backup/restore and rollback verification; record exact SHA and evidence.
+6. Complete independent review and final product/client acceptance.
+7. Present the exact Production SHA, target, migration/deployment plan, rollback and evidence to the owner for explicit Production approval.
+8. Only after that approval may the Production branch be updated and Production published.
+
+GitHub Actions must remain on GitHub-hosted runners. Local checks may assist debugging but never substitute for exact-head CI. Regression has three separate, non-substitutable gates: local/source tests where useful, GitHub Actions on the exact final SHA, and behavioral acceptance on the released Staging SHA. Any new commit invalidates the prior exact-head CI claim.
+
+Preview and Staging are not Production. They may be used under this authorization but must not expose unapproved public content, public customer intake, private media, real customer data, or live provider actions. Use synthetic data and fail-closed feature flags. Do not invent client facts or activate external services.
+
+All material work must update the repository's relevant status/handoff, Issue/PR evidence, Sprint/regression baseline, Event Log, Control Register, Dependencies, changelog/AI context where applicable, and Notion project page in the same delivery cycle. Documentation drift is an engineering defect. Preserve historical records and append superseding checkpoints rather than silently rewriting evidence.
+
+The earlier 2026-12-26 exact-SHA approval requirement for each pre-Production branch push/Preview is superseded by this owner authorization. Production approval remains explicit and separate. See `docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md`.

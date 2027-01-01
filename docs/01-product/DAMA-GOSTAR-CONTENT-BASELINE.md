@@ -159,3 +159,18 @@ The owner's previous permission for public use of the asset remains recorded, bu
 The earlier owner-provided background summary mentioned plumbing and building installations among possible practical work. That historical statement is not approval of a public-facing service category or a commitment to accept every such job. Until the client explicitly confirms the exact service, eligibility, geographic coverage and wording, plumbing and general building-installation work must not be marketed as an independently offered service on Home, Services, navigation, metadata, service CTAs or public catalogue entries.
 
 Related building-system concepts may still appear in technically relevant educational articles. This is a distinction between editorial subject matter and a commercial service promise; do not globally ban the vocabulary from educational content. The public Home/Services correction and regression tests are tracked by Issue #80.
+
+
+## 12. Proposed About copy — editorial draft 2026-12-30
+
+The following is a meaning-preserving proposal based on the supplied business introduction and owner clarification. It adds no credentials, company age, team size, project count, warranties, authorized brands or legal-registration claims. Review route: `/about?review=1`. The ordinary route remains in its pre-approval state and noindex.
+
+> دما گستر در حوزه تأسیسات ساختمانی و سیستم‌های سرمایشی و گرمایشی فعالیت می‌کند و بر ارائه خدمات اجرایی و فنی متناسب با نیاز واقعی ساختمان تمرکز دارد.
+>
+> نوع ساختمان، شرایط محل، تجهیزات موجود و شیوه استفاده در انتخاب مسیر مناسب اهمیت دارند. به همین دلیل، شناخت مسئله و روشن‌کردن دامنه کار پیش از هر اقدام فنی در اولویت قرار می‌گیرد.
+>
+> حوزه‌های پیشنهادی برای معرفی عمومی شامل نصب، سرویس و تعمیر کولرهای گازی اسپلیت و پنجره‌ای، سرویس کولرهای آبی، بررسی سیستم‌های گرمایشی و پکیج‌ها و بخش‌هایی از تأسیسات مکانیکی و لوله‌کشی ساختمان است. دامنه دقیق هر خدمت باید پیش از انتشار با مجموعه تأیید شود.
+>
+> در معرفی دما گستر از درج سوابق، تعداد پروژه‌ها، گواهی‌نامه‌ها، نمایندگی برندها، ضمانت‌ها یا نتایج کمی تأییدنشده خودداری می‌شود. امکان ارائه هر خدمت با توجه به نوع درخواست و شرایط واقعی محل بررسی خواهد شد.
+
+Status: proposed; owner/client approval pending. Do not index or publish until the exact wording is accepted.
