@@ -147,3 +147,12 @@ The first Laravel migration is `apps/api/database/migrations/2026_12_28_000001_c
 The public intake transaction persists request + initial `new` history + `request.accepted.customer` outbox intent atomically. It does not send SMS. The outbox row has no template version until an approved template is provisioned; no worker is registered. The internal `request.created.internal` event is not enqueued until staff recipients are verified and enabled.
 
 Implementation constraints introduced in the first schema slice: `full_name`, `normalized_phone`, `city`, and `area` use 255-character columns; phone normalization is trim-only and does not assume a national numbering plan. OpenAPI 3.1 now states these limits. MySQL 8 integration, concurrency behavior, production indexes/query plans, migration rollback, data retention and restore remain subject to exact-head tests and Issue #42 evidence.
+
+
+## Article technical review persistence — Issue #108
+
+- `article_technical_reviewers`: one active eligibility record per user; qualification name/evidence reference, qualification-policy version, explicit owner-approval reference, approver user and approval timestamp. Application defaults create no eligible reviewer.
+- `article_technical_reviews`: append-only decision history with article, reviewer, eligibility snapshot, exact SHA-256 content revision, outcome, decision notes, decision timestamp and optional revocation timestamp. Historical rows are retained; edits do not rewrite review history.
+- `articles.current_revision_hash`: persisted canonical material revision fingerprint. New/updated article content refreshes this value; public reads require a matching current approved review and editorial approval.
+- `articles.editorial_approved_by_user_id` and `editorial_approved_at`: separate editorial approval identity and timestamp.
+- Public legacy articles with missing current-revision or review evidence are excluded by default. No backfill grants approval.
