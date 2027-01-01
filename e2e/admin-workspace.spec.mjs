@@ -200,11 +200,11 @@ test("article publication requires a revision-bound technical decision and separ
 
   await page.goto("/admin/articles");
   await page.getByRole("button", { name: "ارسال برای بازبینی فنی" }).click();
-  await expect(page.getByText("در انتظار بازبینی فنی")).toBeVisible();
+  await expect(page.getByText("در انتظار بازبینی فنی").first()).toBeVisible();
   await page.getByRole("button", { name: "ثبت بازبینی فنی" }).click();
   await page.getByLabel("دلایل و شواهد تصمیم (حداقل ۱۰ نویسه)").fill("ادعاهای فنی و شواهد پشتیبان بررسی شدند.");
   await page.getByRole("button", { name: "ثبت تصمیم فنی" }).click();
-  await expect(page.getByText("آماده تأیید تحریریه")).toBeVisible();
+  await expect(page.getByText("آماده تأیید تحریریه").first()).toBeVisible();
   await expect(page.getByText(/مرجع تأیید مالک/)).toBeVisible();
   await page.getByRole("button", { name: "تأیید تحریریه" }).click();
   await page.getByRole("button", { name: "انتشار" }).click();
