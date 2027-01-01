@@ -253,3 +253,8 @@ This section supersedes earlier dated snapshots in this matrix wherever they con
 - Documentation Quality #53173326289 PASS.
 - Production administrator CSRF/login/logout/identity/protected routes fail closed until explicit secure session, HTTPS origin, CORS and Sanctum stateful-domain settings are valid. No topology-dependent values are selected by code.
 - No host, environment, database, account or deployment was changed. Independent security review and actual-host evidence remain open; Issue #42 stays OPEN/P0.
+
+
+## PR #127 final exact-head security regression evidence — 2027-01-01
+
+The production administrator session guard was refined to reject path-bearing CORS origins and localhost Sanctum stateful domains. Current PR #127 head is 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471. Backend Quality #53174008510 PASS: PHP 8.4 74 tests / 2,290 assertions; MySQL 8 74 tests / 2,290 assertions. Documentation Quality #53174008506 PASS; locked audit has no advisories. PR remains Draft/open/unmerged pending independent security review. No host configuration was changed; Issue #42 remains OPEN/P0.
