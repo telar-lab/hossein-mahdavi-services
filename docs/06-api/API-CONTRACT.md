@@ -195,3 +195,14 @@ All paginated content lists use page (default 1), per_page (default 10, minimum 
 - Unknown query keys or sort fields return 422 INVALID_QUERY_PARAMETER; invalid values for recognized parameters return 422 VALIDATION_ERROR. Never interpolate untrusted query input into SQL.
 
 Business opening hours are expressed in Asia/Tehran; the typed AdminSettings and PublicSettings DTOs expose opening_hours_timezone as the constant Asia/Tehran. Public opening hours and social links use typed DTOs rather than generic objects. Admin media DTO visibility may report private/public state, but upload returns a distinct StagedAdminMedia schema with visibility=private; the client cannot set visibility.
+
+
+## Article publication safety gate — Issue #108
+
+Article lifecycle states are `draft`, `pending_technical_review`, `changes_required`, `approved_for_publication`, `published` and `archived`. Publication is denied unless the exact current article revision has a non-revoked technical approval from an eligible reviewer and a separate editorial approval is recorded.
+
+Technical reviewer eligibility is fail-closed. An eligible account requires an explicit qualification name, evidence reference, qualification-policy version, owner-approval reference, approver identity and approval timestamp in the controlled `article_technical_reviewers` register. No reviewer is eligible merely by being an administrator. No identity, credential or approval is assumed by application defaults.
+
+Every technical review snapshots reviewer identity, qualification/evidence references, outcome, decision notes, timestamp and SHA-256 of canonical material content (title, slug, summary, sanitized body, category, media reference and SEO metadata). A material edit returns the article to draft, clears editorial approval and makes the old review stale. Technical and editorial approvals are separate decisions.
+
+The public API listing, detail, category lookup and redirect target resolution require a published record, editorial approval and a non-revoked technical review whose revision hash equals the article's persisted current revision hash. Legacy published records without that evidence are excluded. The public CMS remains separately feature-gated and no existing article is authorized for publication by this implementation.
