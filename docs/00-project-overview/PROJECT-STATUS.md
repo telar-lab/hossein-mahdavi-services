@@ -1000,3 +1000,23 @@ All eight educational articles remain **Pending Technical Review / non-public**.
 - All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
 - No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
 - Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+## Superseding ACDP-01 checkpoint — 2027-01-01 20:41 +03:30
+
+This entry supersedes earlier dated snapshots in this document where they conflict. Current GitHub PR heads and exact-head workflow runs were re-read on 2027-01-01.
+
+- Main HEAD: 0b9c786190e78f665ab179c241b479ba5e3934c1.
+- PR #110 head 54679100003e7db00b96a32b145d2e205eff5d48: Web #53158933190 PASS (66/66, 0 dependency advisories, lint/typecheck/build); Browser #53158933137 PASS (107 passed / 4 skipped); Docs #53158933209 PASS. UI E2E uses API mocks, not live integration.
+- PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471: committed Composer lock verified; Backend #52955864571 and Docs #52955864581 PASS; PHP 8.4/MySQL 8 each 68 tests / 2,278 assertions; composer install and composer audit --locked are used.
+- PR #113 head 057d2233b3294ff9950854b5fdb9eefdfd31c18c: Backend #53156482578 PASS; PHP 8.4/MySQL 8 each 75 tests / 2,334 assertions; Docs #53156482605 PASS.
+- PR #115 head c27c5abbd15444e47633b54fc0903b6976349a0d: Web #52955157322, Browser #52955157249 (106 passed / 4 skipped), Docs #52955157245 all PASS.
+- PR #119 head fa5cdba7860312f83100cd8f90ac65a5b588d7a2: Backend #53162510504 PASS; PHP 8.4/MySQL 8 each 80 tests / 2,384 assertions; Docs #53162510534 PASS. This is the canonical atomic Service/Article/Portfolio slug-redirect candidate, based on PR #113. PR #116 is superseded.
+- PR #124 head 061ab5b7bb0e6ff4eeb6bc20a122c8d2bd288f69: Web #53161259136 PASS (66/66, 0 advisories, lint/typecheck/build); Browser #53161259127 PASS (107 passed / 4 skipped); Docs #53161259156 PASS. Editorial preview remains default-off.
+- PR #126 head 019062d76675c55dfe02208e9d2e8d3addfbf94e: Backend #53162454250 PASS; PHP 8.4/MySQL 8 each 79 tests / 2,351 assertions; Docs #53162454199 PASS. First-admin bootstrap is default-off/non-Production-only and has not been run.
+- PR #88 head 786db6628325e3f1b8415b148fce91ec7b8c2aaa: Web/Browser/Docs PASS; Browser 59 passed / 4 skipped. Public CMS flags remain false.
+- PR #106 head 15e87d6495f9c0300c482293ed05ec22fd4b4940: Web/Browser PASS; Browser 95 passed / 4 skipped. Exact owner-device and manual zoom/reflow/mobile acceptance remain open.
+
+All these PRs remain OPEN/DRAFT/UNMERGED. No independent review submission is recorded on the main candidate PRs. Issue #42 remains OPEN/P0 for privacy/retention, actual-host Node/Passenger/SSR and worker/private-storage evidence, Dama/Otragh isolation, Sanctum/session/CSRF/CORS/rate limits, private media, SMS/provider, backup/restore, RPO/RTO, monitoring, incident response and rollback. CMS, public article publication, public request intake, media and real SMS remain fail-closed. No Staging or Production deployment/acceptance is claimed.
+
+The 28-row matrix is traceability, not acceptance or a completion percentage. Sprint #94 remains OPEN / NOT ACCEPTED. Production branch merge/release remains frozen until Staging acceptance and explicit owner approval.
