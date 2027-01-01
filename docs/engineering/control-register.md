@@ -312,3 +312,15 @@ undefined
 - All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
 - No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
 - Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+## Superseding control evidence — 2027-01-01 20:41 +03:30
+
+- CI-EXACT-HEAD: PR #110 (#53158933190/#53158933137/#53158933209), #113 (#53156482578/#53156482605), #115 (#52955157322/#52955157249/#52955157245), #119 (#53162510504/#53162510534), #124 (#53161259136/#53161259127/#53161259156), #126 (#53162454250/#53162454199) all have successful exact-head workflows on the current refs recorded in Current Handoff.
+- DEP-LOCK: PR #86 now contains a committed Composer lock and uses composer install plus composer audit --locked; the former missing-lock blocker is superseded.
+- GOV-CONTENT: PR #113/#115 implement revision-bound technical review and distinct editorial approval as candidates; allowlists remain empty and eight articles remain non-public.
+- RED-005/006: PR #119 implements atomic Service/Article/Portfolio redirects; acceptance remains pending independent review and integration.
+- SEC-BOOTSTRAP: PR #126 adds a default-off non-Production bootstrap candidate; no account or environment was changed.
+- PR-REVIEW: No independent review submission is recorded on the current principal candidate PRs; do not merge based on green CI alone.
+- SEC/PRIV/OPS: Issue #42 remains OPEN/P0; no host, privacy, retention, isolation, private media, worker/provider, backup/restore or Staging acceptance evidence has been established in this checkpoint.
+- REL-PROD: Production branch and release remain frozen pending Staging acceptance and explicit owner approval.
