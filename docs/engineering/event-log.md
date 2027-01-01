@@ -175,3 +175,13 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 
 
 | 2027-01-01 | ACDP-01 live-state reconciliation and requirement-matrix refresh | Reconcile PR #110/#113/#115/#119/#124/#126 and update Issue #105 traceability and continuity registers | Issue #105 / PR #107 | Source refs re-read; docs branch commit is being validated by exact-head Docs CI | Existing exact-head Web/Browser/Backend/Docs runs on candidate refs are green as recorded in Current Handoff; new docs-only commit still requires fresh Docs run | No PR merge, Staging, Production, host mutation, public intake, article publication or live provider action. Sprint #94 remains OPEN / NOT ACCEPTED. |
+
+
+## Production admin session security candidate — 2027-01-01
+
+PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471:
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions.
+- Documentation Quality #53173326289 PASS; Composer lock install and locked audit succeeded with no advisories.
+- Production admin CSRF/login/logout/identity/protected routes fail closed until HTTPS APP_URL, non-empty APP_KEY, APP_DEBUG=false, database-backed encrypted sessions, Secure cookie, explicit SameSite and positive explicit lifetime, exact HTTPS CORS origins, and explicit non-local Sanctum stateful domains are configured. Wildcard/path-bearing CORS origins and wildcard/localhost stateful domains are rejected.
+- The guard does not choose topology-dependent values. No host/env/database/account/deployment was changed. This is source-level behavior only; Issue #42 remains OPEN/P0 pending actual-host and privacy/isolation/operations evidence.
+- PR #127 remains Draft/open/unmerged pending independent security review.
