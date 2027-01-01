@@ -39,14 +39,18 @@ A PR must:
 - After merge, verify the resulting main branch checks.
 
 ## 5. Environments and releases
-1. Local development
-2. Pull Request checks
-3. Staging deployment
-4. Client acceptance / release approval
-5. Production deployment
-6. Post-deployment smoke checks and monitoring
 
-Production deployment is prohibited without explicit authorization from the project owner. Keep a rollback plan for every production release.
+1. Feature/fix branch and pull request.
+2. Exact-head GitHub-hosted CI and source/browser/documentation regression.
+3. Review and integration into a non-Production integration branch.
+4. Staging deployment after Issue #42's applicable privacy/security/runtime/hosting prerequisites are satisfied.
+5. Behavioral Staging regression, synthetic-data acceptance, independent review and defect closure.
+6. Explicit owner Production approval for the exact SHA and release plan.
+7. Production-branch merge/deployment, then post-deployment smoke checks and monitoring.
+
+The owner has delegated all ordinary pre-Production engineering, branch/PR, CI, Preview and Staging execution decisions to the technical agent when judged correct and compliant with the project standards. **Explicit owner approval is required only for the Production release gate**, after successful Staging validation, defect closure, independent review and final product acceptance. No Production-branch merge, Production deployment/promotion, Production DNS/domain/alias cutover, production data migration or live provider activation may occur before that approval.
+
+Preview/Staging must remain isolated and fail-closed: synthetic data only; no unapproved public content/intake/media; no real SMS/provider action. Keep a rollback plan and record the exact deployed SHA for every Staging release.
 
 ## 6. Documentation
 Update documentation in the same PR as the behavior or architecture change. Record decisions that materially affect product scope, architecture, data, security, deployment, or commercial commitments.
