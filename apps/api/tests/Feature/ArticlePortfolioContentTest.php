@@ -307,6 +307,37 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->getJson('/api/v1/articles/editorial-rejected')->assertNotFound();
     }
 
+    public function test_new_technical_decision_invalidates_previous_editorial_approval(): void
+    {
+        $editor = $this->admin('editor-refresh@example.test');
+        $reviewer = $this->admin('reviewer-refresh@example.test');
+        $this->configureReviewers($reviewer, $editor);
+        $article = Article::query()->create([
+            'title' => 'مقاله برای بازبینی مجدد', 'slug' => 'review-refresh',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($editor, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->assertNotNull($article->fresh()->editorial_approved_revision_hash);
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'changes_required',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+            'notes' => 'A technical claim needs more evidence.',
+        ])->assertCreated();
+
+        $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
+        $this->assertNull($article->fresh()->editorial_approved_revision_hash);
+        $this->actingAs($editor, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
+    }
+
     public function test_technical_review_is_append_only_and_only_issuing_reviewer_can_withdraw(): void
     {
         $reviewer = $this->admin();
