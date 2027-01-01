@@ -154,3 +154,8 @@ Implementation constraints introduced in the first schema slice: `full_name`, `n
 The `articles` row stores a canonical `content_revision_hash` and separate current technical/editorial approval revision hashes with actor/timestamp references. Any material edit changes the content hash; approvals remain tied to the old hash and no longer authorize public visibility. Published articles are returned to Draft on a material edit.
 
 The append-only `article_publication_reviews` table records technical/editorial decisions, reviewer identity, qualification statement (technical only), exact revision hash, outcome, notes and timestamps. Separate user-ID allowlists are empty by default and must only be configured after owner approval of the qualification/authority policy. Public list/detail/category queries require both approval hashes to equal the current content hash. See `docs/01-product/ARTICLE-PUBLICATION-REVIEW-GATE-2026-12-31.md`.
+
+
+## Slug redirect integrity
+
+The `slug_redirects` table has a unique key on `(resource_type, old_slug)` and an index on `(resource_type, target_id)`. Redirects point directly to a stable target ID; no redirect-to-slug chains are stored. Service, Article and Portfolio renames write the resource slug and redirect in one transaction. Reclaiming the same resource's alias deletes that alias before saving the new current slug; an alias owned by another resource is a conflict. Public resolution checks current slug first and returns at most one redirect hop, only to a currently public target.

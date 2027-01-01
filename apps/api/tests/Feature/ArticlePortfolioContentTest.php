@@ -8,6 +8,7 @@ use App\Domain\Content\ArticleContentRevision;
 use App\Models\Article;
 use App\Models\ArticleCategory;
 use App\Models\PortfolioProject;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -367,6 +368,153 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $this->assertDatabaseCount('article_publication_reviews', 2);
         $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
+    }
+
+    public function test_service_slug_rename_is_atomic_and_old_slug_resolves_only_while_target_is_public(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت نمونه', 'slug' => 'service-old', 'summary' => 'خلاصه',
+            'description' => 'شرح خدمت', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'service-new',
+            'summary' => 'خلاصه', 'description' => 'شرح خدمت',
+        ])->assertOk()->assertJsonPath('data.slug', 'service-new');
+
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'service-old', 'target_id' => $service->id,
+        ]);
+        $serviceRedirect = $this->getJson('/api/v1/services/service-old');
+        $serviceRedirect->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/services/service-new')
+            ->assertJsonPath('data.redirect_to', 'service-new');
+        $this->assertStringContainsString('no-store', (string) $serviceRedirect->headers->get('Cache-Control'));
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
+        $serviceNotFound = $this->getJson('/api/v1/services/service-old');
+        $serviceNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $serviceNotFound->headers->get('Cache-Control'));
+    }
+
+    public function test_portfolio_slug_rename_creates_a_direct_public_redirect(): void
+    {
+        $admin = $this->admin();
+        $project = PortfolioProject::query()->create([
+            'title' => 'پروژه نمونه', 'slug' => 'project-old', 'summary' => 'خلاصه',
+            'description' => 'شرح پروژه', 'service_id' => null, 'project_date' => '2026-12-01',
+            'display_order' => 1, 'status' => 'published', 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/portfolio/'.$project->id, [
+            'title' => 'پروژه نمونه', 'slug' => 'project-new', 'summary' => 'خلاصه',
+            'description' => 'شرح پروژه', 'service_id' => null, 'project_date' => '2026-12-01',
+            'display_order' => 1,
+        ])->assertOk()->assertJsonPath('data.slug', 'project-new');
+
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'portfolio', 'old_slug' => 'project-old', 'target_id' => $project->id,
+        ]);
+        $portfolioRedirect = $this->getJson('/api/v1/portfolio/project-old');
+        $portfolioRedirect->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/portfolio/project-new')
+            ->assertJsonPath('data.redirect_to', 'project-new');
+        $this->assertStringContainsString('no-store', (string) $portfolioRedirect->headers->get('Cache-Control'));
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/portfolio/'.$project->id.'/unpublish')->assertOk();
+        $portfolioNotFound = $this->getJson('/api/v1/portfolio/project-old');
+        $portfolioNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $portfolioNotFound->headers->get('Cache-Control'));
+    }
+
+    public function test_article_redirect_requires_current_approval_and_is_not_cacheable(): void
+    {
+        $admin = $this->admin();
+        $article = Article::query()->create([
+            'title' => 'مقاله نمونه', 'slug' => 'article-old', 'summary' => 'خلاصه',
+            'content' => '<p>متن اولیه</p>', 'status' => 'draft',
+        ]);
+        $this->approveArticleForPublicRead($article);
+        $article->forceFill(['status' => 'published', 'published_at' => now()])->save();
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
+            'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
+            'content' => '<p>متن اولیه</p>',
+        ])->assertOk()->assertJsonPath('data.slug', 'article-new');
+        $articleNotFound = $this->getJson('/api/v1/articles/article-old');
+        $articleNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $articleNotFound->headers->get('Cache-Control'));
+
+        $article = $article->fresh();
+        $this->approveArticleForPublicRead($article);
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertOk()->assertJsonPath('data.status', 'published');
+        $articleRedirect = $this->getJson('/api/v1/articles/article-old');
+        $articleRedirect->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/articles/article-new');
+        $this->assertStringContainsString('no-store', (string) $articleRedirect->headers->get('Cache-Control'));
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
+            'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
+            'content' => '<p>متن اصلاح‌شده</p>',
+        ])->assertOk();
+        $articleNotFound = $this->getJson('/api/v1/articles/article-old');
+        $articleNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $articleNotFound->headers->get('Cache-Control'));
+    }
+
+    public function test_redirect_slug_collision_rolls_back_new_service_creation(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت اول', 'slug' => 'reserved-old', 'summary' => 'خلاصه',
+            'description' => 'شرح', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت اول', 'slug' => 'reserved-new', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+
+        $countBefore = Service::query()->count();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services', [
+            'title' => 'خدمت دوم', 'slug' => 'reserved-old', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertStatus(409)->assertJsonPath('code', 'SLUG_REDIRECT_CONFLICT');
+
+        $this->assertSame($countBefore, Service::query()->count());
+        $this->assertDatabaseHas('services', ['id' => $service->id, 'slug' => 'reserved-new']);
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reserved-old', 'target_id' => $service->id,
+        ]);
+    }
+
+    public function test_resource_can_reclaim_its_own_old_slug_without_creating_a_redirect_cycle(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-old', 'summary' => 'خلاصه',
+            'description' => 'شرح', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-new', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-old', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+
+        $this->assertDatabaseMissing('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reclaim-old',
+        ]);
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reclaim-new', 'target_id' => $service->id,
+        ]);
+        $this->getJson('/api/v1/services/reclaim-old')->assertOk()->assertJsonPath('data.slug', 'reclaim-old');
+        $this->getJson('/api/v1/services/reclaim-new')
+            ->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/services/reclaim-old');
     }
 
     private function configureReviewers(User $technicalReviewer, User $editorialApprover): void

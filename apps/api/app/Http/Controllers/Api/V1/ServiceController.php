@@ -5,17 +5,24 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Content\RichTextSanitizer;
+use App\Domain\Content\SlugRedirectConflict;
+use App\Domain\Content\SlugRedirectManager;
 use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Models\SlugRedirect;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 final class ServiceController
 {
-    public function __construct(private readonly RichTextSanitizer $sanitizer) {}
+    public function __construct(
+        private readonly RichTextSanitizer $sanitizer,
+        private readonly SlugRedirectManager $redirects,
+    ) {}
 
     public function publicIndex(Request $request): JsonResponse
     {
@@ -48,7 +55,21 @@ final class ServiceController
     public function publicShow(string $slug): JsonResponse
     {
         $service = Service::query()->with('category')
-            ->where('slug', $slug)->where('status', 'published')->where('is_active', true)->firstOrFail();
+            ->where('slug', $slug)->where('status', 'published')->where('is_active', true)->first();
+
+        if ($service === null) {
+            $redirect = SlugRedirect::query()->where('resource_type', 'service')->where('old_slug', $slug)->first();
+            if ($redirect !== null) {
+                $target = Service::query()->whereKey($redirect->target_id)->where('status', 'published')
+                    ->where('is_active', true)->first();
+                if ($target !== null) {
+                    return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)
+                        ->header('Location', '/api/v1/services/'.$target->slug)
+                        ->header('Cache-Control', 'no-store');
+                }
+            }
+            return $this->error('Service not found.', 'NOT_FOUND', 404, false)->header('Cache-Control', 'no-store');
+        }
 
         return response()->json(['success' => true, 'data' => $this->publicItem($service)]);
     }
@@ -141,26 +162,46 @@ final class ServiceController
         $data = $this->sanitizeWrite($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $service = Service::query()->create([
-            ...$data,
-            'status' => 'draft',
-            'is_active' => false,
-            'published_at' => null,
-        ]);
+        try {
+            $service = DB::transaction(function () use ($data): Service {
+                $service = Service::query()->create([
+                    ...$data,
+                    'status' => 'draft',
+                    'is_active' => false,
+                    'published_at' => null,
+                ]);
+                $this->redirects->assertSlugAvailable('service', $service->slug, (int) $service->id);
+                return $service;
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
+        }
 
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($service->load('category'))], 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
     {
-        $service = Service::query()->findOrFail($id);
-        $data = $this->validatedWrite($request, $service->id);
+        $data = $this->validatedWrite($request, (int) $id);
         if ($data instanceof JsonResponse) return $data;
         $data = $this->sanitizeWrite($data);
         if ($data instanceof JsonResponse) return $data;
 
-        $service->fill($data);
-        $service->save();
+        try {
+            $service = DB::transaction(function () use ($id, $data): Service {
+                $locked = Service::query()->lockForUpdate()->findOrFail($id);
+                if ($locked->slug !== $data['slug']) {
+                    $this->redirects->recordRename('service', $locked->slug, $data['slug'], (int) $locked->id);
+                } else {
+                    $this->redirects->assertSlugAvailable('service', $locked->slug, (int) $locked->id);
+                }
+                $locked->fill($data);
+                $locked->save();
+                return $locked;
+            });
+        } catch (SlugRedirectConflict $exception) {
+            return $this->error($exception->getMessage(), 'SLUG_REDIRECT_CONFLICT', 409);
+        }
 
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($service->fresh('category'))]);
     }

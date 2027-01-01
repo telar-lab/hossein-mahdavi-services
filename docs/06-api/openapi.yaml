@@ -8,7 +8,7 @@ info:
     public content/settings reads, admin session/authentication, dashboard, request
     administration, service/portfolio/article/settings administration, portfolio
     gallery relations, content-media upload and transactional notification controls.
-    Article publication requires revision-bound technical and separate editorial approvals. Redirect resolution is a Next.js server-layer behavior and provider status polling
+    Article publication requires revision-bound technical and separate editorial approvals. Redirect resolution is a Next.js server-layer behavior for public site routing; the API also provides one-hop 301 responses for resource slug aliases, and provider status polling
     is an internal worker, not a public API operation. Customer request-image uploads,
     request attachment delivery, public reference lookup, media-library CRUD and manual
     redirect CRUD are excluded. OpenAPI completeness does not imply runtime implementation
@@ -870,6 +870,7 @@ paths:
       tags: [Public Content]
       operationId: getPublicService
       summary: Read an active and published service
+      description: Current slug lookup takes precedence. An old slug returns a one-hop permanent redirect only when its target remains published and active.
       security: []
       parameters:
         - $ref: '#/components/parameters/Slug'
@@ -879,8 +880,33 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicServiceEnvelope' }
+        '301':
+          description: One-hop permanent redirect to the target service's current slug.
+          headers:
+            Location:
+              schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data:
+                    type: object
+                    required: [redirect_to]
+                    properties:
+                      redirect_to: { type: string }
         '404':
-          $ref: '#/components/responses/NotFound'
+          description: Target is not publicly eligible; response is not cacheable.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -949,8 +975,16 @@ paths:
           headers:
             Location:
               schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
         '404':
-          $ref: '#/components/responses/NotFound'
+          description: Target is not publicly eligible; response is not cacheable.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -1004,8 +1038,16 @@ paths:
           headers:
             Location:
               schema: { type: string }
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
         '404':
-          $ref: '#/components/responses/NotFound'
+          description: Target is not publicly eligible; response is not cacheable.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'no-store' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
         '500':
           $ref: '#/components/responses/InternalError'
 
