@@ -394,7 +394,7 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertJsonPath('data.redirect_to', 'service-new');
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
-        $this->getJson('/api/v1/services/service-old')->assertNotFound();
+        $this->getJson('/api/v1/services/service-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
     }
 
     public function test_portfolio_slug_rename_creates_a_direct_public_redirect(): void
@@ -422,7 +422,7 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertJsonPath('data.redirect_to', 'project-new');
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/portfolio/'.$project->id.'/unpublish')->assertOk();
-        $this->getJson('/api/v1/portfolio/project-old')->assertNotFound();
+        $this->getJson('/api/v1/portfolio/project-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
     }
 
     public function test_article_redirect_requires_current_approval_and_is_not_cacheable(): void
@@ -439,7 +439,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
             'content' => '<p>متن اولیه</p>',
         ])->assertOk()->assertJsonPath('data.slug', 'article-new');
-        $this->getJson('/api/v1/articles/article-old')->assertNotFound();
+        $this->getJson('/api/v1/articles/article-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
 
         $article = $article->fresh();
         $this->approveArticleForPublicRead($article);
