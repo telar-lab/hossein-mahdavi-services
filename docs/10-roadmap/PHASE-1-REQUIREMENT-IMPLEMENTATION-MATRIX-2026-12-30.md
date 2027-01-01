@@ -258,3 +258,8 @@ This section supersedes earlier dated snapshots in this matrix wherever they con
 ## PR #127 final exact-head security regression evidence — 2027-01-01
 
 The production administrator session guard was refined to reject path-bearing CORS origins and localhost Sanctum stateful domains. Current PR #127 head is 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471. Backend Quality #53174008510 PASS: PHP 8.4 74 tests / 2,290 assertions; MySQL 8 74 tests / 2,290 assertions. Documentation Quality #53174008506 PASS; locked audit has no advisories. PR remains Draft/open/unmerged pending independent security review. No host configuration was changed; Issue #42 remains OPEN/P0.
+
+
+## PR #124 permanent service slug redirect — exact-head validation — 2027-01-01
+
+The public Service detail route now maps backend 301 redirect metadata to Next.js permanentRedirect(), producing a browser-facing permanent 308 rather than temporary 307. The source regression assertion was updated. Exact PR #124 head 90d8e0d2c6210ebb63021daf67da5a44a015ef15 passed Web #53174121914 (66/66 source tests, 0 audit advisories, lint/typecheck/build), Browser #53174121869 (107 passed / 4 skipped across Chromium/Firefox/WebKit), and Docs #53174121935. This remains source/mocked-browser evidence; live Laravel/API Staging redirect integration is not claimed. PR #124 remains Draft/open/unmerged.
