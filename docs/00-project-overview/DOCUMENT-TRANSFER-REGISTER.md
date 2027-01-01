@@ -500,3 +500,8 @@ All eight educational articles remain **Pending Technical Review / non-public**.
 - PR #107 remains Draft/open/unmerged. The 28/28 matrix count is traceability coverage only, not implementation acceptance.
 - Issue #42 remains release-blocking for privacy/retention, auth/session/CSRF/CORS, rate limits, sanitizer/media/storage, AzarOnline runtime/isolation, worker/provider, backup/restore, monitoring and rollback.
 - No Staging activation occurred. Staging requires explicit owner approval; Production requires successful final Staging tests and separate approval.
+
+
+## ACDP-01 synchronization — 2027-01-01
+
+The Phase 1 matrix and continuity registers were refreshed against current PR refs and exact-head CI for #86/#110/#113/#115/#119/#124/#126. See docs/handoff/current.md and the 2027-01-01 authoritative matrix checkpoint. This is an evidence refresh, not client acceptance, Staging acceptance or Production readiness. The new documentation commit requires exact-head Documentation Quality before validation is claimed.
