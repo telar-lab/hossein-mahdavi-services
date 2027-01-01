@@ -147,6 +147,8 @@ paths:
           $ref: '#/components/responses/RateLimited'
         '500':
           $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /api/v1/admin/notification-settings/test-connection:
     post:
@@ -182,7 +184,7 @@ paths:
         - adminSessionCookie: []
       responses:
         '200':
-          description: Source-controlled Persian templates and safe mapping metadata.
+          description: Persisted Persian template definitions and safe mapping metadata. The list remains empty until owner-approved template text and provider mappings are supplied; no placeholder message text is generated.
           headers:
             Cache-Control:
               schema: { type: string, const: 'private, no-store' }
@@ -219,7 +221,7 @@ paths:
     post:
       tags: [Admin Notification Recipients]
       operationId: createAdminNotificationRecipient
-      summary: Add a pending internal recipient and start verification
+      summary: Add a pending internal recipient; verification is provider-gated
       security:
         - adminSessionCookie: []
       parameters:
@@ -279,6 +281,8 @@ paths:
           $ref: '#/components/responses/ValidationError'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /api/v1/admin/notification-recipients/{id}:
     patch:
@@ -458,6 +462,8 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /api/v1/admin/notifications/test:
     post:
@@ -492,6 +498,8 @@ paths:
           $ref: '#/components/responses/ValidationError'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 
   /api/v1/admin/service-requests:
     get:
@@ -867,7 +875,7 @@ paths:
         - $ref: '#/components/parameters/Slug'
       responses:
         '200':
-          description: Public published resource detail.
+          description: Public published resource detail; canonical slug changes may return a permanent redirect.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicServiceEnvelope' }
@@ -936,6 +944,11 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicPortfolioEnvelope' }
+        '301':
+          description: Permanent redirect to the current canonical slug.
+          headers:
+            Location:
+              schema: { type: string }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -984,6 +997,11 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/PublicArticleEnvelope' }
+        '301':
+          description: Permanent redirect to the current canonical slug.
+          headers:
+            Location:
+              schema: { type: string }
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -2219,11 +2237,11 @@ components:
       additionalProperties: false
       required: [full_name, phone, service_id, city, area]
       properties:
-        full_name: { type: string, minLength: 1 }
-        phone: { type: string, minLength: 1, description: Normalized and validated by the server; no unsupported format is assumed here. }
+        full_name: { type: string, minLength: 1, maxLength: 255 }
+        phone: { type: string, minLength: 1, maxLength: 255, description: Trimmed by the server; no country-specific number format is assumed. }
         service_id: { type: integer, minimum: 1, description: Must identify an active and published service at submission time. }
-        city: { type: string, minLength: 1 }
-        area: { type: string, minLength: 1 }
+        city: { type: string, minLength: 1, maxLength: 255 }
+        area: { type: string, minLength: 1, maxLength: 255 }
         address: { type: [string, 'null'] }
         description: { type: [string, 'null'] }
         preferred_contact_time:
@@ -3108,7 +3126,7 @@ components:
         request_reference: { $ref: '#/components/schemas/RequestReference' }
         recipient_masked: { type: string }
         template_key: { type: string }
-        template_version: { type: integer, minimum: 1 }
+        template_version: { type: [integer, 'null'], minimum: 1 }
         provider: { type: [string, 'null'], description: 'Selected provider key; null until a client-controlled provider is selected and approved.' }
         status: { $ref: '#/components/schemas/NotificationStatus' }
         attempt_count: { type: integer, minimum: 0 }

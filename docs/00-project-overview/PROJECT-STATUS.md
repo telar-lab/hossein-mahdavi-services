@@ -1,8 +1,8 @@
 # Project Status and Baseline
 
-**Version:** 2.9.3  
-**Status:** Public frontend implementation candidate validated in PR #79; full Phase 1 HTTP API contract represented in PR #85; backend/admin runtime, production hosting and release remain unimplemented/gated  
-**Last reviewed:** 2026-12-28  
+**Version:** 2.9.6  
+**Status:** Public frontend candidate (PR #79), Laravel API backend (PR #86) and authenticated admin console (PR #87) are implemented and exact-head automated CI validated; all remain Draft/open/unmerged. Host integration, manual acceptance, media/SMS delivery and release gates remain open.  
+**Last reviewed:** 2026-12-29  
 **Project:** Dama Gostar Service Platform  
 **Project ID:** HM-SERVICE-001  
 **Delivery team:** Telar Otagh Lab
@@ -55,7 +55,7 @@ Original source texts 1–9 were supplied in the project conversation. Reconcile
 
 Otragh repository inspection confirms Laravel 13.8, Sanctum 4.3, PHP constraint ^8.3, Composer platform PHP 8.4.1, MySQL selected in its environment template, and a React 19/Vite 6/Tailwind 4 SPA frontend.
 
-Laravel + Sanctum + MySQL remains a preferred backend direction, not a final implementation decision. Next.js with server rendering/static generation remains a frontend candidate because public SEO pages must be crawlable. Neither choice is approved for implementation until target-host capabilities and deployment constraints are verified.
+Architecture is approved by ADR-0001: Next.js App Router + TypeScript frontend, Laravel 13 / PHP 8.4 modular-monolith API, MySQL 8 and Sanctum SPA/session authentication under REST /api/v1. Public frontend candidate, backend APIs and authenticated admin console are implemented on Draft PRs #79, #86 and #87 respectively. This does not certify target-host feasibility: Node/Passenger/Next.js SSR, private storage, worker capability, cookie/CORS/CSRF/trusted-proxy settings and Dama/Otragh process/filesystem isolation remain unverified.
 
 Open gates:
 - Verify target hosting PHP/MySQL/Node capabilities, SSH/Composer, cron, storage, rewrites, SSL, backups, and resource limits.
@@ -112,20 +112,24 @@ Required controls:
 
 ## 11. Current implementation and CI state
 
-The public frontend source exists on the PR #79 integration candidate (Draft/open/unmerged), not yet on main. Its exact head b9ce469666ff21ff11d2f5a12a0df7a45ebc1b62 passed Web Quality (46 source tests, zero dependency vulnerabilities, lint, type-check and Next.js production build with 19 static pages), Browser Quality (37 passed, 4 expected cross-browser axe skips), and Documentation Quality. This is a validated frontend candidate, not an integrated or Production release.
+The current delivery is split across Draft/open/unmerged candidates; none is on main or released:
 
-PR #85 now contains the full authorized Phase 1 HTTP API contract: 62 unique OpenAPI operationIds across 52 paths. Exact head d842ee0290c6ed2c955d5fca04443993a0b309ed passed Documentation Quality run #929 / 52155914768: 53 Python tests, pinned OpenAPI 3.1 validation and repository docs validation. PR #85 remains Draft/open/unmerged and stacked on PR #84; Issue #42 remains OPEN/BLOCKING for runtime/evidence gates.
+- **PR #79 — public frontend:** latest integration candidate is still Draft/open/unmerged. Its earlier exact-head Web/Browser/Documentation checks passed; this validates the public static frontend candidate only.
+- **PR #85 — API contract and governance:** OpenAPI 3.1 inventory contains 62 unique operationIds across 52 paths. Documentation Quality passed on its recorded exact heads; contract/documentation validation does not imply runtime behavior.
+- **PR #86 — Laravel backend:** exact head `326c9fa1a72c21327a7b6e5c0274664d5b149646` passed Backend Quality #52471177173 and Documentation Quality #52471177184. PHP 8.4 suite: 67 tests / 2,272 assertions passed against both SQLite and MySQL 8.0 CI service container; Composer audit reported no advisories for the dependency set resolved in that run. Implemented request intake/idempotency/history/outbox intent, admin request lifecycle/dashboard, Sanctum session/CSRF/admin identity, services/categories, articles, portfolio, typed settings, notification administration and audit middleware.
+- **PR #87 — authenticated admin console and gated public intake:** current exact head `7059fb4957698794d206f7bc43979c7008f5d0ea` passed Web #52474067539, Browser #52474067510 and Docs #52474067645. Web: 52 source tests, dependency audit, lint, typecheck and production build passed. Browser: 59 passed / 4 expected skips across Chromium, Firefox and WebKit; Chromium axe WCAG 2.2 AA passed. Admin login, protected dashboard, request workspace, services/articles/portfolio create/edit/publish/unpublish/archive, settings and notification surfaces have automated source/browser coverage. Public request form has active-service selection, required/optional fields, Idempotency-Key UUID and receipt reference display, with no attachments or public lookup. It is gated by `NEXT_PUBLIC_REQUEST_INTAKE_ENABLED`, default false in `.env.example`; CI enabled it only for mocked browser tests. Unpublish/archive require confirmation. Browser artifact #18124937116 contains 21 evidence files.
 
-No Laravel endpoint, MySQL migration, runtime auth/session, CMS/admin UI, media storage, redirect resolver, notification worker or live SMS has been implemented. Actual host/domain/runtime, staging, backup/restore and Production release remain unverified. G4/independent design and browser review, content approvals, SEO/security integration and end-to-end tests remain release gates. Main branch protection/required checks must be verified before merge.
+These are candidate CI results, not merged or deployed functionality. Admin browser tests use controlled API mocks and do not prove live backend/session integration. No host-specific AzarOnline validation, manual G4/client acceptance or Production runtime is claimed. Media upload/gallery delivery remains fail-closed; SMS worker/provider delivery is not activated. Composer.lock/locked install remains a merge/release gate.
 
 ## 12. Immediate next actions
 
-1. Complete independent review and safe integration of the public frontend candidate PR #79; do not merge until G4/content/security/release evidence is satisfied.
-2. Complete backend/API/database implementation against the now-frozen OpenAPI 3.1 contract, after host and privacy/security gates close.
-3. Implement Sanctum auth, request persistence/lifecycle, admin dashboard/CMS, shared content media, redirects and transactional notification outbox/worker.
-4. Obtain verified content/brand/service approvals and client-owned SMS.ir account/sender line/templates.
-5. Run runtime API/DB/security/sanitizer/media/redirect/browser/accessibility/SEO tests, Staging, backup/restore and client acceptance.
-6. Production only with verified host/domain and explicit owner authorization.
+1. Complete independent review and manual G4/owner-client acceptance for the public and admin candidates; preserve Draft state until evidence is recorded.
+2. Integrate and verify the Next.js public content surfaces against the Laravel CMS/API without exposing drafts or unapproved content; keep public request intake closed until privacy/security/rate-limit and host gates are satisfied.
+3. Complete remaining CMS lifecycle/category workflows and shared content-media pipeline only after private-storage, MIME/size/dimension and host policies are approved.
+4. Complete transactional notification worker, provider adapter and report polling only after client-owned provider account/line/plan/templates and operational controls are approved; no live SMS before then.
+5. Commit and review composer.lock; verify exact AzarOnline Node/Passenger/SSR, Sanctum/CORS/CSRF, worker, private storage and Dama/Otragh process/filesystem/resource isolation.
+6. Complete privacy/legal/retention, admin session/rate-limit, backup/restore/RPO/RTO, monitoring/incident/rollback, Staging and independent security/functional QA.
+7. Merge/release only after required checks and independent review are verified; Production requires explicit owner authorization. Domain/DNS remain deferred until final release.
 
 ## 13. Release and truthfulness rules
 
@@ -744,3 +748,10 @@ No retention durations, legal basis, jurisdiction, privacy notice, legal-hold au
 ## Exact-head Documentation Quality validation — 2026-12-28
 
 PR #85 head `a0d023f4ad8d253e9e9da3664d109b2f0e2ef91d` completed Documentation Quality run #52278279414 / run #990 with **SUCCESS**. Job #161674028268 completed successfully; all 8 workflow steps passed, including documentation validator tests, OpenAPI 3.1 validation and repository documentation validation. This result is tied to this exact SHA and validates documentation/schema/static integrity only. It does not validate runtime backend, host capabilities or process/filesystem isolation, accessibility acceptance, SMS delivery, backup restore, Staging or Production. PR #85 remains Draft/open/unmerged; Issue #42 remains OPEN/BLOCKING. No merge, deployment, DNS or hosting mutation occurred.
+
+
+## Backend + MySQL 8 exact-head verification — 2026-12-29
+
+PR #86 head `201dd71acbb3537d918401270109b6179837dd47` completed Backend Quality run #52470912867 and Documentation Quality run #52470912805 with **SUCCESS**. The PHP 8.4 domain/feature suite passed **67 tests / 2,272 assertions** against both the SQLite test configuration and a real GitHub Actions MySQL 8.0 service container. Composer audit reported no security advisories for the dependency set resolved in that run. The new MySQL job executes the same feature and unit suite using the MySQL driver, including migrations and transactional workflows.
+
+This closes the previous CI-only MySQL integration evidence gap for the test suite. It does not prove compatibility with the specific AzarOnline MySQL 8.0.34 host, production data volume/query plans, concurrent production load, host isolation, backup restore, or SMS delivery. Composer constraints are still resolved per CI run; a reviewed committed `composer.lock` and `composer install --locked` remain mandatory before merge/release. PR #86 remains Draft/open/unmerged and Issue #42 remains OPEN/BLOCKING. No deployment, hosting, DNS, merge or provider activation occurred.
