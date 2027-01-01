@@ -70,3 +70,8 @@ Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved
 - [Data Lifecycle and Privacy Controls](07-security/DATA-LIFECYCLE-AND-PRIVACY-CONTROLS.md) — Phase 1 data inventory, classification, purpose/access boundaries, retention/deletion, legal-hold, backup/restore and privacy evidence gates.
 
 - [Phase 1 Threat Model](07-security/PHASE-1-THREAT-MODEL.md) — preliminary STRIDE register for public intake, admin, media, SMS, shared hosting, CI and recovery risks; not runtime evidence.
+
+
+## Content governance
+
+- [Article technical-review governance — Issue #108](04-architecture/ARTICLE-TECHNICAL-REVIEW-GOVERNANCE.md): lifecycle, reviewer eligibility, revision binding, independent editorial approval, withdrawal, public visibility and release controls.
