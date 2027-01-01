@@ -36,12 +36,15 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('articles', ['id' => $id, 'status' => 'draft']);
         $this->assertStringNotContainsString('script', Article::query()->findOrFail($id)->content);
 
-        $this->configureReviewers($admin);
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/technical-review', [
+        $reviewer = $this->admin('technical-reviewer@example.test');
+        $this->configureReviewers($reviewer, $admin);
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
             'notes' => 'Technical claims checked against source material.',
         ])->assertCreated()->assertJsonPath('data.outcome', 'approved');
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/editorial-approval', ['outcome' => 'approved'])
+            ->assertStatus(409)->assertJsonPath('code', 'SEPARATE_EDITORIAL_APPROVER_REQUIRED');
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/publish')
             ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/editorial-approval', [
@@ -85,7 +88,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'content' => '<p>متن</p>', 'status' => 'draft',
         ]);
         $this->configureReviewers($admin);
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
@@ -99,7 +102,7 @@ final class ArticlePortfolioContentTest extends TestCase
         ])->assertOk()->assertJsonPath('data.slug', 'new-slug')
             ->assertJsonPath('data.status', 'draft');
 
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
@@ -245,7 +248,8 @@ final class ArticlePortfolioContentTest extends TestCase
     public function test_material_content_edit_invalidates_approvals_and_unpublishes_article(): void
     {
         $admin = $this->admin();
-        $this->configureReviewers($admin);
+        $reviewer = $this->admin('technical-reviewer-revision@example.test');
+        $this->configureReviewers($reviewer, $admin);
         $article = Article::query()->create([
             'title' => 'عنوان اولیه', 'slug' => 'revision-change', 'summary' => 'خلاصه',
             'content' => '<p>متن</p>', 'status' => 'draft',
@@ -277,7 +281,8 @@ final class ArticlePortfolioContentTest extends TestCase
     public function test_editorial_rejection_revokes_publication_and_hides_article(): void
     {
         $admin = $this->admin();
-        $this->configureReviewers($admin);
+        $reviewer = $this->admin('technical-reviewer-editorial@example.test');
+        $this->configureReviewers($reviewer, $admin);
         $article = Article::query()->create([
             'title' => 'مقاله تأییدشده', 'slug' => 'editorial-rejected',
             'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
@@ -331,12 +336,12 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
     }
 
-    private function configureReviewers(User $user): void
+    private function configureReviewers(User $technicalReviewer, User $editorialApprover): void
     {
         config([
             'content_review.public_articles_enabled' => true,
-            'content_review.technical_reviewer_user_ids' => [$user->id],
-            'content_review.editorial_approver_user_ids' => [$user->id],
+            'content_review.technical_reviewer_user_ids' => [$technicalReviewer->id],
+            'content_review.editorial_approver_user_ids' => [$editorialApprover->id],
         ]);
     }
 
@@ -353,10 +358,10 @@ final class ArticlePortfolioContentTest extends TestCase
         ])->save();
     }
 
-    private function admin(): User
+    private function admin(string $email = 'cms-admin@example.test'): User
     {
         return User::query()->create([
-            'name' => 'مدیر', 'email' => 'cms-admin@example.test', 'password' => Hash::make('test-password'),
+            'name' => 'مدیر', 'email' => $email, 'password' => Hash::make('test-password'),
             'role' => 'admin', 'is_active' => true,
         ]);
     }
