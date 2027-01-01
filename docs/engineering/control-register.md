@@ -286,3 +286,14 @@ A final readback found that the previous detached docs synchronization tree had 
 - Browser evidence: automated suite passed, but manual accessibility, 200% zoom, assistive-technology and owner/client G4 controls remain OPEN.
 - Live integration: NOT PROVEN by intercepted browser fixtures; Laravel/MySQL/Sanctum and persisted state evidence remain required.
 - Release/operations: #42 remains P0 BLOCKING; no Preview was found for this SHA and no Production activation occurred.
+
+
+
+## Execution protocol adoption and current evidence — 2027-01-01
+
+- Owner authorization now covers ordinary engineering and all non-Production branch/PR, CI, Preview and eligible Staging actions when the technical agent judges them correct and compliant. Explicit owner approval remains mandatory for Production-branch merge and Production release after successful Staging validation, defect closure, independent review and final product acceptance.
+- Project Rules, Development Workflow and Vercel Deployment Policy were updated to supersede the 2026-12-26 per-SHA pre-Production push/Preview approval restriction.
+- PR #110 branch current head at the governance update: `d571b868f1595895c9dc84893b258a43c60b21a5`; PR remains OPEN/DRAFT/UNMERGED and Sprint #94 remains OPEN/NOT ACCEPTED.
+- New admin request-list stale-response guard and Playwright regression are included. Exact-head CI has not been observed for the new candidate chain; prior green checks belong to earlier SHA `ded84461c3d0f2b1a645a56f995b93f4c7d13553` only.
+- No local test, Staging or live Laravel/MySQL/Sanctum integration result is claimed. Do not accept #109/#110 or close Sprint #94 until current exact-head CI, independent review, manual UX/accessibility and live integration evidence are complete.
+- Execution path follows M0–M7: baseline/governance; frontend acceptance; backend contract/reproducibility; CMS/content; live integration; security/operations; isolated Staging and final acceptance; Production only after explicit owner approval.
