@@ -27,7 +27,7 @@ The qualification decision must assess subject-matter competence, evidence authe
 
 ## 3. Revision-bound decision record
 
-Each decision is append-only and records article, exact revision fingerprint, reviewer account, qualification/evidence snapshot, outcome, decision notes and timestamp. Optional withdrawal timestamp is retained; withdrawal never deletes the original record.
+Each decision is append-only and records article, exact revision fingerprint, reviewer account, qualification/evidence snapshot, qualification-policy version, owner-approval reference, approver identity, outcome, decision notes and timestamp. Optional withdrawal timestamp is retained; withdrawal never deletes the original record.
 
 The revision fingerprint is SHA-256 over canonical material fields: title, slug, summary, sanitized body, category, media reference, SEO title and SEO description. Any material edit resets the article to draft, clears editorial approval and updates the current revision fingerprint. A previous review remains historical but cannot authorize publication.
 
