@@ -734,9 +734,9 @@ test("admin request list ignores stale responses when filters change during an i
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
   await filteredRequestStarted;
-  const mobileResults = page.locator(".admin-request-mobile-list");
-  await expect(mobileResults.getByText("نتیجه جدید")).toBeVisible();
+  const desktopResults = page.locator(".admin-request-table");
+  await expect(desktopResults.getByText("نتیجه جدید")).toBeVisible();
   releaseInitial();
-  await expect(mobileResults.getByText("نتیجه جدید")).toBeVisible();
-  await expect(mobileResults.getByText("نتیجه قدیمی")).toHaveCount(0);
+  await expect(desktopResults.getByText("نتیجه جدید")).toBeVisible();
+  await expect(desktopResults.getByText("نتیجه قدیمی")).toHaveCount(0);
 });

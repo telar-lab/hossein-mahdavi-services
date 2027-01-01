@@ -139,3 +139,7 @@ Exact-head frontend and repository CI are green, but Issue #109 remains OPEN / N
 Independent source review identified a concurrency gap in the admin request list: when a filter/history navigation starts a newer fetch while an earlier request is still pending, the older response could overwrite the newer result or clear its loading/error state. The dashboard and request-detail flows already guard stale responses, but the list did not.
 
 The source and Playwright regression are implemented in detached commit `10f3179e97a1d96a0ce85724f86e039cc026c5d5`, based on PR #110 head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`. The change adds monotonically increasing request-version protection, ignores stale success/error/finally completions, invalidates pending work on unmount, and tests that an older response cannot replace a newer filtered result. No local test or CI result is claimed. This commit is unreferenced and unpushed; exact-head Web/Browser/Documentation CI and source review are still required.
+
+### Candidate refinement — visible browser locator — 2027-01-01
+
+Source review of the Playwright configuration found that all three projects use desktop device profiles. The regression initially scoped its assertions to the mobile-only list, which is hidden at the configured desktop viewport. Corrected the test to scope assertions to the visible `.admin-request-table` container. This is a test reliability correction, not a product behavior change. The new candidate head is recorded by GitHub; exact-head CI remains pending.
