@@ -290,7 +290,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
         ]);
 
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
