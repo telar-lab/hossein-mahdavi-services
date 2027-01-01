@@ -40,3 +40,17 @@ test("service catalogue reads published CMS records and keeps unknown details un
   assert.doesNotMatch(home, /لوله‌کشی|نصب تأسیسات ساختمانی|building-installations/);
   assert.doesNotMatch(home, /services\.map/);
 });
+
+test("public service article and portfolio slug changes use permanent browser redirects", async () => {
+  const service = await readFile(new URL("../src/app/services/[slug]/page.tsx", import.meta.url), "utf8");
+  const article = await readFile(new URL("../src/app/blog/[slug]/page.tsx", import.meta.url), "utf8");
+  const portfolio = await readFile(new URL("../src/app/portfolio/[slug]/page.tsx", import.meta.url), "utf8");
+
+  assert.match(service, /permanentRedirect\("\/services\/"\+service\.redirect_to\)/);
+  assert.match(article, /permanentRedirect\("\/blog\/"\+item\.redirect_to\)/);
+  assert.match(portfolio, /permanentRedirect\("\/portfolio\/"\+project\.redirect_to\)/);
+  assert.match(service, /import \{notFound,permanentRedirect\} from "next\/navigation"/);
+  assert.match(article, /import \{notFound,permanentRedirect\} from "next\/navigation"/);
+  assert.match(portfolio, /import \{ notFound, permanentRedirect \} from "next\/navigation"/);
+});
+
