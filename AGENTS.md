@@ -89,11 +89,12 @@ Do not publish unapproved service areas, credentials, licenses, experience durat
 All eight current articles are L2 technical educational content; Articles 03 and 07 require heightened safety-language review. Do not claim expert review or publication approval unless the named qualified reviewer and exact-version approval are recorded in the review register.
 
 
-## 9. Vercel deployment approval gate — effective 2026-12-26
+## 9. Execution and Production release authorization — effective 2027-01-01
 
-- No new Vercel Preview or Production deployment may be initiated without explicit owner approval for the specific action, project, commit and target environment.
-- This includes Vercel API/CLI actions and Git pushes or PR updates on Vercel-connected branches whenever they may trigger an automatic deployment. Before such a push, verify that deployment creation is safely disabled. If this cannot be established, stop and obtain explicit owner approval before pushing.
-- Read-only inspection of existing deployments, logs and project state is allowed; inspection is not release authorization.
-- Alias, domain, DNS, project-setting, Production-branch and deployment-policy changes each require separate explicit owner approval. Do not infer permission from a general request to continue development.
-- GitHub Actions checks are CI evidence only. They are not Vercel deployments, Staging, Production, publication or release evidence.
-- Narrow owner authorization on 2026-12-26: the owner explicitly approved changing the existing Vercel project setting solely to disable automatic Preview deployments. The project-update API accepted the previewDeploymentsDisabled=true request; the project read endpoint does not expose this property, so independent read-back of that specific flag is unavailable through the current integration. This authorization does not permit any deployment, alias/DNS change, Production release or further Vercel settings change.
+The owner has delegated ordinary engineering and all non-Production execution to the technical agent when judged correct, safe, tested and compliant with the Engineering System and project Skills. This includes feature-branch pushes, PR updates, GitHub-hosted CI, Preview builds, documentation synchronization and Staging preparation/deployment/validation once Issue #42 prerequisites are satisfied.
+
+**Explicit owner approval is required for Production release only.** The Production branch remains frozen until Staging validation, defect closure, independent review and final product acceptance are complete. Before any Production-branch merge, Production deployment/promotion, domain/DNS/alias cutover, production data migration or live provider activation, present the exact SHA, target, action, evidence and rollback plan and obtain explicit owner approval.
+
+Preview and Staging are not Production. Keep them isolated, use synthetic data, preserve fail-closed flags, and do not expose unapproved content, public customer intake, private media, real customer data or live provider actions. GitHub Actions CI is evidence for the exact commit, not a deployment or acceptance. Previous green checks never carry forward to a new SHA.
+
+The 2027-01-01 standing authorization supersedes the 2026-12-26 per-SHA approval requirement for pre-Production pushes/Preview. See `docs/engineering/VERCEL-DEPLOYMENT-APPROVAL-POLICY.md`.
