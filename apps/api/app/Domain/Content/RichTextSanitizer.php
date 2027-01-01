@@ -103,7 +103,7 @@ final class RichTextSanitizer
     {
         $href = trim($href);
 
-        if ($href === '' || preg_match('/[\x00-\x20]/', $href) === 1 || str_starts_with($href, '//')) {
+        if ($href === '' || str_contains($href, '\\') || preg_match('/[\\x00-\\x20]/', $href) === 1 || str_starts_with($href, '//')) {
             return null;
         }
 
