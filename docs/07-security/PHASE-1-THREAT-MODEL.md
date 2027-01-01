@@ -122,3 +122,12 @@ Impact priority is preliminary and qualitative. It is not a likelihood score or 
 | Manual UX/accessibility acceptance | OPEN — G4 human checks remain |
 
 **Disposition:** This threat model is a preliminary design artifact. It does not claim that mitigations are implemented or tested, does not close Issue #42, and does not authorize backend runtime, hosting changes, provider activation, merge, Staging or Production.
+
+
+## Article publication integrity threats — Issue #108
+
+- Stale approval replay: technical review records bind to a SHA-256 fingerprint of material content. Material edits reset lifecycle to draft, clear editorial approval and mismatch the persisted revision hash.
+- Reviewer impersonation/qualification inflation: the application denies all technical decisions unless a separate eligibility register includes qualification evidence, policy version and explicit owner-approval reference. No administrator role alone grants reviewer eligibility; no reviewer is seeded.
+- Editorial/technical role conflation: publish requires both a current qualified technical decision and a separate editorial approval record.
+- Legacy bypass and indexing leakage: public list/detail/category and slug redirect target queries require current review + editorial evidence; legacy published rows without those controls remain excluded.
+- Audit/privacy: decision notes and qualification evidence are private/no-store and must not be copied into public DTOs or routine logs. Review history is append-only; any revocation is separately timestamped.
