@@ -133,3 +133,9 @@ Exact-head frontend and repository CI are green, but Issue #109 remains OPEN / N
 - Combined commit status API returned no legacy status contexts; the three completed workflow runs above are the CI evidence and must be cited as Actions runs, not as combined-status checks.
 - Frontend/API source comparison confirms the current request UI calls `/api/v1/admin/service-requests`, detail/history/status endpoints, `/api/v1/admin/services`, `/api/v1/admin/dashboard`, and `/api/v1/auth/admin/login`; these match the routes declared in the backend candidate. This is static contract alignment only, not a live integration test.
 - PR #110 remains OPEN/DRAFT/UNMERGED. Issue #109/#111 and Sprint #94 remain open/not accepted pending real Laravel/MySQL/Sanctum integration, manual visual/accessibility review and owner/client acceptance. No Staging or Production activation.
+
+## Stale request-list response regression — 2027-01-01
+
+Independent source review identified a concurrency gap in the admin request list: when a filter/history navigation starts a newer fetch while an earlier request is still pending, the older response could overwrite the newer result or clear its loading/error state. The dashboard and request-detail flows already guard stale responses, but the list did not.
+
+A detached remediation candidate based on PR #110 head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63` adds a monotonically increasing request version, ignores stale success/error/finally completions, invalidates pending work on unmount, and adds a Playwright regression that releases the older response after the newer filtered response. The candidate is `f06ad7371d9fe41c629edb26214ae74b4563a710` (unreferenced; not pushed). No local test or CI result is claimed. Keep this remediation pending until exact-head Web/Browser/Documentation CI and source review pass.

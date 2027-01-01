@@ -684,3 +684,59 @@ test("dashboard distinguishes no requests from an empty recent-request result", 
   await expect(page.getByText("در حال حاضر درخواست اخیری برای نمایش در دسترس نیست.")).toBeVisible();
   await expect(page.getByText("هنوز درخواستی ثبت نشده است.")).toHaveCount(0);
 });
+
+test("admin request list ignores stale responses when filters change during an in-flight request", async ({ page }) => {
+  let releaseInitial;
+  let initialStarted;
+  let filteredStarted;
+  const initialGate = new Promise((resolve) => { releaseInitial = resolve; });
+  const initialRequestStarted = new Promise((resolve) => { initialStarted = resolve; });
+  const filteredRequestStarted = new Promise((resolve) => { filteredStarted = resolve; });
+
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: adminIdentity }) }),
+  );
+  await page.route("**/api/v1/admin/services?per_page=100", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: [] }) }),
+  );
+  await page.route("**/api/v1/admin/service-requests?*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("status") === "reviewing") {
+      filteredStarted();
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          success: true,
+          data: [{ id: "newer", request_reference: "DG-NEW", full_name: "نتیجه جدید", phone: "09120000000", service_id: "10", service_title: "خدمت جدید", city: "ساری", area: "مرکز", status: "reviewing", created_at: "2027-01-01T08:00:00Z" }],
+          meta: { pagination: { page: 1, per_page: 10, total: 1, last_page: 1 } },
+        }),
+      });
+      return;
+    }
+    initialStarted();
+    await initialGate;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: [{ id: "old", request_reference: "DG-OLD", full_name: "نتیجه قدیمی", phone: "09121111111", service_id: "11", service_title: "خدمت قدیمی", city: "ساری", area: "مرکز", status: "new", created_at: "2026-12-01T08:00:00Z" }],
+        meta: { pagination: { page: 1, per_page: 10, total: 1, last_page: 1 } },
+      }),
+    });
+  });
+
+  await page.goto("/admin/requests");
+  await initialRequestStarted;
+  await page.evaluate(() => {
+    window.history.replaceState(null, "", "/admin/requests?status=reviewing&page=1&per_page=10");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
+  await filteredRequestStarted;
+  const mobileResults = page.locator(".admin-request-mobile-list");
+  await expect(mobileResults.getByText("نتیجه جدید")).toBeVisible();
+  releaseInitial();
+  await expect(mobileResults.getByText("نتیجه جدید")).toBeVisible();
+  await expect(mobileResults.getByText("نتیجه قدیمی")).toHaveCount(0);
+});

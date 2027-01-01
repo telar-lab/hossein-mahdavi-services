@@ -136,6 +136,11 @@ export default function AdminRequestsPage() {
   const [ready, setReady] = useState(false);
   const historyInitialized = useRef(false);
   const skipHistoryPush = useRef(false);
+  const requestVersion = useRef(0);
+
+  useEffect(() => () => {
+    requestVersion.current += 1;
+  }, []);
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -153,21 +158,23 @@ export default function AdminRequestsPage() {
   }, []);
 
   const load = useCallback(async () => {
+    const version = ++requestVersion.current;
     setLoading(true);
     setError("");
     try {
       const response = await adminApi<{ data: RequestRow[]; meta: { pagination: Pagination } }>(
         "/admin/service-requests?" + apiQuery(filters, page, perPage),
       );
+      if (version !== requestVersion.current) return;
       setItems(response.data);
       setPagination(response.meta.pagination);
       if (page > response.meta.pagination.last_page && response.meta.pagination.last_page > 0) {
         setPage(response.meta.pagination.last_page);
       }
     } catch (reason) {
-      setError(errorMessage(reason));
+      if (version === requestVersion.current) setError(errorMessage(reason));
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
   }, [filters, page, perPage]);
 
