@@ -170,3 +170,16 @@ The detailed Phase 1 inventory, purpose limitations, data classification, retent
 The preliminary STRIDE-oriented threat register is maintained in [Phase 1 Threat Model](./PHASE-1-THREAT-MODEL.md). It covers public intake, admin session/CSRF/authorization, PII/logging, rich-text XSS, content-media, redirects, idempotency, SMS abuse/provider reports, CI/supply chain, backups, runtime availability and the owner-confirmed shared cPanel boundary between Dama and Otragh.
 
 **Priority finding:** separate database names/users and document roots do not by themselves prove cross-project isolation if both apps execute under the same Unix/cPanel identity. Obtain non-secret evidence of process/filesystem/DB/cron isolation before Production. If adequate isolation cannot be demonstrated, fail closed and require another approved hosting boundary before Production. This is a risk gate, not a claim that the current host is compromised or that isolation has been verified.
+
+
+## Production administrator session configuration gate — 2027-01-01
+
+The API now applies a fail-closed guard to administrator CSRF bootstrap, login, logout, identity and protected admin routes. In Production these routes return a generic 503 until all of the following are explicitly configured and valid:
+
+- APP_KEY is present, APP_DEBUG is false, and APP_URL is HTTPS.
+- SESSION_DRIVER is database; SESSION_ENCRYPT and SESSION_SECURE_COOKIE are true.
+- SESSION_SAME_SITE is explicitly one of lax, strict or none; SESSION_LIFETIME is explicitly a positive integer.
+- CORS_ALLOWED_ORIGINS is an explicit list of exact HTTPS origins; wildcard origins, credentials and path-bearing origins are rejected.
+- SANCTUM_STATEFUL_DOMAINS is explicitly supplied with exact non-local hostnames; wildcard and localhost entries are rejected.
+
+The guard does not choose the actual origin/domain, SameSite mode or session lifetime. Those values depend on the verified frontend/backend deployment topology and owner-approved session policy; unset values keep Production administrator authentication unavailable. Non-Production development/test flows are unchanged. This source guard is not evidence that the actual AzarOnline host has been configured or verified; Issue #42 remains open until deployment evidence exists.

@@ -15,7 +15,7 @@ Laravel 13 / PHP 8.3+ API package for HM-SERVICE-001. The approved architecture 
 - Typed business settings with public visibility allowlist and private cache controls.
 - Notification settings/templates/recipients/history administration; recipient data is encrypted at rest and masked in responses. Verification/retry/resend/test-send remain fail-closed; no provider delivery is active.
 - Transactional admin mutation audit records route, field names and outcome only, not request payload values.
-- Admin CSRF bootstrap, login/logout/session identity endpoints. Login fails closed until an explicit environment rate-limit policy is supplied; credential failures are generic.
+- Admin CSRF bootstrap, login/logout/session identity endpoints. Login fails closed until an explicit environment rate-limit policy is supplied; credential failures are generic. Production admin auth/session routes also fail closed unless HTTPS APP_URL, secure encrypted database sessions, explicit session lifetime/SameSite, exact HTTPS CORS origins and explicit non-local Sanctum stateful domains are configured.
 
 ## Local verification
 
@@ -26,7 +26,7 @@ composer install
 composer test
 ```
 
-PHP 8.3+ is required. Exact-head PR #86 CI at `201dd71acbb3537d918401270109b6179837dd47`: **67 tests / 2,272 assertions passed** on PHP 8.4 against both SQLite and MySQL 8.0; Composer audit reported no security advisories for the resolved CI dependency set. CI currently resolves Composer constraints per run. A committed, reviewed `composer.lock` and clean `composer install --locked` verification remain mandatory before merge/release.
+PHP 8.3+ is required. PR #86 exact head `ab7fe13a5f031403a9dcd3722b57fd2440bc2471` passed Backend Quality #52955864571 and Documentation Quality #52955864581. PHP 8.4 and MySQL 8 each passed **68 tests / 2,278 assertions**. The committed `composer.lock` is validated and CI installs from it with `composer install`; `composer audit --locked` found no advisories.
 
 ## Deliberate non-claims and gates
 
