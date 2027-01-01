@@ -38,10 +38,13 @@ The Laravel API remains authoritative for publication state, active-service stat
 
 This integration does not approve content. The eight existing source-controlled educational articles remain Pending Technical Review in docs/01-product/DAMA-GOSTAR-ARTICLE-REVIEW-REGISTER-2026-12-25.md. L2 content requires a named qualified technical reviewer, claim/source/safety review, editorial/SEO review and content-owner approval for the exact version. Portfolio items require real evidence and publication permission. Detailed service catalogue and exact service capability claims remain client-approval dependencies.
 
-The CMS currently has a publish/unpublish/archive lifecycle but does not yet enforce a separate technical-review approval record in its schema. Therefore:
-1. Keep PUBLIC_CMS_CONTENT_ENABLED=false until the editorial approval workflow is enforced or exact approved content has been verified.
-2. Do not publish any of the eight pending articles or unapproved portfolio/service claims.
-3. Treat the CMS public read wiring as implemented code behind a default-off gate, not as permission to expose content.
+The canonical backend publication gate is now implemented in Draft PR #113. It adds canonical content revision hashes, append-only technical/editorial review events, separate empty-by-default technical-reviewer and editorial-approver allowlists, publish guards, and public article list/detail/category filters that require both approval hashes to match the current revision. The API also has a separate backend PUBLIC_ARTICLES_ENABLED=false default-off switch.
+
+Therefore:
+1. Keep PUBLIC_CMS_CONTENT_ENABLED=false and PUBLIC_ARTICLES_ENABLED=false until owner-approved reviewer qualification/authority and editorial authority are explicitly configured, all applicable Issue #42 runtime/privacy/security gates pass, and the content is accepted.
+2. Do not publish any of the eight pending articles or unapproved portfolio/service claims. Legacy published rows without current approvals are excluded from public API reads.
+3. The frontend sitemap consumes only filtered public API collections and remains disabled by the public indexing switch; no draft, stale, rejected or withdrawn article is emitted.
+4. Treat the CMS read wiring and backend approval gate as implemented candidates behind independent default-off switches, not as permission to expose content.
 
 ## Redirect coverage reconciliation — 2026-12-29
 
@@ -85,3 +88,10 @@ Fail-closed states:
 The settings endpoint's server-side response remains governed by `is_public` flags in Laravel. Address and WhatsApp visibility depend on their explicit settings flags. This integration does not make private settings public and does not activate the CMS flag.
 
 Exact-head verification for the settings integration is included in the successful PR #88 runs above. No live Laravel API request was executed because CI keeps `PUBLIC_CMS_CONTENT_ENABLED=false` and does not configure `API_BASE_URL`.
+
+
+## Revision-bound article publication gate reconciliation — 2027-01-01
+
+Draft PR #113 is now the canonical Issue #108 backend candidate. It uses separate owner-approved technical reviewer and editorial approver allowlists (both empty by default), immutable review events and exact-revision approval hashes. Editorial approval must be distinct from the technical reviewer. The Next.js article listing/detail/sitemap continue to consume only the public API collection; because the backend PUBLIC_ARTICLES_ENABLED and frontend PUBLIC_CMS_CONTENT_ENABLED switches remain false by default, the eight existing articles stay non-public.
+
+Frontend admin review UX is implemented separately in Draft PR #118. Its browser tests use mocked APIs and do not activate either public flag. PR #117 was closed as a superseded duplicate architecture; do not use its API/schema contract.
