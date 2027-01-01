@@ -27,3 +27,10 @@
 - Internal staff notifications are not enqueued until staff recipients are verified and enabled. SMS provider credentials, line, template approval and cost controls remain client-owned operational dependencies.
 - Privacy/legal retention, legal hold, backup expiry, RPO/RTO, host Node/Passenger/worker capability, and Dama/Otragh process/filesystem isolation remain Issue #42 gates.
 - Customer request attachments, public reference lookup, marketing/bulk SMS and Production deployment remain excluded/prohibited.
+
+
+## 9. Article technical-review gate — Issue #108 (implementation candidate)
+
+The article publication workflow now includes a fail-closed technical-review eligibility register, append-only revision-bound review history, separate editorial approval and publish guard. Reviewer decisions are permitted only when a reviewer eligibility row includes qualification/evidence, policy version and owner-approval reference. No reviewer is preconfigured. Material edits reset the article to draft and invalidate the previous revision hash and editorial approval. Public API listing, detail, category and redirect target queries exclude legacy/unapproved articles without a current matching technical review and editorial approval.
+
+The implementation candidate is on Draft PR #TBD, stacked on PR #86. CI and independent review are required before this slice can be considered accepted. The eight existing educational articles remain non-public. This work does not enable the public CMS or close Issue #42.
