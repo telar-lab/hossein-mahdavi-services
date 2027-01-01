@@ -24,7 +24,7 @@ final class ArticleController
     public function publicIndex(Request $request): JsonResponse
     {
         $validated = $this->query($request, ['page', 'per_page', 'search', 'sort_by', 'sort_direction', 'category_id', 'published_from', 'published_to'], ['published_at', 'title', 'updated_at']);
-        $builder = Article::query()->with('category')->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now());
+        $builder = Article::query()->with('category')->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')));
         $this->applyFilters($builder, $validated, true);
 
         $page = $builder->orderBy($validated['sort_by'] ?? 'published_at', $validated['sort_direction'] ?? 'desc')
@@ -41,7 +41,7 @@ final class ArticleController
     public function publicShow(string $slug): JsonResponse
     {
         $article = Article::query()->with('category')->where('slug', $slug)
-            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->first();
+            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')))->first();
 
         if ($article === null) {
             $redirect = SlugRedirect::query()->where('resource_type', 'article')->where('old_slug', $slug)->first();
@@ -61,7 +61,7 @@ final class ArticleController
     public function publicCategories(): JsonResponse
     {
         $categories = ArticleCategory::query()->where('is_active', true)
-            ->whereHas('articles', fn (Builder $query) => $query->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now()))
+            ->whereHas('articles', fn (Builder $query) => $query->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $review) => $review->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at'))))
             ->orderBy('display_order')->orderBy('name')->get(['name', 'slug']);
 
         return response()->json(['success' => true, 'data' => $categories->values()]);
@@ -106,6 +106,8 @@ final class ArticleController
         if ($data instanceof JsonResponse) return $data;
 
         $article = Article::query()->create([...$data, 'status' => 'draft', 'published_at' => null]);
+        $article->current_revision_hash = $this->revisionHash($article);
+        $article->save();
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->load('category'))], 201);
     }
 
@@ -126,12 +128,14 @@ final class ArticleController
 
         $beforeRevision = $this->revisionHash($article);
         $article->fill($data);
-        if (!hash_equals($beforeRevision, $this->revisionHash($article))) {
+        $afterRevision = $this->revisionHash($article);
+        if (!hash_equals($beforeRevision, $afterRevision)) {
             $article->status = 'draft';
             $article->published_at = null;
             $article->editorial_approved_at = null;
             $article->editorial_approved_by_user_id = null;
         }
+        $article->current_revision_hash = $afterRevision;
         $article->save();
         return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
     }
@@ -181,6 +185,7 @@ final class ArticleController
             $article = Article::query()->lockForUpdate()->findOrFail($id);
             if ($article->status !== 'pending_technical_review') return $this->error('Article is not awaiting technical review.', 'CONFLICT', 409);
             $hash = $this->revisionHash($article);
+            $article->current_revision_hash = $hash;
             ArticleTechnicalReview::query()->create([
                 'article_id' => $article->id,
                 'reviewer_user_id' => $reviewerId,
@@ -332,7 +337,7 @@ final class ArticleController
     {
         return ArticleTechnicalReview::query()->where('article_id', $article->id)
             ->where('outcome', 'approved')->whereNull('revoked_at')
-            ->where('content_revision_hash', $this->revisionHash($article))
+            ->where('content_revision_hash', $this->revisionHash($article))->where('content_revision_hash', $article->current_revision_hash)
             ->whereHas('eligibility', fn (Builder $query) => $query->where('is_active', true)->whereNotNull('approved_at'))
             ->exists();
     }
