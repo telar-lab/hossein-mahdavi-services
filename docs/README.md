@@ -40,3 +40,11 @@ The project was designed in conversation before this repository was created. Som
 - [Current Engineering Handoff](handoff/current.md) — portable current state, dependencies and next safe actions.
 
 Central standard: Telar Otragh Lab Engineering System v1.0.0, immutable approved baseline 66d6cc02784a8145c165dcae26908dd74da2dedc (Approved baseline — untagged). The initial project-local adoption records were merged through PR #46. Conformance remains PARTIAL until an independent follow-up audit and verification of applicable controls.
+
+
+## Central Agent Operating and Continuous Development Standards
+
+- [POL-20 v1.1.0 — Agent Operating, Documentation-First and API Efficiency](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md).
+- [ACDP-01 — Autonomous Continuous Development Protocol](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md).
+- [Mandatory agent-operating-protocol Skill v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/skills/agent-operating-protocol/SKILL.md).
+- Project adoption is recorded in AGENTS.md, Project Profile, Current Handoff, Control Register and Event Log. The central policy does not replace signed client scope or local release controls.
