@@ -97,4 +97,67 @@ final class AuthSessionTest extends TestCase
             'password' => 'a-strong-test-password',
         ])->assertUnauthorized()->assertJsonPath('message', 'The supplied credentials are invalid.');
     }
+
+    public function test_production_admin_auth_fails_closed_when_session_security_is_not_explicitly_configured(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        config([
+            'security.admin_session_lifetime_explicit' => false,
+            'security.admin_cors_origins_explicit' => false,
+            'security.admin_stateful_domains_explicit' => false,
+        ]);
+
+        $this->get('/api/v1/auth/csrf-cookie')
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'SECURITY_CONFIGURATION_REQUIRED');
+    }
+
+    public function test_production_admin_auth_accepts_explicit_secure_session_and_exact_origins(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        $this->configureProductionAdminSession();
+
+        $this->get('/api/v1/auth/csrf-cookie')->assertNoContent();
+    }
+
+    public function test_production_admin_auth_rejects_wildcard_cors_origins(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        $this->configureProductionAdminSession();
+        config(['cors.allowed_origins' => ['*']]);
+
+        $this->get('/api/v1/auth/csrf-cookie')
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'SECURITY_CONFIGURATION_REQUIRED');
+    }
+
+    public function test_production_admin_auth_rejects_insecure_session_cookie(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        $this->configureProductionAdminSession();
+        config(['session.secure' => false]);
+
+        $this->get('/api/v1/auth/csrf-cookie')
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'SECURITY_CONFIGURATION_REQUIRED');
+    }
+
+    private function configureProductionAdminSession(): void
+    {
+        config([
+            'app.debug' => false,
+            'app.url' => 'https://api.example.test',
+            'session.driver' => 'database',
+            'session.encrypt' => true,
+            'session.secure' => true,
+            'session.same_site' => 'lax',
+            'session.lifetime' => 60,
+            'security.admin_session_lifetime_explicit' => true,
+            'security.admin_cors_origins_explicit' => true,
+            'security.admin_stateful_domains_explicit' => true,
+            'cors.allowed_origins' => ['https://admin.example.test'],
+            'sanctum.stateful' => ['admin.example.test'],
+        ]);
+    }
+
 }
