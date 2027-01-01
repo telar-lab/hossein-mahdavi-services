@@ -290,3 +290,14 @@ A final readback found that the previous detached docs synchronization tree had 
 - PR #110 remains OPEN/DRAFT/UNMERGED; Sprint #94 remains OPEN/NOT ACCEPTED. #109 is not accepted without live Laravel/MySQL/Sanctum integration and persistence evidence. #111/#112 still require manual rendered/accessibility/content review and owner/client G4. No merge or deployment.
 ### Dependency verification
 The exact tested SHA passed dependency installation and `npm audit --audit-level=high` with 0 vulnerabilities. The nested lock graph is pinned to minimatch 11.0.31, @isaacs/nonrecursive-glob-match 1.1.14 and brace-expansion 5.1.6; root minimatch 3.1.5 remains unchanged. The source suite (66/66) includes the lock graph regression assertion. This closes the previously reported audit finding for this exact dependency graph; continue routine audit on subsequent lockfile changes.
+
+
+
+## Execution protocol adoption and current evidence — 2027-01-01
+
+- Owner authorization now covers ordinary engineering and all non-Production branch/PR, CI, Preview and eligible Staging actions when the technical agent judges them correct and compliant. Explicit owner approval remains mandatory for Production-branch merge and Production release after successful Staging validation, defect closure, independent review and final product acceptance.
+- Project Rules, Development Workflow and Vercel Deployment Policy were updated to supersede the 2026-12-26 per-SHA pre-Production push/Preview approval restriction.
+- PR #110 branch current head at the governance update: `d571b868f1595895c9dc84893b258a43c60b21a5`; PR remains OPEN/DRAFT/UNMERGED and Sprint #94 remains OPEN/NOT ACCEPTED.
+- New admin request-list stale-response guard and Playwright regression are included. Exact-head CI has not been observed for the new candidate chain; prior green checks belong to earlier SHA `ded84461c3d0f2b1a645a56f995b93f4c7d13553` only.
+- No local test, Staging or live Laravel/MySQL/Sanctum integration result is claimed. Do not accept #109/#110 or close Sprint #94 until current exact-head CI, independent review, manual UX/accessibility and live integration evidence are complete.
+- Execution path follows M0–M7: baseline/governance; frontend acceptance; backend contract/reproducibility; CMS/content; live integration; security/operations; isolated Staging and final acceptance; Production only after explicit owner approval.
