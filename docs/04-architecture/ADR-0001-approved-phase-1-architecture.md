@@ -26,7 +26,7 @@ The approved architecture is:
 | Database | MySQL 8 |
 | API | REST JSON, version prefix `/api/v1` |
 | Authentication | Laravel Sanctum |
-| Target hosting direction | AzarOnline cPanel |
+| Hosting provider / plan | Not finally selected; same provider company as Otragh is a candidate, but another provider is also permitted. Dama's account, plan and server are independently selected. |
 
 Public pages must return meaningful crawlable HTML. Admin and private request data must be dynamically served, authenticated, and excluded from public caching. The backend remains the authority for validation, authorization, persistence, and business rules.
 
@@ -43,7 +43,7 @@ Public pages must return meaningful crawlable HTML. Admin and private request da
 
 ## Deployment verification (not architecture reconsideration)
 
-Before deployment on the purchased AzarOnline cPanel plan, verify and record:
+Before deployment, independently select and verify Dama Gostar's actual provider, plan and hosting environment. The provider company may be the same company used for Otragh or a different company. Do not infer shared account/server/resources from provider identity. Verify and record:
 - Supported PHP 8.4 and Composer availability.
 - MySQL 8 availability and actual server version.
 - Node.js version and persistent Next.js process/application-manager support.
