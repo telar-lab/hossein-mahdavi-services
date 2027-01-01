@@ -48,7 +48,7 @@ test("public service article and portfolio slug changes use permanent browser re
 
   assert.match(service, /permanentRedirect\("\/services\/"\+service\.redirect_to\)/);
   assert.match(article, /permanentRedirect\("\/blog\/"\+item\.redirect_to\)/);
-  assert.match(portfolio, /permanentRedirect\("\/portfolio\/"\+project\.redirect_to\)/);
+  assert.match(portfolio, /permanentRedirect\("\/portfolio\/" \+ project\.redirect_to\)/);
   assert.match(service, /import \{notFound,permanentRedirect\} from "next\/navigation"/);
   assert.match(article, /import \{notFound,permanentRedirect\} from "next\/navigation"/);
   assert.match(portfolio, /import \{ notFound, permanentRedirect \} from "next\/navigation"/);
