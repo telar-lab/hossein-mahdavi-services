@@ -1899,7 +1899,96 @@ paths:
                         reviewer: { type: object, properties: { id: { type: string }, name: { type: [string, 'null'] } } }
                         qualification_snapshot: { type: string }
                         qualification_evidence_reference: { type: string }
-                        content_revision: { type: string, pattern: '^[a-f0-9]{64}    post:
+                        content_revision: { type: string, minLength: 64, maxLength: 64 }
+                        outcome: { type: string, enum: [approved, changes_required] }
+                        decision_notes: { type: string }
+                        decided_at: { type: string, format: date-time }
+                        revoked_at: { type: [string, 'null'], format: date-time }
+                        is_current: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+    post:
+      tags: [Admin Content]
+      operationId: recordAdminArticleTechnicalReview
+      summary: Record a qualified technical decision for the current article revision
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [outcome, decision_notes]
+              properties:
+                outcome: { type: string, enum: [approved, changes_required] }
+                decision_notes: { type: string, minLength: 10, maxLength: 5000 }
+      responses:
+        '200':
+          description: Review decision recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticleEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /api/v1/admin/articles/{id}/technical-reviews/{reviewId}/withdraw:
+    post:
+      tags: [Admin Content]
+      operationId: withdrawAdminArticleTechnicalReview
+      summary: Withdraw a technical decision by its original reviewer
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - name: reviewId
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Review withdrawn and article returned to draft.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticleEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/v1/admin/articles/{id}/editorial-approval:
+    post:
+      tags: [Admin Content]
+      operationId: approveAdminArticleEditorially
+      summary: Record separate editorial approval after current technical approval
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Editorial approval recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminArticleEnvelope' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/v1/admin/articles/{id}/publish:
+    post:
       tags: [Admin Content]
       operationId: publishAdminArticle
       summary: Publish an approved article
