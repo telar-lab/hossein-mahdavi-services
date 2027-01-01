@@ -59,7 +59,7 @@ final class ArticleController
     public function publicShow(string $slug): JsonResponse
     {
         if (! config('content_review.public_articles_enabled', false)) {
-            return $this->error('Article not found.', 'NOT_FOUND', 404, false);
+            return $this->error('Article not found.', 'NOT_FOUND', 404, false)->header('Cache-Control', 'no-store');
         }
 
         $article = Article::query()->with('category')->where('slug', $slug)
