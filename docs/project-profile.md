@@ -128,3 +128,13 @@ This profile is not a client acceptance record, production readiness declaration
 - Canonical execution records remain Issues, PRs, CI and project-local registers in this repository. Notion is the portfolio/continuity view, not a second task tracker.
 - Phase 1 remains active and quality-first. Issue #42 (runtime/privacy/security/hosting), #76 (delivery roadmap), #94 (frontend sprint) and #105 (requirement-to-evidence matrix) remain open at the latest live check.
 - No fixed Production date or client acceptance is inferred. Staging and Production remain separate release gates.
+
+
+## 10. Central ACDP adoption — 2027-01-01
+
+- Central Engineering System main: ca739da3de1b0d6511ea3a7702ba88357a8af22f.
+- POL-20 v1.1.0 file SHA: de2aa6a203c32404288ffc61fc7a0240ba5c7e67.
+- ACDP-01 v1.0.0 file SHA: bc8397f88542a980b5a0e93bc3b63091699a4067.
+- Mandatory agent-operating-protocol Skill v1.1.0 file SHA: 2618914b10374c71bfc020b2a96562df57b360f2.
+- Local adoption is proposed in the current project PR and is not complete until exact-head GitHub-hosted Documentation Quality, merge and post-merge verification succeed.
+- Immutable approved baseline v1.0.0 remains 66d6cc02784a8145c165dcae26908dd74da2dedc; the current main SHA above is a live operating reference, not a tagged release.
