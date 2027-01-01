@@ -52,6 +52,7 @@ function AdminShell({ identity, children }: Readonly<{ identity: AdminIdentity; 
   const pathname = usePathname();
   const router = useRouter();
   const [logoutError, setLogoutError] = useState("");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   async function logout() {
     setLogoutError("");
@@ -67,8 +68,9 @@ function AdminShell({ identity, children }: Readonly<{ identity: AdminIdentity; 
         <Image className="admin-brand-mark" src="/brand/dama-gostar-emblem.jpeg" alt="" width={42} height={42} />
         <span><strong>دما گستر</strong><small>فضای مدیریت</small></span>
       </div>
-      <nav className="admin-nav" aria-label="ناوبری مدیریت">
-        {nav.map((item) => <Link href={item.href} key={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>)}
+      <button className="admin-nav-toggle" type="button" aria-controls="admin-primary-navigation" aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? "بستن منو" : "نمایش منو"}</button>
+      <nav id="admin-primary-navigation" className={`admin-nav${mobileNavOpen ? " is-open" : ""}`} aria-label="ناوبری مدیریت">
+        {nav.map((item) => <Link href={item.href} key={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setMobileNavOpen(false)}>{item.label}</Link>)}
       </nav>
       <div className="admin-sidebar-footer">
         <span>{identity.name}</span>

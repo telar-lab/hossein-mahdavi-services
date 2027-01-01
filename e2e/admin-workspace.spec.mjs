@@ -66,7 +66,6 @@ test("authenticated admin sees the private dashboard and can end the session", a
 
   await page.goto("/admin");
   await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
   await expect(page.getByText("مدیر سامانه").first()).toBeVisible();
   await page.getByRole("button", { name: "خروج امن" }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);
@@ -234,6 +233,10 @@ test("every authenticated admin module renders its initial state with isolated A
     } else {
       await expect(page.getByText(adminModule.ready, { exact: false }).first()).toBeVisible();
     }
+    const mobileToggle = page.getByRole("button", { name: "نمایش منو" });
+    await expect(mobileToggle).toBeVisible();
+    await expect(mobileToggle).toHaveAttribute("aria-expanded", "false");
+    await mobileToggle.click();
     await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
     await expect(page.locator(".site-header, .site-footer")).toHaveCount(0);
     await expect(page.locator('[role="alert"]').filter({ hasText: /\S/ })).toHaveCount(0);
@@ -740,3 +743,28 @@ test("admin request list ignores stale responses when filters change during an i
   await expect(desktopResults.getByText("نتیجه جدید")).toBeVisible();
   await expect(desktopResults.getByText("نتیجه قدیمی")).toHaveCount(0);
 });
+
+
+test("admin primary navigation is disclosed on mobile and closes after route selection", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mockAdminWorkspaceApi(page);
+  await page.goto("/admin");
+
+  const toggle = page.getByRole("button", { name: "نمایش منو" });
+  const navigation = page.getByRole("navigation", { name: "ناوبری مدیریت" });
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toBeHidden();
+
+  await toggle.click();
+  await expect(page.getByRole("button", { name: "بستن منو" })).toHaveAttribute("aria-expanded", "true");
+  await expect(navigation).toBeVisible();
+  const requestsLink = navigation.locator('a[href="/admin/requests"]');
+  await expect(requestsLink).toHaveCount(1);
+  await expect(requestsLink).toHaveAttribute("href", "/admin/requests");
+  await requestsLink.click();
+  await page.waitForURL("**/admin/requests");
+  await expect(page.getByRole("button", { name: "نمایش منو" })).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toBeHidden();
+});
+
