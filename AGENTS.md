@@ -60,3 +60,12 @@ Every PR must state:
 - Security/privacy considerations
 - Documentation updated
 - Deployment impact and rollback considerations
+
+## 8. Company project operations — POL-21 (2027-01-01)
+- Company standard: [POL-21 — Project Operations & Portfolio Management](https://github.com/telar-lab/engineering-system/blob/main/docs/34-project-operations-management.md).
+- Company Portfolio record: https://app.notion.com/p/448b73a448ec8131b7a4fa4e6abf6485.
+- GitHub Project execution board: NOT CREATED / NOT VERIFIED; follow central Engineering System Issue #58: https://github.com/telar-lab/engineering-system/issues/58.
+- GitHub Issues/PRs/Actions remain the canonical execution and evidence sources. Notion is a management summary and continuity surface; do not duplicate technical tasks there.
+- Use async daily updates on the relevant Issue/PR (verified outcome, next action, blocker); weekly planning and a two-week iteration review are company defaults unless a more specific project plan supersedes them.
+- Client status reports must be derived from signed scope, current Issues/PRs and exact-SHA QA evidence. Do not infer completion from merged code, route existence or Issue closure. Do not publish a progress percentage without approved deliverable weights and evidence.
+- Scope, cost, dates, content publication, Staging/Production and client acceptance remain subject to existing project/client approval boundaries.
