@@ -254,3 +254,8 @@ A previously resolved requirement is now made explicit across Database Design, A
 - The owner-accepted homepage baseline on PR #79 was amended to point to the later transactional-SMS scope decision without changing the approved visual baseline.
 - Provider procurement, credentials, sender-line activation, live sends, backend/worker implementation and release remain gated by Issue #42.
 - This is a documentation/governance reconciliation only; no runtime implementation, purchase, live SMS, merge or deployment occurred.
+
+
+## First administrator bootstrap candidate — 2027-01-01
+
+Issue #92 is implemented as a non-production-only, default-off Artisan command candidate in the rebased successor PR. It requires `ADMIN_BOOTSTRAP_ENABLED=true`, accepts exactly one unique email or phone identifier, enforces canonical phone syntax (7–15 digits, optional leading plus), requires a 14-character mixed-case/numeric/symbol password through hidden prompts, refuses if any administrator exists, and uses a MySQL named lock plus transactional recheck to serialize first-account creation. No account was created, no credentials were handled, and no environment/host/Production setting was changed. Exact-head PHP/MySQL/Docs CI and independent security review remain required.

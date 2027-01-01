@@ -9,7 +9,7 @@ Phase 1 has one Administrator account for Hossein. Public visitors do not authen
 
 ## 2. Administrator account lifecycle
 
-Create the first administrator through a secure deployment command or controlled administrative process. Do not expose public signup and do not ship a fixed default password. Require a strong unique password. Account recovery must use a secure verified process; never reveal whether an account identifier exists.
+Create the first administrator through a secure deployment command or controlled administrative process. Do not expose public signup and do not ship a fixed default password. Require a strong unique password. Account recovery must use a secure verified process; never reveal whether an account identifier exists. The current non-Production candidate is `php artisan admin:create-first`, disabled by default and guarded by `ADMIN_BOOTSTRAP_ENABLED=true`; it accepts one unique email or phone identifier and a hidden, confirmed password of at least 14 characters with uppercase/lowercase, numeric and symbol characters. It refuses to run in Production or when any administrator exists. Disable the flag immediately after a deliberate non-production run. This command has not been run against any live database and is not an approved Production provisioning procedure.
 
 Optional MFA is strongly recommended for the administrator and should be assessed before Production.
 
@@ -39,7 +39,7 @@ No bearer token, session secret or password hash is returned. Cookie names and a
 
 ## 4. Passwords and login protection
 
-Use Argon2id or a supported secure password hash. Enforce a strong minimum length (proposed 12 characters) and reject common/compromised passwords where feasible. Rate-limit login by identifier and IP. A proposed initial threshold is 5 failures per 15 minutes, tuned to reduce brute force without enabling easy denial of service through account lockout.
+Use Argon2id or a supported secure password hash. The bootstrap command enforces at least 14 characters, uppercase/lowercase letters, a number and a symbol; reject common/compromised passwords where feasible. Rate-limit login by identifier and IP. A proposed initial threshold is 5 failures per 15 minutes, tuned to reduce brute force without enabling easy denial of service through account lockout.
 
 Use generic login errors and avoid account enumeration.
 

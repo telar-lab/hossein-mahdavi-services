@@ -35,3 +35,8 @@ PHP 8.3+ is required. Exact-head PR #86 CI at `201dd71acbb3537d918401270109b6179
 - Numeric login thresholds are deliberately unset in `.env.example`; sign-in returns 503 until the owner-approved values are configured.
 - Host process/filesystem isolation, Node/Passenger/worker feasibility, private storage, legal basis, retention/legal hold, RPO/RTO and restore evidence remain Issue #42 gates.
 - Customer request-image attachments, public reference lookup, marketing/bulk SMS and Production deployment remain excluded/prohibited.
+
+
+## First administrator bootstrap
+
+The interactive command `php artisan admin:create-first` is disabled by default and is forbidden in Production. It requires the temporary environment opt-in `ADMIN_BOOTSTRAP_ENABLED=true`, refuses to run when any administrator exists, and accepts exactly one unique email or phone identifier. Phone numbers must use 7–15 digits with an optional leading plus sign. The password is collected only through hidden prompts, must be at least 14 characters with uppercase/lowercase letters, a number and a symbol, and is hashed with Laravel's configured hasher. The password is never accepted through argv or environment variables and is never printed or logged. Disable the flag immediately after the deliberate one-time operation. This PR does not create an account or authorize Production provisioning.
