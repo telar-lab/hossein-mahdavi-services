@@ -98,7 +98,7 @@ Separate human approval remains required for Production, DNS, spend, access/secr
 
 ## ACDP-01 — Continuous development checkpoint
 
-The project follows [ACDP-01](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md) under [POL-20 v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md).
+The project follows [ACDP-01](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md) under [POL-20 v1.1.0](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md). Local adoption merged via [PR #123](https://github.com/telar-lab/hossein-mahdavi-services/pull/123) at `69f6ad99eab9cff51542949d2a88eb9dc8f59f13`; exact-head Documentation Quality #53161040864 and post-merge #53161222662 both PASS. This does not declare overall project conformance or Production readiness.
 
 - Reconcile current GitHub state before resuming; dated snapshots are not live truth.
 - After each completed or triaged item, select the next Ready/unblocked item in the approved queue. Do not stop after one Issue/PR/Sprint or wait for repeated “continue” instructions.
