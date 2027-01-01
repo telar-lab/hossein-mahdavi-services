@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {notFound,redirect} from "next/navigation";
+import {notFound,permanentRedirect} from "next/navigation";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {getPublicService,getPublicSitePresentation,plainText} from "@/lib/public-content";
@@ -24,7 +24,7 @@ export default async function ServiceDetailPage({params,searchParams}:Props){
  if(reviewRequested&&!review)notFound();
  const [service,site]=await Promise.all([review?Promise.resolve(serviceDrafts.find(x=>x.slug===slug)??null):getPublicService(slug),getPublicSitePresentation()]);
  if(!service)notFound();
- if("redirect_to" in service)redirect("/services/"+service.redirect_to);
+ if("redirect_to" in service)permanentRedirect("/services/"+service.redirect_to);
  const isDraft=isServiceDraft(service);
  return <div className="container page-wrap dg-services-page">
   <Breadcrumbs items={[{label:"خانه",href:"/"},{label:"خدمات",href:review?"/services?review=1":"/services"},{label:service.title}]}/>
