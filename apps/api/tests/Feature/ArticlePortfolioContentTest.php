@@ -390,6 +390,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->getJson('/api/v1/services/service-old')
             ->assertStatus(301)
             ->assertHeader('Location', '/api/v1/services/service-new')
+            ->assertHeader('Cache-Control', 'no-store')
             ->assertJsonPath('data.redirect_to', 'service-new');
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
@@ -417,7 +418,43 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->getJson('/api/v1/portfolio/project-old')
             ->assertStatus(301)
             ->assertHeader('Location', '/api/v1/portfolio/project-new')
+            ->assertHeader('Cache-Control', 'no-store')
             ->assertJsonPath('data.redirect_to', 'project-new');
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/portfolio/'.$project->id.'/unpublish')->assertOk();
+        $this->getJson('/api/v1/portfolio/project-old')->assertNotFound();
+    }
+
+    public function test_article_redirect_requires_current_approval_and_is_not_cacheable(): void
+    {
+        $admin = $this->admin();
+        $article = Article::query()->create([
+            'title' => 'مقاله نمونه', 'slug' => 'article-old', 'summary' => 'خلاصه',
+            'content' => '<p>متن اولیه</p>', 'status' => 'draft',
+        ]);
+        $this->approveArticleForPublicRead($article);
+        $article->forceFill(['status' => 'published', 'published_at' => now()])->save();
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
+            'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
+            'content' => '<p>متن اولیه</p>',
+        ])->assertOk()->assertJsonPath('data.slug', 'article-new');
+        $this->getJson('/api/v1/articles/article-old')->assertNotFound();
+
+        $article = $article->fresh();
+        $this->approveArticleForPublicRead($article);
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertOk()->assertJsonPath('data.status', 'published');
+        $this->getJson('/api/v1/articles/article-old')
+            ->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/articles/article-new')
+            ->assertHeader('Cache-Control', 'no-store');
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
+            'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
+            'content' => '<p>متن اصلاح‌شده</p>',
+        ])->assertOk();
+        $this->getJson('/api/v1/articles/article-old')->assertNotFound();
     }
 
     public function test_redirect_slug_collision_rolls_back_new_service_creation(): void
