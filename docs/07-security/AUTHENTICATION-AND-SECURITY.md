@@ -39,7 +39,7 @@ No bearer token, session secret or password hash is returned. Cookie names and a
 
 ## 4. Passwords and login protection
 
-Use Argon2id or a supported secure password hash. Enforce a strong minimum length (proposed 12 characters) and reject common/compromised passwords where feasible. Rate-limit login by identifier and IP. A proposed initial threshold is 5 failures per 15 minutes, tuned to reduce brute force without enabling easy denial of service through account lockout.
+Use Argon2id or a supported secure password hash. The bootstrap command enforces at least 14 characters, uppercase/lowercase letters, a number and a symbol; reject common/compromised passwords where feasible. Rate-limit login by identifier and IP. A proposed initial threshold is 5 failures per 15 minutes, tuned to reduce brute force without enabling easy denial of service through account lockout.
 
 Use generic login errors and avoid account enumeration.
 
