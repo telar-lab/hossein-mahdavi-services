@@ -212,3 +212,6 @@ The backend public article endpoints have a separate `PUBLIC_ARTICLES_ENABLED=fa
 ### Redirect resolution
 
 Service, Article and Portfolio slug changes use a resource-scoped one-hop redirect to a stable target ID. The rename and redirect record are committed atomically. Current slugs take precedence; old slugs redirect only when the target is publicly eligible. Reusing the same resource's old slug removes its obsolete alias; a slug reserved by another resource's redirect returns `409 SLUG_REDIRECT_CONFLICT`. See `SLUG-REDIRECT-LIFECYCLE.md`.
+
+
+Redirect responses are non-cacheable (`Cache-Control: no-store`) because publication eligibility can change; ineligible targets return a non-cacheable 404.
