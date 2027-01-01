@@ -79,3 +79,12 @@ See docs/engineering/dependencies.md and docs/engineering/control-register.md. K
 5. Refresh the Project Status, Document Transfer Register and handoff after those dependency PRs merge.
 
 Separate human approval remains required for Production, DNS, spend, access/secrets, destructive data operations, client communications and contract/policy decisions reserved to the client.
+
+
+## CI runner policy correction — 2027-01-01
+
+- Central POL-19 v1.1.0 / GHU-11 requires GitHub-hosted standard runners only.
+- Dama's former Documentation Quality run #53159728984 was queued with runner_id=0 on the old self-hosted labels. It is NOT VERIFIED and must not be treated as a check result.
+- Corrective PR #121 merged to main at `3a8a08e9607aecaf4f9dddcae3457be5d4bfd141`; `.github/workflows/docs-quality.yml` now uses `ubuntu-24.04` while preserving all validation steps. Exact PR #121 head run #53160456013 passed: four unit tests and docs validator.
+- Project-local CI inventory: [docs/engineering/github-usage.md](../engineering/github-usage.md).
+- This POL-21 adoption PR must be validated again on its exact new head using the updated GitHub-hosted workflow; the old queued run is not evidence.
