@@ -319,6 +319,10 @@ class OpenApiContractTests(unittest.TestCase):
             "/api/v1/admin/portfolio/{id}/images/{imageId}": {"patch", "delete"},
             "/api/v1/admin/articles": {"get", "post"},
             "/api/v1/admin/articles/{id}": {"get", "patch"},
+            "/api/v1/admin/articles/{id}/submit-for-technical-review": {"post"},
+            "/api/v1/admin/articles/{id}/technical-reviews": {"get", "post"},
+            "/api/v1/admin/articles/{id}/technical-reviews/{reviewId}/withdraw": {"post"},
+            "/api/v1/admin/articles/{id}/editorial-approval": {"post"},
             "/api/v1/admin/articles/{id}/publish": {"post"},
             "/api/v1/admin/articles/{id}/unpublish": {"post"},
             "/api/v1/admin/articles/{id}/archive": {"post"},
@@ -337,8 +341,8 @@ class OpenApiContractTests(unittest.TestCase):
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
         operation_ids = [operation["operationId"] for operation in operations]
-        self.assertEqual(len(paths), 52)
-        self.assertEqual(len(operation_ids), 62)
+        self.assertEqual(len(paths), 56)
+        self.assertEqual(len(operation_ids), 67)
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
     def test_content_lists_use_resource_specific_sort_allowlists_and_lookup_categories_are_unpaged(self):
