@@ -207,3 +207,8 @@ The append-only `article_publication_reviews` table records technical/editorial 
 ### Public article API release switch
 
 The backend public article endpoints have a separate `PUBLIC_ARTICLES_ENABLED=false` kill switch by default. When disabled, article list and category endpoints return empty data and article detail returns 404, even if approval hashes are present. When enabled, the server still requires both technical and editorial approval hashes to match the current revision. This backend switch is separate from the frontend-wide `PUBLIC_CMS_CONTENT_ENABLED` flag.
+
+
+### Redirect resolution
+
+Service, Article and Portfolio slug changes use a resource-scoped one-hop redirect to a stable target ID. The rename and redirect record are committed atomically. Current slugs take precedence; old slugs redirect only when the target is publicly eligible. Reusing the same resource's old slug removes its obsolete alias; a slug reserved by another resource's redirect returns `409 SLUG_REDIRECT_CONFLICT`. See `SLUG-REDIRECT-LIFECYCLE.md`.
