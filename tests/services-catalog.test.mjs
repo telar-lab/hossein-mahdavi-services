@@ -14,7 +14,7 @@ test("service catalogue reads published CMS records and keeps unknown details un
   assert.match(route, /dynamic = "force-dynamic"/);
   assert.match(route, /getPublicService/);
   assert.match(route, /"redirect_to" in service/);
-  assert.match(route, /redirect\("\/services\/"\+service\.redirect_to\)/);
+  assert.match(route, /permanentRedirect\("\/services\/"\+service\.redirect_to\)/);
   assert.match(publicContent, /Promise<PublicService \| \{ redirect_to: string \} \| null>/);
   assert.match(previewGate, /EDITORIAL_REVIEW_PREVIEW_ENABLED === "true"/);
   assert.match(route, /isEditorialReviewPreviewEnabled/);
