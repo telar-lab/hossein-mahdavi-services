@@ -41,7 +41,7 @@ final class ArticleController
     public function publicShow(string $slug): JsonResponse
     {
         $article = Article::query()->with('category')->where('slug', $slug)
-            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')))->first();
+            ->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')))->first();
 
         if ($article === null) {
             $redirect = SlugRedirect::query()->where('resource_type', 'article')->where('old_slug', $slug)->first();
