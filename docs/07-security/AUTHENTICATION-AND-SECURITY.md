@@ -9,7 +9,7 @@ Phase 1 has one Administrator account for Hossein. Public visitors do not authen
 
 ## 2. Administrator account lifecycle
 
-Create the first administrator through a secure deployment command or controlled administrative process. Do not expose public signup and do not ship a fixed default password. Require a strong unique password. Account recovery must use a secure verified process; never reveal whether an account identifier exists.
+Create the first administrator through a secure deployment command or controlled administrative process. Do not expose public signup and do not ship a fixed default password. Require a strong unique password. Account recovery must use a secure verified process; never reveal whether an account identifier exists. The current non-Production candidate is `php artisan admin:create-first`, disabled by default and guarded by `ADMIN_BOOTSTRAP_ENABLED=true`; it accepts one unique email or phone identifier and a hidden, confirmed password of at least 14 characters with uppercase/lowercase, numeric and symbol characters. It refuses to run in Production or when any administrator exists. Disable the flag immediately after a deliberate non-production run. This command has not been run against any live database and is not an approved Production provisioning procedure.
 
 Optional MFA is strongly recommended for the administrator and should be assessed before Production.
 
