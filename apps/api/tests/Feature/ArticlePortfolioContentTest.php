@@ -8,6 +8,7 @@ use App\Domain\Content\ArticleContentRevision;
 use App\Models\Article;
 use App\Models\ArticleCategory;
 use App\Models\PortfolioProject;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
