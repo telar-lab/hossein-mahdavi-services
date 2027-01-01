@@ -205,6 +205,27 @@ final class ArticleController
         });
     }
 
+    public function withdrawTechnicalReview(Request $request, string $id, string $reviewId): JsonResponse
+    {
+        return DB::transaction(function () use ($request, $id, $reviewId): JsonResponse {
+            $article = Article::query()->lockForUpdate()->findOrFail($id);
+            $review = ArticleTechnicalReview::query()->where('article_id', $article->id)->lockForUpdate()->findOrFail($reviewId);
+            $userId = (int) $request->user()->getAuthIdentifier();
+            if ((int) $review->reviewer_user_id !== $userId) {
+                return $this->error('Only the original reviewer may withdraw this technical decision.', 'FORBIDDEN', 403);
+            }
+            if ($review->revoked_at !== null) return $this->error('Technical review is already withdrawn.', 'CONFLICT', 409);
+            $review->revoked_at = now();
+            $review->save();
+            $article->status = 'draft';
+            $article->published_at = null;
+            $article->editorial_approved_at = null;
+            $article->editorial_approved_by_user_id = null;
+            $article->save();
+            return $this->privateJson(['success' => true, 'data' => $this->adminItem($article->fresh('category'))]);
+        });
+    }
+
     public function approveEditorial(Request $request, string $id): JsonResponse
     {
         return DB::transaction(function () use ($request, $id): JsonResponse {
