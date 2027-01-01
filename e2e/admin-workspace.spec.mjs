@@ -66,7 +66,8 @@ test("authenticated admin sees the private dashboard and can end the session", a
 
   await page.goto("/admin");
   await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "نمایش منو" })).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("navigation", { name: "ناوبری مدیریت" })).toBeHidden();
   await expect(page.getByText("مدیر سامانه").first()).toBeVisible();
   await page.getByRole("button", { name: "خروج امن" }).click();
   await expect(page).toHaveURL(/\/admin\/login$/);
@@ -756,7 +757,7 @@ test("admin primary navigation is disclosed on mobile and closes after route sel
   await toggle.click();
   await expect(page.getByRole("button", { name: "بستن منو" })).toHaveAttribute("aria-expanded", "true");
   await expect(navigation).toBeVisible();
-  await page.getByRole("link", { name: "درخواست‌ها" }).click();
+  await navigation.getByRole("link", { name: "درخواست‌ها" }).click();
 
   await expect(page).toHaveURL(/\/admin\/requests$/);
   await expect(page.getByRole("button", { name: "نمایش منو" })).toHaveAttribute("aria-expanded", "false");
