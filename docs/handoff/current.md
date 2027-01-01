@@ -1,3 +1,20 @@
+# Current Operational Snapshot — 2027-01-01
+
+> This snapshot supersedes older dated handoff notes for current execution. Refresh live GitHub state before any action.
+
+- Repository: `telar-lab/hossein-mahdavi-services`; main HEAD after CI correction PR #121: `3a8a08e9607aecaf4f9dddcae3457be5d4bfd141`.
+- Phase 1 delivery remains active and quality-first. Issue #76 defines no fixed Production date.
+- Open coordination Issues: #42 runtime/privacy/security/hosting gates; #76 delivery roadmap; #94 frontend sprint; #105 requirements-to-evidence matrix; #108 content publication governance.
+- PR #110 head `54679100003e7db00b96a32b145d2e205eff5d48`: Docs and Web Quality PASS; Browser Quality was IN PROGRESS at last verification.
+- PR #119 head `c83954e9e4bc45b9829fb70be3427ba5fa925f94`: Docs Quality PASS; Backend Quality FAIL. Do not accept until failure is understood and exact-head CI rerun succeeds.
+- Central POL-19 v1.1.0 / GHU-11 requires GitHub-hosted standard runners only. PR #121 merged at `3a8a08e9607aecaf4f9dddcae3457be5d4bfd141`; Documentation Quality #53160456013 passed on `ubuntu-24.04`. Local record: [GitHub Usage and CI Budget](../engineering/github-usage.md).
+- Old PR #120 Docs Quality run #53159728984 was queued on a prohibited self-hosted runner with runner_id=0; it is NOT evidence. The adoption changes are being rebased in a fresh branch against current main to obtain a valid GitHub-hosted run.
+- Company POL-21 v1.0.0 is effective. Company Portfolio record: https://app.notion.com/p/448b73a448ec8131b7a4fa4e6abf6485.
+- GitHub Project execution board remains NOT CREATED / NOT VERIFIED; central adoption tracker: https://github.com/telar-lab/engineering-system/issues/58.
+- No Staging acceptance, Production readiness, fixed release date, client acceptance or new scope is inferred.
+
+---
+
 # Current CI and Governance Snapshot — 2027-01-01
 
 > This snapshot supersedes older CI routing notes below. Verify live GitHub state before any CI or release action.
