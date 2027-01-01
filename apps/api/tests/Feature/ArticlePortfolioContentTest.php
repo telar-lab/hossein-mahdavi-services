@@ -369,6 +369,137 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
     }
 
+    public function test_service_slug_rename_is_atomic_and_old_slug_resolves_only_while_target_is_public(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت نمونه', 'slug' => 'service-old', 'summary' => 'خلاصه',
+            'description' => 'شرح خدمت', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'service-new',
+            'summary' => 'خلاصه', 'description' => 'شرح خدمت',
+        ])->assertOk()->assertJsonPath('data.slug', 'service-new');
+
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'service-old', 'target_id' => $service->id,
+        ]);
+        $this->getJson('/api/v1/services/service-old')
+            ->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/services/service-new')
+            ->assertJsonPath('data.redirect_to', 'service-new');
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
+        $this->getJson('/api/v1/services/service-old')->assertNotFound();
+    }
+
+    public function test_portfolio_slug_rename_creates_a_direct_public_redirect(): void
+    {
+        $admin = $this->admin();
+        $project = PortfolioProject::query()->create([
+            'title' => 'پروژه نمونه', 'slug' => 'project-old', 'summary' => 'خلاصه',
+            'description' => 'شرح پروژه', 'service_id' => null, 'project_date' => '2026-12-01',
+            'display_order' => 1, 'status' => 'published', 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/portfolio/'.$project->id, [
+            'title' => 'پروژه نمونه', 'slug' => 'project-new', 'summary' => 'خلاصه',
+            'description' => 'شرح پروژه', 'service_id' => null, 'project_date' => '2026-12-01',
+            'display_order' => 1,
+        ])->assertOk()->assertJsonPath('data.slug', 'project-new');
+
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'portfolio', 'old_slug' => 'project-old', 'target_id' => $project->id,
+        ]);
+        $this->getJson('/api/v1/portfolio/project-old')
+            ->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/portfolio/project-new')
+            ->assertJsonPath('data.redirect_to', 'project-new');
+    }
+
+    public function test_redirect_slug_collision_rolls_back_new_service_creation(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت اول', 'slug' => 'reserved-old', 'summary' => 'خلاصه',
+            'description' => 'شرح', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت اول', 'slug' => 'reserved-new', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+
+        $countBefore = Service::query()->count();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services', [
+            'title' => 'خدمت دوم', 'slug' => 'reserved-old', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertStatus(409)->assertJsonPath('code', 'SLUG_REDIRECT_CONFLICT');
+
+        $this->assertSame($countBefore, Service::query()->count());
+        $this->assertDatabaseHas('services', ['id' => $service->id, 'slug' => 'reserved-new']);
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reserved-old', 'target_id' => $service->id,
+        ]);
+    }
+
+    public function test_resource_can_reclaim_its_own_old_slug_without_creating_a_redirect_cycle(): void
+    {
+        $admin = $this->admin();
+        $service = Service::query()->create([
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-old', 'summary' => 'خلاصه',
+            'description' => 'شرح', 'status' => 'published', 'is_active' => true,
+            'display_order' => 1, 'published_at' => now(),
+        ]);
+
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-new', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/services/'.$service->id, [
+            'title' => 'خدمت نمونه', 'slug' => 'reclaim-old', 'summary' => 'خلاصه', 'description' => 'شرح',
+        ])->assertOk();
+
+        $this->assertDatabaseMissing('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reclaim-old',
+        ]);
+        $this->assertDatabaseHas('slug_redirects', [
+            'resource_type' => 'service', 'old_slug' => 'reclaim-new', 'target_id' => $service->id,
+        ]);
+        $this->getJson('/api/v1/services/reclaim-old')->assertOk()->assertJsonPath('data.slug', 'reclaim-old');
+        $this->getJson('/api/v1/services/reclaim-new')
+            ->assertStatus(301)
+            ->assertHeader('Location', '/api/v1/services/reclaim-old');
+    }
+
+    private function configureReviewers(User $user): void
+    {
+        config([
+            'content_review.public_articles_enabled' => true,
+            'content_review.technical_reviewer_user_ids' => [$user->id],
+            'content_review.editorial_approver_user_ids' => [$user->id],
+        ]);
+    }
+
+    private function approveArticleForPublicRead(Article $article): void
+    {
+        config(['content_review.public_articles_enabled' => true]);
+        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
+        $article->forceFill([
+            'content_revision_hash' => $revision,
+            'technical_review_approved_revision_hash' => $revision,
+            'technical_review_approved_at' => now(),
+            'editorial_approved_revision_hash' => $revision,
+            'editorial_approved_at' => now(),
+        ])->save();
+    }
+
+    private function admin(): User
+    {
+        return User::query()->create([
+            'name' => 'مدیر', 'email' => 'cms-admin@example.test', 'password' => Hash::make('test-password'),
+            'role' => 'admin', 'is_active' => true,
+        ]);
+    }
     private function configureReviewers(User $technicalReviewer, User $editorialApprover): void
     {
         config([
