@@ -24,7 +24,7 @@ final class ArticleController
     public function publicIndex(Request $request): JsonResponse
     {
         $validated = $this->query($request, ['page', 'per_page', 'search', 'sort_by', 'sort_direction', 'category_id', 'published_from', 'published_to'], ['published_at', 'title', 'updated_at']);
-        $builder = Article::query()->with('category')->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')));
+        $builder = Article::query()->with('category')->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')));
         $this->applyFilters($builder, $validated, true);
 
         $page = $builder->orderBy($validated['sort_by'] ?? 'published_at', $validated['sort_direction'] ?? 'desc')
@@ -46,7 +46,7 @@ final class ArticleController
         if ($article === null) {
             $redirect = SlugRedirect::query()->where('resource_type', 'article')->where('old_slug', $slug)->first();
             if ($redirect !== null) {
-                $target = Article::query()->whereKey($redirect->target_id)->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->first();
+                $target = Article::query()->whereKey($redirect->target_id)->where('status', 'published')->whereNotNull('published_at')->where('published_at', '<=', now())->whereNotNull('editorial_approved_at')->whereNotNull('current_revision_hash')->whereHas('technicalReviews', fn (Builder $query) => $query->where('outcome', 'approved')->whereNull('revoked_at')->whereColumn('content_revision_hash', 'articles.current_revision_hash')->whereHas('eligibility', fn (Builder $eligible) => $eligible->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')))->first();
                 if ($target !== null) {
                     return response()->json(['success' => true, 'data' => ['redirect_to' => $target->slug]], 301)
                         ->header('Location', '/api/v1/articles/'.$target->slug);
@@ -178,7 +178,7 @@ final class ArticleController
             'decision_notes' => ['required', 'string', 'min:10', 'max:5000'],
         ])->validate();
         $reviewerId = (int) $request->user()->getAuthIdentifier();
-        $eligibility = ArticleTechnicalReviewer::query()->where('user_id', $reviewerId)->where('is_active', true)->whereNotNull('approved_at')->first();
+        $eligibility = ArticleTechnicalReviewer::query()->where('user_id', $reviewerId)->where('is_active', true)->whereNotNull('approved_at')->whereNotNull('owner_approval_reference')->whereNotNull('qualification_policy_version')->first();
         if ($eligibility === null) return $this->error('No owner-approved technical reviewer qualification is configured for this account.', 'FORBIDDEN', 403);
 
         return DB::transaction(function () use ($id, $data, $reviewerId, $eligibility): JsonResponse {
