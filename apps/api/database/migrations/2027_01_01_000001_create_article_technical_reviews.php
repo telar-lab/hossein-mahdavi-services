@@ -33,7 +33,8 @@ return new class extends Migration
             $table->string('qualification_evidence_reference', 2048);
             $table->string('qualification_policy_version_snapshot', 64);
             $table->string('owner_approval_reference_snapshot', 2048);
-            $table->foreignId('eligibility_approved_by_user_id')->constrained('users')->restrictOnDelete();
+            $table->unsignedBigInteger('eligibility_approved_by_user_id');
+            $table->foreign('eligibility_approved_by_user_id', 'article_review_approver_fk')->references('id')->on('users')->restrictOnDelete();
             $table->char('content_revision_hash', 64);
             $table->string('outcome', 24);
             $table->text('decision_notes');
