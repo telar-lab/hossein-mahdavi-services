@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Domain\Content\ArticleContentRevision;
 use App\Models\Article;
 use App\Models\ArticleCategory;
 use App\Models\PortfolioProject;
@@ -35,8 +36,25 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('articles', ['id' => $id, 'status' => 'draft']);
         $this->assertStringNotContainsString('script', Article::query()->findOrFail($id)->content);
 
+        $reviewer = $this->admin('technical-reviewer@example.test');
+        $this->configureReviewers($reviewer, $admin);
+        config(['content_review.editorial_approver_user_ids' => [$admin->id, $reviewer->id]]);
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+            'notes' => 'Technical claims checked against source material.',
+        ])->assertCreated()->assertJsonPath('data.outcome', 'approved');
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/editorial-approval', ['outcome' => 'approved'])
+            ->assertStatus(409)->assertJsonPath('code', 'SEPARATE_EDITORIAL_APPROVER_REQUIRED');
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/publish')
+            ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/editorial-approval', [
+            'outcome' => 'approved',
+            'notes' => 'Editorial content and publication rights approved.',
+        ])->assertCreated()->assertJsonPath('data.outcome', 'approved');
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/publish')
             ->assertOk()->assertJsonPath('data.status', 'published');
+        $this->assertDatabaseCount('article_publication_reviews', 2);
 
         $this->getJson('/api/v1/articles/sample-article')
             ->assertOk()->assertJsonPath('data.slug', 'sample-article')
@@ -47,11 +65,12 @@ final class ArticlePortfolioContentTest extends TestCase
 
     public function test_public_article_read_re_sanitizes_legacy_persisted_rich_text(): void
     {
-        Article::query()->create([
+        $article = Article::query()->create([
             'title' => 'محتوای قدیمی', 'slug' => 'legacy-rich-text', 'summary' => 'خلاصه',
             'content' => '<p onclick="alert(1)">متن <strong>مجاز</strong><script>alert(1)</script><a href="javascript:alert(1)">پیوند</a></p>',
             'status' => 'published', 'published_at' => now(),
         ]);
+        $this->approveArticleForPublicRead($article);
 
         $response = $this->getJson('/api/v1/articles/legacy-rich-text')->assertOk();
         $content = (string) $response->json('data.content');
@@ -65,14 +84,34 @@ final class ArticlePortfolioContentTest extends TestCase
     public function test_article_slug_change_records_redirect_and_old_slug_redirects(): void
     {
         $admin = $this->admin();
+        $reviewer = $this->admin('technical-reviewer-slug@example.test');
+        $this->configureReviewers($reviewer, $admin);
         $article = Article::query()->create([
             'title' => 'عنوان', 'slug' => 'old-slug', 'summary' => 'خلاصه',
-            'content' => '<p>متن</p>', 'status' => 'published', 'published_at' => now(),
+            'content' => '<p>متن</p>', 'status' => 'draft',
         ]);
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')->assertOk();
 
         $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
             'title' => 'عنوان جدید', 'slug' => 'new-slug',
-        ])->assertOk()->assertJsonPath('data.slug', 'new-slug');
+        ])->assertOk()->assertJsonPath('data.slug', 'new-slug')
+            ->assertJsonPath('data.status', 'draft');
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')->assertOk();
 
         $this->assertDatabaseHas('slug_redirects', [
             'resource_type' => 'article', 'old_slug' => 'old-slug', 'target_id' => $article->id,
@@ -84,10 +123,11 @@ final class ArticlePortfolioContentTest extends TestCase
 
     public function test_public_article_listing_excludes_drafts_and_future_publications(): void
     {
-        Article::query()->create([
+        $published = Article::query()->create([
             'title' => 'منتشر', 'slug' => 'published-now', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
             'status' => 'published', 'published_at' => now()->subMinute(),
         ]);
+        $this->approveArticleForPublicRead($published);
         Article::query()->create([
             'title' => 'پیش‌نویس', 'slug' => 'draft-article', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
             'status' => 'draft',
@@ -145,10 +185,11 @@ final class ArticlePortfolioContentTest extends TestCase
         $visible = ArticleCategory::query()->create(['name' => 'نمایش', 'slug' => 'visible', 'is_active' => true]);
         $hidden = ArticleCategory::query()->create(['name' => 'پنهان', 'slug' => 'hidden', 'is_active' => false]);
 
-        Article::query()->create([
+        $visibleArticle = Article::query()->create([
             'title' => 'منتشر', 'slug' => 'public-article', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
             'category_id' => $visible->id, 'status' => 'published', 'published_at' => now(),
         ]);
+        $this->approveArticleForPublicRead($visibleArticle);
         Article::query()->create([
             'title' => 'منتشر اما دسته غیرفعال', 'slug' => 'hidden-category-article', 'summary' => 'خلاصه',
             'content' => '<p>متن</p>', 'category_id' => $hidden->id, 'status' => 'published', 'published_at' => now(),
@@ -158,10 +199,202 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', 'visible');
     }
 
-    private function admin(): User
+
+    public function test_legacy_published_article_without_current_approvals_is_not_public(): void
+    {
+        config(['content_review.public_articles_enabled' => true]);
+        Article::query()->create([
+            'title' => 'مقاله قدیمی بدون تأیید', 'slug' => 'legacy-unapproved',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+
+        $this->getJson('/api/v1/articles')->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/articles/legacy-unapproved')->assertNotFound();
+    }
+
+    public function test_public_cms_api_is_disabled_by_default_even_for_approved_records(): void
+    {
+        config(['content_review.public_articles_enabled' => false]);
+        $article = Article::query()->create([
+            'title' => 'مقاله تأییدشده', 'slug' => 'cms-disabled',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
+        $article->forceFill([
+            'content_revision_hash' => $revision,
+            'technical_review_approved_revision_hash' => $revision,
+            'editorial_approved_revision_hash' => $revision,
+        ])->save();
+
+        $this->getJson('/api/v1/articles')->assertOk()->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/articles/cms-disabled')->assertNotFound();
+    }
+
+    public function test_review_policy_fails_closed_when_no_technical_reviewer_is_configured(): void
+    {
+        $admin = $this->admin();
+        $article = Article::query()->create([
+            'title' => 'مقاله', 'slug' => 'review-policy-empty', 'summary' => 'خلاصه',
+            'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+        config(['content_review.technical_reviewer_user_ids' => []]);
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'This qualification text must not bypass an empty policy.',
+        ])->assertStatus(503)->assertJsonPath('code', 'REVIEW_POLICY_NOT_CONFIGURED');
+    }
+
+    public function test_material_content_edit_invalidates_approvals_and_unpublishes_article(): void
+    {
+        $admin = $this->admin();
+        $reviewer = $this->admin('technical-reviewer-revision@example.test');
+        $this->configureReviewers($reviewer, $admin);
+        $article = Article::query()->create([
+            'title' => 'عنوان اولیه', 'slug' => 'revision-change', 'summary' => 'خلاصه',
+            'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')->assertOk();
+
+        $oldRevision = $article->fresh()->content_revision_hash;
+        $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
+            'title' => 'عنوان ویرایش‌شده',
+            'slug' => 'revision-change',
+        ])->assertOk()->assertJsonPath('data.status', 'draft');
+
+        $updated = $article->fresh();
+        $this->assertNotSame($oldRevision, $updated->content_revision_hash);
+        $this->assertSame($oldRevision, $updated->technical_review_approved_revision_hash);
+        $this->assertSame($oldRevision, $updated->editorial_approved_revision_hash);
+        $this->getJson('/api/v1/articles/revision-change')->assertNotFound();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
+    }
+
+    public function test_editorial_rejection_revokes_publication_and_hides_article(): void
+    {
+        $admin = $this->admin();
+        $reviewer = $this->admin('technical-reviewer-editorial@example.test');
+        $this->configureReviewers($reviewer, $admin);
+        $article = Article::query()->create([
+            'title' => 'مقاله تأییدشده', 'slug' => 'editorial-rejected',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')->assertOk();
+
+        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'rejected',
+            'notes' => 'Client confirmation is still pending.',
+        ])->assertCreated();
+
+        $this->assertSame('draft', $article->fresh()->status);
+        $this->assertNull($article->fresh()->published_at);
+        $this->getJson('/api/v1/articles/editorial-rejected')->assertNotFound();
+    }
+
+    public function test_new_technical_decision_invalidates_previous_editorial_approval(): void
+    {
+        $editor = $this->admin('editor-refresh@example.test');
+        $reviewer = $this->admin('reviewer-refresh@example.test');
+        $this->configureReviewers($reviewer, $editor);
+        $article = Article::query()->create([
+            'title' => 'مقاله برای بازبینی مجدد', 'slug' => 'review-refresh',
+            'summary' => 'خلاصه', 'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $this->actingAs($editor, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval', [
+            'outcome' => 'approved',
+        ])->assertCreated();
+        $this->assertNotNull($article->fresh()->editorial_approved_revision_hash);
+
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'changes_required',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+            'notes' => 'A technical claim needs more evidence.',
+        ])->assertCreated();
+
+        $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
+        $this->assertNull($article->fresh()->editorial_approved_revision_hash);
+        $this->actingAs($editor, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertStatus(409)->assertJsonPath('code', 'PUBLICATION_APPROVAL_REQUIRED');
+    }
+
+    public function test_technical_review_is_append_only_and_only_issuing_reviewer_can_withdraw(): void
+    {
+        $reviewer = $this->admin();
+        $otherReviewer = User::query()->create([
+            'name' => 'بازبین دوم', 'email' => 'reviewer-two@example.test',
+            'password' => Hash::make('test-password'), 'role' => 'admin', 'is_active' => true,
+        ]);
+        config(['content_review.technical_reviewer_user_ids' => [$reviewer->id, $otherReviewer->id]]);
+        $article = Article::query()->create([
+            'title' => 'مقاله', 'slug' => 'withdraw-review', 'summary' => 'خلاصه',
+            'content' => '<p>متن</p>', 'status' => 'draft',
+        ]);
+
+        $created = $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+            'outcome' => 'approved',
+            'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
+        ])->assertCreated();
+        $reviewId = (string) $created->json('data.id');
+
+        $this->actingAs($otherReviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review/'.$reviewId.'/withdraw')
+            ->assertForbidden();
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review/'.$reviewId.'/withdraw', [
+            'notes' => 'Approval withdrawn for reassessment.',
+        ])->assertCreated()->assertJsonPath('data.outcome', 'withdrawn');
+
+        $this->assertDatabaseCount('article_publication_reviews', 2);
+        $this->assertNull($article->fresh()->technical_review_approved_revision_hash);
+    }
+
+    private function configureReviewers(User $technicalReviewer, User $editorialApprover): void
+    {
+        config([
+            'content_review.public_articles_enabled' => true,
+            'content_review.technical_reviewer_user_ids' => [$technicalReviewer->id],
+            'content_review.editorial_approver_user_ids' => [$editorialApprover->id],
+        ]);
+    }
+
+    private function approveArticleForPublicRead(Article $article): void
+    {
+        config(['content_review.public_articles_enabled' => true]);
+        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
+        $article->forceFill([
+            'content_revision_hash' => $revision,
+            'technical_review_approved_revision_hash' => $revision,
+            'technical_review_approved_at' => now(),
+            'editorial_approved_revision_hash' => $revision,
+            'editorial_approved_at' => now(),
+        ])->save();
+    }
+
+    private function admin(string $email = 'cms-admin@example.test'): User
     {
         return User::query()->create([
-            'name' => 'مدیر', 'email' => 'cms-admin@example.test', 'password' => Hash::make('test-password'),
+            'name' => 'مدیر', 'email' => $email, 'password' => Hash::make('test-password'),
             'role' => 'admin', 'is_active' => true,
         ]);
     }

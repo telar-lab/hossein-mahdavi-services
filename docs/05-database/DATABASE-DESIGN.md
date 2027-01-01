@@ -147,3 +147,10 @@ The first Laravel migration is `apps/api/database/migrations/2026_12_28_000001_c
 The public intake transaction persists request + initial `new` history + `request.accepted.customer` outbox intent atomically. It does not send SMS. The outbox row has no template version until an approved template is provisioned; no worker is registered. The internal `request.created.internal` event is not enqueued until staff recipients are verified and enabled.
 
 Implementation constraints introduced in the first schema slice: `full_name`, `normalized_phone`, `city`, and `area` use 255-character columns; phone normalization is trim-only and does not assume a national numbering plan. OpenAPI 3.1 now states these limits. MySQL 8 integration, concurrency behavior, production indexes/query plans, migration rollback, data retention and restore remain subject to exact-head tests and Issue #42 evidence.
+
+
+## Revision-bound article publication approvals — Issue #108
+
+The `articles` row stores a canonical `content_revision_hash` and separate current technical/editorial approval revision hashes with actor/timestamp references. Any material edit changes the content hash; approvals remain tied to the old hash and no longer authorize public visibility. Published articles are returned to Draft on a material edit.
+
+The append-only `article_publication_reviews` table records technical/editorial decisions, reviewer identity, qualification statement (technical only), exact revision hash, outcome, notes and timestamps. Separate user-ID allowlists are empty by default and must only be configured after owner approval of the qualification/authority policy. Public list/detail/category queries require both approval hashes to equal the current content hash. See `docs/01-product/ARTICLE-PUBLICATION-REVIEW-GATE-2026-12-31.md`.

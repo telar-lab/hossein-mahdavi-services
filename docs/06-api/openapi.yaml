@@ -1,14 +1,14 @@
 openapi: 3.1.0
 info:
   title: Dama Gostar Service Platform API
-  version: 0.2.0
+  version: 0.3.0
   summary: Phase 1 public, administrator, request and notification API contract.
   description: |
     This document represents the Phase 1 HTTP API contract inventory, not the complete Phase 1 API implementation: public service requests,
     public content/settings reads, admin session/authentication, dashboard, request
     administration, service/portfolio/article/settings administration, portfolio
     gallery relations, content-media upload and transactional notification controls.
-    Redirect resolution is a Next.js server-layer behavior and provider status polling
+    Article publication requires revision-bound technical and separate editorial approvals. Redirect resolution is a Next.js server-layer behavior and provider status polling
     is an internal worker, not a public API operation. Customer request-image uploads,
     request attachment delivery, public reference lookup, media-library CRUD and manual
     redirect CRUD are excluded. OpenAPI completeness does not imply runtime implementation
@@ -959,6 +959,7 @@ paths:
       tags: [Public Content]
       operationId: listPublicArticles
       summary: List published articles
+      description: When PUBLIC_ARTICLES_ENABLED is false, this endpoint returns an empty list. When enabled, only published articles with current technical and separate editorial approvals for the exact current revision are returned.
       security: []
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -988,6 +989,7 @@ paths:
       tags: [Public Content]
       operationId: getPublicArticle
       summary: Read a published article
+      description: Returns 404 while PUBLIC_ARTICLES_ENABLED is false or the article lacks current technical and separate editorial approvals for its exact current revision.
       security: []
       parameters:
         - $ref: '#/components/parameters/Slug'
@@ -1012,6 +1014,7 @@ paths:
       tags: [Public Content]
       operationId: listPublicArticleCategories
       summary: List active article categories
+      description: Returns an empty list while PUBLIC_ARTICLES_ENABLED is false. When enabled, only categories containing currently approved published articles are returned.
       security: []
       responses:
         '200':
@@ -2086,6 +2089,159 @@ paths:
           $ref: '#/components/responses/ServiceUnavailable'
 
 
+
+  /api/v1/admin/articles/{id}/publication-reviews:
+    get:
+      tags: [Admin Content]
+      operationId: getArticlePublicationReviews
+      summary: Read immutable technical and editorial review history
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+      responses:
+        '200':
+          description: Private append-only publication review history.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, review_type, reviewer_user_id, reviewed_revision_hash, outcome, created_at]
+                      properties:
+                        id: { type: string }
+                        review_type: { type: string, enum: [technical, editorial] }
+                        reviewer_user_id: { type: string }
+                        reviewed_revision_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+                        reviewer_qualification: { type: [string, 'null'] }
+                        outcome: { type: string, enum: [approved, changes_required, rejected, withdrawn] }
+                        notes: { type: [string, 'null'] }
+                        created_at: { type: string, format: date-time }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/v1/admin/articles/{id}/technical-review:
+    post:
+      tags: [Admin Content]
+      operationId: createArticleTechnicalReview
+      summary: Record a technical decision for the current article revision
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [outcome, reviewer_qualification]
+              properties:
+                outcome: { type: string, enum: [approved, changes_required] }
+                reviewer_qualification: { type: string, minLength: 20, maxLength: 2000 }
+                notes: { type: [string, 'null'], maxLength: 5000 }
+      responses:
+        '201':
+          description: Immutable technical-review event recorded against the current revision.
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/admin/articles/{id}/technical-review/{reviewId}/withdraw:
+    post:
+      tags: [Admin Content]
+      operationId: withdrawArticleTechnicalReview
+      summary: Withdraw the issuing reviewer's current technical approval
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - name: reviewId
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                notes: { type: [string, 'null'], maxLength: 5000 }
+      responses:
+        '201':
+          description: Immutable withdrawal event recorded.
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /api/v1/admin/articles/{id}/editorial-approval:
+    post:
+      tags: [Admin Content]
+      operationId: createArticleEditorialApproval
+      summary: Record separate editorial approval for the current article revision
+      security:
+        - adminSessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/ContentId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [outcome]
+              properties:
+                outcome: { type: string, enum: [approved, rejected] }
+                notes: { type: [string, 'null'], maxLength: 5000 }
+      responses:
+        '201':
+          description: Immutable editorial approval/rejection event recorded.
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+
 components:
   securitySchemes:
     adminSessionCookie:
@@ -2556,6 +2712,18 @@ components:
         seo_title: { type: [string, 'null'] }
         seo_description: { type: [string, 'null'] }
         published_at: { type: [string, 'null'], format: date-time }
+        publication_review:
+          type: object
+          additionalProperties: false
+          required: [revision_hash, technical_approved_for_current_revision, editorial_approved_for_current_revision]
+          properties:
+            revision_hash:
+              type: [string, 'null']
+              minLength: 64
+              maxLength: 64
+              pattern: '^[a-f0-9]+$'
+            technical_approved_for_current_revision: { type: boolean }
+            editorial_approved_for_current_revision: { type: boolean }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
     PublicArticle:

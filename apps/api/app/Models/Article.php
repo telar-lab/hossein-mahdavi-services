@@ -19,7 +19,11 @@ final class Article extends Model
 
     protected function casts(): array
     {
-        return ['published_at' => 'datetime'];
+        return [
+            'published_at' => 'datetime',
+            'technical_review_approved_at' => 'datetime',
+            'editorial_approved_at' => 'datetime',
+        ];
     }
 
     public function category(): BelongsTo

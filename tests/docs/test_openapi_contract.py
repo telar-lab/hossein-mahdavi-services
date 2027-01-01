@@ -337,8 +337,15 @@ class OpenApiContractTests(unittest.TestCase):
             if method.lower() in {"get", "post", "put", "patch", "delete"}
         ]
         operation_ids = [operation["operationId"] for operation in operations]
-        self.assertEqual(len(paths), 52)
-        self.assertEqual(len(operation_ids), 62)
+        self.assertEqual(len(paths), 56)
+        for path in (
+            "/api/v1/admin/articles/{id}/publication-reviews",
+            "/api/v1/admin/articles/{id}/technical-review",
+            "/api/v1/admin/articles/{id}/technical-review/{reviewId}/withdraw",
+            "/api/v1/admin/articles/{id}/editorial-approval",
+        ):
+            self.assertIn(path, paths)
+        self.assertEqual(len(operation_ids), 66)
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
 
     def test_content_lists_use_resource_specific_sort_allowlists_and_lookup_categories_are_unpaged(self):
