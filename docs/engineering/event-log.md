@@ -172,3 +172,6 @@ Candidate SHA `7192f44b0d90ad13d13c9e5fcdff3b7be57ea48a`: Web #52011375856 SUCCE
 - All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
 - No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
 - Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+| 2027-01-01 | ACDP-01 live-state reconciliation and requirement-matrix refresh | Reconcile PR #110/#113/#115/#119/#124/#126 and update Issue #105 traceability and continuity registers | Issue #105 / PR #107 | Source refs re-read; docs branch commit is being validated by exact-head Docs CI | Existing exact-head Web/Browser/Backend/Docs runs on candidate refs are green as recorded in Current Handoff; new docs-only commit still requires fresh Docs run | No PR merge, Staging, Production, host mutation, public intake, article publication or live provider action. Sprint #94 remains OPEN / NOT ACCEPTED. |
