@@ -1,3 +1,21 @@
+# Current Operational Snapshot — 2027-01-01
+
+> This snapshot supersedes the older dated handoff below for current execution status. Refresh GitHub before any action.
+
+- Repository: `telar-lab/hossein-mahdavi-services`; current main HEAD: `a03d92bcb0641ef04a9918cb415603df199d483a`.
+- Phase 1 delivery remains active and quality-first; Issue #76 explicitly withdraws the previous seven-day target and defines no fixed Production date.
+- Open coordination Issues: #42 runtime/privacy/security/hosting gates; #76 delivery roadmap; #94 local-first public/admin frontend sprint; #105 requirements-to-implementation evidence matrix; #108 content publication governance.
+- PR #110 (Admin request list/detail/history) current head `54679100003e7db00b96a32b145d2e205eff5d48`: Documentation Quality #53158933209 PASS; Web Quality #53158933190 PASS; Browser Quality #53158933137 was IN PROGRESS at last verification.
+- PR #119 (atomic slug redirects) current head `c83954e9e4bc45b9829fb70be3427ba5fa925f94`: Documentation Quality #53158892277 PASS; Backend Quality #53158892013 FAIL. Do not accept or merge until failure is understood, fixed and exact-head checks rerun; its redirect lifecycle must be reconciled with current PR #113 dependency.
+- PRs #113–#115 implement revision-bound technical/editorial article approval controls; the eight educational articles remain non-public and CMS activation is not authorized. PR #86 is a backend foundation candidate, not proof of live Laravel integration.
+- Issue #42 remains open. Hosting plan/runtime, database/API/privacy/security contracts and operational readiness must be closed before Staging release gates.
+- Company standard: [POL-21 v1.0.0](https://github.com/telar-lab/engineering-system/blob/main/docs/34-project-operations-management.md). Company Portfolio record: https://app.notion.com/p/448b73a448ec8131b7a4fa4e6abf6485.
+- GitHub Project execution board: NOT CREATED / NOT VERIFIED; central adoption tracker: https://github.com/telar-lab/engineering-system/issues/58.
+- Notion Portfolio is management summary only; GitHub Issues/PRs remain canonical execution records. Do not create duplicate tasks.
+- No Staging acceptance, Production readiness, fixed release date, client acceptance or new scope is inferred by this snapshot.
+
+---
+
 # Current Engineering Handoff — HM-SERVICE-001
 
 Project: Dama Gostar Service Platform
