@@ -118,3 +118,13 @@ Adoption owner: Company Engineering System Owner, with project-specific authorit
 Last assessed: 2026-12-12.
 Next review: after PR #43 / Issue #42 contract decisions, PR #38 / Issue #35 UX audit, PR #45 frontend foundation updates, and confirmation of client/technical authority and hosting facts.
 This profile is not a client acceptance record, production readiness declaration or legal opinion.
+
+
+## 9. Company Portfolio and Project Operations — 2027-01-01
+
+- Company Portfolio record: https://app.notion.com/p/448b73a448ec8131b7a4fa4e6abf6485.
+- Company standard: [POL-21 v1.0.0](https://github.com/telar-lab/engineering-system/blob/main/docs/34-project-operations-management.md), merged and effective.
+- GitHub Project execution board: NOT CREATED / NOT VERIFIED; central adoption tracker: https://github.com/telar-lab/engineering-system/issues/58.
+- Canonical execution records remain Issues, PRs, CI and project-local registers in this repository. Notion is the portfolio/continuity view, not a second task tracker.
+- Current lifecycle remains Phase 1 quality-first delivery. Issue #42 (runtime/privacy/security/hosting), #76 (delivery roadmap), #94 (frontend sprint) and #105 (requirement-to-evidence matrix) remain open as of the live 2027-01-01 check.
+- No fixed Production date or client acceptance is inferred. Staging and Production remain separate release gates.
