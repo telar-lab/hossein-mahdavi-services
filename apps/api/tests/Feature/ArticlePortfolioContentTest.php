@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Models\Article;
 use App\Models\ArticleCategory;
+use App\Models\ArticleTechnicalReviewer;
 use App\Models\PortfolioProject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,8 +36,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('articles', ['id' => $id, 'status' => 'draft']);
         $this->assertStringNotContainsString('script', Article::query()->findOrFail($id)->content);
 
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/publish')
-            ->assertOk()->assertJsonPath('data.status', 'published');
+        $this->publishArticleThroughReview($admin, Article::query()->findOrFail($id));
 
         $this->getJson('/api/v1/articles/sample-article')
             ->assertOk()->assertJsonPath('data.slug', 'sample-article')
@@ -47,12 +47,14 @@ final class ArticlePortfolioContentTest extends TestCase
 
     public function test_public_article_read_re_sanitizes_legacy_persisted_rich_text(): void
     {
-        Article::query()->create([
+        $admin = $this->admin();
+        $article = Article::query()->create([
             'title' => 'محتوای قدیمی', 'slug' => 'legacy-rich-text', 'summary' => 'خلاصه',
             'content' => '<p onclick="alert(1)">متن <strong>مجاز</strong><script>alert(1)</script><a href="javascript:alert(1)">پیوند</a></p>',
             'status' => 'published', 'published_at' => now(),
         ]);
 
+        $this->publishArticleThroughReview($admin, $article);
         $response = $this->getJson('/api/v1/articles/legacy-rich-text')->assertOk();
         $content = (string) $response->json('data.content');
 
@@ -70,6 +72,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'content' => '<p>متن</p>', 'status' => 'published', 'published_at' => now(),
         ]);
 
+        $this->publishArticleThroughReview($admin, $article);
         $this->actingAs($admin, 'sanctum')->patchJson('/api/v1/admin/articles/'.$article->id, [
             'title' => 'عنوان جدید', 'slug' => 'new-slug',
         ])->assertOk()->assertJsonPath('data.slug', 'new-slug');
@@ -77,6 +80,7 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertDatabaseHas('slug_redirects', [
             'resource_type' => 'article', 'old_slug' => 'old-slug', 'target_id' => $article->id,
         ]);
+        $this->publishArticleThroughReview($admin, $article->fresh());
 
         $this->getJson('/api/v1/articles/old-slug')
             ->assertStatus(301)->assertHeader('Location', '/api/v1/articles/new-slug');
@@ -84,10 +88,12 @@ final class ArticlePortfolioContentTest extends TestCase
 
     public function test_public_article_listing_excludes_drafts_and_future_publications(): void
     {
-        Article::query()->create([
+        $admin = $this->admin();
+        $published = Article::query()->create([
             'title' => 'منتشر', 'slug' => 'published-now', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
-            'status' => 'published', 'published_at' => now()->subMinute(),
+            'status' => 'draft',
         ]);
+        $this->publishArticleThroughReview($admin, $published);
         Article::query()->create([
             'title' => 'پیش‌نویس', 'slug' => 'draft-article', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
             'status' => 'draft',
@@ -145,10 +151,12 @@ final class ArticlePortfolioContentTest extends TestCase
         $visible = ArticleCategory::query()->create(['name' => 'نمایش', 'slug' => 'visible', 'is_active' => true]);
         $hidden = ArticleCategory::query()->create(['name' => 'پنهان', 'slug' => 'hidden', 'is_active' => false]);
 
-        Article::query()->create([
+        $admin = $this->admin();
+        $visibleArticle = Article::query()->create([
             'title' => 'منتشر', 'slug' => 'public-article', 'summary' => 'خلاصه', 'content' => '<p>متن</p>',
             'category_id' => $visible->id, 'status' => 'published', 'published_at' => now(),
         ]);
+        $this->publishArticleThroughReview($admin, $visibleArticle);
         Article::query()->create([
             'title' => 'منتشر اما دسته غیرفعال', 'slug' => 'hidden-category-article', 'summary' => 'خلاصه',
             'content' => '<p>متن</p>', 'category_id' => $hidden->id, 'status' => 'published', 'published_at' => now(),
@@ -156,6 +164,41 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $this->getJson('/api/v1/article-categories')->assertOk()
             ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', 'visible');
+    }
+
+    private function publishArticleThroughReview(User $editor, Article $article): void
+    {
+        $reviewer = User::query()->create([
+            'name' => 'Technical Reviewer',
+            'email' => 'technical-reviewer-'.$article->id.'@example.test',
+            'password' => Hash::make('test-password'),
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+        ArticleTechnicalReviewer::query()->create([
+            'user_id' => $reviewer->id,
+            'qualification_name' => 'Owner-approved technical reviewer',
+            'evidence_reference' => 'qualification-evidence:article-'.$article->id,
+            'qualification_policy_version' => 'article-review-v1',
+            'owner_approval_reference' => 'owner-approval:article-'.$article->id,
+            'approved_by_user_id' => $editor->id,
+            'approved_at' => now(),
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($editor, 'sanctum')
+            ->postJson('/api/v1/admin/articles/'.$article->id.'/submit-for-technical-review')
+            ->assertOk();
+        $this->actingAs($reviewer, 'sanctum')
+            ->postJson('/api/v1/admin/articles/'.$article->id.'/technical-reviews', [
+                'outcome' => 'approved',
+                'decision_notes' => 'Technical claims and supporting evidence reviewed.',
+            ])->assertOk();
+        $this->actingAs($editor, 'sanctum')
+            ->postJson('/api/v1/admin/articles/'.$article->id.'/editorial-approval')
+            ->assertOk();
+        $this->postJson('/api/v1/admin/articles/'.$article->id.'/publish')
+            ->assertOk()->assertJsonPath('data.status', 'published');
     }
 
     private function admin(): User
