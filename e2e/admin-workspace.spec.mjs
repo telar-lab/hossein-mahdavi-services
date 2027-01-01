@@ -740,3 +740,26 @@ test("admin request list ignores stale responses when filters change during an i
   await expect(desktopResults.getByText("نتیجه جدید")).toBeVisible();
   await expect(desktopResults.getByText("نتیجه قدیمی")).toHaveCount(0);
 });
+
+
+test("admin primary navigation is disclosed on mobile and closes after route selection", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mockAdminWorkspaceApi(page);
+  await page.goto("/admin");
+
+  const toggle = page.getByRole("button", { name: "نمایش منو" });
+  const navigation = page.getByRole("navigation", { name: "ناوبری مدیریت" });
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toBeHidden();
+
+  await toggle.click();
+  await expect(page.getByRole("button", { name: "بستن منو" })).toHaveAttribute("aria-expanded", "true");
+  await expect(navigation).toBeVisible();
+  await page.getByRole("link", { name: "درخواست‌ها" }).click();
+
+  await expect(page).toHaveURL(/\/admin\/requests$/);
+  await expect(page.getByRole("button", { name: "نمایش منو" })).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toBeHidden();
+});
+
