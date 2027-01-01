@@ -471,35 +471,6 @@ final class ArticlePortfolioContentTest extends TestCase
             ->assertHeader('Location', '/api/v1/services/reclaim-old');
     }
 
-    private function configureReviewers(User $user): void
-    {
-        config([
-            'content_review.public_articles_enabled' => true,
-            'content_review.technical_reviewer_user_ids' => [$user->id],
-            'content_review.editorial_approver_user_ids' => [$user->id],
-        ]);
-    }
-
-    private function approveArticleForPublicRead(Article $article): void
-    {
-        config(['content_review.public_articles_enabled' => true]);
-        $revision = ArticleContentRevision::hash($article->only(ArticleContentRevision::FIELDS));
-        $article->forceFill([
-            'content_revision_hash' => $revision,
-            'technical_review_approved_revision_hash' => $revision,
-            'technical_review_approved_at' => now(),
-            'editorial_approved_revision_hash' => $revision,
-            'editorial_approved_at' => now(),
-        ])->save();
-    }
-
-    private function admin(): User
-    {
-        return User::query()->create([
-            'name' => 'مدیر', 'email' => 'cms-admin@example.test', 'password' => Hash::make('test-password'),
-            'role' => 'admin', 'is_active' => true,
-        ]);
-    }
     private function configureReviewers(User $technicalReviewer, User $editorialApprover): void
     {
         config([
