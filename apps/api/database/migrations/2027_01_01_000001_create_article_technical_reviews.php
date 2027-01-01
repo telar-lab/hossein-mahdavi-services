@@ -37,7 +37,7 @@ return new class extends Migration
             $table->timestamp('decided_at');
             $table->timestamp('revoked_at')->nullable();
             $table->timestamps();
-            $table->index(['article_id', 'content_revision_hash', 'outcome']);
+            $table->index(['article_id', 'content_revision_hash', 'outcome'], 'article_review_revision_idx');
         });
 
         Schema::table('articles', function (Blueprint $table): void {
