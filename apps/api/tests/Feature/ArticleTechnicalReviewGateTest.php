@@ -15,11 +15,11 @@ final class ArticleTechnicalReviewGateTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function admin(): User
+    private function admin(string $email = 'admin@example.test'): User
     {
         return User::query()->create([
             'name' => 'Test Admin',
-            'email' => 'admin@example.test',
+            'email' => $email,
             'password' => Hash::make('not-a-real-password'),
             'role' => 'admin',
             'is_active' => true,
@@ -37,15 +37,15 @@ final class ArticleTechnicalReviewGateTest extends TestCase
         ], $overrides));
     }
 
-    private function qualify(User $admin): void
+    private function qualify(User $reviewer, User $owner): void
     {
         ArticleTechnicalReviewer::query()->create([
-            'user_id' => $admin->id,
+            'user_id' => $reviewer->id,
             'qualification_name' => 'Owner-approved technical reviewer',
             'evidence_reference' => 'qualification-evidence:fixture-001',
             'qualification_policy_version' => 'article-review-v1',
             'owner_approval_reference' => 'owner-approval:fixture-001',
-            'approved_by_user_id' => $admin->id,
+            'approved_by_user_id' => $owner->id,
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -77,19 +77,22 @@ final class ArticleTechnicalReviewGateTest extends TestCase
 
     public function test_publication_requires_both_revision_bound_technical_and_separate_editorial_approval(): void
     {
-        $admin = $this->admin();
+        $editor = $this->admin('editor@example.test');
+        $reviewer = $this->admin('reviewer@example.test');
         $article = $this->article();
-        $this->qualify($admin);
-        $this->actingAs($admin, 'sanctum');
+        $this->qualify($reviewer, $editor);
+        $this->actingAs($editor, 'sanctum');
 
         $this->postJson("/api/v1/admin/articles/{$article->id}/submit-for-technical-review")->assertOk();
+        $this->actingAs($reviewer, 'sanctum');
         $this->postJson("/api/v1/admin/articles/{$article->id}/technical-reviews", [
             'outcome' => 'approved',
             'decision_notes' => 'Technical claims and supporting evidence reviewed.',
         ])->assertOk();
+        $this->postJson("/api/v1/admin/articles/{$article->id}/editorial-approval")->assertStatus(409);
 
+        $this->actingAs($editor, 'sanctum');
         $this->postJson("/api/v1/admin/articles/{$article->id}/publish")->assertStatus(409);
-
         $this->postJson("/api/v1/admin/articles/{$article->id}/editorial-approval")->assertOk();
         $this->postJson("/api/v1/admin/articles/{$article->id}/publish")
             ->assertOk()
@@ -98,16 +101,19 @@ final class ArticleTechnicalReviewGateTest extends TestCase
 
     public function test_material_edit_invalidates_previous_technical_and_editorial_approval(): void
     {
-        $admin = $this->admin();
+        $editor = $this->admin('editor@example.test');
+        $reviewer = $this->admin('reviewer@example.test');
         $article = $this->article();
-        $this->qualify($admin);
-        $this->actingAs($admin, 'sanctum');
+        $this->qualify($reviewer, $editor);
+        $this->actingAs($editor, 'sanctum');
 
         $this->postJson("/api/v1/admin/articles/{$article->id}/submit-for-technical-review")->assertOk();
+        $this->actingAs($reviewer, 'sanctum');
         $this->postJson("/api/v1/admin/articles/{$article->id}/technical-reviews", [
             'outcome' => 'approved',
             'decision_notes' => 'Technical claims and supporting evidence reviewed.',
         ])->assertOk();
+        $this->actingAs($editor, 'sanctum');
         $this->postJson("/api/v1/admin/articles/{$article->id}/editorial-approval")->assertOk();
 
         $this->patchJson("/api/v1/admin/articles/{$article->id}", [
