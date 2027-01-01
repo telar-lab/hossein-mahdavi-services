@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {notFound,redirect} from "next/navigation";
+import {notFound,permanentRedirect} from "next/navigation";
 import {Breadcrumbs} from "@/components/breadcrumbs";
 import {getCanonicalUrl,isPublicIndexingEnabled} from "@/lib/site-origin";
 import {estimateReadingMinutes,formatPublishedDate,getPublicArticle,getPublicArticles} from "@/lib/public-content";
@@ -35,7 +35,7 @@ export default async function ArticleDetailPage({params,searchParams}:Props){
   </div>;
  }
  const [item,all,site]=await Promise.all([getPublicArticle(slug),getPublicArticles(),getPublicSitePresentation()]);
- if(!item)notFound(); if("redirect_to" in item)redirect("/blog/"+item.redirect_to);
+ if(!item)notFound(); if("redirect_to" in item)permanentRedirect("/blog/"+item.redirect_to);
  const related=all.filter(x=>x.slug!==item.slug).slice(0,3); const mins=estimateReadingMinutes(item.content); const date=formatPublishedDate(item.published_at);
  return <><div className="container page-wrap article-page"><Breadcrumbs items={[{label:"خانه",href:"/"},{label:"دانش و راهنما",href:"/blog"},{label:item.title}]}/>
   <header className="article-cover"><div className="article-cover-copy"><p className="eyebrow">DAMA GOSTAR / FIELD GUIDE</p><span className="article-category">{item.category?.name??"راهنمای فنی"}</span><h1>{item.title}</h1><p className="article-lead">{item.summary}</p><div className="article-byline">{date?<time dateTime={item.published_at??undefined}>{date}</time>:null}<span aria-hidden="true">•</span><span>{mins.toLocaleString("fa-IR")} دقیقه مطالعه</span><span aria-hidden="true">•</span><span>راهنمای آموزشی</span></div></div><div className="article-artwork" aria-hidden="true"><span>DG</span></div></header>
