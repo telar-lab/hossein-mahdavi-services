@@ -245,3 +245,143 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, rate limits/session
 - PR #88 current docs head ba2cc87e9574ac5a40b985d01e0ae7eb72ab1b83 passed Web, Browser and Documentation Integrity; code head remains 67211d314cb6bc01f8b6dbae80ccb282223fb7e7.
 - New privacy, private-media and host-capability registers document actual data and remaining controls. Service-request identity/contact fields are ordinary DB columns; application-level field encryption is not evidenced.
 - Host dossier: cPanel 136.0.28, PHP 8.4, MySQL 8.0.34, memory_limit 128 MB, no usable SSH/Terminal, cPanel Git HTTPS, File Manager, full/partial backups, one-minute cron minimum. Dama-specific cron, SSR, private storage, upload limits, restore and isolation remain unverified.
+
+
+## 2026-12-30 — frontend/backend integration and UX dependency update
+
+- Frontend chain: PR #79 → #87 → #88 → #91/#102; current Sprint 1 responsive work is PR #106 based on PR #102.
+- Backend/contract chain: PR #85 → #86 → #89, with first-admin bootstrap PR #93 as a separate backend continuation.
+- The two chains remain separate and unmerged. Do not treat API client code or backend feature tests as an integrated end-to-end journey.
+- CMS flag and public request-intake flag remain disabled by default. A verified API base URL, isolated non-production Laravel runtime, matching Sanctum origin/session/CSRF configuration and DB migrations are prerequisites for integration testing.
+- PR #106 corrects the reproducible 320×360 mobile menu overflow; exact-head Browser/Web checks are pending. Manual visual/device review and the owner's exact horizontal-overflow evidence remain separate.
+- Article technical-review approval is not enforced by the CMS; all eight articles remain Pending Technical Review. Track a dedicated approval gate before publication.
+- Redirect lifecycle remains incomplete under Issue #55. Issue #42 continues to block runtime/host/privacy/security/media/provider/Staging/release acceptance.
+
+
+## 2026-12-30 — latest CI and content approval dependencies
+
+- PR #106 head `5230777409807522e8e4222fb89b87c91820ecb4`: Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 still in progress. The preceding Browser run established the 320×360 defect; CSS fix and lint cleanup are in the current branch.
+- Do not close Issue #104 until exact-head Browser Quality passes and manual device/screenshot review covers the owner's reported horizontal issue.
+- Issue #108 is the publication gate dependency for all eight Pending Technical Review articles; it requires a revision-bound technical review approval and separate editorial approval before publish.
+- Issue #108 does not authorize public CMS activation; CMS remains disabled by default.
+
+
+## Latest all-route CI dependency — 2026-12-30
+
+- PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21`: all public/admin route reflow checks expanded to 14 widths; Web Quality SUCCESS, Browser Quality still running.
+- The 320×360 short-height fix already passed on the preceding intermediate head; exact all-route Browser result remains the final automation dependency before manual visual/device review.
+- PR #103 is closed as superseded. Keep PR #106 Draft until the latest Browser run and remaining visual acceptance gates are resolved.
+
+
+## 2026-12-30 — responsive test runtime balance
+
+- PR #106 head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality SUCCESS; Browser Quality still running.
+- All public/admin routes now use seven representative widths; public menu item geometry retains 10 widths and admin navigation geometry retains 12 widths.
+- The earlier 14-width per-route loop timed out at the Playwright test limit due to navigation volume, not a reported layout assertion. Do not increase test timeout to mask the issue; keep the balanced matrix and rerun.
+
+
+## PR #106 per-route responsive validation — 2026-12-30
+
+- Current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality SUCCESS; Browser Quality running.
+- The combined admin route loop exceeded its per-test timeout in Firefox; it is now split into one test per admin route while preserving seven representative widths.
+- The 320×360 short-height CSS correction passed on an intermediate head; exact latest Browser validation remains required.
+
+
+## Responsive screenshot evidence dependency — 2026-12-30
+
+- PR #106 validated head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web and Browser Quality passed; Browser 95 passed / 4 expected skips.
+- Current head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds explicit screenshots for open public navigation at 360px, short-height public navigation at 320×360, and admin navigation at 360px. Web Quality passed; Browser Quality remains in progress.
+- Remaining human gate: visual inspection of those open-menu states, real iOS Safari/Android Chrome and owner-device reproduction. Keep Issue #104 open.
+
+
+## Open-navigation visual evidence — 2026-12-30
+
+- PR #106 current head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web + Browser Quality SUCCESS; Browser 95 passed / 4 expected skips.
+- Artifact #18256133459 provides public menu (360px), short-height public menu (320×360), and admin navigation (360px) captures in Chromium, Firefox and WebKit.
+- Selected screenshots visually inspected; all tested items/actions remain within panel bounds. Lower short-height content is internally scrollable; close remains at the top.
+- Still outstanding: reproduce the exact owner-device report; real iOS Safari/Android Chrome; 200% zoom/reflow; manual G4.
+
+
+## Dependency register update — 2026-12-31
+
+| Dependency | Current verified state | Unblock condition |
+|---|---|---|
+| Frontend request/admin candidate (#110) | Exact head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`; Web/Browser/Docs all PASS. UI browser tests use API interception, not live integration. | Independent source/API review, integrated Laravel/MySQL/Sanctum browser/persistence evidence, manual UX/accessibility and G4. |
+| Backend candidate (#86) | Exact head `a7c0466e6f847b1041734198e624dcc8d822da14`; PHP 8.4/MySQL 8 suite 68 tests / 2,278 assertions; Backend/Docs PASS. No committed composer.lock. | Commit reviewed lockfile; require `composer install --locked`; rerun exact-head checks and review. |
+| Article publication gate (#108) | P1/open; eight articles Pending Technical Review; no revision-bound approval guard or approved reviewer qualification policy. | Owner-approved reviewer qualification/authority policy; technical review + separate editorial approval records; tests and public-route exclusion. |
+| Redirect lifecycle (RED-005/006) | Article/Portfolio read redirects exist; Service redirect absent; atomic mutation and collision/loop protections not evidenced. | Contract-aligned implementation and feature tests across all three resource types. |
+| Runtime/privacy/hosting (#42) | Open/blocking; AzarOnline Node/Passenger/SSR, storage/worker, auth/session, privacy/retention, backups/restore and monitoring unverified. | Evidence and owner/client decisions per Issue #42; no inferred host capability. |
+
+Release guard: no Staging activation without explicit owner approval. Production requires successful Staging tests and separate explicit approval.
+
+
+## Content publication and redirect candidate dependency graph — 2026-12-31
+
+| Candidate | Depends on | Current exact head / checks | Integration boundary |
+|---|---|---|---|
+| PR #113 revision-bound article publication | PR #86 backend foundation | `084921ff18e88e92757d16d51bf4a34c59fa29c4`; Backend + Docs PASS | Draft/unmerged; allowlists and PUBLIC_ARTICLES_ENABLED remain false. |
+| PR #114 remove public draft preview | PR #110 frontend request/admin branch | `3460501a7b947eeb41fd5ff2c338de51b91dfb7c`; Web + Browser + Docs PASS | Draft/unmerged; no private preview UI is introduced. |
+| PR #115 admin publication review UI | PR #114 and PR #113 API contract | `bab6b9ae9d6c0ff68b73584208a136565bdb9bc2`; latest exact-head checks queued/pending | Draft/unmerged; integrated backend session/CSRF test still required. |
+| PR #116 atomic slug redirect lifecycle | PR #113 | `30f6388f08a1825251a007f792cb6fce1fb74c20`; Backend + Docs PASS | Draft/unmerged; independent review and merge sequencing required. |
+
+Release remains blocked by PR #86 composer.lock, Issue #42 runtime/security/operations gates, manual G4 and owner-approved publication authority. No Staging or Production action.
+
+
+## Superseding authoritative execution checkpoint — 2027-01-01
+
+### Current canonical article workflow
+- PR #113 backend exact head `057d2233b3294ff9950854b5fdb9eefdfd31c18c`: PHP 8.4 and MySQL 8 each passed **75 tests / 2,334 assertions** (Backend Quality #53156482578); Docs #53156482605 passed. Composer lock is committed and installed with `composer install`; locked audit is clear. Technical/editorial allowlists are separate and empty by default; editorial approval must be by a different user; every technical decision/withdrawal clears prior editorial approval.
+- PR #115 admin UI exact head `c27c5abbd15444e47633b54fc0903b6976349a0d`: Web #52955157322 PASS; Browser #52955157249 PASS (**106 passed / 4 skipped** across Chromium/Firefox/WebKit); Docs #52955157245 PASS. These are mocked API tests, not live session/CSRF integration.
+- PR #114 preview hardening exact head `3460501a7b947eeb41fd5ff2c338de51b91dfb7c`: Web/Browser/Docs PASS; Browser **104 passed / 4 skipped**.
+- PR #88 public CMS integration exact head `786db6628325e3f1b8415b148fce91ec7b8c2aaa`: Web/Browser/Docs PASS; Browser **59 passed / 4 skipped**. Sitemap derives only from filtered public API. Frontend and backend public flags remain false.
+- PR #116 redirect lifecycle exact head `30f6388f08a1825251a007f792cb6fce1fb74c20`: Backend PHP/MySQL each **78 tests / 2,355 assertions**, Docs PASS. It is based on older PR #113 head `084921ff18e88e92757d16d51bf4a34c59fa29c4` and must be rebased/reconciled onto current PR #113 before integration.
+- PR #106 responsive exact head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web/Browser PASS (**95 passed / 4 skipped**); exact owner-device clipping remains unresolved.
+- PR #110 current head `314022d859983034087092a9921782656149638b` has documentation commits without fresh exact-head CI. Earlier green checks on `b08598d0eba8ea508993136eeb94bc51d60ab4ea` do not validate the current head.
+- PR #117 and PR #118 are closed as superseded duplicates. Canonical Issue #108 path is PR #113 + PR #115.
+
+### Release and acceptance boundary
+- Issue #42 remains P0 blocking: privacy/retention, auth/session/CSRF/CORS, rate limits, sanitizer/media/storage, AzarOnline runtime/isolation, workers/providers, backup/restore, monitoring and rollback are not evidenced.
+- All eight educational articles remain non-public; no reviewer identity/qualification is assumed. Both `PUBLIC_ARTICLES_ENABLED=false` and `PUBLIC_CMS_CONTENT_ENABLED=false` remain off.
+- No live API integration, public content activation, Staging or Production deployment is claimed. Staging is delegated once Issue #42 preconditions are evidenced, using isolated synthetic data. Production branch merge/release requires successful Staging acceptance and explicit owner approval.
+- Issue #105 remains open; 28-row traceability is not acceptance and no completion percentage is published until each row is reconciled with exact evidence.
+
+
+## Superseding ACDP-01 dependency state — 2027-01-01 20:41 +03:30
+
+| Dependency | Current evidence | Remaining condition |
+|---|---|---|
+| Frontend request/admin (#110) | Exact head 54679100003e7db00b96a32b145d2e205eff5d48; Web/Browser/Docs PASS (66 source tests; 107 passed / 4 skipped) | Independent review, live Laravel/Sanctum integration and manual G4. |
+| Backend foundation (#86) | Exact head ab7fe13a5f031403a9dcd3722b57fd2440bc2471; Composer lock committed; PHP/MySQL 68 tests / 2,278 assertions; Backend/Docs PASS | Independent review, runtime/security/host evidence and integrated frontend validation. |
+| Article publication (#113/#115) | Backend 75 tests / 2,334 assertions per PHP/MySQL; frontend review UI 106 passed / 4 skipped; exact-head checks green | Owner-approved reviewer qualification policy; empty allowlists remain empty; integrated auth/session/CSRF; all eight articles remain non-public. |
+| Slug redirects (#119) | Current PR #113 base; PHP/MySQL 80 tests / 2,384 assertions; Docs PASS | Independent review and frontend/live API redirect integration. PR #116 superseded. |
+| Service route redirect/editorial preview (#124) | Web/Browser/Docs PASS; 66 source tests, 107 passed / 4 skipped; preview flag defaults false | Independent review; never enable draft preview without authenticated access control. |
+| First administrator bootstrap (#126) | PHP/MySQL 79 tests / 2,351 assertions; Docs PASS; default-off, non-Production only | Independent security review and Issue #42 prerequisites; no live account creation. |
+| Runtime/privacy/hosting (#42) | OPEN/P0; shared host direction confirmed, runtime/isolation/privacy controls not evidenced | Owner/client/host evidence for privacy/retention, Node/Passenger/SSR, Dama/Otragh isolation, session/CSRF/CORS/rate limits, private media, workers/providers, backups/restore, monitoring and rollback. |
+| Owner-device responsive (#104) | Automated PR #106 Browser 95 passed / 4 skipped | Exact device/browser/orientation/screenshot reproduction, iOS/Android and 200% zoom/reflow/manual G4. |
+
+No dependency above is accepted solely because a PR exists or CI is green. No Staging or Production state is inferred.
+
+
+## Production admin session security candidate — 2027-01-01
+
+PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471:
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions.
+- Documentation Quality #53173326289 PASS; Composer lock install and locked audit succeeded with no advisories.
+- Production admin CSRF/login/logout/identity/protected routes fail closed until HTTPS APP_URL, non-empty APP_KEY, APP_DEBUG=false, database-backed encrypted sessions, Secure cookie, explicit SameSite and positive explicit lifetime, exact HTTPS CORS origins, and explicit non-local Sanctum stateful domains are configured. Wildcard/path-bearing CORS origins and wildcard/localhost stateful domains are rejected.
+- The guard does not choose topology-dependent values. No host/env/database/account/deployment was changed. This is source-level behavior only; Issue #42 remains OPEN/P0 pending actual-host and privacy/isolation/operations evidence.
+- PR #127 remains Draft/open/unmerged pending independent security review.
+
+
+## Production admin session security guard — 2027-01-01
+
+PR #127 exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471:
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions.
+- Documentation Quality #53173326289 PASS; Composer lock install and locked audit succeeded with no advisories.
+- Production administrator CSRF/login/logout/identity/protected routes fail closed until explicit secure session, HTTPS APP_URL, exact HTTPS CORS origins, non-local Sanctum stateful domains and explicit SameSite/lifetime settings are valid. No topology-dependent values are selected by code.
+- PR #127 remains Draft/open/unmerged pending independent security review. No host/env/database/account/deployment was changed. Issue #42 remains OPEN/P0; source-level guard is not actual-host evidence.
+
+
+PR #127 final exact head 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea passed Backend Quality #53174008510 (PHP 8.4/MySQL 8 each 74 tests / 2,290 assertions) and Docs #53174008506. Added regressions reject path-bearing CORS origins and localhost Sanctum stateful domains. Draft/open/unmerged pending independent review; source-level guard only, Issue #42 remains OPEN/P0.
+
+
+PR #124 service slug route now uses permanentRedirect() for the backend 301 redirect metadata, producing a permanent 308 rather than temporary 307. Exact head 90d8e0d2c6210ebb63021daf67da5a44a015ef15: Web #53174121914, Browser #53174121869 (107 passed / 4 skipped), Docs #53174121935 all PASS. Live API/Staging integration remains open.

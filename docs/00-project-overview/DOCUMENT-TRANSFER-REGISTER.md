@@ -413,3 +413,110 @@ Issue #42 remains OPEN/BLOCKING for legal/privacy/retention, field-level encrypt
 - Live Laravel-to-Next integration is not tested; CMS remains default-off.
 - Redirect lifecycle audit found RED-005/RED-006 gaps: service slug redirects absent; article/portfolio mutation atomicity and collision/self-loop/cycle checks not evidenced. See the updated Public CMS Integration document and Current Handoff.
 - No merge, deployment, DNS change, live SMS, or public customer-intake activation.
+
+
+## Requirement matrix and responsive continuation transfer — 2026-12-30
+
+- New authoritative traceability artifact: `docs/10-roadmap/PHASE-1-REQUIREMENT-IMPLEMENTATION-MATRIX-2026-12-30.md`, tracked by Issue #105 / PR #107.
+- 28/28 requirement rows assessed; 0/28 evidenced as Production-accepted by this assessment. The 100% number means only that every identified requirement row has a status/evidence assessment.
+- Public frontend/admin and Laravel backend are separate Draft/open/unmerged PR chains. API-client/UI tests and backend tests do not establish live integration.
+- Issue #104 / PR #106: first Browser Quality run #52783166681 reproduced the short-viewport menu overflow across Chromium/Firefox/WebKit (320×360 viewport; panel bottom 400px). Fix committed at `703f53d8fbff119d9b1c37545642c260f26d8fa4`; exact-head Browser/Web validation pending.
+- Preserve the accepted Home composition; manual G4 and client acceptance remain open. No merge, Staging/Production, DNS, customer intake or live SMS.
+
+
+## Exact-head follow-up transfer — 2026-12-30
+
+- PR #106 current head `5230777409807522e8e4222fb89b87c91820ecb4`: Web Quality #52784630901 SUCCESS; Browser Quality #52784630832 IN PROGRESS. The earlier Browser run reproduced 320×360 menu overflow across Chromium, Firefox and WebKit; CSS fix and lint cleanup are committed. Do not report Browser success until the current run completes.
+- Issue #108 tracks the missing qualified technical-review gate for the eight Pending Technical Review articles. No publication is authorized until revision-bound technical review and separate editorial approval exist.
+- PR #107 contains the 28-row traceability matrix. Assessment coverage is not feature completion or release acceptance.
+
+
+## Expanded responsive matrix transfer — 2026-12-30
+
+- PR #103 closed as superseded by PR #106.
+- PR #106 current head `c02d13785ff0a5b7d5837d0861d82e612ff26a21` now tests every public route and all eight admin routes at 14 viewport widths (320–1920 CSS px), plus menu/admin item geometry and short-height scrolling.
+- Web Quality #52785306798 SUCCESS; Browser Quality #52785306818 IN PROGRESS. The short-height fix passed on an intermediate head (74 passed / 4 expected skips); latest all-route Browser validation remains pending.
+
+
+## Balanced responsive matrix transfer — 2026-12-30
+
+- PR #106 current head `06daad36442dc189718a328da34e20b9a32a9d7b`: Web Quality #52786350871 SUCCESS; Browser Quality #52786350886 IN PROGRESS.
+- All public/admin routes are checked at seven representative widths; shared menu/admin nav item geometry remains at 10/12 widths.
+- The prior 14-width all-route loop exceeded the 30-second Playwright per-test timeout because of navigation volume, without a layout-bound assertion failure. The balanced exact-head Browser result is pending.
+
+
+## Latest per-route responsive transfer — 2026-12-30
+
+- PR #106 current head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web Quality #52787167306 SUCCESS; Browser Quality #52787167050 IN PROGRESS.
+- Admin route checks are split one route per test after the combined seven-width test hit the 30-second per-test timeout in Firefox; the same seven widths are preserved.
+- Previous short-height correction passed Browser Quality on intermediate head; latest exact-head Browser result remains pending.
+
+
+## Responsive visual evidence handoff — 2026-12-30
+
+- Validated PR #106 head `388da5eef845d45a4f39e09d534a6a25acdf105e`: Web + Browser Quality SUCCESS; Browser 95 passed / 4 expected skips. Artifact #18255204464 includes six public pages at mobile/tablet/desktop.
+- Current PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940` adds explicit open-menu screenshots (public 360px, public 320×360, admin 360px). Web #52788386794 SUCCESS; Browser #52788386787 IN PROGRESS.
+- Manual review and exact owner-device clipping reproduction remain outstanding; do not treat screenshot generation as visual approval.
+
+
+## Open-navigation visual evidence — final 2026-12-30
+
+- PR #106 head `15e87d6495f9c0300c482293ed05ec22fd4b4940`: Web #52788386794 and Browser #52788386787 SUCCESS; 95 passed / 4 expected skips.
+- Artifact #18256133459 contains open public navigation 360px, public short-height 320×360, and admin navigation 360px screenshots across Chromium, Firefox and WebKit.
+- Selected screenshots manually inspected; tested menu items/actions fit within the panel, and short-height content is internally scrollable. Owner-specific device/browser reproduction and 200% zoom/reflow remain open.
+
+
+## Exact-head continuity update — 2026-12-31
+
+Current implementation candidates and evidence:
+- Frontend PR #110 head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`: Web #52941649839, Browser #52941649824 and Documentation #52941649831 SUCCESS.
+- Backend PR #86 head `a7c0466e6f847b1041734198e624dcc8d822da14`: Backend #52487859290 and Documentation #52487859446 SUCCESS; 68 tests / 2,278 assertions on PHP 8.4.29 and MySQL 8.0.46. No committed composer.lock; locked install remains unverified.
+- PR #107 matrix remains Draft/open/unmerged. The 28-row matrix is traceability, not completion.
+- Issue #108 remains P1/open; all eight articles remain Pending Technical Review. No article publication is authorized until reviewer qualification/authority is owner-approved and revision-bound technical plus separate editorial approval are enforced.
+- Redirect lifecycle and Issue #42 runtime/privacy/hosting gates remain open.
+
+No Staging activation occurred. Staging requires explicit owner approval; Production requires successful Staging verification and separate approval.
+
+
+## Exact-head content publication and redirect checkpoint — 2026-12-31
+
+### Current implementation candidates (all remain Draft / unmerged)
+
+- **Backend article publication gate — PR #113**, branch `feat/108-revision-bound-article-review`, head `084921ff18e88e92757d16d51bf4a34c59fa29c4`: Backend Quality and Documentation Quality PASS on this exact SHA. Implements SHA-256 revision-bound approval pointers, append-only technical/editorial review events, separate empty-by-default reviewer/approver allowlists, publish guard, invalidation on content edits, automatic unpublish on rejection/withdrawal, public list/detail/category filters, and backend `PUBLIC_ARTICLES_ENABLED=false` kill switch. PHP 8.4 and MySQL 8 integration suite passed. No real reviewer or approver has been designated.
+- **Public draft-preview closure — PR #114**, branch `fix/108-disable-public-article-review-preview`, head `3460501a7b947eeb41fd5ff2c338de51b91dfb7c`: Web, Browser and Documentation Quality PASS. Removed unauthenticated `?review=1` draft exposure from Blog, Services and About. Public routes now use only public CMS API readers; unapproved source drafts are not rendered by these routes.
+- **Admin publication-review UI — PR #115**, branch `feat/108-admin-publication-review-ui`, head `bab6b9ae9d6c0ff68b73584208a136565bdb9bc2`: separate technical/editorial forms, revision state, review history, issuer-only latest technical withdrawal, and Publish disabled until both approvals match current revision. Web and Docs passed on the prior UI head; Browser found a strict locator collision and CSRF mock omission, both corrected. Exact-head checks for this latest SHA are queued/pending; do not mark accepted yet. Depends on PR #114 and backend endpoints in PR #113.
+- **Atomic slug redirects — PR #116**, branch `feat/112-atomic-slug-redirect-lifecycle`, head `30f6388f08a1825251a007f792cb6fce1fb74c20`: Backend Quality (PHP 8.4 + MySQL 8 integration) and Documentation Quality PASS. Adds shared redirect manager, atomic rename+redirect transactions for Service/Article/Portfolio, direct target-ID one-hop resolution, collision 409, same-resource slug reclaim, and Service old-slug resolution. Depends on PR #113.
+- **Frontend request management — PR #110**, branch `feat/109-admin-request-detail-history-filters`, head `8fac79f9598d9cff0b2b4dfb9e2f05e515ebec63`: Web, Browser and Docs PASS. Its API fixtures are not live Laravel/MySQL/Sanctum integration.
+- **Backend foundation — PR #86**, branch `feat/phase1-laravel-request-domain`, head `a7c0466e6f847b1041734198e624dcc8d822da14`: Backend and Docs PASS. `apps/api/composer.lock` remains absent and CI resolves dependencies with `composer update`; locked deterministic installation remains a blocker.
+
+### Content publication governance
+
+All eight educational articles remain **Pending Technical Review / non-public**. Technical and editorial allowlists remain empty. Reviewer qualification, professional authority, identity and thresholds must be explicitly owner-approved before any user ID is configured. Frontend `PUBLIC_CMS_CONTENT_ENABLED=false` and backend `PUBLIC_ARTICLES_ENABLED=false` remain off. No article has been approved or published by these candidates.
+
+### Dependencies and release boundary
+
+- PR #113 stacks on PR #86; PR #116 stacks on PR #113.
+- PR #114 stacks on PR #110; PR #115 stacks on PR #114 and calls PR #113 APIs.
+- PR #107 remains Draft/open/unmerged. The 28/28 matrix count is traceability coverage only, not implementation acceptance.
+- Issue #42 remains release-blocking for privacy/retention, auth/session/CSRF/CORS, rate limits, sanitizer/media/storage, AzarOnline runtime/isolation, worker/provider, backup/restore, monitoring and rollback.
+- No Staging activation occurred. Staging requires explicit owner approval; Production requires successful final Staging tests and separate approval.
+
+
+## ACDP-01 synchronization — 2027-01-01
+
+The Phase 1 matrix and continuity registers were refreshed against current PR refs and exact-head CI for #86/#110/#113/#115/#119/#124/#126. See docs/handoff/current.md and the 2027-01-01 authoritative matrix checkpoint. This is an evidence refresh, not client acceptance, Staging acceptance or Production readiness. The new documentation commit requires exact-head Documentation Quality before validation is claimed.
+
+
+## Production admin session security candidate — 2027-01-01
+
+PR #127 (Issue #42) exact head 285ca0a80b08be4ed94e8a19614618357d0873ba, based on PR #86 head ab7fe13a5f031403a9dcd3722b57fd2440bc2471:
+- Backend Quality #53173326273 PASS: PHP 8.4 72 tests / 2,286 assertions; MySQL 8 72 tests / 2,286 assertions.
+- Documentation Quality #53173326289 PASS; Composer lock install and locked audit succeeded with no advisories.
+- Production admin CSRF/login/logout/identity/protected routes fail closed until HTTPS APP_URL, non-empty APP_KEY, APP_DEBUG=false, database-backed encrypted sessions, Secure cookie, explicit SameSite and positive explicit lifetime, exact HTTPS CORS origins, and explicit non-local Sanctum stateful domains are configured. Wildcard/path-bearing CORS origins and wildcard/localhost stateful domains are rejected.
+- The guard does not choose topology-dependent values. No host/env/database/account/deployment was changed. This is source-level behavior only; Issue #42 remains OPEN/P0 pending actual-host and privacy/isolation/operations evidence.
+- PR #127 remains Draft/open/unmerged pending independent security review.
+
+
+PR #127 production admin session guard final exact-head validation: 6395c847af0abc7ad4f4e5e8c6bd27f4c1a0daea; PHP 8.4 and MySQL 8 each 74 tests / 2,290 assertions; Backend and Docs Quality pass. See Current Handoff and Issue #42. This is source-level fail-closed behavior, not actual host evidence.
+
+PR #124 permanent service redirect refinement validated on exact head 90d8e0d2c6210ebb63021daf67da5a44a015ef15: Web/Browser/Docs pass; Browser 107 passed / 4 skipped. See Current Handoff and Issue #112. Live API/Staging integration remains open.
