@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
 
 const adminIdentity = {
   id: "1",
@@ -740,3 +741,90 @@ test("admin request list ignores stale responses when filters change during an i
   await expect(desktopResults.getByText("نتیجه جدید")).toBeVisible();
   await expect(desktopResults.getByText("نتیجه قدیمی")).toHaveCount(0);
 });
+
+test("admin dashboard rendered evidence covers mobile tablet and desktop breakpoints", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "Dashboard reference screenshots are captured once in Chromium.");
+
+  await page.route("**/api/v1/auth/me", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ success: true, data: adminIdentity }),
+    }),
+  );
+  await page.route("**/api/v1/admin/dashboard", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        data: {
+          summary: {
+            total_requests: 18,
+            new_requests: 4,
+            reviewing_requests: 5,
+            in_progress_requests: 6,
+            completed_requests: 3,
+          },
+          recent_requests: [
+            {
+              id: "501",
+              request_reference: "DG-2027-00501",
+              full_name: "مشتری نمونه اول",
+              service_title: "سرویس و تعمیر سیستم سرمایشی",
+              status: "new",
+              created_at: "2027-01-01T08:30:00Z",
+            },
+            {
+              id: "502",
+              request_reference: "DG-2027-00502",
+              full_name: "مشتری نمونه دوم با نام طولانی برای بررسی شکست متن",
+              service_title: "نگهداری دوره‌ای تجهیزات گرمایشی و تأسیسات ساختمان",
+              status: "in_progress",
+              created_at: "2027-01-01T09:15:00Z",
+            },
+            {
+              id: "503",
+              request_reference: "DG-2027-00503",
+              full_name: "مشتری نمونه سوم",
+              service_title: "بررسی و سرویس پکیج",
+              status: "completed",
+              created_at: "2027-01-01T10:00:00Z",
+            },
+          ],
+          generated_at: "2027-01-01T10:15:00Z",
+        },
+      }),
+    }),
+  );
+
+  await mkdir("test-results/screenshots/admin-dashboard", { recursive: true });
+
+  const viewports = [
+    { name: "mobile-360", width: 360, height: 800 },
+    { name: "tablet-768", width: 768, height: 1024 },
+    { name: "desktop-1440", width: 1440, height: 1000 },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/admin");
+    await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
+    await expect(page.locator(".admin-dashboard-grid")).toBeVisible();
+    await expect(page.locator(".admin-dashboard-recent")).toBeVisible();
+
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(dimensions.document, "Dashboard document overflow at " + viewport.name).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body, "Dashboard body overflow at " + viewport.name).toBeLessThanOrEqual(dimensions.viewport);
+
+    await page.screenshot({
+      path: "test-results/screenshots/admin-dashboard/" + viewport.name + ".png",
+      fullPage: true,
+    });
+  }
+});
+
