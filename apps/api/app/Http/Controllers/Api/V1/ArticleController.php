@@ -255,6 +255,9 @@ final class ArticleController
                 'notes' => isset($data['notes']) ? trim((string) $data['notes']) : null,
             ]);
 
+            $article->editorial_approved_revision_hash = null;
+            $article->editorial_approved_at = null;
+            $article->editorial_approved_by = null;
             if ($data['outcome'] === 'approved') {
                 $article->technical_review_approved_revision_hash = $revision;
                 $article->technical_review_approved_at = now();
@@ -317,6 +320,9 @@ final class ArticleController
             $article->technical_review_approved_revision_hash = null;
             $article->technical_review_approved_at = null;
             $article->technical_review_approved_by = null;
+            $article->editorial_approved_revision_hash = null;
+            $article->editorial_approved_at = null;
+            $article->editorial_approved_by = null;
             if ($article->status === 'published') {
                 $article->status = 'draft';
                 $article->published_at = null;
