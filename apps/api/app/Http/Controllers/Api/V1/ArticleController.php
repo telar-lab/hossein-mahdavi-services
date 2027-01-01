@@ -239,12 +239,6 @@ final class ArticleController
         $review = DB::transaction(function () use ($id, $reviewerId, $data): ArticlePublicationReview {
             $article = Article::query()->lockForUpdate()->findOrFail($id);
             $revision = $this->ensureCurrentRevision($article);
-            if ($article->technical_review_approved_revision_hash !== $revision) {
-                return $this->error('A current technical approval is required before editorial approval.', 'TECHNICAL_REVIEW_REQUIRED', 409);
-            }
-            if ((int) $article->technical_review_approved_by === $approverId) {
-                return $this->error('Editorial approval must be recorded by a different authorized user than the technical reviewer.', 'SEPARATE_EDITORIAL_APPROVER_REQUIRED', 409);
-            }
             $review = ArticlePublicationReview::query()->create([
                 'article_id' => $article->id,
                 'reviewer_user_id' => $reviewerId,
@@ -350,6 +344,12 @@ final class ArticleController
         $review = DB::transaction(function () use ($id, $approverId, $data): ArticlePublicationReview {
             $article = Article::query()->lockForUpdate()->findOrFail($id);
             $revision = $this->ensureCurrentRevision($article);
+            if ($article->technical_review_approved_revision_hash !== $revision) {
+                return $this->error('A current technical approval is required before editorial approval.', 'TECHNICAL_REVIEW_REQUIRED', 409);
+            }
+            if ((int) $article->technical_review_approved_by === $approverId) {
+                return $this->error('Editorial approval must be recorded by a different authorized user than the technical reviewer.', 'SEPARATE_EDITORIAL_APPROVER_REQUIRED', 409);
+            }
             $review = ArticlePublicationReview::query()->create([
                 'article_id' => $article->id,
                 'reviewer_user_id' => $approverId,
