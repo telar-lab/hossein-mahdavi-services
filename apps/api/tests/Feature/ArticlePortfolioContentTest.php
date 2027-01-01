@@ -38,6 +38,7 @@ final class ArticlePortfolioContentTest extends TestCase
 
         $reviewer = $this->admin('technical-reviewer@example.test');
         $this->configureReviewers($reviewer, $admin);
+        config(['content_review.editorial_approver_user_ids' => [$admin->id, $reviewer->id]]);
         $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
@@ -255,7 +256,7 @@ final class ArticlePortfolioContentTest extends TestCase
             'title' => 'عنوان اولیه', 'slug' => 'revision-change', 'summary' => 'خلاصه',
             'content' => '<p>متن</p>', 'status' => 'draft',
         ]);
-        $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
+        $this->actingAs($reviewer, 'sanctum')->postJson('/api/v1/admin/articles/'.$article->id.'/technical-review', [
             'outcome' => 'approved',
             'reviewer_qualification' => 'Test fixture qualification statement for the isolated approval workflow.',
         ])->assertCreated();
