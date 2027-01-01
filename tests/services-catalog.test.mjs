@@ -8,6 +8,8 @@ test("service catalogue reads published CMS records and keeps unknown details un
   const home = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   const publicContent = await readFile(new URL("../src/lib/public-content.ts", import.meta.url), "utf8");
   const previewGate = await readFile(new URL("../src/lib/editorial-preview.ts", import.meta.url), "utf8");
+  const about = await readFile(new URL("../src/app/about/page.tsx", import.meta.url), "utf8");
+  const env = await readFile(new URL("../.env.example", import.meta.url), "utf8");
 
   assert.match(route, /dynamic = "force-dynamic"/);
   assert.match(route, /getPublicService/);
@@ -16,6 +18,9 @@ test("service catalogue reads published CMS records and keeps unknown details un
   assert.match(publicContent, /Promise<PublicService \| \{ redirect_to: string \} \| null>/);
   assert.match(previewGate, /EDITORIAL_REVIEW_PREVIEW_ENABLED === "true"/);
   assert.match(route, /isEditorialReviewPreviewEnabled/);
+  assert.match(about, /isEditorialReviewPreviewEnabled/);
+  assert.match(about, /if\(reviewRequested&&!review\)notFound\(\)/);
+  assert.match(env, /EDITORIAL_REVIEW_PREVIEW_ENABLED=false/);
   assert.match(route, /notFound\(\)/);
   assert.match(route, /robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
   assert.match(listing, /getPublicServices/);
