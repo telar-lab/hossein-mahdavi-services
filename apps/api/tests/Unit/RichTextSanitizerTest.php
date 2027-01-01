@@ -42,4 +42,15 @@ final class RichTextSanitizerTest extends TestCase
         self::assertStringContainsString('قبل', $result);
         self::assertStringContainsString('بعد', $result);
     }
+    public function test_rejects_backslash_based_external_url_normalization(): void
+    {
+        $html = '<p><a href="/\\\\attacker.example/path">relative-looking link</a></p>'
+            .'<p><a href="https:\\\\attacker.example/path">scheme-looking link</a></p>';
+        $result = (new RichTextSanitizer())->sanitize($html);
+
+        self::assertStringNotContainsString('href=', $result);
+        self::assertStringContainsString('relative-looking link', $result);
+        self::assertStringContainsString('scheme-looking link', $result);
+    }
+
 }
