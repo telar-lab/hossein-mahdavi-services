@@ -175,7 +175,7 @@ final class AdminBootstrapCommandTest extends TestCase
             ->expectsQuestion('Administrator name', 'Test Administrator')
             ->expectsQuestion('Email address (leave blank if using phone)', '')
             ->expectsQuestion('Phone number (leave blank if using email)', '++---')
-            ->expectsOutputToContain('phone format is invalid')
+            ->expectsOutputToContain('phone field format is invalid')
             ->assertExitCode(1);
 
         $this->assertDatabaseCount('users', 0);
