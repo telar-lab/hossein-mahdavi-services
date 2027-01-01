@@ -394,7 +394,9 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertStringContainsString('no-store', (string) $serviceRedirect->headers->get('Cache-Control'));
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/services/'.$service->id.'/unpublish')->assertOk();
-        $this->getJson('/api/v1/services/service-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
+        $serviceNotFound = $this->getJson('/api/v1/services/service-old');
+        $serviceNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $serviceNotFound->headers->get('Cache-Control'));
     }
 
     public function test_portfolio_slug_rename_creates_a_direct_public_redirect(): void
@@ -422,7 +424,9 @@ final class ArticlePortfolioContentTest extends TestCase
         $this->assertStringContainsString('no-store', (string) $portfolioRedirect->headers->get('Cache-Control'));
 
         $this->actingAs($admin, 'sanctum')->postJson('/api/v1/admin/portfolio/'.$project->id.'/unpublish')->assertOk();
-        $this->getJson('/api/v1/portfolio/project-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
+        $portfolioNotFound = $this->getJson('/api/v1/portfolio/project-old');
+        $portfolioNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $portfolioNotFound->headers->get('Cache-Control'));
     }
 
     public function test_article_redirect_requires_current_approval_and_is_not_cacheable(): void
@@ -439,7 +443,9 @@ final class ArticlePortfolioContentTest extends TestCase
             'title' => 'مقاله نمونه', 'slug' => 'article-new', 'summary' => 'خلاصه',
             'content' => '<p>متن اولیه</p>',
         ])->assertOk()->assertJsonPath('data.slug', 'article-new');
-        $this->getJson('/api/v1/articles/article-old')->assertNotFound()->assertHeader('Cache-Control', 'no-store');
+        $articleNotFound = $this->getJson('/api/v1/articles/article-old');
+        $articleNotFound->assertNotFound();
+        $this->assertStringContainsString('no-store', (string) $articleNotFound->headers->get('Cache-Control'));
 
         $article = $article->fresh();
         $this->approveArticleForPublicRead($article);
