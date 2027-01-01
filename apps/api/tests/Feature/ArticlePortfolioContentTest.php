@@ -11,6 +11,7 @@ use App\Models\PortfolioProject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 final class ArticlePortfolioContentTest extends TestCase
@@ -170,7 +171,7 @@ final class ArticlePortfolioContentTest extends TestCase
     {
         $reviewer = User::query()->create([
             'name' => 'Technical Reviewer',
-            'email' => 'technical-reviewer-'.$article->id.'@example.test',
+            'email' => 'technical-reviewer-'.Str::uuid().'@example.test',
             'password' => Hash::make('test-password'),
             'role' => 'admin',
             'is_active' => true,
