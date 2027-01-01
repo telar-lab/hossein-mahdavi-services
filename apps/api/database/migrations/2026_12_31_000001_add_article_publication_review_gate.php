@@ -22,7 +22,7 @@ return new class extends Migration
 
         Schema::create('article_publication_reviews', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('article_id')->constrained('articles')->cascadeOnDelete();
+            $table->foreignId('article_id')->constrained('articles')->restrictOnDelete();
             $table->foreignId('reviewer_user_id')->constrained('users')->restrictOnDelete();
             $table->string('review_type', 16);
             $table->char('reviewed_revision_hash', 64);
